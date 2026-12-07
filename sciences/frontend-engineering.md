@@ -7,12 +7,12 @@
 
 | مخزن (نام جدید) | نام سابق (`iranpsc`) | پشته فناوری واقعی | موج | لایسنس هدف | تیم‌های مالک |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| [web-nextjs](https://github.com/WORLD-OF-METARANG/web-nextjs) | `Metaverse-Rang-Front-NextJS` | Docker, Next.js (16.4.3), React (19.2.8), Vite (6.4.5), TypeScript (^5.9.3) | 2 | `AGPL-3.0` | `eng-frontend`, `design-ui-ux` |
-| [app-reactjs](https://github.com/WORLD-OF-METARANG/app-reactjs) | `Metaverse-Rang-Front-ReactJS` | Docker, React (^19.0.0), Vite (^7.3.1), Three.js (^0.159.0), MapLibre GL (^6.9.0) | 1 | `AGPL-3.0` | `eng-frontend`, `design-ui-ux` |
-| [sso-web](https://github.com/WORLD-OF-METARANG/sso-web) | `SSO-Paradise-Supply-Chain-Go-Front` | Docker, Next.js (16.4.6), React (19.3.0), TypeScript (^5.9.0), TailwindCSS (4.3.3) | 2 | `AGPL-3.0` | `eng-frontend` |
-| [shop-3d-web](https://github.com/WORLD-OF-METARANG/shop-3d-web) | `3DMeta-Shop-Object-3D-Frontend` | Docker, Next.js (16.3.8), React (19.2.4), TypeScript (^5), TailwindCSS (^4) | 2 | `AGPL-3.0` | `eng-frontend`, `world-3d-modeling` |
-| [faqhub-web](https://github.com/WORLD-OF-METARANG/faqhub-web) | `FaqHub-Frontend` | Docker, Next.js (15.5.27), React (19.1.0), TypeScript (^5), TailwindCSS (^3.4.17) | 2 | `AGPL-3.0` | `eng-frontend` |
-| [map-web](https://github.com/WORLD-OF-METARANG/map-web) | `Metaverse-Rang-MAP-front` | Docker, Vite (^8.3.5), Three.js (^0.186.1), MapLibre GL (^6.16.0) | 3 | `AGPL-3.0` | `eng-frontend`, `world-smart-city` |
+| [web-nextjs](https://github.com/WORLD-OF-METARANG/web-nextjs) | `Metaverse-Rang-Front-NextJS` | Docker, Next.js (16.4.3), React (19.2.8), Vite (6.4.5), TypeScript (^5.9.3) | 2 | `AGPL-3.0` | `frontend-engineering`, `ui-ux-design-system` |
+| [app-reactjs](https://github.com/WORLD-OF-METARANG/app-reactjs) | `Metaverse-Rang-Front-ReactJS` | Docker, React (^19.0.0), Vite (^7.3.1), Three.js (^0.159.0), MapLibre GL (^6.9.0) | 1 | `AGPL-3.0` | `frontend-engineering`, `ui-ux-design-system` |
+| [sso-web](https://github.com/WORLD-OF-METARANG/sso-web) | `SSO-Paradise-Supply-Chain-Go-Front` | Docker, Next.js (16.4.6), React (19.3.0), TypeScript (^5.9.0), TailwindCSS (4.3.3) | 2 | `AGPL-3.0` | `frontend-engineering` |
+| [shop-3d-web](https://github.com/WORLD-OF-METARANG/shop-3d-web) | `3DMeta-Shop-Object-3D-Frontend` | Docker, Next.js (16.3.8), React (19.2.4), TypeScript (^5), TailwindCSS (^4) | 2 | `AGPL-3.0` | `frontend-engineering`, `3d-modeling` |
+| [faqhub-web](https://github.com/WORLD-OF-METARANG/faqhub-web) | `FaqHub-Frontend` | Docker, Next.js (15.5.27), React (19.1.0), TypeScript (^5), TailwindCSS (^3.4.17) | 2 | `AGPL-3.0` | `frontend-engineering` |
+| [map-web](https://github.com/WORLD-OF-METARANG/map-web) | `Metaverse-Rang-MAP-front` | Docker, Vite (^8.3.5), Three.js (^0.186.1), MapLibre GL (^6.16.0) | 3 | `AGPL-3.0` | `frontend-engineering`, `smart-city-development` |
 
 ## تسک‌های ثبت‌شده در صف این شاخه
 

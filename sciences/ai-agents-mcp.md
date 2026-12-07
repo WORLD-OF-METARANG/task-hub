@@ -7,8 +7,8 @@
 
 | مخزن (نام جدید) | نام سابق (`iranpsc`) | پشته فناوری واقعی | موج | لایسنس هدف | تیم‌های مالک |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| [ai-mcp-server](https://github.com/WORLD-OF-METARANG/ai-mcp-server) | `Metaverse-Rang-MCP` | Docker, TypeScript (^5.8.2), MCP SDK (^1.12.0), Vitest (^3.1.1), Express (^5.1.0) | 3 | `MIT` | `ai-agents`, `ai-core` |
-| [ai-npc-engine](https://github.com/WORLD-OF-METARANG/ai-npc-engine) | `Metaverse-Rang-Semi-intelligent-NPC` | Docker, FastAPI, Django, LangChain, LiveKit | 3 | `AGPL-3.0` | `ai-core`, `ai-agents`, `world-game-dev` |
+| [ai-mcp-server](https://github.com/WORLD-OF-METARANG/ai-mcp-server) | `Metaverse-Rang-MCP` | Docker, TypeScript (^5.8.2), MCP SDK (^1.12.0), Vitest (^3.1.1), Express (^5.1.0) | 3 | `MIT` | `ai-agent-developers`, `ai-developers` |
+| [ai-npc-engine](https://github.com/WORLD-OF-METARANG/ai-npc-engine) | `Metaverse-Rang-Semi-intelligent-NPC` | Docker, FastAPI, Django, LangChain, LiveKit | 3 | `AGPL-3.0` | `ai-developers`, `ai-agent-developers`, `game-development` |
 
 ## تسک‌های ثبت‌شده در صف این شاخه
 

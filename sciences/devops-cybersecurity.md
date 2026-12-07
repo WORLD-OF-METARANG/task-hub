@@ -7,8 +7,8 @@
 
 | مخزن (نام جدید) | نام سابق (`iranpsc`) | پشته فناوری واقعی | موج | لایسنس هدف | تیم‌های مالک |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| [security-gate](https://github.com/WORLD-OF-METARANG/security-gate) | `Metaverse-Rang-Security-Gate` | Python | 1 | `AGPL-3.0` | `sec-redteam`, `gov-git-ops` |
-| [security-http3-api](https://github.com/WORLD-OF-METARANG/security-http3-api) | `Metaverse-Rang-Http3-API-Security` | ERROR: HTTP 404: {"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/repos#get-a-repository","status":"404"} | 3 | `AGPL-3.0` | `sec-redteam`, `eng-backend` |
+| [security-gate](https://github.com/WORLD-OF-METARANG/security-gate) | `Metaverse-Rang-Security-Gate` | Python | 1 | `AGPL-3.0` | `security-red-team`, `git-management` |
+| [security-http3-api](https://github.com/WORLD-OF-METARANG/security-http3-api) | `Metaverse-Rang-Http3-API-Security` | ERROR: HTTP 404: {"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/repos#get-a-repository","status":"404"} | 3 | `AGPL-3.0` | `security-red-team`, `backend-microservices` |
 
 ## تسک‌های ثبت‌شده در صف این شاخه
 

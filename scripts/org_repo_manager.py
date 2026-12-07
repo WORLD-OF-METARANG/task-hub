@@ -160,7 +160,7 @@ def create_task_hub():
             sys.exit(1)
         print(f"[CREATED] {r.json()['html_url']}")
 
-    apply_metadata(repo_name, desc, "https://metarang.com", topics, ["core-architects", "gov-git-ops"], apply=True)
+    apply_metadata(repo_name, desc, "https://metarang.com", topics, ["core-architects", "git-management"], apply=True)
     print(f"[DONE] مخزن {ORG}/{repo_name} با موفقیت ساخته و تنظیم شد. اکنون دستور git push -u origin main را بزنید.")
 
 

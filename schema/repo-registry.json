@@ -19,8 +19,8 @@
       "has_staging_branch": true,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "eng-frontend",
-        "design-ui-ux"
+        "frontend-engineering",
+        "ui-ux-design-system"
       ],
       "detected_stack": [
         "Docker",
@@ -54,8 +54,8 @@
       "has_staging_branch": true,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "eng-frontend",
-        "design-ui-ux"
+        "frontend-engineering",
+        "ui-ux-design-system"
       ],
       "detected_stack": [
         "Docker",
@@ -85,7 +85,7 @@
       "has_staging_branch": true,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "eng-frontend"
+        "frontend-engineering"
       ],
       "detected_stack": [
         "Docker",
@@ -115,8 +115,8 @@
       "has_staging_branch": true,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "eng-frontend",
-        "world-3d-modeling"
+        "frontend-engineering",
+        "3d-modeling"
       ],
       "detected_stack": [
         "Docker",
@@ -147,7 +147,7 @@
       "has_staging_branch": true,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "eng-frontend"
+        "frontend-engineering"
       ],
       "detected_stack": [
         "Docker",
@@ -176,8 +176,8 @@
       "has_staging_branch": true,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "eng-frontend",
-        "world-smart-city"
+        "frontend-engineering",
+        "smart-city-development"
       ],
       "detected_stack": [
         "Docker",
@@ -205,7 +205,7 @@
       "has_staging_branch": true,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "eng-backend"
+        "backend-microservices"
       ],
       "detected_stack": [
         "Docker",
@@ -234,8 +234,8 @@
       "has_staging_branch": true,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "eng-backend",
-        "sec-redteam"
+        "backend-microservices",
+        "security-red-team"
       ],
       "detected_stack": [
         "Docker",
@@ -262,8 +262,8 @@
       "has_staging_branch": true,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "eng-backend",
-        "eng-frontend"
+        "backend-microservices",
+        "frontend-engineering"
       ],
       "detected_stack": [
         "PHP (^8.4)",
@@ -295,7 +295,7 @@
       "has_staging_branch": true,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "eng-backend"
+        "backend-microservices"
       ],
       "detected_stack": [
         "Docker",
@@ -326,7 +326,7 @@
       "has_staging_branch": true,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "eng-backend"
+        "backend-microservices"
       ],
       "detected_stack": [
         "Docker",
@@ -356,8 +356,8 @@
       "has_staging_branch": true,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "eng-backend",
-        "media-content"
+        "backend-microservices",
+        "content-social-media"
       ],
       "detected_stack": [],
       "raw_tech_summary": "نامشخص",
@@ -380,8 +380,8 @@
       "has_staging_branch": true,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "eng-backend",
-        "world-smart-city"
+        "backend-microservices",
+        "smart-city-development"
       ],
       "detected_stack": [
         "Docker",
@@ -407,8 +407,8 @@
       "has_staging_branch": true,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "world-game-dev",
-        "world-3d-modeling"
+        "game-development",
+        "3d-modeling"
       ],
       "detected_stack": [
         "Unity (6000.2.6f2)"
@@ -433,8 +433,8 @@
       "has_staging_branch": true,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "world-game-dev",
-        "eng-backend"
+        "game-development",
+        "backend-microservices"
       ],
       "detected_stack": [
         "JavaScript",
@@ -460,8 +460,8 @@
       "has_staging_branch": false,
       "target_license": "CC-BY-NC-SA-4.0",
       "owning_teams": [
-        "world-3d-modeling",
-        "world-3d-urban"
+        "3d-modeling",
+        "3d-urban-design"
       ],
       "detected_stack": [
         "Python",
@@ -488,8 +488,8 @@
       "has_staging_branch": false,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "world-smart-city",
-        "world-3d-urban"
+        "smart-city-development",
+        "3d-urban-design"
       ],
       "detected_stack": [],
       "raw_tech_summary": "نامشخص",
@@ -512,8 +512,8 @@
       "has_staging_branch": false,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "eng-blockchain",
-        "sec-redteam"
+        "blockchain-smart-contracts",
+        "security-red-team"
       ],
       "detected_stack": [
         "Foundry / Solidity (detected)"
@@ -538,8 +538,8 @@
       "has_staging_branch": false,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "eng-blockchain",
-        "sec-redteam"
+        "blockchain-smart-contracts",
+        "security-red-team"
       ],
       "detected_stack": [
         "Solidity"
@@ -564,8 +564,8 @@
       "has_staging_branch": false,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "eng-blockchain",
-        "sec-redteam"
+        "blockchain-smart-contracts",
+        "security-red-team"
       ],
       "detected_stack": [
         "Solidity",
@@ -592,8 +592,8 @@
       "has_staging_branch": false,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "eng-blockchain",
-        "sec-redteam"
+        "blockchain-smart-contracts",
+        "security-red-team"
       ],
       "detected_stack": [
         "Foundry / Solidity (detected)"
@@ -618,8 +618,8 @@
       "has_staging_branch": false,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "eng-blockchain",
-        "sec-redteam"
+        "blockchain-smart-contracts",
+        "security-red-team"
       ],
       "detected_stack": [
         "JavaScript",
@@ -645,8 +645,8 @@
       "has_staging_branch": false,
       "target_license": "MIT",
       "owning_teams": [
-        "eng-blockchain",
-        "eng-frontend"
+        "blockchain-smart-contracts",
+        "frontend-engineering"
       ],
       "detected_stack": [],
       "raw_tech_summary": "نامشخص",
@@ -669,8 +669,8 @@
       "has_staging_branch": true,
       "target_license": "MIT",
       "owning_teams": [
-        "eng-blockchain",
-        "eng-backend"
+        "blockchain-smart-contracts",
+        "backend-microservices"
       ],
       "detected_stack": [
         "TypeScript (^5.7.2)",
@@ -697,8 +697,8 @@
       "has_staging_branch": true,
       "target_license": "MIT",
       "owning_teams": [
-        "ai-agents",
-        "ai-core"
+        "ai-agent-developers",
+        "ai-developers"
       ],
       "detected_stack": [
         "Docker",
@@ -727,9 +727,9 @@
       "has_staging_branch": true,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "ai-core",
-        "ai-agents",
-        "world-game-dev"
+        "ai-developers",
+        "ai-agent-developers",
+        "game-development"
       ],
       "detected_stack": [
         "Docker",
@@ -762,8 +762,8 @@
       "has_staging_branch": false,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "design-ui-ux",
-        "design-concept"
+        "ui-ux-design-system",
+        "concept-creators"
       ],
       "detected_stack": [],
       "raw_tech_summary": "نامشخص",
@@ -786,8 +786,8 @@
       "has_staging_branch": false,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "sec-redteam",
-        "gov-git-ops"
+        "security-red-team",
+        "git-management"
       ],
       "detected_stack": [
         "Python"
@@ -812,8 +812,8 @@
       "has_staging_branch": true,
       "target_license": "AGPL-3.0",
       "owning_teams": [
-        "sec-redteam",
-        "eng-backend"
+        "security-red-team",
+        "backend-microservices"
       ],
       "detected_stack": [],
       "raw_tech_summary": "ERROR: HTTP 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
