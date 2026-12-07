@@ -1,0 +1,61 @@
+# AUTO-GENERATED FROM schema/template-schema.json (v2.1.0) — DO NOT EDIT MANUALLY
+name: "⛓️ تسک بلاک‌چین، هوش مصنوعی (MCP/NPC) و امنیت"
+description: "ثبت تسک برای قراردادهای هوشمند Solidity/Foundry، دائو، سرور MCP، سیستم NPC و امنیت"
+title: "[CORE-TASK] عنوان تسک | رزومه بین الملل متن باز"
+labels:
+  - "domain:blockchain"
+  - "stage:backlog"
+  - "track:open-source"
+body:
+  - type: "markdown"
+    attributes:
+      value: "### استاندارد رسمی ثبت تسک WORLD-OF-METARANG (v2.1.0) — فیلدهای دارای برچسب Mandatory توسط Gemini AI Spec Hard Gate مسدودکننده مرج هستند و تسک‌های تأییدشده به‌صورت خودکار در رزومه بین‌المللی متن‌باز ثبت می‌شوند."
+  - type: "input"
+    id: "task_uid"
+    attributes:
+      label: "شناسه یکتای تسک (Task UID) [Mandatory]"
+      placeholder: "مثال: EP-01-ESCROW"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "target_repo"
+    attributes:
+      label: "مخزن مقصد [Mandatory]"
+      options:
+        - "token-psc"
+        - "token-psd"
+        - "contracts-citizen-levels"
+        - "contracts-sovereign-assets"
+        - "defi-uniswap-liquidity"
+        - "blockchain-abi"
+        - "dao-governance"
+        - "ai-mcp-server"
+        - "ai-npc-engine"
+        - "security-gate"
+        - "security-http3-api"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "tier"
+    attributes:
+      label: "سطح علمی-اجرایی [Mandatory]"
+      options:
+        - "L2-standard (250)"
+        - "L3-advanced (500)"
+        - "L4-architect (1000)"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "mandatory_spec"
+    attributes:
+      label: "الزامات قطعی امنیتی، قرارداد و تست (Mandatory — Hard Gate)"
+      placeholder: "تست Foundry/Fuzz، بهینه‌سازی گس، اسکیمای ابزار MCP یا سناریوهای Red Team..."
+    validations:
+      required: true
+  - type: "textarea"
+    id: "optional_enhancements"
+    attributes:
+      label: "بهبودهای پیشنهادی (Optional)"
+      placeholder: "مستندات تکمیلی یا تست‌های استرس اضافه..."
+    validations:
+      required: false

@@ -1,0 +1,50 @@
+name: Rebuild Templates, Science Pages & Contributor Resumes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "schema/**"
+      - "ledger/**"
+      - "contributors/evaluations/**"
+  pull_request:
+    branches: [main]
+    paths:
+      - "schema/template-schema.json"
+  workflow_dispatch:
+
+jobs:
+  dry-run-template-validation:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dry-Run Conflict Guard & YAML Generator Check (Safe Auto-Merge Gate)
+        run: python scripts/sync_templates_from_schema.py
+
+  rebuild-hub-on-main:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sync Issue Templates from Schema
+        run: python scripts/sync_templates_from_schema.py
+      - name: Rebuild Science Pages, Leaderboard & International Resumes
+        run: python scripts/rebuild_ledgers.py
+      - name: Commit Updated Hub Artifacts
+        run: |
+          git config user.name "WORLD-OF-METARANG Governance Bot"
+          git config user.email "bot@metarang.com"
+          git add .github/ISSUE_TEMPLATE sciences contributors
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(hub): auto-sync templates, science index and verified resumes"
+            git push
+          fi

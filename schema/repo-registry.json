@@ -1,0 +1,828 @@
+{
+  "schema_version": "2.1.0",
+  "organization": "WORLD-OF-METARANG",
+  "legacy_organization": "iranpsc",
+  "domain": "metarang.com",
+  "updated_at": "2026-12-07",
+  "total_repositories": 29,
+  "default_license_policy": "AGPL-3.0",
+  "repositories": [
+    {
+      "name": "web-nextjs",
+      "legacy_name": "Metaverse-Rang-Front-NextJS",
+      "url": "https://github.com/WORLD-OF-METARANG/web-nextjs",
+      "legacy_url": "https://github.com/iranpsc/Metaverse-Rang-Front-NextJS",
+      "wave": 2,
+      "layer": "frontend",
+      "science_branch": "frontend-engineering",
+      "ci_profile": "node-nextjs",
+      "has_staging_branch": true,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "eng-frontend",
+        "design-ui-ux"
+      ],
+      "detected_stack": [
+        "Docker",
+        "Next.js (16.4.3)",
+        "React (19.2.8)",
+        "Vite (6.4.5)",
+        "TypeScript (^5.9.3)",
+        "TailwindCSS (^4.3.3)",
+        "Three.js (^0.185.0)",
+        "MapLibre GL (6.4.1)",
+        "Playwright (1.56.1)",
+        "Vitest (4.1.12)"
+      ],
+      "raw_tech_summary": "Docker | Next.js (16.4.3) | React (19.2.8) | Vite (6.4.5) | TypeScript (^5.9.3) | TailwindCSS (^4.3.3) | Three.js (^0.185.0) | MapLibre GL (6.4.1) | Playwright (1.56.1) | Vitest (4.1.12)",
+      "description": "This project is part of the Iranian national metaverse, MetaRang, aimed at developing a frontend platform that offers users access to its features through an optimized and user-friendly interface. As a component of the Behesht Supply Chain, it seeks to deliver a unique and innovative user experience in virtual and parallel worlds.",
+      "created_at": "2023-05-04",
+      "last_pushed": "2026-12-03",
+      "commits": 1733,
+      "contributors": 10,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "app-reactjs",
+      "legacy_name": "Metaverse-Rang-Front-ReactJS",
+      "url": "https://github.com/WORLD-OF-METARANG/app-reactjs",
+      "legacy_url": "https://github.com/iranpsc/Metaverse-Rang-Front-ReactJS",
+      "wave": 1,
+      "layer": "frontend",
+      "science_branch": "frontend-engineering",
+      "ci_profile": "node-react-vite",
+      "has_staging_branch": true,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "eng-frontend",
+        "design-ui-ux"
+      ],
+      "detected_stack": [
+        "Docker",
+        "React (^19.0.0)",
+        "Vite (^7.3.1)",
+        "Three.js (^0.159.0)",
+        "MapLibre GL (^6.9.0)",
+        "i18next (^27.2.10)"
+      ],
+      "raw_tech_summary": "Docker | React (^19.0.0) | Vite (^7.3.1) | Three.js (^0.159.0) | MapLibre GL (^6.9.0) | i18next (^27.2.10)",
+      "description": "this project is part of the Iranian national metaverse, MetaRang, aiming to develop a frontend platform that provides users with optimized, user-friendly access to its features. As part of the Behesht Supply Chain, it focuses on creating an innovative user experience in virtual and parallel worlds.",
+      "created_at": "2023-03-16",
+      "last_pushed": "2026-12-04",
+      "commits": 1368,
+      "contributors": 8,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "sso-web",
+      "legacy_name": "SSO-Paradise-Supply-Chain-Go-Front",
+      "url": "https://github.com/WORLD-OF-METARANG/sso-web",
+      "legacy_url": "https://github.com/iranpsc/SSO-Paradise-Supply-Chain-Go-Front",
+      "wave": 2,
+      "layer": "frontend",
+      "science_branch": "frontend-engineering",
+      "ci_profile": "node-nextjs",
+      "has_staging_branch": true,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "eng-frontend"
+      ],
+      "detected_stack": [
+        "Docker",
+        "Next.js (16.4.6)",
+        "React (19.3.0)",
+        "TypeScript (^5.9.0)",
+        "TailwindCSS (4.3.3)",
+        "Playwright (1.63.0)"
+      ],
+      "raw_tech_summary": "Docker | Next.js (16.4.6) | React (19.3.0) | TypeScript (^5.9.0) | TailwindCSS (4.3.3) | Playwright (1.63.0)",
+      "description": "The independent, Persian RTL Next.js frontend for SSO Paradise Supply Chain (Go). It preserves the pages, visual assets and interaction patterns of the original web application while keeping the Go API in a separate repository.",
+      "created_at": "2026-10-02",
+      "last_pushed": "2026-11-30",
+      "commits": 34,
+      "contributors": 5,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "shop-3d-web",
+      "legacy_name": "3DMeta-Shop-Object-3D-Frontend",
+      "url": "https://github.com/WORLD-OF-METARANG/shop-3d-web",
+      "legacy_url": "https://github.com/iranpsc/3DMeta-Shop-Object-3D-Frontend",
+      "wave": 2,
+      "layer": "frontend",
+      "science_branch": "frontend-engineering",
+      "ci_profile": "node-nextjs",
+      "has_staging_branch": true,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "eng-frontend",
+        "world-3d-modeling"
+      ],
+      "detected_stack": [
+        "Docker",
+        "Next.js (16.3.8)",
+        "React (19.2.4)",
+        "TypeScript (^5)",
+        "TailwindCSS (^4)",
+        "Three.js (^0.185.1)",
+        "Playwright (^1.62.0)"
+      ],
+      "raw_tech_summary": "Docker | Next.js (16.3.8) | React (19.2.4) | TypeScript (^5) | TailwindCSS (^4) | Three.js (^0.185.1) | Playwright (^1.62.0)",
+      "description": "Next.js storefront and admin UI for 3D RGB (سه بعدی متا) — a Persian digital marketplace for 3D models, avatars, textures, and related design assets.",
+      "created_at": "2026-07-30",
+      "last_pushed": "2026-11-23",
+      "commits": 40,
+      "contributors": 3,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "faqhub-web",
+      "legacy_name": "FaqHub-Frontend",
+      "url": "https://github.com/WORLD-OF-METARANG/faqhub-web",
+      "legacy_url": "https://github.com/iranpsc/FaqHub-Frontend",
+      "wave": 2,
+      "layer": "frontend",
+      "science_branch": "frontend-engineering",
+      "ci_profile": "node-nextjs",
+      "has_staging_branch": true,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "eng-frontend"
+      ],
+      "detected_stack": [
+        "Docker",
+        "Next.js (15.5.27)",
+        "React (19.1.0)",
+        "TypeScript (^5)",
+        "TailwindCSS (^3.4.17)"
+      ],
+      "raw_tech_summary": "Docker | Next.js (15.5.27) | React (19.1.0) | TypeScript (^5) | TailwindCSS (^3.4.17)",
+      "description": "A modern, RTL-friendly Q&A platform where users can ask questions, answer, comment, vote, and curate content. It features role/level-based moderation, OAuth login, and a Vue 3 SPA frontend powered by TailwindCSS and Vite.",
+      "created_at": "2025-09-19",
+      "last_pushed": "2026-11-23",
+      "commits": 111,
+      "contributors": 4,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "map-web",
+      "legacy_name": "Metaverse-Rang-MAP-front",
+      "url": "https://github.com/WORLD-OF-METARANG/map-web",
+      "legacy_url": "https://github.com/iranpsc/Metaverse-Rang-MAP-front",
+      "wave": 3,
+      "layer": "frontend",
+      "science_branch": "frontend-engineering",
+      "ci_profile": "node-vite",
+      "has_staging_branch": true,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "eng-frontend",
+        "world-smart-city"
+      ],
+      "detected_stack": [
+        "Docker",
+        "Vite (^8.3.5)",
+        "Three.js (^0.186.1)",
+        "MapLibre GL (^6.16.0)"
+      ],
+      "raw_tech_summary": "Docker | Vite (^8.3.5) | Three.js (^0.186.1) | MapLibre GL (^6.16.0)",
+      "description": "Standalone MapLibre and Three.js frontend for Meli MAP. The map style, vector TileJSON, and FBX models are kept in this repository; map tiles and fonts are requested from the separately deployed backend API.",
+      "created_at": "2022-09-14",
+      "last_pushed": "2026-11-05",
+      "commits": 14,
+      "contributors": 5,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "core-microservices",
+      "legacy_name": "Metaverse-Rang-Microservice",
+      "url": "https://github.com/WORLD-OF-METARANG/core-microservices",
+      "legacy_url": "https://github.com/iranpsc/Metaverse-Rang-Microservice",
+      "wave": 1,
+      "layer": "backend",
+      "science_branch": "backend-distributed",
+      "ci_profile": "golang",
+      "has_staging_branch": true,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "eng-backend"
+      ],
+      "detected_stack": [
+        "Docker",
+        "Go (1.25.13)",
+        "Go (1.26.0)",
+        "gRPC",
+        "Redis"
+      ],
+      "raw_tech_summary": "Docker | Go (1.25.13) | Go (1.26.0) | gRPC | Redis",
+      "description": "High-performance Go microservice architecture for Metaverse Rang, delivering scalable gRPC/WebSocket transport, real-time sync, and distributed backend services.",
+      "created_at": "2025-11-17",
+      "last_pushed": "2026-12-02",
+      "commits": 501,
+      "contributors": 4,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "sso-core",
+      "legacy_name": "SSO-Paradise-Supply-Chain-Go",
+      "url": "https://github.com/WORLD-OF-METARANG/sso-core",
+      "legacy_url": "https://github.com/iranpsc/SSO-Paradise-Supply-Chain-Go",
+      "wave": 2,
+      "layer": "backend",
+      "science_branch": "backend-distributed",
+      "ci_profile": "golang",
+      "has_staging_branch": true,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "eng-backend",
+        "sec-redteam"
+      ],
+      "detected_stack": [
+        "Docker",
+        "Go (1.26.10)",
+        "Redis"
+      ],
+      "raw_tech_summary": "Docker | Go (1.26.10) | Redis",
+      "description": "Go-based identity and single sign-on service, designed to interoperate with the sibling Laravel SSO and its Passport conventions. The Persian RTL user interface is maintained separately in SSO-Paradise-Supply-Chain-Go-Front. No Node.js installation or frontend checkout is needed to build, test or deploy this backend.",
+      "created_at": "2026-10-01",
+      "last_pushed": "2026-12-02",
+      "commits": 55,
+      "contributors": 5,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "admin-panel",
+      "legacy_name": "Metaverse-Rang-Microservice-Admin-Panel",
+      "url": "https://github.com/WORLD-OF-METARANG/admin-panel",
+      "legacy_url": "https://github.com/iranpsc/Metaverse-Rang-Microservice-Admin-Panel",
+      "wave": 2,
+      "layer": "backend",
+      "science_branch": "backend-distributed",
+      "ci_profile": "php-laravel",
+      "has_staging_branch": true,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "eng-backend",
+        "eng-frontend"
+      ],
+      "detected_stack": [
+        "PHP (^8.4)",
+        "Laravel (^13.0)",
+        "Laravel Sanctum (^4.3)",
+        "Redis (^2.2)",
+        "Docker",
+        "Vue (^3.5.44)",
+        "Vite (^8.3.5)",
+        "TailwindCSS (^4.1.16)"
+      ],
+      "raw_tech_summary": "PHP (^8.4) | Laravel (^13.0) | Laravel Sanctum (^4.3) | Redis (^2.2) | Docker | Vue (^3.5.44) | Vite (^8.3.5) | TailwindCSS (^4.1.16)",
+      "description": "Centralized microservice administration panel and management dashboard for Metaverse Rang, featuring role-based access control (RBAC), citizen operations, and system monitoring.",
+      "created_at": "2022-10-12",
+      "last_pushed": "2026-12-02",
+      "commits": 552,
+      "contributors": 7,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "shop-3d-api",
+      "legacy_name": "3DMeta-Shop-Object-3D",
+      "url": "https://github.com/WORLD-OF-METARANG/shop-3d-api",
+      "legacy_url": "https://github.com/iranpsc/3DMeta-Shop-Object-3D",
+      "wave": 2,
+      "layer": "backend",
+      "science_branch": "backend-distributed",
+      "ci_profile": "php-laravel",
+      "has_staging_branch": true,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "eng-backend"
+      ],
+      "detected_stack": [
+        "Docker",
+        "PHP (^8.3)",
+        "Laravel (^13.0)",
+        "Laravel Sanctum (^4.0)",
+        "Redis (^2.2)",
+        "Vite (^6.4.5)",
+        "TailwindCSS (^3.4.4)"
+      ],
+      "raw_tech_summary": "Docker | PHP (^8.3) | Laravel (^13.0) | Laravel Sanctum (^4.0) | Redis (^2.2) | Vite (^6.4.5) | TailwindCSS (^3.4.4)",
+      "description": "3D digital asset marketplace and interactive shop object manager for Metaverse Rang, supporting real-time rendering, 3D model streaming, and virtual commerce.",
+      "created_at": "2023-11-18",
+      "last_pushed": "2026-11-02",
+      "commits": 506,
+      "contributors": 5,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "faqhub-api",
+      "legacy_name": "FaqHub-Backend",
+      "url": "https://github.com/WORLD-OF-METARANG/faqhub-api",
+      "legacy_url": "https://github.com/iranpsc/FaqHub-Backend",
+      "wave": 2,
+      "layer": "backend",
+      "science_branch": "backend-distributed",
+      "ci_profile": "php-laravel",
+      "has_staging_branch": true,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "eng-backend"
+      ],
+      "detected_stack": [
+        "Docker",
+        "PHP (^8.4)",
+        "Laravel (^13.0)",
+        "Laravel Sanctum (^4.3)",
+        "Vite (^6.2.4)",
+        "TailwindCSS (^3.4.14)"
+      ],
+      "raw_tech_summary": "Docker | PHP (^8.4) | Laravel (^13.0) | Laravel Sanctum (^4.3) | Vite (^6.2.4) | TailwindCSS (^3.4.14)",
+      "description": "Key Features\nQuestions: create, read, update, delete; tag with multiple tags; belong to a category; auto-slugging; view counters; pagination\nAnswers: reply to questions; publish moderation; mark correctness by higher-level users; sorting by votes, comments, recency",
+      "created_at": "2025-07-11",
+      "last_pushed": "2026-11-10",
+      "commits": 247,
+      "contributors": 4,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "i18n-engine",
+      "legacy_name": "Metaverse-Rang-language-translator",
+      "url": "https://github.com/WORLD-OF-METARANG/i18n-engine",
+      "legacy_url": "https://github.com/iranpsc/Metaverse-Rang-language-translator",
+      "wave": 3,
+      "layer": "backend",
+      "science_branch": "backend-distributed",
+      "ci_profile": "i18n-json",
+      "has_staging_branch": true,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "eng-backend",
+        "media-content"
+      ],
+      "detected_stack": [],
+      "raw_tech_summary": "نامشخص",
+      "description": "Multi-language internationalization (i18n V3) and localization engine for Metaverse Rang, featuring multi-level Redis caching and live client synchronization.",
+      "created_at": "2025-11-02",
+      "last_pushed": "2026-11-10",
+      "commits": 28,
+      "contributors": 3,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "map-api",
+      "legacy_name": "Metaverse-Rang-MAP-backend",
+      "url": "https://github.com/WORLD-OF-METARANG/map-api",
+      "legacy_url": "https://github.com/iranpsc/Metaverse-Rang-MAP-backend",
+      "wave": 3,
+      "layer": "gis",
+      "science_branch": "backend-distributed",
+      "ci_profile": "node-express",
+      "has_staging_branch": true,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "eng-backend",
+        "world-smart-city"
+      ],
+      "detected_stack": [
+        "Docker",
+        "Express (^4.18.2)"
+      ],
+      "raw_tech_summary": "Docker | Express (^4.18.2)",
+      "description": "Meli-MAP Backend (iranpsc/Meli-MAP-backend) is the core geospatial data and vector tile serving infrastructure for MetaRang (Metaverse Rang), developed under Paradise Supply Chain Holding (iranpsc).",
+      "created_at": "2026-06-20",
+      "last_pushed": "2026-11-17",
+      "commits": 27,
+      "contributors": 5,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "world-3d-client",
+      "legacy_name": "Metaverse-Rang-World-3D-Multiverse",
+      "url": "https://github.com/WORLD-OF-METARANG/world-3d-client",
+      "legacy_url": "https://github.com/iranpsc/Metaverse-Rang-World-3D-Multiverse",
+      "wave": 3,
+      "layer": "3d-unity",
+      "science_branch": "3d-spatial-unity",
+      "ci_profile": "unity6",
+      "has_staging_branch": true,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "world-game-dev",
+        "world-3d-modeling"
+      ],
+      "detected_stack": [
+        "Unity (6000.2.6f2)"
+      ],
+      "raw_tech_summary": "Unity (6000.2.6f2)",
+      "description": "Modular server infrastructure and Unity 3D project for Metaverse Rang, featuring real-time gameplay, identity management, and dedicated server allocation.",
+      "created_at": "2024-11-24",
+      "last_pushed": "2026-11-26",
+      "commits": 86,
+      "contributors": 5,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "world-3d-server",
+      "legacy_name": "Metaverse-Rang-World-3D-Multiverse-Server",
+      "url": "https://github.com/WORLD-OF-METARANG/world-3d-server",
+      "legacy_url": "https://github.com/iranpsc/Metaverse-Rang-World-3D-Multiverse-Server",
+      "wave": 3,
+      "layer": "3d-unity",
+      "science_branch": "3d-spatial-unity",
+      "ci_profile": "game-server",
+      "has_staging_branch": true,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "world-game-dev",
+        "eng-backend"
+      ],
+      "detected_stack": [
+        "JavaScript",
+        "PowerShell"
+      ],
+      "raw_tech_summary": "JavaScript | PowerShell",
+      "description": "Production monorepo for the Metaverse backend, realtime services, Dedicated Game Server build, infrastructure configuration, deployment contract, voice runtime, recording services, and operational documentation.",
+      "created_at": "2026-08-26",
+      "last_pushed": "2026-11-24",
+      "commits": 11,
+      "contributors": 2,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "assets-3d-models",
+      "legacy_name": "Model3d-Metaverse-Rang",
+      "url": "https://github.com/WORLD-OF-METARANG/assets-3d-models",
+      "legacy_url": "https://github.com/iranpsc/Model3d-Metaverse-Rang",
+      "wave": 1,
+      "layer": "3d-unity",
+      "science_branch": "3d-spatial-unity",
+      "ci_profile": "assets-3d-glb",
+      "has_staging_branch": false,
+      "target_license": "CC-BY-NC-SA-4.0",
+      "owning_teams": [
+        "world-3d-modeling",
+        "world-3d-urban"
+      ],
+      "detected_stack": [
+        "Python",
+        "Shell",
+        "PowerShell"
+      ],
+      "raw_tech_summary": "Python | Shell | PowerShell",
+      "description": "[!IMPORTANT] Dual-License Policy (Public Repository + Exclusive Commercial Protection): This repository is maintained as Public so 3D artists, developers, and trainees can download, inspect, fork, and contribute models via Pull Requests (under CC BY-NC-SA 4.0 — Non-Commercial Use Only)",
+      "created_at": "2026-11-14",
+      "last_pushed": "2026-11-21",
+      "commits": 12,
+      "contributors": 3,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "geo-maps",
+      "legacy_name": "Metaverse-Rang-Geographical-Maps",
+      "url": "https://github.com/WORLD-OF-METARANG/geo-maps",
+      "legacy_url": "https://github.com/iranpsc/Metaverse-Rang-Geographical-Maps",
+      "wave": 3,
+      "layer": "gis",
+      "science_branch": "3d-spatial-unity",
+      "ci_profile": "gis-geojson",
+      "has_staging_branch": false,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "world-smart-city",
+        "world-3d-urban"
+      ],
+      "detected_stack": [],
+      "raw_tech_summary": "نامشخص",
+      "description": "Metaverse Rang Geographical Maps is the official open-source repository by the IranPSC organization, dedicated to publishing, organizing, and managing the geographical and parcel-level maps of liberated regions in Metaverse Rang.",
+      "created_at": "2026-10-02",
+      "last_pushed": "2026-12-04",
+      "commits": 6,
+      "contributors": 3,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "token-psc",
+      "legacy_name": "Metaverse-Rang-PSC-Governance-Coin",
+      "url": "https://github.com/WORLD-OF-METARANG/token-psc",
+      "legacy_url": "https://github.com/iranpsc/Metaverse-Rang-PSC-Governance-Coin",
+      "wave": 3,
+      "layer": "blockchain",
+      "science_branch": "blockchain-cryptography",
+      "ci_profile": "solidity-foundry",
+      "has_staging_branch": false,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "eng-blockchain",
+        "sec-redteam"
+      ],
+      "detected_stack": [
+        "Foundry / Solidity (detected)"
+      ],
+      "raw_tech_summary": "Foundry / Solidity (detected)",
+      "description": "PSC (Paradise Supply Chain) is a production‑ready ERC‑20 token built for modern supply chain ecosystems. Unlike traditional token models with static vesting schedules, PSC implements a sustainable annual release algorithm that ensures long‑term stability, gradual liquidity, and aligned incentives for all stakeholders.",
+      "created_at": "2025-12-28",
+      "last_pushed": "2026-11-23",
+      "commits": 58,
+      "contributors": 5,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "token-psd",
+      "legacy_name": "Metaverse-Rang-PSD-Governance-Token",
+      "url": "https://github.com/WORLD-OF-METARANG/token-psd",
+      "legacy_url": "https://github.com/iranpsc/Metaverse-Rang-PSD-Governance-Token",
+      "wave": 3,
+      "layer": "blockchain",
+      "science_branch": "blockchain-cryptography",
+      "ci_profile": "solidity-foundry",
+      "has_staging_branch": false,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "eng-blockchain",
+        "sec-redteam"
+      ],
+      "detected_stack": [
+        "Solidity"
+      ],
+      "raw_tech_summary": "Solidity",
+      "description": "The foundational Governance Token (PSD) standard for the MetaRang DAO. Implements mathematical staking logic, treasury allocation rights, and distributed computational power for decentralized decision-making.",
+      "created_at": "2026-02-27",
+      "last_pushed": "2026-11-17",
+      "commits": 8,
+      "contributors": 4,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "contracts-citizen-levels",
+      "legacy_name": "Metaverse-Rang-Citizen-Levels",
+      "url": "https://github.com/WORLD-OF-METARANG/contracts-citizen-levels",
+      "legacy_url": "https://github.com/iranpsc/Metaverse-Rang-Citizen-Levels",
+      "wave": 3,
+      "layer": "blockchain",
+      "science_branch": "blockchain-cryptography",
+      "ci_profile": "solidity-foundry",
+      "has_staging_branch": false,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "eng-blockchain",
+        "sec-redteam"
+      ],
+      "detected_stack": [
+        "Solidity",
+        "JavaScript",
+        "Shell"
+      ],
+      "raw_tech_summary": "Solidity | JavaScript | Shell",
+      "description": "The Metaverse Rang Citizen Levels smart contract suite is an advanced, secure, and gas-optimized ecosystem built on OpenZeppelin v5 and Solidity 0.8.24. This system manages user progression across 13 Levels and associated steps, issues Soulbound access keys (ERC-721), reward tokens, multi-tier assets (ERC-1155), and handles Merkle Tree whitelist verifications for the Paradise Supply Chain (PSC) project.",
+      "created_at": "2026-05-20",
+      "last_pushed": "2026-12-02",
+      "commits": 34,
+      "contributors": 4,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "contracts-sovereign-assets",
+      "legacy_name": "Metaverse-Rang-Sovereign-Assets-NFT-VOD",
+      "url": "https://github.com/WORLD-OF-METARANG/contracts-sovereign-assets",
+      "legacy_url": "https://github.com/iranpsc/Metaverse-Rang-Sovereign-Assets-NFT-VOD",
+      "wave": 1,
+      "layer": "blockchain",
+      "science_branch": "blockchain-cryptography",
+      "ci_profile": "solidity-foundry",
+      "has_staging_branch": false,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "eng-blockchain",
+        "sec-redteam"
+      ],
+      "detected_stack": [
+        "Foundry / Solidity (detected)"
+      ],
+      "raw_tech_summary": "Foundry / Solidity (detected)",
+      "description": "Implementation of ERC-721 and ERC-1155 smart contracts for MetaRang's Digital Public Goods. Facilitates true cryptographic ownership of Virtual Land, 3D Assets, and Self-Sovereign Identity (SSI) Citizen IDs without centralized intermediaries.",
+      "created_at": "2026-02-27",
+      "last_pushed": "2026-11-23",
+      "commits": 38,
+      "contributors": 5,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "defi-uniswap-liquidity",
+      "legacy_name": "Metaverse-Rang-UNISWAP",
+      "url": "https://github.com/WORLD-OF-METARANG/defi-uniswap-liquidity",
+      "legacy_url": "https://github.com/iranpsc/Metaverse-Rang-UNISWAP",
+      "wave": 3,
+      "layer": "blockchain",
+      "science_branch": "blockchain-cryptography",
+      "ci_profile": "solidity-js",
+      "has_staging_branch": false,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "eng-blockchain",
+        "sec-redteam"
+      ],
+      "detected_stack": [
+        "JavaScript",
+        "Solidity"
+      ],
+      "raw_tech_summary": "JavaScript | Solidity",
+      "description": "Production-grade automation suite designed to programmatically deploy, initialize, and bootstrap liquidity for the Paradise Supply Chain (PSC) token (200,000,000 Total Supply) against WETH on Uniswap V3 (Arbitrum One) with direct institutional custody to Gnosis Safe (2-of-3).",
+      "created_at": "2026-11-17",
+      "last_pushed": "2026-12-02",
+      "commits": 42,
+      "contributors": 3,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "blockchain-abi",
+      "legacy_name": "Metaverse-Rang-BlockChain-ABI",
+      "url": "https://github.com/WORLD-OF-METARANG/blockchain-abi",
+      "legacy_url": "https://github.com/iranpsc/Metaverse-Rang-BlockChain-ABI",
+      "wave": 3,
+      "layer": "blockchain",
+      "science_branch": "blockchain-cryptography",
+      "ci_profile": "abi-json",
+      "has_staging_branch": false,
+      "target_license": "MIT",
+      "owning_teams": [
+        "eng-blockchain",
+        "eng-frontend"
+      ],
+      "detected_stack": [],
+      "raw_tech_summary": "نامشخص",
+      "description": "Metaverse-Rang-BlockChain-ABI is a comprehensive, production-grade repository containing ABIs, artifacts, and documentation for the entire 11-contract ecosystem developed for the Metaverse Rang and Paradise Supply Chain (PSC) architecture.",
+      "created_at": "2026-06-12",
+      "last_pushed": "2026-11-18",
+      "commits": 15,
+      "contributors": 4,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "dao-governance",
+      "legacy_name": "Metaverse-Rang-Public-Decision-DAO",
+      "url": "https://github.com/WORLD-OF-METARANG/dao-governance",
+      "legacy_url": "https://github.com/iranpsc/Metaverse-Rang-Public-Decision-DAO",
+      "wave": 3,
+      "layer": "blockchain",
+      "science_branch": "blockchain-cryptography",
+      "ci_profile": "cloudflare-worker",
+      "has_staging_branch": true,
+      "target_license": "MIT",
+      "owning_teams": [
+        "eng-blockchain",
+        "eng-backend"
+      ],
+      "detected_stack": [
+        "TypeScript (^5.7.2)",
+        "Cloudflare Workers (^3.109.0)",
+        "Cloudflare Workers"
+      ],
+      "raw_tech_summary": "TypeScript (^5.7.2) | Cloudflare Workers (^3.109.0) | Cloudflare Workers",
+      "description": "Decentralized Autonomous Organization (DAO) smart contracts and governance infrastructure for Metaverse Rang, enabling citizen proposal management and transparent on-chain public voting.",
+      "created_at": "2026-10-17",
+      "last_pushed": "2026-10-22",
+      "commits": 15,
+      "contributors": 1,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "ai-mcp-server",
+      "legacy_name": "Metaverse-Rang-MCP",
+      "url": "https://github.com/WORLD-OF-METARANG/ai-mcp-server",
+      "legacy_url": "https://github.com/iranpsc/Metaverse-Rang-MCP",
+      "wave": 3,
+      "layer": "ai",
+      "science_branch": "ai-agents-mcp",
+      "ci_profile": "node-ts",
+      "has_staging_branch": true,
+      "target_license": "MIT",
+      "owning_teams": [
+        "ai-agents",
+        "ai-core"
+      ],
+      "detected_stack": [
+        "Docker",
+        "TypeScript (^5.8.2)",
+        "MCP SDK (^1.12.0)",
+        "Vitest (^3.1.1)",
+        "Express (^5.1.0)"
+      ],
+      "raw_tech_summary": "Docker | TypeScript (^5.8.2) | MCP SDK (^1.12.0) | Vitest (^3.1.1) | Express (^5.1.0)",
+      "description": "Official Read-Only Remote MCP Server for the Metaverse Rang (MetaRang) ecosystem. Built with TypeScript & Streamable HTTP, enabling AI agents and developers to query MetaRang docs, APIs, spatial map, 3D assets, iranpsc open-source repos, and verified tokenomics via mcp.metarang.com/mcp.",
+      "created_at": "2026-11-30",
+      "last_pushed": "2026-11-30",
+      "commits": 1,
+      "contributors": 1,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "ai-npc-engine",
+      "legacy_name": "Metaverse-Rang-Semi-intelligent-NPC",
+      "url": "https://github.com/WORLD-OF-METARANG/ai-npc-engine",
+      "legacy_url": "https://github.com/iranpsc/Metaverse-Rang-Semi-intelligent-NPC",
+      "wave": 3,
+      "layer": "ai",
+      "science_branch": "ai-agents-mcp",
+      "ci_profile": "python-ai",
+      "has_staging_branch": true,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "ai-core",
+        "ai-agents",
+        "world-game-dev"
+      ],
+      "detected_stack": [
+        "Docker",
+        "FastAPI",
+        "Django",
+        "LangChain",
+        "LiveKit",
+        "Ollama",
+        "Celery",
+        "Pydantic",
+        "PyTorch"
+      ],
+      "raw_tech_summary": "Docker | FastAPI | Django | LangChain | LiveKit | Ollama | Celery | Pydantic | PyTorch",
+      "description": "Backend infrastructure for semi-intelligent NPCs in the MetaRang Metaverse, combining LLM-powered conversation, RAG, speech-to-text, text-to-speech, background task processing, and real-time WebSocket communication with Unity.",
+      "created_at": "2025-09-14",
+      "last_pushed": "2026-11-23",
+      "commits": 46,
+      "contributors": 4,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "ui-ux",
+      "legacy_name": "Metaverse-Rang-UI-UX",
+      "url": "https://github.com/WORLD-OF-METARANG/ui-ux",
+      "legacy_url": "https://github.com/iranpsc/Metaverse-Rang-UI-UX",
+      "wave": 1,
+      "layer": "ui-ux",
+      "science_branch": "ui-ux-design-systems",
+      "ci_profile": "design-system",
+      "has_staging_branch": false,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "design-ui-ux",
+        "design-concept"
+      ],
+      "detected_stack": [],
+      "raw_tech_summary": "نامشخص",
+      "description": "Official Open-Source UI/UX Architecture, Design System, and Spatial Interface Standards for the MetaRang 3D Parallel World Metaverse (Web, Mobile, Unity WebGL & VR | Dark/Light | RTL & LTR).",
+      "created_at": "2026-11-16",
+      "last_pushed": "2026-12-02",
+      "commits": 26,
+      "contributors": 5,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "security-gate",
+      "legacy_name": "Metaverse-Rang-Security-Gate",
+      "url": "https://github.com/WORLD-OF-METARANG/security-gate",
+      "legacy_url": "https://github.com/iranpsc/Metaverse-Rang-Security-Gate",
+      "wave": 1,
+      "layer": "security",
+      "science_branch": "devops-cybersecurity",
+      "ci_profile": "python-security",
+      "has_staging_branch": false,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "sec-redteam",
+        "gov-git-ops"
+      ],
+      "detected_stack": [
+        "Python"
+      ],
+      "raw_tech_summary": "Python",
+      "description": "Centralized Pre-Merge Security Gate & Context-Aware AI Red Team Agent for MetaRang (iranpsc). Automates SAST, secret/dependency scanning, Staging DAST (Nuclei), and Gemini-powered pentest reviews before merging to main, with bilingual issue reporting and an owner-only kill-switch.",
+      "created_at": "2026-12-01",
+      "last_pushed": "2026-12-02",
+      "commits": 10,
+      "contributors": 1,
+      "migration_status": "pending_transfer"
+    },
+    {
+      "name": "security-http3-api",
+      "legacy_name": "Metaverse-Rang-Http3-API-Security",
+      "url": "https://github.com/WORLD-OF-METARANG/security-http3-api",
+      "legacy_url": "https://github.com/iranpsc/Metaverse-Rang-Http3-API-Security",
+      "wave": 3,
+      "layer": "security",
+      "science_branch": "devops-cybersecurity",
+      "ci_profile": "golang",
+      "has_staging_branch": true,
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "sec-redteam",
+        "eng-backend"
+      ],
+      "detected_stack": [],
+      "raw_tech_summary": "ERROR: HTTP 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+      "description": "Secure HTTP/3 API with TLS 1.3, QUIC, and mTLS — designed to prevent MitM attacks and enforce strong end-to-end transport security.",
+      "created_at": null,
+      "last_pushed": null,
+      "commits": 0,
+      "contributors": 0,
+      "migration_status": "pending_transfer"
+    }
+  ]
+}

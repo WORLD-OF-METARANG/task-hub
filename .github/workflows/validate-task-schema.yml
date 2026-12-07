@@ -1,0 +1,39 @@
+name: Validate Task Schema & Standards (v2.1.0)
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+jobs:
+  validate-issue:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Check Title, Task-UID & Mandatory Fields
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const title = issue.title || "";
+            const body = issue.body || "";
+            const warnings = [];
+
+            if (!title.includes("رزومه بین الملل متن باز")) {
+              warnings.push("عنوان تسک باید شامل عبارت استاندارد `رزومه بین الملل متن باز` باشد.");
+            }
+            if (!/\[[A-Z0-9-]+\]/.test(title)) {
+              warnings.push("عنوان تسک باید با شناسه یکتا مانند `[EP-01-UI]` آغاز شود.");
+            }
+            if (body.length < 80) {
+              warnings.push("شرح الزامات قطعی (`mandatory_spec`) بسیار کوتاه است.");
+            }
+
+            if (warnings.length > 0) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                body: "### ⚠️ گزارش ممیزی خودکار تسک (WORLD-OF-METARANG/task-hub)\n\n" + warnings.map(w => `- ${w}`).join("\n")
+              });
+            }

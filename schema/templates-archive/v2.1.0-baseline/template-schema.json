@@ -1,0 +1,474 @@
+{
+  "schema_version": "v2.1.0",
+  "organization": "WORLD-OF-METARANG",
+  "protected_parser_keys": [
+    "task_uid",
+    "target_repo",
+    "tier",
+    "mandatory_spec"
+  ],
+  "templates": [
+    {
+      "id": "01-ui-ux-task",
+      "name": "🎨 تسک طراحی UI/UX و دیزاین سیستم (ui-ux)",
+      "description": "ثبت استاندارد تسک‌های طراحی رابط کاربری وب، موبایل، WebGL و VR در WORLD-OF-METARANG/ui-ux",
+      "title_prefix": "[UI-TASK] ",
+      "title_suffix": " | رزومه بین الملل متن باز",
+      "labels": [
+        "domain:ui-ux",
+        "target:ui-ux",
+        "stage:backlog",
+        "track:open-source"
+      ],
+      "fields": [
+        {
+          "id": "task_uid",
+          "parser_key": "task_uid",
+          "field_level": "mandatory",
+          "type": "input",
+          "label": "شناسه یکتای تسک (Task UID)",
+          "placeholder": "مثال: EP-01-UI",
+          "required": true
+        },
+        {
+          "id": "tier",
+          "parser_key": "tier",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "سطح علمی-اجرایی و وزن امتیاز",
+          "options": [
+            "L1-starter (100)",
+            "L2-standard (250)",
+            "L3-advanced (500)",
+            "L4-architect (1000)"
+          ],
+          "required": true
+        },
+        {
+          "id": "platforms",
+          "parser_key": "platforms",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "پلتفرم‌های هدف",
+          "options": [
+            "Mobile Web",
+            "Desktop Web",
+            "Unity WebGL",
+            "VR Quest 3",
+            "All Platforms"
+          ],
+          "required": true
+        },
+        {
+          "id": "mandatory_spec",
+          "parser_key": "mandatory_spec",
+          "field_level": "mandatory",
+          "type": "textarea",
+          "label": "الزامات قطعی و حالات صفحه (Mandatory — Hard Gate)",
+          "placeholder": "تمام حالات Empty، Loading، Error، Locked و Active که بدون آن PR رد می‌شود...",
+          "required": true
+        },
+        {
+          "id": "optional_enhancements",
+          "parser_key": "optional_enhancements",
+          "field_level": "optional",
+          "type": "textarea",
+          "label": "پیشنهادها و بهبودهای اختیاری (Optional — امتیاز تشویقی KPI)",
+          "placeholder": "انیمیشن‌های میکرو، پیشنهاد توکن جدید یا ایده‌های تکمیلی...",
+          "required": false
+        },
+        {
+          "id": "deliverables",
+          "parser_key": "deliverables",
+          "field_level": "mandatory",
+          "type": "checkboxes",
+          "label": "خروجی‌های الزامی تحویل",
+          "options": [
+            {
+              "label": "طراحی در Figma با Auto-Layout و کامپوننت استاندارد",
+              "required": true
+            },
+            {
+              "label": "پشتیبانی کامل RTL و LTR و حالت تاریک/روشن",
+              "required": true
+            },
+            {
+              "label": "خروجی Design Tokens سازگار با TailwindCSS v4",
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02-frontend-task",
+      "name": "⚛️ تسک توسعه فرانت‌اند (React 19 / Next.js 16 / Vite)",
+      "description": "ثبت تسک برای مخازن فرانت‌اند WORLD-OF-METARANG با گیت انطباق هوش مصنوعی و تست خودکار",
+      "title_prefix": "[FE-TASK] ",
+      "title_suffix": " | رزومه بین الملل متن باز",
+      "labels": [
+        "domain:react",
+        "stage:backlog",
+        "track:open-source"
+      ],
+      "fields": [
+        {
+          "id": "task_uid",
+          "parser_key": "task_uid",
+          "field_level": "mandatory",
+          "type": "input",
+          "label": "شناسه یکتای تسک (Task UID)",
+          "placeholder": "مثال: EP-01-FE",
+          "required": true
+        },
+        {
+          "id": "target_repo",
+          "parser_key": "target_repo",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "مخزن فرانت‌اند مقصد",
+          "options": [
+            "app-reactjs",
+            "web-nextjs",
+            "sso-web",
+            "shop-3d-web",
+            "faqhub-web",
+            "map-web"
+          ],
+          "required": true
+        },
+        {
+          "id": "tier",
+          "parser_key": "tier",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "سطح علمی-اجرایی",
+          "options": [
+            "L1-starter (100)",
+            "L2-standard (250)",
+            "L3-advanced (500)",
+            "L4-architect (1000)"
+          ],
+          "required": true
+        },
+        {
+          "id": "mandatory_spec",
+          "parser_key": "mandatory_spec",
+          "field_level": "mandatory",
+          "type": "textarea",
+          "label": "الزامات قطعی فنی، لینک Figma و قرارداد API (Mandatory — Hard Gate)",
+          "placeholder": "معیارهایی که Gemini AI Spec Hard Gate باید ۱۰۰٪ در PR تأیید کند...",
+          "required": true
+        },
+        {
+          "id": "tech_proposal",
+          "parser_key": "tech_proposal",
+          "field_level": "optional",
+          "type": "textarea",
+          "label": "پیشنهاد تکنولوژی روز (Optional — همخوانی با React 19 / Next 16 / Tailwind 4)",
+          "placeholder": "در صورت پیشنهاد کتابخانه جدید، دلیل فنی و سازگاری لایسنس را بنویسید...",
+          "required": false
+        },
+        {
+          "id": "qa",
+          "parser_key": "qa",
+          "field_level": "mandatory",
+          "type": "checkboxes",
+          "label": "معیارهای پذیرش و Hard Gates",
+          "options": [
+            {
+              "label": "پاس شدن ۱۰۰٪ Lint، TypeScript و Build بدون خطا",
+              "required": true
+            },
+            {
+              "label": "پوشش تست واحد/E2E (Vitest / Playwright) و ریسپانسیو موبایل",
+              "required": true
+            },
+            {
+              "label": "عبور از گیت امنیتی security-gate و Gemini Spec Gate",
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03-backend-task",
+      "name": "⚙️ تسک بک‌اند، میکروسرویس و GIS (Go 1.26 / Laravel 13 / Node)",
+      "description": "ثبت تسک برای هسته Go، پنل‌های Laravel 13، احراز هویت SSO، نقشه ملی و i18n",
+      "title_prefix": "[BE-TASK] ",
+      "title_suffix": " | رزومه بین الملل متن باز",
+      "labels": [
+        "domain:golang",
+        "stage:backlog",
+        "track:open-source"
+      ],
+      "fields": [
+        {
+          "id": "task_uid",
+          "parser_key": "task_uid",
+          "field_level": "mandatory",
+          "type": "input",
+          "label": "شناسه یکتای تسک (Task UID)",
+          "placeholder": "مثال: EP-01-BE",
+          "required": true
+        },
+        {
+          "id": "target_repo",
+          "parser_key": "target_repo",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "مخزن بک‌اند مقصد",
+          "options": [
+            "core-microservices",
+            "sso-core",
+            "admin-panel",
+            "shop-3d-api",
+            "faqhub-api",
+            "i18n-engine",
+            "map-api"
+          ],
+          "required": true
+        },
+        {
+          "id": "tier",
+          "parser_key": "tier",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "سطح علمی-اجرایی",
+          "options": [
+            "L1-starter (100)",
+            "L2-standard (250)",
+            "L3-advanced (500)",
+            "L4-architect (1000)"
+          ],
+          "required": true
+        },
+        {
+          "id": "mandatory_spec",
+          "parser_key": "mandatory_spec",
+          "field_level": "mandatory",
+          "type": "textarea",
+          "label": "قرارداد قطعی API / Protobuf و مدل داده (Mandatory — Hard Gate)",
+          "placeholder": "Endpointها، پیام‌های gRPC، کش Redis و Audit Log الزامی...",
+          "required": true
+        },
+        {
+          "id": "tech_proposal",
+          "parser_key": "tech_proposal",
+          "field_level": "optional",
+          "type": "textarea",
+          "label": "پیشنهاد بهینه‌سازی یا تکنولوژی روز (Optional)",
+          "placeholder": "پکیج یا الگوریتم پیشنهادی سازگار با Go 1.26 / PHP 8.4...",
+          "required": false
+        },
+        {
+          "id": "qa",
+          "parser_key": "qa",
+          "field_level": "mandatory",
+          "type": "checkboxes",
+          "label": "معیارهای پذیرش و Hard Gates",
+          "options": [
+            {
+              "label": "تست واحد و یکپارچه (`go test -race` / `artisan test`) ۱۰۰٪ سبز",
+              "required": true
+            },
+            {
+              "label": "بهینه‌سازی کوئری، کش Redis و مستندسازی API",
+              "required": true
+            },
+            {
+              "label": "عبور از security-gate و Gemini Spec Gate",
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "04-3d-unity-task",
+      "name": "🌐 تسک دنیای سه‌بعدی، یونیتی ۶ و مدل‌سازی",
+      "description": "ثبت تسک برای کلاینت Unity 6، سرور بازی، مدل‌های سه‌بعدی و نقشه‌های جغرافیایی",
+      "title_prefix": "[3D-TASK] ",
+      "title_suffix": " | رزومه بین الملل متن باز",
+      "labels": [
+        "domain:unity",
+        "stage:backlog",
+        "track:open-source"
+      ],
+      "fields": [
+        {
+          "id": "task_uid",
+          "parser_key": "task_uid",
+          "field_level": "mandatory",
+          "type": "input",
+          "label": "شناسه یکتای تسک (Task UID)",
+          "placeholder": "مثال: MR-3D-0010",
+          "required": true
+        },
+        {
+          "id": "target_repo",
+          "parser_key": "target_repo",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "مخزن سه‌بعدی مقصد",
+          "options": [
+            "world-3d-client",
+            "world-3d-server",
+            "assets-3d-models",
+            "geo-maps"
+          ],
+          "required": true
+        },
+        {
+          "id": "tier",
+          "parser_key": "tier",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "سطح علمی-اجرایی",
+          "options": [
+            "L1-starter (100)",
+            "L2-standard (250)",
+            "L3-advanced (500)",
+            "L4-architect (1000)"
+          ],
+          "required": true
+        },
+        {
+          "id": "mandatory_spec",
+          "parser_key": "mandatory_spec",
+          "field_level": "mandatory",
+          "type": "textarea",
+          "label": "مشخصات قطعی فنی (Unity 6000.2.6f2 / GLB / KTX2 / GeoJSON — Hard Gate)",
+          "placeholder": "بودجه پالیگان، محدودیت حجم WebGL/Quest 3 و استانداردهای بافت 4K/KTX2...",
+          "required": true
+        },
+        {
+          "id": "optional_enhancements",
+          "parser_key": "optional_enhancements",
+          "field_level": "optional",
+          "type": "textarea",
+          "label": "جزئیات پیشنهادی (Optional)",
+          "placeholder": "بهینه‌سازی LOD اضافی یا شیدر پیشنهادی...",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "05-blockchain-ai-security",
+      "name": "⛓️ تسک بلاک‌چین، هوش مصنوعی (MCP/NPC) و امنیت",
+      "description": "ثبت تسک برای قراردادهای هوشمند Solidity/Foundry، دائو، سرور MCP، سیستم NPC و امنیت",
+      "title_prefix": "[CORE-TASK] ",
+      "title_suffix": " | رزومه بین الملل متن باز",
+      "labels": [
+        "domain:blockchain",
+        "stage:backlog",
+        "track:open-source"
+      ],
+      "fields": [
+        {
+          "id": "task_uid",
+          "parser_key": "task_uid",
+          "field_level": "mandatory",
+          "type": "input",
+          "label": "شناسه یکتای تسک (Task UID)",
+          "placeholder": "مثال: EP-01-ESCROW",
+          "required": true
+        },
+        {
+          "id": "target_repo",
+          "parser_key": "target_repo",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "مخزن مقصد",
+          "options": [
+            "token-psc",
+            "token-psd",
+            "contracts-citizen-levels",
+            "contracts-sovereign-assets",
+            "defi-uniswap-liquidity",
+            "blockchain-abi",
+            "dao-governance",
+            "ai-mcp-server",
+            "ai-npc-engine",
+            "security-gate",
+            "security-http3-api"
+          ],
+          "required": true
+        },
+        {
+          "id": "tier",
+          "parser_key": "tier",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "سطح علمی-اجرایی",
+          "options": [
+            "L2-standard (250)",
+            "L3-advanced (500)",
+            "L4-architect (1000)"
+          ],
+          "required": true
+        },
+        {
+          "id": "mandatory_spec",
+          "parser_key": "mandatory_spec",
+          "field_level": "mandatory",
+          "type": "textarea",
+          "label": "الزامات قطعی امنیتی، قرارداد و تست (Mandatory — Hard Gate)",
+          "placeholder": "تست Foundry/Fuzz، بهینه‌سازی گس، اسکیمای ابزار MCP یا سناریوهای Red Team...",
+          "required": true
+        },
+        {
+          "id": "optional_enhancements",
+          "parser_key": "optional_enhancements",
+          "field_level": "optional",
+          "type": "textarea",
+          "label": "بهبودهای پیشنهادی (Optional)",
+          "placeholder": "مستندات تکمیلی یا تست‌های استرس اضافه...",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "06-cross-repo-epic",
+      "name": "🚀 اپیک تسک مشترک میان‌مخزنی (Cross-Repo Master Epic)",
+      "description": "تعریف اتاق فرمان برای پروژه‌های مشترک چندمخزنی با قرارداد واسط (Contract-First)",
+      "title_prefix": "[EPIC] ",
+      "title_suffix": " | رزومه بین الملل متن باز",
+      "labels": [
+        "epic:cross-repo",
+        "stage:backlog",
+        "track:open-source"
+      ],
+      "fields": [
+        {
+          "id": "epic_uid",
+          "parser_key": "task_uid",
+          "field_level": "mandatory",
+          "type": "input",
+          "label": "شناسه اپیک مادر (Epic UID)",
+          "placeholder": "مثال: EP-01",
+          "required": true
+        },
+        {
+          "id": "mandatory_spec",
+          "parser_key": "mandatory_spec",
+          "field_level": "mandatory",
+          "type": "textarea",
+          "label": "معماری یکپارچه، مخازن درگیر و زنجیره وابستگی (Contract-First)",
+          "placeholder": "جدول زیرتسک‌ها، قرارداد واسط (API/ABI) و خروجی Handoff هر فاز...",
+          "required": true
+        },
+        {
+          "id": "sla_timeline",
+          "parser_key": "sla_timeline",
+          "field_level": "mandatory",
+          "type": "textarea",
+          "label": "تایم‌لاین مشارکتی و تاریخ تحویل نهایی (SLA)",
+          "placeholder": "بازه زمانی هر فاز و مسیر بحرانی...",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

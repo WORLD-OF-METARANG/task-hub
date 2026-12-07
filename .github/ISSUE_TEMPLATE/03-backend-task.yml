@@ -1,0 +1,69 @@
+# AUTO-GENERATED FROM schema/template-schema.json (v2.1.0) — DO NOT EDIT MANUALLY
+name: "⚙️ تسک بک‌اند، میکروسرویس و GIS (Go 1.26 / Laravel 13 / Node)"
+description: "ثبت تسک برای هسته Go، پنل‌های Laravel 13، احراز هویت SSO، نقشه ملی و i18n"
+title: "[BE-TASK] عنوان تسک | رزومه بین الملل متن باز"
+labels:
+  - "domain:golang"
+  - "stage:backlog"
+  - "track:open-source"
+body:
+  - type: "markdown"
+    attributes:
+      value: "### استاندارد رسمی ثبت تسک WORLD-OF-METARANG (v2.1.0) — فیلدهای دارای برچسب Mandatory توسط Gemini AI Spec Hard Gate مسدودکننده مرج هستند و تسک‌های تأییدشده به‌صورت خودکار در رزومه بین‌المللی متن‌باز ثبت می‌شوند."
+  - type: "input"
+    id: "task_uid"
+    attributes:
+      label: "شناسه یکتای تسک (Task UID) [Mandatory]"
+      placeholder: "مثال: EP-01-BE"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "target_repo"
+    attributes:
+      label: "مخزن بک‌اند مقصد [Mandatory]"
+      options:
+        - "core-microservices"
+        - "sso-core"
+        - "admin-panel"
+        - "shop-3d-api"
+        - "faqhub-api"
+        - "i18n-engine"
+        - "map-api"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "tier"
+    attributes:
+      label: "سطح علمی-اجرایی [Mandatory]"
+      options:
+        - "L1-starter (100)"
+        - "L2-standard (250)"
+        - "L3-advanced (500)"
+        - "L4-architect (1000)"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "mandatory_spec"
+    attributes:
+      label: "قرارداد قطعی API / Protobuf و مدل داده (Mandatory — Hard Gate)"
+      placeholder: "Endpointها، پیام‌های gRPC، کش Redis و Audit Log الزامی..."
+    validations:
+      required: true
+  - type: "textarea"
+    id: "tech_proposal"
+    attributes:
+      label: "پیشنهاد بهینه‌سازی یا تکنولوژی روز (Optional)"
+      placeholder: "پکیج یا الگوریتم پیشنهادی سازگار با Go 1.26 / PHP 8.4..."
+    validations:
+      required: false
+  - type: "checkboxes"
+    id: "qa"
+    attributes:
+      label: "معیارهای پذیرش و Hard Gates [Mandatory]"
+      options:
+        - label: "تست واحد و یکپارچه (`go test -race` / `artisan test`) ۱۰۰٪ سبز"
+          required: true
+        - label: "بهینه‌سازی کوئری، کش Redis و مستندسازی API"
+          required: true
+        - label: "عبور از security-gate و Gemini Spec Gate"
+          required: true

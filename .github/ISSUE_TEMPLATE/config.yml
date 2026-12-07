@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "📘 راهنمای استاندارد ایشونویسی و گیت‌های مرج (WORLD-OF-METARANG)"
+    url: "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/standards/ISSUE_WRITING_GUIDE.md"
+    about: "قوانین فیلدهای الزامی، Gemini AI Hard Gate و سیستم امتیازدهی KPI."
+  - name: "🏛️ نقشه طبقه‌بندی ۷ شاخه علمی و جدول رزومه‌ها"
+    url: "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/sciences/README.md"
+    about: "مشاهده مخازن هر شاخه علمی و رتبه‌بندی متخصصان تأییدشده."

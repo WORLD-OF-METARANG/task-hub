@@ -1,0 +1,17 @@
+{
+  "system_name": "WORLD-OF-METARANG Task Hub & Zero-Touch Governance Engine",
+  "version": "2.1.0",
+  "released_at": "2026-12-07",
+  "organization": "WORLD-OF-METARANG",
+  "hub_repo": "task-hub",
+  "core_governance_repo": ".github",
+  "auth_mode": "GitHub App (RS256 JWT -> Installation Access Token)",
+  "features": [
+    "Zero-Touch Repo Provisioner on repository.created & repository.transferred",
+    "GitHub App RS256 JWT authentication via Web Crypto API",
+    "Template Versioning & Archive Engine with Conflict Guard + Safe Auto-Merge PRs",
+    "Two-Way Hub <-> Target Repo Issue Sync & GraphQL transferIssue",
+    "Gemini AI Spec Hard Gate Telemetry + Individual Evaluation Reports",
+    "5-KPI Executor Scoring (S_final = S_task * Q_exec) & Automatic International Resume Ledger"
+  ]
+}

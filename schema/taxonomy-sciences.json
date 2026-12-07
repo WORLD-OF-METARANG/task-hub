@@ -1,0 +1,290 @@
+{
+  "schema_version": "2.1.0",
+  "branches": [
+    {
+      "id": "ui-ux-design-systems",
+      "title_fa": "معماری رابط کاربری، تجربه کاربری و دیزاین سیستم",
+      "title_en": "UI/UX Architecture & Spatial Design Systems",
+      "file": "sciences/ui-ux-design-systems.md",
+      "domains": [
+        "ui-ux"
+      ],
+      "core_stack": [
+        "Figma",
+        "Design Tokens",
+        "RTL/LTR",
+        "Mobile & VR Spatial UX"
+      ]
+    },
+    {
+      "id": "frontend-engineering",
+      "title_fa": "مهندسی فرانت‌اند مدرن، وب‌اپلیکیشن و رندرینگ وب",
+      "title_en": "Modern Frontend Engineering & Web Rendering",
+      "file": "sciences/frontend-engineering.md",
+      "domains": [
+        "react",
+        "nextjs"
+      ],
+      "core_stack": [
+        "Next.js 16",
+        "React 19",
+        "Vite 7-8",
+        "TypeScript 5.9",
+        "TailwindCSS 4",
+        "Three.js 0.185+",
+        "MapLibre GL 6+",
+        "Playwright",
+        "Vitest"
+      ]
+    },
+    {
+      "id": "backend-distributed",
+      "title_fa": "سیستم‌های توزیع‌شده، میکروسرویس و مهندسی بک‌اند",
+      "title_en": "Distributed Systems, Microservices & Backend Engineering",
+      "file": "sciences/backend-distributed.md",
+      "domains": [
+        "golang",
+        "laravel",
+        "gis"
+      ],
+      "core_stack": [
+        "Go 1.26",
+        "gRPC",
+        "PHP 8.4",
+        "Laravel 13",
+        "Redis",
+        "Express",
+        "Docker",
+        "i18n V3"
+      ]
+    },
+    {
+      "id": "3d-spatial-unity",
+      "title_fa": "موتور بازی‌سازی یونیتی ۶، دنیای سه‌بعدی و GIS",
+      "title_en": "3D Spatial Worlds, Unity 6 & Geospatial Systems",
+      "file": "sciences/3d-spatial-unity.md",
+      "domains": [
+        "unity",
+        "3d-assets",
+        "gis"
+      ],
+      "core_stack": [
+        "Unity 6 (6000.2.6f2)",
+        "C#",
+        "Dedicated Game Server",
+        "Blender",
+        "GLB/KTX2",
+        "GeoJSON/PostGIS"
+      ]
+    },
+    {
+      "id": "blockchain-cryptography",
+      "title_fa": "بلاک‌چین، قراردادهای هوشمند، توکنومیکس و حاکمیت دائو",
+      "title_en": "Blockchain, Smart Contracts, Tokenomics & DAO Governance",
+      "file": "sciences/blockchain-cryptography.md",
+      "domains": [
+        "blockchain"
+      ],
+      "core_stack": [
+        "Solidity 0.8.24",
+        "Foundry",
+        "OpenZeppelin v5",
+        "ERC-20/721/1155",
+        "Uniswap V3",
+        "Cloudflare Workers DAO"
+      ]
+    },
+    {
+      "id": "ai-agents-mcp",
+      "title_fa": "هوش مصنوعی، پروتکل MCP و عامل‌های نیمه‌هوشمند",
+      "title_en": "Artificial Intelligence, MCP & Autonomous Agents",
+      "file": "sciences/ai-agents-mcp.md",
+      "domains": [
+        "ai-mcp"
+      ],
+      "core_stack": [
+        "TypeScript MCP SDK 1.12",
+        "FastAPI",
+        "Django",
+        "LangChain",
+        "Ollama",
+        "LiveKit",
+        "PyTorch"
+      ]
+    },
+    {
+      "id": "devops-cybersecurity",
+      "title_fa": "امنیت سایبری، گیت خودکار CI/CD و زیرساخت ابری",
+      "title_en": "Cybersecurity, Automated CI/CD Gates & Cloud Infrastructure",
+      "file": "sciences/devops-cybersecurity.md",
+      "domains": [
+        "devops"
+      ],
+      "core_stack": [
+        "Python AI Red Team",
+        "Nuclei DAST",
+        "Semgrep SAST",
+        "GitHub Actions",
+        "Cloudflare Workers",
+        "HTTP/3 QUIC"
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "name": "domain:ui-ux",
+      "color": "EC4899",
+      "description": "طراحی رابط و تجربه کاربری"
+    },
+    {
+      "name": "domain:react",
+      "color": "06B6D4",
+      "description": "توسعه فرانت‌اند React / Vite"
+    },
+    {
+      "name": "domain:nextjs",
+      "color": "0F172A",
+      "description": "توسعه فرانت‌اند Next.js"
+    },
+    {
+      "name": "domain:golang",
+      "color": "00ADD8",
+      "description": "میکروسرویس‌های Go و gRPC"
+    },
+    {
+      "name": "domain:laravel",
+      "color": "EF4444",
+      "description": "بک‌اند PHP 8.4 / Laravel 13"
+    },
+    {
+      "name": "domain:unity",
+      "color": "6366F1",
+      "description": "دنیای سه‌بعدی Unity 6 و سرور بازی"
+    },
+    {
+      "name": "domain:3d-assets",
+      "color": "8B5CF6",
+      "description": "مدل‌سازی سه‌بعدی، GLB و KTX2"
+    },
+    {
+      "name": "domain:blockchain",
+      "color": "F59E0B",
+      "description": "قرارداد هوشمند Solidity و دائو"
+    },
+    {
+      "name": "domain:ai-mcp",
+      "color": "10B981",
+      "description": "هوش مصنوعی، NPC و پروتکل MCP"
+    },
+    {
+      "name": "domain:gis",
+      "color": "14B8A6",
+      "description": "نقشه ملی و داده‌های جغرافیایی"
+    },
+    {
+      "name": "domain:devops",
+      "color": "475569",
+      "description": "امنیت، گیت CI/CD و زیرساخت"
+    },
+    {
+      "name": "stage:backlog",
+      "color": "CBD5E1",
+      "description": "در صف برنامه‌ریزی"
+    },
+    {
+      "name": "stage:tech-review",
+      "color": "F97316",
+      "description": "در انتظار تأیید گیت تکنولوژی روز"
+    },
+    {
+      "name": "stage:blocked",
+      "color": "DC2626",
+      "description": "مسدود به دلیل پیش‌نیاز تسک مشترک"
+    },
+    {
+      "name": "stage:scheduled",
+      "color": "3B82F6",
+      "description": "زمان‌بندی‌شده برای انتقال به مخزن مقصد"
+    },
+    {
+      "name": "stage:dispatched",
+      "color": "2563EB",
+      "description": "منتقل‌شده به مخزن تخصصی"
+    },
+    {
+      "name": "stage:completed",
+      "color": "16A34A",
+      "description": "تکمیل، اعتبارسنجی و ثبت‌شده در رزومه"
+    },
+    {
+      "name": "tier:L1-starter",
+      "color": "86EFAC",
+      "description": "سطح ۱ پایه (امتیاز پایه 100)"
+    },
+    {
+      "name": "tier:L2-standard",
+      "color": "60A5FA",
+      "description": "سطح ۲ استاندارد (امتیاز پایه 250)"
+    },
+    {
+      "name": "tier:L3-advanced",
+      "color": "C084FC",
+      "description": "سطح ۳ تخصصی (امتیاز پایه 500)"
+    },
+    {
+      "name": "tier:L4-architect",
+      "color": "F43F5E",
+      "description": "سطح ۴ معماری/پژوهشی (امتیاز پایه 1000)"
+    },
+    {
+      "name": "track:open-source",
+      "color": "0D9488",
+      "description": "مشارکت متن‌باز و رزومه بین‌المللی"
+    },
+    {
+      "name": "track:internship",
+      "color": "0284C7",
+      "description": "مسیر کارآموزی و آموزشگاه متارنگ"
+    },
+    {
+      "name": "track:bounty",
+      "color": "CA8A04",
+      "description": "تسک دارای پاداش اجرایی"
+    },
+    {
+      "name": "tech:aligned",
+      "color": "64748B",
+      "description": "هم‌تراز با استک فعلی مخزن"
+    },
+    {
+      "name": "tech:modern",
+      "color": "0EA5E9",
+      "description": "بهره‌گیری از ابزار مدرن تأییدشده"
+    },
+    {
+      "name": "tech:proposal",
+      "color": "E11D48",
+      "description": "پیشنهاد تکنولوژی جدید (نیازمند بررسی معماری)"
+    },
+    {
+      "name": "epic:cross-repo",
+      "color": "7C3AED",
+      "description": "تسک مشترک میان‌مخزنی (Master Epic)"
+    },
+    {
+      "name": "automation:auto-merge",
+      "color": "0284C7",
+      "description": "PR خودکار حاکمیتی جهت ادغام ایمن پس از CI"
+    },
+    {
+      "name": "override:architect",
+      "color": "B91C1C",
+      "description": "تأیید اضطراری معمار ارشد (ثبت‌شده در گزارش ممیزی)"
+    },
+    {
+      "name": "legacy:archived",
+      "color": "94A3B8",
+      "description": "آرشیوشده از دوره پیش از مهاجرت به WORLD-OF-METARANG"
+    }
+  ]
+}

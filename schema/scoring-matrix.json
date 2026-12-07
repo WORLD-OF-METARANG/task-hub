@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.1.0",
+  "formula": {
+    "base_task_score": "B_level * (1 + W_tech + W_platform + W_cross)",
+    "final_executor_score": "S_task * Q_exec",
+    "q_exec_bounds": {
+      "min": 0.7,
+      "max": 1.25
+    },
+    "hard_gates": [
+      "All mandatory template fields verified by Gemini AI Spec Hard Gate",
+      "100% automated stack CI tests passing (ci-summary-gate)",
+      "Citizen-ID (HM-xxxxxxx), Conventional Commits & DCO/License checkboxes verified",
+      "Minimum 1 approving human review from owning team"
+    ]
+  },
+  "B_level": {
+    "L1-starter": 100,
+    "L2-standard": 250,
+    "L3-advanced": 500,
+    "L4-architect": 1000
+  },
+  "W_tech": {
+    "tech:aligned": 0.0,
+    "tech:modern": 0.2,
+    "tech:proposal": 0.35
+  },
+  "W_platform": {
+    "ui_content": 0.1,
+    "backend_3d": 0.25,
+    "security_blockchain": 0.4
+  },
+  "W_cross": {
+    "single_repo": 0.0,
+    "dual_repo": 0.15,
+    "multi_repo": 0.3
+  },
+  "executor_kpis": [
+    {
+      "code": "KPI_SECURITY_LINT",
+      "weight": 0.25,
+      "title": "گیت امنیتی و انطباق ساختاری",
+      "source": "security-gate + Governance Gate"
+    },
+    {
+      "code": "KPI_TESTS_STABILITY",
+      "weight": 0.25,
+      "title": "پوشش تست و کیفیت مهندسی AI",
+      "source": "Auto-CI + Gemini quality_score_0_100"
+    },
+    {
+      "code": "KPI_REVIEW_QUALITY",
+      "weight": 0.2,
+      "title": "بهره‌وری بازبینی کد (Review Cycles)",
+      "source": "Count of CHANGES_REQUESTED reviews"
+    },
+    {
+      "code": "KPI_SLA_TIMELINESS",
+      "weight": 0.15,
+      "title": "تحویل به‌موقع (SLA Adherence)",
+      "source": "PR Merged Date vs SLA Deadline"
+    },
+    {
+      "code": "KPI_DOCS_MAINTAIN",
+      "weight": 0.15,
+      "title": "مستندسازی و خوانایی کد",
+      "source": "Gemini kpi_docs_0_100 + Conventional Commits"
+    }
+  ]
+}

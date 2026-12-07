@@ -1,0 +1,27 @@
+# بلاک‌چین، قراردادهای هوشمند، توکنومیکس و حاکمیت دائو
+**Blockchain, Smart Contracts, Tokenomics & DAO Governance**
+
+**پشته فناوری مرجع:** `Solidity 0.8.24` · `Foundry` · `OpenZeppelin v5` · `ERC-20/721/1155` · `Uniswap V3` · `Cloudflare Workers DAO`
+
+## مخازن رسمی این شاخه در WORLD-OF-METARANG
+
+| مخزن (نام جدید) | نام سابق (`iranpsc`) | پشته فناوری واقعی | موج | لایسنس هدف | تیم‌های مالک |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| [token-psc](https://github.com/WORLD-OF-METARANG/token-psc) | `Metaverse-Rang-PSC-Governance-Coin` | Foundry / Solidity (detected) | 3 | `AGPL-3.0` | `eng-blockchain`, `sec-redteam` |
+| [token-psd](https://github.com/WORLD-OF-METARANG/token-psd) | `Metaverse-Rang-PSD-Governance-Token` | Solidity | 3 | `AGPL-3.0` | `eng-blockchain`, `sec-redteam` |
+| [contracts-citizen-levels](https://github.com/WORLD-OF-METARANG/contracts-citizen-levels) | `Metaverse-Rang-Citizen-Levels` | Solidity, JavaScript, Shell | 3 | `AGPL-3.0` | `eng-blockchain`, `sec-redteam` |
+| [contracts-sovereign-assets](https://github.com/WORLD-OF-METARANG/contracts-sovereign-assets) | `Metaverse-Rang-Sovereign-Assets-NFT-VOD` | Foundry / Solidity (detected) | 1 | `AGPL-3.0` | `eng-blockchain`, `sec-redteam` |
+| [defi-uniswap-liquidity](https://github.com/WORLD-OF-METARANG/defi-uniswap-liquidity) | `Metaverse-Rang-UNISWAP` | JavaScript, Solidity | 3 | `AGPL-3.0` | `eng-blockchain`, `sec-redteam` |
+| [blockchain-abi](https://github.com/WORLD-OF-METARANG/blockchain-abi) | `Metaverse-Rang-BlockChain-ABI` | نامشخص | 3 | `MIT` | `eng-blockchain`, `eng-frontend` |
+| [dao-governance](https://github.com/WORLD-OF-METARANG/dao-governance) | `Metaverse-Rang-Public-Decision-DAO` | TypeScript (^5.7.2), Cloudflare Workers (^3.109.0), Cloudflare Workers | 3 | `MIT` | `eng-blockchain`, `eng-backend` |
+
+## تسک‌های ثبت‌شده در صف این شاخه
+
+| شناسه تسک | اپیک | مخزن مقصد | سطح | امتیاز پایه | نسخه تمپلیت | وضعیت |
+| :--- | :---: | :--- | :---: | :---: | :---: | :---: |
+| `EP-01-ESCROW` | `EP-01` | `contracts-sovereign-assets` | `L4-architect` | **1900** | `v2.1.0` | `blocked` |
+
+## برترین مجریان تأییدشده این شاخه
+
+> پس از مرج اولین Pull Request تأییدشده توسط Gemini Spec Gate، امتیاز مجریان به‌صورت خودکار اینجا ثبت می‌شود.
+

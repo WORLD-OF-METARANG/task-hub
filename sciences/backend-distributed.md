@@ -1,0 +1,28 @@
+# سیستم‌های توزیع‌شده، میکروسرویس و مهندسی بک‌اند
+**Distributed Systems, Microservices & Backend Engineering**
+
+**پشته فناوری مرجع:** `Go 1.26` · `gRPC` · `PHP 8.4` · `Laravel 13` · `Redis` · `Express` · `Docker` · `i18n V3`
+
+## مخازن رسمی این شاخه در WORLD-OF-METARANG
+
+| مخزن (نام جدید) | نام سابق (`iranpsc`) | پشته فناوری واقعی | موج | لایسنس هدف | تیم‌های مالک |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| [core-microservices](https://github.com/WORLD-OF-METARANG/core-microservices) | `Metaverse-Rang-Microservice` | Docker, Go (1.25.13), Go (1.26.0), gRPC, Redis | 1 | `AGPL-3.0` | `eng-backend` |
+| [sso-core](https://github.com/WORLD-OF-METARANG/sso-core) | `SSO-Paradise-Supply-Chain-Go` | Docker, Go (1.26.10), Redis | 2 | `AGPL-3.0` | `eng-backend`, `sec-redteam` |
+| [admin-panel](https://github.com/WORLD-OF-METARANG/admin-panel) | `Metaverse-Rang-Microservice-Admin-Panel` | PHP (^8.4), Laravel (^13.0), Laravel Sanctum (^4.3), Redis (^2.2), Docker | 2 | `AGPL-3.0` | `eng-backend`, `eng-frontend` |
+| [shop-3d-api](https://github.com/WORLD-OF-METARANG/shop-3d-api) | `3DMeta-Shop-Object-3D` | Docker, PHP (^8.3), Laravel (^13.0), Laravel Sanctum (^4.0), Redis (^2.2) | 2 | `AGPL-3.0` | `eng-backend` |
+| [faqhub-api](https://github.com/WORLD-OF-METARANG/faqhub-api) | `FaqHub-Backend` | Docker, PHP (^8.4), Laravel (^13.0), Laravel Sanctum (^4.3), Vite (^6.2.4) | 2 | `AGPL-3.0` | `eng-backend` |
+| [i18n-engine](https://github.com/WORLD-OF-METARANG/i18n-engine) | `Metaverse-Rang-language-translator` | نامشخص | 3 | `AGPL-3.0` | `eng-backend`, `media-content` |
+| [map-api](https://github.com/WORLD-OF-METARANG/map-api) | `Metaverse-Rang-MAP-backend` | Docker, Express (^4.18.2) | 3 | `AGPL-3.0` | `eng-backend`, `world-smart-city` |
+
+## تسک‌های ثبت‌شده در صف این شاخه
+
+| شناسه تسک | اپیک | مخزن مقصد | سطح | امتیاز پایه | نسخه تمپلیت | وضعیت |
+| :--- | :---: | :--- | :---: | :---: | :---: | :---: |
+| `EP-01-SPEC` | `EP-01` | `core-microservices` | `L3-advanced` | **775** | `v2.1.0` | `blocked` |
+| `EP-01-BE` | `EP-01` | `core-microservices` | `L3-advanced` | **875** | `v2.1.0` | `blocked` |
+
+## برترین مجریان تأییدشده این شاخه
+
+> پس از مرج اولین Pull Request تأییدشده توسط Gemini Spec Gate، امتیاز مجریان به‌صورت خودکار اینجا ثبت می‌شود.
+

@@ -1,0 +1,68 @@
+# AUTO-GENERATED FROM schema/template-schema.json (v2.1.0) — DO NOT EDIT MANUALLY
+name: "🎨 تسک طراحی UI/UX و دیزاین سیستم (ui-ux)"
+description: "ثبت استاندارد تسک‌های طراحی رابط کاربری وب، موبایل، WebGL و VR در WORLD-OF-METARANG/ui-ux"
+title: "[UI-TASK] عنوان تسک | رزومه بین الملل متن باز"
+labels:
+  - "domain:ui-ux"
+  - "target:ui-ux"
+  - "stage:backlog"
+  - "track:open-source"
+body:
+  - type: "markdown"
+    attributes:
+      value: "### استاندارد رسمی ثبت تسک WORLD-OF-METARANG (v2.1.0) — فیلدهای دارای برچسب Mandatory توسط Gemini AI Spec Hard Gate مسدودکننده مرج هستند و تسک‌های تأییدشده به‌صورت خودکار در رزومه بین‌المللی متن‌باز ثبت می‌شوند."
+  - type: "input"
+    id: "task_uid"
+    attributes:
+      label: "شناسه یکتای تسک (Task UID) [Mandatory]"
+      placeholder: "مثال: EP-01-UI"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "tier"
+    attributes:
+      label: "سطح علمی-اجرایی و وزن امتیاز [Mandatory]"
+      options:
+        - "L1-starter (100)"
+        - "L2-standard (250)"
+        - "L3-advanced (500)"
+        - "L4-architect (1000)"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "platforms"
+    attributes:
+      label: "پلتفرم‌های هدف [Mandatory]"
+      options:
+        - "Mobile Web"
+        - "Desktop Web"
+        - "Unity WebGL"
+        - "VR Quest 3"
+        - "All Platforms"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "mandatory_spec"
+    attributes:
+      label: "الزامات قطعی و حالات صفحه (Mandatory — Hard Gate)"
+      placeholder: "تمام حالات Empty، Loading، Error، Locked و Active که بدون آن PR رد می‌شود..."
+    validations:
+      required: true
+  - type: "textarea"
+    id: "optional_enhancements"
+    attributes:
+      label: "پیشنهادها و بهبودهای اختیاری (Optional — امتیاز تشویقی KPI)"
+      placeholder: "انیمیشن‌های میکرو، پیشنهاد توکن جدید یا ایده‌های تکمیلی..."
+    validations:
+      required: false
+  - type: "checkboxes"
+    id: "deliverables"
+    attributes:
+      label: "خروجی‌های الزامی تحویل [Mandatory]"
+      options:
+        - label: "طراحی در Figma با Auto-Layout و کامپوننت استاندارد"
+          required: true
+        - label: "پشتیبانی کامل RTL و LTR و حالت تاریک/روشن"
+          required: true
+        - label: "خروجی Design Tokens سازگار با TailwindCSS v4"
+          required: false

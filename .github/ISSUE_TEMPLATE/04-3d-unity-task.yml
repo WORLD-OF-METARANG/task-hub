@@ -1,0 +1,55 @@
+# AUTO-GENERATED FROM schema/template-schema.json (v2.1.0) — DO NOT EDIT MANUALLY
+name: "🌐 تسک دنیای سه‌بعدی، یونیتی ۶ و مدل‌سازی"
+description: "ثبت تسک برای کلاینت Unity 6، سرور بازی، مدل‌های سه‌بعدی و نقشه‌های جغرافیایی"
+title: "[3D-TASK] عنوان تسک | رزومه بین الملل متن باز"
+labels:
+  - "domain:unity"
+  - "stage:backlog"
+  - "track:open-source"
+body:
+  - type: "markdown"
+    attributes:
+      value: "### استاندارد رسمی ثبت تسک WORLD-OF-METARANG (v2.1.0) — فیلدهای دارای برچسب Mandatory توسط Gemini AI Spec Hard Gate مسدودکننده مرج هستند و تسک‌های تأییدشده به‌صورت خودکار در رزومه بین‌المللی متن‌باز ثبت می‌شوند."
+  - type: "input"
+    id: "task_uid"
+    attributes:
+      label: "شناسه یکتای تسک (Task UID) [Mandatory]"
+      placeholder: "مثال: MR-3D-0010"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "target_repo"
+    attributes:
+      label: "مخزن سه‌بعدی مقصد [Mandatory]"
+      options:
+        - "world-3d-client"
+        - "world-3d-server"
+        - "assets-3d-models"
+        - "geo-maps"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "tier"
+    attributes:
+      label: "سطح علمی-اجرایی [Mandatory]"
+      options:
+        - "L1-starter (100)"
+        - "L2-standard (250)"
+        - "L3-advanced (500)"
+        - "L4-architect (1000)"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "mandatory_spec"
+    attributes:
+      label: "مشخصات قطعی فنی (Unity 6000.2.6f2 / GLB / KTX2 / GeoJSON — Hard Gate) [Mandatory]"
+      placeholder: "بودجه پالیگان، محدودیت حجم WebGL/Quest 3 و استانداردهای بافت 4K/KTX2..."
+    validations:
+      required: true
+  - type: "textarea"
+    id: "optional_enhancements"
+    attributes:
+      label: "جزئیات پیشنهادی (Optional)"
+      placeholder: "بهینه‌سازی LOD اضافی یا شیدر پیشنهادی..."
+    validations:
+      required: false

@@ -1,0 +1,11 @@
+{
+  "current_version": "v2.1.0",
+  "history": [
+    {
+      "version": "v2.1.0",
+      "archived_at": "2026-12-07T00:00:00Z",
+      "archive_path": "schema/templates-archive/v2.1.0-baseline/template-schema.json",
+      "notes": "Initial WORLD-OF-METARANG short-slug unified schema with mandatory/optional field levels and parser_key conflict guard."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+name = "world-of-metarang-governance-worker"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+GITHUB_ORG = "WORLD-OF-METARANG"
+HUB_REPO = "task-hub"
+HUB_BRANCH = "main"
+
+# Cron Trigger: every 30 minutes heartbeat for scheduled tasks
+[triggers]
+crons = ["*/30 * * * *"]
+
+# Configure Secrets via `wrangler secret put`:
+# 1. GITHUB_APP_ID           -> Numeric App ID of WORLD-OF-METARANG Governance App
+# 2. GITHUB_INSTALLATION_ID  -> Numeric Installation ID on WORLD-OF-METARANG org
+# 3. GITHUB_PRIVATE_KEY_PEM  -> PKCS#8 PEM private key (convert with: openssl pkcs8 -topk8 -inform PEM -outform PEM -nocrypt -in app.pem -out app-pkcs8.pem)
+# 4. WORKER_API_KEY          -> Shared API Key with Google Sheets Apps Script
+# 5. GITHUB_WEBHOOK_SECRET   -> Webhook HMAC-SHA256 secret configured in GitHub App
+# 6. BALE_BOT_TOKEN          -> Optional Bale bot token
+# 7. BALE_CHAT_ID            -> Optional Bale workgroup chat ID

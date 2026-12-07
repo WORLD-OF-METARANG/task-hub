@@ -1,0 +1,85 @@
+{
+  "schema_version": "2.1.0",
+  "organization": "WORLD-OF-METARANG",
+  "updated_at": "2026-12-07T10:00:00Z",
+  "tasks": [
+    {
+      "task_uid": "EP-01-UI",
+      "epic_uid": "EP-01",
+      "target_repo": "ui-ux",
+      "science_branch": "ui-ux-design-systems",
+      "tier": "L2-standard",
+      "base_score": 350,
+      "template_version": "v2.1.0",
+      "stage": "scheduled",
+      "depends_on": []
+    },
+    {
+      "task_uid": "EP-01-SPEC",
+      "epic_uid": "EP-01",
+      "target_repo": "core-microservices",
+      "science_branch": "backend-distributed",
+      "tier": "L3-advanced",
+      "base_score": 775,
+      "template_version": "v2.1.0",
+      "stage": "blocked",
+      "depends_on": [
+        "EP-01-UI"
+      ]
+    },
+    {
+      "task_uid": "EP-01-BE",
+      "epic_uid": "EP-01",
+      "target_repo": "core-microservices",
+      "science_branch": "backend-distributed",
+      "tier": "L3-advanced",
+      "base_score": 875,
+      "template_version": "v2.1.0",
+      "stage": "blocked",
+      "depends_on": [
+        "EP-01-SPEC"
+      ]
+    },
+    {
+      "task_uid": "EP-01-ESCROW",
+      "epic_uid": "EP-01",
+      "target_repo": "contracts-sovereign-assets",
+      "science_branch": "blockchain-cryptography",
+      "tier": "L4-architect",
+      "base_score": 1900,
+      "template_version": "v2.1.0",
+      "stage": "blocked",
+      "depends_on": [
+        "EP-01-SPEC"
+      ]
+    },
+    {
+      "task_uid": "EP-01-FE",
+      "epic_uid": "EP-01",
+      "target_repo": "app-reactjs",
+      "science_branch": "frontend-engineering",
+      "tier": "L3-advanced",
+      "base_score": 800,
+      "template_version": "v2.1.0",
+      "stage": "blocked",
+      "depends_on": [
+        "EP-01-SPEC"
+      ]
+    },
+    {
+      "task_uid": "EP-01-INT",
+      "epic_uid": "EP-01",
+      "target_repo": "security-gate",
+      "science_branch": "devops-cybersecurity",
+      "tier": "L3-advanced",
+      "base_score": 850,
+      "template_version": "v2.1.0",
+      "stage": "blocked",
+      "depends_on": [
+        "EP-01-BE",
+        "EP-01-ESCROW",
+        "EP-01-FE"
+      ]
+    }
+  ]
+}
