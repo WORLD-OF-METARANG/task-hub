@@ -4,7 +4,7 @@ set -euo pipefail
 # Syncs all 31 standard labels onto WORLD-OF-METARANG/task-hub (or any target repo)
 REPO="${1:-WORLD-OF-METARANG/task-hub}"
 
-python3 -c '
+python -c '
 import json, os, sys, requests
 repo = sys.argv[1]
 token = os.environ.get("GITHUB_TOKEN", "").strip()
