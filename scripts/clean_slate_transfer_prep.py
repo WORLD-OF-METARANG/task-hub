@@ -22,6 +22,8 @@ import json
 import os
 import sys
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
 if not TOKEN:
@@ -33,6 +35,18 @@ HEADERS = {
     "Authorization": f"Bearer {TOKEN}",
     "X-GitHub-Api-Version": "2022-11-28",
 }
+
+SESSION = requests.Session()
+SESSION.headers.update(HEADERS)
+_retry = Retry(
+    total=5,
+    connect=5,
+    read=5,
+    backoff_factor=1.5,
+    status_forcelist=[429, 500, 502, 503, 504],
+    allowed_methods=None,
+)
+SESSION.mount("https://", HTTPAdapter(max_retries=_retry))
 
 CORE_CALLER_YML = """# ==============================================================================
 # WORLD-OF-METARANG — Unified Zero-Touch Repository Caller (v2.1.0)
@@ -85,7 +99,7 @@ def process_repo(repo_cfg, labels_cfg, apply=False):
     name = repo_cfg["name"]
     base = f"https://api.github.com/repos/{org}/{name}"
 
-    r = requests.get(base, headers=HEADERS, timeout=30)
+    r = SESSION.get(base, headers=HEADERS, timeout=30)
     if r.status_code != 200:
         print(f"[SKIP] {org}/{name} not yet transferred (HTTP {r.status_code})")
         return
@@ -95,26 +109,39 @@ def process_repo(repo_cfg, labels_cfg, apply=False):
     print(f"\n================ {org}/{name} (Wave {repo_cfg['wave']}, default={default_branch}) ================")
 
     # 1. Create immutable archival tag `archive/pre-migration-v0` (never touches Releases)
-    ref_r = requests.get(f"{base}/git/ref/heads/{default_branch}", headers=HEADERS, timeout=30)
+    ref_r = SESSION.get(f"{base}/git/ref/heads/{default_branch}", headers=HEADERS, timeout=30)
     if ref_r.status_code == 200:
         sha = ref_r.json()["object"]["sha"]
         print(f"  [1] Archival tag archive/pre-migration-v0 -> {sha[:10]}")
         if apply:
-            requests.post(f"{base}/git/refs", headers=HEADERS, json={"ref": "refs/tags/archive/pre-migration-v0", "sha": sha}, timeout=30)
+            SESSION.post(f"{base}/git/refs", headers=HEADERS, json={"ref": "refs/tags/archive/pre-migration-v0", "sha": sha}, timeout=30)
 
     # 2. Rename `dev` -> `staging` if Dokploy-connected
     if repo_cfg.get("has_staging_branch"):
-        dev_r = requests.get(f"{base}/branches/dev", headers=HEADERS, timeout=30)
-        stg_r = requests.get(f"{base}/branches/staging", headers=HEADERS, timeout=30)
+        dev_r = SESSION.get(f"{base}/branches/dev", headers=HEADERS, timeout=30)
+        stg_r = SESSION.get(f"{base}/branches/staging", headers=HEADERS, timeout=30)
         if dev_r.status_code == 200 and stg_r.status_code == 404:
             print("  [2] Rename branch `dev` -> `staging`")
             if apply:
-                requests.post(f"{base}/branches/dev/rename", headers=HEADERS, json={"new_name": "staging"}, timeout=30)
+                SESSION.post(f"{base}/branches/dev/rename", headers=HEADERS, json={"new_name": "staging"}, timeout=30)
         else:
             print("  [2] Branch `staging` already aligned or no `dev` branch present")
 
+    # 2.5 Remove legacy repo-level rulesets & relax enforce_admins before mutating .github/
+    rs_r = SESSION.get(f"{base}/rulesets", headers=HEADERS, params={"includes_parents": "false"}, timeout=30)
+    legacy_rulesets = rs_r.json() if rs_r.status_code == 200 and isinstance(rs_r.json(), list) else []
+    if legacy_rulesets:
+        print(f"  [2.5] Remove {len(legacy_rulesets)} legacy repo ruleset(s) & relax enforce_admins")
+        if apply:
+            for rs in legacy_rulesets:
+                dr = SESSION.delete(f"{base}/rulesets/{rs['id']}", headers=HEADERS, timeout=30)
+                if dr.status_code not in (200, 204, 404):
+                    print(f"        [WARN] Failed to delete ruleset {rs['id']} ({rs.get('name')}): HTTP {dr.status_code}")
+    if apply:
+        SESSION.delete(f"{base}/branches/{default_branch}/protection/enforce_admins", headers=HEADERS, timeout=30)
+
     # 3. Clean legacy `.github/workflows/*` & `.github/ISSUE_TEMPLATE/*` and inject `metarang-core.yml`
-    tree_r = requests.get(f"{base}/git/trees/{default_branch}", headers=HEADERS, params={"recursive": "1"}, timeout=30)
+    tree_r = SESSION.get(f"{base}/git/trees/{default_branch}", headers=HEADERS, params={"recursive": "1"}, timeout=30)
     legacy_files = []
     if tree_r.status_code == 200:
         for item in tree_r.json().get("tree", []):
@@ -127,13 +154,15 @@ def process_repo(repo_cfg, labels_cfg, apply=False):
     print(f"  [3] Clean {len(legacy_files)} legacy .github/ files & inject unified metarang-core.yml")
     if apply:
         for p, fsha in legacy_files:
-            requests.delete(
+            dr = SESSION.delete(
                 f"{base}/contents/{p}",
                 headers=HEADERS,
                 json={"message": f"chore(migration): remove legacy {p} (archived at archive/pre-migration-v0)", "sha": fsha, "branch": default_branch},
                 timeout=30,
             )
-        existing_core = requests.get(f"{base}/contents/.github/workflows/metarang-core.yml", headers=HEADERS, params={"ref": default_branch}, timeout=30)
+            if dr.status_code not in (200, 204):
+                print(f"      [WARN] Delete {p} -> HTTP {dr.status_code}: {dr.text[:160]}")
+        existing_core = SESSION.get(f"{base}/contents/.github/workflows/metarang-core.yml", headers=HEADERS, params={"ref": default_branch}, timeout=30)
         put_body = {
             "message": "ci(governance): install WORLD-OF-METARANG unified zero-touch caller v2.1.0",
             "content": base64.b64encode(CORE_CALLER_YML.encode("utf-8")).decode("ascii"),
@@ -141,17 +170,19 @@ def process_repo(repo_cfg, labels_cfg, apply=False):
         }
         if existing_core.status_code == 200:
             put_body["sha"] = existing_core.json()["sha"]
-        requests.put(f"{base}/contents/.github/workflows/metarang-core.yml", headers=HEADERS, json=put_body, timeout=30)
+        pr = SESSION.put(f"{base}/contents/.github/workflows/metarang-core.yml", headers=HEADERS, json=put_body, timeout=30)
+        if pr.status_code not in (200, 201):
+            print(f"      [ERR] Inject metarang-core.yml -> HTTP {pr.status_code}: {pr.text[:200]}")
 
     # 4. Sync standard labels & archive legacy open issues (only those without METARANG-HUB-META)
     print(f"  [4] Sync {len(labels_cfg)} standard labels & archive legacy open issues")
     if apply:
         for lbl in labels_cfg:
-            lr = requests.post(f"{base}/labels", headers=HEADERS, json=lbl, timeout=30)
+            lr = SESSION.post(f"{base}/labels", headers=HEADERS, json=lbl, timeout=30)
             if lr.status_code == 422:
-                requests.patch(f"{base}/labels/{lbl['name']}", headers=HEADERS, json=lbl, timeout=30)
+                SESSION.patch(f"{base}/labels/{lbl['name']}", headers=HEADERS, json=lbl, timeout=30)
 
-    issues_r = requests.get(f"{base}/issues", headers=HEADERS, params={"state": "open", "per_page": 100}, timeout=30)
+    issues_r = SESSION.get(f"{base}/issues", headers=HEADERS, params={"state": "open", "per_page": 100}, timeout=30)
     legacy_issues = []
     if issues_r.status_code == 200:
         for iss in issues_r.json():
@@ -163,19 +194,19 @@ def process_repo(repo_cfg, labels_cfg, apply=False):
     print(f"      -> Legacy open issues to archive: {len(legacy_issues)}")
     if apply:
         for num in legacy_issues:
-            requests.post(f"{base}/issues/{num}/labels", headers=HEADERS, json={"labels": ["legacy:archived"]}, timeout=30)
-            requests.post(
+            SESSION.post(f"{base}/issues/{num}/labels", headers=HEADERS, json={"labels": ["legacy:archived"]}, timeout=30)
+            SESSION.post(
                 f"{base}/issues/{num}/comments",
                 headers=HEADERS,
                 json={"body": "📦 این ایشو متعلق به دوره پیش از مهاجرت به ساختار یکپارچه `WORLD-OF-METARANG` بوده و جهت حفظ سابقه با برچسب `legacy:archived` بایگانی شد."},
                 timeout=30,
             )
-            requests.patch(f"{base}/issues/{num}", headers=HEADERS, json={"state": "closed", "state_reason": "not_planned"}, timeout=30)
+            SESSION.patch(f"{base}/issues/{num}", headers=HEADERS, json={"state": "closed", "state_reason": "not_planned"}, timeout=30)
 
     # 5. Repository merge settings (Squash + Auto-Merge + Delete Branch)
     print("  [5] Enforce Squash Merge, Allow Auto-Merge & Delete Branch on Merge")
     if apply:
-        requests.patch(
+        SESSION.patch(
             base,
             headers=HEADERS,
             json={
@@ -192,7 +223,7 @@ def process_repo(repo_cfg, labels_cfg, apply=False):
     # 6. Branch Protection on `main` (1 approval + 3 Hard Gates)
     print("  [6] Lock `main` branch protection (1 approving review + 3 Hard Gates)")
     if apply:
-        requests.put(
+        SESSION.put(
             f"{base}/branches/{default_branch}/protection",
             headers=HEADERS,
             json={
@@ -215,7 +246,7 @@ def process_repo(repo_cfg, labels_cfg, apply=False):
     for team_slug in repo_cfg.get("owning_teams", []):
         print(f"  [7] Assign owning team `{team_slug}` (maintain)")
         if apply:
-            requests.put(
+            SESSION.put(
                 f"https://api.github.com/orgs/{org}/teams/{team_slug}/repos/{org}/{name}",
                 headers=HEADERS,
                 json={"permission": "maintain"},
