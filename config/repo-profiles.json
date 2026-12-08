@@ -1,0 +1,17 @@
+{
+  "version": "2.1.0",
+  "domains": {
+    "3d-models": {
+      "repos": [
+        "assets-3d-models"
+      ],
+      "source": "templates/domains/3d-models"
+    },
+    "ui-ux": {
+      "repos": [
+        "ui-ux"
+      ],
+      "source": "templates/domains/ui-ux"
+    }
+  }
+}
