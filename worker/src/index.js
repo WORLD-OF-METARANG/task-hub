@@ -1,3 +1,4 @@
+import { handleExternalMediaPublish, handleMediaWebhookEvent, runMediaCronTick } from "./media-discussions.js";
 /**
  * WORLD-OF-METARANG Governance & Task Hub Worker (v2.1.0)
  *
@@ -681,8 +682,21 @@ async function handleGithubWebhook(request, env) {
     return jsonResp({ status: "completion_recorded", task_uid: taskUid, final_score: finalScore, q_exec: qExec });
   }
 
+  const mediaRes = await handleMediaWebhookEvent(event, payload, env, MEDIA_HELPERS);
+  if (mediaRes?.activityType) {
+    return jsonResp({ status: "media_activity_recorded", ...mediaRes });
+  }
   return jsonResp({ status: "ignored", event, action: payload.action });
 }
+
+
+const MEDIA_HELPERS = {
+  ghGraphQL,
+  getRepoFile,
+  putRepoFile,
+  verifyApiKey,
+  jsonResp,
+};
 
 export default {
   async fetch(request, env) {
@@ -706,6 +720,14 @@ export default {
       if (request.method === "POST" && url.pathname === "/api/dispatch-task") {
         return await handleDispatchTask(request, env);
       }
+      if (request.method === "POST" && url.pathname === "/api/media/publish") {
+        return await handleExternalMediaPublish(request, env, MEDIA_HELPERS);
+      }
+      if (request.method === "POST" && url.pathname === "/api/media/sync-now") {
+        if (!verifyApiKey(request, env)) return jsonResp({ error: "Unauthorized" }, 401);
+        const res = await runMediaCronTick(env, MEDIA_HELPERS);
+        return jsonResp(res);
+      }
       if (request.method === "POST" && url.pathname === "/api/github-webhook") {
         return await handleGithubWebhook(request, env);
       }
@@ -716,5 +738,11 @@ export default {
   },
   async scheduled(_event, env) {
     console.log("WORLD-OF-METARANG Governance Cron tick:", new Date().toISOString(), env.GITHUB_ORG);
+    try {
+      const res = await runMediaCronTick(env, MEDIA_HELPERS);
+      console.log("Media Cron completed:", JSON.stringify(res));
+    } catch (err) {
+      console.error("Media Cron error:", err.message);
+    }
   },
 };
