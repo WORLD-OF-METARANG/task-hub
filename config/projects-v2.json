@@ -1,0 +1,713 @@
+{
+  "org": "WORLD-OF-METARANG",
+  "projects": {
+    "master": {
+      "id": "PVT_kwDOFUHMSs4BvFoZ",
+      "number": 1,
+      "title": "WORLD OF METARANG — Live Roadmap & Operations (Master)",
+      "url": "https://github.com/orgs/WORLD-OF-METARANG/projects/1",
+      "fields": {
+        "Title": {
+          "id": "PVTF_lADOFUHMSs4BvFoZzhtHLI0"
+        },
+        "Assignees": {
+          "id": "PVTF_lADOFUHMSs4BvFoZzhtHLI4"
+        },
+        "Status": {
+          "id": "PVTSSF_lADOFUHMSs4BvFoZzhtHLJA",
+          "options": {
+            "Backlog": "acb224f8",
+            "Planned": "37fd89f0",
+            "In Progress": "22672b82",
+            "In Review / QA": "abce49cb",
+            "Ready for Release": "f1a86eb3",
+            "Done / Deployed": "800cc6b9"
+          }
+        },
+        "Labels": {
+          "id": "PVTF_lADOFUHMSs4BvFoZzhtHLJI"
+        },
+        "Linked pull requests": {
+          "id": "PVTF_lADOFUHMSs4BvFoZzhtHLJM"
+        },
+        "Milestone": {
+          "id": "PVTF_lADOFUHMSs4BvFoZzhtHLJU"
+        },
+        "Repository": {
+          "id": "PVTF_lADOFUHMSs4BvFoZzhtHLJc"
+        },
+        "Reviewers": {
+          "id": "PVTF_lADOFUHMSs4BvFoZzhtHLJs"
+        },
+        "Parent issue": {
+          "id": "PVTF_lADOFUHMSs4BvFoZzhtHLJ0"
+        },
+        "Sub-issues progress": {
+          "id": "PVTF_lADOFUHMSs4BvFoZzhtHLJ8"
+        },
+        "Created": {
+          "id": "PVTF_lADOFUHMSs4BvFoZzhtHLKE"
+        },
+        "Updated": {
+          "id": "PVTF_lADOFUHMSs4BvFoZzhtHLKM"
+        },
+        "Closed": {
+          "id": "PVTF_lADOFUHMSs4BvFoZzhtHLKQ"
+        },
+        "Domain": {
+          "id": "PVTSSF_lADOFUHMSs4BvFoZzhtHLLc",
+          "options": {
+            "Web3 & Blockchain": "6c11bc34",
+            "3D & Unity": "e6514232",
+            "AI & Agents": "538717a4",
+            "Backend & Infra": "fa23c428",
+            "Frontend & UX": "037f4f8e",
+            "GIS & Maps": "7f53c5bb",
+            "Governance & Media": "0a019981"
+          }
+        },
+        "Priority": {
+          "id": "PVTSSF_lADOFUHMSs4BvFoZzhtHLLg",
+          "options": {
+            "Critical": "af7c043d",
+            "High": "4f0e99f5",
+            "Medium": "df007791",
+            "Low": "664eb8ac"
+          }
+        },
+        "Deliverable Type": {
+          "id": "PVTSSF_lADOFUHMSs4BvFoZzhtHLMc",
+          "options": {
+            "Feature": "bb13116f",
+            "Bugfix": "f5589183",
+            "Algorithm": "aebd8da2",
+            "Research": "972352d2",
+            "Security Audit": "b8946793",
+            "Infrastructure": "022ee846"
+          }
+        },
+        "Digital Twin Readiness": {
+          "id": "PVTSSF_lADOFUHMSs4BvFoZzhtHLMg",
+          "options": {
+            "L1: Spatial Data & GIS": "511fa335",
+            "L2: 3D Architectural Twin": "2f3457ed",
+            "L3: Real-Time Simulation": "38312a4e",
+            "L4: Predictive Urban AI": "4f129a1a",
+            "L5: Smart City & Gov API": "078dd246",
+            "N/A": "a7cc2d85"
+          }
+        },
+        "Urban Predictive Indicator": {
+          "id": "PVTSSF_lADOFUHMSs4BvFoZzhtHLMk",
+          "options": {
+            "Disaster & Damage Prediction": "819f4eb4",
+            "Traffic & Mobility Forecast": "638d432d",
+            "Population & Urban Growth": "1d1906a4",
+            "Public Services Gap": "d7603265",
+            "Utilities & Energy Load": "c928e6a5",
+            "Environmental & Climate Risk": "b88e40b9"
+          }
+        },
+        "Credit Weight (XP)": {
+          "id": "PVTF_lADOFUHMSs4BvFoZzhtHLMo"
+        },
+        "Start Date": {
+          "id": "PVTF_lADOFUHMSs4BvFoZzhtHLNE"
+        },
+        "Target Date": {
+          "id": "PVTF_lADOFUHMSs4BvFoZzhtHLO0"
+        }
+      }
+    },
+    "web3": {
+      "id": "PVT_kwDOFUHMSs4BvFpH",
+      "number": 2,
+      "title": "Web3, Blockchain & Tokenomics",
+      "url": "https://github.com/orgs/WORLD-OF-METARANG/projects/2",
+      "fields": {
+        "Title": {
+          "id": "PVTF_lADOFUHMSs4BvFpHzhtHLzo"
+        },
+        "Assignees": {
+          "id": "PVTF_lADOFUHMSs4BvFpHzhtHLzs"
+        },
+        "Status": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpHzhtHLzw",
+          "options": {
+            "Backlog": "0675f5aa",
+            "Planned": "7539a18c",
+            "In Progress": "a79c8996",
+            "In Review / QA": "6bde6bfe",
+            "Ready for Release": "79616415",
+            "Done / Deployed": "ee791004"
+          }
+        },
+        "Labels": {
+          "id": "PVTF_lADOFUHMSs4BvFpHzhtHLz0"
+        },
+        "Linked pull requests": {
+          "id": "PVTF_lADOFUHMSs4BvFpHzhtHLz4"
+        },
+        "Milestone": {
+          "id": "PVTF_lADOFUHMSs4BvFpHzhtHLz8"
+        },
+        "Repository": {
+          "id": "PVTF_lADOFUHMSs4BvFpHzhtHL0A"
+        },
+        "Reviewers": {
+          "id": "PVTF_lADOFUHMSs4BvFpHzhtHL0I"
+        },
+        "Parent issue": {
+          "id": "PVTF_lADOFUHMSs4BvFpHzhtHL0M"
+        },
+        "Sub-issues progress": {
+          "id": "PVTF_lADOFUHMSs4BvFpHzhtHL0Q"
+        },
+        "Created": {
+          "id": "PVTF_lADOFUHMSs4BvFpHzhtHL0U"
+        },
+        "Updated": {
+          "id": "PVTF_lADOFUHMSs4BvFpHzhtHL0Y"
+        },
+        "Closed": {
+          "id": "PVTF_lADOFUHMSs4BvFpHzhtHL0c"
+        },
+        "Domain": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpHzhtHL08",
+          "options": {
+            "Web3 & Blockchain": "63e218eb",
+            "3D & Unity": "1826a3e7",
+            "AI & Agents": "fde062dc",
+            "Backend & Infra": "439cfffc",
+            "Frontend & UX": "497cebc2",
+            "GIS & Maps": "f61c05bc",
+            "Governance & Media": "130ba698"
+          }
+        },
+        "Priority": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpHzhtHL1A",
+          "options": {
+            "Critical": "478b6275",
+            "High": "9a95a53b",
+            "Medium": "858f0924",
+            "Low": "201c7e16"
+          }
+        },
+        "Deliverable Type": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpHzhtHL1E",
+          "options": {
+            "Feature": "c3140688",
+            "Bugfix": "32ac4a02",
+            "Algorithm": "b25e0de8",
+            "Research": "8041697d",
+            "Security Audit": "4b50e1e9",
+            "Infrastructure": "ce73bc9f"
+          }
+        },
+        "Digital Twin Readiness": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpHzhtHL1I",
+          "options": {
+            "L1: Spatial Data & GIS": "d640df1d",
+            "L2: 3D Architectural Twin": "313c58c8",
+            "L3: Real-Time Simulation": "70c1ed06",
+            "L4: Predictive Urban AI": "a96ebeb6",
+            "L5: Smart City & Gov API": "ac28130b",
+            "N/A": "2db1d660"
+          }
+        },
+        "Urban Predictive Indicator": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpHzhtHL1M",
+          "options": {
+            "Disaster & Damage Prediction": "95e4e8ed",
+            "Traffic & Mobility Forecast": "1803bfdd",
+            "Population & Urban Growth": "704f0664",
+            "Public Services Gap": "8b801910",
+            "Utilities & Energy Load": "cfb9fb05",
+            "Environmental & Climate Risk": "4a45e7ec"
+          }
+        },
+        "Credit Weight (XP)": {
+          "id": "PVTF_lADOFUHMSs4BvFpHzhtHL1Q"
+        },
+        "Start Date": {
+          "id": "PVTF_lADOFUHMSs4BvFpHzhtHL1U"
+        },
+        "Target Date": {
+          "id": "PVTF_lADOFUHMSs4BvFpHzhtHL3I"
+        }
+      }
+    },
+    "3d_ariana": {
+      "id": "PVT_kwDOFUHMSs4BvFpO",
+      "number": 3,
+      "title": "3D World, Ariana & Digital Twins",
+      "url": "https://github.com/orgs/WORLD-OF-METARANG/projects/3",
+      "fields": {
+        "Title": {
+          "id": "PVTF_lADOFUHMSs4BvFpOzhtHL6s"
+        },
+        "Assignees": {
+          "id": "PVTF_lADOFUHMSs4BvFpOzhtHL6w"
+        },
+        "Status": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpOzhtHL60",
+          "options": {
+            "Backlog": "0a5781e6",
+            "Planned": "2acd607e",
+            "In Progress": "66965fe5",
+            "In Review / QA": "a370cadd",
+            "Ready for Release": "f7cad623",
+            "Done / Deployed": "25dc6eaf"
+          }
+        },
+        "Labels": {
+          "id": "PVTF_lADOFUHMSs4BvFpOzhtHL64"
+        },
+        "Linked pull requests": {
+          "id": "PVTF_lADOFUHMSs4BvFpOzhtHL68"
+        },
+        "Milestone": {
+          "id": "PVTF_lADOFUHMSs4BvFpOzhtHL7A"
+        },
+        "Repository": {
+          "id": "PVTF_lADOFUHMSs4BvFpOzhtHL7E"
+        },
+        "Reviewers": {
+          "id": "PVTF_lADOFUHMSs4BvFpOzhtHL7M"
+        },
+        "Parent issue": {
+          "id": "PVTF_lADOFUHMSs4BvFpOzhtHL7Q"
+        },
+        "Sub-issues progress": {
+          "id": "PVTF_lADOFUHMSs4BvFpOzhtHL7U"
+        },
+        "Created": {
+          "id": "PVTF_lADOFUHMSs4BvFpOzhtHL7Y"
+        },
+        "Updated": {
+          "id": "PVTF_lADOFUHMSs4BvFpOzhtHL7c"
+        },
+        "Closed": {
+          "id": "PVTF_lADOFUHMSs4BvFpOzhtHL7g"
+        },
+        "Domain": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpOzhtHL94",
+          "options": {
+            "Web3 & Blockchain": "3992d098",
+            "3D & Unity": "4159ab19",
+            "AI & Agents": "0d0623ad",
+            "Backend & Infra": "6b25540a",
+            "Frontend & UX": "f6a9c66e",
+            "GIS & Maps": "8a1b7159",
+            "Governance & Media": "135fcabc"
+          }
+        },
+        "Priority": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpOzhtHL-Q",
+          "options": {
+            "Critical": "421549e6",
+            "High": "9865549c",
+            "Medium": "21cc7bc1",
+            "Low": "0ecb9ebb"
+          }
+        },
+        "Deliverable Type": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpOzhtHL-U",
+          "options": {
+            "Feature": "fc6be6e0",
+            "Bugfix": "b6ff96f2",
+            "Algorithm": "a5c08549",
+            "Research": "2291d4da",
+            "Security Audit": "6edd5aaa",
+            "Infrastructure": "8f340097"
+          }
+        },
+        "Digital Twin Readiness": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpOzhtHL-Y",
+          "options": {
+            "L1: Spatial Data & GIS": "749b692e",
+            "L2: 3D Architectural Twin": "7144927a",
+            "L3: Real-Time Simulation": "4b40b074",
+            "L4: Predictive Urban AI": "c8becfd2",
+            "L5: Smart City & Gov API": "b45ee67d",
+            "N/A": "423412d1"
+          }
+        },
+        "Urban Predictive Indicator": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpOzhtHL_E",
+          "options": {
+            "Disaster & Damage Prediction": "8d4f4780",
+            "Traffic & Mobility Forecast": "917edf42",
+            "Population & Urban Growth": "300f8936",
+            "Public Services Gap": "5bc949a8",
+            "Utilities & Energy Load": "f339e4af",
+            "Environmental & Climate Risk": "5d49b7cc"
+          }
+        },
+        "Credit Weight (XP)": {
+          "id": "PVTF_lADOFUHMSs4BvFpOzhtHMAQ"
+        },
+        "Start Date": {
+          "id": "PVTF_lADOFUHMSs4BvFpOzhtHMAU"
+        },
+        "Target Date": {
+          "id": "PVTF_lADOFUHMSs4BvFpOzhtHMAY"
+        }
+      }
+    },
+    "ai_algo": {
+      "id": "PVT_kwDOFUHMSs4BvFpY",
+      "number": 4,
+      "title": "AI, Agents & Algorithms",
+      "url": "https://github.com/orgs/WORLD-OF-METARANG/projects/4",
+      "fields": {
+        "Title": {
+          "id": "PVTF_lADOFUHMSs4BvFpYzhtHMEQ"
+        },
+        "Assignees": {
+          "id": "PVTF_lADOFUHMSs4BvFpYzhtHMEU"
+        },
+        "Status": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpYzhtHMEY",
+          "options": {
+            "Backlog": "82c13186",
+            "Planned": "30ac1752",
+            "In Progress": "588c938f",
+            "In Review / QA": "c823bce3",
+            "Ready for Release": "d21f5dc0",
+            "Done / Deployed": "07ccf710"
+          }
+        },
+        "Labels": {
+          "id": "PVTF_lADOFUHMSs4BvFpYzhtHMEc"
+        },
+        "Linked pull requests": {
+          "id": "PVTF_lADOFUHMSs4BvFpYzhtHMEg"
+        },
+        "Milestone": {
+          "id": "PVTF_lADOFUHMSs4BvFpYzhtHMEk"
+        },
+        "Repository": {
+          "id": "PVTF_lADOFUHMSs4BvFpYzhtHMEo"
+        },
+        "Reviewers": {
+          "id": "PVTF_lADOFUHMSs4BvFpYzhtHMEw"
+        },
+        "Parent issue": {
+          "id": "PVTF_lADOFUHMSs4BvFpYzhtHME0"
+        },
+        "Sub-issues progress": {
+          "id": "PVTF_lADOFUHMSs4BvFpYzhtHME4"
+        },
+        "Created": {
+          "id": "PVTF_lADOFUHMSs4BvFpYzhtHME8"
+        },
+        "Updated": {
+          "id": "PVTF_lADOFUHMSs4BvFpYzhtHMFA"
+        },
+        "Closed": {
+          "id": "PVTF_lADOFUHMSs4BvFpYzhtHMFE"
+        },
+        "Domain": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpYzhtHMFI",
+          "options": {
+            "Web3 & Blockchain": "968a1549",
+            "3D & Unity": "c97026aa",
+            "AI & Agents": "25566bca",
+            "Backend & Infra": "7ae9822e",
+            "Frontend & UX": "2eaae668",
+            "GIS & Maps": "2db7884f",
+            "Governance & Media": "01d04c37"
+          }
+        },
+        "Priority": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpYzhtHMGE",
+          "options": {
+            "Critical": "ef8a0592",
+            "High": "5205ec44",
+            "Medium": "9011eb47",
+            "Low": "10fd3584"
+          }
+        },
+        "Deliverable Type": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpYzhtHMGI",
+          "options": {
+            "Feature": "46c7f12f",
+            "Bugfix": "7cd6e5bc",
+            "Algorithm": "447d8658",
+            "Research": "0cda26a5",
+            "Security Audit": "bfc7beba",
+            "Infrastructure": "93fbb835"
+          }
+        },
+        "Digital Twin Readiness": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpYzhtHMGY",
+          "options": {
+            "L1: Spatial Data & GIS": "502fad43",
+            "L2: 3D Architectural Twin": "37e42edb",
+            "L3: Real-Time Simulation": "75dd70f6",
+            "L4: Predictive Urban AI": "d8504299",
+            "L5: Smart City & Gov API": "b91b980f",
+            "N/A": "3444817d"
+          }
+        },
+        "Urban Predictive Indicator": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpYzhtHMHI",
+          "options": {
+            "Disaster & Damage Prediction": "628d9744",
+            "Traffic & Mobility Forecast": "5bb392ff",
+            "Population & Urban Growth": "5039a0ed",
+            "Public Services Gap": "68decf4f",
+            "Utilities & Energy Load": "e091025e",
+            "Environmental & Climate Risk": "53a8bc6d"
+          }
+        },
+        "Credit Weight (XP)": {
+          "id": "PVTF_lADOFUHMSs4BvFpYzhtHMHk"
+        },
+        "Start Date": {
+          "id": "PVTF_lADOFUHMSs4BvFpYzhtHMHo"
+        },
+        "Target Date": {
+          "id": "PVTF_lADOFUHMSs4BvFpYzhtHMIk"
+        }
+      }
+    },
+    "core_gis": {
+      "id": "PVT_kwDOFUHMSs4BvFpk",
+      "number": 5,
+      "title": "Core Platform, GIS & Infrastructure",
+      "url": "https://github.com/orgs/WORLD-OF-METARANG/projects/5",
+      "fields": {
+        "Title": {
+          "id": "PVTF_lADOFUHMSs4BvFpkzhtHMPs"
+        },
+        "Assignees": {
+          "id": "PVTF_lADOFUHMSs4BvFpkzhtHMPw"
+        },
+        "Status": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpkzhtHMP0",
+          "options": {
+            "Backlog": "e599d101",
+            "Planned": "6e815ba3",
+            "In Progress": "08aa09ba",
+            "In Review / QA": "82104b23",
+            "Ready for Release": "14f2e9f5",
+            "Done / Deployed": "f3c5737f"
+          }
+        },
+        "Labels": {
+          "id": "PVTF_lADOFUHMSs4BvFpkzhtHMP4"
+        },
+        "Linked pull requests": {
+          "id": "PVTF_lADOFUHMSs4BvFpkzhtHMP8"
+        },
+        "Milestone": {
+          "id": "PVTF_lADOFUHMSs4BvFpkzhtHMQA"
+        },
+        "Repository": {
+          "id": "PVTF_lADOFUHMSs4BvFpkzhtHMQE"
+        },
+        "Reviewers": {
+          "id": "PVTF_lADOFUHMSs4BvFpkzhtHMQM"
+        },
+        "Parent issue": {
+          "id": "PVTF_lADOFUHMSs4BvFpkzhtHMQQ"
+        },
+        "Sub-issues progress": {
+          "id": "PVTF_lADOFUHMSs4BvFpkzhtHMQU"
+        },
+        "Created": {
+          "id": "PVTF_lADOFUHMSs4BvFpkzhtHMQY"
+        },
+        "Updated": {
+          "id": "PVTF_lADOFUHMSs4BvFpkzhtHMQc"
+        },
+        "Closed": {
+          "id": "PVTF_lADOFUHMSs4BvFpkzhtHMQg"
+        },
+        "Domain": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpkzhtHMSU",
+          "options": {
+            "Web3 & Blockchain": "e0bc4e89",
+            "3D & Unity": "8b65998c",
+            "AI & Agents": "40c0b048",
+            "Backend & Infra": "d8533a73",
+            "Frontend & UX": "fd31ea07",
+            "GIS & Maps": "b1406121",
+            "Governance & Media": "e233bb69"
+          }
+        },
+        "Priority": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpkzhtHMSY",
+          "options": {
+            "Critical": "fcc38ad0",
+            "High": "57034f44",
+            "Medium": "1baf75dc",
+            "Low": "f3935a00"
+          }
+        },
+        "Deliverable Type": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpkzhtHMSc",
+          "options": {
+            "Feature": "acce4f25",
+            "Bugfix": "e91e9ee7",
+            "Algorithm": "f4494991",
+            "Research": "3346294c",
+            "Security Audit": "1a9b46e4",
+            "Infrastructure": "0adebaba"
+          }
+        },
+        "Digital Twin Readiness": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpkzhtHMSg",
+          "options": {
+            "L1: Spatial Data & GIS": "aefa882e",
+            "L2: 3D Architectural Twin": "f315fd0e",
+            "L3: Real-Time Simulation": "cd5bdd93",
+            "L4: Predictive Urban AI": "bd7624be",
+            "L5: Smart City & Gov API": "45b84e15",
+            "N/A": "732ef38e"
+          }
+        },
+        "Urban Predictive Indicator": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpkzhtHMSo",
+          "options": {
+            "Disaster & Damage Prediction": "1eb7d22a",
+            "Traffic & Mobility Forecast": "d6e66b7f",
+            "Population & Urban Growth": "eea38eb3",
+            "Public Services Gap": "719264a3",
+            "Utilities & Energy Load": "60a192fd",
+            "Environmental & Climate Risk": "8b972d2b"
+          }
+        },
+        "Credit Weight (XP)": {
+          "id": "PVTF_lADOFUHMSs4BvFpkzhtHMTA"
+        },
+        "Start Date": {
+          "id": "PVTF_lADOFUHMSs4BvFpkzhtHMTE"
+        },
+        "Target Date": {
+          "id": "PVTF_lADOFUHMSs4BvFpkzhtHMTI"
+        }
+      }
+    },
+    "gov_media": {
+      "id": "PVT_kwDOFUHMSs4BvFps",
+      "number": 6,
+      "title": "Governance, Media & Phase 2 Operations",
+      "url": "https://github.com/orgs/WORLD-OF-METARANG/projects/6",
+      "fields": {
+        "Title": {
+          "id": "PVTF_lADOFUHMSs4BvFpszhtHMXk"
+        },
+        "Assignees": {
+          "id": "PVTF_lADOFUHMSs4BvFpszhtHMXo"
+        },
+        "Status": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpszhtHMXs",
+          "options": {
+            "Backlog": "ae027a13",
+            "Planned": "e56ec440",
+            "In Progress": "9d0e8ae9",
+            "In Review / QA": "e833157d",
+            "Ready for Release": "459edb52",
+            "Done / Deployed": "c42d5bd4"
+          }
+        },
+        "Labels": {
+          "id": "PVTF_lADOFUHMSs4BvFpszhtHMXw"
+        },
+        "Linked pull requests": {
+          "id": "PVTF_lADOFUHMSs4BvFpszhtHMX0"
+        },
+        "Milestone": {
+          "id": "PVTF_lADOFUHMSs4BvFpszhtHMX4"
+        },
+        "Repository": {
+          "id": "PVTF_lADOFUHMSs4BvFpszhtHMX8"
+        },
+        "Reviewers": {
+          "id": "PVTF_lADOFUHMSs4BvFpszhtHMYE"
+        },
+        "Parent issue": {
+          "id": "PVTF_lADOFUHMSs4BvFpszhtHMYI"
+        },
+        "Sub-issues progress": {
+          "id": "PVTF_lADOFUHMSs4BvFpszhtHMYM"
+        },
+        "Created": {
+          "id": "PVTF_lADOFUHMSs4BvFpszhtHMYQ"
+        },
+        "Updated": {
+          "id": "PVTF_lADOFUHMSs4BvFpszhtHMYU"
+        },
+        "Closed": {
+          "id": "PVTF_lADOFUHMSs4BvFpszhtHMYY"
+        },
+        "Domain": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpszhtHMZY",
+          "options": {
+            "Web3 & Blockchain": "c54a5e85",
+            "3D & Unity": "3d899ac0",
+            "AI & Agents": "bc979334",
+            "Backend & Infra": "86a4ba12",
+            "Frontend & UX": "8d3fe4af",
+            "GIS & Maps": "bf1b4069",
+            "Governance & Media": "71f01785"
+          }
+        },
+        "Priority": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpszhtHMZw",
+          "options": {
+            "Critical": "07193db0",
+            "High": "da84a210",
+            "Medium": "2cc8a487",
+            "Low": "aef37f5e"
+          }
+        },
+        "Deliverable Type": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpszhtHMag",
+          "options": {
+            "Feature": "af51b187",
+            "Bugfix": "a2128ad4",
+            "Algorithm": "26246966",
+            "Research": "0ba4b707",
+            "Security Audit": "0831659f",
+            "Infrastructure": "e91f95f3"
+          }
+        },
+        "Digital Twin Readiness": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpszhtHMaw",
+          "options": {
+            "L1: Spatial Data & GIS": "9d699d8f",
+            "L2: 3D Architectural Twin": "25050e5a",
+            "L3: Real-Time Simulation": "3a6e695d",
+            "L4: Predictive Urban AI": "403aa765",
+            "L5: Smart City & Gov API": "5c4f9c57",
+            "N/A": "e1ca1baf"
+          }
+        },
+        "Urban Predictive Indicator": {
+          "id": "PVTSSF_lADOFUHMSs4BvFpszhtHMa0",
+          "options": {
+            "Disaster & Damage Prediction": "11e76de4",
+            "Traffic & Mobility Forecast": "4570bf01",
+            "Population & Urban Growth": "4c040b34",
+            "Public Services Gap": "8323e149",
+            "Utilities & Energy Load": "3c7b63ec",
+            "Environmental & Climate Risk": "d4cee619"
+          }
+        },
+        "Credit Weight (XP)": {
+          "id": "PVTF_lADOFUHMSs4BvFpszhtHMa4"
+        },
+        "Start Date": {
+          "id": "PVTF_lADOFUHMSs4BvFpszhtHMa8"
+        },
+        "Target Date": {
+          "id": "PVTF_lADOFUHMSs4BvFpszhtHMbA"
+        }
+      }
+    }
+  }
+}

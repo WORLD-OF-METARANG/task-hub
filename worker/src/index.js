@@ -1,3 +1,4 @@
+import { handleProjectWebhookEvent } from "./projects-sync.js";
 import { handleExternalMediaPublish, handleMediaWebhookEvent, runMediaCronTick } from "./media-discussions.js";
 /**
  * WORLD-OF-METARANG Governance & Task Hub Worker (v2.1.0)
@@ -682,7 +683,11 @@ async function handleGithubWebhook(request, env) {
     return jsonResp({ status: "completion_recorded", task_uid: taskUid, final_score: finalScore, q_exec: qExec });
   }
 
+  const projectRes = await handleProjectWebhookEvent(event, payload, env, MEDIA_HELPERS);
   const mediaRes = await handleMediaWebhookEvent(event, payload, env, MEDIA_HELPERS);
+  if (projectRes?.synced_projects?.length) {
+    return jsonResp({ status: "project_synced", ...projectRes, media: mediaRes || null });
+  }
   if (mediaRes?.activityType) {
     return jsonResp({ status: "media_activity_recorded", ...mediaRes });
   }
