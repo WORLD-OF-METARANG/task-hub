@@ -19,7 +19,7 @@ import { handleExternalMediaPublish, handleMediaWebhookEvent, runMediaCronTick }
 const GH_API = "https://api.github.com";
 
 const ZERO_TOUCH_CALLER_YML = `# ==============================================================================
-# WORLD-OF-METARANG — Unified Zero-Touch Repository Caller (v2.1.0)
+# WORLD-OF-METARANG — Unified Zero-Touch Repository Caller (v2.3.0)
 # Auto-provisioned by WORLD-OF-METARANG Governance App
 # ==============================================================================
 name: MetaRang Unified Governance & CI
@@ -31,22 +31,33 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  security-events: write
+
 jobs:
   governance:
     if: github.event_name == 'pull_request'
-    uses: WORLD-OF-METARANG/.github/.github/workflows/reusable-pr-governance.yml@main
+    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-pr-governance.yml@v2
 
   auto-ci:
     if: github.event_name == 'pull_request'
-    uses: WORLD-OF-METARANG/.github/.github/workflows/reusable-auto-ci.yml@main
+    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-auto-ci.yml@v2
+
+  domain-pr-gates:
+    if: github.event_name == 'pull_request'
+    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-domain-pr-gates.yml@v2
 
   ai-spec-gate:
     if: github.event_name == 'pull_request'
     needs: [governance]
-    uses: WORLD-OF-METARANG/.github/.github/workflows/reusable-ai-spec-gate.yml@main
+    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-ai-spec-gate.yml@v2
     with:
       is_hub_tracked: \${{ needs.governance.outputs.is_hub_tracked }}
       linked_issue_number: \${{ needs.governance.outputs.linked_issue_number }}
+      linked_issue_repo: \${{ needs.governance.outputs.linked_issue_repo }}
       task_uid: \${{ needs.governance.outputs.task_uid }}
       citizen_id: \${{ needs.governance.outputs.citizen_id }}
     secrets:
@@ -54,11 +65,11 @@ jobs:
 
   semantic-release:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    uses: WORLD-OF-METARANG/.github/.github/workflows/reusable-semantic-release.yml@main
+    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-semantic-release.yml@v2
 `;
 
 const REQUIRED_CHECKS = [
-  "governance / Validate Conventional Title, Citizen-ID, DCO & Hub Metadata",
+  "governance / governance-gate",
   "auto-ci / ci-summary-gate",
   "ai-spec-gate / gemini-spec-hard-gate",
 ];
@@ -219,13 +230,65 @@ async function putRepoFile(env, repo, path, textContent, message, branch = "main
   });
 }
 
-async function notifyBale(env, text) {
+async function notifyBale(env, text, repoName = "task-hub", meta = {}) {
+  if (env.BALE_ROUTER) {
+    try {
+      await env.BALE_ROUTER.notifyRepo(repoName || env.HUB_REPO || "task-hub", text, meta);
+      return;
+    } catch (err) {
+      console.error("BALE_ROUTER RPC error:", err?.message || err);
+    }
+  }
   if (!env.BALE_BOT_TOKEN || !env.BALE_CHAT_ID) return;
   await fetch(`https://tapi.bale.ai/bot${env.BALE_BOT_TOKEN}/sendMessage`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ chat_id: env.BALE_CHAT_ID, text }),
   }).catch(() => {});
+}
+
+// --- Auto-Sync Centralized PR Templates from ci-actions/templates/pr/ ---
+async function syncPrTemplatesFromCiActions(env) {
+  const ciRepo = "ci-actions";
+  const manifestFile = await getRepoFile(env, ciRepo, "templates/pr/manifest.json", "main");
+  const manifest = JSON.parse(manifestFile.text);
+  const headerMd = (await getRepoFile(env, ciRepo, manifest.legal_header, "main")).text.trim();
+  const footerMd = (await getRepoFile(env, ciRepo, manifest.legal_footer, "main")).text.trim();
+
+  const updated = [];
+  const unchanged = [];
+  for (const [targetRepo, cfg] of Object.entries(manifest.domain_overrides || {})) {
+    const domainMd = (await getRepoFile(env, ciRepo, cfg.source, "main")).text.trim();
+    const targetPath = cfg.target_path || ".github/PULL_REQUEST_TEMPLATE.md";
+    const composed =
+      `<!-- AUTO-SYNCED FROM WORLD-OF-METARANG/ci-actions/${cfg.source} — DO NOT EDIT MANUALLY -->\n\n` +
+      `${headerMd}\n\n${domainMd}\n\n${footerMd}\n`;
+
+    let existingSha = undefined;
+    let existingText = "";
+    try {
+      const existing = await getRepoFile(env, targetRepo, targetPath, "main");
+      existingSha = existing.sha;
+      existingText = existing.text;
+    } catch {}
+
+    if (existingText.replace(/\r\n/g, "\n").trim() === composed.replace(/\r\n/g, "\n").trim()) {
+      unchanged.push(targetRepo);
+      continue;
+    }
+
+    await putRepoFile(
+      env,
+      targetRepo,
+      targetPath,
+      composed,
+      "chore(governance): auto-sync domain PR template from ci-actions/templates/pr",
+      "main",
+      existingSha
+    );
+    updated.push(targetRepo);
+  }
+  return { status: "pr_templates_synced", updated, unchanged };
 }
 
 // --- 1. Publish Task from Google Sheets to Hub ---
@@ -275,7 +338,9 @@ async function handlePublishHubIssue(request, env) {
 
   await notifyBale(
     env,
-    `📌 تسک جدید در WORLD-OF-METARANG/task-hub ثبت شد:\n${p.title}\nمخزن مقصد: ${p.target_repo}\nامتیاز پایه: ${meta.base_score}\nلینک: ${created.html_url}`
+    `📌 تسک جدید در WORLD-OF-METARANG/task-hub ثبت شد:\n${p.title}\nمخزن مقصد: ${p.target_repo}\nامتیاز پایه: ${meta.base_score}\nلینک: ${created.html_url}`,
+    p.target_repo || env.HUB_REPO,
+    { event: "task_published", task_uid: meta.task_uid || p.task_uid || "" }
   );
 
   return jsonResp({ status: "published", issue_number: created.number, hub_issue_url: created.html_url });
@@ -568,8 +633,8 @@ async function handleGithubWebhook(request, env) {
     // Only process Hub-tracked tasks (skip bot/legacy PRs)
     const uidMatch = body.match(/Task-UID:\s*`?([A-Z0-9-]+)`?/i);
     const cidMatch = body.match(/Citizen-ID:\s*`?(HM-\d{4,10})`?/i);
-    if (!uidMatch || !cidMatch || uidMatch[1] === "TASK-UID-HERE") {
-      return jsonResp({ status: "ignored", reason: "not_hub_tracked_pr" });
+    if (!uidMatch || !cidMatch || uidMatch[1].toUpperCase() === "TASK-UID-HERE" || cidMatch[1].toUpperCase() === "HM-0000000") {
+      return jsonResp(prTemplateSyncRes ? { status: "pr_templates_synced", ...prTemplateSyncRes } : { status: "ignored", reason: "not_hub_tracked_pr" });
     }
 
     const taskUid = uidMatch[1].toUpperCase();
@@ -636,18 +701,29 @@ async function handleGithubWebhook(request, env) {
       latestAiComment || "> گزارش تحلیلی Gemini AI ثبت نشده بود.",
     ].join("\n");
 
+    // Idempotency guard: prevent duplicate XP ledger entries on webhook redelivery
+    const compFile = await getRepoFile(env, env.HUB_REPO, "ledger/verified-completions.json", env.HUB_BRANCH);
+    const compData = JSON.parse(compFile.text);
+    const alreadyRecorded = (compData.completions || []).some((c) => c.pr_url === pr.html_url);
+    if (alreadyRecorded) {
+      return jsonResp({ status: "duplicate_ignored", task_uid: taskUid, pr_url: pr.html_url });
+    }
+
+    let existingEvalSha = undefined;
+    try {
+      const existingEval = await getRepoFile(env, env.HUB_REPO, evalPath, env.HUB_BRANCH);
+      existingEvalSha = existingEval.sha;
+    } catch {}
+
     await putRepoFile(
       env,
       env.HUB_REPO,
       evalPath,
       evalDoc,
       `docs(eval): record AI evaluation report for ${citizenId} on ${taskUid}`,
-      env.HUB_BRANCH
+      env.HUB_BRANCH,
+      existingEvalSha
     );
-
-    // Append to ledger/verified-completions.json
-    const compFile = await getRepoFile(env, env.HUB_REPO, "ledger/verified-completions.json", env.HUB_BRANCH);
-    const compData = JSON.parse(compFile.text);
     compData.updated_at = new Date().toISOString();
     compData.completions.push({
       task_uid: taskUid,
@@ -677,7 +753,9 @@ async function handleGithubWebhook(request, env) {
 
     await notifyBale(
       env,
-      `✅ تسک ${taskUid} در ${env.GITHUB_ORG}/${repoName} تأیید و مرج شد!\nمجری: @${pr.user.login} (${citizenId})\nامتیاز واریزشده: ${finalScore} XP (ضریب KPI: ${qExec})\nPR: ${pr.html_url}`
+      `🏆 واریز امتیاز تخصصی متارنگ (${finalScore} XP)\n\n✅ تسک ${taskUid} در ${env.GITHUB_ORG}/${repoName} تأیید و مرج شد.\n👤 مجری: @${pr.user.login} (${citizenId})\n📊 ضریب کیفیت (Q_exec): ${qExec} | امتیاز وزنی: ${weighted100.toFixed(1)}/100\n🔗 PR: ${pr.html_url}`,
+      repoName,
+      { event: "xp_awarded", task_uid: taskUid, citizen_id: citizenId, final_score: finalScore }
     );
 
     return jsonResp({ status: "completion_recorded", task_uid: taskUid, final_score: finalScore, q_exec: qExec });
@@ -711,9 +789,10 @@ export default {
         return jsonResp({
           ok: true,
           service: "world-of-metarang-governance-worker",
-          version: "2.1.0",
+          version: "2.2.0",
           org: env.GITHUB_ORG,
           app_configured: Boolean(env.GITHUB_APP_ID && env.GITHUB_INSTALLATION_ID && env.GITHUB_PRIVATE_KEY_PEM),
+          bale_router_bound: Boolean(env.BALE_ROUTER),
         });
       }
       if (request.method === "POST" && url.pathname === "/api/publish-hub-issue") {
@@ -721,6 +800,10 @@ export default {
       }
       if (request.method === "POST" && url.pathname === "/api/sync-templates") {
         return await handleSyncTemplates(request, env);
+      }
+      if (request.method === "POST" && url.pathname === "/api/sync-pr-templates") {
+        if (!verifyApiKey(request, env)) return jsonResp({ error: "Unauthorized" }, 401);
+        return jsonResp(await syncPrTemplatesFromCiActions(env));
       }
       if (request.method === "POST" && url.pathname === "/api/dispatch-task") {
         return await handleDispatchTask(request, env);
