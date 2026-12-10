@@ -19,3 +19,9 @@ crons = ["*/30 * * * *"]
 # 5. GITHUB_WEBHOOK_SECRET   -> Webhook HMAC-SHA256 secret configured in GitHub App
 # 6. BALE_BOT_TOKEN          -> Optional Bale bot token
 # 7. BALE_CHAT_ID            -> Optional Bale workgroup chat ID
+
+# Private Cloudflare RPC Binding to Central 3-Bot Bale Router
+[[services]]
+binding = "BALE_ROUTER"
+service = "metarang-github-bale-router"
+entrypoint = "BaleRouterRPC"
