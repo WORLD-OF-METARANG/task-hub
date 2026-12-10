@@ -412,6 +412,12 @@ async function handleHubIssueSync(env, issue, action, sender) {
   if (action === "edited" && sender?.type === "Bot") {
     return { status: "ignored", reason: "bot_edit_loop_guard" };
   }
+  if (action === "labeled" && issue.created_at) {
+    const ageMs = Date.now() - Date.parse(issue.created_at);
+    if (!Number.isNaN(ageMs) && ageMs < 20000) {
+      return { status: "ignored", reason: "initial_label_race_guard" };
+    }
+  }
 
   const body = issue.body || "";
   const title = issue.title || "";
@@ -546,7 +552,7 @@ async function handleHubIssueSync(env, issue, action, sender) {
       env.HUB_REPO,
       "ledger/tasks-index.json",
       JSON.stringify(tasksIdx, null, 2) + "\n",
-      `feat(ledger): register/update task ${taskUid} (${baseScore} XP, ${targetRepo})`,
+      `chore(ledger): register/update task ${taskUid} (${baseScore} XP, ${targetRepo})`,
       env.HUB_BRANCH,
       tasksFile.sha
     );
@@ -573,6 +579,7 @@ async function handleHubIssueSync(env, issue, action, sender) {
     });
 
     const commentBody = [
+      "<!-- METARANG-HUB-SCORING -->",
       "### 🧮 ثبت خودکار در دفتر کل تسک‌ها و محاسبه امتیاز پایه (`scoring-matrix.json`)",
       "",
       "| شناسه تسک | مخزن مقصد | شاخه علمی | سطح (`B_level`) | ضرایب (`W_tech + W_platform + W_cross`) | امتیاز پایه (`S_task`) |",
@@ -582,11 +589,26 @@ async function handleHubIssueSync(env, issue, action, sender) {
       "> ثبت‌شده به‌صورت خودکار در `ledger/tasks-index.json`. افزودن لیبل‌های `tech:modern`، `tech:proposal`، `cross:dual-repo` یا `cross:multi-repo` امتیاز پایه را به‌صورت خودکار به‌روزرسانی می‌کند.",
     ].join("\n");
 
-    await ghFetch(env, `/repos/${env.GITHUB_ORG}/${env.HUB_REPO}/issues/${issue.number}/comments`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ body: commentBody }),
-    });
+    const existingIssueComments = await ghFetch(
+      env,
+      `/repos/${env.GITHUB_ORG}/${env.HUB_REPO}/issues/${issue.number}/comments?per_page=50`
+    );
+    const prevScoringComment = Array.isArray(existingIssueComments)
+      ? existingIssueComments.find((c) => (c.body || "").includes("<!-- METARANG-HUB-SCORING -->"))
+      : null;
+    if (prevScoringComment) {
+      await ghFetch(env, `/repos/${env.GITHUB_ORG}/${env.HUB_REPO}/issues/comments/${prevScoringComment.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ body: commentBody }),
+      });
+    } else {
+      await ghFetch(env, `/repos/${env.GITHUB_ORG}/${env.HUB_REPO}/issues/${issue.number}/comments`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ body: commentBody }),
+      });
+    }
 
     if (action === "opened") {
       await notifyBale(
@@ -1099,7 +1121,7 @@ async function handleGithubWebhook(request, env) {
       env.HUB_REPO,
       "ledger/verified-completions.json",
       JSON.stringify(compData, null, 2),
-      `feat(ledger): verified completion ${taskUid} for ${citizenId} (+${finalScore} XP)`,
+      `chore(ledger): verified completion ${taskUid} for ${citizenId} (+${finalScore} XP)`,
       env.HUB_BRANCH,
       compFile.sha
     );
@@ -1142,7 +1164,7 @@ export default {
         return jsonResp({
           ok: true,
           service: "world-of-metarang-governance-worker",
-          version: "2.3.0",
+          version: "2.3.1",
           org: env.GITHUB_ORG,
           app_configured: Boolean(env.GITHUB_APP_ID && env.GITHUB_INSTALLATION_ID && env.GITHUB_PRIVATE_KEY_PEM),
           bale_router_bound: Boolean(env.BALE_ROUTER),
