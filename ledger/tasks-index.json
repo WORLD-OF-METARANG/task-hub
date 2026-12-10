@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-07T10:00:00Z",
+  "updated_at": "2026-12-10T16:49:49.348Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -80,6 +80,21 @@
         "EP-01-ESCROW",
         "EP-01-FE"
       ]
+    },
+    {
+      "task_uid": "E2E-TEST-01",
+      "epic_uid": "",
+      "target_repo": "task-hub",
+      "science_branch": "devops-cybersecurity",
+      "tier": "L2-standard",
+      "base_score": 400,
+      "template_version": "2.1.0",
+      "stage": "scheduled",
+      "sla_due": "",
+      "depends_on": [],
+      "issue_number": 2,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/2",
+      "source": "github-issue"
     }
   ]
 }
