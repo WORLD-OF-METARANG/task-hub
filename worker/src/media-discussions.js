@@ -238,18 +238,59 @@ export async function runMediaCronTick(env, helpers) {
 
   // 3. Probe Active Media & External API health
   const mediaStatuses = [];
+  const defaultHeaders = {
+    "User-Agent": "Mozilla/5.0 (compatible; MetaRangBot/2.1; +https://metarang.com)",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+  };
+
   for (const ch of channelsCfg.channels || []) {
     if (!ch.enabled) continue;
     let status = "CONFIGURED";
-    if (ch.url) {
+    let latest_post = null;
+
+    if (ch.platform === "medium" && ch.handle) {
       try {
-        const res = await fetch(ch.url, { method: "HEAD" });
+        const rssUrl = `https://medium.com/feed/${ch.handle}`;
+        const res = await fetch(rssUrl, {
+          method: "GET",
+          headers: { ...defaultHeaders, Accept: "application/rss+xml, application/xml, text/xml" }
+        });
+        if (res.ok) {
+          const xml = await res.text();
+          const m = xml.match(/<item>[\s\S]*?<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?<\/title>/i);
+          latest_post = m ? m[1].trim() : null;
+          status = `ONLINE (RSS ${res.status})`;
+        } else {
+          status = `DEGRADED (${res.status})`;
+        }
+      } catch {
+        status = "UNREACHABLE";
+      }
+    } else if (ch.platform === "linkedin" && ch.url) {
+      try {
+        const res = await fetch(ch.url, { method: "GET", headers: defaultHeaders });
+        if (res.ok) {
+          status = `ONLINE (${res.status})`;
+        } else if (res.status === 999) {
+          status = "ONLINE (Protected 999)";
+        } else {
+          status = `DEGRADED (${res.status})`;
+        }
+      } catch {
+        status = "UNREACHABLE";
+      }
+    } else if (ch.url) {
+      try {
+        const res = await fetch(ch.url, { method: "HEAD", headers: defaultHeaders });
         status = res.ok ? `ONLINE (${res.status})` : `DEGRADED (${res.status})`;
       } catch {
         status = "UNREACHABLE";
       }
     }
-    mediaStatuses.push({ ...ch, status, checked_at: now.toISOString() });
+
+    const entry = { ...ch, status, checked_at: now.toISOString() };
+    if (latest_post) entry.latest_post = latest_post;
+    mediaStatuses.push(entry);
   }
 
   const mediaRows = mediaStatuses
@@ -293,7 +334,8 @@ export async function runMediaCronTick(env, helpers) {
   }
 
   // 5. Tree-Structured Archival (only commit if snapshot changed)
-  const snapshotPayload = JSON.stringify({ ranked, mediaStatuses });
+  const stableMediaStatuses = mediaStatuses.map(({ checked_at, ...rest }) => rest);
+  const snapshotPayload = JSON.stringify({ ranked, mediaStatuses: stableMediaStatuses });
   if (snapshotPayload !== state.last_archive_hash) {
     const putSafe = async (path, obj, msg) => {
       let sha;
