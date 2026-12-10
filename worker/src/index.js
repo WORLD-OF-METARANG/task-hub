@@ -291,6 +291,322 @@ async function syncPrTemplatesFromCiActions(env) {
   return { status: "pr_templates_synced", updated, unchanged };
 }
 
+// --- Self-Healing Caller Sync across all active Org Repos (1 GraphQL query + direct main update) ---
+async function syncCoreCallerAcrossOrg(env) {
+  const ciRepo = "ci-actions";
+  const callerPath = ".github/workflows/metarang-core.yml";
+  const sourceFile = await getRepoFile(env, ciRepo, callerPath, "main");
+  const sourceNorm = sourceFile.text.replace(/\r\n/g, "\n").trim();
+
+  const gql = await ghGraphQL(
+    env,
+    `query($org: String!) {
+      organization(login: $org) {
+        repositories(first: 100, isArchived: false) {
+          nodes {
+            name
+            defaultBranchRef { name }
+            caller: object(expression: "HEAD:.github/workflows/metarang-core.yml") {
+              ... on Blob { text oid }
+            }
+          }
+        }
+      }
+    }`,
+    { org: env.GITHUB_ORG }
+  );
+
+  const nodes = gql?.data?.organization?.repositories?.nodes || [];
+  const skip = new Set([".github", ciRepo]);
+  const updated = [];
+  const unchanged = [];
+  const failed = [];
+
+  for (const repo of nodes) {
+    if (!repo?.name || skip.has(repo.name) || !repo.defaultBranchRef?.name) continue;
+    const branch = repo.defaultBranchRef.name;
+    const currentNorm = (repo.caller?.text || "").replace(/\r\n/g, "\n").trim();
+    if (currentNorm === sourceNorm) {
+      unchanged.push(repo.name);
+      continue;
+    }
+    try {
+      await putRepoFile(
+        env,
+        repo.name,
+        callerPath,
+        sourceNorm + "\n",
+        "ci(governance): self-healing sync unified metarang-core.yml from ci-actions",
+        branch,
+        repo.caller?.oid || undefined
+      );
+      updated.push(repo.name);
+    } catch (e) {
+      failed.push({ repo: repo.name, error: e?.message || String(e) });
+    }
+  }
+  return { status: "core_caller_synced", updated, unchanged, failed };
+}
+
+// --- Dual-Channel Task Parser & Scoring Matrix Calculator (Google Sheets + Direct GitHub Issues) ---
+function parseIssueFormFields(body) {
+  const sections = {};
+  const lines = (body || "").replace(/\r\n/g, "\n").split("\n");
+  let currentKey = null;
+  let buf = [];
+  const flush = () => {
+    if (currentKey !== null) {
+      const val = buf.join("\n").trim();
+      if (val && val !== "_No response_") sections[currentKey] = val;
+    }
+  };
+  for (const line of lines) {
+    const m = line.match(/^###\s+(.+)$/);
+    if (m) {
+      flush();
+      currentKey = m[1].trim();
+      buf = [];
+    } else if (currentKey !== null) {
+      buf.push(line);
+    }
+  }
+  flush();
+  return sections;
+}
+
+function findFormField(sections, pattern) {
+  for (const [k, v] of Object.entries(sections)) {
+    if (pattern.test(k)) return v;
+  }
+  return "";
+}
+
+function resolveScienceAndPlatform(targetRepo, labels, repoRegistry) {
+  const repos = repoRegistry?.repositories || [];
+  const found = repos.find((r) => r.name === targetRepo);
+  let branch = found?.science_branch || "";
+
+  if (!branch) {
+    const lbls = new Set(labels);
+    const rn = (targetRepo || "").toLowerCase();
+    if (lbls.has("domain:ui-ux") || rn === "ui-ux") branch = "ui-ux-design-systems";
+    else if (lbls.has("domain:frontend") || /(web|react|next|front)/.test(rn)) branch = "frontend-engineering";
+    else if (lbls.has("domain:3d") || lbls.has("domain:unity") || /(3d|unity|world-3d)/.test(rn)) branch = "3d-spatial-unity";
+    else if (lbls.has("domain:blockchain") || /(contract|token-|defi|dao|blockchain)/.test(rn)) branch = "blockchain-cryptography";
+    else if (lbls.has("domain:security") || lbls.has("domain:devops") || /(security|ci-actions)/.test(rn)) branch = "devops-cybersecurity";
+    else if (lbls.has("domain:ai") || /(ai-|mcp)/.test(rn)) branch = "ai-agents-mcp";
+    else branch = "backend-distributed";
+  }
+
+  let platformKey = "backend_3d";
+  if (branch === "ui-ux-design-systems" || branch === "frontend-engineering") {
+    platformKey = "ui_content";
+  } else if (branch === "blockchain-cryptography" || branch === "devops-cybersecurity") {
+    platformKey = "security_blockchain";
+  }
+  return { scienceBranch: branch, platformKey };
+}
+
+async function handleHubIssueSync(env, issue, action, sender) {
+  if (!issue || issue.pull_request) return { status: "ignored", reason: "not_an_issue" };
+  if (action === "edited" && sender?.type === "Bot") {
+    return { status: "ignored", reason: "bot_edit_loop_guard" };
+  }
+
+  const body = issue.body || "";
+  const title = issue.title || "";
+  const labels = (issue.labels || []).map((l) => (typeof l === "string" ? l : l.name)).filter(Boolean);
+
+  const metaMatch = body.match(/<!--\s*METARANG-HUB-META\s*(\{[\s\S]*?\})\s*-->/);
+  let existingMeta = null;
+  if (metaMatch) {
+    try {
+      existingMeta = JSON.parse(metaMatch[1]);
+    } catch {}
+  }
+
+  const sections = parseIssueFormFields(body);
+
+  // 1. Extract Task-UID
+  const placeholders = new Set(["TASK-UID-HERE", "BE-TASK", "FE-TASK", "UI-TASK", "3D-TASK", "SEC-TASK", "AI-TASK", "EPIC", "EPIC-TASK"]);
+  let taskUid = (existingMeta?.task_uid || "").trim().toUpperCase();
+  if (!taskUid) {
+    const rawUid = findFormField(sections, /task\s*uid|epic\s*uid|شناسه یکتای تسک|شناسه اپیک/i);
+    const mUid = rawUid.match(/[A-Z0-9][A-Z0-9-]{2,31}/i);
+    if (mUid) taskUid = mUid[0].toUpperCase();
+  }
+  if (!taskUid) {
+    const mTitle = title.match(/\[([A-Z0-9][A-Z0-9-]{2,31})\]/i);
+    if (mTitle && !placeholders.has(mTitle[1].toUpperCase())) {
+      taskUid = mTitle[1].toUpperCase();
+    }
+  }
+  if (!taskUid || placeholders.has(taskUid)) {
+    return { status: "ignored", reason: "no_valid_task_uid" };
+  }
+
+  // 2. Extract Target Repo
+  let targetRepo = (existingMeta?.target_repo || "").trim();
+  if (!targetRepo) {
+    const rawRepo = findFormField(sections, /مخزن|target_repo|target repo/i).split(/\s+/)[0] || "";
+    targetRepo = rawRepo.replace(/^`|`$/g, "").trim();
+  }
+  if (!targetRepo) {
+    const targetLbl = labels.find((l) => l.startsWith("target:"));
+    if (targetLbl) targetRepo = targetLbl.slice("target:".length).trim();
+  }
+  if (!targetRepo) {
+    if (labels.includes("domain:ui-ux")) targetRepo = "ui-ux";
+    else if (labels.includes("domain:3d")) targetRepo = "assets-3d-models";
+    else targetRepo = env.HUB_REPO;
+  }
+
+  // 3. Extract Tier
+  let tier = (existingMeta?.tier || "").trim();
+  if (!tier) {
+    const rawTier = findFormField(sections, /سطح علمی|tier/i);
+    const mTier = rawTier.match(/(L[1-4]-[a-z]+)/i);
+    if (mTier) tier = mTier[1];
+  }
+  if (!tier) {
+    const tierLbl = labels.find((l) => /^tier:L[1-4]-/i.test(l));
+    if (tierLbl) tier = tierLbl.slice("tier:".length);
+  }
+  if (!tier) tier = "L2-standard";
+
+  // 4. Load Scoring Matrix & Repo Registry from task-hub (Single Source of Truth)
+  const [matrixFile, regFile, tasksFile] = await Promise.all([
+    getRepoFile(env, env.HUB_REPO, "schema/scoring-matrix.json", env.HUB_BRANCH),
+    getRepoFile(env, env.HUB_REPO, "schema/repo-registry.json", env.HUB_BRANCH),
+    getRepoFile(env, env.HUB_REPO, "ledger/tasks-index.json", env.HUB_BRANCH),
+  ]);
+  const matrix = JSON.parse(matrixFile.text);
+  const repoRegistry = JSON.parse(regFile.text);
+  const tasksIdx = JSON.parse(tasksFile.text);
+
+  const { scienceBranch, platformKey } = resolveScienceAndPlatform(targetRepo, labels, repoRegistry);
+
+  const techKey = labels.includes("tech:proposal")
+    ? "tech:proposal"
+    : labels.includes("tech:modern")
+      ? "tech:modern"
+      : "tech:aligned";
+
+  const epicUid = (existingMeta?.epic_uid || (taskUid.match(/^(EP-\d+)/i)?.[1] || "")).toUpperCase();
+  const crossKey =
+    labels.includes("cross:multi-repo") || labels.includes("type:epic")
+      ? "multi_repo"
+      : labels.includes("cross:dual-repo")
+        ? "dual_repo"
+        : "single_repo";
+
+  const bLevel = Number(matrix.B_level?.[tier] ?? 250);
+  const wTech = Number(matrix.W_tech?.[techKey] ?? 0);
+  const wPlatform = Number(matrix.W_platform?.[platformKey] ?? 0.25);
+  const wCross = Number(matrix.W_cross?.[crossKey] ?? 0);
+  const computedBaseScore = Math.round(bLevel * (1 + wTech + wPlatform + wCross));
+
+  const useExplicit = existingMeta && Number(existingMeta.base_score) > 0 && action === "opened";
+  const baseScore = useExplicit ? Number(existingMeta.base_score) : computedBaseScore;
+
+  const stageLbl = labels.find((l) => l.startsWith("stage:"));
+  const stage = stageLbl ? stageLbl.slice("stage:".length) : (existingMeta?.depends_on ? "blocked" : "scheduled");
+  const dependsOn = existingMeta?.depends_on
+    ? String(existingMeta.depends_on).split(",").map((s) => s.trim()).filter(Boolean)
+    : [];
+
+  // 5. Upsert into ledger/tasks-index.json (Idempotent)
+  tasksIdx.tasks = tasksIdx.tasks || [];
+  const prevIdx = tasksIdx.tasks.findIndex((t) => (t.task_uid || "").toUpperCase() === taskUid);
+  const prevEntry = prevIdx >= 0 ? tasksIdx.tasks[prevIdx] : null;
+  const newEntry = {
+    task_uid: taskUid,
+    epic_uid: epicUid,
+    target_repo: targetRepo,
+    science_branch: scienceBranch,
+    tier,
+    base_score: baseScore,
+    template_version: existingMeta?.template_version || matrix.schema_version || "v2.1.0",
+    stage,
+    sla_due: existingMeta?.sla_due || prevEntry?.sla_due || "",
+    depends_on: dependsOn.length ? dependsOn : (prevEntry?.depends_on || []),
+    issue_number: issue.number,
+    issue_url: issue.html_url,
+    source: existingMeta ? (prevEntry?.source || "google-sheets") : "github-issue",
+  };
+
+  const changed = !prevEntry || JSON.stringify(prevEntry) !== JSON.stringify(newEntry);
+  if (changed) {
+    if (prevIdx >= 0) tasksIdx.tasks[prevIdx] = newEntry;
+    else tasksIdx.tasks.push(newEntry);
+    tasksIdx.updated_at = new Date().toISOString();
+
+    await putRepoFile(
+      env,
+      env.HUB_REPO,
+      "ledger/tasks-index.json",
+      JSON.stringify(tasksIdx, null, 2) + "\n",
+      `feat(ledger): register/update task ${taskUid} (${baseScore} XP, ${targetRepo})`,
+      env.HUB_BRANCH,
+      tasksFile.sha
+    );
+  }
+
+  // 6. For direct GitHub Issues without METARANG-HUB-META, inject metadata & post scoring breakdown
+  if (!existingMeta) {
+    const injectedMeta = {
+      task_uid: taskUid,
+      epic_uid: epicUid,
+      target_repo: targetRepo,
+      science_branch: scienceBranch,
+      tier,
+      base_score: baseScore,
+      template_version: matrix.schema_version || "v2.1.0",
+      sla_due: "",
+      source: "github-issue",
+    };
+    const updatedBody = `<!-- METARANG-HUB-META ${JSON.stringify(injectedMeta)} -->\n\n${body}`;
+    await ghFetch(env, `/repos/${env.GITHUB_ORG}/${env.HUB_REPO}/issues/${issue.number}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ body: updatedBody }),
+    });
+
+    const commentBody = [
+      "### 🧮 ثبت خودکار در دفتر کل تسک‌ها و محاسبه امتیاز پایه (`scoring-matrix.json`)",
+      "",
+      "| شناسه تسک | مخزن مقصد | شاخه علمی | سطح (`B_level`) | ضرایب (`W_tech + W_platform + W_cross`) | امتیاز پایه (`S_task`) |",
+      "| :--- | :--- | :--- | :---: | :---: | :---: |",
+      `| \`${taskUid}\` | \`${targetRepo}\` | \`${scienceBranch}\` | \`${tier}\` (${bLevel}) | \`${wTech} + ${wPlatform} + ${wCross}\` | **${baseScore} XP** |`,
+      "",
+      "> ثبت‌شده به‌صورت خودکار در `ledger/tasks-index.json`. افزودن لیبل‌های `tech:modern`، `tech:proposal`، `cross:dual-repo` یا `cross:multi-repo` امتیاز پایه را به‌صورت خودکار به‌روزرسانی می‌کند.",
+    ].join("\n");
+
+    await ghFetch(env, `/repos/${env.GITHUB_ORG}/${env.HUB_REPO}/issues/${issue.number}/comments`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ body: commentBody }),
+    });
+
+    if (action === "opened") {
+      await notifyBale(
+        env,
+        `📌 تسک جدید در WORLD-OF-METARANG/task-hub ثبت شد:\n${title}\nشناسه: ${taskUid} | مخزن مقصد: ${targetRepo}\nامتیاز پایه: ${baseScore} XP (${tier})\nلینک: ${issue.html_url}`,
+        targetRepo,
+        { event: "task_registered", task_uid: taskUid }
+      );
+    }
+  }
+
+  return {
+    status: changed ? "task_indexed" : "task_unchanged",
+    task_uid: taskUid,
+    target_repo: targetRepo,
+    science_branch: scienceBranch,
+    base_score: baseScore,
+  };
+}
+
 // --- 1. Publish Task from Google Sheets to Hub ---
 async function handlePublishHubIssue(request, env) {
   if (!verifyApiKey(request, env)) return jsonResp({ error: "Unauthorized" }, 401);
@@ -576,6 +892,16 @@ async function handleGithubWebhook(request, env) {
     return jsonResp({ status: "provisioned", ...res });
   }
 
+  // A2. Dual-Channel Task Indexing & Base Score Calculation (Google Sheets + Direct GitHub Issues)
+  if (
+    event === "issues" &&
+    ["opened", "edited", "labeled"].includes(payload.action) &&
+    payload.repository?.name === env.HUB_REPO
+  ) {
+    const syncRes = await handleHubIssueSync(env, payload.issue, payload.action, payload.sender);
+    return jsonResp(syncRes);
+  }
+
   // B. Track /apply and /assign commands
   if (event === "issue_comment" && payload.action === "created") {
     const comment = (payload.comment?.body || "").trim();
@@ -630,11 +956,32 @@ async function handleGithubWebhook(request, env) {
     const repoName = payload.repository.name;
     const body = pr.body || "";
 
-    // Only process Hub-tracked tasks (skip bot/legacy PRs)
-    const uidMatch = body.match(/Task-UID:\s*`?([A-Z0-9-]+)`?/i);
-    const cidMatch = body.match(/Citizen-ID:\s*`?(HM-\d{4,10})`?/i);
+    // Auto-sync centralized PR templates & metarang-core.yml caller when ci-actions PR merges
+    let ciSyncResults = null;
+    if (repoName === "ci-actions") {
+      try {
+        const changedFiles = await ghFetch(env, `/repos/${env.GITHUB_ORG}/ci-actions/pulls/${pr.number}/files?per_page=100`);
+        if (Array.isArray(changedFiles)) {
+          const names = changedFiles.map((f) => f.filename || "");
+          ciSyncResults = {};
+          if (names.some((n) => n.startsWith("templates/pr/"))) {
+            ciSyncResults.pr_templates = await syncPrTemplatesFromCiActions(env);
+          }
+          if (names.includes(".github/workflows/metarang-core.yml")) {
+            ciSyncResults.core_caller = await syncCoreCallerAcrossOrg(env);
+          }
+          if (!Object.keys(ciSyncResults).length) ciSyncResults = null;
+        }
+      } catch (e) {
+        console.error("ci-actions auto-sync error:", e?.message || e);
+      }
+    }
+
+    // Only process Hub-tracked tasks (skip bot/legacy PRs) — supports plain, bold & backticks
+    const uidMatch = body.match(/\*?\*?Task-UID:?\*?\*?:?\s*`?([A-Z0-9-]+)`?/i);
+    const cidMatch = body.match(/\*?\*?Citizen-ID:?\*?\*?:?\s*`?(HM-\d{4,10})`?/i);
     if (!uidMatch || !cidMatch || uidMatch[1].toUpperCase() === "TASK-UID-HERE" || cidMatch[1].toUpperCase() === "HM-0000000") {
-      return jsonResp(prTemplateSyncRes ? { status: "pr_templates_synced", ...prTemplateSyncRes } : { status: "ignored", reason: "not_hub_tracked_pr" });
+      return jsonResp(ciSyncResults ? { status: "ci_synced", ...ciSyncResults } : { status: "ignored", reason: "not_hub_tracked_pr" });
     }
 
     const taskUid = uidMatch[1].toUpperCase();
@@ -667,7 +1014,13 @@ async function handleGithubWebhook(request, env) {
     const kpiSecurity = 100; // Passed Hard Gate
     const kpiTestsQuality = Number(aiMeta.quality_score_0_100 || 85);
     const kpiReview = Math.max(50, 100 - changeRounds * 12);
-    const kpiSla = 95; // Refined when sla_due is set on task
+    let kpiSla = 95;
+    if (matched?.sla_due && !Number.isNaN(Date.parse(matched.sla_due))) {
+      const dueMs = Date.parse(matched.sla_due);
+      const mergedMs = Date.parse(pr.merged_at || new Date().toISOString());
+      const lateDays = Math.ceil((mergedMs - dueMs) / 86400000);
+      kpiSla = lateDays <= 0 ? 100 : Math.max(50, 100 - lateDays * 10);
+    }
     const kpiDocs = Number(aiMeta.kpi_docs_0_100 || 85);
 
     const weighted100 =
@@ -789,7 +1142,7 @@ export default {
         return jsonResp({
           ok: true,
           service: "world-of-metarang-governance-worker",
-          version: "2.2.0",
+          version: "2.3.0",
           org: env.GITHUB_ORG,
           app_configured: Boolean(env.GITHUB_APP_ID && env.GITHUB_INSTALLATION_ID && env.GITHUB_PRIVATE_KEY_PEM),
           bale_router_bound: Boolean(env.BALE_ROUTER),
@@ -804,6 +1157,10 @@ export default {
       if (request.method === "POST" && url.pathname === "/api/sync-pr-templates") {
         if (!verifyApiKey(request, env)) return jsonResp({ error: "Unauthorized" }, 401);
         return jsonResp(await syncPrTemplatesFromCiActions(env));
+      }
+      if (request.method === "POST" && url.pathname === "/api/sync-core-caller") {
+        if (!verifyApiKey(request, env)) return jsonResp({ error: "Unauthorized" }, 401);
+        return jsonResp(await syncCoreCallerAcrossOrg(env));
       }
       if (request.method === "POST" && url.pathname === "/api/dispatch-task") {
         return await handleDispatchTask(request, env);
@@ -829,6 +1186,13 @@ export default {
     try {
       const res = await runMediaCronTick(env, MEDIA_HELPERS);
       console.log("Media Cron completed:", JSON.stringify(res));
+      // Daily Self-Healing Sync (03:00-03:29 UTC): reconcile metarang-core.yml & PR templates
+      const now = new Date();
+      if (now.getUTCHours() === 3 && now.getUTCMinutes() < 30) {
+        const callerRes = await syncCoreCallerAcrossOrg(env);
+        const tplRes = await syncPrTemplatesFromCiActions(env);
+        console.log("Daily Self-Healing Sync:", JSON.stringify({ callerRes, tplRes }));
+      }
     } catch (err) {
       console.error("Media Cron error:", err.message);
     }
