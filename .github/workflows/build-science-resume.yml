@@ -26,12 +26,20 @@ jobs:
         run: python scripts/sync_templates_from_schema.py
 
   rebuild-hub-on-main:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && !contains(github.event.head_commit.message, 'chore(hub): auto-sync')
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
+      - name: Mint Short-Lived Governance App Token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ secrets.GOVERNANCE_APP_ID }}
+          private-key: ${{ secrets.GOVERNANCE_APP_PRIVATE_KEY }}
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          token: ${{ steps.app-token.outputs.token }}
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
@@ -41,8 +49,8 @@ jobs:
         run: python scripts/rebuild_ledgers.py
       - name: Commit Updated Hub Artifacts
         run: |
-          git config user.name "WORLD-OF-METARANG Governance Bot"
-          git config user.email "bot@metarang.com"
+          git config user.name "world-of-metarang-governance-app[bot]"
+          git config user.email "6097802+world-of-metarang-governance-app[bot]@users.noreply.github.com"
           git add .github/ISSUE_TEMPLATE sciences contributors
           if ! git diff --cached --quiet; then
             git commit -m "chore(hub): auto-sync templates, science index and verified resumes"
