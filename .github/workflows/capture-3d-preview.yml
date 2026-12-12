@@ -1,0 +1,67 @@
+name: Capture 3D Architecture Preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "schema/architecture-graph.json"
+      - "docs/architecture/index.html"
+
+permissions:
+  contents: write
+
+jobs:
+  capture-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mint Short-Lived Governance App Token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ secrets.GOVERNANCE_APP_ID }}
+          private-key: ${{ secrets.GOVERNANCE_APP_PRIVATE_KEY }}
+
+      - name: Checkout task-hub
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+
+      - name: Install Playwright Chromium
+        run: |
+          npm init -y >/dev/null 2>&1
+          npm install --no-save playwright >/dev/null 2>&1
+          npx playwright install chromium
+
+      - name: Render Three.js WebGL & Capture Screenshot
+        run: |
+          python3 -m http.server 8765 --directory . >/dev/null 2>&1 &
+          SERVER_PID=$!
+          sleep 2
+          node - << 'EOF'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({
+              headless: true,
+              args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist']
+            });
+            const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+            await page.goto('http://127.0.0.1:8765/docs/architecture/index.html', { waitUntil: 'networkidle', timeout: 60000 });
+            await page.waitForTimeout(4000);
+            await page.screenshot({ path: 'docs/architecture/preview.png', type: 'png' });
+            await browser.close();
+          })();
+          EOF
+          kill $SERVER_PID || true
+
+      - name: Commit & Push Preview Snapshot
+        run: |
+          git config user.name "world-of-metarang-governance-app[bot]"
+          git config user.email "6097802+world-of-metarang-governance-app[bot]@users.noreply.github.com"
+          git add docs/architecture/preview.png
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(arch): auto-update 3D architecture preview snapshot [skip ci]"
+            git push origin main
+          else
+            echo "No visual changes detected."
+          fi
