@@ -26,7 +26,7 @@ jobs:
         run: python scripts/sync_templates_from_schema.py
 
   rebuild-hub-on-main:
-    if: github.event_name != 'pull_request' && !contains(github.event.head_commit.message, 'chore(hub): auto-sync')
+    if: "github.event_name != 'pull_request' && !contains(github.event.head_commit.message, 'chore(hub): auto-sync')"
     runs-on: ubuntu-latest
     permissions:
       contents: write
