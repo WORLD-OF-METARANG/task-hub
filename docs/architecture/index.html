@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WORLD-OF-METARANG | Live 3D Neural Architecture Map</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #050814; color: #e2e8f0; font-family: system-ui, -apple-system, sans-serif; overflow: hidden; }
+    #canvas-container { width: 100vw; height: 100vh; }
+    .hud-top { position: fixed; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; z-index: 10; gap: 12px; flex-wrap: wrap; }
+    .panel { background: rgba(10, 16, 34, 0.84); border: 1px solid rgba(99, 102, 241, 0.35); backdrop-filter: blur(10px); border-radius: 12px; padding: 12px 16px; pointer-events: auto; }
+    .title { font-size: 16px; font-weight: 700; color: #f8fafc; }
+    .subtitle { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+    .stats { display: flex; gap: 14px; margin-top: 8px; font-size: 12px; color: #38bdf8; }
+    .controls { display: flex; flex-wrap: wrap; gap: 6px; max-width: 720px; }
+    button { background: rgba(30, 41, 59, 0.85); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
+    button:hover { border-color: #38bdf8; color: #fff; }
+    button.active { background: #2563eb; border-color: #60a5fa; color: #fff; font-weight: 600; }
+    #inspector { position: fixed; bottom: 16px; right: 16px; width: 320px; display: none; z-index: 10; }
+    #inspector h3 { font-size: 15px; color: #38bdf8; margin-bottom: 4px; }
+    #inspector .meta { font-size: 11px; color: #94a3b8; margin-bottom: 8px; }
+    #inspector .role { font-size: 13px; color: #e2e8f0; margin-bottom: 10px; line-height: 1.45; }
+    #inspector .links { font-size: 11px; color: #cbd5e1; max-height: 140px; overflow-y: auto; border-top: 1px solid rgba(148,163,184,0.2); padding-top: 8px; }
+    .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 10px; background: rgba(56,189,248,0.18); color: #7dd3fc; margin-right: 4px; }
+  </style>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div class="hud-top">
+    <div class="panel">
+      <div class="title">WORLD-OF-METARANG — Living Neural Architecture (v2.0)</div>
+      <div class="subtitle">Live Telemetry from task-hub (architecture-graph.json &amp; tasks-index.json)</div>
+      <div class="stats" id="live-stats">Loading live organization telemetry...</div>
+    </div>
+    <div class="panel controls" id="cycle-controls">
+      <button class="active" data-cycle="all">All Cycles</button>
+      <button data-cycle="runtime">L5: Runtime &amp; Contracts</button>
+      <button data-cycle="ai-qa">AI QA Agent</button>
+      <button data-cycle="dokploy">Dokploy CD</button>
+      <button data-cycle="i18n">7-Lang i18n</button>
+      <button data-cycle="task">Task Scoring</button>
+      <button data-cycle="ci">CI / AI Gate</button>
+      <button data-cycle="xp">XP &amp; Bale</button>
+      <button data-cycle="self-healing">Self-Healing</button>
+      <button id="toggle-rotate">Pause Rotate</button>
+      <button id="reset-cam">Reset View</button>
+    </div>
+  </div>
+  <div class="panel" id="inspector">
+    <h3 id="ins-title"></h3><div class="meta" id="ins-meta"></div><div class="role" id="ins-role"></div><div class="links" id="ins-links"></div>
+  </div>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    const RAW_BASE = 'https://raw.githubusercontent.com/WORLD-OF-METARANG/task-hub/main';
+    const CYCLE_COLORS = { runtime: 0x38bdf8, 'ai-qa': 0xf472b6, dokploy: 0xfb923c, i18n: 0xa78bfa, task: 0x4ade80, ci: 0xfacc15, xp: 0x2dd4bf, 'self-healing': 0xc084fc };
+    const GROUP_COLORS = { 'Core Cortex': 0x60a5fa, 'Edge Nervous System': 0x2dd4bf, 'Gateways': 0xf472b6, 'Frontend': 0x38bdf8, 'Backend & GIS': 0x4ade80, '3D & Unity': 0xfb923c, 'Blockchain & DeFi': 0xfacc15, 'AI & MCP': 0xc084fc, 'DevOps & Security': 0xf87171, 'UI/UX & Media': 0xa78bfa };
+    const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0x050814, 0.0085);
+    const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 400); camera.position.set(0, 32, 68);
+    const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setSize(window.innerWidth, window.innerHeight); renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    document.getElementById('canvas-container').appendChild(renderer.domElement);
+    const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 0.6;
+    scene.add(new THREE.AmbientLight(0x94a3b8, 0.9)); const pLight = new THREE.PointLight(0x38bdf8, 2.5, 180); pLight.position.set(0, 20, 20); scene.add(pLight);
+    async function fetchJson(relPath) {
+      try { const r = await fetch(`${RAW_BASE}/${relPath}`, { cache: 'no-store' }); if (r.ok) return await r.json(); } catch {}
+      const r2 = await fetch(`../../${relPath}`); return await r2.json();
+    }
+    const [graph, tasksIdx, completions] = await Promise.all([
+      fetchJson('schema/architecture-graph.json'),
+      fetchJson('ledger/tasks-index.json').catch(() => ({ tasks: [] })),
+      fetchJson('ledger/verified-completions.json').catch(() => ({ completions: [] }))
+    ]);
+    document.getElementById('live-stats').innerHTML = `<span>Nodes: <b>${graph.nodes.length}</b></span><span>Synapses: <b>${graph.edges.length}</b></span><span>Tasks: <b>${(tasksIdx.tasks||[]).length}</b></span><span>Verified XP: <b>${(completions.completions||[]).length}</b></span>`;
+    const nodePos = {}, nodeMeshes = [], byLayer = { core: [], edge: [], external: [], repos: [] };
+    graph.nodes.forEach(n => (byLayer[n.layer] || byLayer.repos).push(n));
+    function placeRing(list, r, yB, yS) { list.forEach((n, i) => { const a = (i / Math.max(1, list.length)) * Math.PI * 2; nodePos[n.id] = new THREE.Vector3(Math.cos(a)*r, yB + Math.sin(a*2)*yS, Math.sin(a)*r); }); }
+    placeRing(byLayer.core, 6, 4, 1.5); placeRing(byLayer.edge, 15, -2, 2.5); placeRing(byLayer.external, 42, 10, 4);
+    const branches = [...new Set(byLayer.repos.map(r => r.group))];
+    branches.forEach((b, bi) => {
+      const m = byLayer.repos.filter(r => r.group === b), ba = (bi / branches.length) * Math.PI * 2;
+      m.forEach((n, mi) => { const a = ba + (mi - (m.length - 1)/2) * 0.14, rad = 28 + (mi % 2)*5; nodePos[n.id] = new THREE.Vector3(Math.cos(a)*rad, -6 + (mi % 3)*4, Math.sin(a)*rad); });
+    });
+    graph.nodes.forEach(n => {
+      const c = GROUP_COLORS[n.group] || 0x38bdf8;
+      const geo = n.layer === 'core' ? new THREE.OctahedronGeometry(1.7) : n.layer === 'edge' ? new THREE.DodecahedronGeometry(1.4) : n.layer === 'external' ? new THREE.BoxGeometry(2,2,2) : new THREE.SphereGeometry(1.05, 18, 18);
+      const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.35, roughness: 0.3, metalness: 0.4 }));
+      mesh.position.copy(nodePos[n.id]); mesh.userData = n; scene.add(mesh); nodeMeshes.push(mesh);
+    });
+    const edgeObjs = [];
+    graph.edges.forEach(e => {
+      const p1 = nodePos[e.from], p2 = nodePos[e.to]; if (!p1 || !p2) return;
+      const mid = p1.clone().add(p2).multiplyScalar(0.5); mid.y += 4.5;
+      const curve = new THREE.QuadraticBezierCurve3(p1, mid, p2), c = CYCLE_COLORS[e.cycle] || 0x38bdf8;
+      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(28)), new THREE.LineBasicMaterial({ color: c, transparent: true, opacity: 0.42 }));
+      const pulse = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 8), new THREE.MeshBasicMaterial({ color: c }));
+      scene.add(line); scene.add(pulse); edgeObjs.push({ edge: e, curve, line, pulse, t: Math.random(), speed: 0.004 + Math.random()*0.004 });
+    });
+    document.querySelectorAll('#cycle-controls button[data-cycle]').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('#cycle-controls button[data-cycle]').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+      const cyc = btn.dataset.cycle; edgeObjs.forEach(o => { const v = cyc === 'all' || o.edge.cycle === cyc; o.line.visible = v; o.pulse.visible = v; });
+    }));
+    document.getElementById('toggle-rotate').addEventListener('click', ev => { controls.autoRotate = !controls.autoRotate; ev.target.textContent = controls.autoRotate ? 'Pause Rotate' : 'Auto Rotate'; });
+    document.getElementById('reset-cam').addEventListener('click', () => { camera.position.set(0, 32, 68); controls.target.set(0, 0, 0); });
+    const raycaster = new THREE.Raycaster(), mouse = new THREE.Vector2(), inspector = document.getElementById('inspector');
+    window.addEventListener('click', ev => {
+      if (ev.target.tagName !== 'CANVAS') return;
+      mouse.x = (ev.clientX / window.innerWidth) * 2 - 1; mouse.y = -(ev.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(mouse, camera); const hits = raycaster.intersectObjects(nodeMeshes);
+      if (!hits.length) { inspector.style.display = 'none'; return; }
+      const n = hits[0].object.userData;
+      document.getElementById('ins-title').textContent = n.label;
+      document.getElementById('ins-meta').innerHTML = `<span class="badge">${n.layer}</span><span class="badge">${n.group}</span>`;
+      document.getElementById('ins-role').textContent = n.role;
+      const rel = graph.edges.filter(e => e.from === n.id || e.to === n.id);
+      document.getElementById('ins-links').innerHTML = rel.length ? rel.map(e => `<div><b>${e.from}</b> &rarr; <b>${e.to}</b> (${e.cycle}: ${e.protocol})</div>`).join('') : '<div>No direct edges listed.</div>';
+      inspector.style.display = 'block';
+    });
+    window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+    (function animate() { requestAnimationFrame(animate); edgeObjs.forEach(o => { if (!o.pulse.visible) return; o.t = (o.t + o.speed) % 1; o.pulse.position.copy(o.curve.getPointAt(o.t)); }); controls.update(); renderer.render(scene, camera); })();
+  </script>
+</body>
+</html>

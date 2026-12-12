@@ -1,0 +1,4279 @@
+================================================================================
+REPO: assets-3d-models (archive/pre-migration-v0) | FILE: .github/ISSUE_TEMPLATE/01-building.yml
+================================================================================
+name: "🏗️ سازه، معماری و ساختمان | Building & Architecture"
+description: "سفارش ساخت یا ارتقای برج، ویلا، فانوس، کلوپ ساحلی، صرافی، تالار و سازه‌های شهری"
+title: "[BUILDING] <OWNER-ID>/<model-slug>/<v1> - عنوان مدل"
+labels: ["3d-model", "spec-driven", "type:building"]
+body:
+  - type: "markdown"
+    attributes:
+      value: |
+        ### راهنمای قرارداد تست هوشمند (`MR-3D-EXEC-V5.0` | دسته: `building`)
+        * **فیلدهای ستاره‌دار (*)** برای مسیر، مالکیت و نوع عملیات **الزامی** هستند.
+        * **جستجوی مدل‌های موجود روی `main` برای ارتقا یا فورک:** پیش از پر کردن فیلد «مدل مرجع»، وارد [کاتالوگ زنده مدل‌ها (`catalog/CATALOG.md`)](https://github.com/iranpsc/Model3d-Metaverse-Rang/blob/main/catalog/CATALOG.md) شوید، با `Ctrl+F` مدل را پیدا کرده و مسیر دقیق آن را کپی کنید. ربات ایشو بلافاصله لینک مستقیم دانلود پوشه را کامنت می‌کند.
+        * **قواعد تست خودکار (`Zero-Override`):** ابعاد با **تلورانس ±۲٪**، پالیگان و پوینت با **سقف قطعی**، و رنگ‌های `HEX` مدیر با **تطبیق سخت‌گیرانه (`CIELAB ΔE`)** بررسی می‌شوند. فیلدهای خالی در تست **`SKIPPED`** خواهند شد.
+  - type: "dropdown"
+    id: "operation_type"
+    attributes:
+      label: "نوع عملیات (Operation Type)"
+      description: "مشخص کنید این سفارش برای ساخت مدل جدید است یا ارتقای نسخه رسمی مدل موجود"
+      options:
+        - "ساخت مدل جدید (New Model - v1)"
+        - "ارتقای نسخه رسمی مدل موجود (Official Upgrade - v2, v3, ...)"
+        - "فورک و توسعه متفاوت (Fork & Divergent Development)"
+    validations:
+      required: true
+  - type: "input"
+    id: "parent_model_ref"
+    attributes:
+      label: "مسیر مدل مرجع روی main (در صورت ارتقا یا فورک | Parent Model Ref)"
+      description: "برای یافتن مسیر دقیق از catalog/CATALOG.md استفاده کنید (مثلاً 01-investors-assets/BN-1000/lighthouse/v1). ربات ایشو لینک دانلود پوشه را خودکار ثبت می‌کند."
+      placeholder: "01-investors-assets/BN-1000/lighthouse/v1"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "asset_classification"
+    attributes:
+      label: "طبقه دایرکتوری مرکزی (Asset Classification)"
+      options:
+        - "01-investors-assets"
+        - "02-companies-holdings"
+        - "03-citizen-creations"
+        - "04-metarang-core-assets"
+        - "05-forked-developments"
+    validations:
+      required: true
+  - type: "input"
+    id: "primary_owner_id"
+    attributes:
+      label: "شناسه مالک اصلی / دایرکتوری (Primary Owner ID)"
+      description: "شناسه هلدینگ، صندوق سرمایه‌گذاری (مثلاً BN-1000) یا شناسه شهروندی (مثلاً HM-2000001)"
+      placeholder: "BN-1000"
+    validations:
+      required: true
+  - type: "input"
+    id: "model_slug"
+    attributes:
+      label: "نام استاندارد مدل (Model Slug - kebab-case)"
+      description: "فقط حروف کوچک انگلیسی، عدد و خط تیره"
+      placeholder: "lighthouse"
+    validations:
+      required: true
+  - type: "input"
+    id: "version"
+    attributes:
+      label: "نسخه هدف (Target Version)"
+      description: "برای سفارش رسمی روی ایشو با پیشوند v وارد شود (v1, v2, v3)"
+      placeholder: "v1"
+      value: "v1"
+    validations:
+      required: true
+  - type: "input"
+    id: "zone"
+    attributes:
+      label: "محدوده مکانی / پروژه (Zone / Project)"
+      placeholder: "جزیره آریانا (Ariana Island)"
+    validations:
+      required: false
+  - type: "input"
+    id: "requester_citizen_id"
+    attributes:
+      label: "شناسه شهروندی درخواست‌دهنده / طراح (Citizen ID)"
+      description: "مطابق با بخش «درباره من» در سامانه متارنگ"
+      placeholder: "HM-2000001"
+    validations:
+      required: true
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### مشخصات اختصاصی این دسته (Category Plugin Specs)
+  - type: "dropdown"
+    id: "interior_required"
+    attributes:
+      label: "نیاز به طراحی فضای داخلی (Interior Space)"
+      options:
+        - "Not Specified"
+        - "Exterior Only (نمای بیرونی)"
+        - "Full Interior + Exterior (داخلی و بیرونی)"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "night_emissive"
+    attributes:
+      label: "نورپردازی شب (Night Emissive Maps)"
+      options:
+        - "Not Specified"
+        - "Required (الزامی)"
+        - "Optional (اختیاری)"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "ground_aligned"
+    attributes:
+      label: "تراز دقیق کف روی محور Y=0 (Ground Aligned)"
+      options:
+        - "Required (الزامی)"
+        - "Not Specified"
+    validations:
+      required: true
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### قرارداد تست مشترک هسته (Core Auto-Test Contract)
+        *(برای بازه از فرمت `min-max` استفاده کنید. فیلدهای خالی در تست `SKIPPED` می‌شوند.)*
+  - type: "input"
+    id: "footprint_sqm"
+    attributes:
+      label: "متراژ / زیربنا به مترمربع (Footprint sqm | ±2%)"
+      placeholder: "50-65"
+    validations:
+      required: false
+  - type: "input"
+    id: "length_m"
+    attributes:
+      label: "طول مدل به متر (Length in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "width_m"
+    attributes:
+      label: "عرض مدل به متر (Width in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "height_m"
+    attributes:
+      label: "ارتفاع مدل به متر (Height in meters | ±2%)"
+      placeholder: "10-12"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_polygons"
+    attributes:
+      label: "حداکثر تعداد پالیگان / مثلث (Max Polygons - Strict)"
+      placeholder: "50000"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_points"
+    attributes:
+      label: "حداکثر تعداد پوینت / ورتکس (Max Points / Vertices - Strict)"
+      placeholder: "30000"
+    validations:
+      required: false
+  - type: "input"
+    id: "required_colors"
+    attributes:
+      label: "رنگ‌های الزامی مدیر (Required Colors - HEX | Strict CIELAB Match)"
+      description: "کدهای HEX با کاما جدا شوند؛ عدم رعایت باعث FAIL شدن Merge می‌شود"
+      placeholder: "#F8FAFC, #DC2626, #334155"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "animation_status"
+    attributes:
+      label: "وضعیت انیمیشن (Animation Status)"
+      options:
+        - "Not Specified"
+        - "none (Static)"
+        - "baked_clips"
+        - "skeletal_rigged"
+        - "shader_driven"
+    validations:
+      required: false
+  - type: "input"
+    id: "texture_specs"
+    attributes:
+      label: "وضعیت و محدودیت تکسچر (Texture Specs)"
+      description: "فرمت: max_count=6, max_res=4K, formats=png|ktx2"
+      placeholder: "max_count=6, max_res=4K, formats=png|ktx2"
+    validations:
+      required: false
+  - type: "textarea"
+    id: "additional_details"
+    attributes:
+      label: "جزئیات تکمیلی، سبک بصری و توضیحات متخصص"
+      placeholder: "سبک فوتورئالیستیک، تراز بودن کامل Pivot و سایر نکات اجرایی..."
+    validations:
+      required: false
+
+
+================================================================================
+REPO: assets-3d-models (archive/pre-migration-v0) | FILE: .github/ISSUE_TEMPLATE/02-avatar.yml
+================================================================================
+name: "🧑 آواتار و کاراکتر انسانی (RPM) | Avatar & Character"
+description: "تولید یا توسعه آواتار شهروندان، کاراکترهای VIP و NPC سازگار با Ready Player Me و Blendshapes"
+title: "[AVATAR] <OWNER-ID>/<model-slug>/<v1> - عنوان مدل"
+labels: ["3d-model", "spec-driven", "type:avatar"]
+body:
+  - type: "markdown"
+    attributes:
+      value: |
+        ### راهنمای قرارداد تست هوشمند (`MR-3D-EXEC-V5.0` | دسته: `avatar`)
+        * **فیلدهای ستاره‌دار (*)** برای مسیر، مالکیت و نوع عملیات **الزامی** هستند.
+        * **جستجوی مدل‌های موجود روی `main` برای ارتقا یا فورک:** پیش از پر کردن فیلد «مدل مرجع»، وارد [کاتالوگ زنده مدل‌ها (`catalog/CATALOG.md`)](https://github.com/iranpsc/Model3d-Metaverse-Rang/blob/main/catalog/CATALOG.md) شوید، با `Ctrl+F` مدل را پیدا کرده و مسیر دقیق آن را کپی کنید. ربات ایشو بلافاصله لینک مستقیم دانلود پوشه را کامنت می‌کند.
+        * **قواعد تست خودکار (`Zero-Override`):** ابعاد با **تلورانس ±۲٪**، پالیگان و پوینت با **سقف قطعی**، و رنگ‌های `HEX` مدیر با **تطبیق سخت‌گیرانه (`CIELAB ΔE`)** بررسی می‌شوند. فیلدهای خالی در تست **`SKIPPED`** خواهند شد.
+  - type: "dropdown"
+    id: "operation_type"
+    attributes:
+      label: "نوع عملیات (Operation Type)"
+      description: "مشخص کنید این سفارش برای ساخت مدل جدید است یا ارتقای نسخه رسمی مدل موجود"
+      options:
+        - "ساخت مدل جدید (New Model - v1)"
+        - "ارتقای نسخه رسمی مدل موجود (Official Upgrade - v2, v3, ...)"
+        - "فورک و توسعه متفاوت (Fork & Divergent Development)"
+    validations:
+      required: true
+  - type: "input"
+    id: "parent_model_ref"
+    attributes:
+      label: "مسیر مدل مرجع روی main (در صورت ارتقا یا فورک | Parent Model Ref)"
+      description: "برای یافتن مسیر دقیق از catalog/CATALOG.md استفاده کنید (مثلاً 01-investors-assets/BN-1000/lighthouse/v1). ربات ایشو لینک دانلود پوشه را خودکار ثبت می‌کند."
+      placeholder: "01-investors-assets/BN-1000/lighthouse/v1"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "asset_classification"
+    attributes:
+      label: "طبقه دایرکتوری مرکزی (Asset Classification)"
+      options:
+        - "01-investors-assets"
+        - "02-companies-holdings"
+        - "03-citizen-creations"
+        - "04-metarang-core-assets"
+        - "05-forked-developments"
+    validations:
+      required: true
+  - type: "input"
+    id: "primary_owner_id"
+    attributes:
+      label: "شناسه مالک اصلی / دایرکتوری (Primary Owner ID)"
+      description: "شناسه هلدینگ، صندوق سرمایه‌گذاری (مثلاً BN-1000) یا شناسه شهروندی (مثلاً HM-2000001)"
+      placeholder: "BN-1000"
+    validations:
+      required: true
+  - type: "input"
+    id: "model_slug"
+    attributes:
+      label: "نام استاندارد مدل (Model Slug - kebab-case)"
+      description: "فقط حروف کوچک انگلیسی، عدد و خط تیره"
+      placeholder: "citizen-vip-avatar"
+    validations:
+      required: true
+  - type: "input"
+    id: "version"
+    attributes:
+      label: "نسخه هدف (Target Version)"
+      description: "برای سفارش رسمی روی ایشو با پیشوند v وارد شود (v1, v2, v3)"
+      placeholder: "v1"
+      value: "v1"
+    validations:
+      required: true
+  - type: "input"
+    id: "zone"
+    attributes:
+      label: "محدوده مکانی / پروژه (Zone / Project)"
+      placeholder: "جزیره آریانا (Ariana Island)"
+    validations:
+      required: false
+  - type: "input"
+    id: "requester_citizen_id"
+    attributes:
+      label: "شناسه شهروندی درخواست‌دهنده / طراح (Citizen ID)"
+      description: "مطابق با بخش «درباره من» در سامانه متارنگ"
+      placeholder: "HM-2000001"
+    validations:
+      required: true
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### مشخصات اختصاصی این دسته (Category Plugin Specs)
+  - type: "dropdown"
+    id: "rpm_rig_standard"
+    attributes:
+      label: "استاندارد ریگ و اسکلت (Rigging & Skeleton Standard)"
+      options:
+        - "Ready Player Me Humanoid (الزامی)"
+        - "Mixamo Humanoid"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "blendshapes_policy"
+    attributes:
+      label: "وضعیت Blendshapes چهره و لب (Oculus Visemes + ARKit)"
+      options:
+        - "Mandatory (الزامی - Visemes + ARKit)"
+        - "Visemes Only (فقط حرکت لب)"
+    validations:
+      required: true
+  - type: "input"
+    id: "max_bones"
+    attributes:
+      label: "حداکثر تعداد استخوان (Max Bone Count)"
+      placeholder: "75"
+      value: "75"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "rest_pose"
+    attributes:
+      label: "حالت پایه اسکلت (Rest Pose)"
+      options:
+        - "T-Pose"
+        - "A-Pose"
+        - "Not Specified"
+    validations:
+      required: false
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### قرارداد تست مشترک هسته (Core Auto-Test Contract)
+        *(برای بازه از فرمت `min-max` استفاده کنید. فیلدهای خالی در تست `SKIPPED` می‌شوند.)*
+  - type: "input"
+    id: "length_m"
+    attributes:
+      label: "طول مدل به متر (Length in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "width_m"
+    attributes:
+      label: "عرض مدل به متر (Width in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "height_m"
+    attributes:
+      label: "ارتفاع مدل به متر (Height in meters | ±2%)"
+      placeholder: "10-12"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_polygons"
+    attributes:
+      label: "حداکثر تعداد پالیگان / مثلث (Max Polygons - Strict)"
+      placeholder: "50000"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_points"
+    attributes:
+      label: "حداکثر تعداد پوینت / ورتکس (Max Points / Vertices - Strict)"
+      placeholder: "30000"
+    validations:
+      required: false
+  - type: "input"
+    id: "required_colors"
+    attributes:
+      label: "رنگ‌های الزامی مدیر (Required Colors - HEX | Strict CIELAB Match)"
+      description: "کدهای HEX با کاما جدا شوند؛ عدم رعایت باعث FAIL شدن Merge می‌شود"
+      placeholder: "#F8FAFC, #DC2626, #334155"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "animation_status"
+    attributes:
+      label: "وضعیت انیمیشن (Animation Status)"
+      options:
+        - "Not Specified"
+        - "none (Static)"
+        - "baked_clips"
+        - "skeletal_rigged"
+        - "shader_driven"
+    validations:
+      required: false
+  - type: "input"
+    id: "texture_specs"
+    attributes:
+      label: "وضعیت و محدودیت تکسچر (Texture Specs)"
+      description: "فرمت: max_count=6, max_res=4K, formats=png|ktx2"
+      placeholder: "max_count=6, max_res=4K, formats=png|ktx2"
+    validations:
+      required: false
+  - type: "textarea"
+    id: "additional_details"
+    attributes:
+      label: "جزئیات تکمیلی، سبک بصری و توضیحات متخصص"
+      placeholder: "سبک فوتورئالیستیک، تراز بودن کامل Pivot و سایر نکات اجرایی..."
+    validations:
+      required: false
+
+
+================================================================================
+REPO: assets-3d-models (archive/pre-migration-v0) | FILE: .github/ISSUE_TEMPLATE/03-vehicle.yml
+================================================================================
+name: "🚗 وسایل نقلیه (زمینی، هوایی، دریایی) | Vehicles (Unity 6)"
+description: "ساخت یا توسعه خودرو، اتوبوس، موتور ۲ و ۴ چرخ، هلیکوپتر، هواپیما، جت‌پک، بالن، قایق و کشتی توریستی"
+title: "[VEHICLE] <OWNER-ID>/<model-slug>/<v1> - عنوان مدل"
+labels: ["3d-model", "spec-driven", "type:vehicle"]
+body:
+  - type: "markdown"
+    attributes:
+      value: |
+        ### راهنمای قرارداد تست هوشمند (`MR-3D-EXEC-V5.0` | دسته: `vehicle`)
+        * **فیلدهای ستاره‌دار (*)** برای مسیر، مالکیت و نوع عملیات **الزامی** هستند.
+        * **جستجوی مدل‌های موجود روی `main` برای ارتقا یا فورک:** پیش از پر کردن فیلد «مدل مرجع»، وارد [کاتالوگ زنده مدل‌ها (`catalog/CATALOG.md`)](https://github.com/iranpsc/Model3d-Metaverse-Rang/blob/main/catalog/CATALOG.md) شوید، با `Ctrl+F` مدل را پیدا کرده و مسیر دقیق آن را کپی کنید. ربات ایشو بلافاصله لینک مستقیم دانلود پوشه را کامنت می‌کند.
+        * **قواعد تست خودکار (`Zero-Override`):** ابعاد با **تلورانس ±۲٪**، پالیگان و پوینت با **سقف قطعی**، و رنگ‌های `HEX` مدیر با **تطبیق سخت‌گیرانه (`CIELAB ΔE`)** بررسی می‌شوند. فیلدهای خالی در تست **`SKIPPED`** خواهند شد.
+  - type: "dropdown"
+    id: "operation_type"
+    attributes:
+      label: "نوع عملیات (Operation Type)"
+      description: "مشخص کنید این سفارش برای ساخت مدل جدید است یا ارتقای نسخه رسمی مدل موجود"
+      options:
+        - "ساخت مدل جدید (New Model - v1)"
+        - "ارتقای نسخه رسمی مدل موجود (Official Upgrade - v2, v3, ...)"
+        - "فورک و توسعه متفاوت (Fork & Divergent Development)"
+    validations:
+      required: true
+  - type: "input"
+    id: "parent_model_ref"
+    attributes:
+      label: "مسیر مدل مرجع روی main (در صورت ارتقا یا فورک | Parent Model Ref)"
+      description: "برای یافتن مسیر دقیق از catalog/CATALOG.md استفاده کنید (مثلاً 01-investors-assets/BN-1000/lighthouse/v1). ربات ایشو لینک دانلود پوشه را خودکار ثبت می‌کند."
+      placeholder: "01-investors-assets/BN-1000/lighthouse/v1"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "asset_classification"
+    attributes:
+      label: "طبقه دایرکتوری مرکزی (Asset Classification)"
+      options:
+        - "01-investors-assets"
+        - "02-companies-holdings"
+        - "03-citizen-creations"
+        - "04-metarang-core-assets"
+        - "05-forked-developments"
+    validations:
+      required: true
+  - type: "input"
+    id: "primary_owner_id"
+    attributes:
+      label: "شناسه مالک اصلی / دایرکتوری (Primary Owner ID)"
+      description: "شناسه هلدینگ، صندوق سرمایه‌گذاری (مثلاً BN-1000) یا شناسه شهروندی (مثلاً HM-2000001)"
+      placeholder: "BN-1000"
+    validations:
+      required: true
+  - type: "input"
+    id: "model_slug"
+    attributes:
+      label: "نام استاندارد مدل (Model Slug - kebab-case)"
+      description: "فقط حروف کوچک انگلیسی، عدد و خط تیره"
+      placeholder: "ariana-electric-car"
+    validations:
+      required: true
+  - type: "input"
+    id: "version"
+    attributes:
+      label: "نسخه هدف (Target Version)"
+      description: "برای سفارش رسمی روی ایشو با پیشوند v وارد شود (v1, v2, v3)"
+      placeholder: "v1"
+      value: "v1"
+    validations:
+      required: true
+  - type: "input"
+    id: "zone"
+    attributes:
+      label: "محدوده مکانی / پروژه (Zone / Project)"
+      placeholder: "جزیره آریانا (Ariana Island)"
+    validations:
+      required: false
+  - type: "input"
+    id: "requester_citizen_id"
+    attributes:
+      label: "شناسه شهروندی درخواست‌دهنده / طراح (Citizen ID)"
+      description: "مطابق با بخش «درباره من» در سامانه متارنگ"
+      placeholder: "HM-2000001"
+    validations:
+      required: true
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### مشخصات اختصاصی این دسته (Category Plugin Specs)
+  - type: "dropdown"
+    id: "vehicle_subtype"
+    attributes:
+      label: "زیرنوع وسیله نقلیه (Vehicle Subtype - مبنای تست مش‌های Unity 6)"
+      description: "پلاگین vehicle.py دقیقاً نام مش‌های متحرک (چرخ، روتور، پروانه، درها) را بر اساس این گزینه تست می‌کند"
+      options:
+        - "car (خودرو سواری)"
+        - "bus (اتوبوس)"
+        - "motorcycle_2w (موتور دوچرخ)"
+        - "atv_4w (موتور چهارچرخ)"
+        - "helicopter (هلیکوپتر)"
+        - "airplane (هواپیما)"
+        - "jetpack (جت‌پک)"
+        - "hot_air_balloon (بالن)"
+        - "boat (قایق)"
+        - "tourist_ship (کشتی توریستی)"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "forward_axis"
+    attributes:
+      label: "جهت محور جلو (Unity 6 Forward Axis)"
+      options:
+        - "+Z Forward (استاندارد الزامی Unity 6)"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "emissive_lights"
+    attributes:
+      label: "چراغ‌های جلو/ترمز/ناوبری (Emissive Lights)"
+      options:
+        - "Required (الزامی)"
+        - "Not Specified"
+    validations:
+      required: false
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### قرارداد تست مشترک هسته (Core Auto-Test Contract)
+        *(برای بازه از فرمت `min-max` استفاده کنید. فیلدهای خالی در تست `SKIPPED` می‌شوند.)*
+  - type: "input"
+    id: "length_m"
+    attributes:
+      label: "طول مدل به متر (Length in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "width_m"
+    attributes:
+      label: "عرض مدل به متر (Width in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "height_m"
+    attributes:
+      label: "ارتفاع مدل به متر (Height in meters | ±2%)"
+      placeholder: "10-12"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_polygons"
+    attributes:
+      label: "حداکثر تعداد پالیگان / مثلث (Max Polygons - Strict)"
+      placeholder: "50000"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_points"
+    attributes:
+      label: "حداکثر تعداد پوینت / ورتکس (Max Points / Vertices - Strict)"
+      placeholder: "30000"
+    validations:
+      required: false
+  - type: "input"
+    id: "required_colors"
+    attributes:
+      label: "رنگ‌های الزامی مدیر (Required Colors - HEX | Strict CIELAB Match)"
+      description: "کدهای HEX با کاما جدا شوند؛ عدم رعایت باعث FAIL شدن Merge می‌شود"
+      placeholder: "#F8FAFC, #DC2626, #334155"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "animation_status"
+    attributes:
+      label: "وضعیت انیمیشن (Animation Status)"
+      options:
+        - "Not Specified"
+        - "none (Static)"
+        - "baked_clips"
+        - "skeletal_rigged"
+        - "shader_driven"
+    validations:
+      required: false
+  - type: "input"
+    id: "texture_specs"
+    attributes:
+      label: "وضعیت و محدودیت تکسچر (Texture Specs)"
+      description: "فرمت: max_count=6, max_res=4K, formats=png|ktx2"
+      placeholder: "max_count=6, max_res=4K, formats=png|ktx2"
+    validations:
+      required: false
+  - type: "textarea"
+    id: "additional_details"
+    attributes:
+      label: "جزئیات تکمیلی، سبک بصری و توضیحات متخصص"
+      placeholder: "سبک فوتورئالیستیک، تراز بودن کامل Pivot و سایر نکات اجرایی..."
+    validations:
+      required: false
+
+
+================================================================================
+REPO: assets-3d-models (archive/pre-migration-v0) | FILE: .github/ISSUE_TEMPLATE/04-wearable.yml
+================================================================================
+name: "👕 پوشاک، کفش و اکسسوری آواتار | Wearables & Accessories"
+description: "طراحی لباس، کلاه، عینک، کیف، جواهرات و آیتم‌های NFT سطح شهروندی منطبق با اسکلت RPM"
+title: "[WEARABLE] <OWNER-ID>/<model-slug>/<v1> - عنوان مدل"
+labels: ["3d-model", "spec-driven", "type:wearable"]
+body:
+  - type: "markdown"
+    attributes:
+      value: |
+        ### راهنمای قرارداد تست هوشمند (`MR-3D-EXEC-V5.0` | دسته: `wearable`)
+        * **فیلدهای ستاره‌دار (*)** برای مسیر، مالکیت و نوع عملیات **الزامی** هستند.
+        * **جستجوی مدل‌های موجود روی `main` برای ارتقا یا فورک:** پیش از پر کردن فیلد «مدل مرجع»، وارد [کاتالوگ زنده مدل‌ها (`catalog/CATALOG.md`)](https://github.com/iranpsc/Model3d-Metaverse-Rang/blob/main/catalog/CATALOG.md) شوید، با `Ctrl+F` مدل را پیدا کرده و مسیر دقیق آن را کپی کنید. ربات ایشو بلافاصله لینک مستقیم دانلود پوشه را کامنت می‌کند.
+        * **قواعد تست خودکار (`Zero-Override`):** ابعاد با **تلورانس ±۲٪**، پالیگان و پوینت با **سقف قطعی**، و رنگ‌های `HEX` مدیر با **تطبیق سخت‌گیرانه (`CIELAB ΔE`)** بررسی می‌شوند. فیلدهای خالی در تست **`SKIPPED`** خواهند شد.
+  - type: "dropdown"
+    id: "operation_type"
+    attributes:
+      label: "نوع عملیات (Operation Type)"
+      description: "مشخص کنید این سفارش برای ساخت مدل جدید است یا ارتقای نسخه رسمی مدل موجود"
+      options:
+        - "ساخت مدل جدید (New Model - v1)"
+        - "ارتقای نسخه رسمی مدل موجود (Official Upgrade - v2, v3, ...)"
+        - "فورک و توسعه متفاوت (Fork & Divergent Development)"
+    validations:
+      required: true
+  - type: "input"
+    id: "parent_model_ref"
+    attributes:
+      label: "مسیر مدل مرجع روی main (در صورت ارتقا یا فورک | Parent Model Ref)"
+      description: "برای یافتن مسیر دقیق از catalog/CATALOG.md استفاده کنید (مثلاً 01-investors-assets/BN-1000/lighthouse/v1). ربات ایشو لینک دانلود پوشه را خودکار ثبت می‌کند."
+      placeholder: "01-investors-assets/BN-1000/lighthouse/v1"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "asset_classification"
+    attributes:
+      label: "طبقه دایرکتوری مرکزی (Asset Classification)"
+      options:
+        - "01-investors-assets"
+        - "02-companies-holdings"
+        - "03-citizen-creations"
+        - "04-metarang-core-assets"
+        - "05-forked-developments"
+    validations:
+      required: true
+  - type: "input"
+    id: "primary_owner_id"
+    attributes:
+      label: "شناسه مالک اصلی / دایرکتوری (Primary Owner ID)"
+      description: "شناسه هلدینگ، صندوق سرمایه‌گذاری (مثلاً BN-1000) یا شناسه شهروندی (مثلاً HM-2000001)"
+      placeholder: "BN-1000"
+    validations:
+      required: true
+  - type: "input"
+    id: "model_slug"
+    attributes:
+      label: "نام استاندارد مدل (Model Slug - kebab-case)"
+      description: "فقط حروف کوچک انگلیسی، عدد و خط تیره"
+      placeholder: "cyber-jacket"
+    validations:
+      required: true
+  - type: "input"
+    id: "version"
+    attributes:
+      label: "نسخه هدف (Target Version)"
+      description: "برای سفارش رسمی روی ایشو با پیشوند v وارد شود (v1, v2, v3)"
+      placeholder: "v1"
+      value: "v1"
+    validations:
+      required: true
+  - type: "input"
+    id: "zone"
+    attributes:
+      label: "محدوده مکانی / پروژه (Zone / Project)"
+      placeholder: "جزیره آریانا (Ariana Island)"
+    validations:
+      required: false
+  - type: "input"
+    id: "requester_citizen_id"
+    attributes:
+      label: "شناسه شهروندی درخواست‌دهنده / طراح (Citizen ID)"
+      description: "مطابق با بخش «درباره من» در سامانه متارنگ"
+      placeholder: "HM-2000001"
+    validations:
+      required: true
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### مشخصات اختصاصی این دسته (Category Plugin Specs)
+  - type: "dropdown"
+    id: "wearable_slot"
+    attributes:
+      label: "ناحیه اتصال روی آواتار (Attachment Slot)"
+      options:
+        - "Top / Jacket (بالاتنه)"
+        - "Bottom / Pants (پایین‌تنه)"
+        - "Footwear (کفش)"
+        - "Headwear (کلاه/سر)"
+        - "Eyewear (عینک)"
+        - "Accessory / Bag (اکسسوری)"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "rpm_skinning"
+    attributes:
+      label: "انطباق Skinning با اسکلت Ready Player Me"
+      options:
+        - "Required (الزامی)"
+        - "Rigid Attachment (اتصال ثابت به استخوان)"
+    validations:
+      required: true
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### قرارداد تست مشترک هسته (Core Auto-Test Contract)
+        *(برای بازه از فرمت `min-max` استفاده کنید. فیلدهای خالی در تست `SKIPPED` می‌شوند.)*
+  - type: "input"
+    id: "length_m"
+    attributes:
+      label: "طول مدل به متر (Length in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "width_m"
+    attributes:
+      label: "عرض مدل به متر (Width in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "height_m"
+    attributes:
+      label: "ارتفاع مدل به متر (Height in meters | ±2%)"
+      placeholder: "10-12"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_polygons"
+    attributes:
+      label: "حداکثر تعداد پالیگان / مثلث (Max Polygons - Strict)"
+      placeholder: "50000"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_points"
+    attributes:
+      label: "حداکثر تعداد پوینت / ورتکس (Max Points / Vertices - Strict)"
+      placeholder: "30000"
+    validations:
+      required: false
+  - type: "input"
+    id: "required_colors"
+    attributes:
+      label: "رنگ‌های الزامی مدیر (Required Colors - HEX | Strict CIELAB Match)"
+      description: "کدهای HEX با کاما جدا شوند؛ عدم رعایت باعث FAIL شدن Merge می‌شود"
+      placeholder: "#F8FAFC, #DC2626, #334155"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "animation_status"
+    attributes:
+      label: "وضعیت انیمیشن (Animation Status)"
+      options:
+        - "Not Specified"
+        - "none (Static)"
+        - "baked_clips"
+        - "skeletal_rigged"
+        - "shader_driven"
+    validations:
+      required: false
+  - type: "input"
+    id: "texture_specs"
+    attributes:
+      label: "وضعیت و محدودیت تکسچر (Texture Specs)"
+      description: "فرمت: max_count=6, max_res=4K, formats=png|ktx2"
+      placeholder: "max_count=6, max_res=4K, formats=png|ktx2"
+    validations:
+      required: false
+  - type: "textarea"
+    id: "additional_details"
+    attributes:
+      label: "جزئیات تکمیلی، سبک بصری و توضیحات متخصص"
+      placeholder: "سبک فوتورئالیستیک، تراز بودن کامل Pivot و سایر نکات اجرایی..."
+    validations:
+      required: false
+
+
+================================================================================
+REPO: assets-3d-models (archive/pre-migration-v0) | FILE: .github/ISSUE_TEMPLATE/05-urban-prop.yml
+================================================================================
+name: "🪑 مبلمان و المان‌های شهری | Urban Props"
+description: "طراحی نیمکت، تیر چراغ برق، ایستگاه دوچرخه، تابلو، پل عابر و تجهیزات شهری"
+title: "[URBAN-PROP] <OWNER-ID>/<model-slug>/<v1> - عنوان مدل"
+labels: ["3d-model", "spec-driven", "type:urban-prop"]
+body:
+  - type: "markdown"
+    attributes:
+      value: |
+        ### راهنمای قرارداد تست هوشمند (`MR-3D-EXEC-V5.0` | دسته: `urban-prop`)
+        * **فیلدهای ستاره‌دار (*)** برای مسیر، مالکیت و نوع عملیات **الزامی** هستند.
+        * **جستجوی مدل‌های موجود روی `main` برای ارتقا یا فورک:** پیش از پر کردن فیلد «مدل مرجع»، وارد [کاتالوگ زنده مدل‌ها (`catalog/CATALOG.md`)](https://github.com/iranpsc/Model3d-Metaverse-Rang/blob/main/catalog/CATALOG.md) شوید، با `Ctrl+F` مدل را پیدا کرده و مسیر دقیق آن را کپی کنید. ربات ایشو بلافاصله لینک مستقیم دانلود پوشه را کامنت می‌کند.
+        * **قواعد تست خودکار (`Zero-Override`):** ابعاد با **تلورانس ±۲٪**، پالیگان و پوینت با **سقف قطعی**، و رنگ‌های `HEX` مدیر با **تطبیق سخت‌گیرانه (`CIELAB ΔE`)** بررسی می‌شوند. فیلدهای خالی در تست **`SKIPPED`** خواهند شد.
+  - type: "dropdown"
+    id: "operation_type"
+    attributes:
+      label: "نوع عملیات (Operation Type)"
+      description: "مشخص کنید این سفارش برای ساخت مدل جدید است یا ارتقای نسخه رسمی مدل موجود"
+      options:
+        - "ساخت مدل جدید (New Model - v1)"
+        - "ارتقای نسخه رسمی مدل موجود (Official Upgrade - v2, v3, ...)"
+        - "فورک و توسعه متفاوت (Fork & Divergent Development)"
+    validations:
+      required: true
+  - type: "input"
+    id: "parent_model_ref"
+    attributes:
+      label: "مسیر مدل مرجع روی main (در صورت ارتقا یا فورک | Parent Model Ref)"
+      description: "برای یافتن مسیر دقیق از catalog/CATALOG.md استفاده کنید (مثلاً 01-investors-assets/BN-1000/lighthouse/v1). ربات ایشو لینک دانلود پوشه را خودکار ثبت می‌کند."
+      placeholder: "01-investors-assets/BN-1000/lighthouse/v1"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "asset_classification"
+    attributes:
+      label: "طبقه دایرکتوری مرکزی (Asset Classification)"
+      options:
+        - "01-investors-assets"
+        - "02-companies-holdings"
+        - "03-citizen-creations"
+        - "04-metarang-core-assets"
+        - "05-forked-developments"
+    validations:
+      required: true
+  - type: "input"
+    id: "primary_owner_id"
+    attributes:
+      label: "شناسه مالک اصلی / دایرکتوری (Primary Owner ID)"
+      description: "شناسه هلدینگ، صندوق سرمایه‌گذاری (مثلاً BN-1000) یا شناسه شهروندی (مثلاً HM-2000001)"
+      placeholder: "BN-1000"
+    validations:
+      required: true
+  - type: "input"
+    id: "model_slug"
+    attributes:
+      label: "نام استاندارد مدل (Model Slug - kebab-case)"
+      description: "فقط حروف کوچک انگلیسی، عدد و خط تیره"
+      placeholder: "ariana-bench"
+    validations:
+      required: true
+  - type: "input"
+    id: "version"
+    attributes:
+      label: "نسخه هدف (Target Version)"
+      description: "برای سفارش رسمی روی ایشو با پیشوند v وارد شود (v1, v2, v3)"
+      placeholder: "v1"
+      value: "v1"
+    validations:
+      required: true
+  - type: "input"
+    id: "zone"
+    attributes:
+      label: "محدوده مکانی / پروژه (Zone / Project)"
+      placeholder: "جزیره آریانا (Ariana Island)"
+    validations:
+      required: false
+  - type: "input"
+    id: "requester_citizen_id"
+    attributes:
+      label: "شناسه شهروندی درخواست‌دهنده / طراح (Citizen ID)"
+      description: "مطابق با بخش «درباره من» در سامانه متارنگ"
+      placeholder: "HM-2000001"
+    validations:
+      required: true
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### مشخصات اختصاصی این دسته (Category Plugin Specs)
+  - type: "dropdown"
+    id: "lod_required"
+    attributes:
+      label: "نیاز به سطوح جزئیات (LOD Support)"
+      options:
+        - "Not Specified"
+        - "LOD0 + LOD1 Required"
+        - "LOD0 + LOD1 + LOD2 Required"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "ground_aligned"
+    attributes:
+      label: "تراز کف روی Y=0 برای چیدمان انبوه"
+      options:
+        - "Required (الزامی)"
+        - "Not Specified"
+    validations:
+      required: true
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### قرارداد تست مشترک هسته (Core Auto-Test Contract)
+        *(برای بازه از فرمت `min-max` استفاده کنید. فیلدهای خالی در تست `SKIPPED` می‌شوند.)*
+  - type: "input"
+    id: "footprint_sqm"
+    attributes:
+      label: "متراژ / زیربنا به مترمربع (Footprint sqm | ±2%)"
+      placeholder: "50-65"
+    validations:
+      required: false
+  - type: "input"
+    id: "length_m"
+    attributes:
+      label: "طول مدل به متر (Length in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "width_m"
+    attributes:
+      label: "عرض مدل به متر (Width in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "height_m"
+    attributes:
+      label: "ارتفاع مدل به متر (Height in meters | ±2%)"
+      placeholder: "10-12"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_polygons"
+    attributes:
+      label: "حداکثر تعداد پالیگان / مثلث (Max Polygons - Strict)"
+      placeholder: "50000"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_points"
+    attributes:
+      label: "حداکثر تعداد پوینت / ورتکس (Max Points / Vertices - Strict)"
+      placeholder: "30000"
+    validations:
+      required: false
+  - type: "input"
+    id: "required_colors"
+    attributes:
+      label: "رنگ‌های الزامی مدیر (Required Colors - HEX | Strict CIELAB Match)"
+      description: "کدهای HEX با کاما جدا شوند؛ عدم رعایت باعث FAIL شدن Merge می‌شود"
+      placeholder: "#F8FAFC, #DC2626, #334155"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "animation_status"
+    attributes:
+      label: "وضعیت انیمیشن (Animation Status)"
+      options:
+        - "Not Specified"
+        - "none (Static)"
+        - "baked_clips"
+        - "skeletal_rigged"
+        - "shader_driven"
+    validations:
+      required: false
+  - type: "input"
+    id: "texture_specs"
+    attributes:
+      label: "وضعیت و محدودیت تکسچر (Texture Specs)"
+      description: "فرمت: max_count=6, max_res=4K, formats=png|ktx2"
+      placeholder: "max_count=6, max_res=4K, formats=png|ktx2"
+    validations:
+      required: false
+  - type: "textarea"
+    id: "additional_details"
+    attributes:
+      label: "جزئیات تکمیلی، سبک بصری و توضیحات متخصص"
+      placeholder: "سبک فوتورئالیستیک، تراز بودن کامل Pivot و سایر نکات اجرایی..."
+    validations:
+      required: false
+
+
+================================================================================
+REPO: assets-3d-models (archive/pre-migration-v0) | FILE: .github/ISSUE_TEMPLATE/06-interior-decor.yml
+================================================================================
+name: "🛋️ دکوراسیون داخلی و اثاثیه | Interior Decor"
+description: "طراحی مبلمان اداری و مسکونی، میز، صندلی، تجهیزات فروشگاهی و گالری"
+title: "[INTERIOR] <OWNER-ID>/<model-slug>/<v1> - عنوان مدل"
+labels: ["3d-model", "spec-driven", "type:interior-decor"]
+body:
+  - type: "markdown"
+    attributes:
+      value: |
+        ### راهنمای قرارداد تست هوشمند (`MR-3D-EXEC-V5.0` | دسته: `interior-decor`)
+        * **فیلدهای ستاره‌دار (*)** برای مسیر، مالکیت و نوع عملیات **الزامی** هستند.
+        * **جستجوی مدل‌های موجود روی `main` برای ارتقا یا فورک:** پیش از پر کردن فیلد «مدل مرجع»، وارد [کاتالوگ زنده مدل‌ها (`catalog/CATALOG.md`)](https://github.com/iranpsc/Model3d-Metaverse-Rang/blob/main/catalog/CATALOG.md) شوید، با `Ctrl+F` مدل را پیدا کرده و مسیر دقیق آن را کپی کنید. ربات ایشو بلافاصله لینک مستقیم دانلود پوشه را کامنت می‌کند.
+        * **قواعد تست خودکار (`Zero-Override`):** ابعاد با **تلورانس ±۲٪**، پالیگان و پوینت با **سقف قطعی**، و رنگ‌های `HEX` مدیر با **تطبیق سخت‌گیرانه (`CIELAB ΔE`)** بررسی می‌شوند. فیلدهای خالی در تست **`SKIPPED`** خواهند شد.
+  - type: "dropdown"
+    id: "operation_type"
+    attributes:
+      label: "نوع عملیات (Operation Type)"
+      description: "مشخص کنید این سفارش برای ساخت مدل جدید است یا ارتقای نسخه رسمی مدل موجود"
+      options:
+        - "ساخت مدل جدید (New Model - v1)"
+        - "ارتقای نسخه رسمی مدل موجود (Official Upgrade - v2, v3, ...)"
+        - "فورک و توسعه متفاوت (Fork & Divergent Development)"
+    validations:
+      required: true
+  - type: "input"
+    id: "parent_model_ref"
+    attributes:
+      label: "مسیر مدل مرجع روی main (در صورت ارتقا یا فورک | Parent Model Ref)"
+      description: "برای یافتن مسیر دقیق از catalog/CATALOG.md استفاده کنید (مثلاً 01-investors-assets/BN-1000/lighthouse/v1). ربات ایشو لینک دانلود پوشه را خودکار ثبت می‌کند."
+      placeholder: "01-investors-assets/BN-1000/lighthouse/v1"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "asset_classification"
+    attributes:
+      label: "طبقه دایرکتوری مرکزی (Asset Classification)"
+      options:
+        - "01-investors-assets"
+        - "02-companies-holdings"
+        - "03-citizen-creations"
+        - "04-metarang-core-assets"
+        - "05-forked-developments"
+    validations:
+      required: true
+  - type: "input"
+    id: "primary_owner_id"
+    attributes:
+      label: "شناسه مالک اصلی / دایرکتوری (Primary Owner ID)"
+      description: "شناسه هلدینگ، صندوق سرمایه‌گذاری (مثلاً BN-1000) یا شناسه شهروندی (مثلاً HM-2000001)"
+      placeholder: "BN-1000"
+    validations:
+      required: true
+  - type: "input"
+    id: "model_slug"
+    attributes:
+      label: "نام استاندارد مدل (Model Slug - kebab-case)"
+      description: "فقط حروف کوچک انگلیسی، عدد و خط تیره"
+      placeholder: "executive-desk"
+    validations:
+      required: true
+  - type: "input"
+    id: "version"
+    attributes:
+      label: "نسخه هدف (Target Version)"
+      description: "برای سفارش رسمی روی ایشو با پیشوند v وارد شود (v1, v2, v3)"
+      placeholder: "v1"
+      value: "v1"
+    validations:
+      required: true
+  - type: "input"
+    id: "zone"
+    attributes:
+      label: "محدوده مکانی / پروژه (Zone / Project)"
+      placeholder: "جزیره آریانا (Ariana Island)"
+    validations:
+      required: false
+  - type: "input"
+    id: "requester_citizen_id"
+    attributes:
+      label: "شناسه شهروندی درخواست‌دهنده / طراح (Citizen ID)"
+      description: "مطابق با بخش «درباره من» در سامانه متارنگ"
+      placeholder: "HM-2000001"
+    validations:
+      required: true
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### مشخصات اختصاصی این دسته (Category Plugin Specs)
+  - type: "dropdown"
+    id: "ergonomic_scale"
+    attributes:
+      label: "انطباق با مقیاس ارگونومیک انسانی (Real-world Meters)"
+      options:
+        - "Required (الزامی)"
+        - "Not Specified"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "pbr_workflow"
+    attributes:
+      label: "استاندارد متریال PBR (Metallic-Roughness)"
+      options:
+        - "Required (الزامی)"
+        - "Not Specified"
+    validations:
+      required: false
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### قرارداد تست مشترک هسته (Core Auto-Test Contract)
+        *(برای بازه از فرمت `min-max` استفاده کنید. فیلدهای خالی در تست `SKIPPED` می‌شوند.)*
+  - type: "input"
+    id: "length_m"
+    attributes:
+      label: "طول مدل به متر (Length in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "width_m"
+    attributes:
+      label: "عرض مدل به متر (Width in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "height_m"
+    attributes:
+      label: "ارتفاع مدل به متر (Height in meters | ±2%)"
+      placeholder: "10-12"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_polygons"
+    attributes:
+      label: "حداکثر تعداد پالیگان / مثلث (Max Polygons - Strict)"
+      placeholder: "50000"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_points"
+    attributes:
+      label: "حداکثر تعداد پوینت / ورتکس (Max Points / Vertices - Strict)"
+      placeholder: "30000"
+    validations:
+      required: false
+  - type: "input"
+    id: "required_colors"
+    attributes:
+      label: "رنگ‌های الزامی مدیر (Required Colors - HEX | Strict CIELAB Match)"
+      description: "کدهای HEX با کاما جدا شوند؛ عدم رعایت باعث FAIL شدن Merge می‌شود"
+      placeholder: "#F8FAFC, #DC2626, #334155"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "animation_status"
+    attributes:
+      label: "وضعیت انیمیشن (Animation Status)"
+      options:
+        - "Not Specified"
+        - "none (Static)"
+        - "baked_clips"
+        - "skeletal_rigged"
+        - "shader_driven"
+    validations:
+      required: false
+  - type: "input"
+    id: "texture_specs"
+    attributes:
+      label: "وضعیت و محدودیت تکسچر (Texture Specs)"
+      description: "فرمت: max_count=6, max_res=4K, formats=png|ktx2"
+      placeholder: "max_count=6, max_res=4K, formats=png|ktx2"
+    validations:
+      required: false
+  - type: "textarea"
+    id: "additional_details"
+    attributes:
+      label: "جزئیات تکمیلی، سبک بصری و توضیحات متخصص"
+      placeholder: "سبک فوتورئالیستیک، تراز بودن کامل Pivot و سایر نکات اجرایی..."
+    validations:
+      required: false
+
+
+================================================================================
+REPO: assets-3d-models (archive/pre-migration-v0) | FILE: .github/ISSUE_TEMPLATE/07-foliage-nature.yml
+================================================================================
+name: "🌿 گیاهان، درختان و طبیعت | Foliage & Nature"
+description: "طراحی نخل‌های جزیره آریانا، درختان، بوته‌ها، گل‌آرایی و صخره‌ها"
+title: "[FOLIAGE] <OWNER-ID>/<model-slug>/<v1> - عنوان مدل"
+labels: ["3d-model", "spec-driven", "type:foliage-nature"]
+body:
+  - type: "markdown"
+    attributes:
+      value: |
+        ### راهنمای قرارداد تست هوشمند (`MR-3D-EXEC-V5.0` | دسته: `foliage-nature`)
+        * **فیلدهای ستاره‌دار (*)** برای مسیر، مالکیت و نوع عملیات **الزامی** هستند.
+        * **جستجوی مدل‌های موجود روی `main` برای ارتقا یا فورک:** پیش از پر کردن فیلد «مدل مرجع»، وارد [کاتالوگ زنده مدل‌ها (`catalog/CATALOG.md`)](https://github.com/iranpsc/Model3d-Metaverse-Rang/blob/main/catalog/CATALOG.md) شوید، با `Ctrl+F` مدل را پیدا کرده و مسیر دقیق آن را کپی کنید. ربات ایشو بلافاصله لینک مستقیم دانلود پوشه را کامنت می‌کند.
+        * **قواعد تست خودکار (`Zero-Override`):** ابعاد با **تلورانس ±۲٪**، پالیگان و پوینت با **سقف قطعی**، و رنگ‌های `HEX` مدیر با **تطبیق سخت‌گیرانه (`CIELAB ΔE`)** بررسی می‌شوند. فیلدهای خالی در تست **`SKIPPED`** خواهند شد.
+  - type: "dropdown"
+    id: "operation_type"
+    attributes:
+      label: "نوع عملیات (Operation Type)"
+      description: "مشخص کنید این سفارش برای ساخت مدل جدید است یا ارتقای نسخه رسمی مدل موجود"
+      options:
+        - "ساخت مدل جدید (New Model - v1)"
+        - "ارتقای نسخه رسمی مدل موجود (Official Upgrade - v2, v3, ...)"
+        - "فورک و توسعه متفاوت (Fork & Divergent Development)"
+    validations:
+      required: true
+  - type: "input"
+    id: "parent_model_ref"
+    attributes:
+      label: "مسیر مدل مرجع روی main (در صورت ارتقا یا فورک | Parent Model Ref)"
+      description: "برای یافتن مسیر دقیق از catalog/CATALOG.md استفاده کنید (مثلاً 01-investors-assets/BN-1000/lighthouse/v1). ربات ایشو لینک دانلود پوشه را خودکار ثبت می‌کند."
+      placeholder: "01-investors-assets/BN-1000/lighthouse/v1"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "asset_classification"
+    attributes:
+      label: "طبقه دایرکتوری مرکزی (Asset Classification)"
+      options:
+        - "01-investors-assets"
+        - "02-companies-holdings"
+        - "03-citizen-creations"
+        - "04-metarang-core-assets"
+        - "05-forked-developments"
+    validations:
+      required: true
+  - type: "input"
+    id: "primary_owner_id"
+    attributes:
+      label: "شناسه مالک اصلی / دایرکتوری (Primary Owner ID)"
+      description: "شناسه هلدینگ، صندوق سرمایه‌گذاری (مثلاً BN-1000) یا شناسه شهروندی (مثلاً HM-2000001)"
+      placeholder: "BN-1000"
+    validations:
+      required: true
+  - type: "input"
+    id: "model_slug"
+    attributes:
+      label: "نام استاندارد مدل (Model Slug - kebab-case)"
+      description: "فقط حروف کوچک انگلیسی، عدد و خط تیره"
+      placeholder: "ariana-palm-tree"
+    validations:
+      required: true
+  - type: "input"
+    id: "version"
+    attributes:
+      label: "نسخه هدف (Target Version)"
+      description: "برای سفارش رسمی روی ایشو با پیشوند v وارد شود (v1, v2, v3)"
+      placeholder: "v1"
+      value: "v1"
+    validations:
+      required: true
+  - type: "input"
+    id: "zone"
+    attributes:
+      label: "محدوده مکانی / پروژه (Zone / Project)"
+      placeholder: "جزیره آریانا (Ariana Island)"
+    validations:
+      required: false
+  - type: "input"
+    id: "requester_citizen_id"
+    attributes:
+      label: "شناسه شهروندی درخواست‌دهنده / طراح (Citizen ID)"
+      description: "مطابق با بخش «درباره من» در سامانه متارنگ"
+      placeholder: "HM-2000001"
+    validations:
+      required: true
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### مشخصات اختصاصی این دسته (Category Plugin Specs)
+  - type: "dropdown"
+    id: "alpha_mode"
+    attributes:
+      label: "حالت رندر برگ‌ها (Alpha / Cutout Mode)"
+      options:
+        - "MASK / Cutout (بهینه برای WebGL/VR)"
+        - "BLEND"
+        - "Not Specified"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "lod_required"
+    attributes:
+      label: "سطوح LOD برای فضای سبز انبوه"
+      options:
+        - "Not Specified"
+        - "Required (الزامی)"
+    validations:
+      required: false
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### قرارداد تست مشترک هسته (Core Auto-Test Contract)
+        *(برای بازه از فرمت `min-max` استفاده کنید. فیلدهای خالی در تست `SKIPPED` می‌شوند.)*
+  - type: "input"
+    id: "length_m"
+    attributes:
+      label: "طول مدل به متر (Length in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "width_m"
+    attributes:
+      label: "عرض مدل به متر (Width in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "height_m"
+    attributes:
+      label: "ارتفاع مدل به متر (Height in meters | ±2%)"
+      placeholder: "10-12"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_polygons"
+    attributes:
+      label: "حداکثر تعداد پالیگان / مثلث (Max Polygons - Strict)"
+      placeholder: "50000"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_points"
+    attributes:
+      label: "حداکثر تعداد پوینت / ورتکس (Max Points / Vertices - Strict)"
+      placeholder: "30000"
+    validations:
+      required: false
+  - type: "input"
+    id: "required_colors"
+    attributes:
+      label: "رنگ‌های الزامی مدیر (Required Colors - HEX | Strict CIELAB Match)"
+      description: "کدهای HEX با کاما جدا شوند؛ عدم رعایت باعث FAIL شدن Merge می‌شود"
+      placeholder: "#F8FAFC, #DC2626, #334155"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "animation_status"
+    attributes:
+      label: "وضعیت انیمیشن (Animation Status)"
+      options:
+        - "Not Specified"
+        - "none (Static)"
+        - "baked_clips"
+        - "skeletal_rigged"
+        - "shader_driven"
+    validations:
+      required: false
+  - type: "input"
+    id: "texture_specs"
+    attributes:
+      label: "وضعیت و محدودیت تکسچر (Texture Specs)"
+      description: "فرمت: max_count=6, max_res=4K, formats=png|ktx2"
+      placeholder: "max_count=6, max_res=4K, formats=png|ktx2"
+    validations:
+      required: false
+  - type: "textarea"
+    id: "additional_details"
+    attributes:
+      label: "جزئیات تکمیلی، سبک بصری و توضیحات متخصص"
+      placeholder: "سبک فوتورئالیستیک، تراز بودن کامل Pivot و سایر نکات اجرایی..."
+    validations:
+      required: false
+
+
+================================================================================
+REPO: assets-3d-models (archive/pre-migration-v0) | FILE: .github/ISSUE_TEMPLATE/08-tech-gadget.yml
+================================================================================
+name: "📱 گجت‌ها، تجهیزات هوشمند و ربات | Tech & Gadgets"
+description: "طراحی موبایل، پنل هولوگرافیک، دروازه تله‌پورت، کیوسک هوشمند و پهپاد"
+title: "[TECH] <OWNER-ID>/<model-slug>/<v1> - عنوان مدل"
+labels: ["3d-model", "spec-driven", "type:tech-gadget"]
+body:
+  - type: "markdown"
+    attributes:
+      value: |
+        ### راهنمای قرارداد تست هوشمند (`MR-3D-EXEC-V5.0` | دسته: `tech-gadget`)
+        * **فیلدهای ستاره‌دار (*)** برای مسیر، مالکیت و نوع عملیات **الزامی** هستند.
+        * **جستجوی مدل‌های موجود روی `main` برای ارتقا یا فورک:** پیش از پر کردن فیلد «مدل مرجع»، وارد [کاتالوگ زنده مدل‌ها (`catalog/CATALOG.md`)](https://github.com/iranpsc/Model3d-Metaverse-Rang/blob/main/catalog/CATALOG.md) شوید، با `Ctrl+F` مدل را پیدا کرده و مسیر دقیق آن را کپی کنید. ربات ایشو بلافاصله لینک مستقیم دانلود پوشه را کامنت می‌کند.
+        * **قواعد تست خودکار (`Zero-Override`):** ابعاد با **تلورانس ±۲٪**، پالیگان و پوینت با **سقف قطعی**، و رنگ‌های `HEX` مدیر با **تطبیق سخت‌گیرانه (`CIELAB ΔE`)** بررسی می‌شوند. فیلدهای خالی در تست **`SKIPPED`** خواهند شد.
+  - type: "dropdown"
+    id: "operation_type"
+    attributes:
+      label: "نوع عملیات (Operation Type)"
+      description: "مشخص کنید این سفارش برای ساخت مدل جدید است یا ارتقای نسخه رسمی مدل موجود"
+      options:
+        - "ساخت مدل جدید (New Model - v1)"
+        - "ارتقای نسخه رسمی مدل موجود (Official Upgrade - v2, v3, ...)"
+        - "فورک و توسعه متفاوت (Fork & Divergent Development)"
+    validations:
+      required: true
+  - type: "input"
+    id: "parent_model_ref"
+    attributes:
+      label: "مسیر مدل مرجع روی main (در صورت ارتقا یا فورک | Parent Model Ref)"
+      description: "برای یافتن مسیر دقیق از catalog/CATALOG.md استفاده کنید (مثلاً 01-investors-assets/BN-1000/lighthouse/v1). ربات ایشو لینک دانلود پوشه را خودکار ثبت می‌کند."
+      placeholder: "01-investors-assets/BN-1000/lighthouse/v1"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "asset_classification"
+    attributes:
+      label: "طبقه دایرکتوری مرکزی (Asset Classification)"
+      options:
+        - "01-investors-assets"
+        - "02-companies-holdings"
+        - "03-citizen-creations"
+        - "04-metarang-core-assets"
+        - "05-forked-developments"
+    validations:
+      required: true
+  - type: "input"
+    id: "primary_owner_id"
+    attributes:
+      label: "شناسه مالک اصلی / دایرکتوری (Primary Owner ID)"
+      description: "شناسه هلدینگ، صندوق سرمایه‌گذاری (مثلاً BN-1000) یا شناسه شهروندی (مثلاً HM-2000001)"
+      placeholder: "BN-1000"
+    validations:
+      required: true
+  - type: "input"
+    id: "model_slug"
+    attributes:
+      label: "نام استاندارد مدل (Model Slug - kebab-case)"
+      description: "فقط حروف کوچک انگلیسی، عدد و خط تیره"
+      placeholder: "teleport-gate"
+    validations:
+      required: true
+  - type: "input"
+    id: "version"
+    attributes:
+      label: "نسخه هدف (Target Version)"
+      description: "برای سفارش رسمی روی ایشو با پیشوند v وارد شود (v1, v2, v3)"
+      placeholder: "v1"
+      value: "v1"
+    validations:
+      required: true
+  - type: "input"
+    id: "zone"
+    attributes:
+      label: "محدوده مکانی / پروژه (Zone / Project)"
+      placeholder: "جزیره آریانا (Ariana Island)"
+    validations:
+      required: false
+  - type: "input"
+    id: "requester_citizen_id"
+    attributes:
+      label: "شناسه شهروندی درخواست‌دهنده / طراح (Citizen ID)"
+      description: "مطابق با بخش «درباره من» در سامانه متارنگ"
+      placeholder: "HM-2000001"
+    validations:
+      required: true
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### مشخصات اختصاصی این دسته (Category Plugin Specs)
+  - type: "dropdown"
+    id: "screen_mesh_required"
+    attributes:
+      label: "تفکیک مش نمایشگر جهت اتصال UI/Video (Screen_Mesh)"
+      options:
+        - "Not Specified"
+        - "Required (الزامی)"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "emissive_required"
+    attributes:
+      label: "متریال Emissive برای بخش‌های نوری/هولوگرام"
+      options:
+        - "Not Specified"
+        - "Required (الزامی)"
+    validations:
+      required: false
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### قرارداد تست مشترک هسته (Core Auto-Test Contract)
+        *(برای بازه از فرمت `min-max` استفاده کنید. فیلدهای خالی در تست `SKIPPED` می‌شوند.)*
+  - type: "input"
+    id: "length_m"
+    attributes:
+      label: "طول مدل به متر (Length in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "width_m"
+    attributes:
+      label: "عرض مدل به متر (Width in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "height_m"
+    attributes:
+      label: "ارتفاع مدل به متر (Height in meters | ±2%)"
+      placeholder: "10-12"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_polygons"
+    attributes:
+      label: "حداکثر تعداد پالیگان / مثلث (Max Polygons - Strict)"
+      placeholder: "50000"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_points"
+    attributes:
+      label: "حداکثر تعداد پوینت / ورتکس (Max Points / Vertices - Strict)"
+      placeholder: "30000"
+    validations:
+      required: false
+  - type: "input"
+    id: "required_colors"
+    attributes:
+      label: "رنگ‌های الزامی مدیر (Required Colors - HEX | Strict CIELAB Match)"
+      description: "کدهای HEX با کاما جدا شوند؛ عدم رعایت باعث FAIL شدن Merge می‌شود"
+      placeholder: "#F8FAFC, #DC2626, #334155"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "animation_status"
+    attributes:
+      label: "وضعیت انیمیشن (Animation Status)"
+      options:
+        - "Not Specified"
+        - "none (Static)"
+        - "baked_clips"
+        - "skeletal_rigged"
+        - "shader_driven"
+    validations:
+      required: false
+  - type: "input"
+    id: "texture_specs"
+    attributes:
+      label: "وضعیت و محدودیت تکسچر (Texture Specs)"
+      description: "فرمت: max_count=6, max_res=4K, formats=png|ktx2"
+      placeholder: "max_count=6, max_res=4K, formats=png|ktx2"
+    validations:
+      required: false
+  - type: "textarea"
+    id: "additional_details"
+    attributes:
+      label: "جزئیات تکمیلی، سبک بصری و توضیحات متخصص"
+      placeholder: "سبک فوتورئالیستیک، تراز بودن کامل Pivot و سایر نکات اجرایی..."
+    validations:
+      required: false
+
+
+================================================================================
+REPO: assets-3d-models (archive/pre-migration-v0) | FILE: .github/ISSUE_TEMPLATE/09-art-sculpture.yml
+================================================================================
+name: "🗿 آثار هنری، مجسمه و کلکسیونی (NFT) | Art & Sculptures"
+description: "ساخت مجسمه‌های شهری، تابلوهای هنری و آثار کلکسیونی NFT"
+title: "[ART] <OWNER-ID>/<model-slug>/<v1> - عنوان مدل"
+labels: ["3d-model", "spec-driven", "type:art-sculpture"]
+body:
+  - type: "markdown"
+    attributes:
+      value: |
+        ### راهنمای قرارداد تست هوشمند (`MR-3D-EXEC-V5.0` | دسته: `art-sculpture`)
+        * **فیلدهای ستاره‌دار (*)** برای مسیر، مالکیت و نوع عملیات **الزامی** هستند.
+        * **جستجوی مدل‌های موجود روی `main` برای ارتقا یا فورک:** پیش از پر کردن فیلد «مدل مرجع»، وارد [کاتالوگ زنده مدل‌ها (`catalog/CATALOG.md`)](https://github.com/iranpsc/Model3d-Metaverse-Rang/blob/main/catalog/CATALOG.md) شوید، با `Ctrl+F` مدل را پیدا کرده و مسیر دقیق آن را کپی کنید. ربات ایشو بلافاصله لینک مستقیم دانلود پوشه را کامنت می‌کند.
+        * **قواعد تست خودکار (`Zero-Override`):** ابعاد با **تلورانس ±۲٪**، پالیگان و پوینت با **سقف قطعی**، و رنگ‌های `HEX` مدیر با **تطبیق سخت‌گیرانه (`CIELAB ΔE`)** بررسی می‌شوند. فیلدهای خالی در تست **`SKIPPED`** خواهند شد.
+  - type: "dropdown"
+    id: "operation_type"
+    attributes:
+      label: "نوع عملیات (Operation Type)"
+      description: "مشخص کنید این سفارش برای ساخت مدل جدید است یا ارتقای نسخه رسمی مدل موجود"
+      options:
+        - "ساخت مدل جدید (New Model - v1)"
+        - "ارتقای نسخه رسمی مدل موجود (Official Upgrade - v2, v3, ...)"
+        - "فورک و توسعه متفاوت (Fork & Divergent Development)"
+    validations:
+      required: true
+  - type: "input"
+    id: "parent_model_ref"
+    attributes:
+      label: "مسیر مدل مرجع روی main (در صورت ارتقا یا فورک | Parent Model Ref)"
+      description: "برای یافتن مسیر دقیق از catalog/CATALOG.md استفاده کنید (مثلاً 01-investors-assets/BN-1000/lighthouse/v1). ربات ایشو لینک دانلود پوشه را خودکار ثبت می‌کند."
+      placeholder: "01-investors-assets/BN-1000/lighthouse/v1"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "asset_classification"
+    attributes:
+      label: "طبقه دایرکتوری مرکزی (Asset Classification)"
+      options:
+        - "01-investors-assets"
+        - "02-companies-holdings"
+        - "03-citizen-creations"
+        - "04-metarang-core-assets"
+        - "05-forked-developments"
+    validations:
+      required: true
+  - type: "input"
+    id: "primary_owner_id"
+    attributes:
+      label: "شناسه مالک اصلی / دایرکتوری (Primary Owner ID)"
+      description: "شناسه هلدینگ، صندوق سرمایه‌گذاری (مثلاً BN-1000) یا شناسه شهروندی (مثلاً HM-2000001)"
+      placeholder: "BN-1000"
+    validations:
+      required: true
+  - type: "input"
+    id: "model_slug"
+    attributes:
+      label: "نام استاندارد مدل (Model Slug - kebab-case)"
+      description: "فقط حروف کوچک انگلیسی، عدد و خط تیره"
+      placeholder: "ariana-monument"
+    validations:
+      required: true
+  - type: "input"
+    id: "version"
+    attributes:
+      label: "نسخه هدف (Target Version)"
+      description: "برای سفارش رسمی روی ایشو با پیشوند v وارد شود (v1, v2, v3)"
+      placeholder: "v1"
+      value: "v1"
+    validations:
+      required: true
+  - type: "input"
+    id: "zone"
+    attributes:
+      label: "محدوده مکانی / پروژه (Zone / Project)"
+      placeholder: "جزیره آریانا (Ariana Island)"
+    validations:
+      required: false
+  - type: "input"
+    id: "requester_citizen_id"
+    attributes:
+      label: "شناسه شهروندی درخواست‌دهنده / طراح (Citizen ID)"
+      description: "مطابق با بخش «درباره من» در سامانه متارنگ"
+      placeholder: "HM-2000001"
+    validations:
+      required: true
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### مشخصات اختصاصی این دسته (Category Plugin Specs)
+  - type: "dropdown"
+    id: "pedestal_included"
+    attributes:
+      label: "شامل پایه نصب استاندارد (Pedestal / Frame)"
+      options:
+        - "Not Specified"
+        - "Required (الزامی)"
+        - "No Pedestal"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "nft_mint_ready"
+    attributes:
+      label: "آمادگی برای ضرب NFT در قراردادهای متارنگ"
+      options:
+        - "Yes (بله)"
+        - "No (خیر)"
+    validations:
+      required: false
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### قرارداد تست مشترک هسته (Core Auto-Test Contract)
+        *(برای بازه از فرمت `min-max` استفاده کنید. فیلدهای خالی در تست `SKIPPED` می‌شوند.)*
+  - type: "input"
+    id: "length_m"
+    attributes:
+      label: "طول مدل به متر (Length in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "width_m"
+    attributes:
+      label: "عرض مدل به متر (Width in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "height_m"
+    attributes:
+      label: "ارتفاع مدل به متر (Height in meters | ±2%)"
+      placeholder: "10-12"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_polygons"
+    attributes:
+      label: "حداکثر تعداد پالیگان / مثلث (Max Polygons - Strict)"
+      placeholder: "50000"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_points"
+    attributes:
+      label: "حداکثر تعداد پوینت / ورتکس (Max Points / Vertices - Strict)"
+      placeholder: "30000"
+    validations:
+      required: false
+  - type: "input"
+    id: "required_colors"
+    attributes:
+      label: "رنگ‌های الزامی مدیر (Required Colors - HEX | Strict CIELAB Match)"
+      description: "کدهای HEX با کاما جدا شوند؛ عدم رعایت باعث FAIL شدن Merge می‌شود"
+      placeholder: "#F8FAFC, #DC2626, #334155"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "animation_status"
+    attributes:
+      label: "وضعیت انیمیشن (Animation Status)"
+      options:
+        - "Not Specified"
+        - "none (Static)"
+        - "baked_clips"
+        - "skeletal_rigged"
+        - "shader_driven"
+    validations:
+      required: false
+  - type: "input"
+    id: "texture_specs"
+    attributes:
+      label: "وضعیت و محدودیت تکسچر (Texture Specs)"
+      description: "فرمت: max_count=6, max_res=4K, formats=png|ktx2"
+      placeholder: "max_count=6, max_res=4K, formats=png|ktx2"
+    validations:
+      required: false
+  - type: "textarea"
+    id: "additional_details"
+    attributes:
+      label: "جزئیات تکمیلی، سبک بصری و توضیحات متخصص"
+      placeholder: "سبک فوتورئالیستیک، تراز بودن کامل Pivot و سایر نکات اجرایی..."
+    validations:
+      required: false
+
+
+================================================================================
+REPO: assets-3d-models (archive/pre-migration-v0) | FILE: .github/ISSUE_TEMPLATE/10-modular-kit.yml
+================================================================================
+name: "🧩 پک‌های ماژولار و سازه‌های قطعه‌ای | Modular Kits"
+description: "ساخت قطعات دیوار، سقف، جاده، اسکله و پک‌های ساخت‌وساز شهری"
+title: "[MODULAR] <OWNER-ID>/<model-slug>/<v1> - عنوان مدل"
+labels: ["3d-model", "spec-driven", "type:modular-kit"]
+body:
+  - type: "markdown"
+    attributes:
+      value: |
+        ### راهنمای قرارداد تست هوشمند (`MR-3D-EXEC-V5.0` | دسته: `modular-kit`)
+        * **فیلدهای ستاره‌دار (*)** برای مسیر، مالکیت و نوع عملیات **الزامی** هستند.
+        * **جستجوی مدل‌های موجود روی `main` برای ارتقا یا فورک:** پیش از پر کردن فیلد «مدل مرجع»، وارد [کاتالوگ زنده مدل‌ها (`catalog/CATALOG.md`)](https://github.com/iranpsc/Model3d-Metaverse-Rang/blob/main/catalog/CATALOG.md) شوید، با `Ctrl+F` مدل را پیدا کرده و مسیر دقیق آن را کپی کنید. ربات ایشو بلافاصله لینک مستقیم دانلود پوشه را کامنت می‌کند.
+        * **قواعد تست خودکار (`Zero-Override`):** ابعاد با **تلورانس ±۲٪**، پالیگان و پوینت با **سقف قطعی**، و رنگ‌های `HEX` مدیر با **تطبیق سخت‌گیرانه (`CIELAB ΔE`)** بررسی می‌شوند. فیلدهای خالی در تست **`SKIPPED`** خواهند شد.
+  - type: "dropdown"
+    id: "operation_type"
+    attributes:
+      label: "نوع عملیات (Operation Type)"
+      description: "مشخص کنید این سفارش برای ساخت مدل جدید است یا ارتقای نسخه رسمی مدل موجود"
+      options:
+        - "ساخت مدل جدید (New Model - v1)"
+        - "ارتقای نسخه رسمی مدل موجود (Official Upgrade - v2, v3, ...)"
+        - "فورک و توسعه متفاوت (Fork & Divergent Development)"
+    validations:
+      required: true
+  - type: "input"
+    id: "parent_model_ref"
+    attributes:
+      label: "مسیر مدل مرجع روی main (در صورت ارتقا یا فورک | Parent Model Ref)"
+      description: "برای یافتن مسیر دقیق از catalog/CATALOG.md استفاده کنید (مثلاً 01-investors-assets/BN-1000/lighthouse/v1). ربات ایشو لینک دانلود پوشه را خودکار ثبت می‌کند."
+      placeholder: "01-investors-assets/BN-1000/lighthouse/v1"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "asset_classification"
+    attributes:
+      label: "طبقه دایرکتوری مرکزی (Asset Classification)"
+      options:
+        - "01-investors-assets"
+        - "02-companies-holdings"
+        - "03-citizen-creations"
+        - "04-metarang-core-assets"
+        - "05-forked-developments"
+    validations:
+      required: true
+  - type: "input"
+    id: "primary_owner_id"
+    attributes:
+      label: "شناسه مالک اصلی / دایرکتوری (Primary Owner ID)"
+      description: "شناسه هلدینگ، صندوق سرمایه‌گذاری (مثلاً BN-1000) یا شناسه شهروندی (مثلاً HM-2000001)"
+      placeholder: "BN-1000"
+    validations:
+      required: true
+  - type: "input"
+    id: "model_slug"
+    attributes:
+      label: "نام استاندارد مدل (Model Slug - kebab-case)"
+      description: "فقط حروف کوچک انگلیسی، عدد و خط تیره"
+      placeholder: "marina-pier-kit"
+    validations:
+      required: true
+  - type: "input"
+    id: "version"
+    attributes:
+      label: "نسخه هدف (Target Version)"
+      description: "برای سفارش رسمی روی ایشو با پیشوند v وارد شود (v1, v2, v3)"
+      placeholder: "v1"
+      value: "v1"
+    validations:
+      required: true
+  - type: "input"
+    id: "zone"
+    attributes:
+      label: "محدوده مکانی / پروژه (Zone / Project)"
+      placeholder: "جزیره آریانا (Ariana Island)"
+    validations:
+      required: false
+  - type: "input"
+    id: "requester_citizen_id"
+    attributes:
+      label: "شناسه شهروندی درخواست‌دهنده / طراح (Citizen ID)"
+      description: "مطابق با بخش «درباره من» در سامانه متارنگ"
+      placeholder: "HM-2000001"
+    validations:
+      required: true
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### مشخصات اختصاصی این دسته (Category Plugin Specs)
+  - type: "dropdown"
+    id: "grid_snap_unit"
+    attributes:
+      label: "واحد شبکه مختصات (Grid Snapping Unit)"
+      options:
+        - "1m Grid"
+        - "2m Grid"
+        - "4m Grid"
+        - "Not Specified"
+    validations:
+      required: true
+  - type: "input"
+    id: "piece_count"
+    attributes:
+      label: "تعداد قطعات ماژولار در پک"
+      placeholder: "12"
+    validations:
+      required: false
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### قرارداد تست مشترک هسته (Core Auto-Test Contract)
+        *(برای بازه از فرمت `min-max` استفاده کنید. فیلدهای خالی در تست `SKIPPED` می‌شوند.)*
+  - type: "input"
+    id: "length_m"
+    attributes:
+      label: "طول مدل به متر (Length in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "width_m"
+    attributes:
+      label: "عرض مدل به متر (Width in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "height_m"
+    attributes:
+      label: "ارتفاع مدل به متر (Height in meters | ±2%)"
+      placeholder: "10-12"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_polygons"
+    attributes:
+      label: "حداکثر تعداد پالیگان / مثلث (Max Polygons - Strict)"
+      placeholder: "50000"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_points"
+    attributes:
+      label: "حداکثر تعداد پوینت / ورتکس (Max Points / Vertices - Strict)"
+      placeholder: "30000"
+    validations:
+      required: false
+  - type: "input"
+    id: "required_colors"
+    attributes:
+      label: "رنگ‌های الزامی مدیر (Required Colors - HEX | Strict CIELAB Match)"
+      description: "کدهای HEX با کاما جدا شوند؛ عدم رعایت باعث FAIL شدن Merge می‌شود"
+      placeholder: "#F8FAFC, #DC2626, #334155"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "animation_status"
+    attributes:
+      label: "وضعیت انیمیشن (Animation Status)"
+      options:
+        - "Not Specified"
+        - "none (Static)"
+        - "baked_clips"
+        - "skeletal_rigged"
+        - "shader_driven"
+    validations:
+      required: false
+  - type: "input"
+    id: "texture_specs"
+    attributes:
+      label: "وضعیت و محدودیت تکسچر (Texture Specs)"
+      description: "فرمت: max_count=6, max_res=4K, formats=png|ktx2"
+      placeholder: "max_count=6, max_res=4K, formats=png|ktx2"
+    validations:
+      required: false
+  - type: "textarea"
+    id: "additional_details"
+    attributes:
+      label: "جزئیات تکمیلی، سبک بصری و توضیحات متخصص"
+      placeholder: "سبک فوتورئالیستیک، تراز بودن کامل Pivot و سایر نکات اجرایی..."
+    validations:
+      required: false
+
+
+================================================================================
+REPO: assets-3d-models (archive/pre-migration-v0) | FILE: .github/ISSUE_TEMPLATE/11-animation-pack.yml
+================================================================================
+name: "🎬 پکیج‌های انیمیشن آواتار | Animation Packs"
+description: "تولید انیمیشن‌های دسترسی سریع، رقص و تعاملات اجتماعی برای آواتار متارنگ"
+title: "[ANIMATION] <OWNER-ID>/<model-slug>/<v1> - عنوان مدل"
+labels: ["3d-model", "spec-driven", "type:animation-pack"]
+body:
+  - type: "markdown"
+    attributes:
+      value: |
+        ### راهنمای قرارداد تست هوشمند (`MR-3D-EXEC-V5.0` | دسته: `animation-pack`)
+        * **فیلدهای ستاره‌دار (*)** برای مسیر، مالکیت و نوع عملیات **الزامی** هستند.
+        * **جستجوی مدل‌های موجود روی `main` برای ارتقا یا فورک:** پیش از پر کردن فیلد «مدل مرجع»، وارد [کاتالوگ زنده مدل‌ها (`catalog/CATALOG.md`)](https://github.com/iranpsc/Model3d-Metaverse-Rang/blob/main/catalog/CATALOG.md) شوید، با `Ctrl+F` مدل را پیدا کرده و مسیر دقیق آن را کپی کنید. ربات ایشو بلافاصله لینک مستقیم دانلود پوشه را کامنت می‌کند.
+        * **قواعد تست خودکار (`Zero-Override`):** ابعاد با **تلورانس ±۲٪**، پالیگان و پوینت با **سقف قطعی**، و رنگ‌های `HEX` مدیر با **تطبیق سخت‌گیرانه (`CIELAB ΔE`)** بررسی می‌شوند. فیلدهای خالی در تست **`SKIPPED`** خواهند شد.
+  - type: "dropdown"
+    id: "operation_type"
+    attributes:
+      label: "نوع عملیات (Operation Type)"
+      description: "مشخص کنید این سفارش برای ساخت مدل جدید است یا ارتقای نسخه رسمی مدل موجود"
+      options:
+        - "ساخت مدل جدید (New Model - v1)"
+        - "ارتقای نسخه رسمی مدل موجود (Official Upgrade - v2, v3, ...)"
+        - "فورک و توسعه متفاوت (Fork & Divergent Development)"
+    validations:
+      required: true
+  - type: "input"
+    id: "parent_model_ref"
+    attributes:
+      label: "مسیر مدل مرجع روی main (در صورت ارتقا یا فورک | Parent Model Ref)"
+      description: "برای یافتن مسیر دقیق از catalog/CATALOG.md استفاده کنید (مثلاً 01-investors-assets/BN-1000/lighthouse/v1). ربات ایشو لینک دانلود پوشه را خودکار ثبت می‌کند."
+      placeholder: "01-investors-assets/BN-1000/lighthouse/v1"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "asset_classification"
+    attributes:
+      label: "طبقه دایرکتوری مرکزی (Asset Classification)"
+      options:
+        - "01-investors-assets"
+        - "02-companies-holdings"
+        - "03-citizen-creations"
+        - "04-metarang-core-assets"
+        - "05-forked-developments"
+    validations:
+      required: true
+  - type: "input"
+    id: "primary_owner_id"
+    attributes:
+      label: "شناسه مالک اصلی / دایرکتوری (Primary Owner ID)"
+      description: "شناسه هلدینگ، صندوق سرمایه‌گذاری (مثلاً BN-1000) یا شناسه شهروندی (مثلاً HM-2000001)"
+      placeholder: "BN-1000"
+    validations:
+      required: true
+  - type: "input"
+    id: "model_slug"
+    attributes:
+      label: "نام استاندارد مدل (Model Slug - kebab-case)"
+      description: "فقط حروف کوچک انگلیسی، عدد و خط تیره"
+      placeholder: "social-emotes-pack"
+    validations:
+      required: true
+  - type: "input"
+    id: "version"
+    attributes:
+      label: "نسخه هدف (Target Version)"
+      description: "برای سفارش رسمی روی ایشو با پیشوند v وارد شود (v1, v2, v3)"
+      placeholder: "v1"
+      value: "v1"
+    validations:
+      required: true
+  - type: "input"
+    id: "zone"
+    attributes:
+      label: "محدوده مکانی / پروژه (Zone / Project)"
+      placeholder: "جزیره آریانا (Ariana Island)"
+    validations:
+      required: false
+  - type: "input"
+    id: "requester_citizen_id"
+    attributes:
+      label: "شناسه شهروندی درخواست‌دهنده / طراح (Citizen ID)"
+      description: "مطابق با بخش «درباره من» در سامانه متارنگ"
+      placeholder: "HM-2000001"
+    validations:
+      required: true
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### مشخصات اختصاصی این دسته (Category Plugin Specs)
+  - type: "dropdown"
+    id: "target_rig"
+    attributes:
+      label: "ریگ هدف (Target Skeleton)"
+      options:
+        - "Ready Player Me / Mixamo Humanoid (الزامی)"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "loop_mode"
+    attributes:
+      label: "وضعیت تکرار (Loop Mode)"
+      options:
+        - "Loopable (تکرارشونده)"
+        - "One-Shot (یک‌باره)"
+        - "Mixed (ترکیبی)"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "root_motion"
+    attributes:
+      label: "وضعیت Root Motion"
+      options:
+        - "In-Place (ثابت درجا)"
+        - "Root Motion Enabled"
+        - "Not Specified"
+    validations:
+      required: false
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### قرارداد تست مشترک هسته (Core Auto-Test Contract)
+        *(برای بازه از فرمت `min-max` استفاده کنید. فیلدهای خالی در تست `SKIPPED` می‌شوند.)*
+  - type: "input"
+    id: "length_m"
+    attributes:
+      label: "طول مدل به متر (Length in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "width_m"
+    attributes:
+      label: "عرض مدل به متر (Width in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "height_m"
+    attributes:
+      label: "ارتفاع مدل به متر (Height in meters | ±2%)"
+      placeholder: "10-12"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_polygons"
+    attributes:
+      label: "حداکثر تعداد پالیگان / مثلث (Max Polygons - Strict)"
+      placeholder: "50000"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_points"
+    attributes:
+      label: "حداکثر تعداد پوینت / ورتکس (Max Points / Vertices - Strict)"
+      placeholder: "30000"
+    validations:
+      required: false
+  - type: "input"
+    id: "required_colors"
+    attributes:
+      label: "رنگ‌های الزامی مدیر (Required Colors - HEX | Strict CIELAB Match)"
+      description: "کدهای HEX با کاما جدا شوند؛ عدم رعایت باعث FAIL شدن Merge می‌شود"
+      placeholder: "#F8FAFC, #DC2626, #334155"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "animation_status"
+    attributes:
+      label: "وضعیت انیمیشن (Animation Status)"
+      options:
+        - "Not Specified"
+        - "none (Static)"
+        - "baked_clips"
+        - "skeletal_rigged"
+        - "shader_driven"
+    validations:
+      required: false
+  - type: "input"
+    id: "texture_specs"
+    attributes:
+      label: "وضعیت و محدودیت تکسچر (Texture Specs)"
+      description: "فرمت: max_count=6, max_res=4K, formats=png|ktx2"
+      placeholder: "max_count=6, max_res=4K, formats=png|ktx2"
+    validations:
+      required: false
+  - type: "textarea"
+    id: "additional_details"
+    attributes:
+      label: "جزئیات تکمیلی، سبک بصری و توضیحات متخصص"
+      placeholder: "سبک فوتورئالیستیک، تراز بودن کامل Pivot و سایر نکات اجرایی..."
+    validations:
+      required: false
+
+
+================================================================================
+REPO: assets-3d-models (archive/pre-migration-v0) | FILE: .github/ISSUE_TEMPLATE/12-environment-vfx.yml
+================================================================================
+name: "✨ محیط، نورپردازی و افکت سه‌بعدی | Environment & VFX"
+description: "طراحی آبشار، فواره، اسکای‌باکس، نورپردازی محیطی و المان‌های اتمسفریک"
+title: "[ENV-VFX] <OWNER-ID>/<model-slug>/<v1> - عنوان مدل"
+labels: ["3d-model", "spec-driven", "type:environment-vfx"]
+body:
+  - type: "markdown"
+    attributes:
+      value: |
+        ### راهنمای قرارداد تست هوشمند (`MR-3D-EXEC-V5.0` | دسته: `environment-vfx`)
+        * **فیلدهای ستاره‌دار (*)** برای مسیر، مالکیت و نوع عملیات **الزامی** هستند.
+        * **جستجوی مدل‌های موجود روی `main` برای ارتقا یا فورک:** پیش از پر کردن فیلد «مدل مرجع»، وارد [کاتالوگ زنده مدل‌ها (`catalog/CATALOG.md`)](https://github.com/iranpsc/Model3d-Metaverse-Rang/blob/main/catalog/CATALOG.md) شوید، با `Ctrl+F` مدل را پیدا کرده و مسیر دقیق آن را کپی کنید. ربات ایشو بلافاصله لینک مستقیم دانلود پوشه را کامنت می‌کند.
+        * **قواعد تست خودکار (`Zero-Override`):** ابعاد با **تلورانس ±۲٪**، پالیگان و پوینت با **سقف قطعی**، و رنگ‌های `HEX` مدیر با **تطبیق سخت‌گیرانه (`CIELAB ΔE`)** بررسی می‌شوند. فیلدهای خالی در تست **`SKIPPED`** خواهند شد.
+  - type: "dropdown"
+    id: "operation_type"
+    attributes:
+      label: "نوع عملیات (Operation Type)"
+      description: "مشخص کنید این سفارش برای ساخت مدل جدید است یا ارتقای نسخه رسمی مدل موجود"
+      options:
+        - "ساخت مدل جدید (New Model - v1)"
+        - "ارتقای نسخه رسمی مدل موجود (Official Upgrade - v2, v3, ...)"
+        - "فورک و توسعه متفاوت (Fork & Divergent Development)"
+    validations:
+      required: true
+  - type: "input"
+    id: "parent_model_ref"
+    attributes:
+      label: "مسیر مدل مرجع روی main (در صورت ارتقا یا فورک | Parent Model Ref)"
+      description: "برای یافتن مسیر دقیق از catalog/CATALOG.md استفاده کنید (مثلاً 01-investors-assets/BN-1000/lighthouse/v1). ربات ایشو لینک دانلود پوشه را خودکار ثبت می‌کند."
+      placeholder: "01-investors-assets/BN-1000/lighthouse/v1"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "asset_classification"
+    attributes:
+      label: "طبقه دایرکتوری مرکزی (Asset Classification)"
+      options:
+        - "01-investors-assets"
+        - "02-companies-holdings"
+        - "03-citizen-creations"
+        - "04-metarang-core-assets"
+        - "05-forked-developments"
+    validations:
+      required: true
+  - type: "input"
+    id: "primary_owner_id"
+    attributes:
+      label: "شناسه مالک اصلی / دایرکتوری (Primary Owner ID)"
+      description: "شناسه هلدینگ، صندوق سرمایه‌گذاری (مثلاً BN-1000) یا شناسه شهروندی (مثلاً HM-2000001)"
+      placeholder: "BN-1000"
+    validations:
+      required: true
+  - type: "input"
+    id: "model_slug"
+    attributes:
+      label: "نام استاندارد مدل (Model Slug - kebab-case)"
+      description: "فقط حروف کوچک انگلیسی، عدد و خط تیره"
+      placeholder: "matrix-park-fountain"
+    validations:
+      required: true
+  - type: "input"
+    id: "version"
+    attributes:
+      label: "نسخه هدف (Target Version)"
+      description: "برای سفارش رسمی روی ایشو با پیشوند v وارد شود (v1, v2, v3)"
+      placeholder: "v1"
+      value: "v1"
+    validations:
+      required: true
+  - type: "input"
+    id: "zone"
+    attributes:
+      label: "محدوده مکانی / پروژه (Zone / Project)"
+      placeholder: "جزیره آریانا (Ariana Island)"
+    validations:
+      required: false
+  - type: "input"
+    id: "requester_citizen_id"
+    attributes:
+      label: "شناسه شهروندی درخواست‌دهنده / طراح (Citizen ID)"
+      description: "مطابق با بخش «درباره من» در سامانه متارنگ"
+      placeholder: "HM-2000001"
+    validations:
+      required: true
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### مشخصات اختصاصی این دسته (Category Plugin Specs)
+  - type: "dropdown"
+    id: "target_platform"
+    attributes:
+      label: "پلتفرم هدف بهینه‌سازی FPS"
+      options:
+        - "All (WebGL + Unity Desktop + Meta Quest 3)"
+        - "WebGL / Mobile Priority"
+        - "Desktop / VR High-End"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "shader_notes"
+    attributes:
+      label: "استفاده از افکت Shader / Emissive"
+      options:
+        - "Not Specified"
+        - "Standard glTF Emissive"
+        - "Custom Unity URP Shader"
+    validations:
+      required: false
+  - type: "markdown"
+    attributes:
+      value: |
+        ---
+        ### قرارداد تست مشترک هسته (Core Auto-Test Contract)
+        *(برای بازه از فرمت `min-max` استفاده کنید. فیلدهای خالی در تست `SKIPPED` می‌شوند.)*
+  - type: "input"
+    id: "footprint_sqm"
+    attributes:
+      label: "متراژ / زیربنا به مترمربع (Footprint sqm | ±2%)"
+      placeholder: "50-65"
+    validations:
+      required: false
+  - type: "input"
+    id: "length_m"
+    attributes:
+      label: "طول مدل به متر (Length in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "width_m"
+    attributes:
+      label: "عرض مدل به متر (Width in meters | ±2%)"
+      placeholder: "6.5-8.5"
+    validations:
+      required: false
+  - type: "input"
+    id: "height_m"
+    attributes:
+      label: "ارتفاع مدل به متر (Height in meters | ±2%)"
+      placeholder: "10-12"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_polygons"
+    attributes:
+      label: "حداکثر تعداد پالیگان / مثلث (Max Polygons - Strict)"
+      placeholder: "50000"
+    validations:
+      required: false
+  - type: "input"
+    id: "max_points"
+    attributes:
+      label: "حداکثر تعداد پوینت / ورتکس (Max Points / Vertices - Strict)"
+      placeholder: "30000"
+    validations:
+      required: false
+  - type: "input"
+    id: "required_colors"
+    attributes:
+      label: "رنگ‌های الزامی مدیر (Required Colors - HEX | Strict CIELAB Match)"
+      description: "کدهای HEX با کاما جدا شوند؛ عدم رعایت باعث FAIL شدن Merge می‌شود"
+      placeholder: "#F8FAFC, #DC2626, #334155"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "animation_status"
+    attributes:
+      label: "وضعیت انیمیشن (Animation Status)"
+      options:
+        - "Not Specified"
+        - "none (Static)"
+        - "baked_clips"
+        - "skeletal_rigged"
+        - "shader_driven"
+    validations:
+      required: false
+  - type: "input"
+    id: "texture_specs"
+    attributes:
+      label: "وضعیت و محدودیت تکسچر (Texture Specs)"
+      description: "فرمت: max_count=6, max_res=4K, formats=png|ktx2"
+      placeholder: "max_count=6, max_res=4K, formats=png|ktx2"
+    validations:
+      required: false
+  - type: "textarea"
+    id: "additional_details"
+    attributes:
+      label: "جزئیات تکمیلی، سبک بصری و توضیحات متخصص"
+      placeholder: "سبک فوتورئالیستیک، تراز بودن کامل Pivot و سایر نکات اجرایی..."
+    validations:
+      required: false
+
+
+================================================================================
+REPO: assets-3d-models (archive/pre-migration-v0) | FILE: .github/ISSUE_TEMPLATE/config.yml
+================================================================================
+blank_issues_enabled: false
+contact_links:
+  - name: "📚 کاتالوگ زنده مدل‌های تاییدشده روی main (جستجو قبل از ثبت ایشو)"
+    url: "https://github.com/iranpsc/Model3d-Metaverse-Rang/blob/main/catalog/CATALOG.md"
+    about: "فهرست قابل جستجوی تمام مدل‌های موجود برای ارتقا (v2) یا فورک و توسعه متفاوت"
+  - name: "🌐 پروفایل «درباره من» در متاورس رنگ (MetaRang)"
+    url: "https://metarang.com"
+    about: "ثبت حساب گیت‌هاب و لینک‌های شبکه‌های اجتماعی متصل به شناسه شهروندی"
+  - name: "🛒 بکند سامانه سه‌بعدی متا (Laravel API)"
+    url: "https://github.com/iranpsc/3DMeta-Shop-Object-3D"
+    about: "مخزن بکند مارکت‌پلیس، Webhook دیپلوی و Queue Worker ثبت owners.json"
+  - name: "🖥️ فرانت‌اند سامانه سه‌بعدی متا (Next.js)"
+    url: "https://github.com/iranpsc/3DMeta-Shop-Object-3D-Frontend"
+    about: "مخزن فرانت‌اند فروشگاه و فیلترهای تحلیلی ۱۲ دسته تخصصی"
+
+
+================================================================================
+REPO: assets-3d-models (archive/pre-migration-v0) | FILE: .github/PULL_REQUEST_TEMPLATE.md
+================================================================================
+## ۱. انتخاب مسیر ارسال (Dual-Track PR | MR-3D-EXEC-V5.0)
+<!-- یکی از دو مسیر زیر را تکمیل کنید -->
+
+### مسیر A: سفارش رسمی مبتنی بر ایشو (نسخه `v1`، `v2`، `v3` در دایرکتوری مالک اصلی)
+- **اتصال به ایشو مرجع:** `Closes #` *(در صورت ارسال بدون ایشو، این خط را خالی بگذارید)*
+
+### مسیر B: توسعه مستقل شهروند بدون ایشو (نام دایرکتوری و قیمت‌گذاری دلخواه)
+- [ ] این PR یک **توسعه شخصی بدون ایشو** است و فایل `derivative-config.json` (شامل `asset_type`، `parent_model_ref` و `custom_pricing`) در پوشه مدل قرار داده شده است.
+
+---
+
+## ۲. مشخصات مسیر، دسته و هویت شهروندی
+- **دسته تخصصی مدل (`asset_type`):** `building` | `avatar` | `vehicle` | `wearable` | `urban-prop` | `interior-decor` | `foliage-nature` | `tech-gadget` | `art-sculpture` | `modular-kit` | `animation-pack` | `environment-vfx`
+- **مسیر دقیق دایرکتوری مدل:** `01-investors-assets/BN-1000/<model-slug>/v1/` *(یا مسیر دلخواه در `05-forked-developments/<HM-ID>/<custom-name>/<custom-variant>/`)*
+- **شناسه مالک اصلی (نام دایرکتوری):** `BN-1000` *(یا `HM-...`)*
+- **شناسه شهروندی سازنده (مطابق «درباره من»):** `HM-`
+
+---
+
+## ۳. چک‌لیست الزامی پیش از ارسال (قفل Zero-Override فعال است)
+- [ ] مدل را قبل از Push با ابزار دسکتاپ **`MetaRang-3D-Tester.exe`** (یا CLI محلی) تست کرده‌ام و وضعیت `PASS` گرفته است.
+- [ ] تمام فایل‌های مدل (`glTF`/`GLB`، `bin`، `textures/` و حداقل ۲ تصویر در `renders/`) در پوشه نسخه قرار دارند.
+- [ ] فایل‌های حجیم تحت **Git LFS** و زیر سقف **۱۰۰ مگابایت** مدیریت شده‌اند.
+- [ ] در صورت `avatar`: سازگاری کامل با **Ready Player Me** و وجود **Blendshapes** (Visemes/ARKit) رعایت شده است.
+- [ ] در صورت `vehicle`: نام‌گذاری و تفکیک مش‌های متحرک مطابق استاندارد **Unity 6** (محور `+Z`) رعایت شده است.
+- [ ] حساب گیت‌هاب من در بخش **«درباره من»** سامانه متارنگ ثبت شده و مفاد **لایسنس دوگانه V5.0** (`CC BY-NC-SA 4.0` + انحصار فروش در سامانه سه‌بعدی متا + بند صیانت از اعتبار زیرساخت) را می‌پذیرم.
+
+
+================================================================================
+REPO: assets-3d-models (archive/pre-migration-v0) | FILE: .github/workflows/auto-deploy.yml
+================================================================================
+name: "Auto-Deploy 3D Model to 3DMeta-Shop (HMAC Webhook)"
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "01-investors-assets/**"
+      - "02-companies-holdings/**"
+      - "03-citizen-creations/**"
+      - "04-metarang-core-assets/**"
+      - "05-forked-developments/**"
+  workflow_dispatch:
+    inputs:
+      model_dir:
+        description: "Exact model directory path to re-deploy (e.g. 01-investors-assets/BN-1000/lighthouse/v1)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  deploy-to-3dmeta:
+    name: "deploy-to-3dmeta-laravel"
+    runs-on: ubuntu-latest
+    if: "!contains(github.event.head_commit.message, '[skip ci]') && !contains(github.event.head_commit.message, 'chore(owners)')"
+    steps:
+      - name: Checkout main (with Git LFS)
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          fetch-depth: 2
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Detect Target Model Directories
+        id: detect
+        env:
+          MANUAL_DIR: ${{ github.event.inputs.model_dir }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess
+
+          manual = (os.environ.get("MANUAL_DIR") or "").strip().strip("/")
+          if manual:
+              dirs = [manual]
+          else:
+              diff_out = subprocess.check_output(
+                  ["git", "diff", "--name-only", "HEAD~1", "HEAD"], text=True
+              ).splitlines()
+              pattern = re.compile(r"^((?:01-investors-assets|02-companies-holdings|03-citizen-creations|04-metarang-core-assets|05-forked-developments)/[^/]+/[^/]+/[^/]+)/")
+              dirs = sorted({pattern.match(p).group(1) for p in diff_out if pattern.match(p)})
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"dirs_json={json.dumps(dirs)}\n")
+          print("Target directories for deployment:", dirs)
+          PY
+
+      - name: Finalize product-detail.json & Dispatch HMAC Webhook
+        env:
+          DIRS_JSON: ${{ steps.detect.outputs.dirs_json }}
+          THREEDMETA_WEBHOOK_URL: ${{ secrets.THREEDMETA_WEBHOOK_URL }}
+          THREEDMETA_WEBHOOK_SECRET: ${{ secrets.THREEDMETA_WEBHOOK_SECRET }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+
+          dirs = json.loads(os.environ.get("DIRS_JSON", "[]"))
+          commit_sha = os.environ["COMMIT_SHA"]
+
+          for d in dirs:
+              p = Path(d)
+              if not p.is_dir():
+                  continue
+              owners_file = p / "owners.json"
+              if not owners_file.exists():
+                  parts = p.as_posix().split("/")
+                  owners_file.write_text(json.dumps({
+                      "model_path": p.as_posix(),
+                      "primary_owner_id": parts[1] if len(parts) > 1 else "",
+                      "license_policy": "DUAL_CC_BY_NC_SA_4_0_AND_3DMETA_COMMERCIAL",
+                      "total_owners": 0,
+                      "owners": []
+                  }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+              subprocess.check_call([
+                  "python3", "scripts/deploy_webhook.py",
+                  "--model-dir", d,
+                  "--commit-sha", commit_sha
+              ])
+          PY
+
+      - name: Commit initialized owners.json if newly created
+        run: |
+          git config user.name "MetaRang Deploy Bot"
+          git config user.email "bot@metarang.com"
+          git add "**/owners.json" || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(owners): initialize owners.json for published model [skip ci]"
+            git push origin main
+          fi
+
+
+================================================================================
+REPO: assets-3d-models (archive/pre-migration-v0) | FILE: .github/workflows/build-tester-exe.yml
+================================================================================
+name: "Build Standalone Windows Tester (.exe) V5.0"
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/analyze_3d_model.py"
+      - "scripts/validators/**"
+      - "schemas/category-registry.json"
+      - "tools/metarang_3d_tester_gui.py"
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Pillow & PyInstaller
+        run: pip install --no-cache-dir pillow pyinstaller
+
+      - name: Build MetaRang-3D-Tester.exe (V5.0 with Plugins & Registry)
+        run: |
+          pyinstaller --noconfirm --onefile --windowed `
+            --name "MetaRang-3D-Tester-V5" `
+            --add-data "scripts/analyze_3d_model.py;scripts" `
+            --add-data "scripts/validators;scripts/validators" `
+            --add-data "schemas/category-registry.json;schemas" `
+            tools/metarang_3d_tester_gui.py
+
+      - name: Upload MetaRang-3D-Tester-V5.exe Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MetaRang-3D-Tester-V5-Windows-EXE
+          path: dist/MetaRang-3D-Tester-V5.exe
+
+
+================================================================================
+REPO: assets-3d-models (archive/pre-migration-v0) | FILE: .github/workflows/issue-auto-linker.yml
+================================================================================
+name: "Issue Auto-Linker & Parent Model Helper"
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  link-parent-model:
+    name: "issue-auto-linker"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main (metadata only, no LFS download needed)
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+          fetch-depth: 1
+
+      - name: Parse Parent Model Ref & Build Helper Comment
+        id: linker
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          REPO_FULL: ${{ github.repository }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, re
+          from pathlib import Path
+
+          body = os.environ.get("ISSUE_BODY", "") or ""
+          repo = os.environ.get("REPO_FULL", "iranpsc/Model3d-Metaverse-Rang")
+
+          # Extract Parent Model Ref section from GitHub Issue Form markdown
+          sections = {}
+          for part in re.split(r"^###\s+", body, flags=re.MULTILINE)[1:]:
+              lines = part.splitlines()
+              if not lines:
+                  continue
+              sections[lines[0].strip().lower()] = "\n".join(lines[1:]).strip()
+
+          parent_ref = ""
+          for k, v in sections.items():
+              if "parent model ref" in k or "مدل مرجع" in k:
+                  cleaned = v.strip().strip("`").strip("/")
+                  if cleaned.lower() not in {"", "_no response_", "none", "n/a", "-"}:
+                      parent_ref = cleaned
+                  break
+
+          if not parent_ref:
+              print("No Parent Model Ref provided (New Model v1). Skipping linker comment.")
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  out.write("should_comment=false\n")
+              raise SystemExit(0)
+
+          target_dir = Path(parent_ref)
+          exists = target_dir.exists() and target_dir.is_dir()
+          tree_url = f"https://github.com/{repo}/tree/main/{parent_ref}"
+
+          if not exists:
+              comment = (
+                  "<!-- METARANG-ISSUE-AUTO-LINKER -->\n"
+                  "## ⚠️ هشدار ربات لینک‌ساز ایشو (`Issue Auto-Linker`)\n\n"
+                  f"مسیر مدل مرجع ثبت‌شده (`{parent_ref}`) در حال حاضر روی شاخه `main` **یافت نشد**.\n\n"
+                  "- لطفاً مسیر دقیق را از [کاتالوگ زنده مدل‌ها (`catalog/CATALOG.md`)](https://github.com/"
+                  f"{repo}/blob/main/catalog/CATALOG.md) کپی کرده و ایشو را ویرایش کنید تا لینک دانلود و مشخصات نسخه قبلی به‌صورت خودکار ثبت شود.\n"
+              )
+          else:
+              detail_path = target_dir / "product-detail.json"
+              spec_block = "> ℹ️ فایل `product-detail.json` هنوز در نسخه مرجع ثبت نشده است.\n"
+              if detail_path.exists():
+                  try:
+                      d = json.loads(detail_path.read_text(encoding="utf-8"))
+                      dims = d.get("dimensions_meters", {})
+                      stats = d.get("analysis_standards", {})
+                      anim = d.get("animation", {})
+                      colors = d.get("colors", {}).get("dominant_hex", [])
+                      spec_block = (
+                          "### 📊 خلاصه مشخصات فنی نسخه مرجع (`product-detail.json`)\n"
+                          "| شاخص | مقدار در نسخه مرجع |\n"
+                          "| :--- | :--- |\n"
+                          f"| **ابعاد (طول × عرض × ارتفاع)** | `{dims.get('length_m', '-')}m × {dims.get('width_m', '-')}m × {dims.get('height_m', '-')}m` |\n"
+                          f"| **زیربنا (Footprint)** | `{dims.get('footprint_sqm', '-')} m²` |\n"
+                          f"| **تعداد پالیگان / پوینت** | `{stats.get('triangle_count', '-')}` Triangles / `{stats.get('vertex_count', '-')}` Vertices |\n"
+                          f"| **وضعیت انیمیشن** | `{anim.get('animation_status', '-')}` (`{anim.get('clip_count', 0)}` clips) |\n"
+                          f"| **رنگ‌های غالب (HEX)** | `{', '.join(colors[:5]) or '-'}` |\n"
+                      )
+                  except Exception:
+                      pass
+
+              comment = (
+                  "<!-- METARANG-ISSUE-AUTO-LINKER -->\n"
+                  "## 🔗 راهنمای دانلود مدل مرجع (`Issue Auto-Linker | MR-3D-EXEC-V5.0`)\n\n"
+                  f"مسیر مدل مرجع با موفقیت روی شاخه `main` تایید شد:\n"
+                  f"- **مسیر مخزن:** `{parent_ref}`\n"
+                  f"- **مشاهده مستقیم پوشه در گیت‌هاب:** [باز کردن دایرکتوری مدل مرجع]({tree_url})\n\n"
+                  "### ⚡ دانلود سریع فقط همین پوشه بدون کلون کل مخزن (`git sparse-checkout`)\n"
+                  "مدل‌ساز عزیز، برای دریافت سریع فایل‌های نسخه قبلی، این دستورات را در **Git Bash** یا **PowerShell** اجرا کنید:\n"
+                  "```bash\n"
+                  f"git clone --filter=blob:none --sparse https://github.com/{repo}.git\n"
+                  "cd Model3d-Metaverse-Rang\n"
+                  f"git sparse-checkout set {parent_ref}\n"
+                  "git lfs pull\n"
+                  "```\n\n"
+                  f"{spec_block}"
+              )
+
+          Path("linker-comment.md").write_text(comment, encoding="utf-8")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write("should_comment=true\n")
+          EOF
+
+      - name: Post or Update Helper Comment on Issue
+        if: steps.linker.outputs.should_comment == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('linker-comment.md', 'utf8');
+            const marker = '<!-- METARANG-ISSUE-AUTO-LINKER -->';
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const existing = comments.find(c => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+            }
+
+
+================================================================================
+REPO: assets-3d-models (archive/pre-migration-v0) | FILE: .github/workflows/issue-beautifier.yml
+================================================================================
+name: "Issue Beautifier & Auto-Labeler (V5.0)"
+
+on:
+  issues:
+    types: [opened]
+
+concurrency:
+  group: issue-beautifier-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+permissions:
+  issues: write
+
+jobs:
+  beautify-issue:
+    name: "beautify-and-label-issue"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Format Issue Body & Apply Labels
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          MARKER = "<!-- METARANG-ISSUE-BEAUTIFIED -->"
+          token = os.environ["GITHUB_TOKEN"]
+          repo = os.environ["REPO"]
+          issue_num = os.environ["ISSUE_NUMBER"]
+          title = os.environ.get("ISSUE_TITLE", "").strip()
+          raw_body = os.environ.get("ISSUE_BODY", "") or ""
+
+          # Safety guard: skip if already beautified or not a structured Issue Form
+          if MARKER in raw_body or "### " not in raw_body:
+              print("Issue already beautified or not a form-based issue. Skipping.")
+              raise SystemExit(0)
+
+          # Parse GitHub Issue Form sections preserving order
+          sections = []
+          for part in re.split(r"^###\s+", raw_body, flags=re.MULTILINE)[1:]:
+              lines = part.splitlines()
+              if not lines:
+                  continue
+              heading = lines[0].strip()
+              val = "\n".join(lines[1:]).strip()
+              if val.lower() in {"_no response_", "none", "n/a"}:
+                  val = ""
+              sections.append((heading, val))
+
+          consumed_headings = set()
+
+          def find(*keywords):
+              for h, v in sections:
+                  hl = h.lower()
+                  if any(k.lower() in hl for k in keywords):
+                      consumed_headings.add(h)
+                      return v
+              return ""
+
+          # Detect category from title tag
+          tag_map = {
+              "BUILDING": ("building", "🏗️"),
+              "AVATAR": ("avatar", "🧑"),
+              "VEHICLE": ("vehicle", "🚗"),
+              "WEARABLE": ("wearable", "👕"),
+              "URBAN-PROP": ("urban-prop", "🪑"),
+              "INTERIOR": ("interior-decor", "🛋️"),
+              "FOLIAGE": ("foliage-nature", "🌿"),
+              "TECH": ("tech-gadget", "📱"),
+              "ART": ("art-sculpture", "🗿"),
+              "MODULAR": ("modular-kit", "🧩"),
+              "ANIMATION": ("animation-pack", "🎬"),
+              "ENV-VFX": ("environment-vfx", "✨"),
+          }
+          m_tag = re.match(r"^\[([A-Z0-9-]+)\]", title)
+          asset_type, icon = tag_map.get(m_tag.group(1), ("3d-asset", "🌐")) if m_tag else ("3d-asset", "🌐")
+
+          op_type = find("operation type", "نوع عملیات") or "New Creation"
+          root_dir = find("asset classification", "طبقه دایرکتوری")
+          owner_id = find("primary owner id", "شناسه مالک اصلی")
+          slug = find("model slug", "نام استاندارد مدل")
+          version = find("target version", "نسخه هدف") or "v1"
+          zone = find("zone / project", "محدوده مکانی")
+          citizen_id = find("citizen id", "شناسه شهروندی")
+          parent_ref = find("parent model ref", "مدل مرجع")
+
+          target_path = "/".join([p for p in [root_dir, owner_id, slug, version] if p])
+
+          def badge(label, value, color):
+              if not value:
+                  return ""
+              l_enc = urllib.parse.quote(label)
+              v_enc = urllib.parse.quote(value.replace("-", "--").replace("_", "__"))
+              return f"![{label}](https://img.shields.io/badge/{l_enc}-{v_enc}-{color}?style=for-the-badge)"
+
+          badges = " ".join(filter(None, [
+              badge("Category", asset_type, "2563eb"),
+              badge("Owner", owner_id, "0f766e"),
+              badge("Version", version, "7c3aed"),
+              badge("Zone", zone.split("(")[0].strip() if zone else "", "0284c7"),
+              badge("Citizen", citizen_id, "334155"),
+          ]))
+
+          # Build Identity Table
+          id_rows = [
+              ("نوع عملیات (Operation)", f"`{op_type}`"),
+              ("مالک اصلی (Primary Owner)", f"`{owner_id}`" if owner_id else "-"),
+              ("شناسه شهروندی درخواست‌دهنده", f"`{citizen_id}`" if citizen_id else "-"),
+              ("محدوده مکانی (Zone)", zone or "-"),
+              ("مسیر دقیق تحویل در PR", f"`{target_path}/`" if target_path else "-"),
+          ]
+          if parent_ref:
+              id_rows.append(("مدل مرجع (Parent Ref)", f"`{parent_ref}`"))
+
+          # Build Technical Contract Table (only populated fields)
+          tech_fields = [
+              ("متراژ زیربنا (Footprint)", find("footprint", "متراژ"), "±2%"),
+              ("طول مدل (Length)", find("length", "طول مدل"), "±2%"),
+              ("عرض مدل (Width)", find("width", "عرض مدل"), "±2%"),
+              ("ارتفاع مدل (Height)", find("height", "ارتفاع مدل"), "±2%"),
+              ("تراز کف (`Y = 0`)", find("ground aligned", "تراز دقیق کف", "تراز کف"), "±0.05m"),
+              ("فضای داخلی (Interior)", find("interior", "فضای داخلی"), "استاندارد سازه"),
+              ("نورپردازی شب (`Emissive`)", find("night emissive", "نورپردازی شب"), "پلاگین سازه"),
+              ("حداکثر پالیگان (Triangles)", find("max polygons", "پالیگان"), "سقف قطعی"),
+              ("حداکثر پوینت (Vertices)", find("max points", "پوینت"), "سقف قطعی"),
+              ("حداکثر استخوان (Max Bones)", find("max bone count", "تعداد استخوان"), "RPM / WebGL"),
+              ("زیرنوع وسیله نقلیه", find("vehicle subtype", "زیرنوع وسیله نقلیه"), "Unity 6"),
+              ("وضعیت انیمیشن", find("animation status", "وضعیت انیمیشن"), "الزامی در صورت ثبت"),
+              ("محدودیت تکسچر", find("texture specs", "محدودیت تکسچر"), "پوشه textures/"),
+          ]
+          tech_rows = [(k, v, note) for k, v, note in tech_fields if v]
+
+          # Extract HEX colors for visual swatch table
+          colors_raw = find("required colors", "رنگ‌های")
+          hex_codes = [("#" + c.lstrip("#").upper()) for c in re.findall(r"#?[0-9a-fA-F]{6}", colors_raw)]
+
+          # Helper: extract attached images (Markdown ![alt](url) and HTML <img ... src="url">)
+          # while excluding shields.io badges, and return (cleaned_text, [(alt, url), ...])
+          MD_IMG_RE = re.compile(r"!\[([^\]]*)\]\((https?://[^\s\)]+)\)")
+          HTML_IMG_RE = re.compile(r"<img\b[^>]*?>", flags=re.IGNORECASE)
+          SRC_ATTR_RE = re.compile(r'src=["\'](https?://[^"\']+)["\']', flags=re.IGNORECASE)
+          ALT_ATTR_RE = re.compile(r'alt=["\']([^"\']*)["\']', flags=re.IGNORECASE)
+
+          attached_images = []
+          seen_urls = set()
+
+          def extract_images_from_text(text):
+              def _md_repl(match):
+                  alt = (match.group(1) or "").strip()
+                  url = match.group(2).strip()
+                  if "img.shields.io" in url:
+                      return match.group(0)
+                  if url not in seen_urls:
+                      seen_urls.add(url)
+                      attached_images.append((alt, url))
+                  return ""
+
+              def _html_repl(match):
+                  tag = match.group(0)
+                  m_src = SRC_ATTR_RE.search(tag)
+                  if not m_src:
+                      return tag
+                  url = m_src.group(1).strip()
+                  if "img.shields.io" in url:
+                      return tag
+                  m_alt = ALT_ATTR_RE.search(tag)
+                  alt = (m_alt.group(1) if m_alt else "").strip()
+                  if url not in seen_urls:
+                      seen_urls.add(url)
+                      attached_images.append((alt, url))
+                  return ""
+
+              cleaned = MD_IMG_RE.sub(_md_repl, text)
+              cleaned = HTML_IMG_RE.sub(_html_repl, cleaned)
+              # Collapse excessive blank lines left after removing image tags
+              cleaned = re.sub(r"\n{3,}", "\n\n", cleaned).strip()
+              return cleaned
+
+          # Collect ALL remaining non-empty narrative/description/reference sections
+          # (skip pure checkbox agreement sections like "- [X] ...")
+          extra_blocks = []
+          for h, v in sections:
+              if h in consumed_headings or not v:
+                  continue
+              non_empty_lines = [ln.strip() for ln in v.splitlines() if ln.strip()]
+              if non_empty_lines and all(re.match(r"^-\s*\[[xX ]\]", ln) for ln in non_empty_lines):
+                  continue
+              cleaned_v = extract_images_from_text(v)
+              if cleaned_v:
+                  # Demote any H3 (###) inside user text to H4 (####) so CI's H3 parser never collides
+                  safe_v = re.sub(r"^###\s+", "#### ", cleaned_v, flags=re.MULTILINE)
+                  extra_blocks.append((h, safe_v))
+
+          # Build responsive Gallery Markdown for 1 or multiple attached images
+          def build_image_gallery(images):
+              lines = []
+              if len(images) == 1:
+                  alt, url = images[0]
+                  caption = alt if (alt and alt.lower() not in {"image", "img"}) else "تصویر مرجع ۱ | Reference 1"
+                  lines.append(f"| {caption} |")
+                  lines.append("| :---: |")
+                  lines.append(f'| <a href="{url}"><img src="{url}" alt="{caption}" width="680" /></a> |')
+              else:
+                  # 2-column responsive gallery grid (handles odd/even counts cleanly)
+                  lines.append("| پیش‌نمایش ۱ | پیش‌نمایش ۲ |")
+                  lines.append("| :---: | :---: |")
+                  for i in range(0, len(images), 2):
+                      pair = images[i:i + 2]
+                      cells = []
+                      for offset, (alt, url) in enumerate(pair):
+                          idx = i + offset + 1
+                          caption = alt if (alt and alt.lower() not in {"image", "img"}) else f"تصویر مرجع {idx} | Ref #{idx}"
+                          cells.append(f'<a href="{url}"><img src="{url}" alt="{caption}" width="420" /></a><br/><sub><b>{caption}</b></sub>')
+                      if len(cells) == 1:
+                          cells.append("")
+                      lines.append(f"| {cells[0]} | {cells[1]} |")
+              return lines
+
+          # Use H2 (##) for visual sections so CI's H3 (###) parser only reads the raw contract below
+          sec_num = 1
+          out = [
+              MARKER,
+              '<div align="center">',
+              "",
+              f"# {icon} {title}",
+              "",
+              badges,
+              "",
+              "</div>",
+              "",
+              "---",
+              "",
+              f"## 📋 {sec_num}. شناسنامه سفارش و مسیر تحویل (Order Identity)",
+              "| ویژگی | مقدار استاندارد |",
+              "| :--- | :--- |",
+          ]
+          for k, v in id_rows:
+              out.append(f"| **{k}** | {v} |")
+
+          if tech_rows:
+              sec_num += 1
+              out.extend([
+                  "",
+                  "---",
+                  "",
+                  f"## 📐 {sec_num}. قرارداد فنی و تست خودکار (`Zero-Override` CI Contract)",
+                  "| معیار تست خودکار | مقدار مصوب | تلورانس / توضیح |",
+                  "| :--- | :--- | :--- |",
+              ])
+              for k, v, note in tech_rows:
+                  out.append(f"| **{k}** | `{v}` | {note} |")
+
+          if hex_codes:
+              sec_num += 1
+              out.extend([
+                  "",
+                  "---",
+                  "",
+                  f"## 🎨 {sec_num}. پالت رنگ الزامی (`HEX` Palette)",
+                  "| کد رنگ (`HEX`) | پیش‌نمایش |",
+                  "| :---: | :---: |",
+              ])
+              for hc in hex_codes:
+                  clean_hex = hc.lstrip("#")
+                  out.append(f"| `{hc}` | ![{hc}](https://img.shields.io/badge/-%20%20%20%20%20%20-{clean_hex}?style=flat-square) |")
+
+          if attached_images:
+              sec_num += 1
+              out.extend([
+                  "",
+                  "---",
+                  "",
+                  f"## 🖼️ {sec_num}. گالری تصاویر مرجع و پیوست‌ها (Reference Images & Attachments)",
+                  f"> *{len(attached_images)} تصویر پیوست‌شده — برای مشاهده سایز اصلی روی هر تصویر کلیک کنید.*",
+                  "",
+              ])
+              out.extend(build_image_gallery(attached_images))
+
+          if extra_blocks:
+              sec_num += 1
+              out.extend([
+                  "",
+                  "---",
+                  "",
+                  f"## 📝 {sec_num}. توضیحات و شرح فنی سفارش (Task Description & Brief)",
+                  "",
+              ])
+              for idx, (h, safe_v) in enumerate(extra_blocks):
+                  if len(extra_blocks) > 1:
+                      out.append(f"#### 🔹 {h}")
+                      out.append("")
+                  out.append(safe_v)
+                  if idx < len(extra_blocks) - 1:
+                      out.append("")
+
+          out.extend([
+              "",
+              "---",
+              "",
+              "<details>",
+              "<summary>🤖 قرارداد ماشینی تست خودکار (CI Machine-Readable Contract — ویرایش نشود)</summary>",
+              "",
+              raw_body.strip(),
+              "",
+              "### End of Contract",
+              "V5.0",
+              "",
+              "</details>",
+          ])
+
+          new_body = "\n".join(out)
+
+          def gh_api(method, path, payload=None):
+              url = f"https://api.github.com/repos/{repo}{path}"
+              data = json.dumps(payload).encode("utf-8") if payload is not None else None
+              req = urllib.request.Request(
+                  url,
+                  data=data,
+                  method=method,
+                  headers={
+                      "Authorization": f"Bearer {token}",
+                      "Accept": "application/vnd.github+json",
+                      "Content-Type": "application/json",
+                      "User-Agent": "MetaRang-Issue-Beautifier/5.0",
+                  },
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      return resp.status, json.loads(resp.read().decode("utf-8") or "{}")
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode("utf-8", errors="replace")
+
+          # 1. Update Issue Body
+          st, res = gh_api("PATCH", f"/issues/{issue_num}", {"body": new_body})
+          print(f"PATCH issue #{issue_num} -> HTTP {st}")
+          if st >= 300:
+              raise RuntimeError(f"Failed to update issue: {res}")
+
+          # 2. Ensure & Apply Colored Labels
+          labels_to_apply = [
+              (f"type:{asset_type}", "2563EB", f"3D Asset Category: {asset_type}"),
+              ("v5-standard", "7C3AED", "MR-3D-EXEC-V5.0 Automated Contract"),
+          ]
+          if owner_id:
+              labels_to_apply.append((f"owner:{owner_id}", "0F766E", f"Primary Owner: {owner_id}"))
+
+          label_names = []
+          for name, color, desc in labels_to_apply:
+              gh_api("POST", "/labels", {"name": name, "color": color, "description": desc})
+              label_names.append(name)
+
+          st_l, res_l = gh_api("POST", f"/issues/{issue_num}/labels", {"labels": label_names})
+          print(f"Applied labels {label_names} -> HTTP {st_l}")
+          PY
+
+
+================================================================================
+REPO: assets-3d-models (archive/pre-migration-v0) | FILE: .github/workflows/pre-merge-analysis.yml
+================================================================================
+name: "Pre-Merge 3D Analysis (V5.0 Plugin-Based Zero-Override)"
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+    branches: [main]
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: write
+
+jobs:
+  pre-merge-3d-analysis:
+    name: "pre-merge-3d-analysis"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (with Git LFS)
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          fetch-depth: 0
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Detect Dual-Track (Issue-Backed vs Self-Initiated) & Model Directory
+        id: detect
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 - <<'EOF'
+          import os, re, subprocess, sys
+          from pathlib import Path
+
+          pr_body = os.environ.get("PR_BODY", "") or ""
+          diff_out = subprocess.check_output(
+              ["git", "diff", "--name-only", os.environ["BASE_SHA"], os.environ["HEAD_SHA"]],
+              text=True
+          ).splitlines()
+
+          roots = (
+              "01-investors-assets/",
+              "02-companies-holdings/",
+              "03-citizen-creations/",
+              "04-metarang-core-assets/",
+              "05-forked-developments/",
+          )
+          root_docs = {f"{r}README.md" for r in roots} | {f"{r}.gitkeep" for r in roots}
+
+          asset_files = [p for p in diff_out if p.startswith(roots) and p not in root_docs]
+
+          if not asset_files:
+              print("No 3D asset files changed (Infrastructure / Docs / Workflows PR). Skipping 3D model validation.")
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  out.write("skip_analysis=true\n")
+              sys.exit(0)
+
+          pattern = re.compile(r"^((?:01-investors-assets|02-companies-holdings|03-citizen-creations|04-metarang-core-assets|05-forked-developments)/[^/]+/[^/]+/[^/]+)/")
+          dirs = sorted({pattern.match(p).group(1) for p in asset_files if pattern.match(p)})
+          if not dirs:
+              print("::error::3D asset files must be placed inside a valid 4-level directory: <root>/<owner_id>/<model_slug>/<version_or_variant>/")
+              sys.exit(1)
+
+          model_dir = dirs[0]
+          m_issue = re.search(r"(?:closes|fixes|resolves)\s+#(\d+)", pr_body, flags=re.IGNORECASE)
+
+          if m_issue:
+              track = "issue-backed"
+              issue_num = m_issue.group(1)
+          elif (Path(model_dir) / "derivative-config.json").exists():
+              track = "self-initiated"
+              issue_num = ""
+          else:
+              print("::error::PR must either link an Issue ('Closes #<N>') OR include 'derivative-config.json' for Track 2 self-initiated development.")
+              sys.exit(1)
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write("skip_analysis=false\n")
+              out.write(f"track={track}\n")
+              out.write(f"issue_number={issue_num}\n")
+              out.write(f"model_dir={model_dir}\n")
+          print(f"Detected Track={track}, Issue=#{issue_num}, ModelDir={model_dir}")
+          EOF
+
+      - name: Run V5.0 Plugin-Based 3D Analysis
+        if: steps.detect.outputs.skip_analysis != 'true'
+        id: analyze
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          METARANG_IDENTITY_API_URL: ${{ vars.METARANG_IDENTITY_API_URL }}
+        run: |
+          CMD=(python3 scripts/analyze_3d_model.py
+            --model-dir "${{ steps.detect.outputs.model_dir }}"
+            --track "${{ steps.detect.outputs.track }}"
+            --pr-number "${{ github.event.pull_request.number }}"
+            --github-actor "${{ github.actor }}"
+            --report-out analysis-report.md)
+          if [ -n "${{ steps.detect.outputs.issue_number }}" ]; then
+            CMD+=(--issue-url "https://github.com/${{ github.repository }}/issues/${{ steps.detect.outputs.issue_number }}")
+          fi
+          "${CMD[@]}"
+
+      - name: Publish Report to Step Summary
+        if: always() && steps.detect.outputs.skip_analysis != 'true'
+        run: |
+          if [ -f analysis-report.md ]; then
+            cat analysis-report.md >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Post Analysis Checklist & Report Comment on PR
+        if: always() && steps.detect.outputs.skip_analysis != 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            if (!fs.existsSync('analysis-report.md')) return;
+            const body = '<!-- METARANG-3D-ANALYSIS-REPORT -->\n' + fs.readFileSync('analysis-report.md', 'utf8');
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number,
+            });
+            const existing = comments.find(c => c.body && c.body.includes('<!-- METARANG-3D-ANALYSIS-REPORT -->'));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner: context.repo.owner, repo: context.repo.repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number, body });
+            }
+
+      - name: Enforce Zero-Override Gate
+        if: steps.detect.outputs.skip_analysis != 'true' && steps.analyze.outcome != 'success'
+        run: |
+          echo "::error::V5.0 3D Model Analysis FAILED! Merge is blocked under Zero-Override policy."
+          exit 1
+
+
+================================================================================
+REPO: assets-3d-models (archive/pre-migration-v0) | FILE: .github/workflows/update-catalog.yml
+================================================================================
+name: "Update Live 3D Catalog (main)"
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "01-investors-assets/**"
+      - "02-companies-holdings/**"
+      - "03-citizen-creations/**"
+      - "04-metarang-core-assets/**"
+      - "05-forked-developments/**"
+      - "scripts/generate_catalog.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-catalog:
+    name: "update-live-catalog"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate catalog/CATALOG.md and catalog/catalog.json
+        run: python3 scripts/generate_catalog.py
+
+      - name: Commit updated catalog if changed
+        run: |
+          git config user.name "MetaRang Catalog Bot"
+          git config user.email "bot@metarang.com"
+          git add catalog/CATALOG.md catalog/catalog.json
+          if git diff --cached --quiet; then
+            echo "No catalog changes detected."
+          else
+            git commit -m "chore(catalog): auto-update live 3D model catalog [skip ci]"
+            git push origin main
+          fi
+
+
+================================================================================
+REPO: ui-ux (archive/pre-migration-v0) | FILE: .github/CODEOWNERS
+================================================================================
+# Default owners for everything in the repository
+# Every Pull Request requires approval from @iranpsc/ui-ux-manager before merging to main.
+* @iranpsc/ui-ux-manager
+
+
+================================================================================
+REPO: ui-ux (archive/pre-migration-v0) | FILE: .github/ISSUE_TEMPLATE/ISSUE-STANDARD.md
+================================================================================
+# 📐 Official Issue & Automated Directory Standard — MetaRang UI/UX
+### استاندارد جامع ثبت ایشو و ساخت خودکار دایرکتوری — متارنگ
+
+**English** | **[فارسی](#-استاندارد-جامع-ثبت-ایشو-و-ساخت-خودکار-دایرکتوری--متارنگ)**
+
+---
+
+## 1. Automated Issue-First Architecture (English)
+
+In `iranpsc/Metaverse-Rang-UI-UX`, **contributors are strictly forbidden from creating new design directories inside Pull Requests**. Every design directory is generated automatically by GitHub Actions when a structured **UI/UX Task Issue** (`ui-task.yml`) is submitted.
+
+### 1.1 Standard Target Directory Path
+```text
+<category>/<platform>/<theme>/<direction>/<slug>/<lang>/README.md
+```
+- **Example (New Feature):** `03-3d-environments/web-mobile/dark/rtl/first-page/fa/README.md`
+- **Example (Versioned Enhancement):** `03-3d-environments/web-mobile/dark/rtl/first-page-v2/fa/README.md`
+
+### 1.2 Core Automation Rules
+1. **Default RTL Enforcement:** `rtl` is **always** generated by default. Checking `dir:ltr` generates `ltr` alongside `rtl`.
+2. **Language Subdirectories:** Every selected language (`fa`, `en`) gets its own dedicated subdirectory.
+3. **Immutable Slug Lock:** Once an issue is created, the `Directory Slug` (`kebab-case`) is locked. Attempting to alter it via Issue edit will fail validation.
+4. **Non-Destructive Auto-Versioning (`v2`, `v3`, `v4`...):** Choosing `enhance-existing` never deletes previously merged files. It automatically creates `<slug>-v2`, `<slug>-v3`, etc., next to the original folder.
+5. **Scaffold Pull Request to `main`:** The bot opens a PR (`chore/issue-<num>-<slug>`) targeting `main`. Once `@iranpsc/ui-ux-manager` approves and merges it, designers submit their assets strictly inside the generated directories.
+
+### 1.3 Available Structured Issue Forms
+| Form | Label | Purpose |
+| :--- | :--- | :--- |
+| **UI/UX Task & Auto-Directory Generator** (`ui-task.yml`) | `ui-task` | Create new design directories or `v2/v3` enhancements automatically |
+| **Design System & Token Update** (`design-system-update.yml`) | `design-system` | Propose updates to `00-design-system/` tokens, components, or SVG icons |
+| **Visual / Layout Bug Report** (`design-bug.yml`) | `ui-bug` | Report alignment, theme, RTL/LTR, or responsive bugs |
+| **UX Improvement Proposal** (`ux-improvement.yml`) | `ux-improvement` | Propose user flow, usability, or accessibility enhancements |
+
+---
+
+<div dir="rtl">
+
+## ۱. معماری خودکار و ایشومحور (فارسی)
+
+در مخزن `iranpsc/Metaverse-Rang-UI-UX`، **ساخت دایرکتوری جدید در Pull Request اکیداً ممنوع است**. تمامی دایرکتوری‌های طراحی و فایل‌های `README.md` دوزبانه به صورت خودکار پس از ثبت فرم استاندارد **UI/UX Task** (`ui-task.yml`) توسط GitHub Actions ایجاد می‌شوند.
+
+### ۱.۱ الگوی دقیق مسیر دایرکتوری
+<div dir="ltr">
+
+```text
+<category>/<platform>/<theme>/<direction>/<slug>/<lang>/README.md
+```
+
+</div>
+
+- **مثال طرح جدید:** `03-3d-environments/web-mobile/dark/rtl/first-page/fa/README.md`
+- **مثال توسعه نسخه بعدی:** `03-3d-environments/web-mobile/dark/rtl/first-page-v2/fa/README.md`
+
+### ۱.۲ قوانین کلیدی اتوماسیون
+1. **پیش‌فرض اجباری RTL:** جهت `rtl` همیشه به صورت پیش‌فرض ساخته می‌شود. در صورت تیک زدن `dir:ltr`، نسخه `ltr` نیز در کنار آن ایجاد خواهد شد.
+2. **زیرپوشه مجزا برای زبان‌ها:** برای هر زبان انتخاب‌شده (`fa` و `en`)، یک زیرپوشه اختصاصی ایجاد می‌شود.
+3. **قفل شدن اسلاگ پس از ثبت:** پس از ایجاد ایشو، امکان تغییر `Directory Slug` از طریق ویرایش ایشو وجود ندارد.
+4. **نسخه‌بندی خودکار بدون حذف فایل‌های قبلی (`v2`, `v3`, `v4`...):** در حالت `enhance-existing`، فایل‌های طراحی‌شده قبلی هرگز حذف نمی‌شوند و نسخه جدید به صورت خودکار با پسوند `-v2`، `-v3` و... در کنار دایرکتوری پایه ساخته می‌شود.
+5. **تایید نهایی توسط تیم مدیریت UI/UX:** ربات یک PR روی شاخه `main` باز می‌کند. پس از تایید و مرج توسط `@iranpsc/ui-ux-manager`، طراحان فایل‌های خود را دقیقاً داخل مسیرهای ایجادشده ارسال می‌کنند.
+
+</div>
+
+
+================================================================================
+REPO: ui-ux (archive/pre-migration-v0) | FILE: .github/ISSUE_TEMPLATE/config.yml
+================================================================================
+blank_issues_enabled: false
+contact_links:
+  - name: "📐 Issue Standard & Automated Governance Guide | راهنمای استاندارد ثبت ایشو و اتوماسیون"
+    url: https://github.com/iranpsc/Metaverse-Rang-UI-UX/blob/main/.github/ISSUE_TEMPLATE/ISSUE-STANDARD.md
+    about: "Read the bilingual rules for auto-directory scaffolding, v2/v3 versioning, and PR quality gates before opening an issue."
+
+
+================================================================================
+REPO: ui-ux (archive/pre-migration-v0) | FILE: .github/ISSUE_TEMPLATE/design-bug.yml
+================================================================================
+name: "🐛 [UI-BUG] Visual or Layout Bug Report | گزارش باگ بصری یا چیدمان"
+description: "Report alignment, theme contrast, RTL/LTR mirroring, typography, or responsive UI defects."
+title: "[UI-BUG]: "
+labels: ["bug", "ui-bug"]
+body:
+  - type: dropdown
+    id: layer
+    attributes:
+      label: "Affected Product Layer | لایه محصول دارای خطا"
+      options:
+        - "01-external-index (metarang.com)"
+        - "02-internal-index (world.metarang.com)"
+        - "03-3d-environments (WebGL / Mobile / VR)"
+        - "00-design-system"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: "Device, OS & Browser | دستگاه، سیستم‌عامل و مرورگر"
+      placeholder: "e.g., iPhone 16 Pro Max (iOS Safari) / Windows Chrome 130"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: variant
+    attributes:
+      label: "Affected Theme & Direction | تم و جهت دارای خطا"
+      options:
+        - label: "Dark Mode"
+        - label: "Light Mode"
+        - label: "RTL"
+        - label: "LTR"
+
+  - type: textarea
+    id: bug_description
+    attributes:
+      label: "Bug Description & Screenshots | شرح خطا و تصاویر"
+      description: "EN: Attach screenshots and explain expected vs actual visual behavior. | FA: اسکرین‌شات خطا و تفاوت رفتار مورد انتظار با وضعیت فعلی را ثبت کنید."
+    validations:
+      required: true
+
+
+================================================================================
+REPO: ui-ux (archive/pre-migration-v0) | FILE: .github/ISSUE_TEMPLATE/design-system-update.yml
+================================================================================
+name: "🧩 [DS-TOKEN] Design System & Token Update | به‌روزرسانی سیستم دیزاین و توکن‌ها"
+description: "Propose updates to colors, typography tokens (.json), core components, or SVG icons in 00-design-system/."
+title: "[DS-TOKEN]: "
+labels: ["design-system"]
+body:
+  - type: dropdown
+    id: ds_scope
+    attributes:
+      label: "Design System Scope | بخش مرتبط در سیستم دیزاین"
+      options:
+        - "00-design-system/tokens (colors-dark.json, colors-light.json, typography.json)"
+        - "00-design-system/components"
+        - "00-design-system/foundations"
+        - "00-design-system/icons-and-assets"
+    validations:
+      required: true
+
+  - type: input
+    id: target_version
+    attributes:
+      label: "Target Release Version | نسخه هدف"
+      placeholder: "v1.4.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details_en
+    attributes:
+      label: "Change Specification (English) | شرح تغییر (انگلیسی)"
+      placeholder: "Specify token keys, hex/rgba values, or component changes..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: details_fa
+    attributes:
+      label: "Change Specification (Persian) | شرح تغییر (فارسی)"
+      placeholder: "جزئیات دقیق توکن‌ها، رنگ‌ها یا آیکون‌های جدید را شرح دهید..."
+    validations:
+      required: true
+
+  - type: input
+    id: figma_ref
+    attributes:
+      label: "Master Figma Reference URL | لینک مرجع فیگما"
+      placeholder: "https://www.figma.com/design/..."
+
+
+================================================================================
+REPO: ui-ux (archive/pre-migration-v0) | FILE: .github/ISSUE_TEMPLATE/ui-task.yml
+================================================================================
+name: "🎨 [UI-TASK] New Design or Versioned Enhancement (Auto-Directory) | ثبت تسک و ساخت خودکار دایرکتوری"
+description: "Auto-generate bilingual READMEs & directories (<cat>/<plat>/<theme>/<dir>/<slug>/<lang>/) or versioned v2/v3 enhancements."
+title: "[UI-TASK]: "
+labels: ["ui-task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### International UI/UX Task Specification | مشخصات استاندارد تسک رابط کاربری
+        - **EN:** Submitting this issue automatically scaffolds target directories (`<category>/<platform>/<theme>/<direction>/<slug>/<lang>/README.md`) via a Pull Request to `main`. `rtl` is always included by default.
+        - **FA:** با ثبت این ایشو، دایرکتوری‌ها و فایل‌های `README.md` به صورت خودکار در یک Pull Request به شاخه `main` ایجاد می‌شوند. نسخه `rtl` همیشه به صورت پیش‌فرض ساخته می‌شود.
+
+  - type: dropdown
+    id: task_type
+    attributes:
+      label: "Task Type | نوع فعالیت"
+      description: "EN: Choose 'enhance-existing' to auto-create the next version (v2, v3...) alongside existing files. | FA: برای توسعه طرح موجود گزینه دوم را انتخاب کنید تا نسخه جدید (v2, v3...) بدون حذف فایل‌های قبلی ساخته شود."
+      options:
+        - "new-directory (Create new design directory | ایجاد طرح و دایرکتوری جدید)"
+        - "enhance-existing (Develop existing directory with auto-versioning v2, v3... | توسعه دایرکتوری موجود با نسخه‌بندی خودکار)"
+    validations:
+      required: true
+
+  - type: input
+    id: target_version
+    attributes:
+      label: "Target Release Version | نسخه هدف پروژه"
+      description: "EN: Semantic version or milestone (e.g., v1.4.0). | FA: شماره نسخه مرتبط متارنگ (مثال: v1.4.0)."
+      placeholder: "v1.4.0"
+    validations:
+      required: true
+
+  - type: input
+    id: dir_slug
+    attributes:
+      label: "Directory Slug | نام دایرکتوری (اسلاگ)"
+      description: "EN: Lowercase English, numbers, and hyphens only (e.g., first-page). CANNOT be changed after creation! | FA: فقط حروف کوچک انگلیسی، اعداد و خط تیره (مثال: first-page). پس از ثبت، تغییر اسلاگ از طریق ویرایش ایشو غیرمجاز است!"
+      placeholder: "first-page"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: categories
+    attributes:
+      label: "Categories & Platforms | دسته‌بندی و پلتفرم‌ها"
+      description: "EN: Select one or more target platforms. | FA: یک یا چند بستر هدف را انتخاب کنید."
+      options:
+        - label: "01-external-index/web-desktop"
+        - label: "01-external-index/web-mobile"
+        - label: "02-internal-index/web-desktop"
+        - label: "02-internal-index/web-mobile"
+        - label: "03-3d-environments/web-desktop"
+        - label: "03-3d-environments/web-mobile"
+        - label: "03-3d-environments/vr-headset"
+
+  - type: checkboxes
+    id: themes
+    attributes:
+      label: "Themes | تم‌های رنگی"
+      description: "EN: Select at least one theme. | FA: حداقل یک تم انتخاب کنید."
+      options:
+        - label: "theme:dark"
+        - label: "theme:light"
+
+  - type: checkboxes
+    id: directions
+    attributes:
+      label: "Layout Directions | جهت چیدمان"
+      description: "EN: RTL is ALWAYS generated by default. Check LTR if needed. | FA: نسخه RTL همیشه به صورت پیش‌فرض ساخته می‌شود. در صورت نیاز LTR را تیک بزنید."
+      options:
+        - label: "dir:rtl (Default / Always Included)"
+        - label: "dir:ltr"
+
+  - type: checkboxes
+    id: languages
+    attributes:
+      label: "Languages (Subdirectories) | زبان‌ها (ایجاد زیرپوشه مجزا)"
+      description: "EN: A dedicated subdirectory (fa / en) will be created for each selected language. | FA: برای هر زبان انتخاب‌شده، زیرپوشه اختصاصی (fa / en) ساخته می‌شود."
+      options:
+        - label: "lang:fa"
+        - label: "lang:en"
+
+  - type: textarea
+    id: spec_en
+    attributes:
+      label: "Task Description (English) | توضیحات تسک (انگلیسی)"
+      description: "EN: Detailed UI/UX requirements, states (Default/Hover/Active/Loading/Empty), and acceptance criteria in English (written to README.md). | FA: شرح کامل نیازمندی‌ها و معیارهای پذیرش به زبان انگلیسی."
+      placeholder: "Describe goals, user flows, UI states, and acceptance criteria..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: spec_fa
+    attributes:
+      label: "Task Description (Persian) | توضیحات تسک (فارسی)"
+      description: "EN: Detailed UI/UX requirements in Persian (written to README.md). | FA: شرح دقیق صفحه، اجزای رابط کاربری، حالت‌ها و معیارهای پذیرش به زبان فارسی."
+      placeholder: "شرح دقیق صفحه، اجزای رابط کاربری، حالت‌ها و معیارهای پذیرش..."
+    validations:
+      required: true
+
+
+================================================================================
+REPO: ui-ux (archive/pre-migration-v0) | FILE: .github/ISSUE_TEMPLATE/ux-improvement.yml
+================================================================================
+name: "✨ [UX-IMP] UX Improvement Proposal | پیشنهاد بهبود تجربه کاربری"
+description: "Propose user flow optimizations, accessibility enhancements, or interaction improvements."
+title: "[UX-IMP]: "
+labels: ["ux-improvement"]
+body:
+  - type: dropdown
+    id: layer
+    attributes:
+      label: "Target Product Layer | لایه محصول هدف"
+      options:
+        - "01-external-index (metarang.com)"
+        - "02-internal-index (world.metarang.com)"
+        - "03-3d-environments (WebGL / Mobile / VR)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: current_pain
+    attributes:
+      label: "Current UX Problem | چالش فعلی تجربه کاربری"
+      placeholder: "Describe the friction point in the current user journey..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_solution
+    attributes:
+      label: "Proposed Solution & Expected Impact | راهکار پیشنهادی و اثر مورد انتظار"
+      placeholder: "Explain the proposed flow, wireframe idea, or benchmark..."
+    validations:
+      required: true
+
+
+================================================================================
+REPO: ui-ux (archive/pre-migration-v0) | FILE: .github/PULL_REQUEST_TEMPLATE.md
+================================================================================
+## Linked Issue | ایشو مرتبط (Required / اجباری)
+<!-- Use: Closes #123 or Refs #123 -->
+Closes #
+
+## Figma Design Link | لینک فیگما (Required for UI/UX PRs / اجباری)
+<!-- Public View Link ("Anyone with the link can view") -->
+- **Figma URL:** https://www.figma.com/
+
+## Summary of Changes | خلاصه تغییرات
+- **English:** 
+- **فارسی:** 
+
+## Pre-Merge Quality Checklist | چک‌لیست استاندارد پیش از مرج
+- [ ] All design files are placed inside pre-existing Issue-scaffolded directories containing an approved `README.md` (no new directories created in this PR). / تمامی فایل‌ها در دایرکتوری‌های از پیش ایجادشده (دارای `README.md`) قرار گرفته‌اند.
+- [ ] Existing design files from previous versions were NOT deleted. / هیچ‌یک از فایل‌های طراحی‌شده قبلی حذف نشده‌اند.
+- [ ] All filenames follow strict lowercase `kebab-case` (no spaces, uppercase, or Persian characters). / نام تمامی فایل‌ها با حروف کوچک انگلیسی و خط تیره است.
+- [ ] 2D/doc files are under `5 MB`; 3D files (`.glb`, `.fbx`) or files over `10 MB` use Git LFS. / محدودیت حجم و Git LFS رعایت شده است.
+- [ ] Citizen profile (`05-contributors/HM-xxxx.json`) and any modified tokens (`00-design-system/`) are up to date. / پرونده هویت شهروندی و توکن‌های سیستم دیزاین به‌روزرسانی شده‌اند.
+
+
+================================================================================
+REPO: ui-ux (archive/pre-migration-v0) | FILE: .github/workflows/issue-scaffold.yml
+================================================================================
+name: Issue Auto-Directory & README Scaffolder
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  scaffold-directories:
+    if: contains(github.event.issue.labels.*.name, 'ui-task')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Parse Issue, Validate & Generate Bilingual READMEs
+        id: scaffold
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          EVENT_ACTION: ${{ github.event.action }}
+        run: |
+          import os, re, json, urllib.request
+
+          repo = os.environ["REPO"]
+          token = os.environ["GH_TOKEN"]
+          issue_num = os.environ["ISSUE_NUMBER"]
+          issue_title = os.environ["ISSUE_TITLE"]
+          body = os.environ["ISSUE_BODY"] or ""
+          author = os.environ["ISSUE_AUTHOR"]
+
+          def api_request(url, method="GET", data=None):
+              headers = {
+                  "Authorization": f"Bearer {token}",
+                  "Accept": "application/vnd.github+json",
+                  "Content-Type": "application/json",
+              }
+              req = urllib.request.Request(
+                  url,
+                  data=json.dumps(data).encode("utf-8") if data else None,
+                  headers=headers,
+                  method=method,
+              )
+              with urllib.request.urlopen(req) as resp:
+                  return json.loads(resp.read().decode("utf-8"))
+
+          def fail_with_bilingual(en_msg, fa_msg):
+              payload = {
+                  "ok": False,
+                  "comment": (
+                      f"### ❌ Issue Validation Failed | خطا در استانداردسازی تسک\n\n"
+                      f"**English:**\n{en_msg}\n\n"
+                      f"---\n\n"
+                      f"**فارسی:**\n{fa_msg}"
+                  ),
+              }
+              with open("/tmp/scaffold_result.json", "w", encoding="utf-8") as f:
+                  json.dump(payload, f, ensure_ascii=False)
+              raise SystemExit(1)
+
+          # Match exact GitHub Issue Form field headings
+          field_patterns = {
+              "task_type": r"^###\s+Task Type\b[^\n]*$",
+              "target_version": r"^###\s+Target Release Version\b[^\n]*$",
+              "dir_slug": r"^###\s+Directory Slug\b[^\n]*$",
+              "categories": r"^###\s+Categories & Platforms\b[^\n]*$",
+              "themes": r"^###\s+Themes\b[^\n]*$",
+              "directions": r"^###\s+Layout Directions\b[^\n]*$",
+              "languages": r"^###\s+Languages \(Subdirectories\)\b[^\n]*$",
+              "spec_en": r"^###\s+Task Description \(English\)\b[^\n]*$",
+              "spec_fa": r"^###\s+Task Description \(Persian\)\b[^\n]*$",
+          }
+
+          all_field_re = re.compile(
+              r"^###\s+(?:Task Type|Target Release Version|Directory Slug|Categories & Platforms|Themes|Layout Directions|Languages \(Subdirectories\)|Task Description \(English\)|Task Description \(Persian\))\b[^\n]*$",
+              re.M,
+          )
+          matches = list(all_field_re.finditer(body))
+
+          extracted = {k: "" for k in field_patterns}
+          for idx, m in enumerate(matches):
+              header_line = m.group(0)
+              start = m.end()
+              end = matches[idx + 1].start() if idx + 1 < len(matches) else len(body)
+              content = body[start:end].strip()
+              # Strip leading/trailing blank lines and horizontal rule separators if present
+              content = re.sub(r"^---\s*\n+", "", content).strip()
+              content = re.sub(r"\n+---\s*$", "", content).strip()
+              for key, pat in field_patterns.items():
+                  if re.match(pat, header_line):
+                      extracted[key] = content
+                      break
+
+          task_type_raw = extracted["task_type"]
+          is_new = task_type_raw.startswith("new-directory")
+          is_enhance = task_type_raw.startswith("enhance-existing")
+          target_version = extracted["target_version"].strip("` ")
+          raw_slug = extracted["dir_slug"].strip("` ").lower()
+          spec_en = extracted["spec_en"]
+          spec_fa = extracted["spec_fa"]
+
+          if not (is_new or is_enhance):
+              fail_with_bilingual(
+                  "Invalid or missing **Task Type**.",
+                  "فیلد **نوع فعالیت** نامعتبر یا خالی است."
+              )
+
+          if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", raw_slug):
+              fail_with_bilingual(
+                  f"Invalid Directory Slug `{raw_slug}`. Only lowercase English letters (`a-z`), numbers (`0-9`), and hyphens (`-`) are allowed.",
+                  f"نام دایرکتوری (اسلاگ) `{raw_slug}` معتبر نیست. فقط حروف کوچک انگلیسی (`a-z`)، اعداد (`0-9`) و خط تیره (`-`) مجاز است."
+              )
+
+          # Check locked slug from previous bot comments on this issue
+          comments = api_request(f"https://api.github.com/repos/{repo}/issues/{issue_num}/comments?per_page=100")
+          locked_base_slug = None
+          locked_final_slug = None
+          for c in comments:
+              m_lock = re.search(r"<!--\s*meta-lock:base=([a-z0-9-]+);final=([a-z0-9-]+)\s*-->", c.get("body", ""))
+              if m_lock:
+                  locked_base_slug = m_lock.group(1)
+                  locked_final_slug = m_lock.group(2)
+                  break
+
+          if locked_base_slug and raw_slug != locked_base_slug:
+              fail_with_bilingual(
+                  f"Changing the Directory Slug via Issue edit is **not allowed**. Original locked slug: `{locked_base_slug}`, attempted: `{raw_slug}`.",
+                  f"تغییر نام دایرکتوری (اسلاگ) از طریق ویرایش ایشو **مجاز نیست**. اسلاگ قفل‌شده اولیه: `{locked_base_slug}`، مقدار واردشده: `{raw_slug}`."
+              )
+
+          # Parse checkboxes across checked sections (categories, themes, directions, languages)
+          checkbox_scope = "\n".join([
+              extracted["categories"],
+              extracted["themes"],
+              extracted["directions"],
+              extracted["languages"],
+          ])
+          checked = [x.strip() for x in re.findall(r"-\s*\[[xX]\]\s*(.+)", checkbox_scope)]
+          cats = [x for x in checked if x.startswith(("01-", "02-", "03-"))]
+          themes = [x.split(":", 1)[1].strip() for x in checked if x.startswith("theme:")]
+          dirs = ["rtl"]  # RTL is ALWAYS included by default
+          if any(x.startswith("dir:ltr") for x in checked):
+              dirs.append("ltr")
+          langs = [x.split(":", 1)[1].strip() for x in checked if x.startswith("lang:")]
+
+          if not cats:
+              fail_with_bilingual(
+                  "Please select at least one **Category & Platform**.",
+                  "لطفاً حداقل یک **دسته‌بندی و پلتفرم** انتخاب کنید."
+              )
+          if not themes:
+              fail_with_bilingual(
+                  "Please select at least one **Theme** (`dark` or `light`).",
+                  "لطفاً حداقل یک **تم رنگی** (`dark` یا `light`) انتخاب کنید."
+              )
+          if not langs:
+              fail_with_bilingual(
+                  "Please select at least one **Language** (`fa` or `en`).",
+                  "لطفاً حداقل یک **زبان** (`fa` یا `en`) انتخاب کنید."
+              )
+
+          # Determine final slug (with auto-versioning v2, v3, v4... for enhancements)
+          if locked_final_slug:
+              final_slug = locked_final_slug
+          elif is_new:
+              conflicts = []
+              for c in cats:
+                  for t in themes:
+                      for d in dirs:
+                          candidate = os.path.join(c, t, d, raw_slug)
+                          if os.path.isdir(candidate):
+                              conflicts.append(candidate)
+              if conflicts:
+                  conflict_list = "\n".join(f"- `{p}`" for p in conflicts)
+                  fail_with_bilingual(
+                      f"Directory `{raw_slug}` already exists on `main`. To iterate on it, select **enhance-existing** so the next version (`v2`, `v3`...) is created automatically:\n{conflict_list}",
+                      f"دایرکتوری `{raw_slug}` از قبل در شاخه `main` وجود دارد. برای توسعه آن، گزینه **enhance-existing** را انتخاب کنید تا نسخه جدید (`v2`, `v3`...) به صورت خودکار ساخته شود:\n{conflict_list}"
+                  )
+              final_slug = raw_slug
+          else:
+              base_found = False
+              max_ver = 1
+              ver_pattern = re.compile(rf"^{re.escape(raw_slug)}-v(\d+)$")
+
+              for c in cats:
+                  for t in themes:
+                      for d in dirs:
+                          parent = os.path.join(c, t, d)
+                          if not os.path.isdir(parent):
+                              continue
+                          entries = os.listdir(parent)
+                          if raw_slug in entries and os.path.isdir(os.path.join(parent, raw_slug)):
+                              base_found = True
+                          for entry in entries:
+                              m_v = ver_pattern.match(entry)
+                              if m_v and os.path.isdir(os.path.join(parent, entry)):
+                                  base_found = True
+                                  max_ver = max(max_ver, int(m_v.group(1)))
+
+              if not base_found:
+                  fail_with_bilingual(
+                      f"Base directory `{raw_slug}` does not exist in the selected paths on `main`. Please choose **new-directory** first.",
+                      f"دایرکتوری پایه `{raw_slug}` در مسیرهای انتخاب‌شده روی شاخه `main` وجود ندارد. ابتدا نوع فعالیت را **new-directory** انتخاب کنید."
+                  )
+              final_slug = f"{raw_slug}-v{max_ver + 1}"
+
+          # Generate directories and bilingual README.md files (never deleting existing design files)
+          generated_paths = []
+          for c in cats:
+              for t in themes:
+                  for d in dirs:
+                      for lang in langs:
+                          target_dir = os.path.join(c, t, d, final_slug, lang)
+                          os.makedirs(target_dir, exist_ok=True)
+                          readme_path = os.path.join(target_dir, "README.md")
+                          task_mode_label = (
+                              "New Feature / ایجاد جدید"
+                              if is_new
+                              else f"Versioned Enhancement (from `{raw_slug}`) / توسعه نسخه‌بندی‌شده"
+                          )
+
+                          readme_content = f"""# {final_slug} ({lang.upper()} | {d.upper()} | {t.capitalize()})
+
+          > **Metaverse Rang — Official UI/UX Design Specification**  
+          > **متارنگ — سند رسمی مشخصات طراحی رابط کاربری**
+
+          ## Metadata | شناسنامه تسک
+
+          | Field / فیلد | Value / مقدار |
+          | :--- | :--- |
+          | **Issue / ایشو** | #{issue_num} — {issue_title} |
+          | **Target Release / نسخه هدف** | `{target_version}` |
+          | **Task Mode / نوع فعالیت** | {task_mode_label} |
+          | **Category & Platform / دسته‌بندی و بستر** | `{c}` |
+          | **Theme / تم** | `{t}` |
+          | **Direction / جهت** | `{d}` |
+          | **Language / زبان** | `{lang}` |
+          | **Directory Slug / اسلاگ** | `{final_slug}` |
+          | **Requested By / ثبت‌کننده** | @{author} |
+
+          ---
+
+          ## English Specification
+
+          {spec_en}
+
+          ### Delivery & Quality Standards
+          - **Allowed Assets:** `.png`, `.jpg`, `.jpeg`, `.gif`, `.svg`, `.pdf`, `.json`, `.glb`, `.fbx`
+          - **Naming Convention:** Lowercase `kebab-case` only (no spaces, uppercase, or non-ASCII characters).
+          - **Size & LFS Policy:** Max `5 MB` for 2D/document files; Git LFS is mandatory for `.glb`, `.fbx`, and any file above `10 MB`.
+          - **PR Requirements:** Must reference `Closes #{issue_num}` (or `Refs #{issue_num}`), include a valid Figma URL, and receive approval from `@iranpsc/ui-ux-manager`.
+
+          ---
+
+          ## مشخصات فنی و طراحی (فارسی)
+
+          {spec_fa}
+
+          ### استانداردهای تحویل و کنترل کیفیت
+          - **فرمت‌های مجاز:** `.png`, `.jpg`, `.jpeg`, `.gif`, `.svg`, `.pdf`, `.json`, `.glb`, `.fbx`
+          - **قانون نام‌گذاری:** فقط حروف کوچک انگلیسی، اعداد و خط تیره (بدون فاصله، حروف بزرگ یا کاراکتر فارسی).
+          - **حجم و Git LFS:** حداکثر `5 MB` برای فایل‌های دوبعدی/مستندات؛ استفاده از Git LFS برای فایل‌های سه‌بعدی (`.glb`, `.fbx`) و فایل‌های بالای `10 MB` اجباری است.
+          - **الزامات PR:** درج شماره ایشو (`Closes #{issue_num}` یا `Refs #{issue_num}`), لینک معتبر Figma و تایید نهایی تیم `@iranpsc/ui-ux-manager`.
+          """
+                          with open(readme_path, "w", encoding="utf-8") as rf:
+                              rf.write(readme_content)
+                          generated_paths.append(target_dir)
+
+          with open("/tmp/scaffold_result.json", "w", encoding="utf-8") as f:
+              json.dump({
+                  "ok": True,
+                  "base_slug": raw_slug,
+                  "final_slug": final_slug,
+                  "paths": generated_paths,
+                  "branch": f"chore/issue-{issue_num}-{final_slug}"
+              }, f, ensure_ascii=False)
+
+      - name: Commit and Open/Update Scaffold PR to main
+        if: success()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          set -e
+          BRANCH=$(python -c 'import json; print(json.load(open("/tmp/scaffold_result.json"))["branch"])')
+          FINAL_SLUG=$(python -c 'import json; print(json.load(open("/tmp/scaffold_result.json"))["final_slug"])')
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B "$BRANCH"
+          git add .
+
+          if git diff --cached --quiet; then
+            echo "No README changes to commit."
+            exit 0
+          fi
+
+          git commit -m "chore(ui-scaffold): generate ${FINAL_SLUG} directories and bilingual READMEs for #${ISSUE_NUMBER}"
+          git push -u origin "$BRANCH" --force
+
+          PR_TITLE="chore(ui-scaffold): ${FINAL_SLUG} (#${ISSUE_NUMBER})"
+          PR_BODY="Automated directory & bilingual README scaffolding for issue #${ISSUE_NUMBER}.
+
+          Refs #${ISSUE_NUMBER}
+
+          > **Note:** After @iranpsc/ui-ux-manager approves and merges this PR into main, designers can submit their design files into the generated directories."
+
+          OWNER="${REPO%/*}"
+          EXISTING_PR=$(gh pr list --base main --head "${OWNER}:${BRANCH}" --json url --jq '.[0].url' 2>/dev/null || true)
+          if [ -z "$EXISTING_PR" ]; then
+            EXISTING_PR=$(gh pr list --base main --head "$BRANCH" --json url --jq '.[0].url' 2>/dev/null || true)
+          fi
+
+          if [ -z "$EXISTING_PR" ]; then
+            PR_URL=$(gh pr create               --base main               --head "$BRANCH"               --title "$PR_TITLE"               --body "$PR_BODY")
+          else
+            gh pr edit "$EXISTING_PR" --title "$PR_TITLE" --body "$PR_BODY" >/dev/null 2>&1 || true
+            PR_URL="$EXISTING_PR"
+          fi
+
+          echo "PR_URL=$PR_URL" >> "$GITHUB_ENV"
+
+      - name: Post Bilingual Success Comment on Issue
+        if: success()
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          PR_URL: ${{ env.PR_URL }}
+        run: |
+          import json, os, urllib.request
+          res = json.load(open("/tmp/scaffold_result.json", encoding="utf-8"))
+          pr_url = os.environ.get("PR_URL", "")
+          paths_md = "\n".join(f"- `{p}/README.md`" for p in res["paths"])
+
+          comment_body = (
+              f"<!-- meta-lock:base={res['base_slug']};final={res['final_slug']} -->\n"
+              f"### ✅ Directories & Bilingual READMEs Generated | دایرکتوری‌ها و فایل‌های README ایجاد شدند\n\n"
+              f"**English:**\n"
+              f"- **Locked Directory Slug:** `{res['final_slug']}`\n"
+              f"- **Scaffold Pull Request:** {pr_url}\n"
+              f"- **Generated Target Paths:**\n{paths_md}\n\n"
+              f"Once `@iranpsc/ui-ux-manager` merges the scaffold PR into `main`, contributors may submit design PRs strictly inside these directories.\n\n"
+              f"---\n\n"
+              f"**فارسی:**\n"
+              f"- **اسلاگ قفل‌شده نهایی:** `{res['final_slug']}`\n"
+              f"- **لینک Pull Request ساخت دایرکتوری:** {pr_url}\n"
+              f"- **مسیرهای مجاز برای قرارگیری فایل‌ها:**\n{paths_md}\n\n"
+              f"پس از تایید و مرج این Pull Request توسط تیم `@iranpsc/ui-ux-manager` در شاخه `main`، طراحان می‌توانند فایل‌های خود را دقیقاً در همین مسیرها ارسال کنند."
+          )
+
+          req = urllib.request.Request(
+              f"https://api.github.com/repos/{os.environ['REPO']}/issues/{os.environ['ISSUE_NUMBER']}/comments",
+              data=json.dumps({"body": comment_body}).encode("utf-8"),
+              headers={
+                  "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                  "Accept": "application/vnd.github+json",
+                  "Content-Type": "application/json",
+              },
+              method="POST",
+          )
+          urllib.request.urlopen(req)
+
+      - name: Post Bilingual Failure Comment on Issue
+        if: failure()
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          import json, os, urllib.request
+          if os.path.exists("/tmp/scaffold_result.json"):
+              body = json.load(open("/tmp/scaffold_result.json", encoding="utf-8")).get("comment", "Validation failed.")
+          else:
+              body = "### ❌ Unexpected Error | خطای غیرمنتظره\n\n**English:** Workflow failed unexpectedly. Check Actions logs.\n\n**فارسی:** اجرای اکشن با خطای غیرمنتظره متوقف شد. لاگ Actions را بررسی کنید."
+
+          req = urllib.request.Request(
+              f"https://api.github.com/repos/{os.environ['REPO']}/issues/{os.environ['ISSUE_NUMBER']}/comments",
+              data=json.dumps({"body": body}).encode("utf-8"),
+              headers={
+                  "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                  "Accept": "application/vnd.github+json",
+                  "Content-Type": "application/json",
+              },
+              method="POST",
+          )
+          urllib.request.urlopen(req)
+
+
+================================================================================
+REPO: ui-ux (archive/pre-migration-v0) | FILE: .github/workflows/pr-guard.yml
+================================================================================
+name: PR Quality & Structure Gatekeeper
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  pr-gatekeeper:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR branch with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run All PR Structure & Quality Checks
+        id: guard
+        shell: python
+        env:
+          BASE_REF: origin/${{ github.base_ref }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_ACTOR: ${{ github.event.pull_request.user.login }}
+          PR_HEAD_REF: ${{ github.head_ref }}
+        run: |
+          import os, re, json, subprocess
+
+          base_ref = os.environ["BASE_REF"]
+          pr_body = os.environ["PR_BODY"] or ""
+          pr_actor = os.environ["PR_ACTOR"]
+          head_ref = os.environ["PR_HEAD_REF"]
+
+          subprocess.run(["git", "fetch", "origin", "main"], check=True)
+
+          # Detect official bot scaffold PRs (strictly verified by actor + branch + README-only changes)
+          is_bot_scaffold = (
+              pr_actor == "github-actions[bot]"
+              and head_ref.startswith("chore/issue-")
+          )
+
+          # Existing files and directories on main
+          main_files = set(
+              subprocess.check_output(["git", "ls-tree", "-r", "--name-only", base_ref], text=True).splitlines()
+          )
+          existing_dirs = set()
+          for path in main_files:
+              parts = path.split("/")
+              for i in range(1, len(parts)):
+                  existing_dirs.add("/".join(parts[:i]))
+
+          # Changed files with status (A, M, D, R...)
+          diff_lines = subprocess.check_output(
+              ["git", "diff", "--name-status", f"{base_ref}...HEAD"], text=True
+          ).splitlines()
+
+          errors = []  # list of (en_msg, fa_msg)
+
+          design_roots = ("01-external-index/", "02-internal-index/", "03-3d-environments/")
+          system_exempt_prefixes = (".github/", "05-contributors/", "00-design-system/tokens/", ".gitattributes")
+          allowed_exact_names = {
+              "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE",
+              "CODEOWNERS", "PULL_REQUEST_TEMPLATE.md", "ISSUE-STANDARD.md",
+              "TEMPLATE-contributor.json", ".gitkeep", ".gitattributes"
+          }
+          allowed_design_exts = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".pdf", ".json", ".glb", ".fbx", ".md"}
+          ext_2d_limit = 5 * 1024 * 1024       # 5 MB
+          ext_lfs_limit = 10 * 1024 * 1024     # 10 MB
+          strict_3d_exts = {".glb", ".fbx"}
+
+          touches_design_files = False
+
+          def is_lfs_pointer(filepath):
+              try:
+                  with open(filepath, "rb") as fp:
+                      head = fp.read(128)
+                  return head.startswith(b"version https://git-lfs.github.com/spec/v1")
+              except Exception:
+                  return False
+
+          for line in diff_lines:
+              if not line.strip():
+                  continue
+              parts = line.split("\t")
+              status = parts[0]
+              filepath = parts[-1]
+              old_path = parts[1] if len(parts) > 2 else filepath
+
+              # If official bot scaffold PR, verify it ONLY touches README.md under design_roots
+              if is_bot_scaffold:
+                  if not (filepath.startswith(design_roots) and filepath.endswith("/README.md")):
+                      errors.append((
+                          f"Bot scaffold PR attempted to modify an unauthorized file: `{filepath}`.",
+                          f"پول‌ریکویست ربات قصد تغییر فایل غیرمجاز `{filepath}` را داشت."
+                      ))
+                  continue
+
+              # 1. Prevent deletion of existing design files
+              if status.startswith("D") and old_path.startswith(design_roots):
+                  errors.append((
+                      f"Deleting previously merged design files is forbidden: `{old_path}`. Create a versioned enhancement issue (`v2`, `v3`...) instead.",
+                      f"حذف فایل‌های طراحی‌شده قبلی مجاز نیست: `{old_path}`. برای توسعه جدید، ایشو توسعه نسخه‌بندی‌شده (`v2`, `v3`...) ثبت کنید."
+                  ))
+                  continue
+
+              if filepath.startswith(design_roots) or filepath.startswith("00-design-system/"):
+                  touches_design_files = True
+
+              # Skip further checks for deleted non-design files
+              if status.startswith("D") or not os.path.exists(filepath):
+                  continue
+
+              # 2. Validate JSON syntax anywhere in repo
+              if filepath.endswith(".json"):
+                  try:
+                      with open(filepath, "r", encoding="utf-8") as jf:
+                          json.load(jf)
+                  except Exception as e:
+                      errors.append((
+                          f"Invalid JSON syntax in `{filepath}`: `{e}`.",
+                          f"ساختار JSON در فایل `{filepath}` نامعتبر است: `{e}`."
+                      ))
+
+              if filepath.startswith(system_exempt_prefixes):
+                  continue
+
+              # 3. Enforce pre-existing directories + README.md existence for design files
+              parent_dir = os.path.dirname(filepath)
+              if filepath.startswith(design_roots):
+                  if parent_dir not in existing_dirs:
+                      errors.append((
+                          f"Creating a new directory in a Pull Request is forbidden: `{parent_dir}` (file: `{filepath}`). Open a UI Task Issue first to auto-generate the directory.",
+                          f"ساخت دایرکتوری جدید در Pull Request مجاز نیست: `{parent_dir}` (فایل: `{filepath}`). ابتدا یک Issue ثبت کنید تا دایرکتوری به صورت خودکار ایجاد شود."
+                      ))
+                  else:
+                      expected_readme = f"{parent_dir}/README.md"
+                      if expected_readme not in main_files:
+                          errors.append((
+                              f"Target directory `{parent_dir}` is missing an approved `README.md` on `main`. Files can only be placed inside Issue-scaffolded task directories.",
+                              f"دایرکتوری مقصد `{parent_dir}` فاقد فایل `README.md` تاییدشده در `main` است. فایل‌ها فقط باید در دایرکتوری‌های ساخته‌شده توسط Issue قرار بگیرند."
+                          ))
+
+              # 4. Strict filename validation (lowercase kebab-case, no spaces/Persian)
+              filename = os.path.basename(filepath)
+              if filename not in allowed_exact_names:
+                  if not re.fullmatch(r"[a-z0-9][a-z0-9._-]*", filename):
+                      errors.append((
+                          f"Invalid filename `{filepath}`. Use only lowercase English letters, numbers, hyphens (`-`), underscores (`_`), and dots (`.`) — no spaces, uppercase, or Persian characters.",
+                          f"نام فایل `{filepath}` استاندارد نیست. فقط حروف کوچک انگلیسی، اعداد، خط تیره (`-`)، آندرلاین (`_`) و نقطه (`.`) مجاز است — بدون فاصله، حروف بزرگ یا کاراکتر فارسی."
+                      ))
+
+              # 5. Allowed extensions inside design roots
+              _, ext = os.path.splitext(filename.lower())
+              if filepath.startswith(design_roots) and ext not in allowed_design_exts:
+                  errors.append((
+                      f"Unsupported file format `{ext}` in `{filepath}`. Allowed: `{', '.join(sorted(allowed_design_exts))}`.",
+                      f"فرمت فایل `{ext}` در `{filepath}` مجاز نیست. فرمت‌های مجاز: `{', '.join(sorted(allowed_design_exts))}`."
+                  ))
+
+              # 6. File size & Git LFS enforcement
+              file_size = os.path.getsize(filepath)
+              lfs_ptr = is_lfs_pointer(filepath)
+
+              if ext in strict_3d_exts and not lfs_ptr and file_size > ext_lfs_limit:
+                  errors.append((
+                      f"3D file `{filepath}` ({file_size / (1024*1024):.2f} MB) exceeds 10 MB and MUST be tracked with Git LFS.",
+                      f"فایل سه‌بعدی `{filepath}` ({file_size / (1024*1024):.2f} مگابایت) بیش از ۱۰ مگابایت است و حتماً باید با Git LFS ثبت شود."
+                  ))
+              elif ext not in strict_3d_exts and not lfs_ptr:
+                  if file_size > ext_lfs_limit:
+                      errors.append((
+                          f"File `{filepath}` ({file_size / (1024*1024):.2f} MB) exceeds 10 MB without Git LFS.",
+                          f"فایل `{filepath}` ({file_size / (1024*1024):.2f} مگابایت) بیش از ۱۰ مگابایت است و باید از Git LFS استفاده کند."
+                      ))
+                  elif ext in {".png", ".jpg", ".jpeg", ".gif", ".svg", ".pdf", ".json"} and file_size > ext_2d_limit:
+                      errors.append((
+                          f"2D/Document file `{filepath}` ({file_size / (1024*1024):.2f} MB) exceeds the 5 MB limit. Please optimize it or use Git LFS.",
+                          f"فایل دوبعدی/سند `{filepath}` ({file_size / (1024*1024):.2f} مگابایت) از سقف مجاز ۵ مگابایت بیشتر است. لطفاً حجم را بهینه کنید یا از Git LFS استفاده کنید."
+                      ))
+
+          # 7. Mandatory Issue Reference in PR body
+          if not re.search(r"\b(closes|fixes|resolves|refs)\s+#\d+\b", pr_body, re.I):
+              errors.append((
+                  "PR description must reference a linked Issue (e.g., `Closes #12` or `Refs #12`).",
+                  "در توضیحات Pull Request حتماً باید شماره ایشو مرتبط ذکر شود (مثال: `Closes #12` یا `Refs #12`)."
+              ))
+
+          # 8. Mandatory Figma URL for human UI/UX PRs
+          if touches_design_files and not is_bot_scaffold:
+              if not re.search(r"https?://(www\.)?figma\.com/(file|design|proto|board)/[^\s)]+", pr_body, re.I):
+                  errors.append((
+                      "A valid **Figma URL** (`https://www.figma.com/design/...` or `/file/...`) is mandatory in the PR description for UI/UX submissions.",
+                      "درج لینک معتبر **Figma** (`https://www.figma.com/design/...` یا `/file/...`) در توضیحات Pull Request برای ارسال طرح‌های رابط کاربری اجباری است."
+                  ))
+
+          with open("guard_report.json", "w", encoding="utf-8") as out:
+              json.dump({"ok": len(errors) == 0, "errors": errors}, out, ensure_ascii=False)
+
+          if errors:
+              for en, fa in errors:
+                  print(f"::error::{en} | {fa}")
+              raise SystemExit(1)
+
+      - name: Post Bilingual Report Comment on PR
+        if: always()
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          import json, os, urllib.request
+
+          report = json.load(open("guard_report.json", encoding="utf-8"))
+          marker = "<!-- pr-gatekeeper-report -->"
+
+          if report["ok"]:
+              body = (
+                  f"{marker}\n"
+                  f"### ✅ PR Quality Gate Passed | تمامی چک‌های استاندارد با موفقیت پاس شدند\n\n"
+                  f"**English:** All structure, directory, naming, file size/LFS, Issue link, and Figma checks passed. Waiting for final approval from `@iranpsc/ui-ux-manager`.\n\n"
+                  f"---\n\n"
+                  f"**فارسی:** تمامی بررسی‌های ساختار دایرکتوری، نام‌گذاری، حجم/LFS، شماره ایشو و لینک فیگما تایید شد. آماده بررسی و تایید نهایی توسط تیم `@iranpsc/ui-ux-manager`."
+              )
+          else:
+              en_items = "\n".join(f"{i+1}. {en}" for i, (en, _) in enumerate(report["errors"]))
+              fa_items = "\n".join(f"{i+1}. {fa}" for i, (_, fa) in enumerate(report["errors"]))
+              body = (
+                  f"{marker}\n"
+                  f"### ❌ PR Blocked by Quality Gatekeeper | مرج توسط سیستم کنترل کیفیت مسدود شد\n\n"
+                  f"#### English — Please resolve the following issues:\n{en_items}\n\n"
+                  f"---\n\n"
+                  f"#### فارسی — لطفاً خطاهای زیر را برطرف کنید:\n{fa_items}"
+              )
+
+          repo = os.environ["REPO"]
+          pr_num = os.environ["PR_NUMBER"]
+          token = os.environ["GH_TOKEN"]
+          headers = {
+              "Authorization": f"Bearer {token}",
+              "Accept": "application/vnd.github+json",
+              "Content-Type": "application/json",
+          }
+
+          list_req = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/issues/{pr_num}/comments?per_page=100",
+              headers=headers,
+          )
+          with urllib.request.urlopen(list_req) as resp:
+              comments = json.loads(resp.read().decode("utf-8"))
+
+          existing_id = next((c["id"] for c in comments if marker in c.get("body", "")), None)
+          if existing_id:
+              url = f"https://api.github.com/repos/{repo}/issues/comments/{existing_id}"
+              method = "PATCH"
+          else:
+              url = f"https://api.github.com/repos/{repo}/issues/{pr_num}/comments"
+              method = "POST"
+
+          req = urllib.request.Request(
+              url, data=json.dumps({"body": body}).encode("utf-8"), headers=headers, method=method
+          )
+          urllib.request.urlopen(req)
+

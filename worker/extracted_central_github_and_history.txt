@@ -1,0 +1,478 @@
+================================================================================
+REPO: .github (main) | FILE: .github/workflows/reusable-ai-spec-gate.yml
+================================================================================
+name: "MetaRang Core: Gemini AI Spec Hard Gate & KPI Evaluator"
+
+on:
+  workflow_call:
+    inputs:
+      is_hub_tracked:
+        required: false
+        type: string
+        default: "false"
+      linked_issue_number:
+        required: false
+        type: string
+        default: ""
+      task_uid:
+        required: false
+        type: string
+        default: ""
+      citizen_id:
+        required: false
+        type: string
+        default: ""
+    secrets:
+      GEMINI_API_KEY:
+        required: true
+
+jobs:
+  gemini-spec-hard-gate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: read
+    steps:
+      - name: Evaluate PR Diff Against Linked Issue Mandatory Spec (Hard Gate)
+        uses: actions/github-script@v7
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          IS_HUB_TRACKED: ${{ inputs.is_hub_tracked }}
+          LINKED_ISSUE: ${{ inputs.linked_issue_number }}
+          TASK_UID: ${{ inputs.task_uid }}
+          CITIZEN_ID: ${{ inputs.citizen_id }}
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            if (!pr) return;
+
+            // Skip automation/bot PRs
+            const labels = (pr.labels || []).map(l => l.name);
+            if (pr.user.type === "Bot" || labels.includes("automation:auto-merge")) {
+              core.info("Automation PR — skipping Gemini Spec Gate.");
+              return;
+            }
+
+            // Emergency Architect Override (audited in PR comment)
+            const hasOverride = labels.includes("override:architect");
+
+            if (!process.env.GEMINI_API_KEY) {
+              core.setFailed("Missing Organization Secret: GEMINI_API_KEY");
+              return;
+            }
+
+            let issueText = "No linked issue provided; verify code quality, security, and PR description consistency.";
+            if (process.env.LINKED_ISSUE) {
+              try {
+                const { data: issue } = await github.rest.issues.get({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: Number(process.env.LINKED_ISSUE)
+                });
+                issueText = `Issue #${issue.number}: ${issue.title}\n\n${issue.body || ""}`;
+              } catch (e) {
+                core.warning(`Failed fetching linked issue: ${e.message}`);
+              }
+            }
+
+            // Fetch PR changed files & truncated patch (max 35KB for fast accurate LLM review)
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: pr.number,
+              per_page: 100
+            });
+            let diffSummary = files.map(f =>
+              `FILE: ${f.filename} (${f.status}, +${f.additions}/-${f.deletions})\n${(f.patch || "").slice(0, 2500)}`
+            ).join("\n---\n").slice(0, 35000);
+
+            const prompt = `You are the Principal Automated Reviewer for WORLD-OF-METARANG (MetaRang Open-Source Metaverse).
+Evaluate this Pull Request strictly against the linked Issue requirements (especially MANDATORY fields and Acceptance Criteria).
+
+Return ONLY valid JSON with this exact schema:
+{
+  "passed_mandatory_gate": true or false,
+  "quality_score_0_100": integer 0-100,
+  "kpi_docs_0_100": integer 0-100,
+  "missing_mandatory_items": ["list of unfulfilled mandatory requirements, empty if passed"],
+  "strengths": ["concise technical strengths"],
+  "recommendations": ["concise actionable improvements"],
+  "summary_fa": "خلاصه تحلیلی تخصصی به زبان فارسی برای ثبت در کارنامه رزومه مجری"
+}
+
+--- LINKED ISSUE ---
+${issueText.slice(0, 12000)}
+
+--- PR TITLE & DESCRIPTION ---
+${pr.title}
+${(pr.body || "").slice(0, 4000)}
+
+--- PR DIFF ---
+${diffSummary}`;
+
+            const resp = await fetch(
+              `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  contents: [{ parts: [{ text: prompt }] }],
+                  generationConfig: { responseMimeType: "application/json", temperature: 0.1 }
+                })
+              }
+            );
+
+            if (!resp.ok) {
+              const errTxt = await resp.text();
+              core.setFailed(`Gemini API Error (${resp.status}): ${errTxt.slice(0, 400)}`);
+              return;
+            }
+
+            const data = await resp.json();
+            const rawJson = data.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+            const review = JSON.parse(rawJson);
+
+            const badge = review.passed_mandatory_gate ? "✅ PASS" : (hasOverride ? "⚠️ ARCHITECT OVERRIDE" : "⛔ BLOCKED (HARD GATE)");
+            const reportMd = [
+              `<!-- METARANG-AI-REVIEW ${JSON.stringify({
+                task_uid: process.env.TASK_UID,
+                citizen_id: process.env.CITIZEN_ID,
+                passed: Boolean(review.passed_mandatory_gate),
+                quality_score_0_100: review.quality_score_0_100,
+                kpi_docs_0_100: review.kpi_docs_0_100,
+                override: hasOverride
+              })} -->`,
+              `### 🤖 گزارش گیت هوشمند انطباق تسک — Gemini AI Spec Gate (${badge})`,
+              "",
+              `| شاخص ارزیابی | نتیجه |`,
+              `| :--- | :---: |`,
+              `| انطباق با فیلدهای الزامی تسک | **${badge}** |`,
+              `| امتیاز کیفیت مهندسی | **${review.quality_score_0_100 ?? "-"} / 100** |`,
+              `| امتیاز مستندسازی و خوانایی | **${review.kpi_docs_0_100 ?? "-"} / 100** |`,
+              "",
+              `**تحلیل تخصصی (قابل ثبت در کارنامه مجری):**`,
+              review.summary_fa || "",
+              "",
+              (review.missing_mandatory_items && review.missing_mandatory_items.length > 0)
+                ? `**موارد الزامی پوشش‌داده‌نشده:**\n${review.missing_mandatory_items.map(i => `- ❌ ${i}`).join("\n")}`
+                : "**تمامی الزامات اصلی تسک پوشش داده شده‌اند.**"
+            ].join("\n");
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: pr.number,
+              body: reportMd
+            });
+
+            if (!review.passed_mandatory_gate && !hasOverride) {
+              core.setFailed("Gemini AI Spec Hard Gate blocked merge: mandatory task requirements are incomplete.");
+            }
+
+
+================================================================================
+REPO: .github (main) | FILE: .github/workflows/reusable-auto-ci.yml
+================================================================================
+name: "MetaRang Core: Zero-Touch Auto-Detect Stack CI"
+
+on:
+  workflow_call:
+    inputs:
+      ci_profile:
+        description: "Optional override (auto, node, golang, php-laravel, solidity-foundry, python, static-assets)"
+        required: false
+        type: string
+        default: "auto"
+
+jobs:
+  detect-stack:
+    runs-on: ubuntu-latest
+    outputs:
+      has_node: ${{ steps.scan.outputs.has_node }}
+      has_go: ${{ steps.scan.outputs.has_go }}
+      has_php: ${{ steps.scan.outputs.has_php }}
+      has_foundry: ${{ steps.scan.outputs.has_foundry }}
+      has_python: ${{ steps.scan.outputs.has_python }}
+      has_json_assets: ${{ steps.scan.outputs.has_json_assets }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Detect Repository Technology Stack
+        id: scan
+        shell: bash
+        run: |
+          echo "has_node=$( [ -f package.json ] && echo true || echo false )" >> "$GITHUB_OUTPUT"
+          echo "has_go=$( [ -f go.mod ] && echo true || echo false )" >> "$GITHUB_OUTPUT"
+          echo "has_php=$( [ -f composer.json ] && echo true || echo false )" >> "$GITHUB_OUTPUT"
+          echo "has_foundry=$( [ -f foundry.toml ] && echo true || echo false )" >> "$GITHUB_OUTPUT"
+          echo "has_python=$( ( [ -f pyproject.toml ] || [ -f requirements.txt ] ) && echo true || echo false )" >> "$GITHUB_OUTPUT"
+          echo "has_json_assets=$( find . -maxdepth 3 -name '*.json' -o -name '*.geojson' | grep -q . && echo true || echo false )" >> "$GITHUB_OUTPUT"
+
+  ci-node:
+    needs: detect-stack
+    if: needs.detect-stack.outputs.has_node == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - name: Install Dependencies
+        run: npm ci || npm install
+      - name: Lint, Typecheck, Test & Build (Hard Gate)
+        run: |
+          npm run lint --if-present
+          npm run typecheck --if-present
+          npm test --if-present
+          npm run build --if-present
+
+  ci-golang:
+    needs: detect-stack
+    if: needs.detect-stack.outputs.has_go == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: "go.mod"
+      - name: Go Vet & Race Tests (Hard Gate)
+        run: |
+          go vet ./...
+          go test -race -v ./...
+
+  ci-php-laravel:
+    needs: detect-stack
+    if: needs.detect-stack.outputs.has_php == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: mbstring, xml, pdo, pdo_sqlite
+      - name: Composer Install & Test (Hard Gate)
+        run: |
+          composer install --no-interaction --prefer-dist
+          if [ -f artisan ]; then php artisan test; elif [ -f vendor/bin/phpunit ]; then vendor/bin/phpunit; fi
+
+  ci-solidity-foundry:
+    needs: detect-stack
+    if: needs.detect-stack.outputs.has_foundry == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Forge Build & Test (Hard Gate)
+        run: |
+          forge build --sizes
+          forge test -vvv
+
+  ci-python:
+    needs: detect-stack
+    if: needs.detect-stack.outputs.has_python == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install & Run Pytest / Syntax Check
+        run: |
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          python -m compileall -q .
+          if command -v pytest >/dev/null 2>&1; then pytest; fi
+
+  ci-assets-json-check:
+    needs: detect-stack
+    if: needs.detect-stack.outputs.has_json_assets == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON & GeoJSON Integrity
+        run: |
+          python3 -c '
+          import glob, json, sys
+          bad = []
+          for pat in ("*.json", "**/*.json", "**/*.geojson"):
+              for fp in glob.glob(pat, recursive=True):
+                  if "node_modules/" in fp or ".git/" in fp:
+                      continue
+                  try:
+                      json.load(open(fp, encoding="utf-8"))
+                  except Exception as e:
+                      bad.append((fp, str(e)))
+          if bad:
+              print("Invalid JSON/GeoJSON files:", bad)
+              sys.exit(1)
+          print("All JSON/GeoJSON files validated successfully.")
+          '
+
+  ci-summary-gate:
+    needs: [detect-stack, ci-node, ci-golang, ci-php-laravel, ci-solidity-foundry, ci-python, ci-assets-json-check]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enforce 100% Test Pass Hard Gate
+        run: |
+          for res in "${{ needs.ci-node.result }}" "${{ needs.ci-golang.result }}" "${{ needs.ci-php-laravel.result }}" "${{ needs.ci-solidity-foundry.result }}" "${{ needs.ci-python.result }}" "${{ needs.ci-assets-json-check.result }}"; do
+            if [ "$res" = "failure" ] || [ "$res" = "cancelled" ]; then
+              echo "One or more required CI test jobs failed."
+              exit 1
+            fi
+          done
+          echo "All applicable stack CI suites passed 100%."
+
+
+================================================================================
+REPO: .github (main) | FILE: .github/workflows/reusable-pr-governance.yml
+================================================================================
+name: "MetaRang Core: PR Governance & Mandatory Policy Gate"
+
+on:
+  workflow_call:
+    outputs:
+      is_hub_tracked:
+        description: "True if linked issue contains METARANG-HUB-META"
+        value: ${{ jobs.governance-gate.outputs.is_hub_tracked }}
+      task_uid:
+        description: "Extracted Task UID"
+        value: ${{ jobs.governance-gate.outputs.task_uid }}
+      citizen_id:
+        description: "Extracted Citizen ID (HM-xxxxxxx)"
+        value: ${{ jobs.governance-gate.outputs.citizen_id }}
+      linked_issue_number:
+        description: "Linked issue number"
+        value: ${{ jobs.governance-gate.outputs.linked_issue_number }}
+
+jobs:
+  governance-gate:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      issues: read
+    outputs:
+      is_hub_tracked: ${{ steps.check.outputs.is_hub_tracked }}
+      task_uid: ${{ steps.check.outputs.task_uid }}
+      citizen_id: ${{ steps.check.outputs.citizen_id }}
+      linked_issue_number: ${{ steps.check.outputs.linked_issue_number }}
+    steps:
+      - name: Validate Conventional Title, Citizen-ID, DCO & Hub Metadata
+        id: check
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            if (!pr) {
+              core.setOutput("is_hub_tracked", "false");
+              return;
+            }
+
+            // Allow automated bot governance PRs (Template Auto-Merge / Provisioner)
+            const isBot = pr.user.type === "Bot" || (pr.labels || []).some(l => l.name === "automation:auto-merge");
+            if (isBot) {
+              core.info("Governance automation PR detected — bypassing contributor identity gate.");
+              core.setOutput("is_hub_tracked", "false");
+              return;
+            }
+
+            const title = pr.title || "";
+            const body = pr.body || "";
+            const errors = [];
+
+            // 1. Conventional Commit PR title check
+            const ccRegex = /^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9._/-]+\))?!?:\s+.+/i;
+            if (!ccRegex.test(title)) {
+              errors.push("**عنوان PR نامعتبر است (Conventional Commits):** عنوان باید با یکی از پیشوندهای `feat:`, `fix:`, `docs:`, `refactor:`, `chore:` آغاز شود.");
+            }
+
+            // 2. Mandatory Citizen-ID check
+            const cidMatch = body.match(/Citizen-ID:\s*`?(HM-\d{4,10})`?/i);
+            const citizenId = cidMatch ? cidMatch[1].toUpperCase() : "";
+            if (!citizenId || citizenId === "HM-0000000") {
+              errors.push("**شناسه شهروندی (`Citizen-ID`) الزامی است:** لطفاً شناسه معتبر خود (مثال: `HM-2000001`) را در فرم PR وارد کنید.");
+            }
+
+            // 3. Mandatory DCO & License Agreement checkboxes
+            const dcoChecked = /- \[x\]\s+\*\*DCO Sign-Off/i.test(body);
+            const licChecked = /- \[x\]\s+\*\*License Agreement/i.test(body);
+            if (!dcoChecked || !licChecked) {
+              errors.push("**تعهدنامه DCO و لایسنس الزامی است:** هر دو چک‌باکس `DCO Sign-Off` و `License Agreement` باید با `[x]` تأیید شوند.");
+            }
+
+            // 4. Extract Task-UID and Linked Issue
+            const uidMatch = body.match(/Task-UID:\s*`?([A-Z0-9-]+)`?/i);
+            const taskUid = (uidMatch && uidMatch[1] !== "TASK-UID-HERE") ? uidMatch[1].toUpperCase() : "";
+            const issueMatch = body.match(/(?:Closes|Fixes|Resolves)\s+#(\d+)/i);
+            const issueNum = issueMatch ? issueMatch[1] : "";
+
+            let isHubTracked = false;
+            if (issueNum) {
+              try {
+                const { data: issue } = await github.rest.issues.get({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: Number(issueNum)
+                });
+                if ((issue.body || "").includes("METARANG-HUB-META") || (issue.body || "").includes("METARANG-TASK-META")) {
+                  isHubTracked = true;
+                }
+              } catch (e) {
+                core.warning(`Could not fetch linked issue #${issueNum}: ${e.message}`);
+              }
+            }
+
+            core.setOutput("is_hub_tracked", String(isHubTracked));
+            core.setOutput("task_uid", taskUid);
+            core.setOutput("citizen_id", citizenId);
+            core.setOutput("linked_issue_number", issueNum);
+
+            if (errors.length > 0) {
+              const msg = [
+                "### ⛔ توقف مرج توسط گیت حاکمیتی WORLD-OF-METARANG (Governance Hard Gate)",
+                "",
+                ...errors.map(e => `- ${e}`),
+                "",
+                "> لطفاً توضیحات یا عنوان Pull Request را اصلاح کنید تا گیت به‌صورت خودکار مجدد اجرا شود."
+              ].join("\n");
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: pr.number,
+                body: msg
+              });
+              core.setFailed("PR Governance Hard Gate failed. See PR comment for details.");
+            }
+
+
+================================================================================
+REPO: .github (main) | FILE: .github/workflows/reusable-semantic-release.yml
+================================================================================
+name: "MetaRang Core: Automated Semantic Release"
+
+on:
+  workflow_call:
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Semantic Release (Preserving All Previous Releases & Tags)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npx -y -p semantic-release -p @semantic-release/git -p @semantic-release/changelog -p @semantic-release/github semantic-release             --branches main             --plugins @semantic-release/commit-analyzer,@semantic-release/release-notes-generator,@semantic-release/github
+

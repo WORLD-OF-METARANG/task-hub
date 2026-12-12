@@ -1,0 +1,651 @@
+{
+  "schema_version": "2.0.0",
+  "organization": "WORLD-OF-METARANG",
+  "nodes": [
+    {
+      "id": ".github",
+      "label": ".github",
+      "layer": "core",
+      "group": "Core Cortex",
+      "role": "Org-wide PR template inheritance & profile"
+    },
+    {
+      "id": "ci-actions",
+      "label": "ci-actions",
+      "layer": "core",
+      "group": "Core Cortex",
+      "role": "Reusable workflows @v2 & centralized PR templates"
+    },
+    {
+      "id": "task-hub",
+      "label": "task-hub",
+      "layer": "core",
+      "group": "Core Cortex",
+      "role": "Scoring matrix, task ledger, resumes & leaderboard"
+    },
+    {
+      "id": "governance-worker",
+      "label": "governance-worker",
+      "layer": "edge",
+      "group": "Edge Nervous System",
+      "role": "Cloudflare Worker v2.3.1 (GitHub App #6097802)"
+    },
+    {
+      "id": "bale-router",
+      "label": "bale-router",
+      "layer": "edge",
+      "group": "Edge Nervous System",
+      "role": "3-Bot Bale Router & private BaleRouterRPC"
+    },
+    {
+      "id": "REPO_REGISTRY_KV",
+      "label": "REPO_REGISTRY_KV",
+      "layer": "edge",
+      "group": "Edge Nervous System",
+      "role": "Cloudflare KV mapping 35 repos to Bale chats"
+    },
+    {
+      "id": "google-sheets",
+      "label": "Google Sheets",
+      "layer": "external",
+      "group": "Gateways",
+      "role": "Master Hub task publishing input"
+    },
+    {
+      "id": "gemini-ai",
+      "label": "Gemini AI",
+      "layer": "external",
+      "group": "Gateways",
+      "role": "AI Spec Hard Gate & Roadmap Auto-Discovery"
+    },
+    {
+      "id": "bale-groups",
+      "label": "Bale Groups",
+      "layer": "external",
+      "group": "Gateways",
+      "role": "Repository-specific team notification channels"
+    },
+    {
+      "id": "dokploy-cluster",
+      "label": "Dokploy Cluster",
+      "layer": "external",
+      "group": "Gateways",
+      "role": "Automated Docker & package deployment target"
+    },
+    {
+      "id": "ai-qa-agent",
+      "label": "AI QA Agent",
+      "layer": "external",
+      "group": "Gateways",
+      "role": "Automated React/Next.js user journey simulator"
+    },
+    {
+      "id": "web-nextjs",
+      "label": "web-nextjs",
+      "layer": "repos",
+      "group": "Frontend",
+      "role": "Next.js public web platform"
+    },
+    {
+      "id": "app-reactjs",
+      "label": "app-reactjs",
+      "layer": "repos",
+      "group": "Frontend",
+      "role": "React internal metaverse web app"
+    },
+    {
+      "id": "sso-web",
+      "label": "sso-web",
+      "layer": "repos",
+      "group": "Frontend",
+      "role": "SSO authentication frontend"
+    },
+    {
+      "id": "shop-3d-web",
+      "label": "shop-3d-web",
+      "layer": "repos",
+      "group": "Frontend",
+      "role": "3D marketplace web frontend"
+    },
+    {
+      "id": "faqhub-web",
+      "label": "faqhub-web",
+      "layer": "repos",
+      "group": "Frontend",
+      "role": "FAQ & knowledge base frontend"
+    },
+    {
+      "id": "map-web",
+      "label": "map-web",
+      "layer": "repos",
+      "group": "Frontend",
+      "role": "Offline-capable 3D/GIS map frontend"
+    },
+    {
+      "id": "core-microservices",
+      "label": "core-microservices",
+      "layer": "repos",
+      "group": "Backend & GIS",
+      "role": "Golang gRPC & REST core services"
+    },
+    {
+      "id": "sso-core",
+      "label": "sso-core",
+      "layer": "repos",
+      "group": "Backend & GIS",
+      "role": "Central identity & OAuth2/JWT service"
+    },
+    {
+      "id": "admin-panel",
+      "label": "admin-panel",
+      "layer": "repos",
+      "group": "Backend & GIS",
+      "role": "Ecosystem administration backend"
+    },
+    {
+      "id": "shop-3d-api",
+      "label": "shop-3d-api",
+      "layer": "repos",
+      "group": "Backend & GIS",
+      "role": "3D marketplace API"
+    },
+    {
+      "id": "faqhub-api",
+      "label": "faqhub-api",
+      "layer": "repos",
+      "group": "Backend & GIS",
+      "role": "FAQHub backend API"
+    },
+    {
+      "id": "i18n-engine",
+      "label": "i18n-engine",
+      "layer": "repos",
+      "group": "Backend & GIS",
+      "role": "7-language translation & localization engine"
+    },
+    {
+      "id": "map-api",
+      "label": "map-api",
+      "layer": "repos",
+      "group": "Backend & GIS",
+      "role": "GIS tile & spatial query API"
+    },
+    {
+      "id": "geo-maps",
+      "label": "geo-maps",
+      "layer": "repos",
+      "group": "Backend & GIS",
+      "role": "Global PostGIS & offline vector datasets"
+    },
+    {
+      "id": "core-algorithms",
+      "label": "core-algorithms",
+      "layer": "repos",
+      "group": "Backend & GIS",
+      "role": "Core algorithmic & optimization modules"
+    },
+    {
+      "id": "world-3d-client",
+      "label": "world-3d-client",
+      "layer": "repos",
+      "group": "3D & Unity",
+      "role": "Unity 6 client (WebGL, Windows, Android, Quest 3)"
+    },
+    {
+      "id": "world-3d-server",
+      "label": "world-3d-server",
+      "layer": "repos",
+      "group": "3D & Unity",
+      "role": "Dedicated Unity multiplayer server"
+    },
+    {
+      "id": "assets-3d-models",
+      "label": "assets-3d-models",
+      "layer": "repos",
+      "group": "3D & Unity",
+      "role": "3D assets with domain-pr-gates validation"
+    },
+    {
+      "id": "token-psc",
+      "label": "token-psc",
+      "layer": "repos",
+      "group": "Blockchain & DeFi",
+      "role": "PSC utility token smart contracts (Arbitrum)"
+    },
+    {
+      "id": "token-psd",
+      "label": "token-psd",
+      "layer": "repos",
+      "group": "Blockchain & DeFi",
+      "role": "PSD Soulbound governance token"
+    },
+    {
+      "id": "contracts-sovereign-assets",
+      "label": "contracts-sovereign-assets",
+      "layer": "repos",
+      "group": "Blockchain & DeFi",
+      "role": "Digital real-estate & sovereign asset contracts"
+    },
+    {
+      "id": "contracts-citizen-levels",
+      "label": "contracts-citizen-levels",
+      "layer": "repos",
+      "group": "Blockchain & DeFi",
+      "role": "On-chain citizen rank levels 1-13"
+    },
+    {
+      "id": "defi-uniswap-liquidity",
+      "label": "defi-uniswap-liquidity",
+      "layer": "repos",
+      "group": "Blockchain & DeFi",
+      "role": "Uniswap V3 liquidity & HadETasarEngine"
+    },
+    {
+      "id": "dao-governance",
+      "label": "dao-governance",
+      "layer": "repos",
+      "group": "Blockchain & DeFi",
+      "role": "On-chain DAO voting & treasury"
+    },
+    {
+      "id": "blockchain-abi",
+      "label": "blockchain-abi",
+      "layer": "repos",
+      "group": "Blockchain & DeFi",
+      "role": "Shared ABI registry for web & backend"
+    },
+    {
+      "id": "ai-mcp-server",
+      "label": "ai-mcp-server",
+      "layer": "repos",
+      "group": "AI & MCP",
+      "role": "Model Context Protocol server for MetaRang"
+    },
+    {
+      "id": "ai-npc-engine",
+      "label": "ai-npc-engine",
+      "layer": "repos",
+      "group": "AI & MCP",
+      "role": "Interactive 3D NPC AI behavior engine"
+    },
+    {
+      "id": "security-gate",
+      "label": "security-gate",
+      "layer": "repos",
+      "group": "DevOps & Security",
+      "role": "Central DevSecOps & SAST/DAST rules"
+    },
+    {
+      "id": "security-http3-api",
+      "label": "security-http3-api",
+      "layer": "repos",
+      "group": "DevOps & Security",
+      "role": "HTTP/3 edge security gateway"
+    },
+    {
+      "id": "github-bale-router",
+      "label": "github-bale-router",
+      "layer": "repos",
+      "group": "DevOps & Security",
+      "role": "Source repo for metarang-github-bale-router"
+    },
+    {
+      "id": "ui-ux",
+      "label": "ui-ux",
+      "layer": "repos",
+      "group": "UI/UX & Media",
+      "role": "Design system & Figma PR guard"
+    },
+    {
+      "id": "metarang-media",
+      "label": "metarang-media",
+      "layer": "repos",
+      "group": "UI/UX & Media",
+      "role": "Media pipeline & discussions sync"
+    }
+  ],
+  "edges": [
+    {
+      "from": "google-sheets",
+      "to": "governance-worker",
+      "cycle": "task",
+      "protocol": "HTTPS API"
+    },
+    {
+      "from": "task-hub",
+      "to": "governance-worker",
+      "cycle": "task",
+      "protocol": "GitHub Webhook"
+    },
+    {
+      "from": "governance-worker",
+      "to": "task-hub",
+      "cycle": "task",
+      "protocol": "GitHub App"
+    },
+    {
+      "from": "governance-worker",
+      "to": "bale-router",
+      "cycle": "task",
+      "protocol": "BaleRouterRPC"
+    },
+    {
+      "from": "bale-router",
+      "to": "REPO_REGISTRY_KV",
+      "cycle": "task",
+      "protocol": "KV Read"
+    },
+    {
+      "from": "bale-router",
+      "to": "bale-groups",
+      "cycle": "task",
+      "protocol": "3-Bot Pool"
+    },
+    {
+      "from": "app-reactjs",
+      "to": "ci-actions",
+      "cycle": "ci",
+      "protocol": "metarang-core@v2"
+    },
+    {
+      "from": "core-microservices",
+      "to": "ci-actions",
+      "cycle": "ci",
+      "protocol": "metarang-core@v2"
+    },
+    {
+      "from": "assets-3d-models",
+      "to": "ci-actions",
+      "cycle": "ci",
+      "protocol": "domain-pr-gates"
+    },
+    {
+      "from": "ui-ux",
+      "to": "ci-actions",
+      "cycle": "ci",
+      "protocol": "domain-pr-gates"
+    },
+    {
+      "from": "token-psc",
+      "to": "ci-actions",
+      "cycle": "ci",
+      "protocol": "metarang-core@v2"
+    },
+    {
+      "from": "ci-actions",
+      "to": "gemini-ai",
+      "cycle": "ci",
+      "protocol": "AI Spec Gate"
+    },
+    {
+      "from": "ci-actions",
+      "to": "task-hub",
+      "cycle": "ci",
+      "protocol": "Cross-Repo Spec"
+    },
+    {
+      "from": ".github",
+      "to": "app-reactjs",
+      "cycle": "ci",
+      "protocol": "PR Template Inheritance"
+    },
+    {
+      "from": "app-reactjs",
+      "to": "governance-worker",
+      "cycle": "xp",
+      "protocol": "PR Merged Webhook"
+    },
+    {
+      "from": "core-microservices",
+      "to": "governance-worker",
+      "cycle": "xp",
+      "protocol": "PR Merged Webhook"
+    },
+    {
+      "from": "governance-worker",
+      "to": "task-hub",
+      "cycle": "xp",
+      "protocol": "Ledger & Leaderboard"
+    },
+    {
+      "from": "governance-worker",
+      "to": "bale-router",
+      "cycle": "xp",
+      "protocol": "BaleRouterRPC"
+    },
+    {
+      "from": "bale-router",
+      "to": "bale-groups",
+      "cycle": "xp",
+      "protocol": "XP Alert"
+    },
+    {
+      "from": "ci-actions",
+      "to": "governance-worker",
+      "cycle": "self-healing",
+      "protocol": "Caller/Template Sync"
+    },
+    {
+      "from": "governance-worker",
+      "to": "gemini-ai",
+      "cycle": "self-healing",
+      "protocol": "ROADMAP.md Analysis"
+    },
+    {
+      "from": "gemini-ai",
+      "to": "task-hub",
+      "cycle": "self-healing",
+      "protocol": "Auto-Update Graph"
+    },
+    {
+      "from": "web-nextjs",
+      "to": "core-microservices",
+      "cycle": "runtime",
+      "protocol": "REST/gRPC"
+    },
+    {
+      "from": "app-reactjs",
+      "to": "core-microservices",
+      "cycle": "runtime",
+      "protocol": "REST/gRPC"
+    },
+    {
+      "from": "app-reactjs",
+      "to": "sso-core",
+      "cycle": "runtime",
+      "protocol": "OAuth2/JWT"
+    },
+    {
+      "from": "web-nextjs",
+      "to": "sso-core",
+      "cycle": "runtime",
+      "protocol": "OAuth2/JWT"
+    },
+    {
+      "from": "sso-web",
+      "to": "sso-core",
+      "cycle": "runtime",
+      "protocol": "Auth API"
+    },
+    {
+      "from": "shop-3d-web",
+      "to": "shop-3d-api",
+      "cycle": "runtime",
+      "protocol": "REST API"
+    },
+    {
+      "from": "faqhub-web",
+      "to": "faqhub-api",
+      "cycle": "runtime",
+      "protocol": "REST API"
+    },
+    {
+      "from": "map-web",
+      "to": "map-api",
+      "cycle": "runtime",
+      "protocol": "Vector Tiles"
+    },
+    {
+      "from": "map-api",
+      "to": "geo-maps",
+      "cycle": "runtime",
+      "protocol": "PostGIS"
+    },
+    {
+      "from": "core-microservices",
+      "to": "core-algorithms",
+      "cycle": "runtime",
+      "protocol": "Internal Module"
+    },
+    {
+      "from": "world-3d-client",
+      "to": "world-3d-server",
+      "cycle": "runtime",
+      "protocol": "Multiplayer Net"
+    },
+    {
+      "from": "world-3d-client",
+      "to": "assets-3d-models",
+      "cycle": "runtime",
+      "protocol": "3D Asset Bundles"
+    },
+    {
+      "from": "world-3d-client",
+      "to": "ai-npc-engine",
+      "cycle": "runtime",
+      "protocol": "NPC AI Stream"
+    },
+    {
+      "from": "token-psc",
+      "to": "blockchain-abi",
+      "cycle": "runtime",
+      "protocol": "ABI Export"
+    },
+    {
+      "from": "token-psd",
+      "to": "blockchain-abi",
+      "cycle": "runtime",
+      "protocol": "ABI Export"
+    },
+    {
+      "from": "contracts-sovereign-assets",
+      "to": "blockchain-abi",
+      "cycle": "runtime",
+      "protocol": "ABI Export"
+    },
+    {
+      "from": "contracts-citizen-levels",
+      "to": "blockchain-abi",
+      "cycle": "runtime",
+      "protocol": "ABI Export"
+    },
+    {
+      "from": "defi-uniswap-liquidity",
+      "to": "blockchain-abi",
+      "cycle": "runtime",
+      "protocol": "ABI Export"
+    },
+    {
+      "from": "dao-governance",
+      "to": "blockchain-abi",
+      "cycle": "runtime",
+      "protocol": "ABI Export"
+    },
+    {
+      "from": "blockchain-abi",
+      "to": "app-reactjs",
+      "cycle": "runtime",
+      "protocol": "Web3 SDK"
+    },
+    {
+      "from": "blockchain-abi",
+      "to": "core-microservices",
+      "cycle": "runtime",
+      "protocol": "On-Chain Indexer"
+    },
+    {
+      "from": "security-http3-api",
+      "to": "core-microservices",
+      "cycle": "runtime",
+      "protocol": "HTTP/3 Proxy"
+    },
+    {
+      "from": "app-reactjs",
+      "to": "ai-qa-agent",
+      "cycle": "ai-qa",
+      "protocol": "PR Preview"
+    },
+    {
+      "from": "web-nextjs",
+      "to": "ai-qa-agent",
+      "cycle": "ai-qa",
+      "protocol": "PR Preview"
+    },
+    {
+      "from": "ai-qa-agent",
+      "to": "gemini-ai",
+      "cycle": "ai-qa",
+      "protocol": "Journey Reasoning"
+    },
+    {
+      "from": "ai-qa-agent",
+      "to": "ci-actions",
+      "cycle": "ai-qa",
+      "protocol": "QA Gate Result"
+    },
+    {
+      "from": "ci-actions",
+      "to": "dokploy-cluster",
+      "cycle": "dokploy",
+      "protocol": "Docker Build & Deploy"
+    },
+    {
+      "from": "core-microservices",
+      "to": "dokploy-cluster",
+      "cycle": "dokploy",
+      "protocol": "Container Deploy"
+    },
+    {
+      "from": "web-nextjs",
+      "to": "dokploy-cluster",
+      "cycle": "dokploy",
+      "protocol": "Container Deploy"
+    },
+    {
+      "from": "app-reactjs",
+      "to": "dokploy-cluster",
+      "cycle": "dokploy",
+      "protocol": "Container Deploy"
+    },
+    {
+      "from": "dokploy-cluster",
+      "to": "bale-router",
+      "cycle": "dokploy",
+      "protocol": "Deploy Status"
+    },
+    {
+      "from": "i18n-engine",
+      "to": "web-nextjs",
+      "cycle": "i18n",
+      "protocol": "7-Lang Sync"
+    },
+    {
+      "from": "i18n-engine",
+      "to": "app-reactjs",
+      "cycle": "i18n",
+      "protocol": "7-Lang Sync"
+    },
+    {
+      "from": "i18n-engine",
+      "to": "world-3d-client",
+      "cycle": "i18n",
+      "protocol": "7-Lang Sync"
+    },
+    {
+      "from": "i18n-engine",
+      "to": "map-web",
+      "cycle": "i18n",
+      "protocol": "7-Lang Sync"
+    }
+  ]
+}

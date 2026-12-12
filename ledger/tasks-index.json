@@ -80,21 +80,6 @@
         "EP-01-ESCROW",
         "EP-01-FE"
       ]
-    },
-    {
-      "task_uid": "E2E-TEST-01",
-      "epic_uid": "",
-      "target_repo": "task-hub",
-      "science_branch": "devops-cybersecurity",
-      "tier": "L2-standard",
-      "base_score": 400,
-      "template_version": "2.1.0",
-      "stage": "scheduled",
-      "sla_due": "",
-      "depends_on": [],
-      "issue_number": 2,
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/2",
-      "source": "github-issue"
     }
   ]
 }

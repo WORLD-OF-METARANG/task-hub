@@ -1,21 +1,5 @@
 {
   "schema_version": "2.1.0",
   "updated_at": "2026-12-12T05:54:47.123Z",
-  "completions": [
-    {
-      "task_uid": "E2E-TEST-01",
-      "target_repo": "task-hub",
-      "science_branch": "devops-cybersecurity",
-      "citizen_id": "HM-2000001",
-      "github": "hosseinqadiri",
-      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/3",
-      "merged_at": "2026-12-12T05:54:43Z",
-      "base_score": 400,
-      "q_exec": 1.24,
-      "final_score": 496,
-      "reliability_100": 98,
-      "review_rounds": 0,
-      "evaluation_path": "contributors/evaluations/HM-2000001/E2E-TEST-01.md"
-    }
-  ]
+  "completions": []
 }

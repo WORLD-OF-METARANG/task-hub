@@ -10,4 +10,4 @@
 | **موتور بازی‌سازی یونیتی ۶، دنیای سه‌بعدی و GIS** (`3D Spatial Worlds, Unity 6 & Geospatial Systems`) | 4 | 0 | [3d-spatial-unity.md](./3d-spatial-unity.md) |
 | **بلاک‌چین، قراردادهای هوشمند، توکنومیکس و حاکمیت دائو** (`Blockchain, Smart Contracts, Tokenomics & DAO Governance`) | 7 | 1 | [blockchain-cryptography.md](./blockchain-cryptography.md) |
 | **هوش مصنوعی، پروتکل MCP و عامل‌های نیمه‌هوشمند** (`Artificial Intelligence, MCP & Autonomous Agents`) | 2 | 0 | [ai-agents-mcp.md](./ai-agents-mcp.md) |
-| **امنیت سایبری، گیت خودکار CI/CD و زیرساخت ابری** (`Cybersecurity, Automated CI/CD Gates & Cloud Infrastructure`) | 2 | 2 | [devops-cybersecurity.md](./devops-cybersecurity.md) |
+| **امنیت سایبری، گیت خودکار CI/CD و زیرساخت ابری** (`Cybersecurity, Automated CI/CD Gates & Cloud Infrastructure`) | 2 | 1 | [devops-cybersecurity.md](./devops-cybersecurity.md) |
