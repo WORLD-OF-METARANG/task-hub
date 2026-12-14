@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-14T13:52:51.016Z",
+  "updated_at": "2026-12-14T13:55:38.204Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -16,6 +16,21 @@
       "reliability_100": 99.3,
       "review_rounds": 0,
       "evaluation_path": "contributors/evaluations/HM-2000001/EP-02-HUB.md"
+    },
+    {
+      "task_uid": "EP-02-SPECS",
+      "target_repo": "executive-specs",
+      "science_branch": "systems-governance",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/executive-specs/pull/1",
+      "merged_at": "2026-12-14T13:55:34Z",
+      "base_score": 850,
+      "q_exec": 1.25,
+      "final_score": 1062.5,
+      "reliability_100": 99.3,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/EP-02-SPECS.md"
     }
   ]
 }
