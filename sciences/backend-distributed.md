@@ -21,6 +21,8 @@
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
 | `EP-01-SPEC` | `EP-01` | `core-microservices` | `L3-advanced` | **775** | `v2.1.0` | `blocked` |
 | `EP-01-BE` | `EP-01` | `core-microservices` | `L3-advanced` | **875** | `v2.1.0` | `blocked` |
+| `EP-02` | `EP-02` | `task-hub` | `L4-architect` | **1900** | `2.1.0` | `scheduled` |
+| `EP-02-SDK` | `EP-02` | `shared-sdk` | `L4-architect` | **1850** | `2.1.0` | `backlog` |
 
 ## برترین مجریان تأییدشده این شاخه
 
