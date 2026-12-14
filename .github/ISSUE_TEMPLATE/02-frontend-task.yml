@@ -64,5 +64,4 @@ body:
           required: true
         - label: "پوشش تست واحد/E2E (Vitest / Playwright) و ریسپانسیو موبایل"
           required: true
-        - label: "عبور از گیت امنیتی security-gate و Gemini Spec Gate"
           required: true

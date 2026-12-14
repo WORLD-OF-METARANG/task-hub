@@ -31,8 +31,17 @@ body:
         - "dao-governance"
         - "ai-mcp-server"
         - "ai-npc-engine"
-        - "security-gate"
         - "security-http3-api"
+        - code-graph
+        - shared-contracts
+        - shared-sdk
+        - executive-specs
+        - repo-topology
+        - core-algorithms
+        - ci-actions
+        - task-hub
+        - github-bale-router
+        - metarang-media
     validations:
       required: true
   - type: "dropdown"

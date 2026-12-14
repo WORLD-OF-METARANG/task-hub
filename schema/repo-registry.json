@@ -4,7 +4,7 @@
   "legacy_organization": "iranpsc",
   "domain": "metarang.com",
   "updated_at": "2026-12-07",
-  "total_repositories": 29,
+  "total_repositories": 39,
   "default_license_policy": "AGPL-3.0",
   "repositories": [
     {
@@ -775,32 +775,6 @@
       "migration_status": "pending_transfer"
     },
     {
-      "name": "security-gate",
-      "legacy_name": "Metaverse-Rang-Security-Gate",
-      "url": "https://github.com/WORLD-OF-METARANG/security-gate",
-      "legacy_url": "https://github.com/iranpsc/Metaverse-Rang-Security-Gate",
-      "wave": 1,
-      "layer": "security",
-      "science_branch": "devops-cybersecurity",
-      "ci_profile": "python-security",
-      "has_staging_branch": false,
-      "target_license": "AGPL-3.0",
-      "owning_teams": [
-        "security-red-team",
-        "git-management"
-      ],
-      "detected_stack": [
-        "Python"
-      ],
-      "raw_tech_summary": "Python",
-      "description": "Centralized Pre-Merge Security Gate & Context-Aware AI Red Team Agent for MetaRang (iranpsc). Automates SAST, secret/dependency scanning, Staging DAST (Nuclei), and Gemini-powered pentest reviews before merging to main, with bilingual issue reporting and an owner-only kill-switch.",
-      "created_at": "2026-12-01",
-      "last_pushed": "2026-12-02",
-      "commits": 10,
-      "contributors": 1,
-      "migration_status": "pending_transfer"
-    },
-    {
       "name": "security-http3-api",
       "legacy_name": "Metaverse-Rang-Http3-API-Security",
       "url": "https://github.com/WORLD-OF-METARANG/security-http3-api",
@@ -823,6 +797,127 @@
       "commits": 0,
       "contributors": 0,
       "migration_status": "pending_transfer"
+    },
+    {
+      "name": ".github",
+      "url": "https://github.com/WORLD-OF-METARANG/.github",
+      "layer": "core",
+      "science_branch": "governance-org-profile",
+      "ci_profile": "org-profile",
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "governance-org-profile"
+      ]
+    },
+    {
+      "name": "ci-actions",
+      "url": "https://github.com/WORLD-OF-METARANG/ci-actions",
+      "layer": "core",
+      "science_branch": "devsecops-automation",
+      "ci_profile": "github-actions",
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "devsecops-automation"
+      ]
+    },
+    {
+      "name": "task-hub",
+      "url": "https://github.com/WORLD-OF-METARANG/task-hub",
+      "layer": "core",
+      "science_branch": "governance-task-ledger",
+      "ci_profile": "governance-hub",
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "governance-task-ledger"
+      ]
+    },
+    {
+      "name": "repo-topology",
+      "url": "https://github.com/WORLD-OF-METARANG/repo-topology",
+      "layer": "core",
+      "science_branch": "architecture-topology",
+      "ci_profile": "python-topology",
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "architecture-topology"
+      ]
+    },
+    {
+      "name": "core-algorithms",
+      "url": "https://github.com/WORLD-OF-METARANG/core-algorithms",
+      "layer": "core",
+      "science_branch": "algorithmic-specifications",
+      "ci_profile": "spec-markdown",
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "algorithmic-specifications"
+      ]
+    },
+    {
+      "name": "github-bale-router",
+      "url": "https://github.com/WORLD-OF-METARANG/github-bale-router",
+      "layer": "edge",
+      "science_branch": "notification-routing",
+      "ci_profile": "cloudflare-worker",
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "notification-routing"
+      ]
+    },
+    {
+      "name": "metarang-media",
+      "url": "https://github.com/WORLD-OF-METARANG/metarang-media",
+      "layer": "repos",
+      "science_branch": "automated-media-intelligence",
+      "ci_profile": "media-automation",
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "automated-media-intelligence"
+      ]
+    },
+    {
+      "name": "code-graph",
+      "url": "https://github.com/WORLD-OF-METARANG/code-graph",
+      "layer": "edge",
+      "science_branch": "ai-codebase-intelligence",
+      "ci_profile": "go-cloudflare-d1",
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "ai-codebase-intelligence"
+      ]
+    },
+    {
+      "name": "shared-contracts",
+      "url": "https://github.com/WORLD-OF-METARANG/shared-contracts",
+      "layer": "core",
+      "science_branch": "contract-bridge-specs",
+      "ci_profile": "proto-openapi-abi",
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "contract-bridge-specs"
+      ]
+    },
+    {
+      "name": "shared-sdk",
+      "url": "https://github.com/WORLD-OF-METARANG/shared-sdk",
+      "layer": "core",
+      "science_branch": "shared-client-runtime-sdk",
+      "ci_profile": "ts-go-web3-viem",
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "shared-client-runtime-sdk"
+      ]
+    },
+    {
+      "name": "executive-specs",
+      "url": "https://github.com/WORLD-OF-METARANG/executive-specs",
+      "layer": "core",
+      "science_branch": "executive-architecture-rfcs",
+      "ci_profile": "governance-specs",
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "executive-architecture-rfcs"
+      ]
     }
   ]
 }
