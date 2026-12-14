@@ -302,6 +302,34 @@
       "layer": "repos",
       "group": "UI/UX & Media",
       "role": "Media pipeline & discussions sync"
+    },
+    {
+      "id": "executive-specs",
+      "label": "Executive Specs",
+      "layer": "core",
+      "group": "Governance & Specs",
+      "role": "MCP V2 Specs, DAO ADRs & AI Refactor Playbooks"
+    },
+    {
+      "id": "shared-contracts",
+      "label": "Shared Contracts",
+      "layer": "core",
+      "group": "Contracts & Schemas",
+      "role": "Unified Protobufs, OpenAPI 3.1 & Arbitrum ABIs"
+    },
+    {
+      "id": "shared-sdk",
+      "label": "Shared SDK",
+      "layer": "core",
+      "group": "Client Runtime SDK",
+      "role": "Browser Web3 (viem + wagmi v2) & Time-Tunnel OAuth 2.1"
+    },
+    {
+      "id": "code-graph",
+      "label": "Code Graph",
+      "layer": "edge",
+      "group": "AI & MCP",
+      "role": "Go AST Indexer & Cloudflare D1 FTS5 CodeGraphRPC"
     }
   ],
   "edges": [
@@ -646,6 +674,36 @@
       "to": "map-web",
       "cycle": "i18n",
       "protocol": "7-Lang Sync"
+    },
+    {
+      "from": "ai-mcp-server",
+      "to": "code-graph",
+      "cycle": "ai-qa",
+      "protocol": "CodeGraphRPC"
+    },
+    {
+      "from": "shared-sdk",
+      "to": "shared-contracts",
+      "cycle": "runtime",
+      "protocol": "Typed ABI & Auth Bridge"
+    },
+    {
+      "from": "core-microservices",
+      "to": "shared-contracts",
+      "cycle": "runtime",
+      "protocol": "gRPC/Protobuf"
+    },
+    {
+      "from": "world-3d-server",
+      "to": "shared-contracts",
+      "cycle": "runtime",
+      "protocol": "gRPC/Protobuf"
+    },
+    {
+      "from": "executive-specs",
+      "to": "dao-governance",
+      "cycle": "runtime",
+      "protocol": "ADR/RFC Charter"
     }
   ]
 }

@@ -1,0 +1,60 @@
+{
+  "dna_schema_version": "1.0.0",
+  "generated_at": "2026-12-14T07:39:45Z",
+  "identity": {
+    "repo": "task-hub",
+    "organization": "WORLD-OF-METARANG",
+    "visibility": "public",
+    "license": "AGPL-3.0",
+    "layer": "core",
+    "architecture_group": "Core Cortex",
+    "science_branch": "governance-task-ledger",
+    "criticality_tier": "tier-0-constitutional",
+    "owning_teams": [
+      "governance-task-ledger"
+    ],
+    "has_agents_md": false
+  },
+  "hyperscale_profile": {
+    "target_user_scale": "100M+_concurrent_ecosystem",
+    "deployment_plane": "declarative-schema-or-ci",
+    "stateless_execution": false,
+    "sla_p99_target_ms": 0,
+    "edge_caching_required": false
+  },
+  "contracts": {
+    "exposed_counts": {
+      "proto": 0,
+      "sol": 0,
+      "openapi": 0,
+      "abi_json": 0
+    },
+    "exposed_proto_services": [],
+    "consumed_domains": [
+      "world.metarang.com"
+    ],
+    "consumed_abis": [],
+    "web3_client_stack": []
+  },
+  "pre_merge_refactor_guards": {
+    "atomic_lock_peers": [],
+    "breaking_change_globs": [
+      "**/*.proto",
+      "**/*openapi*.*",
+      "**/*swagger*.*",
+      "**/*.sol",
+      "**/*.abi",
+      "**/migrations/*.sql",
+      "wrangler.toml"
+    ],
+    "mandatory_verification_commands": [],
+    "require_code_graph_blast_radius": true,
+    "require_task_hub_linked_issue": true
+  },
+  "self_evolution_governance": {
+    "task_hub_tracked": true,
+    "ci_caller_workflow": ".github/workflows/metarang-core.yml",
+    "dao_public_decision_scope": "architectural-or-tokenomic-breaking-change",
+    "mcp_exposure": "/mcp/dev"
+  }
+}
