@@ -65,5 +65,4 @@ body:
           required: true
         - label: "بهینه‌سازی کوئری، کش Redis و مستندسازی API"
           required: true
-        - label: "عبور از security-gate و Gemini Spec Gate"
           required: true

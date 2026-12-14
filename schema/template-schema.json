@@ -133,7 +133,8 @@
             "sso-web",
             "shop-3d-web",
             "faqhub-web",
-            "map-web"
+            "map-web",
+            "shared-sdk"
           ],
           "required": true
         },
@@ -226,7 +227,8 @@
             "shop-3d-api",
             "faqhub-api",
             "i18n-engine",
-            "map-api"
+            "map-api",
+            "shared-contracts"
           ],
           "required": true
         },
@@ -391,8 +393,18 @@
             "dao-governance",
             "ai-mcp-server",
             "ai-npc-engine",
-            "security-gate",
-            "security-http3-api"
+            "security-http3-api",
+            "code-graph",
+            "shared-contracts",
+            "shared-sdk",
+            "executive-specs",
+            "repo-topology",
+            "core-algorithms",
+            "ci-actions",
+            "task-hub",
+            "github-bale-router",
+            "metarang-media",
+            ".github"
           ],
           "required": true
         },
