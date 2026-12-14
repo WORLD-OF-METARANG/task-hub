@@ -94,7 +94,8 @@ export async function handleExternalMediaPublish(request, env, helpers) {
 export async function handleMediaWebhookEvent(event, payload, env, helpers) {
   const repoName = payload.repository?.name;
   const sender = payload.sender?.login;
-  if (!sender || sender.endsWith("[bot]")) return null;
+  const isGovTaskPublish = event === "issues" && repoName === env.HUB_REPO && ["opened", "labeled"].includes(payload.action);
+  if (!sender || (sender.endsWith("[bot]") && !isGovTaskPublish)) return null;
 
   const { categoriesCfg, state, stateSha, weights } = await loadMediaConfig(env, helpers);
   let pointsToAdd = 0;
@@ -141,8 +142,8 @@ export async function handleMediaWebhookEvent(event, payload, env, helpers) {
       targetSlug = "bugs";
       pointsToAdd = weights.bug_reported_verified || 15;
       activityType = "bug_reported_verified";
-    } else if (labelName.includes("feature")) {
-      targetSlug = "features";
+    } else if (labelName.includes("feature") || labelName === "status:approved") {
+      targetSlug = labelName === "status:approved" ? "tasks" : "features";
       pointsToAdd = weights.feature_proposed_approved || 20;
       activityType = "feature_proposed_approved";
     }
@@ -233,7 +234,7 @@ export async function runMediaCronTick(env, helpers) {
     "",
     "---",
     "## 🇮🇷 رتبه‌بندی تخصصی و اعتبار زنده شهروندان",
-    "این جدول هر ۳۰ دقیقه بر اساس کل فعالیت‌های تأییدشده در ۲۹ مخزن (مرج کد، رفع باگ، فیچر، انتشار نسخه، دیسکاشن و ستاره‌گذاری) بروزرسانی و در ساختار درختی بایگانی می‌شود.",
+    "این جدول هر ۳۰ دقیقه بر اساس کل فعالیت‌های تأییدشده در ۳۹ مخزن (مرج کد، رفع باگ، فیچر، انتشار نسخه، دیسکاشن و ستاره‌گذاری) بروزرسانی و در ساختار درختی بایگانی می‌شود.",
   ].join("\n");
 
   // 3. Probe Active Media & External API health

@@ -1,4 +1,4 @@
-# AUTO-GENERATED FROM schema/template-schema.json (v2.1.0) — DO NOT EDIT MANUALLY
+# AUTO-GENERATED FROM schema/template-schema.json (v2.2.0) — DO NOT EDIT MANUALLY
 name: "🚀 اپیک تسک مشترک میان‌مخزنی (Cross-Repo Master Epic)"
 description: "تعریف اتاق فرمان برای پروژه‌های مشترک چندمخزنی با قرارداد واسط (Contract-First)"
 title: "[EPIC] عنوان تسک | رزومه بین الملل متن باز"
@@ -9,12 +9,36 @@ labels:
 body:
   - type: "markdown"
     attributes:
-      value: "### استاندارد رسمی ثبت تسک WORLD-OF-METARANG (v2.1.0) — فیلدهای دارای برچسب Mandatory توسط Gemini AI Spec Hard Gate مسدودکننده مرج هستند و تسک‌های تأییدشده به‌صورت خودکار در رزومه بین‌المللی متن‌باز ثبت می‌شوند."
+      value: "### استاندارد رسمی ثبت تسک WORLD-OF-METARANG (v2.2.0) — فیلدهای دارای برچسب Mandatory توسط Gemini AI Spec Hard Gate مسدودکننده مرج هستند و تسک‌های تأییدشده به‌صورت خودکار در رزومه بین‌المللی متن‌باز ثبت می‌شوند."
   - type: "input"
     id: "epic_uid"
     attributes:
       label: "شناسه اپیک مادر (Epic UID) [Mandatory]"
       placeholder: "مثال: EP-01"
+    validations:
+      required: true
+  - type: "input"
+    id: "shared_repos"
+    attributes:
+      label: "مخازن مشترک همکار (Shared / Peer Repositories — ویژه تسک‌های چندمخزنی) [Optional]"
+      placeholder: "در صورت مشترک بودن، نام مخازن همکار را با ویرگول وارد کنید (مثال: shared-contracts, core-microservices, app-reactjs)"
+    validations:
+      required: false
+  - type: "input"
+    id: "target_directory"
+    attributes:
+      label: "آدرس دایرکتوری هدف برای ساخت خودکار اسکلت و README (Target Module Directory) [Optional]"
+      placeholder: "مثال: src/features/citizen-wallet (خالی = پیشنهاد هوشمند توسط AI Architect و ثبت در .metarang/tasks/)"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "estimated_days"
+    attributes:
+      label: "بازه زمانی اجرای تسک و SLA (حداکثر استاندارد: ۱۰ روز — تسک‌های بزرگ‌تر باید خرد شوند) [Mandatory]"
+      options:
+        - "1-2 Days (Micro / Hotfix)"
+        - "3-5 Days (Standard Sprint Task)"
+        - "6-10 Days (Maximum Allowed Single Task)"
     validations:
       required: true
   - type: "textarea"

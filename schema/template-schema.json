@@ -1,5 +1,5 @@
 {
-  "schema_version": "v2.1.0",
+  "schema_version": "v2.2.0",
   "organization": "WORLD-OF-METARANG",
   "protected_parser_keys": [
     "task_uid",
@@ -56,6 +56,37 @@
             "Unity WebGL",
             "VR Quest 3",
             "All Platforms"
+          ],
+          "required": true
+        },
+        {
+          "id": "shared_repos",
+          "parser_key": "shared_repos",
+          "field_level": "optional",
+          "type": "input",
+          "label": "مخازن مشترک همکار (Shared / Peer Repositories — ویژه تسک‌های چندمخزنی)",
+          "placeholder": "در صورت مشترک بودن، نام مخازن همکار را با ویرگول وارد کنید (مثال: shared-contracts, core-microservices, app-reactjs)",
+          "required": false
+        },
+        {
+          "id": "target_directory",
+          "parser_key": "target_directory",
+          "field_level": "optional",
+          "type": "input",
+          "label": "آدرس دایرکتوری هدف برای ساخت خودکار اسکلت و README (Target Module Directory)",
+          "placeholder": "مثال: src/features/citizen-wallet (خالی = پیشنهاد هوشمند توسط AI Architect و ثبت در .metarang/tasks/)",
+          "required": false
+        },
+        {
+          "id": "estimated_days",
+          "parser_key": "estimated_days",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "بازه زمانی اجرای تسک و SLA (حداکثر استاندارد: ۱۰ روز — تسک‌های بزرگ‌تر باید خرد شوند)",
+          "options": [
+            "1-2 Days (Micro / Hotfix)",
+            "3-5 Days (Standard Sprint Task)",
+            "6-10 Days (Maximum Allowed Single Task)"
           ],
           "required": true
         },
@@ -149,6 +180,37 @@
             "L2-standard (250)",
             "L3-advanced (500)",
             "L4-architect (1000)"
+          ],
+          "required": true
+        },
+        {
+          "id": "shared_repos",
+          "parser_key": "shared_repos",
+          "field_level": "optional",
+          "type": "input",
+          "label": "مخازن مشترک همکار (Shared / Peer Repositories — ویژه تسک‌های چندمخزنی)",
+          "placeholder": "در صورت مشترک بودن، نام مخازن همکار را با ویرگول وارد کنید (مثال: shared-contracts, core-microservices, app-reactjs)",
+          "required": false
+        },
+        {
+          "id": "target_directory",
+          "parser_key": "target_directory",
+          "field_level": "optional",
+          "type": "input",
+          "label": "آدرس دایرکتوری هدف برای ساخت خودکار اسکلت و README (Target Module Directory)",
+          "placeholder": "مثال: src/features/citizen-wallet (خالی = پیشنهاد هوشمند توسط AI Architect و ثبت در .metarang/tasks/)",
+          "required": false
+        },
+        {
+          "id": "estimated_days",
+          "parser_key": "estimated_days",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "بازه زمانی اجرای تسک و SLA (حداکثر استاندارد: ۱۰ روز — تسک‌های بزرگ‌تر باید خرد شوند)",
+          "options": [
+            "1-2 Days (Micro / Hotfix)",
+            "3-5 Days (Standard Sprint Task)",
+            "6-10 Days (Maximum Allowed Single Task)"
           ],
           "required": true
         },
@@ -247,6 +309,37 @@
           "required": true
         },
         {
+          "id": "shared_repos",
+          "parser_key": "shared_repos",
+          "field_level": "optional",
+          "type": "input",
+          "label": "مخازن مشترک همکار (Shared / Peer Repositories — ویژه تسک‌های چندمخزنی)",
+          "placeholder": "در صورت مشترک بودن، نام مخازن همکار را با ویرگول وارد کنید (مثال: shared-contracts, core-microservices, app-reactjs)",
+          "required": false
+        },
+        {
+          "id": "target_directory",
+          "parser_key": "target_directory",
+          "field_level": "optional",
+          "type": "input",
+          "label": "آدرس دایرکتوری هدف برای ساخت خودکار اسکلت و README (Target Module Directory)",
+          "placeholder": "مثال: src/features/citizen-wallet (خالی = پیشنهاد هوشمند توسط AI Architect و ثبت در .metarang/tasks/)",
+          "required": false
+        },
+        {
+          "id": "estimated_days",
+          "parser_key": "estimated_days",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "بازه زمانی اجرای تسک و SLA (حداکثر استاندارد: ۱۰ روز — تسک‌های بزرگ‌تر باید خرد شوند)",
+          "options": [
+            "1-2 Days (Micro / Hotfix)",
+            "3-5 Days (Standard Sprint Task)",
+            "6-10 Days (Maximum Allowed Single Task)"
+          ],
+          "required": true
+        },
+        {
           "id": "mandatory_spec",
           "parser_key": "mandatory_spec",
           "field_level": "mandatory",
@@ -337,6 +430,37 @@
           "required": true
         },
         {
+          "id": "shared_repos",
+          "parser_key": "shared_repos",
+          "field_level": "optional",
+          "type": "input",
+          "label": "مخازن مشترک همکار (Shared / Peer Repositories — ویژه تسک‌های چندمخزنی)",
+          "placeholder": "در صورت مشترک بودن، نام مخازن همکار را با ویرگول وارد کنید (مثال: shared-contracts, core-microservices, app-reactjs)",
+          "required": false
+        },
+        {
+          "id": "target_directory",
+          "parser_key": "target_directory",
+          "field_level": "optional",
+          "type": "input",
+          "label": "آدرس دایرکتوری هدف برای ساخت خودکار اسکلت و README (Target Module Directory)",
+          "placeholder": "مثال: src/features/citizen-wallet (خالی = پیشنهاد هوشمند توسط AI Architect و ثبت در .metarang/tasks/)",
+          "required": false
+        },
+        {
+          "id": "estimated_days",
+          "parser_key": "estimated_days",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "بازه زمانی اجرای تسک و SLA (حداکثر استاندارد: ۱۰ روز — تسک‌های بزرگ‌تر باید خرد شوند)",
+          "options": [
+            "1-2 Days (Micro / Hotfix)",
+            "3-5 Days (Standard Sprint Task)",
+            "6-10 Days (Maximum Allowed Single Task)"
+          ],
+          "required": true
+        },
+        {
           "id": "mandatory_spec",
           "parser_key": "mandatory_spec",
           "field_level": "mandatory",
@@ -422,6 +546,37 @@
           "required": true
         },
         {
+          "id": "shared_repos",
+          "parser_key": "shared_repos",
+          "field_level": "optional",
+          "type": "input",
+          "label": "مخازن مشترک همکار (Shared / Peer Repositories — ویژه تسک‌های چندمخزنی)",
+          "placeholder": "در صورت مشترک بودن، نام مخازن همکار را با ویرگول وارد کنید (مثال: shared-contracts, core-microservices, app-reactjs)",
+          "required": false
+        },
+        {
+          "id": "target_directory",
+          "parser_key": "target_directory",
+          "field_level": "optional",
+          "type": "input",
+          "label": "آدرس دایرکتوری هدف برای ساخت خودکار اسکلت و README (Target Module Directory)",
+          "placeholder": "مثال: src/features/citizen-wallet (خالی = پیشنهاد هوشمند توسط AI Architect و ثبت در .metarang/tasks/)",
+          "required": false
+        },
+        {
+          "id": "estimated_days",
+          "parser_key": "estimated_days",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "بازه زمانی اجرای تسک و SLA (حداکثر استاندارد: ۱۰ روز — تسک‌های بزرگ‌تر باید خرد شوند)",
+          "options": [
+            "1-2 Days (Micro / Hotfix)",
+            "3-5 Days (Standard Sprint Task)",
+            "6-10 Days (Maximum Allowed Single Task)"
+          ],
+          "required": true
+        },
+        {
           "id": "mandatory_spec",
           "parser_key": "mandatory_spec",
           "field_level": "mandatory",
@@ -460,6 +615,37 @@
           "type": "input",
           "label": "شناسه اپیک مادر (Epic UID)",
           "placeholder": "مثال: EP-01",
+          "required": true
+        },
+        {
+          "id": "shared_repos",
+          "parser_key": "shared_repos",
+          "field_level": "optional",
+          "type": "input",
+          "label": "مخازن مشترک همکار (Shared / Peer Repositories — ویژه تسک‌های چندمخزنی)",
+          "placeholder": "در صورت مشترک بودن، نام مخازن همکار را با ویرگول وارد کنید (مثال: shared-contracts, core-microservices, app-reactjs)",
+          "required": false
+        },
+        {
+          "id": "target_directory",
+          "parser_key": "target_directory",
+          "field_level": "optional",
+          "type": "input",
+          "label": "آدرس دایرکتوری هدف برای ساخت خودکار اسکلت و README (Target Module Directory)",
+          "placeholder": "مثال: src/features/citizen-wallet (خالی = پیشنهاد هوشمند توسط AI Architect و ثبت در .metarang/tasks/)",
+          "required": false
+        },
+        {
+          "id": "estimated_days",
+          "parser_key": "estimated_days",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "بازه زمانی اجرای تسک و SLA (حداکثر استاندارد: ۱۰ روز — تسک‌های بزرگ‌تر باید خرد شوند)",
+          "options": [
+            "1-2 Days (Micro / Hotfix)",
+            "3-5 Days (Standard Sprint Task)",
+            "6-10 Days (Maximum Allowed Single Task)"
+          ],
           "required": true
         },
         {

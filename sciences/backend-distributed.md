@@ -5,7 +5,7 @@
 
 ## مخازن رسمی این شاخه در WORLD-OF-METARANG
 
-| مخزن (نام جدید) | نام سابق (`iranpsc`) | پشته فناوری واقعی | موج | لایسنس هدف | تیم‌های مالک |
+| مخزن | نام سابق (`iranpsc`) | پشته فناوری واقعی | موج | لایسنس هدف | تیم‌های مالک |
 | :--- | :--- | :--- | :---: | :---: | :--- |
 | [core-microservices](https://github.com/WORLD-OF-METARANG/core-microservices) | `Metaverse-Rang-Microservice` | Docker, Go (1.25.13), Go (1.26.0), gRPC, Redis | 1 | `AGPL-3.0` | `backend-microservices` |
 | [sso-core](https://github.com/WORLD-OF-METARANG/sso-core) | `SSO-Paradise-Supply-Chain-Go` | Docker, Go (1.26.10), Redis | 2 | `AGPL-3.0` | `backend-microservices`, `security-red-team` |

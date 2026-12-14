@@ -1,20 +1,34 @@
-name: Validate Task Schema & Standards (v2.1.0)
+name: Task Schema Audit & Autonomous Lifecycle Orchestrator (v2.2.0)
 
 on:
   issues:
     types: [opened, edited, labeled]
 
 jobs:
-  validate-issue:
+  orchestrate-task-lifecycle:
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       issues: write
     steps:
-      - name: Check Title, Task-UID & Mandatory Fields
+      - name: Mint Short-Lived Governance App Token
+        id: app-token
+        continue-on-error: true
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ secrets.GOVERNANCE_APP_ID }}
+          private-key: ${{ secrets.GOVERNANCE_APP_PRIVATE_KEY }}
+          owner: WORLD-OF-METARANG
+
+      - name: Checkout task-hub
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+
+      - name: Validate Task Title & Mandatory Spec Structure
         uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7
         with:
           script: |
             const issue = context.payload.issue;
+            if (!issue || context.payload.action === 'labeled') return;
             const title = issue.title || "";
             const body = issue.body || "";
             const warnings = [];
@@ -23,7 +37,7 @@ jobs:
               warnings.push("عنوان تسک باید شامل عبارت استاندارد `رزومه بین الملل متن باز` باشد.");
             }
             if (!/\[[A-Z0-9-]+\]/.test(title)) {
-              warnings.push("عنوان تسک باید با شناسه یکتا مانند `[EP-01-UI]` آغاز شود.");
+              warnings.push("عنوان تسک باید با شناسه یکتا مانند `[EP-03-UI]` آغاز شود.");
             }
             if (body.length < 80) {
               warnings.push("شرح الزامات قطعی (`mandatory_spec`) بسیار کوتاه است.");
@@ -34,6 +48,18 @@ jobs:
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 issue_number: issue.number,
-                body: "### ⚠️ گزارش ممیزی خودکار تسک (WORLD-OF-METARANG/task-hub)\n\n" + warnings.map(w => `- ${w}`).join("\n")
+                body: "### ⚠️ گزارش ممیزی ساختاری تسک (`WORLD-OF-METARANG/task-hub`)\n\n" + warnings.map(w => `- ${w}`).join("\n")
               });
             }
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Execute Pre-Flight AI Audit / status:approved Provisioner / task:reprovision Relocator
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+          GITHUB_ORG: WORLD-OF-METARANG
+          HUB_REPO: task-hub
+        run: python scripts/task_lifecycle_orchestrator.py --mode event

@@ -32,6 +32,7 @@ function inferStatus(event, payload) {
   if (event === "issues") {
     if (action === "closed") return "Done / Deployed";
     if (action === "assigned") return "In Progress";
+    if ((payload.issue?.labels || []).some((l) => (l.name || "").toLowerCase() === "status:approved")) return "Planned";
     return "Backlog";
   }
   return "Backlog";
@@ -99,7 +100,7 @@ async function addItemAndSetFields(env, helpers, projCfg, contentNodeId, fieldVa
 
 export async function handleProjectWebhookEvent(event, payload, env, helpers) {
   if (event !== "issues" && event !== "pull_request") return null;
-  const allowedActions = ["opened", "reopened", "closed", "ready_for_review", "assigned"];
+  const allowedActions = ["opened", "reopened", "closed", "ready_for_review", "assigned", "labeled"];
   if (!allowedActions.includes(payload.action)) return null;
 
   const item = event === "issues" ? payload.issue : payload.pull_request;

@@ -5,7 +5,7 @@
 
 ## مخازن رسمی این شاخه در WORLD-OF-METARANG
 
-| مخزن (نام جدید) | نام سابق (`iranpsc`) | پشته فناوری واقعی | موج | لایسنس هدف | تیم‌های مالک |
+| مخزن | نام سابق (`iranpsc`) | پشته فناوری واقعی | موج | لایسنس هدف | تیم‌های مالک |
 | :--- | :--- | :--- | :---: | :---: | :--- |
 | [security-http3-api](https://github.com/WORLD-OF-METARANG/security-http3-api) | `Metaverse-Rang-Http3-API-Security` | ERROR: HTTP 404: {"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/repos#get-a-repository","status":"404"} | 3 | `AGPL-3.0` | `security-red-team`, `backend-microservices` |
 

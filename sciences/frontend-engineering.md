@@ -5,7 +5,7 @@
 
 ## مخازن رسمی این شاخه در WORLD-OF-METARANG
 
-| مخزن (نام جدید) | نام سابق (`iranpsc`) | پشته فناوری واقعی | موج | لایسنس هدف | تیم‌های مالک |
+| مخزن | نام سابق (`iranpsc`) | پشته فناوری واقعی | موج | لایسنس هدف | تیم‌های مالک |
 | :--- | :--- | :--- | :---: | :---: | :--- |
 | [web-nextjs](https://github.com/WORLD-OF-METARANG/web-nextjs) | `Metaverse-Rang-Front-NextJS` | Docker, Next.js (16.4.3), React (19.2.8), Vite (6.4.5), TypeScript (^5.9.3) | 2 | `AGPL-3.0` | `frontend-engineering`, `ui-ux-design-system` |
 | [app-reactjs](https://github.com/WORLD-OF-METARANG/app-reactjs) | `Metaverse-Rang-Front-ReactJS` | Docker, React (^19.0.0), Vite (^7.3.1), Three.js (^0.159.0), MapLibre GL (^6.9.0) | 1 | `AGPL-3.0` | `frontend-engineering`, `ui-ux-design-system` |
