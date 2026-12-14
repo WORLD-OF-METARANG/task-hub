@@ -32,16 +32,17 @@ body:
         - "ai-mcp-server"
         - "ai-npc-engine"
         - "security-http3-api"
-        - code-graph
-        - shared-contracts
-        - shared-sdk
-        - executive-specs
-        - repo-topology
-        - core-algorithms
-        - ci-actions
-        - task-hub
-        - github-bale-router
-        - metarang-media
+        - "code-graph"
+        - "shared-contracts"
+        - "shared-sdk"
+        - "executive-specs"
+        - "repo-topology"
+        - "core-algorithms"
+        - "ci-actions"
+        - "task-hub"
+        - "github-bale-router"
+        - "metarang-media"
+        - ".github"
     validations:
       required: true
   - type: "dropdown"

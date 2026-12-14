@@ -28,6 +28,7 @@ body:
         - "shop-3d-web"
         - "faqhub-web"
         - "map-web"
+        - "shared-sdk"
     validations:
       required: true
   - type: "dropdown"
@@ -64,4 +65,5 @@ body:
           required: true
         - label: "پوشش تست واحد/E2E (Vitest / Playwright) و ریسپانسیو موبایل"
           required: true
+        - label: "عبور از گیت امنیتی security-gate و Gemini Spec Gate"
           required: true

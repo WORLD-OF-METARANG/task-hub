@@ -20,11 +20,6 @@
 | شناسه تسک | اپیک | مخزن مقصد | سطح | امتیاز پایه | نسخه تمپلیت | وضعیت |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
 | `EP-01-ESCROW` | `EP-01` | `contracts-sovereign-assets` | `L4-architect` | **1900** | `v2.1.0` | `blocked` |
-| `EP-02-HUB` | `EP-02` | `task-hub` | `L3-advanced` | **950** | `2.1.0` | `scheduled` |
-| `EP-02-SPECS` | `EP-02` | `executive-specs` | `L3-advanced` | **850** | `2.1.0` | `backlog` |
-| `EP-02-CONTRACTS` | `EP-02` | `shared-contracts` | `L4-architect` | **1750** | `2.1.0` | `backlog` |
-| `EP-02-DNA` | `EP-02` | `repo-topology` | `L3-advanced` | **1100** | `2.1.0` | `backlog` |
-| `EP-02-GRAPH` | `EP-02` | `code-graph` | `L4-architect` | **1900** | `2.1.0` | `backlog` |
 
 ## برترین مجریان تأییدشده این شاخه
 
