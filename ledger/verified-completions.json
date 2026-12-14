@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-14T15:43:13.080Z",
+  "updated_at": "2026-12-14T15:48:21.698Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -166,6 +166,21 @@
       "reliability_100": 93.3,
       "review_rounds": 0,
       "evaluation_path": "contributors/evaluations/HM-2000001/HUB-V22-STAGEGATE.md"
+    },
+    {
+      "task_uid": "EP-02-HUB-V22",
+      "target_repo": "task-hub",
+      "science_branch": "backend-distributed",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/14",
+      "merged_at": "2026-12-14T15:48:16Z",
+      "base_score": 250,
+      "q_exec": 1.21,
+      "final_score": 302.5,
+      "reliability_100": 93.3,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/EP-02-HUB-V22.md"
     }
   ]
 }
