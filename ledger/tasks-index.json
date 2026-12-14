@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-14T08:30:50.571Z",
+  "updated_at": "2026-12-14T08:30:54.176Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -154,6 +154,21 @@
       "depends_on": [],
       "issue_number": 8,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/8",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "EP-02-DNA",
+      "epic_uid": "EP-02",
+      "target_repo": "repo-topology",
+      "science_branch": "blockchain-cryptography",
+      "tier": "L3-advanced",
+      "base_score": 1100,
+      "template_version": "2.1.0",
+      "stage": "backlog",
+      "sla_due": "",
+      "depends_on": [],
+      "issue_number": 9,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/9",
       "source": "google-sheets"
     }
   ]
