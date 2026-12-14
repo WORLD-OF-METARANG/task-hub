@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-14T14:31:10.460Z",
+  "updated_at": "2026-12-14T14:43:58.310Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -121,6 +121,21 @@
       "reliability_100": 98.8,
       "review_rounds": 0,
       "evaluation_path": "contributors/evaluations/HM-2000001/EP-02-GRAPH.md"
+    },
+    {
+      "task_uid": "EP-02-MCP",
+      "target_repo": "ai-mcp-server",
+      "science_branch": "ai-systems-architecture",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/ai-mcp-server/pull/9",
+      "merged_at": "2026-12-14T14:43:53Z",
+      "base_score": 1900,
+      "q_exec": 1.24,
+      "final_score": 2356,
+      "reliability_100": 98.8,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/EP-02-MCP.md"
     }
   ]
 }
