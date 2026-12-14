@@ -5,7 +5,7 @@
 
 ## مخازن رسمی این شاخه در WORLD-OF-METARANG
 
-| مخزن (نام جدید) | نام سابق (`iranpsc`) | پشته فناوری واقعی | موج | لایسنس هدف | تیم‌های مالک |
+| مخزن | نام سابق (`iranpsc`) | پشته فناوری واقعی | موج | لایسنس هدف | تیم‌های مالک |
 | :--- | :--- | :--- | :---: | :---: | :--- |
 | [ui-ux](https://github.com/WORLD-OF-METARANG/ui-ux) | `Metaverse-Rang-UI-UX` | نامشخص | 1 | `AGPL-3.0` | `ui-ux-design-system`, `concept-creators` |
 

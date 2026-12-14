@@ -5,7 +5,7 @@
 
 ## مخازن رسمی این شاخه در WORLD-OF-METARANG
 
-| مخزن (نام جدید) | نام سابق (`iranpsc`) | پشته فناوری واقعی | موج | لایسنس هدف | تیم‌های مالک |
+| مخزن | نام سابق (`iranpsc`) | پشته فناوری واقعی | موج | لایسنس هدف | تیم‌های مالک |
 | :--- | :--- | :--- | :---: | :---: | :--- |
 | [token-psc](https://github.com/WORLD-OF-METARANG/token-psc) | `Metaverse-Rang-PSC-Governance-Coin` | Foundry / Solidity (detected) | 3 | `AGPL-3.0` | `blockchain-smart-contracts`, `security-red-team` |
 | [token-psd](https://github.com/WORLD-OF-METARANG/token-psd) | `Metaverse-Rang-PSD-Governance-Token` | Solidity | 3 | `AGPL-3.0` | `blockchain-smart-contracts`, `security-red-team` |

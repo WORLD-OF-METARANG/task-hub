@@ -5,7 +5,7 @@
 
 ## مخازن رسمی این شاخه در WORLD-OF-METARANG
 
-| مخزن (نام جدید) | نام سابق (`iranpsc`) | پشته فناوری واقعی | موج | لایسنس هدف | تیم‌های مالک |
+| مخزن | نام سابق (`iranpsc`) | پشته فناوری واقعی | موج | لایسنس هدف | تیم‌های مالک |
 | :--- | :--- | :--- | :---: | :---: | :--- |
 | [world-3d-client](https://github.com/WORLD-OF-METARANG/world-3d-client) | `Metaverse-Rang-World-3D-Multiverse` | Unity (6000.2.6f2) | 3 | `AGPL-3.0` | `game-development`, `3d-modeling` |
 | [world-3d-server](https://github.com/WORLD-OF-METARANG/world-3d-server) | `Metaverse-Rang-World-3D-Multiverse-Server` | JavaScript, PowerShell | 3 | `AGPL-3.0` | `game-development`, `backend-microservices` |

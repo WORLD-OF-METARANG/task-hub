@@ -798,40 +798,56 @@ async function handleSyncTemplates(request, env) {
   });
 }
 
-// --- 3. Dispatch Task via GraphQL transferIssue ---
+// --- 3. Transparent Multi-Repo Task Dispatch (Preserves Master Issue in task-hub + Mirrors Peer Issues) ---
 async function handleDispatchTask(request, env) {
   if (!verifyApiKey(request, env)) return jsonResp({ error: "Unauthorized" }, 401);
-  const { issue_number, target_repo } = await request.json();
+  const { issue_number, target_repo, shared_repos = "" } = await request.json();
 
-  const lookup = await ghGraphQL(
-    env,
-    `query($org: String!, $hub: String!, $target: String!, $num: Int!) {
-      hub: repository(owner: $org, name: $hub) { issue(number: $num) { id title } }
-      dest: repository(owner: $org, name: $target) { id }
-    }`,
-    { org: env.GITHUB_ORG, hub: env.HUB_REPO, target: target_repo, num: Number(issue_number) }
-  );
+  const hubIssue = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${env.HUB_REPO}/issues/${Number(issue_number)}`);
+  const peerList = [target_repo, ...String(shared_repos).split(/[,;\s]+/)]
+    .map((s) => (s || "").trim())
+    .filter((s, idx, arr) => s && s !== env.HUB_REPO && arr.indexOf(s) === idx);
 
-  const issueId = lookup.hub?.issue?.id;
-  const repoId = lookup.dest?.id;
-  if (!issueId || !repoId) return jsonResp({ error: "Issue or target repo not found" }, 404);
+  const mirrored = [];
+  for (const repoSlug of peerList) {
+    const mirrorBody = [
+      `<!-- METARANG-HUB-META ${JSON.stringify({ parent_hub_issue: hubIssue.number, target_repo: repoSlug })} -->`,
+      `### 🔗 ایشوی همگام‌شده از مرکز فرماندهی (\`${env.HUB_REPO}#${hubIssue.number}\`)`,
+      `- **ایشوی مادر (مرجع اصلی وضعیت، XP و رزومه):** ${hubIssue.html_url}`,
+      `- **مخازن همکار در این تسک:** ${[env.HUB_REPO, ...peerList].map((r) => `\`${r}\``).join(", ")}`,
+      "",
+      hubIssue.body || "",
+    ].join("\n");
 
-  const transferred = await ghGraphQL(
-    env,
-    `mutation($issueId: ID!, $repoId: ID!) {
-      transferIssue(input: { issueId: $issueId, repositoryId: $repoId }) {
-        issue { number url title }
-      }
-    }`,
-    { issueId, repoId }
-  );
+    const createdPeer = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repoSlug}/issues`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        title: `${hubIssue.title}`,
+        body: mirrorBody,
+      }),
+    });
+    mirrored.push(createdPeer.html_url);
+  }
 
-  const targetUrl = transferred.transferIssue.issue.url;
+  // Trigger status:approved label on master task-hub issue so branch/directory/README scaffolding executes
+  await ghFetch(env, `/repos/${env.GITHUB_ORG}/${env.HUB_REPO}/issues/${hubIssue.number}/labels`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ labels: ["status:approved", "stage:dispatched"] }),
+  }).catch(() => {});
+
   await notifyBale(
     env,
-    `🚀 تسک به مخزن ${env.GITHUB_ORG}/${target_repo} منتقل شد:\n${transferred.transferIssue.issue.title}\nلینک: ${targetUrl}`
+    `🚀 تسک با حفظ ایشوی مادر در task-hub به مخازن هدف/مشترک توزیع شد:\n${hubIssue.title}\nایشوهای همگام: ${mirrored.join(" | ") || hubIssue.html_url}`,
+    target_repo || env.HUB_REPO
   );
-  return jsonResp({ status: "dispatched", target_issue_url: targetUrl });
+  return jsonResp({
+    status: "dispatched_mirrored",
+    hub_issue_url: hubIssue.html_url,
+    target_issue_url: mirrored[0] || hubIssue.html_url,
+    mirrored_issues: mirrored,
+  });
 }
 
 // --- 4. Zero-Touch Repo Provisioner (Auto-configures every new/transferred repo!) ---
@@ -921,7 +937,9 @@ async function handleGithubWebhook(request, env) {
     payload.repository?.name === env.HUB_REPO
   ) {
     const syncRes = await handleHubIssueSync(env, payload.issue, payload.action, payload.sender);
-    return jsonResp(syncRes);
+    const projectRes = await handleProjectWebhookEvent(event, payload, env, MEDIA_HELPERS).catch(() => null);
+    const mediaRes = await handleMediaWebhookEvent(event, payload, env, MEDIA_HELPERS).catch(() => null);
+    return jsonResp({ ...syncRes, project_sync: projectRes, media_sync: mediaRes });
   }
 
   // B. Track /apply and /assign commands
@@ -954,8 +972,9 @@ async function handleGithubWebhook(request, env) {
           target_repo: repoName,
           github: assignMatch[1],
           citizen_id: (assignMatch[2] || "HM-PENDING").toUpperCase(),
+          issue_number: payload.issue?.number,
           assigned_at: new Date().toISOString().slice(0, 10),
-          sla_due: "TBD",
+          sla_due: new Date(Date.now() + 7 * 86400000).toISOString(),
         });
       }
 
