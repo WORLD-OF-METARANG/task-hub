@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-14T14:53:13.400Z",
+  "updated_at": "2026-12-14T15:43:13.080Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -151,6 +151,21 @@
       "reliability_100": 98,
       "review_rounds": 0,
       "evaluation_path": "contributors/evaluations/HM-2000001/EP-02-FINAL.md"
+    },
+    {
+      "task_uid": "HUB-V22-STAGEGATE",
+      "target_repo": "ci-actions",
+      "science_branch": "backend-distributed",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/ci-actions/pull/7",
+      "merged_at": "2026-12-14T15:43:03Z",
+      "base_score": 250,
+      "q_exec": 1.21,
+      "final_score": 302.5,
+      "reliability_100": 93.3,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/HUB-V22-STAGEGATE.md"
     }
   ]
 }
