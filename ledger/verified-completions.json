@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-14T14:13:57.823Z",
+  "updated_at": "2026-12-14T14:15:17.440Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -91,6 +91,21 @@
       "reliability_100": 93.3,
       "review_rounds": 0,
       "evaluation_path": "contributors/evaluations/HM-2000001/EP-02-CI-SPECGATE.md"
+    },
+    {
+      "task_uid": "EP-02-SDK",
+      "target_repo": "shared-sdk",
+      "science_branch": "frontend-web3-engineering",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/shared-sdk/pull/1",
+      "merged_at": "2026-12-14T14:15:11Z",
+      "base_score": 1850,
+      "q_exec": 1.24,
+      "final_score": 2294,
+      "reliability_100": 98.8,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/EP-02-SDK.md"
     }
   ]
 }
