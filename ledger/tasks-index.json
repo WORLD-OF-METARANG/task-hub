@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-15T06:03:12.496Z",
+  "updated_at": "2026-12-15T06:32:30.116Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -236,6 +236,21 @@
       "depends_on": [],
       "issue_number": 16,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/16",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-INFRA-02-TOPO",
+      "epic_uid": "EP-INFRA-00",
+      "target_repo": "repo-topology",
+      "science_branch": "architecture-topology",
+      "tier": "L3-advanced",
+      "base_score": 875,
+      "template_version": "v2.2.0",
+      "stage": "dispatched",
+      "sla_due": "",
+      "depends_on": [],
+      "issue_number": 18,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/18",
       "source": "google-sheets"
     }
   ]
