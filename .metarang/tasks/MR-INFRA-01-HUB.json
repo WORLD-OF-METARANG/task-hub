@@ -1,0 +1,13 @@
+{
+  "task_uid": "MR-INFRA-01-HUB",
+  "epic_uid": "EP-INFRA-00",
+  "schema_version": "2.2.0",
+  "target_repo": "task-hub",
+  "shared_repos": [
+    ".github"
+  ],
+  "fanout_mode": "ATOMIC_SINGLE_OWNER",
+  "tier": "L4-architect",
+  "status": "in_progress",
+  "created_at": "2026-12-15T00:00:00Z"
+}
