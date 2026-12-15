@@ -1,0 +1,34 @@
+# ==============================================================================
+# WORLD-OF-METARANG — Canonical Code Ownership & Supply-Chain Security Policy
+# Last matching pattern takes precedence.
+# ==============================================================================
+
+# Default global ownership across repository
+* @hosseinqadiri
+
+# Critical CI/CD, Governance & Repository Configuration (Hard-Locked)
+/.github/ @hosseinqadiri
+/CODEOWNERS @hosseinqadiri
+
+# Container, Build & Runtime Infrastructure (Hard-Locked)
+Dockerfile* @hosseinqadiri
+docker-compose*.yml @hosseinqadiri
+docker-compose*.yaml @hosseinqadiri
+nginx*.conf @hosseinqadiri
+
+# Dependency & Supply-Chain Manifests (Hard-Locked)
+package.json @hosseinqadiri
+package-lock.json @hosseinqadiri
+pnpm-lock.yaml @hosseinqadiri
+yarn.lock @hosseinqadiri
+composer.json @hosseinqadiri
+composer.lock @hosseinqadiri
+go.mod @hosseinqadiri
+go.sum @hosseinqadiri
+requirements*.txt @hosseinqadiri
+pyproject.toml @hosseinqadiri
+
+# Smart Contracts & Web3 Execution Configs (Hard-Locked)
+foundry.toml @hosseinqadiri
+hardhat.config.* @hosseinqadiri
+*.sol @hosseinqadiri
