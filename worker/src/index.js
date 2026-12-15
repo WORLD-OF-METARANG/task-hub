@@ -1,4 +1,5 @@
 import { handleProjectWebhookEvent } from "./projects-sync.js";
+import { normalizeRepoSlug, resolveFanoutTargets, computeProgressRatio, buildMirroredSubIssueBody } from "./fanout-utils.js";
 import { handleExternalMediaPublish, handleMediaWebhookEvent, runMediaCronTick } from "./media-discussions.js";
 /**
  * WORLD-OF-METARANG Governance & Task Hub Worker (v2.1.0)
@@ -50,9 +51,15 @@ jobs:
     if: github.event_name == 'pull_request'
     uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-domain-pr-gates.yml@v2
 
+  security-gate:
+    if: github.event_name == 'pull_request'
+    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-security-gate.yml@v2
+    secrets:
+      GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+
   ai-spec-gate:
     if: github.event_name == 'pull_request'
-    needs: [governance]
+    needs: [governance, security-gate]
     uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-ai-spec-gate.yml@v2
     with:
       is_hub_tracked: \${{ needs.governance.outputs.is_hub_tracked }}
@@ -66,11 +73,16 @@ jobs:
   semantic-release:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-semantic-release.yml@v2
+
+  issue-guard:
+    if: github.event_name == 'issues'
+    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-issue-guard.yml@v2
 `;
 
 const REQUIRED_CHECKS = [
-  "governance / governance-gate",
+  "governance / Validate Conventional Title, Citizen-ID, DCO & Hub Metadata",
   "auto-ci / ci-summary-gate",
+  "security-gate / security-summary-gate",
   "ai-spec-gate / gemini-spec-hard-gate",
 ];
 
@@ -452,7 +464,7 @@ async function handleHubIssueSync(env, issue, action, sender) {
   }
 
   // 2. Extract Target Repo
-  let targetRepo = (existingMeta?.target_repo || "").trim();
+  let targetRepo = normalizeRepoSlug(existingMeta?.target_repo || "", env.GITHUB_ORG);
   if (!targetRepo) {
     const rawRepo = findFormField(sections, /مخزن|target_repo|target repo/i).split(/\s+/)[0] || "";
     targetRepo = rawRepo.replace(/^`|`$/g, "").trim();
@@ -637,25 +649,31 @@ async function handlePublishHubIssue(request, env) {
     return jsonResp({ status: "skipped", reason: "already_published", url: p.hub_issue_url });
   }
 
+  const cleanTargetRepo = normalizeRepoSlug(p.target_repo, env.GITHUB_ORG) || env.HUB_REPO;
+  const cleanDeps = String(p.depends_on || "").trim();
+  const hasActiveDeps = Boolean(cleanDeps && cleanDeps.toUpperCase() !== "NONE");
+
   const labels = [
     p.domain ? `domain:${p.domain}` : null,
     p.tier ? `tier:${p.tier}` : null,
     p.tech_status || "tech:aligned",
-    p.target_repo ? `target:${p.target_repo}` : null,
-    p.depends_on ? "stage:blocked" : "stage:scheduled",
+    cleanTargetRepo ? `target:${cleanTargetRepo}` : null,
+    hasActiveDeps ? "stage:blocked" : "stage:scheduled",
     "track:open-source",
   ].filter(Boolean);
 
   const meta = {
     task_uid: p.task_uid,
     epic_uid: p.epic_uid || "",
-    target_repo: p.target_repo,
+    target_repo: cleanTargetRepo,
+    shared_repos: p.shared_repos || "",
+    fanout_mode: p.fanout_mode || "SINGLE_REPO",
     domain: p.domain,
     tier: p.tier,
     base_score: Number(p.base_score || 0),
-    template_version: p.template_version || "v2.1.0",
+    template_version: p.template_version || "v2.2.0",
     sla_due: p.sla_due || "",
-    depends_on: p.depends_on || "",
+    depends_on: hasActiveDeps ? cleanDeps : "",
   };
 
   const body = [
@@ -798,55 +816,162 @@ async function handleSyncTemplates(request, env) {
   });
 }
 
-// --- 3. Transparent Multi-Repo Task Dispatch (Preserves Master Issue in task-hub + Mirrors Peer Issues) ---
+// --- 3. Transparent 39-Repo Sub-Issue Fan-Out Engine (Idempotent + BaleRouterRPC Integrated) ---
 async function handleDispatchTask(request, env) {
   if (!verifyApiKey(request, env)) return jsonResp({ error: "Unauthorized" }, 401);
-  const { issue_number, target_repo, shared_repos = "" } = await request.json();
+  const {
+    issue_number,
+    target_repo = "",
+    shared_repos = "",
+    fanout_mode = "SINGLE_REPO",
+    target_directory = "",
+  } = await request.json();
 
-  const hubIssue = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${env.HUB_REPO}/issues/${Number(issue_number)}`);
-  const peerList = [target_repo, ...String(shared_repos).split(/[,;\s]+/)]
-    .map((s) => (s || "").trim())
-    .filter((s, idx, arr) => s && s !== env.HUB_REPO && arr.indexOf(s) === idx);
+  const [hubIssue, regFile, tasksFile] = await Promise.all([
+    ghFetch(env, `/repos/${env.GITHUB_ORG}/${env.HUB_REPO}/issues/${Number(issue_number)}`),
+    getRepoFile(env, env.HUB_REPO, "schema/repo-registry.json", env.HUB_BRANCH),
+    getRepoFile(env, env.HUB_REPO, "ledger/tasks-index.json", env.HUB_BRANCH),
+  ]);
+  const repoRegistry = JSON.parse(regFile.text);
+  const tasksIdx = JSON.parse(tasksFile.text);
+
+  let parentMeta = {};
+  const metaMatch = (hubIssue.body || "").match(/<!--\s*METARANG-HUB-META\s*(\{[\s\S]*?\})\s*-->/);
+  if (metaMatch) {
+    try {
+      parentMeta = JSON.parse(metaMatch[1]);
+    } catch {}
+  }
+  const taskUid = (
+    parentMeta.task_uid ||
+    (hubIssue.title || "").match(/\[([A-Z0-9][A-Z0-9-]{2,31})\]/i)?.[1] ||
+    `HUB-${hubIssue.number}`
+  ).toUpperCase();
+  parentMeta.task_uid = taskUid;
+
+  const peerList = resolveFanoutTargets({
+    targetRepo: target_repo || parentMeta.target_repo || "",
+    sharedRepos: shared_repos || parentMeta.shared_repos || "",
+    fanoutMode: fanout_mode || parentMeta.fanout_mode || "SINGLE_REPO",
+    hubRepo: env.HUB_REPO,
+    orgName: env.GITHUB_ORG,
+    repoRegistry,
+  });
+
+  const includesHubAsTarget =
+    normalizeRepoSlug(target_repo || parentMeta.target_repo, env.GITHUB_ORG) === env.HUB_REPO ||
+    String(shared_repos || parentMeta.shared_repos || "")
+      .split(/[,;\s]+/)
+      .some((x) => normalizeRepoSlug(x, env.GITHUB_ORG) === env.HUB_REPO);
 
   const mirrored = [];
-  for (const repoSlug of peerList) {
-    const mirrorBody = [
-      `<!-- METARANG-HUB-META ${JSON.stringify({ parent_hub_issue: hubIssue.number, target_repo: repoSlug })} -->`,
-      `### 🔗 ایشوی همگام‌شده از مرکز فرماندهی (\`${env.HUB_REPO}#${hubIssue.number}\`)`,
-      `- **ایشوی مادر (مرجع اصلی وضعیت، XP و رزومه):** ${hubIssue.html_url}`,
-      `- **مخازن همکار در این تسک:** ${[env.HUB_REPO, ...peerList].map((r) => `\`${r}\``).join(", ")}`,
-      "",
-      hubIssue.body || "",
-    ].join("\n");
+  const mirroredDetails = [];
+  const dispatchErrors = [];
 
-    const createdPeer = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repoSlug}/issues`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        title: `${hubIssue.title}`,
-        body: mirrorBody,
-      }),
-    });
-    mirrored.push(createdPeer.html_url);
+  for (const repoSlug of peerList) {
+    try {
+      // Idempotency Check: reuse existing open/closed sub-issue for this task_uid if already mirrored
+      const existingList = await ghFetch(
+        env,
+        `/repos/${env.GITHUB_ORG}/${repoSlug}/issues?state=all&per_page=30`
+      );
+      const alreadyMirrored = Array.isArray(existingList)
+        ? existingList.find(
+            (it) =>
+              !it.pull_request &&
+              ((it.title || "").toUpperCase().includes(`[${taskUid}]`) ||
+                (it.body || "").includes(`"parent_hub_issue":${hubIssue.number}`))
+          )
+        : null;
+
+      if (alreadyMirrored) {
+        mirrored.push(alreadyMirrored.html_url);
+        mirroredDetails.push({ repo: repoSlug, url: alreadyMirrored.html_url, reused: true });
+        continue;
+      }
+
+      const mirrorBody = buildMirroredSubIssueBody({
+        hubRepo: env.HUB_REPO,
+        orgName: env.GITHUB_ORG,
+        hubIssue,
+        parentMeta,
+        repoSlug,
+        peerList,
+        fanoutMode: fanout_mode || parentMeta.fanout_mode || (peerList.length > 1 ? "SPLIT_PER_REPO" : "SINGLE_REPO"),
+        targetDirectory: target_directory,
+      });
+
+      const createdPeer = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repoSlug}/issues`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: `${hubIssue.title}`,
+          body: mirrorBody,
+        }),
+      });
+      mirrored.push(createdPeer.html_url);
+      mirroredDetails.push({ repo: repoSlug, url: createdPeer.html_url, reused: false });
+    } catch (err) {
+      dispatchErrors.push({ repo: repoSlug, error: err?.message || String(err) });
+    }
   }
 
-  // Trigger status:approved label on master task-hub issue so branch/directory/README scaffolding executes
+  const totalRepoUnits = Math.max(1, mirrored.length + (includesHubAsTarget ? 1 : 0));
+  const initialProgressRatio = computeProgressRatio(0, totalRepoUnits);
+
+  // Persist stage, mirrored_issues & progress_ratio into ledger/tasks-index.json
+  const idxPos = (tasksIdx.tasks || []).findIndex((t) => (t.task_uid || "").toUpperCase() === taskUid);
+  if (idxPos >= 0) {
+    tasksIdx.tasks[idxPos].stage = "dispatched";
+    tasksIdx.tasks[idxPos].fanout_mode = fanout_mode || parentMeta.fanout_mode || "SINGLE_REPO";
+    tasksIdx.tasks[idxPos].mirrored_issues = mirrored;
+    tasksIdx.tasks[idxPos].progress_ratio = initialProgressRatio;
+    tasksIdx.updated_at = new Date().toISOString();
+    await putRepoFile(
+      env,
+      env.HUB_REPO,
+      "ledger/tasks-index.json",
+      JSON.stringify(tasksIdx, null, 2) + "\n",
+      `chore(ledger): record sub-issue fan-out for ${taskUid} (${initialProgressRatio})`,
+      env.HUB_BRANCH,
+      tasksFile.sha
+    ).catch(() => {});
+  }
+
+  // Mark master issue as approved & dispatched
   await ghFetch(env, `/repos/${env.GITHUB_ORG}/${env.HUB_REPO}/issues/${hubIssue.number}/labels`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ labels: ["status:approved", "stage:dispatched"] }),
   }).catch(() => {});
 
-  await notifyBale(
-    env,
-    `🚀 تسک با حفظ ایشوی مادر در task-hub به مخازن هدف/مشترک توزیع شد:\n${hubIssue.title}\nایشوهای همگام: ${mirrored.join(" | ") || hubIssue.html_url}`,
-    target_repo || env.HUB_REPO
-  );
+  // Notify Central Tasks Channel & Targeted Working Groups via BaleRouterRPC.notifySubIssueFanout
+  if (env.BALE_ROUTER && typeof env.BALE_ROUTER.notifySubIssueFanout === "function") {
+    await env.BALE_ROUTER.notifySubIssueFanout({
+      task_uid: taskUid,
+      title: hubIssue.title,
+      fanout_mode: fanout_mode || parentMeta.fanout_mode || "SPLIT_PER_REPO",
+      hub_issue_url: hubIssue.html_url,
+      mirrored: mirroredDetails,
+    }).catch((e) => console.error("notifySubIssueFanout RPC error:", e?.message || e));
+  } else {
+    await notifyBale(
+      env,
+      `🚀 تسک ${taskUid} با حفظ ایشوی مادر در task-hub به ${mirrored.length} مخزن مقصد توزیع شد:\n${hubIssue.title}\nایشوهای همگام: ${mirrored.join(" | ") || hubIssue.html_url}`,
+      normalizeRepoSlug(target_repo, env.GITHUB_ORG) || env.HUB_REPO,
+      { event: "sub_issue_fanout", task_uid: taskUid }
+    );
+  }
+
   return jsonResp({
     status: "dispatched_mirrored",
+    task_uid: taskUid,
     hub_issue_url: hubIssue.html_url,
     target_issue_url: mirrored[0] || hubIssue.html_url,
     mirrored_issues: mirrored,
+    mirrored_details: mirroredDetails,
+    progress_ratio: initialProgressRatio,
+    errors: dispatchErrors,
   });
 }
 
@@ -1183,7 +1308,7 @@ export default {
         return jsonResp({
           ok: true,
           service: "world-of-metarang-governance-worker",
-          version: "2.3.1",
+          version: "2.4.0",
           org: env.GITHUB_ORG,
           app_configured: Boolean(env.GITHUB_APP_ID && env.GITHUB_INSTALLATION_ID && env.GITHUB_PRIVATE_KEY_PEM),
           bale_router_bound: Boolean(env.BALE_ROUTER),

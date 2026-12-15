@@ -212,7 +212,17 @@ function dispatchDueTasks() {
       setCellIfCol_(sheet, r + 1, headers, "dispatch_status", "DISPATCHED_MIRRORED");
       const urls = (resJson.mirrored_issues && resJson.mirrored_issues.length) ? resJson.mirrored_issues.join(" , ") : resJson.target_issue_url;
       setCellIfCol_(sheet, r + 1, headers, "target_issue_url", urls);
+      if (resJson.progress_ratio) {
+        setCellIfCol_(sheet, r + 1, headers, "progress_ratio", "'" + resJson.progress_ratio);
+      }
+      if (resJson.errors && resJson.errors.length) {
+        setCellIfCol_(sheet, r + 1, headers, "error_log", JSON.stringify(resJson.errors).slice(0, 300));
+      } else {
+        setCellIfCol_(sheet, r + 1, headers, "error_log", "");
+      }
       moved++;
+    } else {
+      setCellIfCol_(sheet, r + 1, headers, "error_log", resp.getContentText().slice(0, 300));
     }
   }
   SpreadsheetApp.getUi().alert("تعداد " + moved + " تسک با حفظ ایشوی مادر در task-hub به مخازن هدف/مشترک توزیع و همگام‌سازی شد.");

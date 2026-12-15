@@ -1,0 +1,14 @@
+{
+  "task_uid": "MR-INFRA-04-WORKER",
+  "epic_uid": "EP-INFRA-00",
+  "parent_hub_issue": 20,
+  "repo_issue": 21,
+  "target_repo": "task-hub",
+  "shared_repos": [
+    "github-bale-router"
+  ],
+  "fanout_mode": "SPLIT_PER_REPO",
+  "tier": "L4-architect",
+  "status": "in_review",
+  "updated_at": "2026-12-15T09:13:19Z"
+}
