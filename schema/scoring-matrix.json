@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.1.0",
+  "schema_version": "2.2.0",
   "formula": {
     "base_task_score": "B_level * (1 + W_tech + W_platform + W_cross)",
     "final_executor_score": "S_task * Q_exec",
@@ -21,7 +21,7 @@
     "L4-architect": 1000
   },
   "W_tech": {
-    "tech:aligned": 0.0,
+    "tech:aligned": 0,
     "tech:modern": 0.2,
     "tech:proposal": 0.35
   },
@@ -31,7 +31,7 @@
     "security_blockchain": 0.4
   },
   "W_cross": {
-    "single_repo": 0.0,
+    "single_repo": 0,
     "dual_repo": 0.15,
     "multi_repo": 0.3
   },
@@ -66,5 +66,38 @@
       "title": "مستندسازی و خوانایی کد",
       "source": "Gemini kpi_docs_0_100 + Conventional Commits"
     }
+  ],
+  "fanout_modes": {
+    "SINGLE_REPO": {
+      "description": "تسک تک‌مخزنی استاندارد؛ ۱۰۰٪ امتیاز پس از Merge و عبور از گیت‌ها آزاد می‌شود.",
+      "progressive_share": 0,
+      "completion_share": 1
+    },
+    "ATOMIC_SINGLE_OWNER": {
+      "description": "تسک مشترک چندمخزنی با مالک واحد؛ ۷۰٪ امتیاز به‌صورت تدریجی به ازای هر مخزن و ۳۰٪ قفل اتمیک پس از تکمیل N/N مخازن آزاد می‌شود.",
+      "progressive_share": 0.7,
+      "atomic_completion_lock": 0.3
+    },
+    "SPLIT_PER_REPO": {
+      "description": "تسک مشترک چندمخزنی با مجریان مستقل در هر مخزن؛ امتیاز کل به نسبت مساوی (یا وزن مخزن) بین ساب‌ایشوهای مخازن تقسیم می‌شود.",
+      "per_repo_independent_payout": true
+    }
+  },
+  "webhook_lifecycle_states": [
+    "DRAFT",
+    "DEPS_READY_DRAFT",
+    "READY_FOR_HUB",
+    "IN_HUB",
+    "SCHEDULED",
+    "BLOCKED",
+    "DISPATCHED_MIRRORED",
+    "ASSIGNED",
+    "IN_REVIEW",
+    "CI_FAILED",
+    "DELAYED",
+    "PARTIAL_DELAYED",
+    "REASSIGNED",
+    "COMPLETED",
+    "CANCELLED"
   ]
 }
