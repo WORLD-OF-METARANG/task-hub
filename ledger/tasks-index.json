@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-17T11:10:28.421Z",
+  "updated_at": "2026-12-17T11:10:59.116Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -709,7 +709,7 @@
       "target_repo": "web-nextjs",
       "science_branch": "frontend-engineering",
       "tier": "L4-architect",
-      "base_score": 1900,
+      "base_score": 1250,
       "template_version": "v2.3.0",
       "stage": "scheduled",
       "sla_due": "",
