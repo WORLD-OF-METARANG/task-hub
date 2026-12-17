@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-17T11:37:18Z",
+  "updated_at": "2026-12-17T11:37:50.448Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -297,10 +297,40 @@
       "merged_at": "2026-12-05T07:35:22Z",
       "base_score": 1900,
       "q_exec": 1.24,
-      "final_score": 2356.0,
-      "reliability_100": 98.0,
+      "final_score": 2356,
+      "reliability_100": 98,
       "review_rounds": 0,
       "evaluation_path": "contributors/evaluations/HM-2000007/MR-NEXT-QA-01.md"
+    },
+    {
+      "task_uid": "MR-NEXT-QA-02A",
+      "target_repo": "web-nextjs",
+      "science_branch": "frontend-engineering",
+      "citizen_id": "HM-2000007",
+      "github": "theAwmin",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/web-nextjs/pull/227",
+      "merged_at": "2026-12-17T11:37:43Z",
+      "base_score": 1900,
+      "q_exec": 1.23,
+      "final_score": 2337,
+      "reliability_100": 97.3,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000007/MR-NEXT-QA-02A.md"
+    },
+    {
+      "task_uid": "MR-NEXT-QA-02B",
+      "target_repo": "web-nextjs",
+      "science_branch": "frontend-engineering",
+      "citizen_id": "HM-2000007",
+      "github": "theAwmin",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/web-nextjs/pull/227",
+      "merged_at": "2026-12-17T11:37:43Z",
+      "base_score": 1900,
+      "q_exec": 1.23,
+      "final_score": 2337,
+      "reliability_100": 97.3,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000007/MR-NEXT-QA-02B.md"
     }
   ]
 }
