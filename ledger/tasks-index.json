@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-17T11:08:57.646Z",
+  "updated_at": "2026-12-17T11:09:02.362Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -611,6 +611,24 @@
       ],
       "issue_number": 43,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/43",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-INFRA-07-CONTRACTS",
+      "epic_uid": "EP-INFRA-00",
+      "target_repo": "blockchain-abi",
+      "science_branch": "blockchain-cryptography",
+      "tier": "L3-advanced",
+      "base_score": 875,
+      "template_version": "v2.3.0",
+      "stage": "blocked",
+      "sla_due": "",
+      "depends_on": [
+        "MR-INFRA-02-TOPO",
+        "MR-INFRA-03-CI"
+      ],
+      "issue_number": 44,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/44",
       "source": "google-sheets"
     }
   ]
