@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-17T11:15:14.965Z",
+  "updated_at": "2026-12-17T11:25:00Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -711,12 +711,13 @@
       "tier": "L4-architect",
       "base_score": 1250,
       "template_version": "v2.3.0",
-      "stage": "scheduled",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [],
       "issue_number": 48,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/48",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "progress_ratio": "1/1"
     },
     {
       "task_uid": "MR-NEXT-QA-02A",
