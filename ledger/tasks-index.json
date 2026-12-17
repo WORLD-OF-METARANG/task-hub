@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-17T11:08:37.693Z",
+  "updated_at": "2026-12-17T11:08:42.038Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -576,6 +576,23 @@
       ],
       "issue_number": 39,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/39",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-ALN-16-AI-MCP",
+      "epic_uid": "EP-ALN-00",
+      "target_repo": "ai-mcp-server",
+      "science_branch": "ai-agents-mcp",
+      "tier": "L4-architect",
+      "base_score": 2000,
+      "template_version": "v2.3.0",
+      "stage": "blocked",
+      "sla_due": "",
+      "depends_on": [
+        "MR-INFRA-08-AUDIT"
+      ],
+      "issue_number": 40,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/40",
       "source": "google-sheets"
     }
   ]
