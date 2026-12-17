@@ -907,13 +907,20 @@ async function handleDispatchTask(request, env) {
         targetDirectory: target_directory,
       });
 
+      const inheritedAssignees = Array.isArray(hubIssue.assignees)
+        ? hubIssue.assignees.map((a) => a?.login).filter(Boolean)
+        : (parentMeta.assignee_github ? [String(parentMeta.assignee_github).replace(/^@/, "").trim()] : []);
+      const issuePayload = {
+        title: `${hubIssue.title}`,
+        body: mirrorBody,
+      };
+      if (inheritedAssignees.length > 0) {
+        issuePayload.assignees = inheritedAssignees;
+      }
       const createdPeer = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repoSlug}/issues`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          title: `${hubIssue.title}`,
-          body: mirrorBody,
-        }),
+        body: JSON.stringify(issuePayload),
       });
       mirrored.push(createdPeer.html_url);
       mirroredDetails.push({ repo: repoSlug, url: createdPeer.html_url, reused: false });
