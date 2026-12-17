@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-17T11:08:32.587Z",
+  "updated_at": "2026-12-17T11:08:37.693Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -559,6 +559,23 @@
       ],
       "issue_number": 38,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/38",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-ALN-15-CI-TESTS",
+      "epic_uid": "EP-ALN-00",
+      "target_repo": "ci-actions",
+      "science_branch": "devsecops-automation",
+      "tier": "L4-architect",
+      "base_score": 1950,
+      "template_version": "v2.3.0",
+      "stage": "blocked",
+      "sla_due": "",
+      "depends_on": [
+        "MR-INFRA-08-AUDIT"
+      ],
+      "issue_number": 39,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/39",
       "source": "google-sheets"
     }
   ]
