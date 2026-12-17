@@ -1149,14 +1149,16 @@ async function handleGithubWebhook(request, env) {
       }
     }
 
-    // Only process Hub-tracked tasks (skip bot/legacy PRs) — supports plain, bold & backticks
-    const uidMatch = body.match(/\*?\*?Task-UID:?\*?\*?:?\s*`?([A-Z0-9-]+)`?/i);
+    // Process 1 or multiple Hub-tracked sub-issues delivered in a single PR
+    const uidLineMatch = body.match(/\*?\*?Task-UIDs?:?\*?\*?:?\s*([^\n\r]+)/i);
+    const taskUids = uidLineMatch
+      ? [...new Set((uidLineMatch[1].match(/\b(?:EP|MR)-[A-Z0-9-]+\b/gi) || []).map((u) => u.toUpperCase()))]
+      : [];
     const cidMatch = body.match(/\*?\*?Citizen-ID:?\*?\*?:?\s*`?(HM-\d{4,10})`?/i);
-    if (!uidMatch || !cidMatch || uidMatch[1].toUpperCase() === "TASK-UID-HERE" || cidMatch[1].toUpperCase() === "HM-0000000") {
+    if (!taskUids.length || !cidMatch || cidMatch[1].toUpperCase() === "HM-0000000") {
       return jsonResp(ciSyncResults ? { status: "ci_synced", ...ciSyncResults } : { status: "ignored", reason: "not_hub_tracked_pr" });
     }
 
-    const taskUid = uidMatch[1].toUpperCase();
     const citizenId = cidMatch[1].toUpperCase();
 
     // Fetch PR reviews to count CHANGES_REQUESTED rounds
@@ -1175,115 +1177,144 @@ async function handleGithubWebhook(request, env) {
       } catch {}
     }
 
-    // Look up task base score & science branch in ledger/tasks-index.json
     const tasksFile = await getRepoFile(env, env.HUB_REPO, "ledger/tasks-index.json", env.HUB_BRANCH);
     const tasksIdx = JSON.parse(tasksFile.text);
-    const matched = (tasksIdx.tasks || []).find((t) => t.task_uid === taskUid);
-    const baseScore = matched ? Number(matched.base_score) : 250;
-    const scienceBranch = matched ? matched.science_branch : "backend-distributed";
 
-    // Calculate 5-KPI weighted score (0..100) and map to Q_exec [0.70 .. 1.25]
-    const kpiSecurity = 100; // Passed Hard Gate
+    const kpiSecurity = 100;
     const kpiTestsQuality = Number(aiMeta.quality_score_0_100 || 85);
     const kpiReview = Math.max(50, 100 - changeRounds * 12);
-    let kpiSla = 95;
-    if (matched?.sla_due && !Number.isNaN(Date.parse(matched.sla_due))) {
-      const dueMs = Date.parse(matched.sla_due);
-      const mergedMs = Date.parse(pr.merged_at || new Date().toISOString());
-      const lateDays = Math.ceil((mergedMs - dueMs) / 86400000);
-      kpiSla = lateDays <= 0 ? 100 : Math.max(50, 100 - lateDays * 10);
-    }
     const kpiDocs = Number(aiMeta.kpi_docs_0_100 || 85);
 
-    const weighted100 =
-      kpiSecurity * 0.25 + kpiTestsQuality * 0.25 + kpiReview * 0.20 + kpiSla * 0.15 + kpiDocs * 0.15;
-    const qExec = Math.round((0.70 + (weighted100 / 100) * 0.55) * 100) / 100;
-    const finalScore = Math.round(baseScore * qExec * 10) / 10;
+    const recordedItems = [];
 
-    // Persist individual AI Evaluation Document in contributors/evaluations/<HM-ID>/<TASK_UID>.md
-    const evalPath = `contributors/evaluations/${citizenId}/${taskUid}.md`;
-    const evalDoc = [
-      `# کارنامه ارزیابی تخصصی — ${citizenId} | ${taskUid}`,
-      "",
-      `- **مخزن:** \`${env.GITHUB_ORG}/${repoName}\``,
-      `- **شاخه علمی:** \`${scienceBranch}\``,
-      `- **مجری:** @${pr.user.login} (\`${citizenId}\`)`,
-      `- **لینک PR ادغام‌شده:** ${pr.html_url}`,
-      `- **تاریخ مرج:** ${pr.merged_at}`,
-      "",
-      "## تفکیک ۵ شاخص KPI و امتیاز نهایی",
-      "| شاخص KPI | وزن | امتیاز (از ۱۰۰) |",
-      "| :--- | :---: | :---: |",
-      `| عبور از گیت امنیتی و استاندارد حاکمیتی | 25% | ${kpiSecurity} |`,
-      `| پوشش تست و کیفیت مهندسی (Gemini AI) | 25% | ${kpiTestsQuality} |`,
-      `| بهره‌وری بازبینی کد (${changeRounds} دور اصلاح) | 20% | ${kpiReview} |`,
-      `| تحویل به‌موقع (SLA) | 15% | ${kpiSla} |`,
-      `| مستندسازی و Conventional Commits | 15% | ${kpiDocs} |`,
-      `| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **${weighted100.toFixed(1)} / ${qExec} / ${finalScore} XP** |`,
-      "",
-      "---",
-      "",
-      latestAiComment || "> گزارش تحلیلی Gemini AI ثبت نشده بود.",
-    ].join("\n");
+    for (const taskUid of taskUids) {
+      const matched = (tasksIdx.tasks || []).find((t) => (t.task_uid || "").toUpperCase() === taskUid);
+      const baseScore = matched ? Number(matched.base_score) : 250;
+      const scienceBranch = matched ? matched.science_branch : "frontend-engineering";
 
-    // Idempotency guard: prevent duplicate XP ledger entries on webhook redelivery
-    const compFile = await getRepoFile(env, env.HUB_REPO, "ledger/verified-completions.json", env.HUB_BRANCH);
-    const compData = JSON.parse(compFile.text);
-    const alreadyRecorded = (compData.completions || []).some((c) => c.pr_url === pr.html_url);
-    if (alreadyRecorded) {
-      return jsonResp({ status: "duplicate_ignored", task_uid: taskUid, pr_url: pr.html_url });
+      let kpiSla = 95;
+      if (matched?.sla_due && !Number.isNaN(Date.parse(matched.sla_due))) {
+        const dueMs = Date.parse(matched.sla_due);
+        const mergedMs = Date.parse(pr.merged_at || new Date().toISOString());
+        const lateDays = Math.ceil((mergedMs - dueMs) / 86400000);
+        kpiSla = lateDays <= 0 ? 100 : Math.max(50, 100 - lateDays * 10);
+      }
+
+      const weighted100 =
+        kpiSecurity * 0.25 + kpiTestsQuality * 0.25 + kpiReview * 0.20 + kpiSla * 0.15 + kpiDocs * 0.15;
+      const qExec = Math.round((0.70 + (weighted100 / 100) * 0.55) * 100) / 100;
+      const finalScore = Math.round(baseScore * qExec * 10) / 10;
+      const evalPath = `contributors/evaluations/${citizenId}/${taskUid}.md`;
+
+      const evalDoc = [
+        `# کارنامه ارزیابی تخصصی — ${citizenId} | ${taskUid}`,
+        "",
+        `- **مخزن:** \`${env.GITHUB_ORG}/${repoName}\``,
+        `- **شاخه علمی:** \`${scienceBranch}\``,
+        `- **مجری:** @${pr.user.login} (\`${citizenId}\`)`,
+        `- **لینک PR ادغام‌شده:** ${pr.html_url}`,
+        `- **تاریخ مرج:** ${pr.merged_at}`,
+        "",
+        "## تفکیک ۵ شاخص KPI و امتیاز نهایی",
+        "| شاخص KPI | وزن | امتیاز (از ۱۰۰) |",
+        "| :--- | :---: | :---: |",
+        `| عبور از گیت امنیتی و استاندارد حاکمیتی | 25% | ${kpiSecurity} |`,
+        `| پوشش تست و کیفیت مهندسی (Gemini AI) | 25% | ${kpiTestsQuality} |`,
+        `| بهره‌وری بازبینی کد (${changeRounds} دور اصلاح) | 20% | ${kpiReview} |`,
+        `| تحویل به‌موقع (SLA) | 15% | ${kpiSla} |`,
+        `| مستندسازی و Conventional Commits | 15% | ${kpiDocs} |`,
+        `| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **${weighted100.toFixed(1)} / ${qExec} / ${finalScore} XP** |`,
+        "",
+        "---",
+        "",
+        latestAiComment || "> گزارش تحلیلی Gemini AI ثبت نشده بود.",
+      ].join("\n");
+
+      recordedItems.push({
+        task_uid: taskUid,
+        target_repo: repoName,
+        science_branch: scienceBranch,
+        citizen_id: citizenId,
+        github: pr.user.login,
+        pr_url: pr.html_url,
+        merged_at: pr.merged_at,
+        base_score: baseScore,
+        q_exec: qExec,
+        final_score: finalScore,
+        reliability_100: Math.round(weighted100 * 10) / 10,
+        review_rounds: changeRounds,
+        evaluation_path: evalPath,
+        eval_doc: evalDoc,
+        weighted100,
+      });
     }
 
-    let existingEvalSha = undefined;
-    try {
-      const existingEval = await getRepoFile(env, env.HUB_REPO, evalPath, env.HUB_BRANCH);
-      existingEvalSha = existingEval.sha;
-    } catch {}
+    // Atomic ledger update with optimistic 409 SHA-conflict retry
+    let newlyAdded = [];
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      const compFile = await getRepoFile(env, env.HUB_REPO, "ledger/verified-completions.json", env.HUB_BRANCH);
+      const compData = JSON.parse(compFile.text);
+      compData.completions = compData.completions || [];
 
-    await putRepoFile(
-      env,
-      env.HUB_REPO,
-      evalPath,
-      evalDoc,
-      `docs(eval): record AI evaluation report for ${citizenId} on ${taskUid}`,
-      env.HUB_BRANCH,
-      existingEvalSha
-    );
-    compData.updated_at = new Date().toISOString();
-    compData.completions.push({
-      task_uid: taskUid,
-      target_repo: repoName,
-      science_branch: scienceBranch,
-      citizen_id: citizenId,
-      github: pr.user.login,
-      pr_url: pr.html_url,
-      merged_at: pr.merged_at,
-      base_score: baseScore,
-      q_exec: qExec,
-      final_score: finalScore,
-      reliability_100: Math.round(weighted100 * 10) / 10,
-      review_rounds: changeRounds,
-      evaluation_path: evalPath,
-    });
+      newlyAdded = recordedItems.filter(
+        (item) => !compData.completions.some((c) => c.pr_url === pr.html_url && c.task_uid === item.task_uid)
+      );
+      if (!newlyAdded.length) {
+        return jsonResp({ status: "duplicate_ignored", task_uids: taskUids, pr_url: pr.html_url });
+      }
 
-    await putRepoFile(
-      env,
-      env.HUB_REPO,
-      "ledger/verified-completions.json",
-      JSON.stringify(compData, null, 2),
-      `chore(ledger): verified completion ${taskUid} for ${citizenId} (+${finalScore} XP)`,
-      env.HUB_BRANCH,
-      compFile.sha
-    );
+      for (const item of newlyAdded) {
+        let existingEvalSha = undefined;
+        try {
+          const existingEval = await getRepoFile(env, env.HUB_REPO, item.evaluation_path, env.HUB_BRANCH);
+          existingEvalSha = existingEval.sha;
+        } catch {}
+        await putRepoFile(
+          env,
+          env.HUB_REPO,
+          item.evaluation_path,
+          item.eval_doc,
+          `docs(eval): record AI evaluation report for ${citizenId} on ${item.task_uid}`,
+          env.HUB_BRANCH,
+          existingEvalSha
+        );
+        const { eval_doc, weighted100, ...ledgerRecord } = item;
+        compData.completions.push(ledgerRecord);
+      }
 
+      compData.updated_at = new Date().toISOString();
+      const totalAwardedXp = Math.round(newlyAdded.reduce((acc, x) => acc + x.final_score, 0) * 10) / 10;
+      try {
+        await putRepoFile(
+          env,
+          env.HUB_REPO,
+          "ledger/verified-completions.json",
+          JSON.stringify(compData, null, 2) + "\n",
+          `chore(ledger): verified completion ${newlyAdded.map((x) => x.task_uid).join(", ")} for ${citizenId} (+${totalAwardedXp} XP)`,
+          env.HUB_BRANCH,
+          compFile.sha
+        );
+        break;
+      } catch (err) {
+        if (attempt === 4 || !String(err.message || "").includes("409")) throw err;
+      }
+    }
+
+    const totalXp = Math.round(newlyAdded.reduce((acc, x) => acc + x.final_score, 0) * 10) / 10;
+    const summaryLines = newlyAdded.map((x) => `• ${x.task_uid}: ${x.final_score} XP (پایه: ${x.base_score} × Q_exec: ${x.q_exec})`).join("\n");
     await notifyBale(
       env,
-      `🏆 واریز امتیاز تخصصی متارنگ (${finalScore} XP)\n\n✅ تسک ${taskUid} در ${env.GITHUB_ORG}/${repoName} تأیید و مرج شد.\n👤 مجری: @${pr.user.login} (${citizenId})\n📊 ضریب کیفیت (Q_exec): ${qExec} | امتیاز وزنی: ${weighted100.toFixed(1)}/100\n🔗 PR: ${pr.html_url}`,
+      `🏆 واریز امتیاز تخصصی متارنگ (+${totalXp} XP)\n\n✅ تسک‌های تحویل‌شده در ${env.GITHUB_ORG}/${repoName}:\n${summaryLines}\n👤 مجری: @${pr.user.login} (${citizenId})\n🔗 PR: ${pr.html_url}`,
       repoName,
-      { event: "xp_awarded", task_uid: taskUid, citizen_id: citizenId, final_score: finalScore }
+      { event: "xp_awarded", task_uids: newlyAdded.map((x) => x.task_uid), citizen_id: citizenId, final_score: totalXp }
     );
 
-    return jsonResp({ status: "completion_recorded", task_uid: taskUid, final_score: finalScore, q_exec: qExec });
+    return jsonResp({
+      status: "completion_recorded",
+      task_uids: newlyAdded.map((x) => x.task_uid),
+      total_final_score: totalXp,
+      items: newlyAdded.map((x) => ({ task_uid: x.task_uid, final_score: x.final_score, q_exec: x.q_exec })),
+    });
   }
 
   const projectRes = await handleProjectWebhookEvent(event, payload, env, MEDIA_HELPERS);

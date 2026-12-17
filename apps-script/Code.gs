@@ -106,7 +106,7 @@ function publishReadyTasks() {
         setCellIfCol_(sheet, r + 1, headers, "hub_issue_url", resJson.hub_issue_url);
         setCellIfCol_(sheet, r + 1, headers, "error_log", "");
         count++;
-        Utilities.sleep(1600);
+        Utilities.sleep(1100);
       } else {
         setCellIfCol_(sheet, r + 1, headers, "hub_status", "ERROR");
         setCellIfCol_(sheet, r + 1, headers, "error_log", resp.getContentText().slice(0, 300));
@@ -231,7 +231,7 @@ function dispatchDueTasks() {
         setCellIfCol_(sheet, r + 1, headers, "error_log", "");
       }
       moved++;
-      Utilities.sleep(1600);
+      Utilities.sleep(1100);
     } else {
       setCellIfCol_(sheet, r + 1, headers, "error_log", resp.getContentText().slice(0, 300));
     }
