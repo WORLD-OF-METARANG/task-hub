@@ -282,21 +282,6 @@
       "issue_number": 21,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/21",
       "source": "google-sheets"
-    },
-    {
-      "task_uid": "MR-TEST-E2E-01",
-      "epic_uid": "EP-INFRA-00",
-      "target_repo": "shared-contracts",
-      "science_branch": "contract-bridge-specs",
-      "tier": "L2-standard",
-      "base_score": 350,
-      "template_version": "v2.3.0",
-      "stage": "scheduled",
-      "sla_due": "",
-      "depends_on": [],
-      "issue_number": 23,
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/23",
-      "source": "google-sheets"
     }
   ]
 }
