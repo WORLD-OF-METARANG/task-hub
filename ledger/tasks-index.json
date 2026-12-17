@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-17T11:08:26.594Z",
+  "updated_at": "2026-12-17T11:08:32.587Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -531,6 +531,34 @@
       ],
       "issue_number": 37,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/37",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-ALN-14-SEC-VIP",
+      "epic_uid": "EP-ALN-00",
+      "target_repo": "ci-actions",
+      "science_branch": "devsecops-automation",
+      "tier": "L4-architect",
+      "base_score": 2050,
+      "template_version": "v2.3.0",
+      "stage": "blocked",
+      "sla_due": "",
+      "depends_on": [
+        "MR-ALN-04-DAO",
+        "MR-ALN-05-DEFI",
+        "MR-ALN-06-MARKET",
+        "MR-ALN-07-CORE",
+        "MR-ALN-08-ADMIN",
+        "MR-ALN-09-REACT",
+        "MR-ALN-10-NEXT",
+        "MR-ALN-11-MAP",
+        "MR-ALN-12-3D",
+        "MR-ALN-13-KNOWLEDGE",
+        "MR-ALN-15-CI-TESTS",
+        "MR-ALN-16-AI-MCP"
+      ],
+      "issue_number": 38,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/38",
       "source": "google-sheets"
     }
   ]
