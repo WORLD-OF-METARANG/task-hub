@@ -23,6 +23,15 @@
 | `EP-01-BE` | `EP-01` | `core-microservices` | `L3-advanced` | **875** | `v2.1.0` | `blocked` |
 | `EP-02` | `EP-02` | `task-hub` | `L4-architect` | **1900** | `2.1.0` | `scheduled` |
 | `EP-02-CONTRACTS` | `EP-02` | `shared-contracts` | `L4-architect` | **1750** | `2.1.0` | `blocked` |
+| `MR-ALN-06-MARKET` | `EP-ALN-00` | `shop-3d-api` | `L3-advanced` | **875** | `v2.3.0` | `blocked` |
+| `MR-ALN-07-CORE` | `EP-ALN-00` | `core-microservices` | `L4-architect` | **1900** | `v2.3.0` | `blocked` |
+| `MR-ALN-08-ADMIN` | `EP-ALN-00` | `admin-panel` | `L3-advanced` | **700** | `v2.3.0` | `blocked` |
+| `MR-ALN-11-MAP` | `EP-ALN-00` | `map-api` | `L3-advanced` | **875** | `v2.3.0` | `blocked` |
+| `MR-ALN-13-KNOWLEDGE` | `EP-ALN-00` | `faqhub-api` | `L2-standard` | **438** | `v2.3.0` | `blocked` |
+| `MR-CAL-01-I18N` | `EP-CAL-00` | `i18n-engine` | `L3-advanced` | **875** | `v2.3.0` | `blocked` |
+| `MR-CAL-02-HUB-SYNC` | `EP-CAL-00` | `core-microservices` | `L3-advanced` | **900** | `v2.3.0` | `blocked` |
+| `MR-ENTRY-02-CORE` | `EP-ENTRY-00` | `core-microservices` | `L4-architect` | **1900** | `v2.3.0` | `blocked` |
+| `MR-ENTRY-05-MON` | `EP-ENTRY-00` | `core-microservices` | `L3-advanced` | **900** | `v2.3.0` | `blocked` |
 
 ## برترین مجریان تأییدشده این شاخه
 

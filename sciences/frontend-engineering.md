@@ -19,6 +19,15 @@
 | شناسه تسک | اپیک | مخزن مقصد | سطح | امتیاز پایه | نسخه تمپلیت | وضعیت |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
 | `EP-01-FE` | `EP-01` | `app-reactjs` | `L3-advanced` | **800** | `v2.1.0` | `blocked` |
+| `MR-ALN-09-REACT` | `EP-ALN-00` | `app-reactjs` | `L3-advanced` | **625** | `v2.3.0` | `blocked` |
+| `MR-ALN-10-NEXT` | `EP-ALN-00` | `web-nextjs` | `L3-advanced` | **875** | `v2.3.0` | `blocked` |
+| `EP-NEXT-QA-00` | `EP-NEXT-QA-00` | `web-nextjs` | `L4-architect` | **2000** | `v2.3.0` | `scheduled` |
+| `MR-NEXT-QA-01` | `EP-NEXT-QA-00` | `web-nextjs` | `L4-architect` | **1250** | `v2.3.0` | `scheduled` |
+| `MR-NEXT-QA-02A` | `EP-NEXT-QA-00` | `web-nextjs` | `L4-architect` | **1250** | `v2.3.0` | `blocked` |
+| `MR-NEXT-QA-02B` | `EP-NEXT-QA-00` | `web-nextjs` | `L4-architect` | **1250** | `v2.3.0` | `blocked` |
+| `MR-NEXT-QA-03-PPR` | `EP-NEXT-QA-00` | `web-nextjs` | `L4-architect` | **1250** | `v2.3.0` | `blocked` |
+| `MR-NEXT-QA-04-API` | `EP-NEXT-QA-00` | `web-nextjs` | `L4-architect` | **1250** | `v2.3.0` | `blocked` |
+| `MR-NEXT-QA-05-SEC` | `EP-NEXT-QA-00` | `web-nextjs` | `L4-architect` | **1250** | `v2.3.0` | `blocked` |
 
 ## برترین مجریان تأییدشده این شاخه
 
