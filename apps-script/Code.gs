@@ -100,12 +100,13 @@ function publishReadyTasks() {
       if (resp.getResponseCode() === 200 && resJson.hub_issue_url) {
         setCellIfCol_(sheet, r + 1, headers, "hub_status", "IN_HUB");
         const hasDeps = String(payload.depends_on || "").trim();
-        if (!hasDeps || hasDeps === "NONE") {
+        if ((!hasDeps || hasDeps === "NONE") && dispSt !== "HOLD") {
           setCellIfCol_(sheet, r + 1, headers, "dispatch_status", "SCHEDULED");
         }
         setCellIfCol_(sheet, r + 1, headers, "hub_issue_url", resJson.hub_issue_url);
         setCellIfCol_(sheet, r + 1, headers, "error_log", "");
         count++;
+        Utilities.sleep(1600);
       } else {
         setCellIfCol_(sheet, r + 1, headers, "hub_status", "ERROR");
         setCellIfCol_(sheet, r + 1, headers, "error_log", resp.getContentText().slice(0, 300));
@@ -230,6 +231,7 @@ function dispatchDueTasks() {
         setCellIfCol_(sheet, r + 1, headers, "error_log", "");
       }
       moved++;
+      Utilities.sleep(1600);
     } else {
       setCellIfCol_(sheet, r + 1, headers, "error_log", resp.getContentText().slice(0, 300));
     }
