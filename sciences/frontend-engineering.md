@@ -22,7 +22,7 @@
 | `MR-ALN-09-REACT` | `EP-ALN-00` | `app-reactjs` | `L3-advanced` | **625** | `v2.3.0` | `blocked` |
 | `MR-ALN-10-NEXT` | `EP-ALN-00` | `web-nextjs` | `L3-advanced` | **875** | `v2.3.0` | `blocked` |
 | `EP-NEXT-QA-00` | `EP-NEXT-QA-00` | `web-nextjs` | `L4-architect` | **1100** | `v2.3.0` | `scheduled` |
-| `MR-NEXT-QA-01` | `EP-NEXT-QA-00` | `web-nextjs` | `L4-architect` | **1250** | `v2.3.0` | `scheduled` |
+| `MR-NEXT-QA-01` | `EP-NEXT-QA-00` | `web-nextjs` | `L4-architect` | **1250** | `v2.3.0` | `completed` |
 | `MR-NEXT-QA-02A` | `EP-NEXT-QA-00` | `web-nextjs` | `L4-architect` | **1250** | `v2.3.0` | `blocked` |
 | `MR-NEXT-QA-02B` | `EP-NEXT-QA-00` | `web-nextjs` | `L4-architect` | **1250** | `v2.3.0` | `blocked` |
 | `MR-NEXT-QA-03-PPR` | `EP-NEXT-QA-00` | `web-nextjs` | `L4-architect` | **1250** | `v2.3.0` | `blocked` |
@@ -31,5 +31,6 @@
 
 ## برترین مجریان تأییدشده این شاخه
 
-> پس از مرج اولین Pull Request تأییدشده توسط Gemini Spec Gate، امتیاز مجریان به‌صورت خودکار اینجا ثبت می‌شود.
-
+| رتبه | شناسه شهروندی | گیت‌هاب | مجموع XP | رزومه |
+| :---: | :--- | :--- | :---: | :--- |
+| 1 | `HM-2000007` | @theAwmin | **1550.0** | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |

@@ -82,12 +82,25 @@
       <sub>🔬 devsecops-automation</sub><br/>
       <a href="./contributors/profiles/HM-2000001.md">📄 رزومه بین‌الملل | Portfolio</a> · <a href="./contributors/evaluations/HM-2000001/">🤖 کارنامه‌های AI</a>
     </td>
+    <td align="center" width="290">
+      <a href="https://github.com/theAwmin">
+        <img src="https://github.com/theAwmin.png?size=120" width="96" height="96" alt="@theAwmin" style="border-radius:50%;" />
+      </a><br/>
+      <strong>🥈 #2 — @theAwmin</strong><br/>
+      <code>HM-2000007</code><br/>
+      <img src="https://img.shields.io/badge/Tier-L2_Senior-00897B?style=flat-square" alt="🛡️ Senior Builder / توسعه‌دهنده ارشد" /><br/>
+      <sub><strong>1,550.0 XP</strong> · اعتبار: <strong>98.0/100</strong></sub><br/>
+      <sub>✅ 1 تسک در 1 مخزن</sub><br/>
+      <sub>🔬 Modern Frontend Engineering & Web Rendering</sub><br/>
+      <a href="./contributors/profiles/HM-2000007.md">📄 رزومه بین‌الملل | Portfolio</a> · <a href="./contributors/evaluations/HM-2000007/">🤖 کارنامه‌های AI</a>
+    </td>
   </tr>
 </table>
 
 | رتبه / Rank | توسعه‌دهنده / Developer | شناسه شهروندی / Citizen ID | سطح تخصصی / Tier Badge | مجموع امتیاز / Total XP | اعتبار اجرایی / Reliability | قوی‌ترین شاخه علمی / Top Science Domain | تسک‌ها (مخازن) / Tasks (Repos) | رزومه بین‌الملل و کارنامه AI / Verified Portfolio |
 | :---: | :--- | :---: | :--- | :---: | :---: | :--- | :---: | :--- |
 | **🥇 #1** | <img src="https://github.com/hosseinqadiri.png?size=40" width="24" height="24" align="absmiddle" /> [**@hosseinqadiri**](https://github.com/hosseinqadiri) | `HM-2000001` | 🏛️ Grand Architect / معمار ارشد | **25,427.5 XP** | **97.5 / 100** | `devsecops-automation` (devsecops-automation) | `19` (`10` repos) | [📘 رزومه / Resume](./contributors/profiles/HM-2000001.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000001/) |
+| **🥈 #2** | <img src="https://github.com/theAwmin.png?size=40" width="24" height="24" align="absmiddle" /> [**@theAwmin**](https://github.com/theAwmin) | `HM-2000007` | 🛡️ Senior Builder / توسعه‌دهنده ارشد | **1,550.0 XP** | **98.0 / 100** | `frontend-engineering` (مهندسی فرانت‌اند مدرن، وب‌اپلیکیشن و رندرینگ وب) | `1` (`1` repos) | [📘 رزومه / Resume](./contributors/profiles/HM-2000007.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000007/) |
 
 > 📌 **فرمول شفاف پاداش مهندسی (`scoring-matrix.json`):** `S_final = B_level × (1 + W_tech + W_platform + W_cross) × Q_exec`  
 > مشاهده جدول کامل و فهرست مجریان فعال: [**`contributors/LEADERBOARD.md`**](./contributors/LEADERBOARD.md) · [**`contributors/ACTIVE_ROSTER.md`**](./contributors/ACTIVE_ROSTER.md) · [**`sciences/README.md`**](./sciences/README.md)
