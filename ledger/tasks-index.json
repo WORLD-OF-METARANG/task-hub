@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-17T11:09:17.425Z",
+  "updated_at": "2026-12-17T11:09:21.539Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -701,6 +701,21 @@
       "depends_on": [],
       "issue_number": 47,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/47",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-NEXT-QA-01",
+      "epic_uid": "EP-NEXT-QA-00",
+      "target_repo": "web-nextjs",
+      "science_branch": "frontend-engineering",
+      "tier": "L4-architect",
+      "base_score": 1900,
+      "template_version": "v2.3.0",
+      "stage": "scheduled",
+      "sla_due": "",
+      "depends_on": [],
+      "issue_number": 48,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/48",
       "source": "google-sheets"
     }
   ]
