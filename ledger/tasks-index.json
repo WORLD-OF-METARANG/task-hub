@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-17T11:37:18Z",
+  "updated_at": "2026-12-17T11:41:36Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -701,7 +701,8 @@
       "depends_on": [],
       "issue_number": 47,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/47",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "progress_ratio": "3/6"
     },
     {
       "task_uid": "MR-NEXT-QA-01",
@@ -727,14 +728,15 @@
       "tier": "L4-architect",
       "base_score": 1900,
       "template_version": "v2.3.0",
-      "stage": "blocked",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [
         "MR-NEXT-QA-01"
       ],
       "issue_number": 49,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/49",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "progress_ratio": "1/1"
     },
     {
       "task_uid": "MR-NEXT-QA-02B",
@@ -744,7 +746,7 @@
       "tier": "L4-architect",
       "base_score": 1900,
       "template_version": "v2.3.0",
-      "stage": "blocked",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [
         "MR-NEXT-QA-01",
@@ -752,7 +754,8 @@
       ],
       "issue_number": 50,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/50",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "progress_ratio": "1/1"
     },
     {
       "task_uid": "MR-NEXT-QA-03-PPR",
