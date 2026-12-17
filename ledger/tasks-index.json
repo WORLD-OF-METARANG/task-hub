@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-17T11:07:45.281Z",
+  "updated_at": "2026-12-17T11:07:51.437Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -385,6 +385,24 @@
       ],
       "issue_number": 29,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/29",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-ALN-06-MARKET",
+      "epic_uid": "EP-ALN-00",
+      "target_repo": "shop-3d-api",
+      "science_branch": "backend-distributed",
+      "tier": "L3-advanced",
+      "base_score": 875,
+      "template_version": "v2.3.0",
+      "stage": "blocked",
+      "sla_due": "",
+      "depends_on": [
+        "MR-ALN-02-UI",
+        "MR-ALN-03-SPEC"
+      ],
+      "issue_number": 30,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/30",
       "source": "google-sheets"
     }
   ]
