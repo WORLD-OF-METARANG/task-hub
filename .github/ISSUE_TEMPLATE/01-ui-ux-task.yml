@@ -1,4 +1,4 @@
-# AUTO-GENERATED FROM schema/template-schema.json (v2.2.0) — DO NOT EDIT MANUALLY
+# AUTO-GENERATED FROM schema/template-schema.json (v2.3.0) — DO NOT EDIT MANUALLY
 name: "🎨 تسک طراحی UI/UX و دیزاین سیستم (ui-ux)"
 description: "ثبت استاندارد تسک‌های طراحی رابط کاربری وب، موبایل، WebGL و VR در WORLD-OF-METARANG/ui-ux"
 title: "[UI-TASK] عنوان تسک | رزومه بین الملل متن باز"
@@ -10,7 +10,7 @@ labels:
 body:
   - type: "markdown"
     attributes:
-      value: "### استاندارد رسمی ثبت تسک WORLD-OF-METARANG (v2.2.0) — فیلدهای دارای برچسب Mandatory توسط Gemini AI Spec Hard Gate مسدودکننده مرج هستند و تسک‌های تأییدشده به‌صورت خودکار در رزومه بین‌المللی متن‌باز ثبت می‌شوند."
+      value: "### استاندارد رسمی ثبت تسک WORLD-OF-METARANG (v2.3.0) — فیلدهای دارای برچسب Mandatory توسط Gemini AI Spec Hard Gate مسدودکننده مرج هستند و تسک‌های تأییدشده به‌صورت خودکار در رزومه بین‌المللی متن‌باز ثبت می‌شوند."
   - type: "input"
     id: "task_uid"
     attributes:
@@ -77,6 +77,13 @@ body:
     attributes:
       label: "پیشنهادها و بهبودهای اختیاری (Optional — امتیاز تشویقی KPI)"
       placeholder: "انیمیشن‌های میکرو، پیشنهاد توکن جدید یا ایده‌های تکمیلی..."
+    validations:
+      required: false
+  - type: "input"
+    id: "i18n_seo_scope"
+    attributes:
+      label: "دامنه چندزبانگی (i18n-engine)، مدیای مجزا و اسکیمای SEO [Optional]"
+      placeholder: "e.g. 7 active languages via i18n-engine + per-locale image & Next.js schema"
     validations:
       required: false
   - type: "checkboxes"

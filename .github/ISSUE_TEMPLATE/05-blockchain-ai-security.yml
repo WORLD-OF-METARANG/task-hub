@@ -1,4 +1,4 @@
-# AUTO-GENERATED FROM schema/template-schema.json (v2.2.0) — DO NOT EDIT MANUALLY
+# AUTO-GENERATED FROM schema/template-schema.json (v2.3.0) — DO NOT EDIT MANUALLY
 name: "⛓️ تسک بلاک‌چین، هوش مصنوعی (MCP/NPC) و امنیت"
 description: "ثبت تسک برای قراردادهای هوشمند Solidity/Foundry، دائو، سرور MCP، سیستم NPC و امنیت"
 title: "[CORE-TASK] عنوان تسک | رزومه بین الملل متن باز"
@@ -9,7 +9,7 @@ labels:
 body:
   - type: "markdown"
     attributes:
-      value: "### استاندارد رسمی ثبت تسک WORLD-OF-METARANG (v2.2.0) — فیلدهای دارای برچسب Mandatory توسط Gemini AI Spec Hard Gate مسدودکننده مرج هستند و تسک‌های تأییدشده به‌صورت خودکار در رزومه بین‌المللی متن‌باز ثبت می‌شوند."
+      value: "### استاندارد رسمی ثبت تسک WORLD-OF-METARANG (v2.3.0) — فیلدهای دارای برچسب Mandatory توسط Gemini AI Spec Hard Gate مسدودکننده مرج هستند و تسک‌های تأییدشده به‌صورت خودکار در رزومه بین‌المللی متن‌باز ثبت می‌شوند."
   - type: "input"
     id: "task_uid"
     attributes:
@@ -93,3 +93,17 @@ body:
       placeholder: "مستندات تکمیلی یا تست‌های استرس اضافه..."
     validations:
       required: false
+  - type: "input"
+    id: "proto_contract_ref"
+    attributes:
+      label: "مرجع قرارداد Protobuf / OpenAPI / ABI در shared-contracts [Optional]"
+      placeholder: "e.g. shared-contracts/proto/integration/v1/property_entry.proto"
+    validations:
+      required: false
+  - type: "textarea"
+    id: "ci_actions_test_spec"
+    attributes:
+      label: "مشخصات تست‌های هدفمند اختصاصی در مخزن ci-actions [Mandatory]"
+      placeholder: "سناریوهای تست واحد، هم‌زمانی و امنیتی که باید در ci-actions برای این سرویس اجرا شوند"
+    validations:
+      required: true

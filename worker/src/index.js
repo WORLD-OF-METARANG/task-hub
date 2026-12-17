@@ -31,6 +31,8 @@ on:
     types: [opened, edited, synchronize, reopened, labeled]
   push:
     branches: [main]
+  issues:
+    types: [opened, reopened]
 
 permissions:
   contents: write
@@ -686,10 +688,14 @@ async function handlePublishHubIssue(request, env) {
     p.body_markdown || "",
   ].join("\n");
 
+  const rawTitle = String(p.title || "").trim();
+  const finalTitle = rawTitle.replace(/\u200c/g, " ").includes("رزومه بین الملل متن باز")
+    ? rawTitle
+    : `${rawTitle} | رزومه بین الملل متن باز`;
   const created = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${env.HUB_REPO}/issues`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ title: p.title, body, labels }),
+    body: JSON.stringify({ title: finalTitle, body, labels }),
   });
 
   await notifyBale(

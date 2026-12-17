@@ -1,4 +1,4 @@
-# AUTO-GENERATED FROM schema/template-schema.json (v2.2.0) — DO NOT EDIT MANUALLY
+# AUTO-GENERATED FROM schema/template-schema.json (v2.3.0) — DO NOT EDIT MANUALLY
 name: "🚀 اپیک تسک مشترک میان‌مخزنی (Cross-Repo Master Epic)"
 description: "تعریف اتاق فرمان برای پروژه‌های مشترک چندمخزنی با قرارداد واسط (Contract-First)"
 title: "[EPIC] عنوان تسک | رزومه بین الملل متن باز"
@@ -9,7 +9,7 @@ labels:
 body:
   - type: "markdown"
     attributes:
-      value: "### استاندارد رسمی ثبت تسک WORLD-OF-METARANG (v2.2.0) — فیلدهای دارای برچسب Mandatory توسط Gemini AI Spec Hard Gate مسدودکننده مرج هستند و تسک‌های تأییدشده به‌صورت خودکار در رزومه بین‌المللی متن‌باز ثبت می‌شوند."
+      value: "### استاندارد رسمی ثبت تسک WORLD-OF-METARANG (v2.3.0) — فیلدهای دارای برچسب Mandatory توسط Gemini AI Spec Hard Gate مسدودکننده مرج هستند و تسک‌های تأییدشده به‌صورت خودکار در رزومه بین‌المللی متن‌باز ثبت می‌شوند."
   - type: "input"
     id: "epic_uid"
     attributes:
@@ -53,5 +53,19 @@ body:
     attributes:
       label: "تایم‌لاین مشارکتی و تاریخ تحویل نهایی (SLA) [Mandatory]"
       placeholder: "بازه زمانی هر فاز و مسیر بحرانی..."
+    validations:
+      required: true
+  - type: "input"
+    id: "source_of_truth_map"
+    attributes:
+      label: "نقشه منبع حقیقت داده و تفکیک مالکیت سرویس از رابط کاربری [Mandatory]"
+      placeholder: "e.g. DB & Compute: core-microservices (Go) | UI Only: admin-panel"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "ci_actions_test_spec"
+    attributes:
+      label: "مشخصات تست‌های هدفمند اختصاصی در مخزن ci-actions [Mandatory]"
+      placeholder: "سناریوهای تست واحد، هم‌زمانی و امنیتی که باید در ci-actions برای این سرویس اجرا شوند"
     validations:
       required: true

@@ -33,7 +33,8 @@ jobs:
             const body = issue.body || "";
             const warnings = [];
 
-            if (!title.includes("رزومه بین الملل متن باز")) {
+            const normTitle = title.replace(/\u200c/g, " ");
+            if (!normTitle.includes("رزومه بین الملل متن باز")) {
               warnings.push("عنوان تسک باید شامل عبارت استاندارد `رزومه بین الملل متن باز` باشد.");
             }
             if (!/\[[A-Z0-9-]+\]/.test(title)) {

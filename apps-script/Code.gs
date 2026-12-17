@@ -85,7 +85,7 @@ function publishReadyTasks() {
       title: row[col("title")],
       body_markdown: row[col("body_markdown")],
       hub_issue_url: optCol_(row, headers, "hub_issue_url", ""),
-      template_version: "v2.2.0",
+      template_version: "v2.3.0",
     };
 
     try {
@@ -133,13 +133,22 @@ function syncTemplateSchema() {
     const tid = row[idx("template_id")];
     version = row[idx("schema_version")] || version;
     if (!grouped[tid]) {
+      const META_MAP = {
+        "01-ui-ux-task": { prefix: "[UI-TASK] ", labels: ["domain:ui-ux", "target:ui-ux", "stage:backlog", "track:open-source"] },
+        "02-frontend-task": { prefix: "[FE-TASK] ", labels: ["domain:react", "stage:backlog", "track:open-source"] },
+        "03-backend-task": { prefix: "[BE-TASK] ", labels: ["domain:golang", "stage:backlog", "track:open-source"] },
+        "04-3d-unity-task": { prefix: "[3D-TASK] ", labels: ["domain:unity", "stage:backlog", "track:open-source"] },
+        "05-blockchain-ai-security": { prefix: "[CORE-TASK] ", labels: ["domain:blockchain", "stage:backlog", "track:open-source"] },
+        "06-cross-repo-epic": { prefix: "[EPIC] ", labels: ["epic:cross-repo", "stage:backlog", "track:open-source"] },
+      };
+      const m = META_MAP[tid] || { prefix: "[" + tid.toUpperCase() + "] ", labels: ["stage:backlog", "track:open-source"] };
       grouped[tid] = {
         id: tid,
         name: row[idx("template_name")],
         description: row[idx("template_name")],
-        title_prefix: "[" + tid.toUpperCase() + "] ",
+        title_prefix: m.prefix,
         title_suffix: " | رزومه بین الملل متن باز",
-        labels: ["stage:backlog", "track:open-source"],
+        labels: m.labels,
         fields: [],
       };
     }
@@ -155,14 +164,14 @@ function syncTemplateSchema() {
       required: String(row[idx("required")]).toUpperCase() === "TRUE",
     };
     if (ftype === "dropdown" && optsRaw) {
-      fieldObj.options = optsRaw.split("|").map((s) => s.trim());
+      fieldObj.options = (optsRaw.indexOf("|") >= 0 ? optsRaw.split("|") : optsRaw.split(",")).map((s) => s.trim()).filter(Boolean);
     } else if (ftype === "checkboxes" && optsRaw) {
       fieldObj.options = optsRaw.split("|").map((s) => ({ label: s.trim(), required: true }));
     }
     grouped[tid].fields.push(fieldObj);
   }
 
-  const payload = { schema_version: version, organization: "WORLD-OF-METARANG", templates: Object.values(grouped) };
+  const payload = { schema_version: version, organization: "WORLD-OF-METARANG", protected_parser_keys: ["task_uid", "target_repo", "tier", "mandatory_spec"], templates: Object.values(grouped) };
   const resp = UrlFetchApp.fetch(baseUrl + "/api/sync-templates", {
     method: "post",
     contentType: "application/json",

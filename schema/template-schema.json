@@ -1,5 +1,5 @@
 {
-  "schema_version": "v2.2.0",
+  "schema_version": "v2.3.0",
   "organization": "WORLD-OF-METARANG",
   "protected_parser_keys": [
     "task_uid",
@@ -106,6 +106,15 @@
           "type": "textarea",
           "label": "پیشنهادها و بهبودهای اختیاری (Optional — امتیاز تشویقی KPI)",
           "placeholder": "انیمیشن‌های میکرو، پیشنهاد توکن جدید یا ایده‌های تکمیلی...",
+          "required": false
+        },
+        {
+          "id": "i18n_seo_scope",
+          "parser_key": "i18n_seo_scope",
+          "field_level": "optional",
+          "type": "input",
+          "label": "دامنه چندزبانگی (i18n-engine)، مدیای مجزا و اسکیمای SEO",
+          "placeholder": "e.g. 7 active languages via i18n-engine + per-locale image & Next.js schema",
           "required": false
         },
         {
@@ -233,6 +242,24 @@
           "required": false
         },
         {
+          "id": "i18n_seo_scope",
+          "parser_key": "i18n_seo_scope",
+          "field_level": "optional",
+          "type": "input",
+          "label": "دامنه چندزبانگی (i18n-engine)، مدیای مجزا و اسکیمای SEO",
+          "placeholder": "e.g. 7 active languages via i18n-engine + per-locale image & Next.js schema",
+          "required": false
+        },
+        {
+          "id": "ci_actions_test_spec",
+          "parser_key": "ci_actions_test_spec",
+          "field_level": "mandatory",
+          "type": "textarea",
+          "label": "مشخصات تست‌های هدفمند اختصاصی در مخزن ci-actions",
+          "placeholder": "سناریوهای تست واحد، هم‌زمانی و امنیتی که باید در ci-actions برای این سرویس اجرا شوند",
+          "required": true
+        },
+        {
           "id": "qa",
           "parser_key": "qa",
           "field_level": "mandatory",
@@ -358,6 +385,42 @@
           "required": false
         },
         {
+          "id": "proto_contract_ref",
+          "parser_key": "proto_contract_ref",
+          "field_level": "optional",
+          "type": "input",
+          "label": "مرجع قرارداد Protobuf / OpenAPI / ABI در shared-contracts",
+          "placeholder": "e.g. shared-contracts/proto/integration/v1/property_entry.proto",
+          "required": false
+        },
+        {
+          "id": "source_of_truth_map",
+          "parser_key": "source_of_truth_map",
+          "field_level": "mandatory",
+          "type": "input",
+          "label": "نقشه منبع حقیقت داده و تفکیک مالکیت سرویس از رابط کاربری",
+          "placeholder": "e.g. DB & Compute: core-microservices (Go) | UI Only: admin-panel",
+          "required": true
+        },
+        {
+          "id": "concurrency_resilience_gate",
+          "parser_key": "concurrency_resilience_gate",
+          "field_level": "optional",
+          "type": "textarea",
+          "label": "الزامات هم‌زمانی، Idempotency، Outbox و تاب‌آوری قطعی",
+          "placeholder": "e.g. Redis atomic NX lock, Outbox 20s outage retry, <1s session termination via Pub/Sub",
+          "required": false
+        },
+        {
+          "id": "ci_actions_test_spec",
+          "parser_key": "ci_actions_test_spec",
+          "field_level": "mandatory",
+          "type": "textarea",
+          "label": "مشخصات تست‌های هدفمند اختصاصی در مخزن ci-actions",
+          "placeholder": "سناریوهای تست واحد، هم‌زمانی و امنیتی که باید در ci-actions برای این سرویس اجرا شوند",
+          "required": true
+        },
+        {
           "id": "qa",
           "parser_key": "qa",
           "field_level": "mandatory",
@@ -477,6 +540,33 @@
           "label": "جزئیات پیشنهادی (Optional)",
           "placeholder": "بهینه‌سازی LOD اضافی یا شیدر پیشنهادی...",
           "required": false
+        },
+        {
+          "id": "proto_contract_ref",
+          "parser_key": "proto_contract_ref",
+          "field_level": "optional",
+          "type": "input",
+          "label": "مرجع قرارداد Protobuf / OpenAPI / ABI در shared-contracts",
+          "placeholder": "e.g. shared-contracts/proto/integration/v1/property_entry.proto",
+          "required": false
+        },
+        {
+          "id": "concurrency_resilience_gate",
+          "parser_key": "concurrency_resilience_gate",
+          "field_level": "optional",
+          "type": "textarea",
+          "label": "الزامات هم‌زمانی، Idempotency، Outbox و تاب‌آوری قطعی",
+          "placeholder": "e.g. Redis atomic NX lock, Outbox 20s outage retry, <1s session termination via Pub/Sub",
+          "required": false
+        },
+        {
+          "id": "ci_actions_test_spec",
+          "parser_key": "ci_actions_test_spec",
+          "field_level": "mandatory",
+          "type": "textarea",
+          "label": "مشخصات تست‌های هدفمند اختصاصی در مخزن ci-actions",
+          "placeholder": "سناریوهای تست واحد، هم‌زمانی و امنیتی که باید در ci-actions برای این سرویس اجرا شوند",
+          "required": true
         }
       ]
     },
@@ -593,6 +683,24 @@
           "label": "بهبودهای پیشنهادی (Optional)",
           "placeholder": "مستندات تکمیلی یا تست‌های استرس اضافه...",
           "required": false
+        },
+        {
+          "id": "proto_contract_ref",
+          "parser_key": "proto_contract_ref",
+          "field_level": "optional",
+          "type": "input",
+          "label": "مرجع قرارداد Protobuf / OpenAPI / ABI در shared-contracts",
+          "placeholder": "e.g. shared-contracts/proto/integration/v1/property_entry.proto",
+          "required": false
+        },
+        {
+          "id": "ci_actions_test_spec",
+          "parser_key": "ci_actions_test_spec",
+          "field_level": "mandatory",
+          "type": "textarea",
+          "label": "مشخصات تست‌های هدفمند اختصاصی در مخزن ci-actions",
+          "placeholder": "سناریوهای تست واحد، هم‌زمانی و امنیتی که باید در ci-actions برای این سرویس اجرا شوند",
+          "required": true
         }
       ]
     },
@@ -664,6 +772,24 @@
           "type": "textarea",
           "label": "تایم‌لاین مشارکتی و تاریخ تحویل نهایی (SLA)",
           "placeholder": "بازه زمانی هر فاز و مسیر بحرانی...",
+          "required": true
+        },
+        {
+          "id": "source_of_truth_map",
+          "parser_key": "source_of_truth_map",
+          "field_level": "mandatory",
+          "type": "input",
+          "label": "نقشه منبع حقیقت داده و تفکیک مالکیت سرویس از رابط کاربری",
+          "placeholder": "e.g. DB & Compute: core-microservices (Go) | UI Only: admin-panel",
+          "required": true
+        },
+        {
+          "id": "ci_actions_test_spec",
+          "parser_key": "ci_actions_test_spec",
+          "field_level": "mandatory",
+          "type": "textarea",
+          "label": "مشخصات تست‌های هدفمند اختصاصی در مخزن ci-actions",
+          "placeholder": "سناریوهای تست واحد، هم‌زمانی و امنیتی که باید در ci-actions برای این سرویس اجرا شوند",
           "required": true
         }
       ]
