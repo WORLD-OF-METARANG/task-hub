@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-17T11:15:12.164Z",
+  "updated_at": "2026-12-17T11:15:14.965Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -795,7 +795,7 @@
       "tier": "L4-architect",
       "base_score": 1250,
       "template_version": "v2.3.0",
-      "stage": "dispatched",
+      "stage": "blocked",
       "sla_due": "",
       "depends_on": [
         "MR-NEXT-QA-03-PPR",
@@ -803,12 +803,7 @@
       ],
       "issue_number": 53,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/53",
-      "source": "google-sheets",
-      "fanout_mode": "SINGLE_REPO",
-      "mirrored_issues": [
-        "https://github.com/WORLD-OF-METARANG/web-nextjs/issues/235"
-      ],
-      "progress_ratio": "0/1"
+      "source": "google-sheets"
     },
     {
       "task_uid": "MR-CAL-01-I18N",
