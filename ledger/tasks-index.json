@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-17T11:10:11.744Z",
+  "updated_at": "2026-12-17T11:10:17.781Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -892,6 +892,23 @@
       ],
       "issue_number": 58,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/58",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-ENTRY-03-3DSRV",
+      "epic_uid": "EP-ENTRY-00",
+      "target_repo": "world-3d-server",
+      "science_branch": "3d-spatial-unity",
+      "tier": "L4-architect",
+      "base_score": 1950,
+      "template_version": "v2.3.0",
+      "stage": "blocked",
+      "sla_due": "",
+      "depends_on": [
+        "MR-ENTRY-01-PROTO"
+      ],
+      "issue_number": 59,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/59",
       "source": "google-sheets"
     }
   ]
