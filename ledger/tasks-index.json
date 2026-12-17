@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-17T11:10:04.716Z",
+  "updated_at": "2026-12-17T11:10:07.748Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -857,6 +857,24 @@
       ],
       "issue_number": 56,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/56",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-ENTRY-01-PROTO",
+      "epic_uid": "EP-ENTRY-00",
+      "target_repo": "shared-contracts",
+      "science_branch": "contract-bridge-specs",
+      "tier": "L3-advanced",
+      "base_score": 875,
+      "template_version": "v2.3.0",
+      "stage": "blocked",
+      "sla_due": "",
+      "depends_on": [
+        "MR-INFRA-03-CI",
+        "MR-INFRA-07-CONTRACTS"
+      ],
+      "issue_number": 57,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/57",
       "source": "google-sheets"
     }
   ]
