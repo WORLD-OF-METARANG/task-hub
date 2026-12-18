@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-18T17:14:14.491Z",
+  "updated_at": "2026-12-18T17:14:20.637Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -1202,6 +1202,23 @@
       ],
       "issue_number": 82,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/82",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-AUDIT-REM-07",
+      "epic_uid": "EP-ORG-AUDIT-00",
+      "target_repo": "map-web",
+      "science_branch": "frontend-engineering",
+      "tier": "L3-advanced",
+      "base_score": 950,
+      "template_version": "v2.3.0",
+      "stage": "blocked",
+      "sla_due": "",
+      "depends_on": [
+        "MR-AUDIT-01-ENGINE"
+      ],
+      "issue_number": 83,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/83",
       "source": "google-sheets"
     }
   ]
