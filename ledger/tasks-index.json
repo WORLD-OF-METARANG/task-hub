@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-18T17:23:26.051Z",
+  "updated_at": "2026-12-18T17:35:13.583Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -1236,6 +1236,23 @@
       ],
       "issue_number": 84,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/84",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-INFRA-16-CRON-VERIFY",
+      "epic_uid": "EP-INFRA-00",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "tier": "L3-advanced",
+      "base_score": 950,
+      "template_version": "v2.3.0",
+      "stage": "blocked",
+      "sla_due": "",
+      "depends_on": [
+        "MR-INFRA-15-BALE-22COL"
+      ],
+      "issue_number": 85,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/85",
       "source": "google-sheets"
     }
   ]
