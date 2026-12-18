@@ -15,7 +15,7 @@
 | شناسه تسک | اپیک | مخزن مقصد | سطح | امتیاز پایه | نسخه تمپلیت | وضعیت |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
 | `MR-ALN-16-AI-MCP` | `EP-ALN-00` | `ai-mcp-server` | `L4-architect` | **2000** | `v2.3.0` | `blocked` |
-| `MR-INFRA-05-MCP` | `EP-INFRA-00` | `ai-mcp-server` | `L4-architect` | **1250** | `v2.3.0` | `blocked` |
+| `MR-INFRA-05-MCP` | `EP-INFRA-00` | `ai-mcp-server` | `L4-architect` | **1250** | `v2.3.0` | `completed` |
 
 ## برترین مجریان تأییدشده این شاخه
 
