@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-18T15:09:09.306Z",
+  "updated_at": "2026-12-18T15:11:42.163Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -603,7 +603,7 @@
       "tier": "L3-advanced",
       "base_score": 700,
       "template_version": "v2.3.0",
-      "stage": "completed",
+      "stage": "blocked",
       "sla_due": "",
       "depends_on": [
         "MR-INFRA-03-CI",
