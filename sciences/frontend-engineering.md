@@ -28,7 +28,11 @@
 | `MR-NEXT-QA-03-PPR` | `EP-NEXT-QA-00` | `web-nextjs` | `L4-architect` | **1250** | `v2.3.0` | `blocked` |
 | `MR-NEXT-QA-04-API` | `EP-NEXT-QA-00` | `web-nextjs` | `L4-architect` | **1250** | `v2.3.0` | `blocked` |
 | `MR-NEXT-QA-05-SEC` | `EP-NEXT-QA-00` | `web-nextjs` | `L4-architect` | **1250** | `v2.3.0` | `blocked` |
-| `MR-AUDIT-REM-01` | `EP-ORG-AUDIT-00` | `web-nextjs` | `L4-architect` | **1900** | `v2.3.0` | `blocked` |
+| `MR-AUDIT-REM-01` | `EP-ORG-AUDIT-00` | `shop-3d-web` | `L3-advanced` | **550** | `v2.3.0` | `blocked` |
+| `MR-AUDIT-REM-02` | `EP-ORG-AUDIT-00` | `sso-web` | `L3-advanced` | **950** | `v2.3.0` | `blocked` |
+| `MR-AUDIT-REM-04` | `EP-ORG-AUDIT-00` | `faqhub-web` | `L3-advanced` | **950** | `v2.3.0` | `blocked` |
+| `MR-AUDIT-REM-06` | `EP-ORG-AUDIT-00` | `web-nextjs` | `L3-advanced` | **950** | `v2.3.0` | `blocked` |
+| `MR-AUDIT-REM-07` | `EP-ORG-AUDIT-00` | `map-web` | `L3-advanced` | **950** | `v2.3.0` | `blocked` |
 
 ## برترین مجریان تأییدشده این شاخه
 
