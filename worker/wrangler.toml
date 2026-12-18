@@ -9,7 +9,7 @@ HUB_BRANCH = "main"
 
 # Cron Trigger: every 30 minutes heartbeat for scheduled tasks
 [triggers]
-crons = ["*/30 * * * *"]
+crons = ["*/10 * * * *"]
 
 # Configure Secrets via `wrangler secret put`:
 # 1. GITHUB_APP_ID           -> Numeric App ID of WORLD-OF-METARANG Governance App

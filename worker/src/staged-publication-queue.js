@@ -99,3 +99,78 @@ export function renderBacklinkMarkdownCard(discussionUrl, discussionNumber, uid,
     `- **Tracked Identifier:** \`${uid}\` (\`WORLD-OF-METARANG/${targetRepo}\`)`,
   ].join("\n");
 }
+
+
+export async function processNextQueuedDiscussionTick(env, helpers) {
+  let qFile;
+  try {
+    qFile = await helpers.getRepoFile(env, env.HUB_REPO, "ledger/discussions-publication-queue.json", env.HUB_BRANCH || "main");
+  } catch {
+    return { ok: false, reason: "QUEUE_FILE_NOT_FOUND" };
+  }
+  const qDoc = JSON.parse(qFile.text);
+  const nextItem = (qDoc.items || []).find((x) => x.status === "QUEUED");
+  if (!nextItem) {
+    return { ok: true, status: "QUEUE_EMPTY_ALL_PUBLISHED" };
+  }
+
+  const catFile = await helpers.getRepoFile(env, "metarang-media", "config/discussion-categories.json", "main");
+  const catCfg = JSON.parse(catFile.text);
+  const repoId = catCfg.repository_id;
+  const catId = catCfg.categories[nextItem.categorySlug] || catCfg.categories.news;
+  const rendered = renderBilingualDiscussionPayload(nextItem);
+
+  const mutation = `
+    mutation($repoId: ID!, $catId: ID!, $title: String!, $body: String!) {
+      createDiscussion(input: { repositoryId: $repoId, categoryId: $catId, title: $title, body: $body }) {
+        discussion { id number url }
+      }
+    }
+  `;
+  const res = await helpers.ghGraphQL(env, mutation, {
+    repoId,
+    catId,
+    title: rendered.title,
+    body: rendered.body,
+  });
+  const disc = res?.createDiscussion?.discussion;
+  if (!disc?.url) {
+    return { ok: false, reason: "CREATE_DISCUSSION_FAILED" };
+  }
+
+  nextItem.status = "PUBLISHED";
+  nextItem.discussionNumber = disc.number;
+  nextItem.discussionUrl = disc.url;
+  nextItem.publishedAt = new Date().toISOString();
+  qDoc.updated_at = nextItem.publishedAt;
+
+  await helpers.putRepoFile(
+    env,
+    env.HUB_REPO,
+    "ledger/discussions-publication-queue.json",
+    JSON.stringify(qDoc, null, 2) + "\n",
+    `chore(media-queue): record published discussion #${disc.number} for ${nextItem.canonicalId}`,
+    env.HUB_BRANCH || "main",
+    qFile.sha
+  );
+
+  // Post bidirectional back-link comment on linked hub issue or PR
+  const card = renderBacklinkMarkdownCard(disc.url, disc.number, nextItem.uid, nextItem.targetRepo);
+  if (nextItem.hubIssueNumber) {
+    await helpers.ghFetch(env, `/repos/${env.GITHUB_ORG}/${env.HUB_REPO}/issues/${nextItem.hubIssueNumber}/comments`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ body: card }),
+    }).catch(() => {});
+  }
+  const prMatch = String(nextItem.sourceUrl || "").match(/github\.com\/[^/]+\/([^/]+)\/pull\/(\d+)/);
+  if (prMatch) {
+    await helpers.ghFetch(env, `/repos/${env.GITHUB_ORG}/${prMatch[1]}/issues/${prMatch[2]}/comments`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ body: card }),
+    }).catch(() => {});
+  }
+
+  return { ok: true, published: nextItem.canonicalId, discussion: disc };
+}
