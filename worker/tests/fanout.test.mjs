@@ -76,3 +76,40 @@ describe("WORLD-OF-METARANG Task Hub 39-Repo Sub-Issue Fan-Out Engine", () => {
     assert.equal(computeProgressRatio(0, 2), "0/2");
   });
 });
+
+import { test as stageQueueTest } from "node:test";
+import stageAssert from "node:assert/strict";
+import {
+  computeSlaDeliveryBadge,
+  renderBacklinkMarkdownCard,
+  renderBilingualDiscussionPayload,
+} from "../src/staged-publication-queue.js";
+
+stageQueueTest("computeSlaDeliveryBadge classifies On-Time vs Delayed deliveries accurately", () => {
+  stageAssert.equal(computeSlaDeliveryBadge("2026-12-17T08:00:00Z", "2026-12-18T08:00:00Z", "", 3).status, "ON_TIME");
+  stageAssert.equal(computeSlaDeliveryBadge("2026-12-10T08:00:00Z", "2026-12-18T08:00:00Z", "", 2).status, "DELAYED");
+});
+
+stageQueueTest("renderBilingualDiscussionPayload embeds EN/FA sections, XP, SLA & Schema.org JSON-LD + backlink card", () => {
+  const out = renderBilingualDiscussionPayload({
+    canonicalId: "DELIVERY:MR-INFRA-07-CONTRACTS",
+    eventKind: "TASK_DELIVERY",
+    badgePrefix: "TASK DELIVERY",
+    uid: "MR-INFRA-07-CONTRACTS",
+    targetRepo: "shared-contracts",
+    titleEn: "11-Contract ABI & 7-Language Registry Completed",
+    titleFa: "تکمیل پایپ‌لاین ABI و موتور ۷ زبانه",
+    specialistGithub: "hosseinqadiri",
+    citizenId: "HM-2000001",
+    baseScore: 1900,
+    qExec: 1.24,
+    finalXp: 4106.6,
+    createdAt: "2026-12-17T08:00:00Z",
+    mergedAt: "2026-12-18T08:30:00Z",
+    estimatedDays: 3,
+    summaryEn: "All 4 repositories passed security gates.",
+    summaryFa: "هر ۴ مخزن با موفقیت از گیت‌های چهارگانه عبور کردند.",
+  });
+  stageAssert.ok(out.body.includes('"@type": "TechArticle"'));
+  stageAssert.ok(renderBacklinkMarkdownCard("https://github.com/WORLD-OF-METARANG/metarang-media/discussions/30", 30, "MR-INFRA-07-CONTRACTS", "shared-contracts").includes("metarang-media#30"));
+});

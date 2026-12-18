@@ -1130,7 +1130,21 @@ async function handleGithubWebhook(request, env) {
   }
 
   // C. Merged Pull Request -> Real 5-KPI Calculation + AI Evaluation Archival + Resume Ledger
-  if (event === "pull_request" && payload.action === "closed" && payload.pull_request?.merged) {
+        if (event === "workflow_run" && payload.action === "completed" && payload.workflow_run?.conclusion === "success") {
+        const wfPrs = Array.isArray(payload.workflow_run?.pull_requests) ? payload.workflow_run.pull_requests : [];
+        const repoSlug = payload.repository?.name || "";
+        for (const pItem of wfPrs) {
+          if (pItem?.number && repoSlug && env.WORKER_API_KEY) {
+            const synthReq = new Request("https://internal/api/auto-approve-pr", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.WORKER_API_KEY}` },
+              body: JSON.stringify({ repo: repoSlug, pr_number: pItem.number }),
+            });
+            ctx.waitUntil(handleAutoApproveGreenPr(synthReq, env).catch(() => {}));
+          }
+        }
+      }
+      if (event === "pull_request" && payload.action === "closed" && payload.pull_request?.merged) {
     const pr = payload.pull_request;
     const repoName = payload.repository.name;
     const body = pr.body || "";
@@ -1446,6 +1460,13 @@ async function handleAutoApproveGreenPr(request, env) {
   const pr = await prRes.json();
   if (pr.state !== "open") {
     return jsonResp({ ok: false, error: "PR_NOT_OPEN", state: pr.state }, 409);
+  }
+  if (String(pr.user?.login || "").toLowerCase() !== "hosseinqadiri") {
+    return jsonResp({
+      ok: false,
+      error: "FORBIDDEN_NON_OWNER_PR",
+      message: "Governance App auto-approval is restricted strictly to @hosseinqadiri PRs."
+    }, 403);
   }
 
   const headSha = pr.head.sha;

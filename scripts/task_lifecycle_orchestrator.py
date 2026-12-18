@@ -403,7 +403,7 @@ def publish_to_metarang_media(ctx, all_repos, resolved_dir):
         cat_file = get_repo_file(MEDIA_REPO, "config/discussion-categories.json", "main")
         cat_cfg = json.loads(cat_file["text"])
         repo_id = cat_cfg["repository_id"]
-        cat_id = cat_cfg["categories"].get("tasks") or cat_cfg["categories"].get("features")
+        cat_id = None  # Delegated to 10-minute canonical bilingual SEO/GEO publication queue
         if not repo_id or not cat_id:
             return None
 
