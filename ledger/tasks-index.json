@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-18T15:58:40.746Z",
+  "updated_at": "2026-12-18T16:55:32.160Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -1049,6 +1049,23 @@
       ],
       "issue_number": 72,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/72",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-INFRA-15-BALE-22COL",
+      "epic_uid": "EP-INFRA-00",
+      "target_repo": "github-bale-router",
+      "science_branch": "notification-routing",
+      "tier": "L3-advanced",
+      "base_score": 950,
+      "template_version": "v2.3.0",
+      "stage": "blocked",
+      "sla_due": "",
+      "depends_on": [
+        "MR-INFRA-14-MEDIA-BROADCAST"
+      ],
+      "issue_number": 73,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/73",
       "source": "google-sheets"
     }
   ]
