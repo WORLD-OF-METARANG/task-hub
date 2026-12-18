@@ -221,15 +221,32 @@ async function verifyGithubSignature(request, env, rawBody) {
 function utf8ToBase64(text) {
   const bytes = new TextEncoder().encode(text);
   let bin = "";
-  for (const b of bytes) bin += String.fromCharCode(b);
+  const chunkSize = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+  }
   return btoa(bin);
+}
+
+function decodeBase64Utf8(b64String) {
+  const clean = String(b64String || "").replace(/\s+/g, "");
+  const decoded = atob(clean);
+  const bytes = new Uint8Array(decoded.length);
+  for (let i = 0; i < decoded.length; i++) {
+    bytes[i] = decoded.charCodeAt(i);
+  }
+  return new TextDecoder("utf-8").decode(bytes);
 }
 
 async function getRepoFile(env, repo, path, branch = "main") {
   const data = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/contents/${path}?ref=${branch}`);
-  const decoded = atob(data.content.replace(/\n/g, ""));
-  const bytes = Uint8Array.from(decoded, (c) => c.charCodeAt(0));
-  return { sha: data.sha, text: new TextDecoder("utf-8").decode(bytes) };
+  let rawB64 = data.content || "";
+  // GitHub /contents/ omits inline base64 for files > 1 MB (encoding: "none", content: "") -> fetch via Git Blobs API (up to 100 MB)
+  if ((!rawB64 || data.encoding === "none") && data.sha) {
+    const blob = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/git/blobs/${data.sha}`);
+    rawB64 = blob.content || "";
+  }
+  return { sha: data.sha, text: decodeBase64Utf8(rawB64) };
 }
 
 async function putRepoFile(env, repo, path, textContent, message, branch = "main", sha = undefined) {
@@ -1369,6 +1386,7 @@ async function handleGithubWebhook(request, env) {
 
 
 const MEDIA_HELPERS = {
+  ghFetch,
   ghGraphQL,
   getRepoFile,
   putRepoFile,
@@ -1412,7 +1430,7 @@ export default {
       }
       if (request.method === "POST" && url.pathname === "/api/media/sync-now") {
         if (!verifyApiKey(request, env)) return jsonResp({ error: "Unauthorized" }, 401);
-        const res = await processNextQueuedDiscussionTick(env, MEDIA_HELPERS).catch(() => {});
+        const res = await processNextQueuedDiscussionTick(env, MEDIA_HELPERS).catch((e) => ({ ok: false, error: String(e?.message || e) }));
       if (new Date().getUTCMinutes() % 30 < 10) await runMediaCronTick(env, MEDIA_HELPERS);
         return jsonResp(res);
       }
@@ -1427,7 +1445,7 @@ export default {
   async scheduled(_event, env) {
     console.log("WORLD-OF-METARANG Governance Cron tick:", new Date().toISOString(), env.GITHUB_ORG);
     try {
-      const res = await processNextQueuedDiscussionTick(env, MEDIA_HELPERS).catch(() => {});
+      const res = await processNextQueuedDiscussionTick(env, MEDIA_HELPERS).catch((e) => ({ ok: false, error: String(e?.message || e) }));
       if (new Date().getUTCMinutes() % 30 < 10) await runMediaCronTick(env, MEDIA_HELPERS);
       console.log("Media Cron completed:", JSON.stringify(res));
       // Daily Self-Healing Sync (03:00-03:29 UTC): reconcile metarang-core.yml & PR templates
