@@ -57,6 +57,13 @@ async function updateDiscussion(env, helpers, discussionId, title, body) {
 }
 
 export async function handleExternalMediaPublish(request, env, helpers) {
+  if (String(env?.ALLOW_SHEET_TO_DISCUSSION_PUBLISH || "false").toLowerCase() !== "true") {
+    return helpers.jsonResp({
+      ok: false,
+      error: "SHEET_TO_DISCUSSION_PUBLISH_LOCKED",
+      message: "Direct publishing from Google Sheets to GitHub Discussions is temporarily disabled per governance policy."
+    }, 423);
+  }
   if (!helpers.verifyApiKey(request, env)) {
     return helpers.jsonResp({ error: "Unauthorized" }, 401);
   }

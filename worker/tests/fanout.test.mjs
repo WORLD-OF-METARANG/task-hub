@@ -113,3 +113,21 @@ stageQueueTest("renderBilingualDiscussionPayload embeds EN/FA sections, XP, SLA 
   stageAssert.ok(out.body.includes('"@type": "TechArticle"'));
   stageAssert.ok(renderBacklinkMarkdownCard("https://github.com/WORLD-OF-METARANG/metarang-media/discussions/30", 30, "MR-INFRA-07-CONTRACTS", "shared-contracts").includes("metarang-media#30"));
 });
+
+import { handleExternalMediaPublish } from "../src/media-discussions.js";
+
+stageQueueTest("handleExternalMediaPublish blocks Sheet-to-Discussion publishing with HTTP 423 Locked by default", async () => {
+  const req = new Request("https://worker.metarang.com/api/media/publish", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: "Bearer test_key" },
+    body: JSON.stringify({ category_slug: "news", title_en: "Attempt from sheet" }),
+  });
+  const helpers = {
+    verifyApiKey: () => true,
+    jsonResp: (obj, status = 200) => new Response(JSON.stringify(obj), { status }),
+  };
+  const res = await handleExternalMediaPublish(req, {}, helpers);
+  stageAssert.equal(res.status, 423);
+  const data = await res.json();
+  stageAssert.equal(data.error, "SHEET_TO_DISCUSSION_PUBLISH_LOCKED");
+});
