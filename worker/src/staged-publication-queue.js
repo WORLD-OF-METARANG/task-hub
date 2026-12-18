@@ -1,4 +1,30 @@
-// MR-INFRA-10-MEDIA-BALE: 10-Minute Staged Bilingual (EN/FA) SEO/GEO Discussion Queue & Bidirectional Back-Link Engine
+// MR-INFRA-12-DEEP-DISC: Uncapped (>350 Words/Lang) Evidence-Driven Gemini Synthesis Engine, 10-Min Queue & Back-Links
+
+export const MIN_PROSE_WORDS_PER_LANG = 351;
+
+export const METARANG_LOCKED_GLOSSARY = Object.freeze({
+  "WORLD-OF-METARANG": "WORLD-OF-METARANG",
+  "Metaverse Rang": "متاورس رنگ (Metaverse Rang)",
+  "MetaRang": "متارنگ (MetaRang)",
+  "Time-Tunnel SSO": "احراز هویت تونل زمان (Time-Tunnel SSO)",
+  "Stability Share": "واحد سهم پایداری (Stability Share)",
+  "Task-Hub": "Task-Hub",
+  "CodeGraphRPC": "CodeGraphRPC",
+  "Zero-Override": "Zero-Override",
+  "PSC": "PSC",
+  "PSD": "PSD",
+  "Arbitrum One": "Arbitrum One",
+});
+
+export function countPureProseWords(markdownText) {
+  const stripped = String(markdownText || "")
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/^\|.*\|$/gm, " ")
+    .replace(/https?:\/\/\S+/g, " ")
+    .replace(/[#>*_`~\[\]()]/g, " ");
+  return stripped.trim().split(/\s+/).filter((tok) => tok.length > 1).length;
+}
 
 export function computeSlaDeliveryBadge(createdAtIso, mergedAtIso, slaDueIso, estimatedDays = 3) {
   const mergedMs = mergedAtIso ? Date.parse(mergedAtIso) : Date.now();
@@ -17,10 +43,93 @@ export function computeSlaDeliveryBadge(createdAtIso, mergedAtIso, slaDueIso, es
   };
 }
 
+export async function enrichWithGeminiEvidenceEngine(item, env, helpers) {
+  const enWords = countPureProseWords(item.summaryEn);
+  const faWords = countPureProseWords(item.summaryFa);
+  if (enWords >= MIN_PROSE_WORDS_PER_LANG && faWords >= MIN_PROSE_WORDS_PER_LANG && !item.forceGeminiRefresh) {
+    return item;
+  }
+  if (!env?.GEMINI_API_KEY) {
+    return item;
+  }
+
+  // Harvest real GitHub evidence (handoff README + PR diff metadata if URL exists)
+  let handoffText = "";
+  try {
+    const hf = await helpers.getRepoFile(env, item.targetRepo, `docs/tasks/${item.uid}/README.md`, "main");
+    handoffText = String(hf?.text || "").slice(0, 3500);
+  } catch {}
+
+  const glossaryLines = Object.entries(METARANG_LOCKED_GLOSSARY)
+    .map(([k, v]) => `- ${k} -> ${v}`)
+    .join("\n");
+
+  const prompt = [
+    "You are the Principal Technical Architecture Chronicler for WORLD-OF-METARANG (Metaverse Rang).",
+    "Synthesize a deeply technical, zero-fluff, evidence-grounded 6-section engineering report in JSON format {\"summaryEn\": \"...\", \"summaryFa\": \"...\"}.",
+    "STRICT REQUIREMENTS:",
+    "1. summaryEn MUST exceed 400 pure technical prose words (NO upper word cap). summaryFa MUST exceed 400 pure technical prose words (NO upper word cap).",
+    "2. ZERO word-spam or generic filler: ground every section in the exact technologies, mechanisms, file paths, 4 Zero-Override CI/Security gates, cross-repo topology, specialist Citizen-ID/XP/SLA metrics, and actionable media syndication takeaways.",
+    "3. Respect the Locked Terminology Glossary:",
+    glossaryLines,
+    "4. Event Evidence Payload:",
+    JSON.stringify({
+      uid: item.uid,
+      category: item.categorySlug,
+      targetRepo: item.targetRepo,
+      titleEn: item.titleEn,
+      titleFa: item.titleFa,
+      seedEn: item.summaryEn,
+      seedFa: item.summaryFa,
+      specialistGithub: item.specialistGithub,
+      citizenId: item.citizenId,
+      finalXp: item.finalXp,
+      sourceUrl: item.sourceUrl,
+      handoffReadme: handoffText,
+    }),
+  ].join("\n\n");
+
+  try {
+    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${env.GEMINI_API_KEY}`;
+    const resp = await fetch(apiUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: "application/json", temperature: 0.25 },
+      }),
+    });
+    if (resp.ok) {
+      const data = await resp.json();
+      const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      const parsed = JSON.parse(rawJson);
+      if (
+        countPureProseWords(parsed.summaryEn) >= MIN_PROSE_WORDS_PER_LANG &&
+        countPureProseWords(parsed.summaryFa) >= MIN_PROSE_WORDS_PER_LANG
+      ) {
+        item.summaryEn = parsed.summaryEn;
+        item.summaryFa = parsed.summaryFa;
+      }
+    }
+  } catch {}
+  return item;
+}
+
 export function renderBilingualDiscussionPayload(item) {
   const sla = item.eventKind === "TASK_DELIVERY"
     ? computeSlaDeliveryBadge(item.createdAt, item.mergedAt, item.slaDue, item.estimatedDays)
     : null;
+
+  const wordsEn = countPureProseWords(item.summaryEn);
+  const wordsFa = countPureProseWords(item.summaryFa);
+  const totalProseWords = wordsEn + wordsFa;
+  const readMinEn = Math.max(2, Math.ceil(wordsEn / 190));
+  const readMinFa = Math.max(2, Math.ceil(wordsFa / 190));
+  const readMinTotal = readMinEn + readMinFa;
+
+  if (item.enforceDepthGate && (wordsEn < MIN_PROSE_WORDS_PER_LANG || wordsFa < MIN_PROSE_WORDS_PER_LANG)) {
+    throw new Error(`Discussion depth gate failed for ${item.uid}: EN=${wordsEn}w, FA=${wordsFa}w (<${MIN_PROSE_WORDS_PER_LANG}w)`);
+  }
 
   const schemaJsonLd = {
     "@context": "https://schema.org",
@@ -28,6 +137,8 @@ export function renderBilingualDiscussionPayload(item) {
     identifier: item.canonicalId,
     headline: `${item.titleEn} | ${item.titleFa}`,
     inLanguage: ["en", "fa"],
+    wordCount: totalProseWords,
+    timeRequired: `PT${readMinTotal}M`,
     datePublished: item.timestampIso || new Date().toISOString(),
     isPartOf: {
       "@type": "SoftwareSourceCode",
@@ -51,12 +162,14 @@ export function renderBilingualDiscussionPayload(item) {
     `# 🌐 ${item.titleEn}`,
     `## 🇮🇷 ${item.titleFa}`,
     "",
+    `> ⏱️ **Estimated Technical Reading Time / زمان مطالعه تخصصی:** ~${readMinEn} min (English: ${wordsEn} words) | ~${readMinFa} دقیقه (فارسی: ${wordsFa} کلمه) — **Total Analytical Depth:** ${totalProseWords} words (Uncapped Standard)`,
+    "",
     "| Metric / شاخص | Verified Value / مقدار تأییدشده |",
     "| :--- | :--- |",
-    `| **Event Type / نوع فرآیند** | \`${item.eventKind}\` |`,
+    `| **Event Type / نوع فرآیند** | \`${item.eventKind}\` (\`${item.categorySlug || "engineering"}\`) |`,
     `| **Canonical ID / شناسه یکتا** | \`${item.uid}\` |`,
     `| **Repository / مخزن هدف** | [\`WORLD-OF-METARANG/${item.targetRepo}\`](https://github.com/WORLD-OF-METARANG/${item.targetRepo}) |`,
-    ...(item.specialistGithub
+    ...(item.specialistGithub && sla
       ? [
           `| **Specialist / متخصص مجری** | @${item.specialistGithub} (\`${item.citizenId}\`) |`,
           `| **SLA Delivery / وضعیت تحویل زمانی** | **${sla.labelEn}** — **${sla.labelFa}** |`,
@@ -69,15 +182,19 @@ export function renderBilingualDiscussionPayload(item) {
     "",
     "---",
     "",
-    "## 🇬🇧 Executive & Technical Overview (English)",
+    "## 🇬🇧 Comprehensive Engineering & Operational Analysis (English)",
+    "",
     item.summaryEn,
     "",
-    "## 🇮🇷 شرح فنی و دستاورد اجرایی (فارسی)",
+    "---",
+    "",
+    "## 🇮🇷 گزارش جامع مهندسی، مکانیزم‌های اجرایی و دستاورد عملیاتی (فارسی)",
+    "",
     item.summaryFa,
     "",
     "---",
     "",
-    "### 🤖 Structured Crawler Metadata (Schema.org JSON-LD for Search & AI Engines)",
+    "### 🤖 Structured Crawler Metadata (Schema.org TechArticle JSON-LD for Search & AI Engines)",
     "```json",
     JSON.stringify(schemaJsonLd, null, 2),
     "```",
@@ -87,6 +204,9 @@ export function renderBilingualDiscussionPayload(item) {
     title: `[${item.badgePrefix}] ${item.uid}: ${item.titleEn} | ${item.titleFa}`.slice(0, 240),
     body,
     sla,
+    wordsEn,
+    wordsFa,
+    totalProseWords,
     schemaJsonLd,
   };
 }
@@ -94,12 +214,11 @@ export function renderBilingualDiscussionPayload(item) {
 export function renderBacklinkMarkdownCard(discussionUrl, discussionNumber, uid, targetRepo) {
   return [
     `### 🔗 ثبت در دیسکاشن رسمی سازمان و رسانه | Official Organization Discussion Back-Link`,
-    `- **Canonical Discussion:** [WORLD-OF-METARANG/metarang-media#${discussionNumber}](${discussionUrl})`,
+    `- **Canonical Long-Form Discussion:** [WORLD-OF-METARANG/metarang-media#${discussionNumber}](${discussionUrl})`,
     `- **Organization Feed:** [View on WORLD-OF-METARANG Discussions](https://github.com/orgs/WORLD-OF-METARANG/discussions)`,
     `- **Tracked Identifier:** \`${uid}\` (\`WORLD-OF-METARANG/${targetRepo}\`)`,
   ].join("\n");
 }
-
 
 export async function processNextQueuedDiscussionTick(env, helpers) {
   let qFile;
@@ -114,11 +233,13 @@ export async function processNextQueuedDiscussionTick(env, helpers) {
     return { ok: true, status: "QUEUE_EMPTY_ALL_PUBLISHED" };
   }
 
+  await enrichWithGeminiEvidenceEngine(nextItem, env, helpers);
+  const rendered = renderBilingualDiscussionPayload({ ...nextItem, enforceDepthGate: true });
+
   const catFile = await helpers.getRepoFile(env, "metarang-media", "config/discussion-categories.json", "main");
   const catCfg = JSON.parse(catFile.text);
   const repoId = catCfg.repository_id;
   const catId = catCfg.categories[nextItem.categorySlug] || catCfg.categories.news;
-  const rendered = renderBilingualDiscussionPayload(nextItem);
 
   const mutation = `
     mutation($repoId: ID!, $catId: ID!, $title: String!, $body: String!) {
@@ -149,12 +270,11 @@ export async function processNextQueuedDiscussionTick(env, helpers) {
     env.HUB_REPO,
     "ledger/discussions-publication-queue.json",
     JSON.stringify(qDoc, null, 2) + "\n",
-    `chore(media-queue): record published discussion #${disc.number} for ${nextItem.canonicalId}`,
+    `chore(media-queue): record published long-form discussion #${disc.number} for ${nextItem.canonicalId}`,
     env.HUB_BRANCH || "main",
     qFile.sha
   );
 
-  // Post bidirectional back-link comment on linked hub issue or PR
   const card = renderBacklinkMarkdownCard(disc.url, disc.number, nextItem.uid, nextItem.targetRepo);
   if (nextItem.hubIssueNumber) {
     await helpers.ghFetch(env, `/repos/${env.GITHUB_ORG}/${env.HUB_REPO}/issues/${nextItem.hubIssueNumber}/comments`, {
@@ -172,5 +292,5 @@ export async function processNextQueuedDiscussionTick(env, helpers) {
     }).catch(() => {});
   }
 
-  return { ok: true, published: nextItem.canonicalId, discussion: disc };
+  return { ok: true, published: nextItem.canonicalId, words: rendered.totalProseWords, discussion: disc };
 }
