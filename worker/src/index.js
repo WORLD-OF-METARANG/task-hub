@@ -1201,9 +1201,16 @@ async function handleGithubWebhook(request, env) {
 
       // Effort-Preserving Multi-Repo Equity Formula:
       // Count distinct repositories participating in SPLIT_PER_REPO tasks so specialists get fair per-repo compensation without uncapped N*100% inflation
-      const mirroredRepos = Array.isArray(matched?.mirrored_issues)
-        ? [...new Set(matched.mirrored_issues.map((u) => (String(u).match(/github\.com\/[^/]+\/([^/]+)\/issues/i) || [])[1]).filter(Boolean))]
-        : [];
+      const repoSet = new Set();
+      for (const u of (Array.isArray(matched?.mirrored_issues) ? matched.mirrored_issues : [])) {
+        const m = String(u).match(/github\.com\/[^/]+\/([^/]+)\/issues/i);
+        if (m && m[1]) repoSet.add(m[1].toLowerCase());
+      }
+      for (const raw of [matched?.target_repo || "", ...String(matched?.shared_repos || "").split(/[,;]+/)]) {
+        const slug = String(raw).trim().split("/").pop().toLowerCase();
+        if (slug && slug !== "none" && slug !== "all-39-repos") repoSet.add(slug);
+      }
+      const mirroredRepos = [...repoSet];
       const repoCount = (matched?.fanout_mode === "SPLIT_PER_REPO" && mirroredRepos.length > 1) ? mirroredRepos.length : 1;
       const multiRepoGamma = repoCount > 1 ? Math.min(2.0, 1.0 + 0.25 * (repoCount - 1)) : 1.0;
       const baseScore = Math.round(((taskBaseScore * multiRepoGamma) / repoCount) * 10) / 10;

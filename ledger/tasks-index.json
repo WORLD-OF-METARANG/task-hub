@@ -630,7 +630,14 @@
       "issue_number": 44,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/44",
       "source": "google-sheets",
-      "fanout_mode": "SPLIT_PER_REPO"
+      "fanout_mode": "SPLIT_PER_REPO",
+      "shared_repos": "WORLD-OF-METARANG/i18n-engine, WORLD-OF-METARANG/shared-contracts, WORLD-OF-METARANG/shared-sdk",
+      "mirrored_issues": [
+        "https://github.com/WORLD-OF-METARANG/blockchain-abi/issues/10",
+        "https://github.com/WORLD-OF-METARANG/i18n-engine/issues/18",
+        "https://github.com/WORLD-OF-METARANG/shared-contracts/issues/4",
+        "https://github.com/WORLD-OF-METARANG/shared-sdk/issues/2"
+      ]
     },
     {
       "task_uid": "MR-INFRA-08-AUDIT",
@@ -949,7 +956,13 @@
       ],
       "issue_number": 42,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/42",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "fanout_mode": "SPLIT_PER_REPO",
+      "shared_repos": "WORLD-OF-METARANG/code-graph",
+      "mirrored_issues": [
+        "https://github.com/WORLD-OF-METARANG/ai-mcp-server/issues/10",
+        "https://github.com/WORLD-OF-METARANG/code-graph/issues/4"
+      ]
     }
   ]
 }
