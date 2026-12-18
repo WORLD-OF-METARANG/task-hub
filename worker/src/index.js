@@ -1,3 +1,4 @@
+import { processNextQueuedDiscussionTick } from "./staged-publication-queue.js";
 import { handleProjectWebhookEvent } from "./projects-sync.js";
 import { normalizeRepoSlug, resolveFanoutTargets, computeProgressRatio, buildMirroredSubIssueBody } from "./fanout-utils.js";
 import { handleExternalMediaPublish, handleMediaWebhookEvent, runMediaCronTick } from "./media-discussions.js";
@@ -1411,7 +1412,8 @@ export default {
       }
       if (request.method === "POST" && url.pathname === "/api/media/sync-now") {
         if (!verifyApiKey(request, env)) return jsonResp({ error: "Unauthorized" }, 401);
-        const res = await runMediaCronTick(env, MEDIA_HELPERS);
+        const res = await processNextQueuedDiscussionTick(env, mediaHelpers).catch(() => {});
+      if (new Date().getUTCMinutes() % 30 < 10) await runMediaCronTick(env, MEDIA_HELPERS);
         return jsonResp(res);
       }
       if (request.method === "POST" && url.pathname === "/api/github-webhook") {
@@ -1425,7 +1427,8 @@ export default {
   async scheduled(_event, env) {
     console.log("WORLD-OF-METARANG Governance Cron tick:", new Date().toISOString(), env.GITHUB_ORG);
     try {
-      const res = await runMediaCronTick(env, MEDIA_HELPERS);
+      const res = await processNextQueuedDiscussionTick(env, mediaHelpers).catch(() => {});
+      if (new Date().getUTCMinutes() % 30 < 10) await runMediaCronTick(env, MEDIA_HELPERS);
       console.log("Media Cron completed:", JSON.stringify(res));
       // Daily Self-Healing Sync (03:00-03:29 UTC): reconcile metarang-core.yml & PR templates
       const now = new Date();
