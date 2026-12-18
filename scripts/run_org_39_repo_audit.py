@@ -18,6 +18,48 @@ USES_RE = re.compile(r"^\s*-?\s*uses:\s*([^\s#]+)", re.MULTILINE)
 SHA40_RE = re.compile(r"^[0-9a-f]{40}$")
 SECRET_RE = re.compile(r"(ghp_[A-Za-z0-9]{25,}|github_pat_[A-Za-z0-9_]{25,}|AIza[0-9A-Za-z_-]{32,}|-----BEGIN (?:RSA |EC )?PRIVATE KEY-----)")
 
+CANONICAL_DOMAIN_MAP = {
+    "task-hub": "Task, Algorithms & Code Graph",
+    ".github": "DevSecOps & Git Governance",
+    "ci-actions": "DevSecOps & Git Governance",
+    "repo-topology": "Task, Algorithms & Code Graph",
+    "core-algorithms": "Task, Algorithms & Code Graph",
+    "shared-contracts": "Task, Algorithms & Code Graph",
+    "shared-sdk": "Task, Algorithms & Code Graph",
+    "executive-specs": "Task, Algorithms & Code Graph",
+    "code-graph": "Task, Algorithms & Code Graph",
+    "github-bale-router": "DevSecOps & Git Governance",
+    "metarang-media": "Knowledge Base, AI & Media",
+    "web-nextjs": "UI/UX, Frontend & i18n",
+    "app-reactjs": "UI/UX, Frontend & i18n",
+    "sso-web": "Core Backend, SSO & API Security",
+    "shop-3d-web": "3D Marketplace & Assets",
+    "faqhub-web": "Knowledge Base, AI & Media",
+    "map-web": "Unity 3D World & National GIS Map",
+    "ui-ux": "UI/UX, Frontend & i18n",
+    "core-microservices": "Core Backend, SSO & API Security",
+    "sso-core": "Core Backend, SSO & API Security",
+    "admin-panel": "Core Backend, SSO & API Security",
+    "shop-3d-api": "3D Marketplace & Assets",
+    "faqhub-api": "Knowledge Base, AI & Media",
+    "i18n-engine": "UI/UX, Frontend & i18n",
+    "security-http3-api": "Core Backend, SSO & API Security",
+    "map-api": "Unity 3D World & National GIS Map",
+    "geo-maps": "Unity 3D World & National GIS Map",
+    "world-3d-client": "Unity 3D World & National GIS Map",
+    "world-3d-server": "Unity 3D World & National GIS Map",
+    "assets-3d-models": "3D Marketplace & Assets",
+    "token-psc": "Web3, Blockchain & DeFi",
+    "token-psd": "Web3, Blockchain & DeFi",
+    "contracts-citizen-levels": "Web3, Blockchain & DeFi",
+    "contracts-sovereign-assets": "Web3, Blockchain & DeFi",
+    "defi-uniswap-liquidity": "Web3, Blockchain & DeFi",
+    "blockchain-abi": "Web3, Blockchain & DeFi",
+    "dao-governance": "Web3, Blockchain & DeFi",
+    "ai-mcp-server": "Knowledge Base, AI & Media",
+    "ai-npc-engine": "Knowledge Base, AI & Media"
+}
+
 RUBRIC_WEIGHTS = {
     "ci_workflow_gates": 20,
     "action_sha_pinning": 15,
@@ -39,7 +81,7 @@ def load_registry() -> list[dict]:
         out.append({
             "repo_id": r.get("repo_id") or f"REPO-{idx:03d}",
             "slug": slug,
-            "domain_category": r.get("domain_category") or "Core Platform",
+            "domain_category": r.get("domain_category") or CANONICAL_DOMAIN_MAP.get(slug) or r.get("domain") or "Core Platform",
             "primary_stack": r.get("primary_stack") or "Multi-Stack",
             "governance_mode": r.get("governance_mode") or "Single-Point-Of-Entry (task-hub)",
         })

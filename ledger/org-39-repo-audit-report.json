@@ -1,19 +1,19 @@
 {
   "schema_version": "1.0.0",
   "audit_version": "AUDIT-v2026.12.18-R1",
-  "generated_at": "2026-12-18T16:58:13Z",
+  "generated_at": "2026-12-18T17:11:51Z",
   "orchestrator": "WORLD-OF-METARANG/task-hub",
   "total_repositories": 39,
   "total_checks_executed": 312,
   "organization_avg_stability_pct": 82.3,
   "total_defects_detected": 7,
   "total_enhancements_proposed": 135,
-  "remediation_clusters_count": 1,
+  "remediation_clusters_count": 8,
   "repositories": [
     {
       "repo_id": "REPO-001",
       "repo_slug": "web-nextjs",
-      "domain_category": "Core Platform",
+      "domain_category": "UI/UX, Frontend & i18n",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -45,7 +45,7 @@
     {
       "repo_id": "REPO-002",
       "repo_slug": "app-reactjs",
-      "domain_category": "Core Platform",
+      "domain_category": "UI/UX, Frontend & i18n",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -76,7 +76,7 @@
     {
       "repo_id": "REPO-003",
       "repo_slug": "sso-web",
-      "domain_category": "Core Platform",
+      "domain_category": "Core Backend, SSO & API Security",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -107,7 +107,7 @@
     {
       "repo_id": "REPO-004",
       "repo_slug": "shop-3d-web",
-      "domain_category": "Core Platform",
+      "domain_category": "3D Marketplace & Assets",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -139,7 +139,7 @@
     {
       "repo_id": "REPO-005",
       "repo_slug": "faqhub-web",
-      "domain_category": "Core Platform",
+      "domain_category": "Knowledge Base, AI & Media",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -171,7 +171,7 @@
     {
       "repo_id": "REPO-006",
       "repo_slug": "map-web",
-      "domain_category": "Core Platform",
+      "domain_category": "Unity 3D World & National GIS Map",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -203,7 +203,7 @@
     {
       "repo_id": "REPO-007",
       "repo_slug": "core-microservices",
-      "domain_category": "Core Platform",
+      "domain_category": "Core Backend, SSO & API Security",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -235,7 +235,7 @@
     {
       "repo_id": "REPO-008",
       "repo_slug": "sso-core",
-      "domain_category": "Core Platform",
+      "domain_category": "Core Backend, SSO & API Security",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -265,7 +265,7 @@
     {
       "repo_id": "REPO-009",
       "repo_slug": "admin-panel",
-      "domain_category": "Core Platform",
+      "domain_category": "Core Backend, SSO & API Security",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -296,7 +296,7 @@
     {
       "repo_id": "REPO-010",
       "repo_slug": "shop-3d-api",
-      "domain_category": "Core Platform",
+      "domain_category": "3D Marketplace & Assets",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -326,7 +326,7 @@
     {
       "repo_id": "REPO-011",
       "repo_slug": "faqhub-api",
-      "domain_category": "Core Platform",
+      "domain_category": "Knowledge Base, AI & Media",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -357,7 +357,7 @@
     {
       "repo_id": "REPO-012",
       "repo_slug": "i18n-engine",
-      "domain_category": "Core Platform",
+      "domain_category": "UI/UX, Frontend & i18n",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -387,7 +387,7 @@
     {
       "repo_id": "REPO-013",
       "repo_slug": "map-api",
-      "domain_category": "Core Platform",
+      "domain_category": "Unity 3D World & National GIS Map",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -419,7 +419,7 @@
     {
       "repo_id": "REPO-014",
       "repo_slug": "world-3d-client",
-      "domain_category": "Core Platform",
+      "domain_category": "Unity 3D World & National GIS Map",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -449,7 +449,7 @@
     {
       "repo_id": "REPO-015",
       "repo_slug": "world-3d-server",
-      "domain_category": "Core Platform",
+      "domain_category": "Unity 3D World & National GIS Map",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -481,7 +481,7 @@
     {
       "repo_id": "REPO-016",
       "repo_slug": "assets-3d-models",
-      "domain_category": "Core Platform",
+      "domain_category": "3D Marketplace & Assets",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -510,7 +510,7 @@
     {
       "repo_id": "REPO-017",
       "repo_slug": "geo-maps",
-      "domain_category": "Core Platform",
+      "domain_category": "Unity 3D World & National GIS Map",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -541,7 +541,7 @@
     {
       "repo_id": "REPO-018",
       "repo_slug": "token-psc",
-      "domain_category": "Core Platform",
+      "domain_category": "Web3, Blockchain & DeFi",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -571,7 +571,7 @@
     {
       "repo_id": "REPO-019",
       "repo_slug": "token-psd",
-      "domain_category": "Core Platform",
+      "domain_category": "Web3, Blockchain & DeFi",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -604,7 +604,7 @@
     {
       "repo_id": "REPO-020",
       "repo_slug": "contracts-citizen-levels",
-      "domain_category": "Core Platform",
+      "domain_category": "Web3, Blockchain & DeFi",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -637,7 +637,7 @@
     {
       "repo_id": "REPO-021",
       "repo_slug": "contracts-sovereign-assets",
-      "domain_category": "Core Platform",
+      "domain_category": "Web3, Blockchain & DeFi",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -670,7 +670,7 @@
     {
       "repo_id": "REPO-022",
       "repo_slug": "defi-uniswap-liquidity",
-      "domain_category": "Core Platform",
+      "domain_category": "Web3, Blockchain & DeFi",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -703,7 +703,7 @@
     {
       "repo_id": "REPO-023",
       "repo_slug": "blockchain-abi",
-      "domain_category": "Core Platform",
+      "domain_category": "Web3, Blockchain & DeFi",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -733,7 +733,7 @@
     {
       "repo_id": "REPO-024",
       "repo_slug": "dao-governance",
-      "domain_category": "Core Platform",
+      "domain_category": "Web3, Blockchain & DeFi",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -765,7 +765,7 @@
     {
       "repo_id": "REPO-025",
       "repo_slug": "ai-mcp-server",
-      "domain_category": "Core Platform",
+      "domain_category": "Knowledge Base, AI & Media",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -795,7 +795,7 @@
     {
       "repo_id": "REPO-026",
       "repo_slug": "ai-npc-engine",
-      "domain_category": "Core Platform",
+      "domain_category": "Knowledge Base, AI & Media",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -825,7 +825,7 @@
     {
       "repo_id": "REPO-027",
       "repo_slug": "ui-ux",
-      "domain_category": "Core Platform",
+      "domain_category": "UI/UX, Frontend & i18n",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -855,7 +855,7 @@
     {
       "repo_id": "REPO-028",
       "repo_slug": "security-http3-api",
-      "domain_category": "Core Platform",
+      "domain_category": "Core Backend, SSO & API Security",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -886,7 +886,7 @@
     {
       "repo_id": "REPO-029",
       "repo_slug": ".github",
-      "domain_category": "Core Platform",
+      "domain_category": "DevSecOps & Git Governance",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -916,7 +916,7 @@
     {
       "repo_id": "REPO-030",
       "repo_slug": "ci-actions",
-      "domain_category": "Core Platform",
+      "domain_category": "DevSecOps & Git Governance",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -946,11 +946,11 @@
     {
       "repo_id": "REPO-031",
       "repo_slug": "task-hub",
-      "domain_category": "Core Platform",
+      "domain_category": "Task, Algorithms & Code Graph",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
-      "workflows_count": 5,
+      "workflows_count": 6,
       "unpinned_actions_count": 0,
       "stability_score_pct": 97,
       "scores": {
@@ -974,7 +974,7 @@
     {
       "repo_id": "REPO-032",
       "repo_slug": "repo-topology",
-      "domain_category": "Core Platform",
+      "domain_category": "Task, Algorithms & Code Graph",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -1005,7 +1005,7 @@
     {
       "repo_id": "REPO-033",
       "repo_slug": "core-algorithms",
-      "domain_category": "Core Platform",
+      "domain_category": "Task, Algorithms & Code Graph",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -1034,7 +1034,7 @@
     {
       "repo_id": "REPO-034",
       "repo_slug": "github-bale-router",
-      "domain_category": "Core Platform",
+      "domain_category": "DevSecOps & Git Governance",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -1064,7 +1064,7 @@
     {
       "repo_id": "REPO-035",
       "repo_slug": "metarang-media",
-      "domain_category": "Core Platform",
+      "domain_category": "Knowledge Base, AI & Media",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -1094,7 +1094,7 @@
     {
       "repo_id": "REPO-036",
       "repo_slug": "code-graph",
-      "domain_category": "Core Platform",
+      "domain_category": "Task, Algorithms & Code Graph",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -1124,7 +1124,7 @@
     {
       "repo_id": "REPO-037",
       "repo_slug": "shared-contracts",
-      "domain_category": "Core Platform",
+      "domain_category": "Task, Algorithms & Code Graph",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -1155,7 +1155,7 @@
     {
       "repo_id": "REPO-038",
       "repo_slug": "shared-sdk",
-      "domain_category": "Core Platform",
+      "domain_category": "Task, Algorithms & Code Graph",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -1185,7 +1185,7 @@
     {
       "repo_id": "REPO-039",
       "repo_slug": "executive-specs",
-      "domain_category": "Core Platform",
+      "domain_category": "Task, Algorithms & Code Graph",
       "primary_stack": "Multi-Stack",
       "checked_out": true,
       "connected_peers_count": 0,
@@ -1217,89 +1217,19 @@
     {
       "remediation_uid": "MR-AUDIT-REM-01",
       "audit_version": "AUDIT-v2026.12.18-R1",
-      "domain_category": "Core Platform",
+      "domain_category": "3D Marketplace & Assets",
       "affected_repos": [
-        "web-nextjs",
-        "app-reactjs",
-        "sso-web",
         "shop-3d-web",
-        "faqhub-web",
-        "map-web",
-        "core-microservices",
-        "sso-core",
-        "admin-panel",
         "shop-3d-api",
-        "faqhub-api",
-        "i18n-engine",
-        "map-api",
-        "world-3d-client",
-        "world-3d-server",
-        "assets-3d-models",
-        "geo-maps",
-        "token-psc",
-        "token-psd",
-        "contracts-citizen-levels",
-        "contracts-sovereign-assets",
-        "defi-uniswap-liquidity",
-        "blockchain-abi",
-        "dao-governance",
-        "ai-mcp-server",
-        "ai-npc-engine",
-        "ui-ux",
-        "security-http3-api",
-        ".github",
-        "ci-actions",
-        "task-hub",
-        "repo-topology",
-        "core-algorithms",
-        "github-bale-router",
-        "metarang-media",
-        "code-graph",
-        "shared-contracts",
-        "shared-sdk",
-        "executive-specs"
+        "assets-3d-models"
       ],
-      "defect_repos_count": 7,
-      "total_defects": 7,
-      "total_enhancements": 135,
-      "cluster_avg_score_pct": 82.3,
-      "recommended_tier": "L4-architect",
-      "recommended_base_score": 1900,
+      "defect_repos_count": 0,
+      "total_defects": 0,
+      "total_enhancements": 10,
+      "cluster_avg_score_pct": 84.7,
+      "recommended_tier": "L3-advanced",
+      "recommended_base_score": 950,
       "per_repo_findings": [
-        {
-          "repo_slug": "web-nextjs",
-          "score_pct": 74,
-          "defects": [],
-          "enhancements": [
-            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
-            "Add executable unit/contract test suite wired into ci-actions auto-ci gate",
-            "Wire @world-of-metarang/shared-sdk & canonical 7-locale i18n-engine dictionary sync",
-            "Distribute root GEMINI.md & initialize docs/tasks/ handoff directory",
-            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
-          ]
-        },
-        {
-          "repo_slug": "app-reactjs",
-          "score_pct": 78,
-          "defects": [],
-          "enhancements": [
-            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
-            "Add executable unit/contract test suite wired into ci-actions auto-ci gate",
-            "Distribute root GEMINI.md & initialize docs/tasks/ handoff directory",
-            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
-          ]
-        },
-        {
-          "repo_slug": "sso-web",
-          "score_pct": 83,
-          "defects": [],
-          "enhancements": [
-            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
-            "Wire @world-of-metarang/shared-sdk & canonical 7-locale i18n-engine dictionary sync",
-            "Distribute root GEMINI.md & initialize docs/tasks/ handoff directory",
-            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
-          ]
-        },
         {
           "repo_slug": "shop-3d-web",
           "score_pct": 74,
@@ -1313,24 +1243,50 @@
           ]
         },
         {
-          "repo_slug": "faqhub-web",
-          "score_pct": 74,
+          "repo_slug": "shop-3d-api",
+          "score_pct": 87,
           "defects": [],
           "enhancements": [
             "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
-            "Add executable unit/contract test suite wired into ci-actions auto-ci gate",
-            "Wire @world-of-metarang/shared-sdk & canonical 7-locale i18n-engine dictionary sync",
             "Distribute root GEMINI.md & initialize docs/tasks/ handoff directory",
             "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
           ]
         },
         {
-          "repo_slug": "map-web",
-          "score_pct": 74,
+          "repo_slug": "assets-3d-models",
+          "score_pct": 93,
+          "defects": [],
+          "enhancements": [
+            "Distribute root GEMINI.md & initialize docs/tasks/ handoff directory",
+            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
+          ]
+        }
+      ]
+    },
+    {
+      "remediation_uid": "MR-AUDIT-REM-02",
+      "audit_version": "AUDIT-v2026.12.18-R1",
+      "domain_category": "Core Backend, SSO & API Security",
+      "affected_repos": [
+        "sso-web",
+        "core-microservices",
+        "sso-core",
+        "admin-panel",
+        "security-http3-api"
+      ],
+      "defect_repos_count": 1,
+      "total_defects": 1,
+      "total_enhancements": 18,
+      "cluster_avg_score_pct": 81.8,
+      "recommended_tier": "L3-advanced",
+      "recommended_base_score": 950,
+      "per_repo_findings": [
+        {
+          "repo_slug": "sso-web",
+          "score_pct": 83,
           "defects": [],
           "enhancements": [
             "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
-            "Add executable unit/contract test suite wired into ci-actions auto-ci gate",
             "Wire @world-of-metarang/shared-sdk & canonical 7-locale i18n-engine dictionary sync",
             "Distribute root GEMINI.md & initialize docs/tasks/ handoff directory",
             "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
@@ -1370,11 +1326,92 @@
           ]
         },
         {
-          "repo_slug": "shop-3d-api",
-          "score_pct": 87,
+          "repo_slug": "security-http3-api",
+          "score_pct": 85,
           "defects": [],
           "enhancements": [
             "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
+            "Add standardized .gitignore excluding local secrets, .env, and build caches",
+            "Deploy canonical GEMINI.md blueprint from task-hub/context/repos/ to repo root",
+            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
+          ]
+        }
+      ]
+    },
+    {
+      "remediation_uid": "MR-AUDIT-REM-03",
+      "audit_version": "AUDIT-v2026.12.18-R1",
+      "domain_category": "DevSecOps & Git Governance",
+      "affected_repos": [
+        ".github",
+        "ci-actions",
+        "github-bale-router"
+      ],
+      "defect_repos_count": 0,
+      "total_defects": 0,
+      "total_enhancements": 9,
+      "cluster_avg_score_pct": 87.3,
+      "recommended_tier": "L3-advanced",
+      "recommended_base_score": 950,
+      "per_repo_findings": [
+        {
+          "repo_slug": ".github",
+          "score_pct": 84,
+          "defects": [],
+          "enhancements": [
+            "Add executable unit/contract test suite wired into ci-actions auto-ci gate",
+            "Distribute root GEMINI.md & initialize docs/tasks/ handoff directory",
+            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
+          ]
+        },
+        {
+          "repo_slug": "ci-actions",
+          "score_pct": 89,
+          "defects": [],
+          "enhancements": [
+            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
+            "Deploy canonical GEMINI.md blueprint from task-hub/context/repos/ to repo root",
+            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
+          ]
+        },
+        {
+          "repo_slug": "github-bale-router",
+          "score_pct": 89,
+          "defects": [],
+          "enhancements": [
+            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
+            "Deploy canonical GEMINI.md blueprint from task-hub/context/repos/ to repo root",
+            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
+          ]
+        }
+      ]
+    },
+    {
+      "remediation_uid": "MR-AUDIT-REM-04",
+      "audit_version": "AUDIT-v2026.12.18-R1",
+      "domain_category": "Knowledge Base, AI & Media",
+      "affected_repos": [
+        "faqhub-web",
+        "faqhub-api",
+        "ai-mcp-server",
+        "ai-npc-engine",
+        "metarang-media"
+      ],
+      "defect_repos_count": 0,
+      "total_defects": 0,
+      "total_enhancements": 18,
+      "cluster_avg_score_pct": 84.4,
+      "recommended_tier": "L3-advanced",
+      "recommended_base_score": 950,
+      "per_repo_findings": [
+        {
+          "repo_slug": "faqhub-web",
+          "score_pct": 74,
+          "defects": [],
+          "enhancements": [
+            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
+            "Add executable unit/contract test suite wired into ci-actions auto-ci gate",
+            "Wire @world-of-metarang/shared-sdk & canonical 7-locale i18n-engine dictionary sync",
             "Distribute root GEMINI.md & initialize docs/tasks/ handoff directory",
             "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
           ]
@@ -1391,12 +1428,217 @@
           ]
         },
         {
+          "repo_slug": "ai-mcp-server",
+          "score_pct": 89,
+          "defects": [],
+          "enhancements": [
+            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
+            "Deploy canonical GEMINI.md blueprint from task-hub/context/repos/ to repo root",
+            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
+          ]
+        },
+        {
+          "repo_slug": "ai-npc-engine",
+          "score_pct": 87,
+          "defects": [],
+          "enhancements": [
+            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
+            "Distribute root GEMINI.md & initialize docs/tasks/ handoff directory",
+            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
+          ]
+        },
+        {
+          "repo_slug": "metarang-media",
+          "score_pct": 89,
+          "defects": [],
+          "enhancements": [
+            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
+            "Deploy canonical GEMINI.md blueprint from task-hub/context/repos/ to repo root",
+            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
+          ]
+        }
+      ]
+    },
+    {
+      "remediation_uid": "MR-AUDIT-REM-05",
+      "audit_version": "AUDIT-v2026.12.18-R1",
+      "domain_category": "Task, Algorithms & Code Graph",
+      "affected_repos": [
+        "task-hub",
+        "repo-topology",
+        "core-algorithms",
+        "code-graph",
+        "shared-contracts",
+        "shared-sdk",
+        "executive-specs"
+      ],
+      "defect_repos_count": 1,
+      "total_defects": 1,
+      "total_enhancements": 18,
+      "cluster_avg_score_pct": 89.6,
+      "recommended_tier": "L3-advanced",
+      "recommended_base_score": 950,
+      "per_repo_findings": [
+        {
+          "repo_slug": "task-hub",
+          "score_pct": 97,
+          "defects": [],
+          "enhancements": [
+            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
+          ]
+        },
+        {
+          "repo_slug": "repo-topology",
+          "score_pct": 87,
+          "defects": [
+            "Missing substantive English root README.md (>200 bytes)"
+          ],
+          "enhancements": [
+            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
+            "Deploy canonical GEMINI.md blueprint from task-hub/context/repos/ to repo root"
+          ]
+        },
+        {
+          "repo_slug": "core-algorithms",
+          "score_pct": 93,
+          "defects": [],
+          "enhancements": [
+            "Distribute root GEMINI.md & initialize docs/tasks/ handoff directory",
+            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
+          ]
+        },
+        {
+          "repo_slug": "code-graph",
+          "score_pct": 89,
+          "defects": [],
+          "enhancements": [
+            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
+            "Deploy canonical GEMINI.md blueprint from task-hub/context/repos/ to repo root",
+            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
+          ]
+        },
+        {
+          "repo_slug": "shared-contracts",
+          "score_pct": 85,
+          "defects": [],
+          "enhancements": [
+            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
+            "Add standardized .gitignore excluding local secrets, .env, and build caches",
+            "Deploy canonical GEMINI.md blueprint from task-hub/context/repos/ to repo root",
+            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
+          ]
+        },
+        {
+          "repo_slug": "shared-sdk",
+          "score_pct": 89,
+          "defects": [],
+          "enhancements": [
+            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
+            "Deploy canonical GEMINI.md blueprint from task-hub/context/repos/ to repo root",
+            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
+          ]
+        },
+        {
+          "repo_slug": "executive-specs",
+          "score_pct": 87,
+          "defects": [],
+          "enhancements": [
+            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
+            "Distribute root GEMINI.md & initialize docs/tasks/ handoff directory",
+            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
+          ]
+        }
+      ]
+    },
+    {
+      "remediation_uid": "MR-AUDIT-REM-06",
+      "audit_version": "AUDIT-v2026.12.18-R1",
+      "domain_category": "UI/UX, Frontend & i18n",
+      "affected_repos": [
+        "web-nextjs",
+        "app-reactjs",
+        "i18n-engine",
+        "ui-ux"
+      ],
+      "defect_repos_count": 0,
+      "total_defects": 0,
+      "total_enhancements": 15,
+      "cluster_avg_score_pct": 82.5,
+      "recommended_tier": "L3-advanced",
+      "recommended_base_score": 950,
+      "per_repo_findings": [
+        {
+          "repo_slug": "web-nextjs",
+          "score_pct": 74,
+          "defects": [],
+          "enhancements": [
+            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
+            "Add executable unit/contract test suite wired into ci-actions auto-ci gate",
+            "Wire @world-of-metarang/shared-sdk & canonical 7-locale i18n-engine dictionary sync",
+            "Distribute root GEMINI.md & initialize docs/tasks/ handoff directory",
+            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
+          ]
+        },
+        {
+          "repo_slug": "app-reactjs",
+          "score_pct": 78,
+          "defects": [],
+          "enhancements": [
+            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
+            "Add executable unit/contract test suite wired into ci-actions auto-ci gate",
+            "Distribute root GEMINI.md & initialize docs/tasks/ handoff directory",
+            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
+          ]
+        },
+        {
           "repo_slug": "i18n-engine",
           "score_pct": 89,
           "defects": [],
           "enhancements": [
             "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
             "Deploy canonical GEMINI.md blueprint from task-hub/context/repos/ to repo root",
+            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
+          ]
+        },
+        {
+          "repo_slug": "ui-ux",
+          "score_pct": 89,
+          "defects": [],
+          "enhancements": [
+            "Add standardized .gitignore excluding local secrets, .env, and build caches",
+            "Distribute root GEMINI.md & initialize docs/tasks/ handoff directory",
+            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
+          ]
+        }
+      ]
+    },
+    {
+      "remediation_uid": "MR-AUDIT-REM-07",
+      "audit_version": "AUDIT-v2026.12.18-R1",
+      "domain_category": "Unity 3D World & National GIS Map",
+      "affected_repos": [
+        "map-web",
+        "map-api",
+        "world-3d-client",
+        "world-3d-server",
+        "geo-maps"
+      ],
+      "defect_repos_count": 1,
+      "total_defects": 1,
+      "total_enhancements": 20,
+      "cluster_avg_score_pct": 77.8,
+      "recommended_tier": "L3-advanced",
+      "recommended_base_score": 950,
+      "per_repo_findings": [
+        {
+          "repo_slug": "map-web",
+          "score_pct": 74,
+          "defects": [],
+          "enhancements": [
+            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
+            "Add executable unit/contract test suite wired into ci-actions auto-ci gate",
+            "Wire @world-of-metarang/shared-sdk & canonical 7-locale i18n-engine dictionary sync",
+            "Distribute root GEMINI.md & initialize docs/tasks/ handoff directory",
             "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
           ]
         },
@@ -1435,15 +1677,6 @@
           ]
         },
         {
-          "repo_slug": "assets-3d-models",
-          "score_pct": 93,
-          "defects": [],
-          "enhancements": [
-            "Distribute root GEMINI.md & initialize docs/tasks/ handoff directory",
-            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
-          ]
-        },
-        {
           "repo_slug": "geo-maps",
           "score_pct": 83,
           "defects": [],
@@ -1453,7 +1686,29 @@
             "Distribute root GEMINI.md & initialize docs/tasks/ handoff directory",
             "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "remediation_uid": "MR-AUDIT-REM-08",
+      "audit_version": "AUDIT-v2026.12.18-R1",
+      "domain_category": "Web3, Blockchain & DeFi",
+      "affected_repos": [
+        "token-psc",
+        "token-psd",
+        "contracts-citizen-levels",
+        "contracts-sovereign-assets",
+        "defi-uniswap-liquidity",
+        "blockchain-abi",
+        "dao-governance"
+      ],
+      "defect_repos_count": 4,
+      "total_defects": 4,
+      "total_enhancements": 27,
+      "cluster_avg_score_pct": 74.0,
+      "recommended_tier": "L4-architect",
+      "recommended_base_score": 1900,
+      "per_repo_findings": [
         {
           "repo_slug": "token-psc",
           "score_pct": 87,
@@ -1534,156 +1789,6 @@
             "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
             "Add executable unit/contract test suite wired into ci-actions auto-ci gate",
             "Add standardized .gitignore excluding local secrets, .env, and build caches",
-            "Distribute root GEMINI.md & initialize docs/tasks/ handoff directory",
-            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
-          ]
-        },
-        {
-          "repo_slug": "ai-mcp-server",
-          "score_pct": 89,
-          "defects": [],
-          "enhancements": [
-            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
-            "Deploy canonical GEMINI.md blueprint from task-hub/context/repos/ to repo root",
-            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
-          ]
-        },
-        {
-          "repo_slug": "ai-npc-engine",
-          "score_pct": 87,
-          "defects": [],
-          "enhancements": [
-            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
-            "Distribute root GEMINI.md & initialize docs/tasks/ handoff directory",
-            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
-          ]
-        },
-        {
-          "repo_slug": "ui-ux",
-          "score_pct": 89,
-          "defects": [],
-          "enhancements": [
-            "Add standardized .gitignore excluding local secrets, .env, and build caches",
-            "Distribute root GEMINI.md & initialize docs/tasks/ handoff directory",
-            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
-          ]
-        },
-        {
-          "repo_slug": "security-http3-api",
-          "score_pct": 85,
-          "defects": [],
-          "enhancements": [
-            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
-            "Add standardized .gitignore excluding local secrets, .env, and build caches",
-            "Deploy canonical GEMINI.md blueprint from task-hub/context/repos/ to repo root",
-            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
-          ]
-        },
-        {
-          "repo_slug": ".github",
-          "score_pct": 84,
-          "defects": [],
-          "enhancements": [
-            "Add executable unit/contract test suite wired into ci-actions auto-ci gate",
-            "Distribute root GEMINI.md & initialize docs/tasks/ handoff directory",
-            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
-          ]
-        },
-        {
-          "repo_slug": "ci-actions",
-          "score_pct": 89,
-          "defects": [],
-          "enhancements": [
-            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
-            "Deploy canonical GEMINI.md blueprint from task-hub/context/repos/ to repo root",
-            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
-          ]
-        },
-        {
-          "repo_slug": "task-hub",
-          "score_pct": 97,
-          "defects": [],
-          "enhancements": [
-            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
-          ]
-        },
-        {
-          "repo_slug": "repo-topology",
-          "score_pct": 87,
-          "defects": [
-            "Missing substantive English root README.md (>200 bytes)"
-          ],
-          "enhancements": [
-            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
-            "Deploy canonical GEMINI.md blueprint from task-hub/context/repos/ to repo root"
-          ]
-        },
-        {
-          "repo_slug": "core-algorithms",
-          "score_pct": 93,
-          "defects": [],
-          "enhancements": [
-            "Distribute root GEMINI.md & initialize docs/tasks/ handoff directory",
-            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
-          ]
-        },
-        {
-          "repo_slug": "github-bale-router",
-          "score_pct": 89,
-          "defects": [],
-          "enhancements": [
-            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
-            "Deploy canonical GEMINI.md blueprint from task-hub/context/repos/ to repo root",
-            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
-          ]
-        },
-        {
-          "repo_slug": "metarang-media",
-          "score_pct": 89,
-          "defects": [],
-          "enhancements": [
-            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
-            "Deploy canonical GEMINI.md blueprint from task-hub/context/repos/ to repo root",
-            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
-          ]
-        },
-        {
-          "repo_slug": "code-graph",
-          "score_pct": 89,
-          "defects": [],
-          "enhancements": [
-            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
-            "Deploy canonical GEMINI.md blueprint from task-hub/context/repos/ to repo root",
-            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
-          ]
-        },
-        {
-          "repo_slug": "shared-contracts",
-          "score_pct": 85,
-          "defects": [],
-          "enhancements": [
-            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
-            "Add standardized .gitignore excluding local secrets, .env, and build caches",
-            "Deploy canonical GEMINI.md blueprint from task-hub/context/repos/ to repo root",
-            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
-          ]
-        },
-        {
-          "repo_slug": "shared-sdk",
-          "score_pct": 89,
-          "defects": [],
-          "enhancements": [
-            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
-            "Deploy canonical GEMINI.md blueprint from task-hub/context/repos/ to repo root",
-            "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
-          ]
-        },
-        {
-          "repo_slug": "executive-specs",
-          "score_pct": 87,
-          "defects": [],
-          "enhancements": [
-            "Deploy standardized child-repo Bug-Only .github/ISSUE_TEMPLATE guard",
             "Distribute root GEMINI.md & initialize docs/tasks/ handoff directory",
             "Upgrade README.md to 7-language docs/i18n/README.<locale>.md (1/7) + Schema.org Microdata (EP-README-SYNC-00)"
           ]
