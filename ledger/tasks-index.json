@@ -1084,6 +1084,23 @@
       "issue_number": 74,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/74",
       "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-AUDIT-01-ENGINE",
+      "epic_uid": "EP-ORG-AUDIT-00",
+      "title": "[MR-AUDIT-01-ENGINE] موتور بازرسی خودکار ۳۱۲ شاخص در ۳۹ مخزن، ممیزی قراردادهای میان‌مخزنی، مهر نسخه بازرسی و صدور خودکار ایشوهای رفع خطا و توسعه | رزومه بین الملل متن باز",
+      "target_repo": "WORLD-OF-METARANG/task-hub",
+      "shared_repos": "NONE",
+      "fanout_mode": "SINGLE_REPO",
+      "domain": "devops",
+      "tier": "L4-architect",
+      "base_score": 2000,
+      "depends_on": "MR-INFRA-08-AUDIT",
+      "stage": "active",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_issue_number": 75,
+      "hub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/75"
     }
   ]
 }
