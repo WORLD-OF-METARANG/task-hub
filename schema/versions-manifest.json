@@ -1,11 +1,17 @@
 {
-  "current_version": "v2.1.0",
+  "current_version": "v2.3.0",
   "history": [
     {
       "version": "v2.1.0",
       "archived_at": "2026-12-07T00:00:00Z",
       "archive_path": "schema/templates-archive/v2.1.0-baseline/template-schema.json",
       "notes": "Initial WORLD-OF-METARANG short-slug unified schema with mandatory/optional field levels and parser_key conflict guard."
+    },
+    {
+      "version": "v2.3.0",
+      "archived_at": "2026-12-18T08:23:17Z",
+      "archive_path": "schema/template-schema.json",
+      "notes": "MR-INFRA-09-TEMPLATES: Automated template generalization engine for APPROVED_TO_PUBLISH epics/tasks with strict YAML syntax validation and child-repo Bug-Only lock preservation."
     }
   ]
 }

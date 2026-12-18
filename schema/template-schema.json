@@ -18,7 +18,8 @@
         "domain:ui-ux",
         "target:ui-ux",
         "stage:backlog",
-        "track:open-source"
+        "track:open-source",
+        "hub:tracked"
       ],
       "fields": [
         {
@@ -149,7 +150,8 @@
       "labels": [
         "domain:react",
         "stage:backlog",
-        "track:open-source"
+        "track:open-source",
+        "hub:tracked"
       ],
       "fields": [
         {
@@ -291,7 +293,8 @@
       "labels": [
         "domain:golang",
         "stage:backlog",
-        "track:open-source"
+        "track:open-source",
+        "hub:tracked"
       ],
       "fields": [
         {
@@ -452,7 +455,8 @@
       "labels": [
         "domain:unity",
         "stage:backlog",
-        "track:open-source"
+        "track:open-source",
+        "hub:tracked"
       ],
       "fields": [
         {
@@ -579,7 +583,8 @@
       "labels": [
         "domain:blockchain",
         "stage:backlog",
-        "track:open-source"
+        "track:open-source",
+        "hub:tracked"
       ],
       "fields": [
         {
@@ -713,7 +718,8 @@
       "labels": [
         "epic:cross-repo",
         "stage:backlog",
-        "track:open-source"
+        "track:open-source",
+        "hub:tracked"
       ],
       "fields": [
         {

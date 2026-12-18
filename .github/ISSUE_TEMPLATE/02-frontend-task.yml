@@ -6,6 +6,7 @@ labels:
   - "domain:react"
   - "stage:backlog"
   - "track:open-source"
+  - "hub:tracked"
 body:
   - type: "markdown"
     attributes:
