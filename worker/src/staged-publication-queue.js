@@ -245,7 +245,7 @@ export async function processNextQueuedDiscussionTick(env, helpers) {
   const mutation = `
     mutation($repoId: ID!, $catId: ID!, $title: String!, $body: String!) {
       createDiscussion(input: { repositoryId: $repoId, categoryId: $catId, title: $title, body: $body }) {
-        discussion { id number url }
+        discussion { id number url title body category { slug name } }
       }
     }
   `;
@@ -292,6 +292,45 @@ export async function processNextQueuedDiscussionTick(env, helpers) {
       body: JSON.stringify({ body: card }),
     }).catch(() => {});
   }
+
+  // Direct Bale Router notification (bypasses GitHub App [bot] anti-loop webhook suppression!)
+  try {
+    const baleUrl = env.BALE_ROUTER_URL || "https://metarang-github-bale-router.qzparadisehossein.workers.dev/";
+    const synthPayload = JSON.stringify({
+      action: "created",
+      repository: {
+        name: "metarang-media",
+        full_name: `${env.GITHUB_ORG || "WORLD-OF-METARANG"}/metarang-media`,
+        html_url: `https://github.com/${env.GITHUB_ORG || "WORLD-OF-METARANG"}/metarang-media`,
+        owner: { login: env.GITHUB_ORG || "WORLD-OF-METARANG" }
+      },
+      sender: { login: "hosseinqadiri", type: "User" },
+      discussion: {
+        number: disc.number,
+        title: rendered.title,
+        html_url: disc.url,
+        body: rendered.body,
+        category: disc.category || { slug: nextItem.categorySlug || "tasks", name: nextItem.categorySlug || "Tasks" }
+      }
+    });
+    const headersBale = {
+      "Content-Type": "application/json",
+      "X-GitHub-Event": "discussion",
+      "X-GitHub-Delivery": `cron-10m-disc-${disc.number}-${Date.now()}`
+    };
+    if (env.GITHUB_WEBHOOK_SECRET) {
+      const enc = new TextEncoder();
+      const key = await crypto.subtle.importKey("raw", enc.encode(env.GITHUB_WEBHOOK_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+      const sigBuf = await crypto.subtle.sign("HMAC", key, enc.encode(synthPayload));
+      const sigHex = Array.from(new Uint8Array(sigBuf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      headersBale["X-Hub-Signature-256"] = `sha256=${sigHex}`;
+    }
+    if (env.BALE_ROUTER && typeof env.BALE_ROUTER.fetch === "function") {
+      await env.BALE_ROUTER.fetch(new Request("https://bale-router.internal/", { method: "POST", headers: headersBale, body: synthPayload }));
+    } else {
+      await fetch(baleUrl, { method: "POST", headers: headersBale, body: synthPayload });
+    }
+  } catch {}
 
   return { ok: true, published: nextItem.canonicalId, words: rendered.totalProseWords, discussion: disc };
 }
