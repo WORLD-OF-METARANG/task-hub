@@ -1,24 +1,21 @@
-# GEMINI.md — Canonical AI Engineering Context (`WORLD-OF-METARANG/metarang-media`)
+# GEMINI.md — Canonical AI Agent & Gemini CLI Context (`WORLD-OF-METARANG/metarang-media`)
 
-## 1. Repository Identity & Technology Stack
+## 1. Repository Role, Stack & Cross-Repo Topology
 - **Repository:** `WORLD-OF-METARANG/metarang-media`
-- **Scientific & Architectural Domain:** Enterprise Platform
+- **Architectural Domain:** Enterprise Platform
 - **Primary Technology Stack:** Multi-Language
-- **Governance Intake Policy:** single-point-of-entry (`WORLD-OF-METARANG/task-hub`)
+- **Governance Intake Mode:** single-point-of-entry (`WORLD-OF-METARANG/task-hub`)
+- **Connected Topology Dependencies:** Core root contract/infrastructure node
 
-## 2. Mandatory Issue-First & Pull Request Governance
-- **Zero Direct Main Commits:** Every feature, refactor, or infrastructure update requires an approved `Task-UID` in `WORLD-OF-METARANG/task-hub` before opening a branch.
-- **DCO & Attribution:** Sign off commits with `git commit -s` and include `Task-UID`, `Citizen-ID`, and `Closes WORLD-OF-METARANG/...#<issue>` in the PR body.
-- **4 Mandatory Hard Gates (`ci-actions@v2`):**
-  1. `governance`: Conventional Commit title, DCO sign-off, Citizen-ID, and linked Hub metadata.
-  2. `auto-ci`: Lint, typecheck, unit/integration test suite, and UTF-8 JSON/GeoJSON integrity.
-  3. `security-gate`: Zero-Override Gitleaks, Semgrep SAST, Trivy, stack scanners, and immutable 40-char Action SHAs.
-  4. `ai-spec-gate`: Gemini Spec Hard Gate verifying deliverables against the issue Acceptance Criteria.
+## 2. Issue-First Workflow & 4 Zero-Override Hard Gates (`ci-actions@v2`)
+- **No Direct Main Commits:** Every change requires an approved `Task-UID` in `WORLD-OF-METARANG/task-hub`.
+- **DCO & Specialist Attribution:** Commit with `git commit -s` and declare `Task-UID`, `Citizen-ID`, and `Closes WORLD-OF-METARANG/...#<issue>` in the Pull Request body.
+- **Mandatory Hard Gates:** `governance` (DCO + Conventional Commit + Citizen-ID), `auto-ci` (lint, typecheck, unit tests, JSON/GeoJSON checks), `security-gate` (Gitleaks, Semgrep SAST, Trivy, 40-char Action SHAs), and `ai-spec-gate` (`gemini-spec-hard-gate`).
 
-## 3. Handoff Documentation & 7-Language Standards
-- Document every completed task under `docs/tasks/<TASK-UID>/README.md` (Bilingual English + Persian summary, I/O contracts, and verification commands).
-- Align localization keys and RTL/LTR directionality (`fa, ar` RTL; `en, ru, zh, tr, ja` LTR) with `WORLD-OF-METARANG/i18n-engine` and `WORLD-OF-METARANG/shared-contracts`.
+## 3. Task Handoff (`docs/tasks/<TASK-UID>/README.md`) & 7-Language Parity
+- Document every task deliverable in `docs/tasks/<TASK-UID>/README.md` with bilingual (English + Persian) technical architecture, exported schemas/APIs/ABIs, and local verification commands.
+- Maintain 7-locale parity (`en, fa, ar, ru, zh, tr, ja`; RTL baseline for `fa, ar`) aligned with `WORLD-OF-METARANG/i18n-engine` and `WORLD-OF-METARANG/shared-contracts`.
 
-## 4. Gemini CLI & Edge MCP Federation (`/mcp/dev`)
-- Connect Gemini CLI using resource `metarang://cli/gemini-config` on `WORLD-OF-METARANG/ai-mcp-server`.
-- Run `dev_analyze_task_spec`, `dev_inspect_shared_contract`, and `dev_get_blast_radius` (`CodeGraphRPC`) prior to cross-repository modifications.
+## 4. Autonomous Gemini CLI & Edge MCP Integration (`/mcp/dev`)
+- Configure `.gemini/settings.json` using MCP resource `metarang://cli/gemini-config` on `WORLD-OF-METARANG/ai-mcp-server`.
+- Invoke `dev_analyze_task_spec`, `dev_inspect_shared_contract`, and `dev_get_repo_topology_impact` (`CodeGraphRPC`) before modifying cross-repository interfaces.
