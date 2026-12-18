@@ -28,6 +28,7 @@
 | `MR-NEXT-QA-03-PPR` | `EP-NEXT-QA-00` | `web-nextjs` | `L4-architect` | **1250** | `v2.3.0` | `blocked` |
 | `MR-NEXT-QA-04-API` | `EP-NEXT-QA-00` | `web-nextjs` | `L4-architect` | **1250** | `v2.3.0` | `blocked` |
 | `MR-NEXT-QA-05-SEC` | `EP-NEXT-QA-00` | `web-nextjs` | `L4-architect` | **1250** | `v2.3.0` | `blocked` |
+| `MR-AUDIT-REM-01` | `EP-ORG-AUDIT-00` | `web-nextjs` | `L4-architect` | **1900** | `v2.3.0` | `blocked` |
 
 ## برترین مجریان تأییدشده این شاخه
 
