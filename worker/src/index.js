@@ -1425,3 +1425,93 @@ export default {
     }
   },
 };
+
+
+async function handleAutoApproveGreenPr(request, env) {
+  const auth = request.headers.get("Authorization") || "";
+  if (!env.WORKER_API_KEY || auth !== `Bearer ${env.WORKER_API_KEY}`) {
+    return jsonResp({ ok: false, error: "UNAUTHORIZED" }, 401);
+  }
+  const body = await request.json();
+  const repo = String(body.repo || "").trim().split("/").pop();
+  const prNumber = Number(body.pr_number || 0);
+  if (!repo || !prNumber) {
+    return jsonResp({ ok: false, error: "MISSING_REPO_OR_PR" }, 400);
+  }
+
+  const prRes = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/pulls/${prNumber}`);
+  if (!prRes.ok) {
+    return jsonResp({ ok: false, error: "PR_NOT_FOUND", status: prRes.status }, 404);
+  }
+  const pr = await prRes.json();
+  if (pr.state !== "open") {
+    return jsonResp({ ok: false, error: "PR_NOT_OPEN", state: pr.state }, 409);
+  }
+
+  const headSha = pr.head.sha;
+  const checksRes = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/commits/${headSha}/check-runs?per_page=100`);
+  if (!checksRes.ok) {
+    return jsonResp({ ok: false, error: "CHECKS_FETCH_FAILED" }, 502);
+  }
+  const checksData = await checksRes.json();
+  const runs = Array.isArray(checksData.check_runs) ? checksData.check_runs : [];
+
+  const requiredMatchers = [
+    { key: "governance", match: (n) => n.includes("Validate Conventional Title") || n.endsWith("/ governance") || n === "governance" },
+    { key: "auto-ci", match: (n) => n.includes("ci-summary-gate") },
+    { key: "security-gate", match: (n) => n.includes("security-summary-gate") },
+    { key: "ai-spec-gate", match: (n) => n.includes("gemini-spec-hard-gate") },
+  ];
+
+  const verified = [];
+  const missingOrFailed = [];
+  for (const req of requiredMatchers) {
+    const found = runs.find((r) => req.match(String(r.name || "")));
+    if (!found || found.status !== "completed" || found.conclusion !== "success") {
+      missingOrFailed.push({ gate: req.key, status: found?.status || "missing", conclusion: found?.conclusion || null });
+    } else {
+      verified.push({ gate: req.key, name: found.name, id: found.id, url: found.html_url });
+    }
+  }
+
+  // Also ensure zero other check_runs on this SHA have failed
+  const anyFailure = runs.filter((r) => r.status === "completed" && ["failure", "timed_out", "action_required", "cancelled"].includes(r.conclusion));
+  if (missingOrFailed.length > 0 || anyFailure.length > 0) {
+    return jsonResp({
+      ok: false,
+      error: "GATES_NOT_ALL_GREEN",
+      missing_or_failed: missingOrFailed,
+      other_failures: anyFailure.map((f) => ({ name: f.name, conclusion: f.conclusion })),
+    }, 412);
+  }
+
+  const auditRows = verified.map((v) => `| \`${v.gate}\` | ✅ \`success\` | [Check Run #${v.id}](${v.url}) |`).join("\n");
+  const reviewBody = [
+    "### 🛡️ تاییدیه خودکار ممیزی حاکمیتی (`WORLD-OF-METARANG Governance App`)",
+    "",
+    `تمامی ۴ دروازه اجباری کنترل کیفیت، تست، امنیت (Zero-Override) و انطباق مشخصات هوش مصنوعی روی کامیت \`${headSha.slice(0, 8)}\` با موفقیت کامل پاس شدند:`,
+    "",
+    "| دروازه حاکمیتی (Hard Gate) | وضعیت | لینک لاگ ممیزی |",
+    "| :--- | :---: | :--- |",
+    auditRows,
+    "",
+    "_Approved automatically by WORLD-OF-METARANG Governance App per Organization Branch Protection Standard (Option A — Zero `--admin` Bypass)._",
+  ].join("\n");
+
+  const revRes = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/pulls/${prNumber}/reviews`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      commit_id: headSha,
+      event: "APPROVE",
+      body: reviewBody,
+    }),
+  });
+
+  if (!revRes.ok) {
+    const errTxt = await revRes.text();
+    return jsonResp({ ok: false, error: "REVIEW_POST_FAILED", status: revRes.status, details: errTxt }, 502);
+  }
+  const revJson = await revRes.json();
+  return jsonResp({ ok: true, review_id: revJson.id, head_sha: headSha, verified_gates: verified });
+}
