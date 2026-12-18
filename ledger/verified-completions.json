@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-18T07:47:32.391Z",
+  "updated_at": "2026-12-18T08:49:01.776Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -376,6 +376,21 @@
       "reliability_100": 98.8,
       "review_rounds": 0,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-INFRA-07-CONTRACTS__shared-sdk.md"
+    },
+    {
+      "task_uid": "MR-INFRA-09-TEMPLATES",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/62",
+      "merged_at": "2026-12-18T08:48:57Z",
+      "base_score": 1400,
+      "q_exec": 1.24,
+      "final_score": 1736,
+      "reliability_100": 97.5,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-INFRA-09-TEMPLATES.md"
     }
   ]
 }
