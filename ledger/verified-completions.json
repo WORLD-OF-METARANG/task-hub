@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-18T15:13:07.059Z",
+  "updated_at": "2026-12-18T15:15:21.547Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -569,6 +569,21 @@
       "q_exec": 1.24,
       "final_score": 2418,
       "reliability_100": 98.8,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-INFRA-12-DEEP-DISC.md"
+    },
+    {
+      "task_uid": "MR-INFRA-12-DEEP-DISC",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/69",
+      "merged_at": "2026-12-18T15:15:15Z",
+      "base_score": 1950,
+      "q_exec": 1.24,
+      "final_score": 2418,
+      "reliability_100": 97.5,
       "review_rounds": 0,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-INFRA-12-DEEP-DISC.md"
     }
