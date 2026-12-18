@@ -159,6 +159,7 @@ export function renderBilingualDiscussionPayload(item) {
 
   const body = [
     `<!-- METARANG-CANONICAL-DISC-ID: ${item.canonicalId} -->`,
+    `<!-- METARANG-SHEET-ROW: ${item.sheetRow || ""} -->`,
     `# 🌐 ${item.titleEn}`,
     `## 🇮🇷 ${item.titleFa}`,
     "",
