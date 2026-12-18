@@ -1,0 +1,18 @@
+{
+  "contextFileName": [
+    "GEMINI.md",
+    "AGENTS.md"
+  ],
+  "mcpServers": {
+    "metarang-dev": {
+      "httpUrl": "https://mcp.metarang.com/mcp/dev",
+      "headers": {
+        "Authorization": "Bearer ${MCP_DEV_TOKEN}",
+        "X-MetaRang-Citizen-ID": "${CITIZEN_ID}"
+      }
+    },
+    "metarang-public": {
+      "httpUrl": "https://mcp.metarang.com/mcp"
+    }
+  }
+}
