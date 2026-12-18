@@ -22,7 +22,7 @@
 | `EP-01-ESCROW` | `EP-01` | `contracts-sovereign-assets` | `L4-architect` | **1900** | `v2.1.0` | `blocked` |
 | `MR-ALN-04-DAO` | `EP-ALN-00` | `dao-governance` | `L4-architect` | **1900** | `v2.3.0` | `blocked` |
 | `MR-ALN-05-DEFI` | `EP-ALN-00` | `defi-uniswap-liquidity` | `L4-architect` | **2050** | `v2.3.0` | `blocked` |
-| `MR-INFRA-07-CONTRACTS` | `EP-INFRA-00` | `blockchain-abi` | `L3-advanced` | **700** | `v2.3.0` | `blocked` |
+| `MR-INFRA-07-CONTRACTS` | `EP-INFRA-00` | `blockchain-abi` | `L4-architect` | **1900** | `v2.3.0` | `blocked` |
 
 ## برترین مجریان تأییدشده این شاخه
 
