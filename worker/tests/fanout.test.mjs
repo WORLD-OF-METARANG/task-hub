@@ -131,3 +131,54 @@ stageQueueTest("handleExternalMediaPublish blocks Sheet-to-Discussion publishing
   const data = await res.json();
   stageAssert.equal(data.error, "SHEET_TO_DISCUSSION_PUBLISH_LOCKED");
 });
+
+import { processNextQueuedDiscussionTick } from "../src/staged-publication-queue.js";
+
+stageQueueTest("processNextQueuedDiscussionTick publishes next QUEUED item with >350w/lang & posts backlink via ghFetch", async () => {
+  const words400En = Array.from({ length: 390 }, (_, i) => `architecture_module_${i}`).join(" ");
+  const words400Fa = Array.from({ length: 390 }, (_, i) => `معماری_میکروسرویس_${i}`).join(" ");
+  const mockQueue = {
+    items: [
+      {
+        canonicalId: "DELIVERY:MR-INFRA-12-DEEP-DISC",
+        categorySlug: "task-deliveries",
+        eventKind: "TASK_DELIVERY",
+        badgePrefix: "TASK DELIVERY",
+        uid: "MR-INFRA-12-DEEP-DISC",
+        targetRepo: "metarang-media",
+        titleEn: "Uncapped Long-Form Discussion Engine",
+        titleFa: "موتور دیسکاشن عمیق مستندمحور",
+        summaryEn: words400En,
+        summaryFa: words400Fa,
+        status: "QUEUED",
+        sheetRow: 28,
+        specialistGithub: "hosseinqadiri",
+        citizenId: "HM-2000001",
+        baseScore: 1950,
+        qExec: 1.24,
+        finalXp: 2418,
+        hubIssueNumber: 68,
+      }
+    ]
+  };
+  let savedQueue = null;
+  let commentedPaths = [];
+  const helpers = {
+    getRepoFile: async (_env, repo) => {
+      if (repo === "metarang-media") {
+        return { sha: "s1", text: JSON.stringify({ repository_id: "R_1", categories: { "task-deliveries": "DIC_1" } }) };
+      }
+      return { sha: "qsha1", text: JSON.stringify(mockQueue) };
+    },
+    ghGraphQL: async () => ({
+      createDiscussion: { discussion: { id: "D_32", number: 32, url: "https://github.com/WORLD-OF-METARANG/metarang-media/discussions/32" } }
+    }),
+    putRepoFile: async (_env, _repo, _path, content) => { savedQueue = JSON.parse(content); },
+    ghFetch: async (_env, apiPath) => { commentedPaths.push(apiPath); return { ok: true }; },
+  };
+  const out = await processNextQueuedDiscussionTick({ GITHUB_ORG: "WORLD-OF-METARANG", HUB_REPO: "task-hub" }, helpers);
+  stageAssert.equal(out.ok, true);
+  stageAssert.equal(out.discussion.number, 32);
+  stageAssert.equal(savedQueue.items[0].status, "PUBLISHED");
+  stageAssert.equal(commentedPaths.length, 1);
+});
