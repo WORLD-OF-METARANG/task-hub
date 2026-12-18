@@ -1196,8 +1196,18 @@ async function handleGithubWebhook(request, env) {
 
     for (const taskUid of taskUids) {
       const matched = (tasksIdx.tasks || []).find((t) => (t.task_uid || "").toUpperCase() === taskUid);
-      const baseScore = matched ? Number(matched.base_score) : 250;
+      const taskBaseScore = matched ? Number(matched.base_score) : 250;
       const scienceBranch = matched ? matched.science_branch : "frontend-engineering";
+
+      // Effort-Preserving Multi-Repo Equity Formula:
+      // Count distinct repositories participating in SPLIT_PER_REPO tasks so specialists get fair per-repo compensation without uncapped N*100% inflation
+      const mirroredRepos = Array.isArray(matched?.mirrored_issues)
+        ? [...new Set(matched.mirrored_issues.map((u) => (String(u).match(/github\.com\/[^/]+\/([^/]+)\/issues/i) || [])[1]).filter(Boolean))]
+        : [];
+      const repoCount = (matched?.fanout_mode === "SPLIT_PER_REPO" && mirroredRepos.length > 1) ? mirroredRepos.length : 1;
+      const multiRepoGamma = repoCount > 1 ? Math.min(2.0, 1.0 + 0.25 * (repoCount - 1)) : 1.0;
+      const baseScore = Math.round(((taskBaseScore * multiRepoGamma) / repoCount) * 10) / 10;
+      const evalFileSlug = repoCount > 1 ? `${taskUid}__${repoName}` : taskUid;
 
       let kpiSla = 95;
       if (matched?.sla_due && !Number.isNaN(Date.parse(matched.sla_due))) {
@@ -1211,7 +1221,7 @@ async function handleGithubWebhook(request, env) {
         kpiSecurity * 0.25 + kpiTestsQuality * 0.25 + kpiReview * 0.20 + kpiSla * 0.15 + kpiDocs * 0.15;
       const qExec = Math.round((0.70 + (weighted100 / 100) * 0.55) * 100) / 100;
       const finalScore = Math.round(baseScore * qExec * 10) / 10;
-      const evalPath = `contributors/evaluations/${citizenId}/${taskUid}.md`;
+      const evalPath = `contributors/evaluations/${citizenId}/${evalFileSlug}.md`;
 
       const evalDoc = [
         `# کارنامه ارزیابی تخصصی — ${citizenId} | ${taskUid}`,
@@ -1264,7 +1274,7 @@ async function handleGithubWebhook(request, env) {
       compData.completions = compData.completions || [];
 
       newlyAdded = recordedItems.filter(
-        (item) => !compData.completions.some((c) => c.pr_url === pr.html_url && c.task_uid === item.task_uid)
+        (item) => !compData.completions.some((c) => (c.pr_url === pr.html_url && c.task_uid === item.task_uid) || (c.task_uid === item.task_uid && c.target_repo === item.target_repo && repoName === item.target_repo && item.evaluation_path.includes('__')))
       );
       if (!newlyAdded.length) {
         return jsonResp({ status: "duplicate_ignored", task_uids: taskUids, pr_url: pr.html_url });
