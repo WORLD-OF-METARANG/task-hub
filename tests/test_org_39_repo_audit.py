@@ -40,3 +40,14 @@ class TestOrg39RepoAudit(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_eight_architectural_domain_clusters_and_worker_endpoint(self):
+        rep = aud.validate_committed_report()
+        self.assertEqual(rep["remediation_clusters_count"], 8)
+        w_src = (ROOT / "worker" / "src" / "index.js").read_text(encoding="utf-8")
+        self.assertIn('/api/audit/latest', w_src)
+        gs_src = (ROOT / "scripts" / "google-sheets-oneway-discussions-sync.gs").read_text(encoding="utf-8")
+        self.assertIn("youtube_status_url", gs_src)
+        self.assertIn("metaverse_university_url", gs_src)
+        self.assertIn("syncRepoReadmesMasterFromAudit", gs_src)
+

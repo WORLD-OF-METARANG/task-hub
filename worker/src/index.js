@@ -1412,7 +1412,7 @@ export default {
       }
       if (request.method === "POST" && url.pathname === "/api/media/sync-now") {
         if (!verifyApiKey(request, env)) return jsonResp({ error: "Unauthorized" }, 401);
-        const res = await processNextQueuedDiscussionTick(env, mediaHelpers).catch(() => {});
+        const res = await processNextQueuedDiscussionTick(env, MEDIA_HELPERS).catch(() => {});
       if (new Date().getUTCMinutes() % 30 < 10) await runMediaCronTick(env, MEDIA_HELPERS);
         return jsonResp(res);
       }
@@ -1427,7 +1427,7 @@ export default {
   async scheduled(_event, env) {
     console.log("WORLD-OF-METARANG Governance Cron tick:", new Date().toISOString(), env.GITHUB_ORG);
     try {
-      const res = await processNextQueuedDiscussionTick(env, mediaHelpers).catch(() => {});
+      const res = await processNextQueuedDiscussionTick(env, MEDIA_HELPERS).catch(() => {});
       if (new Date().getUTCMinutes() % 30 < 10) await runMediaCronTick(env, MEDIA_HELPERS);
       console.log("Media Cron completed:", JSON.stringify(res));
       // Daily Self-Healing Sync (03:00-03:29 UTC): reconcile metarang-core.yml & PR templates
