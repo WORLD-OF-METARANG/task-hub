@@ -32,6 +32,7 @@
 | `MR-CAL-02-HUB-SYNC` | `EP-CAL-00` | `core-microservices` | `L3-advanced` | **900** | `v2.3.0` | `blocked` |
 | `MR-ENTRY-02-CORE` | `EP-ENTRY-00` | `core-microservices` | `L4-architect` | **1900** | `v2.3.0` | `blocked` |
 | `MR-ENTRY-05-MON` | `EP-ENTRY-00` | `core-microservices` | `L3-advanced` | **900** | `v2.3.0` | `blocked` |
+| `MR-AUDIT-02-REPO-BOOTSTRAP` | `EP-ORG-AUDIT-00` | `audit-engine` | `L4-architect` | **2050** | `v2.3.0` | `blocked` |
 
 ## برترین مجریان تأییدشده این شاخه
 
