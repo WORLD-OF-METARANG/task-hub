@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-19T12:00:34.672Z",
+  "updated_at": "2026-12-19T12:10:35.198Z",
   "total_events": 111,
   "items": [
     {
@@ -2511,9 +2511,9 @@
     },
     {
       "canonicalId": "DELIVERY:MR-INFRA-15-BALE-22COL",
-      "discussionNumber": null,
+      "discussionNumber": 104,
       "sheetRow": 96,
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "titleEn": "[TASK DELIVERY] MR-INFRA-15-BALE-22COL: 22-Column Central Google Sheet Media Briefs Adding YouTube (Col T) & Metaverse University (Col U)",
       "titleFa": "[تحویل تسک] ارتقای پیام ربات رسانه بله به ساختار ۲۲ ستونی شیت مرکزی (افزودن ستون T یوتیوب و ستون U دانشگاه متاورس)",
       "categorySlug": "task-deliveries",
@@ -2531,7 +2531,9 @@
       "proseWordsEn": 719,
       "proseWordsFa": 813,
       "totalProseWords": 1532,
-      "estimatedReadMinutes": 8
+      "estimatedReadMinutes": 8,
+      "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/104",
+      "publishedAt": "2026-12-19T12:10:35.198Z"
     },
     {
       "canonicalId": "DELIVERY:MR-INFRA-16-CRON-VERIFY",
