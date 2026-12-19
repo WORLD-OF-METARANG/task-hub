@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-19T14:00:33.950Z",
+  "updated_at": "2026-12-19T14:10:34.015Z",
   "total_events": 112,
   "items": [
     {
@@ -2797,9 +2797,9 @@
     },
     {
       "canonicalId": "TASK:MR-AUDIT-REM-04",
-      "discussionNumber": null,
+      "discussionNumber": 119,
       "sheetRow": 107,
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "titleEn": "[OPEN TASK] MR-AUDIT-REM-04: Knowledge Base, AI & Media Cluster — Dependabot Security Remediation & 7-Language Documentation Parity",
       "titleFa": "[MR-AUDIT-REM-04] رفع هشدارهای امنیتی وابستگی‌ها و ارتقای استاندارد شاخه «پایگاه دانش، هوش مصنوعی و رسانه» (۵ مخزن)",
       "categorySlug": "tasks",
@@ -2817,7 +2817,9 @@
       "proseWordsEn": 609,
       "proseWordsFa": 730,
       "totalProseWords": 1339,
-      "estimatedReadMinutes": 7
+      "estimatedReadMinutes": 7,
+      "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/119",
+      "publishedAt": "2026-12-19T14:10:34.015Z"
     },
     {
       "canonicalId": "TASK:MR-AUDIT-REM-05",
