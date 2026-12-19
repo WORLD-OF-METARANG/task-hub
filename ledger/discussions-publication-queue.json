@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-19T13:20:33.995Z",
+  "updated_at": "2026-12-19T13:30:34.787Z",
   "total_events": 112,
   "items": [
     {
@@ -2693,9 +2693,9 @@
     },
     {
       "canonicalId": "TASK:EP-ORG-AUDIT-00",
-      "discussionNumber": null,
+      "discussionNumber": 115,
       "sheetRow": 103,
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "titleEn": "[OPEN EPIC] EP-ORG-AUDIT-00: Continuous 40-Repository Two-Plane Governance Audit, 7-Language README Loop & Automated Defect Escalation",
       "titleFa": "[EP-ORG-AUDIT-00] اپیک بازرسی خودکار و مستمر ۴۰ مخزن، تحلیل ارتباطات میان‌مخزنی و حلقه چرخه‌ای به‌روزرسانی مستندات ۷ زبانه",
       "categorySlug": "tasks",
@@ -2713,7 +2713,9 @@
       "proseWordsEn": 570,
       "proseWordsFa": 692,
       "totalProseWords": 1262,
-      "estimatedReadMinutes": 7
+      "estimatedReadMinutes": 7,
+      "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/115",
+      "publishedAt": "2026-12-19T13:30:34.787Z"
     },
     {
       "canonicalId": "TASK:MR-AUDIT-REM-01",
