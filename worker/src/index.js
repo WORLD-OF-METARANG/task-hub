@@ -1398,6 +1398,45 @@ export default {
   async fetch(request, env) {
     try {
       const url = new URL(request.url);
+      if (request.method === "GET" && url.pathname === "/api/audit/latest") {
+        try {
+          const af = await getRepoFile(env, env.HUB_REPO || "task-hub", "ledger/audit-summary-latest.json", env.HUB_BRANCH || "main");
+          return new Response(af.text, { status: 200, headers: { "Content-Type": "application/json; charset=utf-8" } });
+        } catch (e) {
+          return jsonResp({ ok: false, error: "AUDIT_SUMMARY_UNAVAILABLE", detail: String(e) }, 404);
+        }
+      }
+      if (request.method === "POST" && url.pathname === "/api/audit/notify-infra") {
+        if (!verifyApiKey(request, env)) return jsonResp({ ok: false, error: "UNAUTHORIZED_AUDIT_ENGINE" }, 401);
+        const body = await request.json();
+        const msg = String(body.text || "").trim();
+        if (!msg) return jsonResp({ ok: false, error: "EMPTY_ALERT_TEXT" }, 400);
+        if (env.BALE_ROUTER) {
+          await env.BALE_ROUTER.notifyInfraAudit(msg, { audit_version: body.audit_version || "ALERT" });
+        }
+        return jsonResp({ ok: true, chat_id: "6129972728" });
+      }
+      if (request.method === "POST" && url.pathname === "/api/audit/ingest") {
+        if (!verifyApiKey(request, env)) return jsonResp({ ok: false, error: "UNAUTHORIZED_AUDIT_ENGINE" }, 401);
+        const summary = await request.json();
+        if (summary.producer_repo !== "WORLD-OF-METARANG/audit-engine" || !summary.audit_version) {
+          return jsonResp({ ok: false, error: "INVALID_AUDIT_SUMMARY_PAYLOAD" }, 400);
+        }
+        const cur = await getRepoFile(env, env.HUB_REPO || "task-hub", "ledger/audit-summary-latest.json", env.HUB_BRANCH || "main").catch(() => ({ sha: undefined }));
+        await putRepoFile(
+          env,
+          env.HUB_REPO || "task-hub",
+          "ledger/audit-summary-latest.json",
+          JSON.stringify(summary, null, 2) + "\n",
+          `chore(audit-ingest): record signed ${summary.audit_version}`,
+          env.HUB_BRANCH || "main",
+          cur.sha
+        );
+        if (env.BALE_ROUTER && summary.bale_report_text) {
+          await env.BALE_ROUTER.notifyInfraAudit(summary.bale_report_text, { audit_version: summary.audit_version }).catch(() => {});
+        }
+        return jsonResp({ ok: true, ingested_version: summary.audit_version, notified_group: "6129972728" });
+      }
       if (request.method === "GET" && url.pathname === "/health") {
         return jsonResp({
           ok: true,

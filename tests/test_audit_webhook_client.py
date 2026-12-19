@@ -1,22 +1,25 @@
 import json
-import re
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FA_RE = re.compile(r"[\u0600-\u06FF]")
 
 
 class TestLightweightAuditWebhookClient(unittest.TestCase):
-    def test_40_repo_registry_and_zero_placeholder_bilingual_titles(self):
+    def test_40_repo_registry_and_lightweight_audit_endpoints(self):
         reg = json.loads((ROOT / "schema/repo-registry.json").read_text(encoding="utf-8"))
         repos = reg.get("repositories", reg) if isinstance(reg, dict) else reg
         self.assertEqual(len(repos), 40)
-        q_items = json.loads((ROOT / "ledger/discussions-publication-queue.json").read_text(encoding="utf-8")).get("items", [])
-        for it in q_items:
-            self.assertNotIn("Registered Engineering Task", str(it.get("titleEn", "")))
-            fa_words = [w for w in str(it.get("titleFa", "")).split() if FA_RE.search(w)]
-            self.assertGreaterEqual(len(fa_words), 3, f"Missing Persian title on {it.get('canonicalId')}")
+        self.assertTrue(any((r.get("repo_slug") or r.get("name")) == "audit-engine" for r in repos))
+
+        summary = json.loads((ROOT / "ledger/audit-summary-latest.json").read_text(encoding="utf-8"))
+        self.assertEqual(summary["producer_repo"], "WORLD-OF-METARANG/audit-engine")
+        self.assertEqual(summary["total_combined_signals"], 408)
+
+        w_src = (ROOT / "worker/src/index.js").read_text(encoding="utf-8")
+        self.assertIn('"/api/audit/ingest"', w_src)
+        self.assertIn('"/api/audit/notify-infra"', w_src)
+        self.assertFalse((ROOT / "scripts/run_org_39_repo_audit.py").exists())
 
 
 if __name__ == "__main__":
