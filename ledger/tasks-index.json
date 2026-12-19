@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-19T10:05:00.820Z",
+  "updated_at": "2026-12-19T10:07:25.467Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -1295,7 +1295,7 @@
       "target_repo": "task-hub",
       "science_branch": "governance-task-ledger",
       "tier": "L3-advanced",
-      "base_score": 950,
+      "base_score": 700,
       "template_version": "v2.3.0",
       "stage": "blocked",
       "sla_due": "",
