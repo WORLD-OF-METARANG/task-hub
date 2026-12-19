@@ -4,7 +4,7 @@
   "legacy_organization": "iranpsc",
   "domain": "metarang.com",
   "updated_at": "2026-12-15",
-  "total_repositories": 39,
+  "total_repositories": 40,
   "default_license_policy": "AGPL-3.0",
   "repositories": [
     {
@@ -1007,6 +1007,19 @@
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
       "issue_guard": "bug-only-locked"
+    },
+    {
+      "repo_id": "REPO-040",
+      "org_name": "WORLD-OF-METARANG",
+      "repo_slug": "audit-engine",
+      "full_name": "WORLD-OF-METARANG/audit-engine",
+      "domain_category": "DevSecOps & Git Governance",
+      "primary_stack": "Python/TypeScript/k6/SVG Badges",
+      "governance_mode": "Single-Point-Of-Entry (task-hub)",
+      "ci_actions_version": "ci-actions@v2",
+      "issue_guard_status": "Bug-Only-Locked",
+      "status": "ACTIVE",
+      "schema_version": "schema:v2.3"
     }
   ]
 }

@@ -13,7 +13,7 @@ import generate_org_gemini_context as ctx_gen  # noqa: E402
 class TestOrgGeminiContext(unittest.TestCase):
     def test_generates_all_39_repo_blueprints_without_secrets(self):
         manifest = ctx_gen.generate_all()
-        self.assertEqual(manifest["total_repositories"], 39)
+        self.assertEqual(manifest["total_repositories"], 40)
         self.assertTrue((ROOT / "GEMINI.md").is_file())
         self.assertTrue((ROOT / "docs" / "tasks" / "README.md").is_file())
         for rel in manifest["generated_files"]:

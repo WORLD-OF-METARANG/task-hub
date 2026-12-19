@@ -1,7 +1,7 @@
 {
   "schema_version": "2.3.0",
   "task_uid": "MR-INFRA-06-CONTEXT",
-  "total_repositories": 39,
+  "total_repositories": 40,
   "cli_settings_template": "context/gemini-settings.template.json",
   "generated_files": [
     "context/repos/web-nextjs.GEMINI.md",
@@ -42,6 +42,7 @@
     "context/repos/code-graph.GEMINI.md",
     "context/repos/shared-contracts.GEMINI.md",
     "context/repos/shared-sdk.GEMINI.md",
-    "context/repos/executive-specs.GEMINI.md"
+    "context/repos/executive-specs.GEMINI.md",
+    "context/repos/audit-engine.GEMINI.md"
   ]
 }
