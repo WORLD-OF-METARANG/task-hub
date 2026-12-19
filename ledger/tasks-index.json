@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-19T11:50:28.171Z",
+  "updated_at": "2026-12-19T11:57:44.509Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -1338,6 +1338,23 @@
       ],
       "issue_number": 94,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/94",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-INFRA-18-BALE-DEDUP",
+      "epic_uid": "EP-ORG-AUDIT-00",
+      "target_repo": "github-bale-router",
+      "science_branch": "notification-routing",
+      "tier": "L3-advanced",
+      "base_score": 950,
+      "template_version": "v2.3.0",
+      "stage": "blocked",
+      "sla_due": "",
+      "depends_on": [
+        "MR-AUDIT-03-BALE-RECEIPTS"
+      ],
+      "issue_number": 96,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/96",
       "source": "google-sheets"
     }
   ]
