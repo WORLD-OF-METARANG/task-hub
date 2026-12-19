@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-19T13:30:34.787Z",
+  "updated_at": "2026-12-19T13:40:33.859Z",
   "total_events": 112,
   "items": [
     {
@@ -2719,9 +2719,9 @@
     },
     {
       "canonicalId": "TASK:MR-AUDIT-REM-01",
-      "discussionNumber": null,
+      "discussionNumber": 116,
       "sheetRow": 104,
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "titleEn": "[OPEN TASK] MR-AUDIT-REM-01: 3D Marketplace & Assets Cluster Standardization — 7-Language README, Schema.org Microdata & Contract Tests",
       "titleFa": "[MR-AUDIT-REM-01] ارتقای استانداردهای شاخه «مارکت‌پلیس و دارایی‌های سه‌بعدی» (۳ مخزن: shop-3d-web, shop-3d-api, assets-3d-models)",
       "categorySlug": "tasks",
@@ -2739,7 +2739,9 @@
       "proseWordsEn": 610,
       "proseWordsFa": 728,
       "totalProseWords": 1338,
-      "estimatedReadMinutes": 7
+      "estimatedReadMinutes": 7,
+      "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/116",
+      "publishedAt": "2026-12-19T13:40:33.859Z"
     },
     {
       "canonicalId": "TASK:MR-AUDIT-REM-02",
