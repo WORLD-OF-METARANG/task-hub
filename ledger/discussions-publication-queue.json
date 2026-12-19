@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-19T12:40:34.710Z",
+  "updated_at": "2026-12-19T12:50:34.418Z",
   "total_events": 112,
   "items": [
     {
@@ -2615,9 +2615,9 @@
     },
     {
       "canonicalId": "DELIVERY:MR-AUDIT-02-REPO-BOOTSTRAP",
-      "discussionNumber": null,
+      "discussionNumber": 111,
       "sheetRow": 100,
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "titleEn": "[TASK DELIVERY] MR-AUDIT-02-REPO-BOOTSTRAP: Two-Plane 408-Signal Audit Engine R2 (87.1% Readiness, 100% Flow Health) & Lightweight Webhook Ingest",
       "titleFa": "[تحویل تسک] استقرار کامل مخزن بازرسی کلان audit-engine، گواهی دور دوم (۸۷.۱٪ آمادگی ساختاری و ۱۰۰٪ سلامت فرآیندها) و وب‌هوک سبک task-hub",
       "categorySlug": "task-deliveries",
@@ -2635,7 +2635,9 @@
       "proseWordsEn": 587,
       "proseWordsFa": 733,
       "totalProseWords": 1320,
-      "estimatedReadMinutes": 7
+      "estimatedReadMinutes": 7,
+      "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/111",
+      "publishedAt": "2026-12-19T12:50:34.418Z"
     },
     {
       "canonicalId": "DELIVERY:MR-AUDIT-04-TITLE-SYNC",
