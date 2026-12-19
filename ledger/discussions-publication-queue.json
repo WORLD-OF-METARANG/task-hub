@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-19T12:50:34.418Z",
+  "updated_at": "2026-12-19T13:10:34.203Z",
   "total_events": 112,
   "items": [
     {
@@ -2641,9 +2641,9 @@
     },
     {
       "canonicalId": "DELIVERY:MR-AUDIT-04-TITLE-SYNC",
-      "discussionNumber": null,
+      "discussionNumber": 113,
       "sheetRow": 101,
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "titleEn": "[TASK DELIVERY] MR-AUDIT-04-TITLE-SYNC: Automated Detection & Self-Healing of 42 Bilingual EN/FA Discussion Titles (#67..#102) in GitHub & Sheets",
       "titleFa": "[تحویل تسک] کشف خودکار و خودترمیمی عناوین دوزبانه فارسی و انگلیسی ۴۲ دیسکاشن (#67 تا #102) در گیت‌هاب و شیت مرکزی",
       "categorySlug": "task-deliveries",
@@ -2661,7 +2661,9 @@
       "proseWordsEn": 647,
       "proseWordsFa": 742,
       "totalProseWords": 1389,
-      "estimatedReadMinutes": 7
+      "estimatedReadMinutes": 7,
+      "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/113",
+      "publishedAt": "2026-12-19T13:10:34.203Z"
     },
     {
       "canonicalId": "DELIVERY:MR-AUDIT-05-RESUME-CI-FIX",
