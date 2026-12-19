@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-19T06:39:40.648Z",
+  "updated_at": "2026-12-19T06:54:24.590Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -676,6 +676,21 @@
       "reliability_100": 96.5,
       "review_rounds": 0,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-AUDIT-03-BALE-RECEIPTS.md"
+    },
+    {
+      "task_uid": "MR-AUDIT-REM-08",
+      "target_repo": "defi-uniswap-liquidity",
+      "science_branch": "blockchain-cryptography",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/defi-uniswap-liquidity/pull/7",
+      "merged_at": "2026-12-19T06:54:20Z",
+      "base_score": 1900,
+      "q_exec": 1.24,
+      "final_score": 2356,
+      "reliability_100": 98,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-AUDIT-REM-08.md"
     }
   ]
 }
