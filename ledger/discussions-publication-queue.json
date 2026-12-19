@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-19T13:50:34.251Z",
+  "updated_at": "2026-12-19T14:00:33.950Z",
   "total_events": 112,
   "items": [
     {
@@ -2771,9 +2771,9 @@
     },
     {
       "canonicalId": "TASK:MR-AUDIT-REM-03",
-      "discussionNumber": null,
+      "discussionNumber": 118,
       "sheetRow": 106,
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "titleEn": "[OPEN TASK] MR-AUDIT-REM-03: DevSecOps & Git Governance Cluster — 7-Language Governance Documentation & Reusable Gate Enhancements",
       "titleFa": "[MR-AUDIT-REM-03] ارتقای مستندات ۷ زبانه و استانداردهای شاخه «حاکمیت گیت و DevSecOps» (مخازن .github، ci-actions، github-bale-router و audit-engine)",
       "categorySlug": "tasks",
@@ -2791,7 +2791,9 @@
       "proseWordsEn": 619,
       "proseWordsFa": 741,
       "totalProseWords": 1360,
-      "estimatedReadMinutes": 7
+      "estimatedReadMinutes": 7,
+      "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/118",
+      "publishedAt": "2026-12-19T14:00:33.950Z"
     },
     {
       "canonicalId": "TASK:MR-AUDIT-REM-04",
