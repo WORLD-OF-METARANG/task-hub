@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-19T12:10:41.009Z",
+  "updated_at": "2026-12-19T12:36:08.755Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -1389,6 +1389,23 @@
       ],
       "issue_number": 98,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/98",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-README-00-INTEL-MESH",
+      "epic_uid": "EP-README-SYNC-00",
+      "target_repo": "audit-engine",
+      "science_branch": "devsecops-automation",
+      "tier": "L4-architect",
+      "base_score": 2050,
+      "template_version": "v2.3.0",
+      "stage": "blocked",
+      "sla_due": "",
+      "depends_on": [
+        "MR-AUDIT-02-REPO-BOOTSTRAP"
+      ],
+      "issue_number": 100,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/100",
       "source": "google-sheets"
     }
   ]
