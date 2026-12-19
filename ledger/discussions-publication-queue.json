@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-19T14:40:35.047Z",
+  "updated_at": "2026-12-19T14:50:34.833Z",
   "total_events": 112,
   "items": [
     {
@@ -2901,9 +2901,9 @@
     },
     {
       "canonicalId": "TASK:MR-AUDIT-REM-08",
-      "discussionNumber": null,
+      "discussionNumber": 123,
       "sheetRow": 111,
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "titleEn": "[OPEN TASK] MR-AUDIT-REM-08: Web3, Blockchain & DeFi Cluster — Workflow Shell-Injection Remediation & Foundry Static Security Audit",
       "titleFa": "[MR-AUDIT-REM-08] رفع هشدار امنیتی ورک‌فلو قراردادهای دارایی و ممیزی ایستا در شاخه «وب۳، بلاک‌چین و دیفای» (۷ مخزن)",
       "categorySlug": "tasks",
@@ -2921,7 +2921,9 @@
       "proseWordsEn": 636,
       "proseWordsFa": 762,
       "totalProseWords": 1398,
-      "estimatedReadMinutes": 7
+      "estimatedReadMinutes": 7,
+      "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/123",
+      "publishedAt": "2026-12-19T14:50:34.833Z"
     },
     {
       "canonicalId": "TASK:MR-INFRA-18-BALE-DEDUP",
