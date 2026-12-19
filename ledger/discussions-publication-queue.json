@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-19T12:20:34.964Z",
+  "updated_at": "2026-12-19T12:30:34.722Z",
   "total_events": 112,
   "items": [
     {
@@ -2563,9 +2563,9 @@
     },
     {
       "canonicalId": "DELIVERY:MR-AUDIT-01-ENGINE",
-      "discussionNumber": null,
+      "discussionNumber": 107,
       "sheetRow": 98,
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "titleEn": "[TASK DELIVERY] MR-AUDIT-01-ENGINE: Initial 39-Repository 312-Check Operational & Cross-Repository Contract Baseline Audit (R1)",
       "titleFa": "[تحویل تسک] اجرای دور اول بازرسی خودکار ۳۱۲ شاخص در ۳۹ مخزن و شناسایی دقیق شکاف‌های زیرساختی (AUDIT-v2026.12.18-R1)",
       "categorySlug": "task-deliveries",
@@ -2583,7 +2583,9 @@
       "proseWordsEn": 710,
       "proseWordsFa": 781,
       "totalProseWords": 1491,
-      "estimatedReadMinutes": 8
+      "estimatedReadMinutes": 8,
+      "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/107",
+      "publishedAt": "2026-12-19T12:30:34.722Z"
     },
     {
       "canonicalId": "DELIVERY:MR-AUDIT-03-BALE-RECEIPTS",
