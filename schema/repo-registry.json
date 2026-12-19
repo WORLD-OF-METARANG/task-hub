@@ -1009,13 +1009,24 @@
       "issue_guard": "bug-only-locked"
     },
     {
+      "name": "audit-engine",
+      "url": "https://github.com/WORLD-OF-METARANG/ci-actions",
+      "layer": "core",
+      "science_branch": "devsecops-automation",
+      "ci_profile": "github-actions",
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "devsecops-automation"
+      ],
+      "migration_status": "active",
+      "governance_mode": "Single-Point-Of-Entry (task-hub)",
+      "issue_guard": "bug-only-locked",
       "repo_id": "REPO-040",
       "org_name": "WORLD-OF-METARANG",
       "repo_slug": "audit-engine",
       "full_name": "WORLD-OF-METARANG/audit-engine",
       "domain_category": "DevSecOps & Git Governance",
       "primary_stack": "Python/TypeScript/k6/SVG Badges",
-      "governance_mode": "Single-Point-Of-Entry (task-hub)",
       "ci_actions_version": "ci-actions@v2",
       "issue_guard_status": "Bug-Only-Locked",
       "status": "ACTIVE",

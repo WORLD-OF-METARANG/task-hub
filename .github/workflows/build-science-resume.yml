@@ -13,6 +13,10 @@ on:
       - "schema/template-schema.json"
   workflow_dispatch:
 
+concurrency:
+  group: rebuild-science-resume-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   dry-run-template-validation:
     if: github.event_name == 'pull_request'
@@ -54,5 +58,8 @@ jobs:
           git add README.md .github/ISSUE_TEMPLATE sciences contributors
           if ! git diff --cached --quiet; then
             git commit -m "chore(hub): auto-sync templates, science index and verified resumes"
-            git push
+            for attempt in 1 2 3; do
+              git pull --rebase origin main && git push origin HEAD:main && break
+              sleep 3
+            done
           fi
