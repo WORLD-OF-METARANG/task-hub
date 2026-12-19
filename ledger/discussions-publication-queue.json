@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-19T14:10:34.015Z",
+  "updated_at": "2026-12-19T14:20:36.927Z",
   "total_events": 112,
   "items": [
     {
@@ -2823,9 +2823,9 @@
     },
     {
       "canonicalId": "TASK:MR-AUDIT-REM-05",
-      "discussionNumber": null,
+      "discussionNumber": 120,
       "sheetRow": 108,
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "titleEn": "[OPEN TASK] MR-AUDIT-REM-05: Task, Algorithms & Code Graph Cluster — Legacy Script SAST Hardening & Root Schema.org README",
       "titleFa": "[MR-AUDIT-REM-05] ایمن‌سازی اسکریپت‌های توپولوژی و ارتقای استاندارد شاخه «تسک‌هاب، الگوریتم‌ها و گراف کد» (۷ مخزن)",
       "categorySlug": "tasks",
@@ -2843,7 +2843,9 @@
       "proseWordsEn": 623,
       "proseWordsFa": 726,
       "totalProseWords": 1349,
-      "estimatedReadMinutes": 7
+      "estimatedReadMinutes": 7,
+      "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/120",
+      "publishedAt": "2026-12-19T14:20:36.927Z"
     },
     {
       "canonicalId": "TASK:MR-AUDIT-REM-06",
