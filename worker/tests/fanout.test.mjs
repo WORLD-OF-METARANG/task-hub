@@ -132,7 +132,7 @@ stageQueueTest("handleExternalMediaPublish blocks Sheet-to-Discussion publishing
   stageAssert.equal(data.error, "SHEET_TO_DISCUSSION_PUBLISH_LOCKED");
 });
 
-import { processNextQueuedDiscussionTick } from "../src/staged-publication-queue.js";
+import { processNextQueuedDiscussionTick, enqueueStagedMediaDiscussionItem } from "../src/staged-publication-queue.js";
 
 stageQueueTest("processNextQueuedDiscussionTick publishes next QUEUED item with >350w/lang & posts backlink via ghFetch", async () => {
   const words400En = Array.from({ length: 390 }, (_, i) => `architecture_module_${i}`).join(" ");
@@ -181,4 +181,27 @@ stageQueueTest("processNextQueuedDiscussionTick publishes next QUEUED item with 
   stageAssert.equal(out.discussion.number, 32);
   stageAssert.equal(savedQueue.items[0].status, "PUBLISHED");
   stageAssert.equal(commentedPaths.length, 1);
+});
+
+stageQueueTest("enqueueStagedMediaDiscussionItem appends new task/delivery idempotently at next sheetRow with >350w/lang", async () => {
+  let stored = { items: [{ canonicalId: "EXISTING:1", sheetRow: 2, status: "PUBLISHED" }] };
+  const helpers = {
+    getRepoFile: async () => ({ sha: "s1", text: JSON.stringify(stored) }),
+    putRepoFile: async (_e, _r, _p, txt) => { stored = JSON.parse(txt); },
+  };
+  const r1 = await enqueueStagedMediaDiscussionItem({ HUB_REPO: "task-hub" }, helpers, {
+    canonicalId: "TASK:MR-TEST-99",
+    categorySlug: "tasks",
+    uid: "MR-TEST-99",
+    targetRepo: "audit-engine",
+    titleEn: "[OPEN TASK] MR-TEST-99: Sample Audit Verification Task",
+    titleFa: "[MR-TEST-99] تسک آزمایشی راستی‌آزمایی موتور بازرسی",
+    baseScore: 950,
+    sourceUrl: "https://github.com/WORLD-OF-METARANG/task-hub/issues/99",
+  });
+  stageAssert.equal(r1.ok, true);
+  stageAssert.equal(r1.sheetRow, 3);
+  stageAssert.equal(stored.items.length, 2);
+  stageAssert.ok(stored.items[1].proseWordsEn >= 355);
+  stageAssert.ok(stored.items[1].proseWordsFa >= 355);
 });
