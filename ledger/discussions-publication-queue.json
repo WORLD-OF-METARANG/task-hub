@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-19T14:30:34.998Z",
+  "updated_at": "2026-12-19T14:40:35.047Z",
   "total_events": 112,
   "items": [
     {
@@ -2875,9 +2875,9 @@
     },
     {
       "canonicalId": "TASK:MR-AUDIT-REM-07",
-      "discussionNumber": null,
+      "discussionNumber": 122,
       "sheetRow": 110,
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "titleEn": "[OPEN TASK] MR-AUDIT-REM-07: Unity 3D World & National GIS Map Cluster — Server Dependency Security Audit & gRPC Contract Suite",
       "titleFa": "[MR-AUDIT-REM-07] ممیزی امنیتی پکیج‌های سرور سه‌بعدی و ارتقای استاندارد شاخه «دنیای سه‌بعدی یونیتی و نقشه ملی GIS» (۵ مخزن)",
       "categorySlug": "tasks",
@@ -2895,7 +2895,9 @@
       "proseWordsEn": 635,
       "proseWordsFa": 740,
       "totalProseWords": 1375,
-      "estimatedReadMinutes": 7
+      "estimatedReadMinutes": 7,
+      "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/122",
+      "publishedAt": "2026-12-19T14:40:35.047Z"
     },
     {
       "canonicalId": "TASK:MR-AUDIT-REM-08",
