@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-19T13:10:34.203Z",
+  "updated_at": "2026-12-19T13:20:33.995Z",
   "total_events": 112,
   "items": [
     {
@@ -2667,9 +2667,9 @@
     },
     {
       "canonicalId": "DELIVERY:MR-AUDIT-05-RESUME-CI-FIX",
-      "discussionNumber": null,
+      "discussionNumber": 114,
       "sheetRow": 102,
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "titleEn": "[TASK DELIVERY] MR-AUDIT-05-RESUME-CI-FIX: 40-Repository Science Index & International Resume Builder Concurrency Lock & Rebase Guard",
       "titleFa": "[تحویل تسک] ارتقای موتور بازسازی صفحات علمی و رزومه‌های بین‌المللی به ۴۰ مخزن همراه با قفل Concurrency و حفاظت Rebase",
       "categorySlug": "task-deliveries",
@@ -2687,7 +2687,9 @@
       "proseWordsEn": 647,
       "proseWordsFa": 742,
       "totalProseWords": 1389,
-      "estimatedReadMinutes": 7
+      "estimatedReadMinutes": 7,
+      "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/114",
+      "publishedAt": "2026-12-19T13:20:33.995Z"
     },
     {
       "canonicalId": "TASK:EP-ORG-AUDIT-00",
