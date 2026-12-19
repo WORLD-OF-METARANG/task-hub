@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-19T14:20:36.927Z",
+  "updated_at": "2026-12-19T14:30:34.998Z",
   "total_events": 112,
   "items": [
     {
@@ -2849,9 +2849,9 @@
     },
     {
       "canonicalId": "TASK:MR-AUDIT-REM-06",
-      "discussionNumber": null,
+      "discussionNumber": 121,
       "sheetRow": 109,
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "titleEn": "[OPEN TASK] MR-AUDIT-REM-06: UI/UX, Frontend & i18n Cluster — Shared-SDK Binding & 7-Language README Microdata Rollout",
       "titleFa": "[MR-AUDIT-REM-06] یکپارچه‌سازی SDK مشترک و ارتقای استاندارد شاخه «فرانت‌اند، رابط کاربری و موتور چندزبانه» (۴ مخزن)",
       "categorySlug": "tasks",
@@ -2869,7 +2869,9 @@
       "proseWordsEn": 608,
       "proseWordsFa": 729,
       "totalProseWords": 1337,
-      "estimatedReadMinutes": 7
+      "estimatedReadMinutes": 7,
+      "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/121",
+      "publishedAt": "2026-12-19T14:30:34.998Z"
     },
     {
       "canonicalId": "TASK:MR-AUDIT-REM-07",
