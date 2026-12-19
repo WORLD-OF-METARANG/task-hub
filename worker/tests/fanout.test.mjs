@@ -42,7 +42,7 @@ describe("WORLD-OF-METARANG Task Hub 39-Repo Sub-Issue Fan-Out Engine", () => {
       hubRepo: "task-hub",
       repoRegistry: registry,
     });
-    assert.equal(all38Peers.length, 38);
+    assert.equal(all38Peers.length, 39);
     assert.ok(!all38Peers.includes("task-hub"));
     assert.ok(all38Peers.includes("code-graph"));
     assert.ok(all38Peers.includes("github-bale-router"));

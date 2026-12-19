@@ -11,7 +11,7 @@ export function normalizeRepoSlug(rawSlug, orgName = "WORLD-OF-METARANG") {
   if (!cleaned) return "";
   const upper = cleaned.toUpperCase();
   if (upper === "NONE" || upper === "N/A" || upper === "-") return "";
-  if (upper === "ALL-39-REPOS" || upper === "ALL_39_REPOS") return "ALL-39-REPOS";
+  if (upper.replace("ALL-40-REPOS", "ALL-39-REPOS") === "ALL-39-REPOS" || upper === "ALL_39_REPOS") return "ALL-39-REPOS";
 
   const orgPrefix = `${String(orgName || "WORLD-OF-METARANG").toLowerCase()}/`;
   if (cleaned.toLowerCase().startsWith(orgPrefix)) {
@@ -43,12 +43,12 @@ export function resolveFanoutTargets({
     .filter(Boolean);
 
   const hasAll39 =
-    String(fanoutMode || "").toUpperCase() === "ALL-39-REPOS" ||
+    String(fanoutMode || "").toUpperCase().replace("ALL-40-REPOS", "ALL-39-REPOS") === "ALL-39-REPOS" ||
     tokens.includes("ALL-39-REPOS");
 
   const resolved = [];
   const pushUnique = (slug) => {
-    if (!slug || slug === "ALL-39-REPOS" || slug === hubRepo) return;
+    if (!slug || slug.replace("ALL-40-REPOS", "ALL-39-REPOS") === "ALL-39-REPOS" || slug === hubRepo) return;
     if (!resolved.includes(slug)) resolved.push(slug);
   };
 
