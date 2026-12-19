@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-19T13:40:33.859Z",
+  "updated_at": "2026-12-19T13:50:34.251Z",
   "total_events": 112,
   "items": [
     {
@@ -2745,9 +2745,9 @@
     },
     {
       "canonicalId": "TASK:MR-AUDIT-REM-02",
-      "discussionNumber": null,
+      "discussionNumber": 117,
       "sheetRow": 105,
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "titleEn": "[OPEN TASK] MR-AUDIT-REM-02: Core Backend, SSO & API Security Cluster — SAST/Dependency Hardening & Go Multi-Module Test Harness",
       "titleFa": "[MR-AUDIT-REM-02] رفع یافته‌های امنیتی SAST/Deps و ارتقای استاندارد شاخه «بک‌اند هسته، تونل زمان SSO و امنیت درگاه» (۵ مخزن)",
       "categorySlug": "tasks",
@@ -2765,7 +2765,9 @@
       "proseWordsEn": 622,
       "proseWordsFa": 729,
       "totalProseWords": 1351,
-      "estimatedReadMinutes": 7
+      "estimatedReadMinutes": 7,
+      "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/117",
+      "publishedAt": "2026-12-19T13:50:34.251Z"
     },
     {
       "canonicalId": "TASK:MR-AUDIT-REM-03",
