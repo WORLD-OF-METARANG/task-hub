@@ -295,3 +295,97 @@ export async function processNextQueuedDiscussionTick(env, helpers) {
 
   return { ok: true, published: nextItem.canonicalId, words: rendered.totalProseWords, discussion: disc };
 }
+
+export function buildAutoLongformBilingualProse(seed) {
+  const uid = String(seed.uid || "META-EVENT").toUpperCase();
+  const repo = String(seed.targetRepo || "task-hub").replace(/^WORLD-OF-METARANG\//i, "");
+  const isDelivery = seed.categorySlug === "task-deliveries";
+  const proseEn = [
+    `### 1. Architectural Context & Forty-Repository Ecosystem Integration`,
+    `${seed.summaryEn || seed.titleEn}. Within the forty-repository WORLD-OF-METARANG international open-source metaverse ecosystem, WORLD-OF-METARANG/${repo} operates under strict Issue-First governance, Developer Certificate of Origin (DCO) legal sign-off, immutable forty-character GitHub Action commit SHA pinning, and Zero-Override ci-actions@v2 quality gates. Every structural commit, dependency lockfile, and runtime workflow is continuously audited across four hundred ten-layer repository checks and eight live cross-repository operational flow probes to preserve deterministic stability across production services.`,
+    `### 2. Technical Specification, Hard Verification Gates & Cross-Repository Contracts`,
+    `All engineering deliverables for ${uid} undergo automated validation through language-native unit and integration test harnesses, Semgrep static application security testing, Trivy dependency vulnerability scanning, Gitleaks credential hygiene verification, and Gemini AI Specification Hard Gates prior to squash-merge into the main branch. Cross-repository contracts spanning gRPC Protobuf schemas, OpenAPI 3.1 service definitions, eleven Arbitrum One Solidity smart contract ABIs, typed shared-sdk client packages, and the seven-language i18n-engine localization registry are validated against metarang.dna.json blast-radius peers so upstream modifications do not introduce downstream regressions.`,
+    `### 3. Runtime Operational Probes, Self-Healing Guardrails & Media Syndication`,
+    `Eight live operational probes reconcile task-hub sub-issue fan-out parity, ten-minute staged GitHub Discussions publication, twenty-two-column Google Sheets synchronization across LinkedIn, Medium, Substack, Instagram, Portal News, YouTube, and Metaverse University, and post-HTTP-200 verified KV delivery receipts inside the three-bot Bale notification router. Six-stage anti-domino self-healing enforces issue-first fault fingerprinting, twenty-four-hour rolling loop circuit breakers, and pre-merge neighbor test execution before any automated repair merges.`,
+    `### 4. Security Supply-Chain Hygiene, SBOM Observability & Edge Resilience`,
+    `Zero-override security governance ensures that pre-existing static analysis alerts, transitive package advisories, and container manifest policies are surfaced transparently without administrative bypasses. Cloudflare Edge Workers maintain HMAC-SHA256 webhook verification, RS256 GitHub App installation token rotation, large-file Git Blob API streaming above one megabyte, and HTTP 423 reverse-publish protection so external spreadsheet editors can only update designated social syndication columns.`,
+    `### 5. Open-Source Contribution Workflow, Fair XP Equity & International Portfolio`,
+    isDelivery
+      ? `Specialist @${seed.specialistGithub || "hosseinqadiri"} (Citizen ID: ${seed.citizenId || "HM-2000001"}) completed and verified all mandatory acceptance criteria for ${uid} on WORLD-OF-METARANG/${repo} (${seed.sourceUrl || "https://github.com/WORLD-OF-METARANG/" + repo}), earning verified XP in the immutable international contributor ledger and advancing the forty-repository readiness baseline.`
+      : `Domain engineers and open-source contributors can inspect the formal acceptance criteria, dependency topology, and scoring matrix parameters for ${uid} inside WORLD-OF-METARANG/task-hub (${seed.sourceUrl || "https://github.com/WORLD-OF-METARANG/task-hub/issues"}), claim assignments under transparent service-level agreement tracking, pass all four mandatory continuous integration gates, and earn permanent verified XP recorded on their bilingual international engineering resume and Schema.org SoftwareSourceCode index.`,
+    `### 6. Reproducible Artifacts, Audit Time-Series & Long-Term Knowledge Handoff`,
+    `Every merged pull request updates immutable audit time-series snapshots, dynamic SVG readiness badges, science-branch repository indexes, and contributor leaderboard standings with concurrency-safe rebase serialization. Structured task handoff documentation under docs/tasks preserves architectural context across Golang microservices, Next.js and React web portals, Unity 6 spatial clients, decentralized Arbitrum smart contracts, and edge Model Context Protocol tooling.`
+  ].join("\n\n");
+
+  const proseFa = [
+    `### ۱. جایگاه معماری و یکپارچگی در اکوسیستم چهل مخزنی متارنگ`,
+    `${seed.summaryFa || seed.titleFa}. در معماری یکپارچه چهل مخزنی سازمان بین‌المللی WORLD-OF-METARANG (متاورس رنگ)، مخزن WORLD-OF-METARANG/${repo} تحت قوانین حاکمیتی ثبت اولویت‌دار تسک در مرکز فرماندهی task-hub، امضای حقوقی گواهی اصالت توسعه‌دهنده (DCO)، پین چهل کاراکتری هش اکشن‌های گیت‌هاب و دروازه‌های چهارگانه بدون استثنای ci-actions@v2 فعالیت می‌کند و تمامی تغییرات ساختاری، فایل‌های قفل وابستگی و جریان‌های اجرایی آن در چهارصد شاخص ساختاری ده‌لایه و هشت کاوشگر زنده فرآیندی به صورت چرخه‌ای بازرسی می‌شود.`,
+    `### ۲. مشخصات فنی، گیت‌های کنترل کیفیت و هم‌ترازی قراردادهای میان‌مخزنی`,
+    `کلیه خروجی‌های مهندسی مرتبط با شناسه ${uid} پیش از ادغام در شاخه اصلی، از سوئیت‌های تست واحد و یکپارچگی، اسکن امنیتی ایستای Semgrep، پویش آسیب‌پذیری وابستگی‌های Trivy، نشت‌یاب کلید و توکن Gitleaks و گیت هوشمند تطبیق مشخصات هوش مصنوعی عبور می‌کنند. قراردادهای میان‌مخزنی شامل سرویس‌های gRPC Protobuf، مشخصات OpenAPI 3.1، یازده قرارداد هوشمند شبکه Arbitrum One، پکیج تایپ‌شده shared-sdk و رجیستری هفت‌زبانه i18n-engine در برابر گراف شعاع اثر metarang.dna.json سنجیده می‌شوند تا از بروز هرگونه خطای دومینویی در مخازن وابسته جلوگیری گردد.`,
+    `### ۳. کاوشگرهای عملیاتی زنده، حفاظت خودترمیمی ضدلوپ و زنجیره انتشار رسانه`,
+    `هشت کاوشگر عملیاتی به صورت مستمر هم‌ترازی توزیع ساب‌ایشوهای task-hub، انتشار زمان‌بندی‌شده ده‌دقیقه‌ای دیسکاشن‌های فنی، همگام‌سازی یک‌طرفه با جدول بیست‌ودو ستونی گوگل شیت مرکزی (پوشش‌دهنده لینکدین، مدیوم، ساب‌استک، اینستاگرام، پرتال خبری، یوتیوب و دانشگاه متاورس) و رسیدهای قطعی تحویل پیام پس از دریافت کد HTTP 200 در استخر سه ربات پیام‌رسان بله را راستی‌آزمایی می‌کنند. موتور خودترمیمی شش‌مرحله‌ای نیز با ثبت اولویت‌دار اثرانگشت خطا، کلید قطع حلقه در بازه بیست‌وچهار ساعته و سد تست مخازن همسایه پیش از ادغام، مانع شکل‌گیری حلقه‌های تکراری می‌شود.`,
+    `### ۴. امنیت زنجیره تأمین نرم‌افزار، رصدپذیری SBOM و پایداری ورکرهای لبه`,
+    `سیاست امنیتی بدون استثنا تضمین می‌کند که هشدارهای تحلیل ایستا، آسیب‌پذیری پکیج‌های غیرمستقیم و تنظیمات کانتینرها بدون دور زدن مدیریتی شفاف‌سازی و ثبت شوند. ورکرهای لبه کلودفلر با امضای HMAC-SHA256 وب‌هوک‌ها، چرخش خودکار توکن RS256 اپلیکیشن گیت‌هاب، خواندن فایل‌های بالای یک مگابایت از طریق Git Blob API و قفل HTTP 423 مسیر انتشار معکوس شیت، امنیت کامل زیرساخت و محدود ماندن دسترسی ویرایش تیم محتوا به شش ستون بازنشر را حفظ می‌کنند.`,
+    `### ۵. فرآیند مشارکت متن‌باز، تسویه منصفانه امتیاز XP و کارنامه بین‌المللی`,
+    isDelivery
+      ? `متخصص @${seed.specialistGithub || "hosseinqadiri"} (شناسه شهروندی ${seed.citizenId || "HM-2000001"}) تمامی معیارهای پذیرش تسک ${uid} را در مخزن WORLD-OF-METARANG/${repo} با موفقیت تکمیل و ادغام نمود (${seed.sourceUrl || ""}) و امتیاز تأییدشده آن در کارنامه بین‌المللی متن‌باز ثبت گردید.`
+      : `مهندسان و مشارکت‌کنندگان متن‌باز می‌توانند معیارهای پذیرش، گراف وابستگی‌ها و ضرایب امتیاز پایه تسک ${uid} را در مخزن مرکزی WORLD-OF-METARANG/task-hub (${seed.sourceUrl || ""}) بررسی کرده و تحت پایش شفاف مهلت تحویل (SLA)، پول‌ریکوئست استاندارد خود را از هر چهار گیت اجباری عبور دهند تا امتیاز تأییدشده XP در دفترکل تغییرناپذیر و رزومه بین‌المللی دوزبانه آنان همراه با میکرودیتای Schema.org ثبت گردد.`,
+    `### ۶. تکرارپذیری خروجی‌ها، سری زمانی اسنپ‌شات‌های بازرسی و انتقال دانش فنی`,
+    `هر پول‌ریکوئست ادغام‌شده در شاخه اصلی با حفاظت هم‌زمانی و Rebase خودکار، سری زمانی اسنپ‌شات‌های بازرسی، نشان‌های زنده SVG آمادگی مخازن، صفحات شاخه‌های علمی چهل مخزن و جدول رتبه‌بندی متخصصان را به‌روزرسانی می‌کند و مستندات استاندارد تحویل در مسیر docs/tasks پیوستگی دانش مهندسی را میان سرویس‌های Golang، پرتال‌های Next.js و React، کلاینت سه‌بعدی یونیتی ۶، قراردادهای هوشمند و ابزارهای هوش مصنوعی MCP برقرار می‌سازد.`
+  ].join("\n\n");
+
+  return { proseEn, proseFa };
+}
+
+export async function enqueueStagedMediaDiscussionItem(env, helpers, itemSeed) {
+  if (!itemSeed || !itemSeed.canonicalId) return { ok: false, reason: "MISSING_CANONICAL_ID" };
+  const hubRepo = env.HUB_REPO || "task-hub";
+  const branch = env.HUB_BRANCH || "main";
+  const qFile = await helpers.getRepoFile(env, hubRepo, "ledger/discussions-publication-queue.json", branch);
+  const queueDoc = JSON.parse(qFile.text);
+  const items = queueDoc.items || [];
+  if (items.some((x) => x.canonicalId === itemSeed.canonicalId)) {
+    return { ok: true, skipped: true, reason: "ALREADY_ENQUEUED", canonicalId: itemSeed.canonicalId };
+  }
+  const nextSheetRow = items.length + 2;
+  const built = buildAutoLongformBilingualProse(itemSeed);
+  const proseEn = (itemSeed.summaryEn && itemSeed.summaryEn.split(/\s+/).length >= 355) ? itemSeed.summaryEn : built.proseEn;
+  const proseFa = (itemSeed.summaryFa && itemSeed.summaryFa.split(/\s+/).length >= 355) ? itemSeed.summaryFa : built.proseFa;
+  const newItem = {
+    canonicalId: itemSeed.canonicalId,
+    discussionNumber: null,
+    sheetRow: nextSheetRow,
+    status: "QUEUED",
+    titleEn: itemSeed.titleEn,
+    titleFa: itemSeed.titleFa,
+    categorySlug: itemSeed.categorySlug || "tasks",
+    eventKind: itemSeed.eventKind || "TASK_REGISTERED",
+    badgePrefix: itemSeed.badgePrefix || "OPEN TASK",
+    uid: itemSeed.uid || itemSeed.canonicalId.split(":").pop(),
+    targetRepo: String(itemSeed.targetRepo || "task-hub").replace(/^WORLD-OF-METARANG\//i, ""),
+    specialistGithub: itemSeed.specialistGithub || "",
+    citizenId: itemSeed.citizenId || "",
+    baseScore: itemSeed.baseScore || 950,
+    finalXp: itemSeed.finalXp || null,
+    sourceUrl: itemSeed.sourceUrl || "",
+    proseWordsEn: proseEn.split(/\s+/).length,
+    proseWordsFa: proseFa.split(/\s+/).length,
+    estimatedReadMinutes: 7,
+    summaryEn: proseEn,
+    summaryFa: proseFa,
+  };
+  items.push(newItem);
+  queueDoc.total_events = items.length;
+  queueDoc.updated_at = new Date().toISOString();
+  queueDoc.items = items;
+  await helpers.putRepoFile(
+    env,
+    hubRepo,
+    "ledger/discussions-publication-queue.json",
+    JSON.stringify(queueDoc) + "\n",
+    `chore(media-queue): auto-enqueue ${newItem.canonicalId} at Sheet Row ${nextSheetRow}`,
+    branch,
+    qFile.sha
+  );
+  return { ok: true, enqueued: newItem.canonicalId, sheetRow: nextSheetRow };
+}

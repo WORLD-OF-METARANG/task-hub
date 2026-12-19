@@ -1,4 +1,4 @@
-import { processNextQueuedDiscussionTick } from "./staged-publication-queue.js";
+import { processNextQueuedDiscussionTick, enqueueStagedMediaDiscussionItem } from "./staged-publication-queue.js";
 import { handleProjectWebhookEvent } from "./projects-sync.js";
 import { normalizeRepoSlug, resolveFanoutTargets, computeProgressRatio, buildMirroredSubIssueBody } from "./fanout-utils.js";
 import { handleExternalMediaPublish, handleMediaWebhookEvent, runMediaCronTick } from "./media-discussions.js";
@@ -650,6 +650,22 @@ async function handleHubIssueSync(env, issue, action, sender) {
         { event: "task_registered", task_uid: taskUid }
       );
     }
+  }
+
+  if (action === "opened") {
+    const cleanFa = title.replace(/\|\s*رزومه.*$/i, "").replace(/^\[[^\]]+\]\s*/, "").trim() || taskUid;
+    await enqueueStagedMediaDiscussionItem(env, MEDIA_HELPERS, {
+      canonicalId: `TASK:${taskUid}`,
+      categorySlug: "tasks",
+      eventKind: "TASK_REGISTERED",
+      badgePrefix: "OPEN TASK",
+      uid: taskUid,
+      targetRepo,
+      titleEn: `[OPEN TASK] ${taskUid}: Architecture, Implementation & CI Gate Verification in ${targetRepo} (${tier})`,
+      titleFa: `[${taskUid}] ${cleanFa}`,
+      baseScore,
+      sourceUrl: issue.html_url,
+    }).catch(() => {});
   }
 
   return {
