@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_id": "GOV-PROTO-2026-001",
+  "protocol_reference": "WORLD-OF-METARANG/executive-specs/governance/ACCOUNTABILITY_AND_SURGICAL_PURGE_PROTOCOL.md",
+  "updated_at": "2026-12-20T12:14:00Z",
+  "penalty_policy": {
+    "severity_base_xp": {
+      "CRITICAL": -800,
+      "HIGH": -400,
+      "MEDIUM": -150
+    },
+    "repeat_escalation_multipliers": {
+      "1": 1.0,
+      "2": 1.5,
+      "3": 2.25,
+      "4_plus": 3.5
+    },
+    "preview_miss_shared_liability_pct": 33,
+    "self_remediation_forgiveness_pct": 75,
+    "finder_bounty_xp": {
+      "CRITICAL": 2000,
+      "HIGH": 1000,
+      "MEDIUM": 400
+    }
+  },
+  "records": [
+    {
+      "incident_id": "INC-2026-001",
+      "task_uid": "MR-SSO-SEC-01",
+      "hub_issue": "WORLD-OF-METARANG/task-hub#108",
+      "repo_issue": "WORLD-OF-METARANG/sso-core#55",
+      "repository": "WORLD-OF-METARANG/sso-core",
+      "category": "sensitive-database-dump-exposure",
+      "severity": "CRITICAL",
+      "base_xp_penalty": -800,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -800,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "responsible_author": {
+        "git_author_name": "mraura-dev",
+        "git_author_email": "mrauradev@gmail.com",
+        "github_login": "@mraura-dev",
+        "github_user_id": 333263825,
+        "citizen_id": "PENDING_CITIZEN_BINDING"
+      },
+      "preview_miss_reviewer": {
+        "applicable": true,
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001",
+        "role": "merger",
+        "pr_number": 29,
+        "shared_liability_pct": 33,
+        "xp_penalty": -264,
+        "classification": "Preview Miss",
+        "self_merged_prs": [
+          27
+        ],
+        "notes": "PR #27 (ssogo-backup.sql, ssogo-backup.sql.gz) was self-merged by @mraura-dev with 0 external reviewers; PR #29 (mysql_backup_2026-11-06_10-21-27.sql) was merged by @hosseinqadiri with 0 formal PR reviews and carries 33% shared Preview Miss liability."
+      },
+      "finder_bounty": {
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001",
+        "multiplier": 2.5,
+        "xp_award": 2000,
+        "badge": "Verified Security/Architecture Researcher"
+      },
+      "introducing_commits": [
+        {
+          "sha": "9e562ea0b743c6a64e0ee1e5895888afc9a748b1",
+          "pr_number": 27,
+          "authored_at": "2026-11-05T17:26:11+03:30",
+          "subject": "fix: oauth-return (#27)",
+          "merged_by": "@mraura-dev",
+          "files": [
+            "ssogo-backup.sql",
+            "ssogo-backup.sql.gz"
+          ]
+        },
+        {
+          "sha": "2e104bb1f34db13479b7d00139e491dd034d26f4",
+          "pr_number": 29,
+          "authored_at": "2026-11-13T18:15:33+03:30",
+          "subject": "fix: user code assignment (#29)",
+          "merged_by": "@hosseinqadiri",
+          "files": [
+            "mysql_backup_2026-11-06_10-21-27.sql"
+          ]
+        }
+      ],
+      "purged_blobs": [
+        {
+          "path": "mysql_backup_2026-11-06_10-21-27.sql",
+          "size_bytes": 8964090,
+          "sha256": "de92041698c9186a45cbc2bba9756641fb292a7cc41312ffdc28baa14e1e68de"
+        },
+        {
+          "path": "ssogo-backup.sql",
+          "size_bytes": 5001398,
+          "sha256": "eb5847c14c004f30e6eba9e5a47ef090024ec5ab45c131870d25a2650b90c235"
+        },
+        {
+          "path": "ssogo-backup.sql.gz",
+          "size_bytes": 1338307,
+          "sha256": "3384fae5b916f79f405d7d41102669edb6870076ec7f2362d2f71ec6074691e2"
+        }
+      ],
+      "preserved_schema_sql_count": 9,
+      "pre_purge_main_sha": "480d7e955265fd3e793bde48ddfc09fde9a6720a",
+      "purge_authorized_by": "HM-2000001 (@hosseinqadiri)",
+      "audit_report_ref": "WORLD-OF-METARANG/audit-engine/incidents/2026/INC-2026-001-sso-core.md",
+      "resume_sync_status": "STAGED_FOR_PROFILE_ENGINE",
+      "redaction_verified": true
+    }
+  ]
+}
