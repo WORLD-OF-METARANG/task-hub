@@ -1,61 +1,352 @@
+<!-- METARANG-7LANG-HEADER-START -->
+<div itemscope itemtype="https://schema.org/SoftwareSourceCode">
+  <meta itemprop="name" content="WORLD-OF-METARANG / task-hub" />
+  <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/task-hub" />
+  <meta itemprop="programmingLanguage" content="JavaScript (Cloudflare Workers), Python 3.12, Google Apps Script, JSON Schema, GitHub Actions YAML" />
+  <meta itemprop="version" content="AUDIT-v2026.12.19-R3" />
+  <meta itemprop="inLanguage" content="en-US" />
+</div>
+
+![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
+
+**Official Languages (7/7):** [English](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.ja.md)
+> **Architectural Role (`architecture-topology` · `REPO-001`):** Single Point of Entry, 40-Repo Autonomous Governance Orchestrator, Cloudflare Governance Worker (v2.4.0), and Verified XP Equity Ledger for WORLD-OF-METARANG.
+<!-- METARANG-7LANG-HEADER-END -->
+
+# WORLD-OF-METARANG / `task-hub` (`REPO-001`)
+
+`WORLD-OF-METARANG/task-hub` (`REPO-001`, `AGPL-3.0-only`) is the Tier-0 Constitutional governance hub, autonomous task orchestrator, and verified **XP Equity Ledger** governing all **40 active repositories** of **WORLD-OF-METARANG**. Powered by a 5-module Cloudflare Worker (`worker/src/index.js` `v2.4.0`, `1,614` LOC + `fanout-utils.js`, `media-discussions.js`, `projects-sync.js`, `staged-publication-queue.js`), 11 Python orchestration and ledger scripts (`scripts/task_lifecycle_orchestrator.py` `802` LOC, `scripts/rebuild_ledgers.py` `294` LOC), a bidirectional Google Sheets Apps Script bridge (`apps-script/Code.gs`), 6 structured YAML issue templates, and 5 GitHub Actions workflows, `task-hub` mirrors multi-repository sub-issues, enforces 24-hour SLA warnings, ingests signed `audit-engine` telemetry, broadcasts via `BaleRouterRPC`, and computes transparent 5-KPI developer XP tied to **Time-Tunnel SSO** and **Zero-Override CI Gates (`ci-actions@v2`)**.
+
+---
+
+## 1. Architectural Role & 4D Governance Taxonomy
+
+All metrics below are verified directly against baseline commit `e2819ebdf3709605298d7ec0b67afea93d348135` (`origin/main`) and `code-graph/snapshots/repos/task-hub.symbols.json`.
+
+| Governance Dimension | Verified Ground-Truth Value | Evidence Source |
+| :--- | :--- | :--- |
+| **Repository ID & Slug** | `REPO-001` · `WORLD-OF-METARANG/task-hub` | `audit-engine/catalog/index-40-repos.json` |
+| **Dimension 1 — Science Branch** | `architecture-topology` | `catalog/index-40-repos.json` |
+| **Dimension 2 — Execution Plane** | `AI-Governance-Specs` (`cloudflare-workers-and-declarative-ledger`) | `catalog/index-40-repos.json` |
+| **Dimension 3 — Criticality Tier** | `Tier-0-Constitutional` | `catalog/index-40-repos.json` |
+| **Dimension 4 — Audit Version & Readiness** | `AUDIT-v2026.12.19-R3` · **`95%`** | `audit-engine` |
+| **Baseline Commit SHA (`main`)** | `e2819ebdf3709605298d7ec0b67afea93d348135` | `git rev-parse origin/main` |
+| **License & Ownership** | `AGPL-3.0-only` · `@hosseinqadiri` (`HM-2000001`) | `LICENSE`, `.github/CODEOWNERS` |
+| **Repository Footprint** | **210** files (`0` `.pyc`) · **6621** src/wf LOC (`6942` total code LOC) | AST scan (`origin/main`) |
+| **Automated Test Suite** | **5** file(s) (`321` LOC, **13** tests) | `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v && npm --prefix worker test` |
+| **Indexed AST / Contract Symbols** | **129** symbols / services / workflows / schemas | `code-graph/snapshots/repos/task-hub.symbols.json` |
+| **Atomic-Lock Peers** | `repo-topology`, `ci-actions`, `github-bale-router`, `metarang-media`, `audit-engine` | `repo-topology/topology/edges.json` |
+
+---
+
+## 2. Cross-Repository Architecture & Execution Flows
+
+The following `mermaid` diagrams map verified runtime, contract, and governance dependencies grounded in `origin/main` source files and `repo-topology/topology/edges.json`.
+
+### 2.1 Cross-Repository Topology & Blast-Radius Flowchart
+
+```mermaid
+flowchart LR
+    subgraph Intake["Dual-Channel Governance Intake"]
+        GHF["GitHub Issue Templates (6 Domains)"]
+        GS["Google Sheets Bridge (apps-script/Code.gs)"]
+        AUD["audit-engine Signed Telemetry"]
+    end
+
+    subgraph Hub["task-hub (Tier-0 · REPO-001)"]
+        WKR["Cloudflare Governance Worker\nworker/src/index.js (v2.4.0)"]
+        FAN["fanout-utils.js & projects-sync.js"]
+        ORCH["scripts/task_lifecycle_orchestrator.py\n+ scripts/rebuild_ledgers.py"]
+        LED["ledger/*.json & schema/scoring-matrix.json\n(S_final = S_task * gamma/N * Q_exec)"]
+    end
+
+    subgraph Mesh["40-Repository Downstream Mesh"]
+        REPOS["39 Target Repositories\n(Mirrored Sub-Issues & Draft PRs)"]
+        BALE["github-bale-router (BaleRouterRPC)"]
+        MEDIA["metarang-media (Staged Discussions)"]
+        PORT["README.md Live Leaderboard\n+ contributors/profiles/HM-*.md"]
+    end
+
+    GHF --> WKR
+    GS -->|"X-API-Key"| WKR
+    AUD -->|"/api/audit/ingest"| WKR
+    WKR --> FAN --> REPOS
+    WKR -->|"RPC"| BALE
+    WKR --> MEDIA
+    WKR --> LED
+    LED --> ORCH --> PORT
+```
+
+### 2.2 End-to-End Operational Execution Sequence
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Dev as Contributor (@handle · HM-ID)
+    participant Repo as Target Repo PR (ci-actions@v2)
+    participant Worker as task-hub Cloudflare Worker
+    participant Ledger as ledger/verified-completions.json
+    participant CI as build-science-resume.yml
+
+    Dev->>Repo: Open PR linked to Task-UID & Citizen-ID
+    Repo->>Repo: Pass governance, auto-ci, security-gate, ai-spec-gate
+    Repo->>Worker: POST /api/github-webhook (pull_request.closed merged)
+    Worker->>Worker: verifyGithubSignature() & parse Gemini KPI telemetry
+    Worker->>Worker: Compute baseScore=(S_task*gamma)/N, Q_exec in [0.70,1.25], S_final
+    Worker->>Ledger: Optimistic 409-retry commit (completions + evaluations/HM-*.md)
+    Ledger->>CI: Trigger build-science-resume.yml on main push
+    CI->>CI: python scripts/rebuild_ledgers.py
+    CI-->>Dev: Update README.md Leaderboard markers & contributors/profiles/HM-*.md
+```
+
+---
+
+## 3. Codebase Anatomy & Complete Exported Symbols Table
+
+Every production module, workflow YAML, Protobuf service, and JSON Schema on `origin/main` (`e2819ebdf370`) is indexed below and mirrored in `code-graph/snapshots/repos/task-hub.symbols.json`.
+
+| File Path | LOC | Kind | Exported Symbols / Services / Schemas |
+| :--- | :---: | :--- | :--- |
+| `.github/workflows/build-science-resume.yml` | 65 | `workflow` | `Rebuild Templates, Science Pages & Contributor Resumes` |
+| `.github/workflows/capture-3d-preview.yml` | 67 | `workflow` | `Capture 3D Architecture Preview` |
+| `.github/workflows/metarang-core.yml` | 48 | `workflow` | `MetaRang Unified Governance & CI` |
+| `.github/workflows/sla-watchdog.yml` | 46 | `workflow` | `Automated SLA Deadline Warning & Stalled Task Unassign Watchdog` |
+| `.github/workflows/validate-task-schema.yml` | 66 | `workflow` | `Task Schema Audit & Autonomous Lifecycle Orchestrator (v2.2.0)` |
+| `apps-script/Code.gs` | 332 | `apps_script` | `onOpen`, `getConfig_`, `optCol_`, `setCellIfCol_`, `publishReadyTasks`, `syncTemplateSchema`, `dispatchDueTasks`, `doPost` |
+| `scripts/clean_slate_transfer_prep.py` | 281 | `python` | `process_repo`, `main` |
+| `scripts/compile_historical_events_up_to_date.py` | 335 | `python` | `build_queue` |
+| `scripts/generalize_approved_templates.py` | 157 | `python` | `validate_yaml_document`, `verify_child_bug_only_template`, `generalize_from_records`, `run_pipeline` |
+| `scripts/generate_org_gemini_context.py` | 143 | `python` | `load_repos`, `render_gemini_md`, `generate_all`, `main` |
+| `scripts/google-sheets-oneway-discussions-sync.gs` | 107 | `apps_script` | `syncDiscussionsFromGitHubOneWay`, `syncRepoReadmesMasterFromAudit` |
+| `scripts/org_repo_manager.py` | 264 | `python` | `clean_desc`, `apply_metadata`, `create_task_hub`, `wait_for_repo`, `transfer_and_configure`, `main` |
+| `scripts/rebuild_ledgers.py` | 294 | `python` | `load_json`, `write_md`, `resolve_tier_badge`, `rank_medal`, `build_readme_developer_component`, `main` |
+| `scripts/setup_labels.sh` | 34 | `shell` | `setup_labels.sh` |
+| `scripts/setup_projects_v2.py` | 419 | `python` | `gql`, `get_org_and_projects`, `get_project_fields`, `ensure_project`, `ensure_fields`, `set_field`, `add_epic`, `main` |
+| `scripts/sync_templates_from_schema.py` | 137 | `python` | `yq`, `dump_yaml`, `validate_schema`, `build_yaml_dict`, `main` |
+| `scripts/synthesize_deep_engineering_discussions.py` | 371 | `python` | `count_pure_prose_words`, `inspect_local_repo_evidence`, `synthesize_item_longform`, `rebuild_all_queue_items` |
+| `scripts/task_lifecycle_orchestrator.py` | 802 | `python` | `gh_api`, `gh_graphql`, `get_repo_file`, `put_repo_file`, `delete_repo_file`, `parse_sections`, `find_field`, `default_directory_for_layer`, `extract_task_context`, `load_repo_profile_and_dna`, … (+10) |
+| `worker/src/fanout-utils.js` | 122 | `javascript` | `normalizeRepoSlug`, `resolveFanoutTargets`, `computeSubIssueScore`, `computeProgressRatio`, `buildMirroredSubIssueBody` |
+| `worker/src/index.js` | 1614 | `javascript` | `toBase64Url`, `pemToArrayBuffer`, `createAppJwt`, `getInstallationToken`, `jsonResp`, `ghFetch`, `ghGraphQL`, `verifyApiKey`, `verifyGithubSignature`, `utf8ToBase64`, … (+16) |
+| `worker/src/media-discussions.js` | 385 | `javascript` | `getIsoWeek`, `loadMediaConfig`, `createDiscussion`, `updateDiscussion`, `handleExternalMediaPublish`, `handleMediaWebhookEvent`, `runMediaCronTick` |
+| `worker/src/projects-sync.js` | 141 | `javascript` | `classifyRepo`, `inferStatus`, `inferPriorityAndType`, `addItemAndSetFields`, `handleProjectWebhookEvent` |
+| `worker/src/staged-publication-queue.js` | 391 | `javascript` | `countPureProseWords`, `computeSlaDeliveryBadge`, `enrichWithGeminiEvidenceEngine`, `renderBilingualDiscussionPayload`, `renderBacklinkMarkdownCard`, `processNextQueuedDiscussionTick`, `buildAutoLongformBilingualProse`, `enqueueStagedMediaDiscussionItem`, `MIN_PROSE_WORDS_PER_LANG`, `METARANG_LOCKED_GLOSSARY` |
+
+### 3.1 Complete Indexed Symbols Reference (`129` Symbols)
+
+| Symbol Name | Kind | Source File & Line | Signature / Detail |
+| :--- | :--- | :--- | :--- |
+| `.github/workflows/build-science-resume.yml` | `workflow` | `.github/workflows/build-science-resume.yml:1` | `Rebuild Templates, Science Pages & Contributor Resumes` |
+| `.github/workflows/capture-3d-preview.yml` | `workflow` | `.github/workflows/capture-3d-preview.yml:1` | `Capture 3D Architecture Preview` |
+| `.github/workflows/metarang-core.yml` | `workflow` | `.github/workflows/metarang-core.yml:1` | `MetaRang Unified Governance & CI` |
+| `.github/workflows/sla-watchdog.yml` | `workflow` | `.github/workflows/sla-watchdog.yml:1` | `Automated SLA Deadline Warning & Stalled Task Unassign Watchdog` |
+| `.github/workflows/validate-task-schema.yml` | `workflow` | `.github/workflows/validate-task-schema.yml:1` | `Task Schema Audit & Autonomous Lifecycle Orchestrator (v2.2.0)` |
+| `onOpen` | `function` | `apps-script/Code.gs:9` | `()` |
+| `getConfig_` | `function` | `apps-script/Code.gs:18` | `()` |
+| `optCol_` | `function` | `apps-script/Code.gs:28` | `(row, headers, name, fallbackValue)` |
+| `setCellIfCol_` | `function` | `apps-script/Code.gs:33` | `(sheet, rowIdx1, headers, colName, val)` |
+| `publishReadyTasks` | `function` | `apps-script/Code.gs:40` | `()` |
+| `syncTemplateSchema` | `function` | `apps-script/Code.gs:122` | `()` |
+| `dispatchDueTasks` | `function` | `apps-script/Code.gs:186` | `()` |
+| `doPost` | `function` | `apps-script/Code.gs:247` | `(e)` |
+| `process_repo` | `function` | `scripts/clean_slate_transfer_prep.py:97` | `(repo_cfg, labels_cfg, apply)` |
+| `main` | `function` | `scripts/clean_slate_transfer_prep.py:257` | `()` |
+| `build_queue` | `function` | `scripts/compile_historical_events_up_to_date.py:13` | `()` |
+| `validate_yaml_document` | `function` | `scripts/generalize_approved_templates.py:24` | `(yaml_text, file_label)` |
+| `verify_child_bug_only_template` | `function` | `scripts/generalize_approved_templates.py:45` | `(org_github_dir)` |
+| `generalize_from_records` | `function` | `scripts/generalize_approved_templates.py:69` | `(records, schema)` |
+| `run_pipeline` | `function` | `scripts/generalize_approved_templates.py:110` | `(records, org_github_dir)` |
+| `load_repos` | `function` | `scripts/generate_org_gemini_context.py:17` | `()` |
+| `render_gemini_md` | `function` | `scripts/generate_org_gemini_context.py:47` | `(repo)` |
+| `generate_all` | `function` | `scripts/generate_org_gemini_context.py:76` | `(write_local_siblings)` |
+| `main` | `function` | `scripts/generate_org_gemini_context.py:131` | `()` |
+| `syncDiscussionsFromGitHubOneWay` | `function` | `scripts/google-sheets-oneway-discussions-sync.gs:7` | `()` |
+| `syncRepoReadmesMasterFromAudit` | `function` | `scripts/google-sheets-oneway-discussions-sync.gs:81` | `()` |
+| `clean_desc` | `function` | `scripts/org_repo_manager.py:80` | `(text, max_len)` |
+| `apply_metadata` | `function` | `scripts/org_repo_manager.py:87` | `(repo_name, description, homepage, topics, owning_teams, apply)` |
+| `create_task_hub` | `function` | `scripts/org_repo_manager.py:131` | `()` |
+| `wait_for_repo` | `function` | `scripts/org_repo_manager.py:167` | `(repo_name, timeout_s)` |
+| `transfer_and_configure` | `function` | `scripts/org_repo_manager.py:178` | `(targets, do_transfer, apply)` |
+| `main` | `function` | `scripts/org_repo_manager.py:230` | `()` |
+| `load_json` | `function` | `scripts/rebuild_ledgers.py:17` | `(path)` |
+| `write_md` | `function` | `scripts/rebuild_ledgers.py:22` | `(path, text)` |
+| `resolve_tier_badge` | `function` | `scripts/rebuild_ledgers.py:30` | `(total_xp)` |
+| `rank_medal` | `function` | `scripts/rebuild_ledgers.py:40` | `(rank)` |
+| `build_readme_developer_component` | `function` | `scripts/rebuild_ledgers.py:50` | `(ranked, branch_titles)` |
+| `main` | `function` | `scripts/rebuild_ledgers.py:131` | `()` |
+| `setup_labels.sh` | `script` | `scripts/setup_labels.sh:1` | `—` |
+| `gql` | `function` | `scripts/setup_projects_v2.py:18` | `(query, variables)` |
+| `get_org_and_projects` | `function` | `scripts/setup_projects_v2.py:225` | `()` |
+| `get_project_fields` | `function` | `scripts/setup_projects_v2.py:239` | `(project_id)` |
+| `ensure_project` | `function` | `scripts/setup_projects_v2.py:271` | `(owner_id, existing, spec)` |
+| `ensure_fields` | `function` | `scripts/setup_projects_v2.py:296` | `(project_id)` |
+| `set_field` | `function` | `scripts/setup_projects_v2.py:339` | `(project_id, item_id, field_id, value_dict)` |
+| `add_epic` | `function` | `scripts/setup_projects_v2.py:349` | `(project_id, fields, existing_titles, epic)` |
+| `main` | `function` | `scripts/setup_projects_v2.py:388` | `()` |
+| `yq` | `function` | `scripts/sync_templates_from_schema.py:14` | `(val)` |
+| `dump_yaml` | `function` | `scripts/sync_templates_from_schema.py:19` | `(obj, indent)` |
+| `validate_schema` | `function` | `scripts/sync_templates_from_schema.py:64` | `(schema)` |
+| `build_yaml_dict` | `function` | `scripts/sync_templates_from_schema.py:71` | `(tpl, schema_ver)` |
+| `main` | `function` | `scripts/sync_templates_from_schema.py:101` | `()` |
+| `count_pure_prose_words` | `function` | `scripts/synthesize_deep_engineering_discussions.py:20` | `(md)` |
+| `inspect_local_repo_evidence` | `function` | `scripts/synthesize_deep_engineering_discussions.py:29` | `(repo_slug, uid)` |
+| `synthesize_item_longform` | `function` | `scripts/synthesize_deep_engineering_discussions.py:103` | `(item, tasks_by_uid, completions_by_uid, repos_by_slug, dna_edges)` |
+| `rebuild_all_queue_items` | `function` | `scripts/synthesize_deep_engineering_discussions.py:285` | `()` |
+| `gh_api` | `function` | `scripts/task_lifecycle_orchestrator.py:34` | `(method, path, payload)` |
+| `gh_graphql` | `function` | `scripts/task_lifecycle_orchestrator.py:54` | `(query, variables)` |
+| `get_repo_file` | `function` | `scripts/task_lifecycle_orchestrator.py:61` | `(repo, path, ref)` |
+| `put_repo_file` | `function` | `scripts/task_lifecycle_orchestrator.py:68` | `(repo, path, text, message, branch, sha)` |
+| `delete_repo_file` | `function` | `scripts/task_lifecycle_orchestrator.py:80` | `(repo, path, message, branch, sha)` |
+| `parse_sections` | `function` | `scripts/task_lifecycle_orchestrator.py:85` | `(body)` |
+| `find_field` | `function` | `scripts/task_lifecycle_orchestrator.py:107` | `(sections, pattern)` |
+| `default_directory_for_layer` | `function` | `scripts/task_lifecycle_orchestrator.py:115` | `(layer, stack_list, task_uid)` |
+| `extract_task_context` | `function` | `scripts/task_lifecycle_orchestrator.py:149` | `(issue)` |
+| `load_repo_profile_and_dna` | `function` | `scripts/task_lifecycle_orchestrator.py:220` | `(repo_name)` |
+| `upsert_comment` | `function` | `scripts/task_lifecycle_orchestrator.py:232` | `(repo, issue_number, marker, body_md)` |
+| `attach_dual_milestone_and_labels` | `function` | `scripts/task_lifecycle_orchestrator.py:242` | `(ctx)` |
+| `run_pre_flight_audit` | `function` | `scripts/task_lifecycle_orchestrator.py:270` | `(issue)` |
+| `build_module_readme` | `function` | `scripts/task_lifecycle_orchestrator.py:330` | `(ctx, repo_name, target_dir, rationale, all_repos, existing_readme)` |
+| `build_dependency_matrix_md` | `function` | `scripts/task_lifecycle_orchestrator.py:365` | `(ctx, mirrored_map)` |
+| `publish_to_metarang_media` | `function` | `scripts/task_lifecycle_orchestrator.py:401` | `(ctx, all_repos, resolved_dir)` |
+| `provision_approved_task` | `function` | `scripts/task_lifecycle_orchestrator.py:437` | `(issue)` |
+| `reprovision_or_abort_task` | `function` | `scripts/task_lifecycle_orchestrator.py:610` | `(issue, mode)` |
+| `run_sla_watchdog` | `function` | `scripts/task_lifecycle_orchestrator.py:700` | `()` |
+| `main` | `function` | `scripts/task_lifecycle_orchestrator.py:768` | `()` |
+| `normalizeRepoSlug` | `function` | `worker/src/fanout-utils.js:6` | `(rawSlug, orgName = "WORLD-OF-METARANG")` |
+| `resolveFanoutTargets` | `function` | `worker/src/fanout-utils.js:23` | `({
+  targetRepo = "",
+  sharedRepos = "",
+  fanoutMode = "SINGLE_REPO",
+  hubRepo = "task-hub",
+  orgName = "WORLD-OF-METARANG",
+  repoRegistry = null,
+})` |
+| `computeSubIssueScore` | `function` | `worker/src/fanout-utils.js:68` | `(baseScore, totalRepoUnits)` |
+| `computeProgressRatio` | `function` | `worker/src/fanout-utils.js:74` | `(completedCount, totalCount)` |
+| `buildMirroredSubIssueBody` | `function` | `worker/src/fanout-utils.js:80` | `({
+  hubRepo = "task-hub",
+  orgName = "WORLD-OF-METARANG",
+  hubIssue,
+  parentMeta = {},
+  repoSlug,
+  peerList = [],
+  fanoutMode = "SPLIT_PER_REPO",
+  targetDirectory = "",
+})` |
+| `toBase64Url` | `function` | `worker/src/index.js:93` | `(bytes)` |
+| `pemToArrayBuffer` | `function` | `worker/src/index.js:99` | `(pem)` |
+| `createAppJwt` | `function` | `worker/src/index.js:110` | `(env)` |
+| `getInstallationToken` | `function` | `worker/src/index.js:130` | `(env)` |
+| `jsonResp` | `function` | `worker/src/index.js:152` | `(data, status = 200)` |
+| `ghFetch` | `function` | `worker/src/index.js:159` | `(env, path, options = {})` |
+| `ghGraphQL` | `function` | `worker/src/index.js:184` | `(env, query, variables = {})` |
+| `verifyApiKey` | `function` | `worker/src/index.js:200` | `(request, env)` |
+| `verifyGithubSignature` | `function` | `worker/src/index.js:205` | `(request, env, rawBody)` |
+| `utf8ToBase64` | `function` | `worker/src/index.js:221` | `(text)` |
+| `decodeBase64Utf8` | `function` | `worker/src/index.js:231` | `(b64String)` |
+| `getRepoFile` | `function` | `worker/src/index.js:241` | `(env, repo, path, branch = "main")` |
+| `putRepoFile` | `function` | `worker/src/index.js:252` | `(env, repo, path, textContent, message, branch = "main", sha = undefined)` |
+| `notifyBale` | `function` | `worker/src/index.js:265` | `(env, text, repoName = "task-hub", meta = {})` |
+| `syncPrTemplatesFromCiActions` | `function` | `worker/src/index.js:283` | `(env)` |
+| `syncCoreCallerAcrossOrg` | `function` | `worker/src/index.js:327` | `(env)` |
+| `parseIssueFormFields` | `function` | `worker/src/index.js:384` | `(body)` |
+| `findFormField` | `function` | `worker/src/index.js:409` | `(sections, pattern)` |
+| `resolveScienceAndPlatform` | `function` | `worker/src/index.js:416` | `(targetRepo, labels, repoRegistry)` |
+| `handleHubIssueSync` | `function` | `worker/src/index.js:442` | `(env, issue, action, sender)` |
+| `handlePublishHubIssue` | `function` | `worker/src/index.js:681` | `(request, env)` |
+| `handleSyncTemplates` | `function` | `worker/src/index.js:746` | `(request, env)` |
+| `handleDispatchTask` | `function` | `worker/src/index.js:860` | `(request, env)` |
+| `provisionNewOrTransferredRepo` | `function` | `worker/src/index.js:1026` | `(env, repoObj)` |
+| `handleGithubWebhook` | `function` | `worker/src/index.js:1090` | `(request, env)` |
+| `handleAutoApproveGreenPr` | `function` | `worker/src/index.js:1520` | `(request, env)` |
+| `getIsoWeek` | `function` | `worker/src/media-discussions.js:5` | `(date)` |
+| `loadMediaConfig` | `function` | `worker/src/media-discussions.js:14` | `(env, helpers)` |
+| `createDiscussion` | `function` | `worker/src/media-discussions.js:30` | `(env, helpers, repositoryId, categoryId, title, body)` |
+| `updateDiscussion` | `function` | `worker/src/media-discussions.js:47` | `(env, helpers, discussionId, title, body)` |
+| `handleExternalMediaPublish` | `function` | `worker/src/media-discussions.js:59` | `(request, env, helpers)` |
+| `handleMediaWebhookEvent` | `function` | `worker/src/media-discussions.js:101` | `(event, payload, env, helpers)` |
+| `runMediaCronTick` | `function` | `worker/src/media-discussions.js:195` | `(env, helpers)` |
+| `classifyRepo` | `function` | `worker/src/projects-sync.js:3` | `(repoName)` |
+| `inferStatus` | `function` | `worker/src/projects-sync.js:26` | `(event, payload)` |
+| `inferPriorityAndType` | `function` | `worker/src/projects-sync.js:41` | `(labels)` |
+| `addItemAndSetFields` | `function` | `worker/src/projects-sync.js:58` | `(env, helpers, projCfg, contentNodeId, fieldValues)` |
+| `handleProjectWebhookEvent` | `function` | `worker/src/projects-sync.js:101` | `(event, payload, env, helpers)` |
+| `countPureProseWords` | `function` | `worker/src/staged-publication-queue.js:19` | `(markdownText)` |
+| `computeSlaDeliveryBadge` | `function` | `worker/src/staged-publication-queue.js:29` | `(createdAtIso, mergedAtIso, slaDueIso, estimatedDays = 3)` |
+| `enrichWithGeminiEvidenceEngine` | `function` | `worker/src/staged-publication-queue.js:46` | `(item, env, helpers)` |
+| `renderBilingualDiscussionPayload` | `function` | `worker/src/staged-publication-queue.js:118` | `(item)` |
+| `renderBacklinkMarkdownCard` | `function` | `worker/src/staged-publication-queue.js:215` | `(discussionUrl, discussionNumber, uid, targetRepo)` |
+| `processNextQueuedDiscussionTick` | `function` | `worker/src/staged-publication-queue.js:224` | `(env, helpers)` |
+| `buildAutoLongformBilingualProse` | `function` | `worker/src/staged-publication-queue.js:299` | `(seed)` |
+| `enqueueStagedMediaDiscussionItem` | `function` | `worker/src/staged-publication-queue.js:340` | `(env, helpers, itemSeed)` |
+| `MIN_PROSE_WORDS_PER_LANG` | `const` | `worker/src/staged-publication-queue.js:3` | `—` |
+| `METARANG_LOCKED_GLOSSARY` | `const` | `worker/src/staged-publication-queue.js:5` | `—` |
+
+---
+
+## 4. Contracts, Schemas, ABIs & Verification Matrix
+
+Cross-repository contract alignment verified during `stage2-arch` (`AUDIT-v2026.12.19-R3`), including authoritative digests, schema invariants, and executable verification snippet.
+
+| Verified Contract / Invariant Property | Ground-Truth Value |
+| :--- | :--- |
+| `system_version` | `2.1.0` |
+| `worker_version` | `2.4.0` |
+| `scoring_matrix_schema` | `2.2.0` |
+| `xp_base_formula` | `S_task = B_level * (1 + W_tech + W_platform + W_cross)` |
+| `xp_multi_repo_gamma` | `gamma = min(2.0, 1.0 + 0.25 * (N - 1)); baseScore = round(((S_task * gamma) / N) * 10) / 10` |
+| `xp_final_formula` | `S_final = round(baseScore * Q_exec * 10) / 10 where Q_exec = round((0.70 + (weighted100/100)*0.55)*100)/100 in [0.70, 1.25]` |
+| `kpi_weights_sum` | `0.25 + 0.25 + 0.20 + 0.15 + 0.15 = 1.00` |
+| `registry_total_repositories` | `40` |
+| `registry_defect` | `schema/repo-registry.json audit-engine (REPO-040) entry has url='https://github.com/WORLD-OF-METARANG/ci-actions' and ci_profile='github-actions'` |
+| `dynamic_readme_markers` | `["<!-- METARANG-DEVELOPER-RANKING:START -->
 <div align="center">
 
-# 🌐 WORLD-OF-METARANG — `task-hub`
-### مرکز فرماندهی تسک‌های متن‌باز، معماری خودتوسعه‌گر ۳۹ مخزنی، ارزش‌گذاری XP و رزومه بین‌المللی توسعه‌دهندگان
-### Central Open-Source Task Orchestrator, 39-Repo Autonomous Governance, XP Ledger & Verified Developer Portfolios
+### 🏆 تالار افتخارات و رتبه‌بندی زنده توسعه‌دهندگان (بر اساس XP) | Developer Hall of Fame & Live XP Leaderboard
 
-[![Organization](https://img.shields.io/badge/GitHub-WORLD--OF--METARANG-0A66C2?style=for-the-badge&logo=github)](https://github.com/WORLD-OF-METARANG)
-[![Public Repositories](https://img.shields.io/badge/Open--Source_Repos-39_Active-00897B?style=for-the-badge)](./schema/repo-registry.json)
-[![AI Spec Gate](https://img.shields.io/badge/AI_Audit-Gemini_3.8_Hard_Gate-7E57C2?style=for-the-badge)](https://github.com/WORLD-OF-METARANG/ci-actions)
-[![Edge MCP](https://img.shields.io/badge/Cloudflare_Edge-/mcp_%26_/mcp/dev-F38020?style=for-the-badge&logo=cloudflare)](https://github.com/WORLD-OF-METARANG/ai-mcp-server)
-[![License: AGPL-3.0](https://img.shields.io/badge/License-GNU_AGPLv3-blue?style=for-the-badge)](./LICENSE)
+در زیست‌بوم متن‌باز **`WORLD-OF-METARANG`**، توسعه‌دهندگان قلب تپنده معماری هستند. هر خط کد پس از تأیید گیت‌های امنیتی و داوری هوشمند **Gemini AI Spec Gate** به امتیاز تخصصی (**XP**) و **رزومه بین‌المللی قابل استناد** تبدیل شده و به‌صورت زنده در میانه این مخزن ارج نهاده می‌شود.
 
-[**🇮🇷 راهنمای جامع فارسی**](#-معرفی-و-فلسفه-معماری-فارسی) · [**🏆 رتبه‌بندی زنده توسعه‌دهندگان (XP)**](#-تالار-افتخارات-و-رتبهبندی-زنده-توسعهدهندگان-بر-اساس-xp--developer-hall-of-fame--live-xp-leaderboard) · [**🇬🇧 Complete English Guide**](#-executive-overview--architecture-english) · [**🚀 ثبت تسک جدید / Open New Task**](https://github.com/WORLD-OF-METARANG/task-hub/issues/new/choose) · [**📡 دیسکاشن و رسانه / Media Hub**](https://github.com/WORLD-OF-METARANG/metarang-media/discussions)
-
-![WORLD-OF-METARANG 3D Architecture Graph](./docs/architecture/preview.png)
+*Every merged Pull Request audited by Gemini AI Spec Gate & Zero-Override CI automatically elevates a developer's live XP rank and verifiable international engineering portfolio below.*
 
 </div>
 
----
+<table align="center">
+  <tr>
+    <td align="center" width="290">
+      <a href="https://github.com/hosseinqadiri">
+        <img src="https://github.com/hosseinqadiri.png?size=120" width="96" height="96" alt="@hosseinqadiri" style="border-radius:50%;" />
+      </a><br/>
+      <strong>🥇 #1 — @hosseinqadiri</strong><br/>
+      <code>HM-2000001</code><br/>
+      <img src="https://img.shields.io/badge/Tier-L4_Grand_Architect-FFB300?style=flat-square" alt="🏛️ Grand Architect / معمار ارشد" /><br/>
+      <sub><strong>151,595.5 XP</strong> · اعتبار: <strong>98.1/100</strong></sub><br/>
+      <sub>✅ 87 تسک در 20 مخزن</sub><br/>
+      <sub>🔬 Task Governance, XP Ledger & International Resumes</sub><br/>
+      <a href="./contributors/profiles/HM-2000001.md">📄 رزومه بین‌الملل | Portfolio</a> · <a href="./contributors/evaluations/HM-2000001/">🤖 کارنامه‌های AI</a>
+    </td>
+    <td align="center" width="290">
+      <a href="https://github.com/theAwmin">
+        <img src="https://github.com/theAwmin.png?size=120" width="96" height="96" alt="@theAwmin" style="border-radius:50%;" />
+      </a><br/>
+      <strong>🥈 #2 — @theAwmin</strong><br/>
+      <code>HM-2000007</code><br/>
+      <img src="https://img.shields.io/badge/Tier-L3_Principal-7E57C2?style=flat-square" alt="⚡ Principal Engineer / مهندس راهبر" /><br/>
+      <sub><strong>7,030.0 XP</strong> · اعتبار: <strong>97.5/100</strong></sub><br/>
+      <sub>✅ 3 تسک در 1 مخزن</sub><br/>
+      <sub>🔬 Modern Frontend Engineering & Web Rendering</sub><br/>
+      <a href="./contributors/profiles/HM-2000007.md">📄 رزومه بین‌الملل | Portfolio</a> · <a href="./contributors/evaluations/HM-2000007/">🤖 کارنامه‌های AI</a>
+    </td>
+  </tr>
+</table>
 
-## 🇮🇷 معرفی و فلسفه معماری (فارسی)
+| رتبه / Rank | توسعه‌دهنده / Developer | شناسه شهروندی / Citizen ID | سطح تخصصی / Tier Badge | مجموع امتیاز / Total XP | اعتبار اجرایی / Reliability | قوی‌ترین شاخه علمی / Top Science Domain | تسک‌ها (مخازن) / Tasks (Repos) | رزومه بین‌الملل و کارنامه AI / Verified Portfolio |
+| :---: | :--- | :---: | :--- | :---: | :---: | :--- | :---: | :--- |
+| **🥇 #1** | <img src="https://github.com/hosseinqadiri.png?size=40" width="24" height="24" align="absmiddle" /> [**@hosseinqadiri**](https://github.com/hosseinqadiri) | `HM-2000001` | 🏛️ Grand Architect / معمار ارشد | **151,595.5 XP** | **98.1 / 100** | `governance-task-ledger` (حاکمیت تسک‌ها، دفترکل XP و رزومه بین‌المللی) | `87` (`20` repos) | [📘 رزومه / Resume](./contributors/profiles/HM-2000001.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000001/) |
+| **🥈 #2** | <img src="https://github.com/theAwmin.png?size=40" width="24" height="24" align="absmiddle" /> [**@theAwmin**](https://github.com/theAwmin) | `HM-2000007` | ⚡ Principal Engineer / مهندس راهبر | **7,030.0 XP** | **97.5 / 100** | `frontend-engineering` (مهندسی فرانت‌اند مدرن، وب‌اپلیکیشن و رندرینگ وب) | `3` (`1` repos) | [📘 رزومه / Resume](./contributors/profiles/HM-2000007.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000007/) |
 
-مخزن **`WORLD-OF-METARANG/task-hub`** نقطه ورودی یکپارچه (**Single Point of Entry**)، موتور ممیزی معماری و دفتر کل رسمی امتیازدهی (**XP**) و صدور **رزومه بین‌المللی متن‌باز** برای تمام **۳۹ مخزن عمومی** متاورس رنگ ([**Metaverse Rang — metarang.com**](https://metarang.com)) است.
-
-در این زیست‌بوم:
-* **مسدودسازی تسک‌های پراکنده:** در ۳۸ مخزن دیگر سازمان، ایجاد دستی فیچر یا تسک توسط `reusable-issue-guard.yml` بسته شده و تنها گزارش باگ (`bug`) مجاز است؛ تمامی تسک‌های مهندسی از همین مخزن یا پل رسمی **Google Sheets + Gemini** آغاز می‌شوند.
-* **بها دادن واقعی و قابل استناد به توسعه‌دهندگان:** هر مشارکت‌کننده با شناسه شهروندی (`HM-xxxxxxx`) پس از مرج هر Pull Request و عبور از گیت‌های امنیتی و داوری هوشمند **Gemini 3.8**، امتیاز وزنی (`XP`)، ضریب کیفیت اجرایی (`Q_exec`) و سند کارنامه مستقل هوش مصنوعی دریافت می‌کند که بلافاصله جایگاه او را در تالار افتخارات میانه همین صفحه ارتقا می‌دهد.
-
----
-
-## 🔄 چرخه حیات هوشمند تسک‌ها (تک‌مخزنی و مشترک چندمخزنی)
-
-1. **ثبت دوکاناله تسک (مستقیم در GitHub یا از طریق Gemini + Google Sheets):**
-   * تسک‌ها از طریق یکی از **۶ قالب رسمی** در `.github/ISSUE_TEMPLATE/` یا از طریق شیت مرکزی (`apps-script/Code.gs`) ثبت می‌شوند.
-   * **قانون طلایی خرد کردن تسک‌ها (حداکثر ۱۰ روز):** هیچ تسک اجرایی منفردی نباید بیش از **۱۰ روز** زمان ببرد. اپیک‌ها و تسک‌های بزرگ به زیرتسک‌های شفاف ۱ تا ۱۰ روزه شکسته می‌شوند و به‌صورت خودکار به **مایلستون‌های دوگانه (بر اساس Epic + فصل/ماه)** و برچسب‌های استاندارد متصل می‌گردند.
-2. **ممیزی عمیق پیش از اجرا توسط هوش مصنوعی (AI Deep Architectural Audit):**
-   * به محض باز شدن تسک در `task-hub`، موتور ممیزی با خواندن شناسنامه مخزن (`metarang.dna.json` از `repo-topology`)، گراف وابستگی کد (`code-graph`) و قراردادهای مرجع (`shared-contracts`)، گزارشی جامع زیر ایشو کامنت می‌کند که شامل:
-     * **پیشنهادات دقیق زیرساخت و ارتقای سازگار تکنولوژی** در مرز همان تسک.
-     * **ارجاع خودکار تغییرات بنیادین به حاکمیت دائو:** اگر ارتقای تکنولوژی نیازمند تغییر ساختاری یا شکننده باشد، به‌صورت مجزا با برچسب `rfc:dao-governance` به مخازن [`dao-governance`](https://github.com/WORLD-OF-METARANG/dao-governance) و [`executive-specs`](https://github.com/WORLD-OF-METARANG/executive-specs) لینک و ثبت می‌شود.
-     * **تعیین آدرس دقیق دایرکتوری هدف و چرایی معماری ایجاد آن.**
-3. **دروازه تأیید دو مرحله‌ای (`status:approved`) و ساخت خودکار دایرکتوری، `README.md` و شاخه:**
-   * هیچ پوشه یا شاخه‌ای پیش از تأیید معمار ساخته نمی‌شود. به محض الصاق برچسب **`status:approved`**:
-     * شاخه استاندارد `task/{TASK-UID}` در مخزن (یا مخازن) هدف ایجاد می‌شود.
-     * دایرکتوری ماژول در مسیر استاندارد فریم‌ورک مخزن ساخته می‌شود؛ اگر آن دایرکتوری فاقد `README.md` باشد، یک **`README.md` کامل** (شامل شرح تسک، علت معماری ایجاد دایرکتوری، قراردادهای ورودی/خروجی و معیارهای پذیرش) در آن تولید می‌شود و اگر از قبل `README.md` داشته باشد، به‌صورت غیرمخرب به‌روزرسانی می‌گردد.
-     * فایل مانیفست ماشین‌خوان `.metarang/tasks/{TASK-UID}.json` ثبت و **Draft PR** اولیه همراه با چک‌لیست مراحل باز می‌شود.
-4. **شفافیت ۱۰۰٪ در تسک‌های مشترک (چندمخزنی):**
-   * در تسک‌های مشترک (`cross:dual-repo` یا `cross:multi-repo`)، علاوه بر حفظ ایشوی مادر در `task-hub`، در **تمامی مخازن مشترک نیز ایشوهای همگام ایجاد می‌شود** که حاوی **جدول زنده وضعیت وابستگی‌ها (`depends_on`)** است. بنابراین هر توسعه‌دهنده بدون نیاز به جستجو در مخازن دیگر، دقیقاً در همان ایشوی متعلق به خودش می‌بیند کدام پیش‌نیاز همکارش تکمیل یا مرج شده است.
-5. **به‌روزرسانی هم‌زمان نقشه راه و انتشار در دیسکاشن‌های `metarang-media`:**
-   * در لحظه ثبت و تأیید تسک، بوردهای نقشه راه **GitHub Projects V2** (بورد کلان + بورد تخصصی) به‌روز شده و رویداد ویژگی/تسک جدید به‌صورت دوزبانه در بخش **Discussions** مخزن رسانه [`WORLD-OF-METARANG/metarang-media`](https://github.com/WORLD-OF-METARANG/metarang-media/discussions) منتشر می‌گردد.
-6. **مکانیزم ضدخطا و اصلاح دایرکتوری اشتباه (`task:reprovision` و `task:abort`):**
-   * از آنجا که اسکلت تسک روی شاخه `task/{TASK-UID}` (در قالب Draft PR) و با مانیفست `.metarang/tasks/{TASK-UID}.json` ساخته می‌شود، تاریخچه `main` هرگز آلوده نمی‌شود:
-     * اگر مسیر دایرکتوری یا نام مخزن در ایشو اصلاح شود و برچسب **`task:reprovision`** بخورد: در صورتی که توسعه‌دهنده هنوز کدنویسی نکرده باشد، مسیر قبلی پاک و مسیر و `README.md` جدید جایگزین می‌شود؛ و اگر توسعه‌دهنده کدنویسی را آغاز کرده باشد، تمام فایل‌ها بدون سوختن حتی یک خط کد با انتقال درختی Git (`git mv`) به دایرکتوری صحیح منتقل می‌شوند.
-     * با برچسب **`task:abort`**، شاخه و Draft PR اشتباه بدون هیچ ردپایی روی `main` بسته و پاک‌سازی می‌شوند.
-7. **ارزیابی مرحله‌به‌مرحله (`review:stage`) و پایش خودکار مهلت زمانی (SLA):**
-   * توسعه‌دهنده در حین کار روی Draft PR می‌تواند با هر Push و الصاق برچسب **`review:stage`**، بازخورد و امتیاز مرحله‌ای هوش مصنوعی Gemini را پیش از مرج نهایی دریافت کند.
-   * کرون‌جاب ۳۰ دقیقه‌ای سازمان، تسک‌های تخصیص‌یافته را رصد می‌کند: **۲۴ ساعت پیش از اتمام مهلت SLA** هشدار خودکار (`sla:warning`) در ایشو و پیام‌رسان بله ارسال می‌شود و در صورت عدم فعالیت پس از سررسید، تسک به‌طور خودکار آزاد (**Auto-Unassign**) می‌گردد تا روند توسعه متوقف نماند.
-
----
+> 📌 **فرمول شفاف پاداش مهندسی (`scoring-matrix.json`):** `S_final = B_level × (1 + W_tech + W_platform + W_cross) × Q_exec`  
+> مشاهده جدول کامل و فهرست مجریان فعال: [**`contributors/LEADERBOARD.md`**](./contributors/LEADERBOARD.md) · [**`contributors/ACTIVE_ROSTER.md`**](./contributors/ACTIVE_ROSTER.md) · [**`sciences/README.md`**](./sciences/README.md)
+<!-- METARANG-DEVELOPER-RANKING:END -->"]` |
+| `bale_rpc_binding` | `BALE_ROUTER -> metarang-github-bale-router (BaleRouterRPC)` |
 
 <!-- METARANG-DEVELOPER-RANKING:START -->
 <div align="center">
@@ -106,73 +397,118 @@
 > مشاهده جدول کامل و فهرست مجریان فعال: [**`contributors/LEADERBOARD.md`**](./contributors/LEADERBOARD.md) · [**`contributors/ACTIVE_ROSTER.md`**](./contributors/ACTIVE_ROSTER.md) · [**`sciences/README.md`**](./sciences/README.md)
 <!-- METARANG-DEVELOPER-RANKING:END -->
 
----
+### Mathematical XP Equity Formula (`schema/scoring-matrix.json` & `worker/src/index.js:1262-1278`)
 
-## 🧬 ۷ شاخه علمی و ماتریس ارزش‌گذاری مهندسی (`scoring-matrix.json`)
-
-تمامی ۳۹ مخزن عمومی سازمان در **۷ شاخه علمی** طبقه‌بندی شده‌اند ([مشاهده نقشه کامل علوم و مخازن](./sciences/README.md)):
-
-| شاخه علمی / Scientific Domain | پشته فناوری مرجع / Core Stack | صفحه تخصصی و مخازن |
-| :--- | :--- | :---: |
-| **۱. معماری UI/UX و دیزاین سیستم** (`UI/UX & Spatial Design`) | `Figma` · `Design Tokens` · `RTL/LTR` · `VR Spatial UX` | [`ui-ux-design-systems.md`](./sciences/ui-ux-design-systems.md) |
-| **۲. مهندسی فرانت‌اند و رندرینگ وب** (`Modern Frontend & Web3`) | `Next.js 16` · `React 19` · `TypeScript` · `Tailwind v4` · `viem + wagmi v2` | [`frontend-engineering.md`](./sciences/frontend-engineering.md) |
-| **۳. سیستم‌های توزیع‌شده و میکروسرویس** (`Distributed Backend`) | `Go 1.26` · `gRPC/Protobuf` · `Laravel 13` · `PHP 8.4` · `Redis` | [`backend-distributed.md`](./sciences/backend-distributed.md) |
-| **۴. جهان سه‌بعدی، یونیتی ۶ و GIS** (`3D Worlds, Unity 6 & GIS`) | `Unity 6` · `C#` · `WebGL / Quest 3` · `GLB/KTX2` · `PostGIS / 3D Globe` | [`3d-spatial-unity.md`](./sciences/3d-spatial-unity.md) |
-| **۵. بلاک‌چین، قرارداد هوشمند و دائو** (`Blockchain & Tokenomics`) | `Solidity 0.8.24` · `Foundry` · `Arbitrum One` · `Uniswap V3` · `DAO` | [`blockchain-cryptography.md`](./sciences/blockchain-cryptography.md) |
-| **۶. هوش مصنوعی، گراف کد و MCP** (`AI Agents, AST Graph & MCP`) | `Cloudflare Workers` · `D1 FTS5` · `Dual /mcp & /mcp/dev` · `Gemini 3.8` | [`ai-agents-mcp.md`](./sciences/ai-agents-mcp.md) |
-| **۷. امنیت سایبری و زیرساخت CI/CD** (`DevSecOps & Edge Infra`) | `ci-actions@v2` · `Semgrep SAST` · `Trivy` · `Gitleaks` · `Dokploy` | [`devops-cybersecurity.md`](./sciences/devops-cybersecurity.md) |
-
-### فرمول محاسبه امتیاز نهایی مجری (`XP`)
 $$\text{Base Task Score } (S_{\text{task}}) = B_{\text{level}} \times (1 + W_{\text{tech}} + W_{\text{platform}} + W_{\text{cross}})$$
-$$\text{Final Developer XP } (S_{\text{final}}) = S_{\text{task}} \times Q_{\text{exec}} \quad \text{where } Q_{\text{exec}} \in [0.70, 1.25]$$
+$$\text{Multi-Repo Equity Factor } (\gamma) = \min\left(2.0,\ 1.0 + 0.25 \times (N - 1)\right), \quad S_{\text{per-repo}} = \operatorname{round}_{0.1}\!\left(\frac{S_{\text{task}} \times \gamma}{N}\right)$$
+$$\text{Final Developer XP } (S_{\text{final}}) = S_{\text{per-repo}} \times Q_{\text{exec}} \quad \text{where } Q_{\text{exec}} = 0.70 + 0.55 \times \frac{\text{weighted}_{100}}{100} \in [0.70, 1.25]$$
 
-* **سطوح پایه (`B_level`):** `L1-starter = 100` · `L2-standard = 250` · `L3-advanced = 500` · `L4-architect = 1000`
-* **۵ شاخص ارزیابی کیفیت (`Q_exec`):** امنیت و انطباق ساختاری (`25%`) + پوشش تست و نمره کیفی Gemini AI (`25%`) + بهره‌وری بازبینی کد (`20%`) + تحویل به‌موقع در مهلت SLA (`15%`) + کیفیت مستندسازی و استاندارد کامیت (`15%`).
+- **`B_level` (`scoring-matrix.json`):** `L1-starter = 100` · `L2-standard = 250` · `L3-advanced = 500` · `L4-architect = 1000`
+- **`W_tech` / `W_platform` / `W_cross`:** `tech:aligned=0`, `tech:modern=0.20`, `tech:proposal=0.35` · `ui_content=0.10`, `backend_3d=0.25`, `security_blockchain=0.40` · `single_repo=0`, `dual_repo=0.15`, `multi_repo=0.30`
+- **5 Weighted KPIs (`Q_exec`):** `KPI_SECURITY_LINT` (`25%`) + `KPI_TESTS_STABILITY` (`25%`) + `KPI_REVIEW_QUALITY` (`20%`) + `KPI_SLA_TIMELINESS` (`15%`) + `KPI_DOCS_MAINTAIN` (`15%`).
 
----
+### 4.1 Canonical Verification & Integration Snippet
 
-## 🇬🇧 Executive Overview & Architecture (English)
+```bash
+# Run Python governance & template unit tests (zero .pyc output)
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 
-**`WORLD-OF-METARANG/task-hub`** is the **Single Point of Entry**, Autonomous Architecture Governance Engine, and Verified **XP & International Open-Source Portfolio Ledger** governing all **39 public repositories** of the [**Metaverse Rang (MetaRang)**](https://metarang.com) ecosystem.
+# Run Cloudflare Worker multi-repo fanout & staged media queue unit tests (8 tests)
+npm --prefix worker test
 
-### Key Engineering & Governance Capabilities
-1. **Dual-Channel Task Authoring (GitHub Forms + Gemini/Google Sheets Bridge):**
-   * Tasks are authored either directly via the **6 domain YAML templates** (`.github/ISSUE_TEMPLATE/`) or classified in batches via the dedicated Gemini Task-Authoring workflow synced through **Google Sheets (`apps-script/Code.gs`)** with automated template schema archival (`schema/templates-archive/`).
-   * **Strict `≤ 10-Day` Decomposition Rule & Dual Milestones:** Large initiatives are decomposed into focused tasks of **at most 10 days**, automatically categorized under **Dual Milestones** (*Epic Milestone* + *Quarterly/Monthly Delivery Milestone*) and standardized taxonomy labels.
-2. **Deep Pre-Flight AI Audit & Two-Stage Directory Scaffolding (`status:approved`):**
-   * Upon issue creation, the AI Architect inspects `metarang.dna.json` (`repo-topology`), AST blast radius (`code-graph`), and canonical schemas (`shared-contracts`), posting an architectural audit comment with non-breaking infrastructure/technology recommendations, proposed target module path, and architectural rationale.
-   * Fundamental or breaking technology upgrades are automatically spun out and linked as formal **RFC / ADR proposals** for [`dao-governance`](https://github.com/WORLD-OF-METARANG/dao-governance) and [`executive-specs`](https://github.com/WORLD-OF-METARANG/executive-specs) (`rfc:dao-governance`).
-   * Once an architect applies **`status:approved`**, the orchestrator automatically creates branch `task/{TASK-UID}`, scaffolds the target directory, generates a comprehensive module **`README.md`** (or non-destructively updates an existing `README.md`), writes `.metarang/tasks/{TASK-UID}.json`, and opens a linked **Draft PR**.
-3. **100% Transparent Multi-Repository Tasks & Live Roadmap / Media Broadcast:**
-   * For shared cross-repository tasks (`cross:dual-repo`, `cross:multi-repo`), `task-hub` retains the master issue while **automatically mirroring linked child issues into every participating repository** with a live **Cross-Repo Dependency Status Table**—allowing every developer to track upstream/downstream peer dependencies directly inside their assigned issue.
-   * Simultaneously, **GitHub Projects V2** roadmaps update in real time and bilingual event announcements publish automatically to [**`WORLD-OF-METARANG/metarang-media` Discussions**](https://github.com/WORLD-OF-METARANG/metarang-media/discussions).
-4. **Error-Proof Directory Relocation (`task:reprovision`) & Stage Checkpoints (`review:stage`):**
-   * If a scaffolded directory path or target repository needs correction, editing the issue and applying **`task:reprovision`** reconciles `.metarang/tasks/{TASK-UID}.json`—cleanly replacing untouched scaffolds or executing a lossless Git tree move (`git mv`) if developer commits already exist on `task/{TASK-UID}`, without ever polluting `main`.
-   * Applying **`review:stage`** on a Draft PR triggers an intermediate Gemini 3.8 stage-checkpoint review prior to final merge.
-   * Automated 30-minute SLA timers post a **24-hour warning (`sla:warning`)** via GitHub & Bale and **auto-unassign** stalled tasks upon SLA expiration.
+# Rebuild live science pages, leaderboard, portfolios & README markers
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/rebuild_ledgers.py
+```
 
 ---
 
-## 🗂️ ساختار مخزن و قالب‌های رسمی | Repository Map & Official Task Templates
+## 5. Exact Install, Sync, Build & Test Commands
 
-| مسیر / Path | نقش در معماری / Architectural Role |
-| :--- | :--- |
-| `.github/ISSUE_TEMPLATE/` | ۶ قالب رسمی ثبت تسک (`01-ui-ux`, `02-frontend`, `03-backend`, `04-3d-unity`, `05-blockchain-ai-security`, `06-cross-repo-epic`) |
-| `contributors/` | تالار افتخارات (`LEADERBOARD.md`)، مجریان فعال (`ACTIVE_ROSTER.md`)، رزومه‌های بین‌الملل (`profiles/HM-*.md`) و کارنامه‌های هوش مصنوعی (`evaluations/`) |
-| `ledger/` | دفتر کل ماشین‌خوان تسک‌ها (`tasks-index.json`)، تکمیل‌های تأییدشده (`verified-completions.json`) و لاگ متقاضیان (`applicants-log.json`) |
-| `schema/` | رجیستری ۳۹ مخزن (`repo-registry.json`)، گراف معماری سه‌بعدی (`architecture-graph.json`)، ماتریس امتیاز (`scoring-matrix.json`) و اسکیمای قالب‌ها (`v2.2.0`) |
-| `sciences/` | صفحات زنده ۷ شاخه علمی، پشته فناوری و برترین متخصصان هر حوزه |
-| `apps-script/` & `worker/` | پل دوطرفه Google Sheets (`Code.gs`) و ورکر حکمرانی کلودفلر (توزیع تسک، محاسبه ۵ شاخص KPI، همگام‌سازی Projects V2 و `metarang-media`) |
-| `docs/architecture/` | نمایشگر تعاملی گراف سه‌بعدی WebGL/Three.js معماری ۳۹ مخزن سازمان |
+Execute these verified local commands before committing or opening a Pull Request. All commands preserve LF-only line endings and avoid leaving untracked `.pyc` bytecode artifacts.
 
-### 🚀 راهنمای سریع مشارکت برای توسعه‌دهندگان | Quick Start for Contributors
-1. در بخش [**Issues**](https://github.com/WORLD-OF-METARANG/task-hub/issues) تسک دارای برچسب `status:approved` متناسب با تخصص خود را انتخاب کرده و زیر آن کامنت بگذارید:  
-   `/apply @YourGitHubUsername HM-XXXXXXX`
-2. روی شاخه ازپیش‌ساخته‌شده `task/{TASK-UID}` و Draft PR مربوطه کدنویسی کنید (برای دریافت بازخورد میانی هوش مصنوعی در هر مرحله، برچسب `review:stage` بزنید).
-3. پس از تکمیل تست‌ها، PR را از حالت Draft خارج کنید تا پس از تأیید گیت‌های امنیتی و **Gemini 3.8 AI Spec Hard Gate**، امتیاز XP و رزومه بین‌المللی شما به‌طور خودکار در میانه همین صفحه ثبت شود.
+```bash
+# 1. Clone & enter repository
+git clone https://github.com/WORLD-OF-METARANG/task-hub.git
+cd task-hub
+
+# 2. Install Cloudflare Worker dev dependencies (wrangler ^3.109.0)
+npm --prefix worker ci
+
+# 3. Verify all 5 Python unit tests + 8 Node.js Worker tests (13/13 passing)
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
+npm --prefix worker test
+
+# 4. Run Worker locally or deploy (requires wrangler secrets)
+npm --prefix worker run dev
+# npm --prefix worker run deploy
+```
 
 ---
 
-<div align="center">
-  <sub>Built with Open-Source Transparency by <strong><a href="https://github.com/WORLD-OF-METARANG">WORLD-OF-METARANG</a></strong> · Powered by <a href="https://metarang.com">Metaverse Rang</a> · Licensed under <a href="./LICENSE">GNU AGPL-3.0</a></sub>
-</div>
+## 6. Environment & Runtime Configuration Matrix
+
+Never commit `.env` files, private keys, or webhook secrets. Configure runtime secrets exclusively through Cloudflare `wrangler secret put` or GitHub Actions repository/organization secrets.
+
+| Variable / Binding | Scope | Required | Purpose & Security Constraint |
+| :--- | :--- | :---: | :--- |
+| `GITHUB_ORG` / `HUB_REPO` / `HUB_BRANCH` | `worker/wrangler.toml` `[vars]` | Yes | Public non-secret coordinates (`WORLD-OF-METARANG`, `task-hub`, `main`). |
+| `GITHUB_APP_ID` & `GITHUB_INSTALLATION_ID` | Cloudflare Worker Secrets | Yes | GitHub App RS256 JWT credentials minting short-lived installation tokens. |
+| `GITHUB_PRIVATE_KEY_PEM` | Cloudflare Worker Secret | Yes | PKCS#8 PEM key for RS256 JWT signing via Web Crypto API (never commit). |
+| `WORKER_API_KEY` | Cloudflare Worker Secret | Yes | Shared API key authenticating Google Sheets Apps Script and `audit-engine` `/api/audit/*` calls. |
+| `GITHUB_WEBHOOK_SECRET` | Cloudflare Worker Secret | Yes (CRITICAL) | HMAC-SHA256 secret for `X-Hub-Signature-256`; MUST be set (see finding `SEC-TH-01` fail-open defect). |
+| `BALE_ROUTER` (Service Binding) | `worker/wrangler.toml` `[[services]]` | Yes | Private Cloudflare RPC binding to `metarang-github-bale-router` (`BaleRouterRPC`). |
+| `GOVERNANCE_APP_ID` & `GOVERNANCE_APP_PRIVATE_KEY` | GitHub Actions Secrets | Yes | Used by `sla-watchdog.yml` and `validate-task-schema.yml` via `actions/create-github-app-token`. |
+
+---
+
+## 7. Zero-Override 4-Gate `ci-actions@v2` Governance & Active Forensic Findings
+
+Every Pull Request is governed by the four mandatory `WORLD-OF-METARANG/ci-actions@v2` gates (`governance`, `auto-ci`, `security-gate`, `ai-spec-gate`) enforcing DCO (`git commit -s`), Conventional Commits, valid `Citizen-ID`, 40-char Commit SHA action pinning, LF line endings, SHA-256 hashing, and zero inline scanner suppressions.
+
+| Gate Layer | Workflow Caller | Enforcement Scope |
+| :--- | :--- | :--- |
+| **Layer 1 — Governance** | `reusable-pr-governance.yml@v2` | Conventional Commit title, `Citizen-ID` (`HM-*`), DCO `Signed-off-by`, `Task-UID`, and `task-hub` linked sub-issue verification. |
+| **Layer 2 — Auto-CI** | `reusable-auto-ci.yml@v2` | Stack detection (Python / Node.js / Go / Solidity / JSON / YAML), deterministic unit tests, and zero-error JSON/schema linting. |
+| **Layer 3 — Security Gate** | `reusable-security-gate.yml@v2` | Gitleaks secret scan, Semgrep SAST (SHA-256 mandatory, zero inline bypasses), Trivy dependency scan, and AI Redteam review. |
+| **Layer 4 — AI Spec Hard Gate** | `reusable-ai-spec-gate.yml@v2` | Gemini architectural compliance audit against linked sub-issue acceptance criteria, sequential queueing (`needs: [governance, security-gate]`). |
+
+### 7.1 Verified Security, Drift & CI Findings (`AUDIT-v2026.12.19-R3`)
+
+| Finding ID | Severity | Location | Forensic Observation |
+| :--- | :---: | :--- | :--- |
+| **SEC-TH-01** | **CRITICAL** | `worker/src/index.js:205-206` | `verifyGithubSignature()` fails open (`if (!env.GITHUB_WEBHOOK_SECRET) return true;`), allowing any unauthenticated HTTP caller to forge `pull_request.closed` webhooks, mint arbitrary XP in `ledger/verified-completions.json`, and trigger privileged GitHub App writes if the secret is ever unset. |
+| **SEC-TH-02** | **HIGH** | `worker/src/index.js:200-219, 1520-1545` | `verifyApiKey()`, `verifyGithubSignature()`, and unwired `handleAutoApproveGreenPr()` compare secrets (`WORKER_API_KEY`, `X-Hub-Signature-256`) with non-constant-time `===`/`!==` operators instead of `crypto.subtle.timingSafeEqual`, introducing timing side-channels alongside dead privileged code (`handleAutoApproveGreenPr`). |
+| **SEC-TH-03** | **HIGH** | `.github/workflows/metarang-core.yml:1-48` | Tier-0 `task-hub` completely omits the `security-gate` job (`reusable-security-gate.yml@v2`), disabling Gitleaks secret scanning, Semgrep SAST, Trivy, and AI Redteam on Pull Requests; `ai-spec-gate` also lacks `security-gate` in `needs:`. |
+| **SEC-TH-04** | **MEDIUM** | `schema/repo-registry.json & worker/src/index.js:1259` | `schema/repo-registry.json` lists `audit-engine` (`REPO-040`) with stale `url: https://github.com/WORLD-OF-METARANG/ci-actions` and `ci_profile: github-actions`; `worker/src/index.js:1259` excludes `'all-39-repos'` but NOT `'all-40-repos'` from `repoSet`, skewing multi-repo XP division on 40-repo epics. |
+| **SEC-TH-05** | **MEDIUM** | `metarang.dna.json, worker/wrangler.toml:10-12 & .github/workflows/{build-science-resume,sla-watchdog}.yml` | `metarang.dna.json` reports `has_agents_md: false`, `atomic_lock_peers: []`, and `mandatory_verification_commands: []`; `wrangler.toml` comments state 30-minute heartbeat while cron is `*/10 * * * *`; automated workflow commits omit `-s` DCO sign-off. |
+
+---
+
+## 8. `task-hub` Issue-First Workflow, XP Attribution & Governance Vaults
+
+No direct commits to `main` are permitted. Every engineering change originates as an approved issue in `WORLD-OF-METARANG/task-hub`, links a repository sub-issue assigned before branch push, and settles verified XP into the international open-source portfolio upon merge.
+
+1. Verify or create the linked repository sub-issue, assign the contributor, and attach it to its parent `WORLD-OF-METARANG/task-hub` epic via the GitHub Sub-Issues API **before** pushing any branch.
+2. Implement changes on a scoped feature branch (`feat/...` or `fix/...`), run local tests without leaving `.pyc` binaries, and verify LF-only line endings.
+3. Sign every commit with `git commit -s` (DCO) using Conventional Commit format referencing `(TASK-UID)`, and declare `Task-UID`, `Citizen-ID`, and `Closes WORLD-OF-METARANG/task-hub#<issue>` in the PR body.
+4. Pass all 4 `ci-actions@v2` gates with `0 fail` and `0 pending` so verified XP (`S_final = S_task × Q_exec`) settles automatically into the **XP Equity Ledger**.
+
+### 8.1 Prioritized `task-hub` Evolution Roadmap
+
+| Priority | Proposed Task-UID | Parent Epic | Deliverable & Acceptance Criteria | Target Impact |
+| :---: | :--- | :--- | :--- | :--- |
+| **P0** | `MR-TH-01-FAILCLOSED-WEBHOOK` | `MR-INFRA-04-WORKER` | Fail-closed `verifyGithubSignature()` when `GITHUB_WEBHOOK_SECRET` is empty, switch all secret/HMAC checks to constant-time `crypto.subtle.timingSafeEqual`, and remove or formally gate dead `handleAutoApproveGreenPr()`. | Eliminates critical XP-forgery and unauthenticated webhook takeover vector. |
+| **P0** | `MR-TH-02-RESTORE-SEC-GATE` | `MR-INFRA-03-CI` | Add `security-gate` (`reusable-security-gate.yml@v2`) to `.github/workflows/metarang-core.yml` with `ai-spec-gate.needs: [governance, security-gate]` and add `-s` DCO sign-off to automated bot commits. | Restores full 4-gate Zero-Override DevSecOps protection on Tier-0 hub. |
+| **P1** | `MR-TH-03-REGISTRY-40-SYNC` | `MR-AUDIT-05-RESUME-CI-FIX` | Correct `audit-engine` URL (`https://github.com/WORLD-OF-METARANG/audit-engine`) and `ci_profile: python` in `schema/repo-registry.json`, and exclude `'all-40-repos'` in `worker/src/index.js:1259`. | Ensures 40/40 repository metadata parity and accurate multi-repo XP math. |
+| **P1** | `MR-TH-04-XP-GAMMA-TEST-SUITE` | `MR-INFRA-04-WORKER` | Add deterministic unit tests for `verifyGithubSignature`, `Q_exec` bounds `[0.70, 1.25]`, `multiRepoGamma` ceiling `2.0`, and `task_lifecycle_orchestrator.py` state transitions. | Raises confidence on XP accounting and autonomous issue orchestration. |
+| **P2** | `MR-TH-05-DO-LEDGER-SERIALIZER` | `MR-INFRA-04-WORKER` | Introduce a Cloudflare Durable Object write queue for `ledger/*.json` commits and refresh `metarang.dna.json` (`has_agents_md: true`, peers, verify commands). | Eliminates GitHub 409 SHA conflicts under concurrent contributor merges. |
+
+### 8.2 Synchronized Five-Vault Forensic Archive
+
+| Governance Vault | Repository & Branch | Synchronized Artifact Path |
+| :--- | :--- | :--- |
+| **Vault 1 — `audit-engine`** | `feat/forensic-catalog-stages` (`PR #10`) | `catalog/architecture-topology/task-hub/FORENSIC_DOSSIER.md` & `technical-analysis.json` |
+| **Vault 2 — `code-graph`** | `feat/mr-readme-00-intel-mesh` (`PR #8`) | `snapshots/repos/task-hub.symbols.json` |
+| **Vault 3 — `repo-topology`** | `feat/mr-readme-00-intel-mesh` (`PR #7`) | `topology/agents-guides/task-hub.GEMINI.md` |
+| **Vault 4 — `executive-specs`** | `feat/mr-readme-00-intel-mesh` (`PR #4`) | `architecture/dossiers/architecture-topology/task-hub-charter.md` |
+| **Vault 5 — `metarang-media`** | `feat/mr-readme-00-intel-mesh` (`PR #109`) | `geo-dossiers/task-hub.md` |
