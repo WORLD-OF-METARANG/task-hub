@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-20T05:02:10.943Z",
+  "updated_at": "2026-12-20T06:25:51.468Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -1423,6 +1423,21 @@
       ],
       "issue_number": 101,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/101",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-XP-BALE-NOTIFY-01",
+      "epic_uid": "EP-INFRA-00",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "tier": "L4-architect",
+      "base_score": 1600,
+      "template_version": "v2.3.0",
+      "stage": "scheduled",
+      "sla_due": "",
+      "depends_on": [],
+      "issue_number": 102,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/102",
       "source": "google-sheets"
     }
   ]
