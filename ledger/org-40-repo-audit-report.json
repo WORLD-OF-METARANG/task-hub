@@ -1,11 +1,11 @@
 {
   "schema_version": "2.3.0",
   "audit_version": "AUDIT-v2026.12.19-R3",
-  "generated_at": "2026-12-20T14:07:09Z",
+  "generated_at": "2026-12-20T14:09:28Z",
   "total_repositories": 40,
-  "forensic_dossiers_staged": "23/40",
-  "readme_7lang_merged": 1,
-  "readme_7lang_open_prs": 22,
+  "forensic_dossiers_staged": "40/40",
+  "readme_7lang_merged": 20,
+  "readme_7lang_open_prs": 20,
   "repositories": [
     {
       "repo_id": "REPO-001",
@@ -19,7 +19,7 @@
       "forensic_stage": "stage5a-frontend-core",
       "dossier_status": "STAGED_IN_5_VAULTS",
       "readme_pr_status": "OPEN_PR",
-      "locales_synced": "7/7 STAGED",
+      "locales_synced": "7/7 STAGED (PR #246)",
       "microdata_schema": true
     },
     {
@@ -34,7 +34,7 @@
       "forensic_stage": "stage5a-frontend-core",
       "dossier_status": "STAGED_IN_5_VAULTS",
       "readme_pr_status": "OPEN_PR",
-      "locales_synced": "7/7 STAGED",
+      "locales_synced": "7/7 STAGED (PR #214)",
       "microdata_schema": true
     },
     {
@@ -49,7 +49,7 @@
       "forensic_stage": "stage5a-frontend-core",
       "dossier_status": "STAGED_IN_5_VAULTS",
       "readme_pr_status": "OPEN_PR",
-      "locales_synced": "7/7 STAGED",
+      "locales_synced": "7/7 STAGED (PR #27)",
       "microdata_schema": true
     },
     {
@@ -64,7 +64,7 @@
       "forensic_stage": "stage5b-portals",
       "dossier_status": "STAGED_IN_5_VAULTS",
       "readme_pr_status": "OPEN_PR",
-      "locales_synced": "7/7 STAGED",
+      "locales_synced": "7/7 STAGED (PR #22)",
       "microdata_schema": true
     },
     {
@@ -79,7 +79,7 @@
       "forensic_stage": "stage5b-portals",
       "dossier_status": "STAGED_IN_5_VAULTS",
       "readme_pr_status": "OPEN_PR",
-      "locales_synced": "7/7 STAGED",
+      "locales_synced": "7/7 STAGED (PR #24)",
       "microdata_schema": true
     },
     {
@@ -90,12 +90,12 @@
       "science_branch": "frontend-engineering",
       "layer": "frontend",
       "ci_profile": "node-vite",
-      "stability_score_pct": 86,
-      "forensic_stage": "queued-stage6-to-8b",
-      "dossier_status": "QUEUED",
-      "readme_pr_status": "QUEUED",
-      "locales_synced": "1/7 EN",
-      "microdata_schema": false
+      "stability_score_pct": 90,
+      "forensic_stage": "stage5b-portals",
+      "dossier_status": "STAGED_IN_5_VAULTS",
+      "readme_pr_status": "OPEN_PR",
+      "locales_synced": "7/7 STAGED (PR #16)",
+      "microdata_schema": true
     },
     {
       "repo_id": "REPO-007",
@@ -105,12 +105,12 @@
       "science_branch": "backend-distributed",
       "layer": "backend",
       "ci_profile": "golang",
-      "stability_score_pct": 86,
-      "forensic_stage": "queued-stage6-to-8b",
-      "dossier_status": "QUEUED",
-      "readme_pr_status": "QUEUED",
-      "locales_synced": "1/7 EN",
-      "microdata_schema": false
+      "stability_score_pct": 90,
+      "forensic_stage": "stage6-backend",
+      "dossier_status": "STAGED_IN_5_VAULTS",
+      "readme_pr_status": "OPEN_PR",
+      "locales_synced": "7/7 STAGED (PR #248)",
+      "microdata_schema": true
     },
     {
       "repo_id": "REPO-008",
@@ -120,12 +120,12 @@
       "science_branch": "backend-distributed",
       "layer": "backend",
       "ci_profile": "golang",
-      "stability_score_pct": 86,
-      "forensic_stage": "queued-stage6-to-8b",
-      "dossier_status": "QUEUED",
-      "readme_pr_status": "QUEUED",
-      "locales_synced": "1/7 EN",
-      "microdata_schema": false
+      "stability_score_pct": 93,
+      "forensic_stage": "stage6-backend",
+      "dossier_status": "STAGED_IN_5_VAULTS",
+      "readme_pr_status": "MERGED",
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true
     },
     {
       "repo_id": "REPO-009",
@@ -139,7 +139,7 @@
       "forensic_stage": "stage5b-portals",
       "dossier_status": "STAGED_IN_5_VAULTS",
       "readme_pr_status": "OPEN_PR",
-      "locales_synced": "7/7 STAGED",
+      "locales_synced": "7/7 STAGED (PR #124)",
       "microdata_schema": true
     },
     {
@@ -150,12 +150,12 @@
       "science_branch": "backend-distributed",
       "layer": "backend",
       "ci_profile": "php-laravel",
-      "stability_score_pct": 86,
-      "forensic_stage": "queued-stage6-to-8b",
-      "dossier_status": "QUEUED",
-      "readme_pr_status": "QUEUED",
-      "locales_synced": "1/7 EN",
-      "microdata_schema": false
+      "stability_score_pct": 90,
+      "forensic_stage": "stage6-backend",
+      "dossier_status": "STAGED_IN_5_VAULTS",
+      "readme_pr_status": "OPEN_PR",
+      "locales_synced": "7/7 STAGED (PR #48)",
+      "microdata_schema": true
     },
     {
       "repo_id": "REPO-011",
@@ -165,12 +165,12 @@
       "science_branch": "backend-distributed",
       "layer": "backend",
       "ci_profile": "php-laravel",
-      "stability_score_pct": 86,
-      "forensic_stage": "queued-stage6-to-8b",
-      "dossier_status": "QUEUED",
-      "readme_pr_status": "QUEUED",
-      "locales_synced": "1/7 EN",
-      "microdata_schema": false
+      "stability_score_pct": 90,
+      "forensic_stage": "stage6-backend",
+      "dossier_status": "STAGED_IN_5_VAULTS",
+      "readme_pr_status": "OPEN_PR",
+      "locales_synced": "7/7 STAGED (PR #43)",
+      "microdata_schema": true
     },
     {
       "repo_id": "REPO-012",
@@ -180,11 +180,11 @@
       "science_branch": "backend-distributed",
       "layer": "backend",
       "ci_profile": "i18n-json",
-      "stability_score_pct": 90,
+      "stability_score_pct": 93,
       "forensic_stage": "stage4-ui-i18n",
       "dossier_status": "STAGED_IN_5_VAULTS",
-      "readme_pr_status": "OPEN_PR",
-      "locales_synced": "7/7 STAGED",
+      "readme_pr_status": "MERGED",
+      "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
     },
     {
@@ -195,12 +195,12 @@
       "science_branch": "backend-distributed",
       "layer": "gis",
       "ci_profile": "node-express",
-      "stability_score_pct": 86,
-      "forensic_stage": "queued-stage6-to-8b",
-      "dossier_status": "QUEUED",
-      "readme_pr_status": "QUEUED",
-      "locales_synced": "1/7 EN",
-      "microdata_schema": false
+      "stability_score_pct": 90,
+      "forensic_stage": "stage6-backend",
+      "dossier_status": "STAGED_IN_5_VAULTS",
+      "readme_pr_status": "OPEN_PR",
+      "locales_synced": "7/7 STAGED (PR #33)",
+      "microdata_schema": true
     },
     {
       "repo_id": "REPO-014",
@@ -210,12 +210,12 @@
       "science_branch": "3d-spatial-unity",
       "layer": "3d-unity",
       "ci_profile": "unity6",
-      "stability_score_pct": 86,
-      "forensic_stage": "queued-stage6-to-8b",
-      "dossier_status": "QUEUED",
-      "readme_pr_status": "QUEUED",
-      "locales_synced": "1/7 EN",
-      "microdata_schema": false
+      "stability_score_pct": 90,
+      "forensic_stage": "stage7-spatial-gis",
+      "dossier_status": "STAGED_IN_5_VAULTS",
+      "readme_pr_status": "OPEN_PR",
+      "locales_synced": "7/7 STAGED (PR #37)",
+      "microdata_schema": true
     },
     {
       "repo_id": "REPO-015",
@@ -225,12 +225,12 @@
       "science_branch": "3d-spatial-unity",
       "layer": "3d-unity",
       "ci_profile": "game-server",
-      "stability_score_pct": 86,
-      "forensic_stage": "queued-stage6-to-8b",
-      "dossier_status": "QUEUED",
-      "readme_pr_status": "QUEUED",
-      "locales_synced": "1/7 EN",
-      "microdata_schema": false
+      "stability_score_pct": 90,
+      "forensic_stage": "stage7-spatial-gis",
+      "dossier_status": "STAGED_IN_5_VAULTS",
+      "readme_pr_status": "OPEN_PR",
+      "locales_synced": "7/7 STAGED (PR #17)",
+      "microdata_schema": true
     },
     {
       "repo_id": "REPO-016",
@@ -240,12 +240,12 @@
       "science_branch": "3d-spatial-unity",
       "layer": "3d-unity",
       "ci_profile": "assets-3d-glb",
-      "stability_score_pct": 86,
-      "forensic_stage": "queued-stage6-to-8b",
-      "dossier_status": "QUEUED",
-      "readme_pr_status": "QUEUED",
-      "locales_synced": "1/7 EN",
-      "microdata_schema": false
+      "stability_score_pct": 93,
+      "forensic_stage": "stage7-spatial-gis",
+      "dossier_status": "STAGED_IN_5_VAULTS",
+      "readme_pr_status": "MERGED",
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true
     },
     {
       "repo_id": "REPO-017",
@@ -255,12 +255,12 @@
       "science_branch": "3d-spatial-unity",
       "layer": "gis",
       "ci_profile": "gis-geojson",
-      "stability_score_pct": 86,
-      "forensic_stage": "queued-stage6-to-8b",
-      "dossier_status": "QUEUED",
-      "readme_pr_status": "QUEUED",
-      "locales_synced": "1/7 EN",
-      "microdata_schema": false
+      "stability_score_pct": 93,
+      "forensic_stage": "stage7-spatial-gis",
+      "dossier_status": "STAGED_IN_5_VAULTS",
+      "readme_pr_status": "MERGED",
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true
     },
     {
       "repo_id": "REPO-018",
@@ -270,12 +270,12 @@
       "science_branch": "blockchain-cryptography",
       "layer": "blockchain",
       "ci_profile": "solidity-foundry",
-      "stability_score_pct": 86,
-      "forensic_stage": "queued-stage6-to-8b",
-      "dossier_status": "QUEUED",
-      "readme_pr_status": "QUEUED",
-      "locales_synced": "1/7 EN",
-      "microdata_schema": false
+      "stability_score_pct": 90,
+      "forensic_stage": "stage8a-web3",
+      "dossier_status": "STAGED_IN_5_VAULTS",
+      "readme_pr_status": "OPEN_PR",
+      "locales_synced": "7/7 STAGED (PR #29)",
+      "microdata_schema": true
     },
     {
       "repo_id": "REPO-019",
@@ -285,12 +285,12 @@
       "science_branch": "blockchain-cryptography",
       "layer": "blockchain",
       "ci_profile": "solidity-foundry",
-      "stability_score_pct": 86,
-      "forensic_stage": "queued-stage6-to-8b",
-      "dossier_status": "QUEUED",
-      "readme_pr_status": "QUEUED",
-      "locales_synced": "1/7 EN",
-      "microdata_schema": false
+      "stability_score_pct": 90,
+      "forensic_stage": "stage8a-web3",
+      "dossier_status": "STAGED_IN_5_VAULTS",
+      "readme_pr_status": "OPEN_PR",
+      "locales_synced": "7/7 STAGED (PR #11)",
+      "microdata_schema": true
     },
     {
       "repo_id": "REPO-020",
@@ -300,12 +300,12 @@
       "science_branch": "blockchain-cryptography",
       "layer": "blockchain",
       "ci_profile": "solidity-foundry",
-      "stability_score_pct": 86,
-      "forensic_stage": "queued-stage6-to-8b",
-      "dossier_status": "QUEUED",
-      "readme_pr_status": "QUEUED",
-      "locales_synced": "1/7 EN",
-      "microdata_schema": false
+      "stability_score_pct": 90,
+      "forensic_stage": "stage8b-web3",
+      "dossier_status": "STAGED_IN_5_VAULTS",
+      "readme_pr_status": "OPEN_PR",
+      "locales_synced": "7/7 STAGED (PR #49)",
+      "microdata_schema": true
     },
     {
       "repo_id": "REPO-021",
@@ -315,12 +315,12 @@
       "science_branch": "blockchain-cryptography",
       "layer": "blockchain",
       "ci_profile": "solidity-foundry",
-      "stability_score_pct": 86,
-      "forensic_stage": "queued-stage6-to-8b",
-      "dossier_status": "QUEUED",
-      "readme_pr_status": "QUEUED",
-      "locales_synced": "1/7 EN",
-      "microdata_schema": false
+      "stability_score_pct": 90,
+      "forensic_stage": "stage8b-web3",
+      "dossier_status": "STAGED_IN_5_VAULTS",
+      "readme_pr_status": "OPEN_PR",
+      "locales_synced": "7/7 STAGED (PR #58)",
+      "microdata_schema": true
     },
     {
       "repo_id": "REPO-022",
@@ -330,12 +330,12 @@
       "science_branch": "blockchain-cryptography",
       "layer": "blockchain",
       "ci_profile": "solidity-js",
-      "stability_score_pct": 86,
-      "forensic_stage": "queued-stage6-to-8b",
-      "dossier_status": "QUEUED",
-      "readme_pr_status": "QUEUED",
-      "locales_synced": "1/7 EN",
-      "microdata_schema": false
+      "stability_score_pct": 93,
+      "forensic_stage": "stage8a-web3",
+      "dossier_status": "STAGED_IN_5_VAULTS",
+      "readme_pr_status": "MERGED",
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true
     },
     {
       "repo_id": "REPO-023",
@@ -345,12 +345,12 @@
       "science_branch": "blockchain-cryptography",
       "layer": "blockchain",
       "ci_profile": "abi-json",
-      "stability_score_pct": 86,
-      "forensic_stage": "queued-stage6-to-8b",
-      "dossier_status": "QUEUED",
-      "readme_pr_status": "QUEUED",
-      "locales_synced": "1/7 EN",
-      "microdata_schema": false
+      "stability_score_pct": 93,
+      "forensic_stage": "stage8a-web3",
+      "dossier_status": "STAGED_IN_5_VAULTS",
+      "readme_pr_status": "MERGED",
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true
     },
     {
       "repo_id": "REPO-024",
@@ -360,12 +360,12 @@
       "science_branch": "blockchain-cryptography",
       "layer": "blockchain",
       "ci_profile": "cloudflare-worker",
-      "stability_score_pct": 86,
-      "forensic_stage": "queued-stage6-to-8b",
-      "dossier_status": "QUEUED",
-      "readme_pr_status": "QUEUED",
-      "locales_synced": "1/7 EN",
-      "microdata_schema": false
+      "stability_score_pct": 90,
+      "forensic_stage": "stage8b-web3",
+      "dossier_status": "STAGED_IN_5_VAULTS",
+      "readme_pr_status": "OPEN_PR",
+      "locales_synced": "7/7 STAGED (PR #6)",
+      "microdata_schema": true
     },
     {
       "repo_id": "REPO-025",
@@ -375,11 +375,11 @@
       "science_branch": "ai-agents-mcp",
       "layer": "ai",
       "ci_profile": "node-ts",
-      "stability_score_pct": 90,
+      "stability_score_pct": 93,
       "forensic_stage": "stage3-ai-mcp",
       "dossier_status": "STAGED_IN_5_VAULTS",
-      "readme_pr_status": "OPEN_PR",
-      "locales_synced": "7/7 STAGED",
+      "readme_pr_status": "MERGED",
+      "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
     },
     {
@@ -394,7 +394,7 @@
       "forensic_stage": "stage3-ai-mcp",
       "dossier_status": "STAGED_IN_5_VAULTS",
       "readme_pr_status": "OPEN_PR",
-      "locales_synced": "7/7 STAGED",
+      "locales_synced": "7/7 STAGED (PR #117)",
       "microdata_schema": true
     },
     {
@@ -409,7 +409,7 @@
       "forensic_stage": "stage4-ui-i18n",
       "dossier_status": "STAGED_IN_5_VAULTS",
       "readme_pr_status": "OPEN_PR",
-      "locales_synced": "7/7 STAGED",
+      "locales_synced": "7/7 STAGED (PR #23)",
       "microdata_schema": true
     },
     {
@@ -420,11 +420,11 @@
       "science_branch": "devops-cybersecurity",
       "layer": "security",
       "ci_profile": "golang",
-      "stability_score_pct": 90,
+      "stability_score_pct": 93,
       "forensic_stage": "stage1-devops",
       "dossier_status": "STAGED_IN_5_VAULTS",
-      "readme_pr_status": "OPEN_PR",
-      "locales_synced": "7/7 STAGED",
+      "readme_pr_status": "MERGED",
+      "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
     },
     {
@@ -435,11 +435,11 @@
       "science_branch": "governance-org-profile",
       "layer": "core",
       "ci_profile": "org-profile",
-      "stability_score_pct": 90,
+      "stability_score_pct": 93,
       "forensic_stage": "stage1-devops",
       "dossier_status": "STAGED_IN_5_VAULTS",
-      "readme_pr_status": "OPEN_PR",
-      "locales_synced": "7/7 STAGED",
+      "readme_pr_status": "MERGED",
+      "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
     },
     {
@@ -450,11 +450,11 @@
       "science_branch": "devsecops-automation",
       "layer": "core",
       "ci_profile": "github-actions",
-      "stability_score_pct": 90,
+      "stability_score_pct": 93,
       "forensic_stage": "stage1-devops",
       "dossier_status": "STAGED_IN_5_VAULTS",
-      "readme_pr_status": "OPEN_PR",
-      "locales_synced": "7/7 STAGED",
+      "readme_pr_status": "MERGED",
+      "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
     },
     {
@@ -465,11 +465,11 @@
       "science_branch": "governance-task-ledger",
       "layer": "core",
       "ci_profile": "governance-hub",
-      "stability_score_pct": 90,
+      "stability_score_pct": 93,
       "forensic_stage": "stage2-arch",
       "dossier_status": "STAGED_IN_5_VAULTS",
-      "readme_pr_status": "OPEN_PR",
-      "locales_synced": "7/7 STAGED (PR #99)",
+      "readme_pr_status": "MERGED",
+      "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
     },
     {
@@ -480,11 +480,11 @@
       "science_branch": "architecture-topology",
       "layer": "core",
       "ci_profile": "python-topology",
-      "stability_score_pct": 90,
+      "stability_score_pct": 93,
       "forensic_stage": "stage2-arch",
       "dossier_status": "STAGED_IN_5_VAULTS",
-      "readme_pr_status": "OPEN_PR",
-      "locales_synced": "7/7 STAGED",
+      "readme_pr_status": "MERGED",
+      "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
     },
     {
@@ -495,11 +495,11 @@
       "science_branch": "algorithmic-specifications",
       "layer": "core",
       "ci_profile": "spec-markdown",
-      "stability_score_pct": 90,
+      "stability_score_pct": 93,
       "forensic_stage": "stage2-arch",
       "dossier_status": "STAGED_IN_5_VAULTS",
-      "readme_pr_status": "OPEN_PR",
-      "locales_synced": "7/7 STAGED",
+      "readme_pr_status": "MERGED",
+      "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
     },
     {
@@ -510,11 +510,11 @@
       "science_branch": "notification-routing",
       "layer": "edge",
       "ci_profile": "cloudflare-worker",
-      "stability_score_pct": 90,
+      "stability_score_pct": 93,
       "forensic_stage": "stage1-devops",
       "dossier_status": "STAGED_IN_5_VAULTS",
-      "readme_pr_status": "OPEN_PR",
-      "locales_synced": "7/7 STAGED (PR #14)",
+      "readme_pr_status": "MERGED",
+      "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
     },
     {
@@ -525,11 +525,11 @@
       "science_branch": "automated-media-intelligence",
       "layer": "repos",
       "ci_profile": "media-automation",
-      "stability_score_pct": 90,
+      "stability_score_pct": 93,
       "forensic_stage": "stage3-ai-mcp",
       "dossier_status": "STAGED_IN_5_VAULTS",
-      "readme_pr_status": "OPEN_PR",
-      "locales_synced": "7/7 STAGED (PR #127)",
+      "readme_pr_status": "MERGED",
+      "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
     },
     {
@@ -540,11 +540,11 @@
       "science_branch": "ai-codebase-intelligence",
       "layer": "edge",
       "ci_profile": "go-cloudflare-d1",
-      "stability_score_pct": 90,
+      "stability_score_pct": 93,
       "forensic_stage": "stage3-ai-mcp",
       "dossier_status": "STAGED_IN_5_VAULTS",
-      "readme_pr_status": "OPEN_PR",
-      "locales_synced": "7/7 STAGED",
+      "readme_pr_status": "MERGED",
+      "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
     },
     {
@@ -555,11 +555,11 @@
       "science_branch": "contract-bridge-specs",
       "layer": "core",
       "ci_profile": "proto-openapi-abi",
-      "stability_score_pct": 90,
+      "stability_score_pct": 93,
       "forensic_stage": "stage2-arch",
       "dossier_status": "STAGED_IN_5_VAULTS",
-      "readme_pr_status": "OPEN_PR",
-      "locales_synced": "7/7 STAGED",
+      "readme_pr_status": "MERGED",
+      "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
     },
     {
@@ -585,11 +585,11 @@
       "science_branch": "executive-architecture-rfcs",
       "layer": "core",
       "ci_profile": "governance-specs",
-      "stability_score_pct": 90,
+      "stability_score_pct": 93,
       "forensic_stage": "stage2-arch",
       "dossier_status": "STAGED_IN_5_VAULTS",
-      "readme_pr_status": "OPEN_PR",
-      "locales_synced": "7/7 STAGED",
+      "readme_pr_status": "MERGED",
+      "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
     },
     {
@@ -600,11 +600,11 @@
       "science_branch": "devsecops-automation",
       "layer": "core",
       "ci_profile": "python",
-      "stability_score_pct": 90,
+      "stability_score_pct": 93,
       "forensic_stage": "stage1-devops",
       "dossier_status": "STAGED_IN_5_VAULTS",
-      "readme_pr_status": "OPEN_PR",
-      "locales_synced": "7/7 STAGED (PR #4)",
+      "readme_pr_status": "MERGED",
+      "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
     }
   ]
