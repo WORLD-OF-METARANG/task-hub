@@ -25,6 +25,11 @@ import {
 } from "./xp-notify.js";
 import { ensureAndApplyIssueTaxonomyLabels } from "./taxonomy-labels.js";
 import { runPullRequestArbitration } from "./arbitration-council.js";
+import {
+  isAccountabilityAppealIssue,
+  isAppealSlashCommand,
+  handleAccountabilityAppealEvent,
+} from "./accountability-appeals.js";
 /**
  * WORLD-OF-METARANG Governance & Task Hub Worker (v2.1.0)
  *
@@ -1619,6 +1624,10 @@ async function handleGithubWebhook(request, env, ctx) {
     ["opened", "edited", "labeled"].includes(payload.action) &&
     payload.repository?.name === env.HUB_REPO
   ) {
+    if (["opened", "edited"].includes(payload.action) && isAccountabilityAppealIssue(payload.issue)) {
+      const appealRes = await handleAccountabilityAppealEvent(event, payload, env, MEDIA_HELPERS);
+      return jsonResp(appealRes);
+    }
     const syncRes = await handleHubIssueSync(env, payload.issue, payload.action, payload.sender);
     const projectRes = await handleProjectWebhookEvent(event, payload, env, MEDIA_HELPERS).catch(() => null);
     const mediaRes = await handleMediaWebhookEvent(event, payload, env, MEDIA_HELPERS).catch(() => null);
@@ -1631,9 +1640,13 @@ async function handleGithubWebhook(request, env, ctx) {
     if (issueXpResp) return issueXpResp;
   }
 
-  // B. Track /apply and /assign commands
+  // B. Track /appeal, /apply and /assign commands
   if (event === "issue_comment" && payload.action === "created") {
     const comment = (payload.comment?.body || "").trim();
+    if (isAppealSlashCommand(comment)) {
+      const appealRes = await handleAccountabilityAppealEvent(event, payload, env, MEDIA_HELPERS);
+      return jsonResp(appealRes);
+    }
     const repoName = payload.repository?.name;
     const issueTitle = payload.issue?.title || "";
     const uidMatch = issueTitle.match(/\[([A-Z0-9-]+)\]/);

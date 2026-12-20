@@ -542,7 +542,7 @@
 
 ## ۳. کارنامه پاسخگویی مهندسی و مسئولیت بازبینی (`GOV-PROTO-2026-001`) | Engineering Accountability & Preview Miss
 
-| شناسه حادثه | یافته | مخزن | نقش | شدت | ضریب تکرار | وضعیت خوداصلاحی (75%) | کسر امتیاز | موقعیت کد |
+| شناسه حادثه | یافته | مخزن | نقش | شدت | ضریب تکرار | وضعیت خوداصلاحی / اعتراض | کسر امتیاز | موقعیت کد |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | `INC-2026-SHOP3D-001` | `SEC-S3A-02` | `shop-3d-api` | Author | **CRITICAL** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-800.0\ XP}}$ | `app/Policies/ProductPolicy.php:39-44; app/Http/Resources/ProductResource.php:15, 67` |
 | `INC-2026-SHOP3D-002` | `SEC-S3A-04` | `shop-3d-api` | Author | **CRITICAL** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-800.0\ XP}}$ | `app/Http/Controllers/Api/V1/UserAssetController.php:100-121` |
@@ -555,4 +555,11 @@
 | `INC-2026-FAQHUB-012` | `SEC-FHA-07` | `faqhub-api` | Author | **MEDIUM** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-150.0\ XP}}$ | `docker-compose.yml:33,47-48,81,112-144; config/reverb.php:85; routes/web.php:8-10; bootstrap/app.php:20; .github/workflows/metarang-core.yml:37; composer.json:3-7,20` |
 | `INC-2026-ASSETS-021` | `SEC-A3D-04` | `assets-3d-models` | Author | **MEDIUM** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-150.0\ XP}}$ | `requirements.txt:1; .github/workflows/metarang-core.yml:16-36; scripts/generate_catalog.py` |
 | `INC-2026-ASSETS-022` | `SEC-A3D-02` | `assets-3d-models` | Author | **HIGH** | `1.5x` (Occ #2) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-600.0\ XP}}$ | `scripts/analyze_3d_model.py:340-356` |
+
+### 🛡️ جایگاه ثبت دفاعیه، اعتراض رسمی و مستندات متخصص (Specialist Defense & Evidence Record)
+
+- **ورود مستقیم به فرم ثبت دفاعیه و مستندات:** [⚖️ ثبت دفاعیه و مستندات برای این کارنامه (مخصوص حساب @abbasajorlou1371)](https://github.com/WORLD-OF-METARANG/task-hub/issues/new?template=08-accountability-defense-appeal.yml&title=%5BAPPEAL-DEFENSE%5D+%D8%AB%D8%A8%D8%AA+%D8%AF%D9%81%D8%A7%D8%B9%DB%8C%D9%87+%D9%88+%D8%A7%D8%B9%D8%AA%D8%B1%D8%A7%D8%B6+%D9%85%D8%B3%D8%AA%D9%86%D8%AF+%D8%A8%D9%87+%DA%A9%D8%B3%D9%88%D8%B1%D8%A7%D8%AA+%DA%A9%D8%A7%D8%B1%D9%86%D8%A7%D9%85%D9%87+%D9%BE%D8%A7%D8%B3%D8%AE%DA%AF%D9%88%DB%8C%DB%8C+%28%40abbasajorlou1371%29&target_profile_login=abbasajorlou1371&citizen_id=PENDING_CITIZEN_BINDING&contested_incident_ids=INC-2026-SHOP3D-001%2C+INC-2026-SHOP3D-002%2C+INC-2026-FAQHUB-003%2C+INC-2026-FAQHUB-004%2C+INC-2026-FAQHUB-005%2C+INC-2026-FAQHUB-006%2C+INC-2026-FAQHUB-009%2C+INC-2026-COREMI-011%2C+INC-2026-FAQHUB-012%2C+INC-2026-ASSETS-021%2C+INC-2026-ASSETS-022)
+- **قانون احراز هویت قطعی مالکیت (`GOV-PROTO-2026-001`):** ثبت دفاعیه، پیوست شواهد و اعتراض به کسورات این کارنامه **صرفاً** با حساب گیت‌هاب رسمی صاحب کارنامه (`@abbasajorlou1371`) مجاز است. ارسال از هر حساب دیگر به‌صورت خودکار رد و بسته می‌شود (`appeal:unauthorized-actor`).
+
+> ℹ️ تاکنون دفاعیه یا اعتراض مستندی برای کسورات این کارنامه ثبت نشده است. صاحب حساب `@abbasajorlou1371` می‌تواند از طریق لینک مستقیم بالا دفاعیه و شواهد خود را ثبت کند تا مستقیماً در همین گزارش نمایش داده شود.
 

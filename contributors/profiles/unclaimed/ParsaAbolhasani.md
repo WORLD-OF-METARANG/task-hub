@@ -104,10 +104,17 @@
 
 ## ۳. کارنامه پاسخگویی مهندسی و مسئولیت بازبینی (`GOV-PROTO-2026-001`) | Engineering Accountability & Preview Miss
 
-| شناسه حادثه | یافته | مخزن | نقش | شدت | ضریب تکرار | وضعیت خوداصلاحی (75%) | کسر امتیاز | موقعیت کد |
+| شناسه حادثه | یافته | مخزن | نقش | شدت | ضریب تکرار | وضعیت خوداصلاحی / اعتراض | کسر امتیاز | موقعیت کد |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | `INC-2026-CONTRA-010` | `SEC-SOV-04` | `contracts-sovereign-assets` | Author | **MEDIUM** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-150.0\ XP}}$ | `README.md:1-30; The Aryana Island/lib/ & The Middle Tower/lib/; The Earth NFT/; .github/workflows/metarang-core.yml:34` |
 | `INC-2026-CONTRA-024` | `SEC-CLV-03` | `contracts-citizen-levels` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `tokens/PSDToken.sol:18 vs token-psd/PSD.sol:15; blockchain-abi/dist/index.json; shared-sdk/src/contracts/abis.ts` |
 | `INC-2026-DEFIUN-025` | `SEC-DEFI-02` | `defi-uniswap-liquidity` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `scripts/uniswap-config.js:49-50; scripts/deploy-uniswap-pool.js:94-104,170-182,211-215` |
 | `INC-2026-DEFIUN-026` | `SEC-DEFI-04` | `defi-uniswap-liquidity` | Author | **MEDIUM** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-150.0\ XP}}$ | `scripts/deploy-uniswap-pool.js:123-128,166-167,198-205; .github/workflows/metarang-core.yml:34` |
+
+### 🛡️ جایگاه ثبت دفاعیه، اعتراض رسمی و مستندات متخصص (Specialist Defense & Evidence Record)
+
+- **ورود مستقیم به فرم ثبت دفاعیه و مستندات:** [⚖️ ثبت دفاعیه و مستندات برای این کارنامه (مخصوص حساب @ParsaAbolhasani)](https://github.com/WORLD-OF-METARANG/task-hub/issues/new?template=08-accountability-defense-appeal.yml&title=%5BAPPEAL-DEFENSE%5D+%D8%AB%D8%A8%D8%AA+%D8%AF%D9%81%D8%A7%D8%B9%DB%8C%D9%87+%D9%88+%D8%A7%D8%B9%D8%AA%D8%B1%D8%A7%D8%B6+%D9%85%D8%B3%D8%AA%D9%86%D8%AF+%D8%A8%D9%87+%DA%A9%D8%B3%D9%88%D8%B1%D8%A7%D8%AA+%DA%A9%D8%A7%D8%B1%D9%86%D8%A7%D9%85%D9%87+%D9%BE%D8%A7%D8%B3%D8%AE%DA%AF%D9%88%DB%8C%DB%8C+%28%40ParsaAbolhasani%29&target_profile_login=ParsaAbolhasani&citizen_id=PENDING_CITIZEN_BINDING&contested_incident_ids=INC-2026-CONTRA-010%2C+INC-2026-CONTRA-024%2C+INC-2026-DEFIUN-025%2C+INC-2026-DEFIUN-026)
+- **قانون احراز هویت قطعی مالکیت (`GOV-PROTO-2026-001`):** ثبت دفاعیه، پیوست شواهد و اعتراض به کسورات این کارنامه **صرفاً** با حساب گیت‌هاب رسمی صاحب کارنامه (`@ParsaAbolhasani`) مجاز است. ارسال از هر حساب دیگر به‌صورت خودکار رد و بسته می‌شود (`appeal:unauthorized-actor`).
+
+> ℹ️ تاکنون دفاعیه یا اعتراض مستندی برای کسورات این کارنامه ثبت نشده است. صاحب حساب `@ParsaAbolhasani` می‌تواند از طریق لینک مستقیم بالا دفاعیه و شواهد خود را ثبت کند تا مستقیماً در همین گزارش نمایش داده شود.
 

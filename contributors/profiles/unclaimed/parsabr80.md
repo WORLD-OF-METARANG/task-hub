@@ -200,7 +200,7 @@
 
 ## ۳. کارنامه پاسخگویی مهندسی و مسئولیت بازبینی (`GOV-PROTO-2026-001`) | Engineering Accountability & Preview Miss
 
-| شناسه حادثه | یافته | مخزن | نقش | شدت | ضریب تکرار | وضعیت خوداصلاحی (75%) | کسر امتیاز | موقعیت کد |
+| شناسه حادثه | یافته | مخزن | نقش | شدت | ضریب تکرار | وضعیت خوداصلاحی / اعتراض | کسر امتیاز | موقعیت کد |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | `INC-2026-WN-006` | `SEC-WN-04` | `web-nextjs` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `src/components/templates/verion/versionDescriptionBox.tsx:144` |
 | `INC-2026-WN-007` | `SEC-WN-04` | `web-nextjs` | Author | **HIGH** | `1.5x` (Occ #2) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-600.0\ XP}}$ | `src/components/templates/envent/EventList.tsx:704` |
@@ -209,4 +209,11 @@
 | `INC-2026-MAPWEB-017` | `SEC-MW-02` | `map-web` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `src/main.js:91,117-159,184,226; public/tile.json:8,11` |
 | `INC-2026-APPREA-018` | `SEC-AR-01` | `app-reactjs` | Author | **CRITICAL** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-800.0\ XP}}$ | `src/middleware/AuthMiddleware.jsx:9-25; src/hooks/useAuth.js:119; src/hooks/useRequest.js:62-66` |
 | `INC-2026-APPREA-019` | `SEC-AR-02` | `app-reactjs` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `src/hooks/useRequest.js:10-13 & src/hooks/useWalletLink.js:14-15` |
+
+### 🛡️ جایگاه ثبت دفاعیه، اعتراض رسمی و مستندات متخصص (Specialist Defense & Evidence Record)
+
+- **ورود مستقیم به فرم ثبت دفاعیه و مستندات:** [⚖️ ثبت دفاعیه و مستندات برای این کارنامه (مخصوص حساب @parsabr80)](https://github.com/WORLD-OF-METARANG/task-hub/issues/new?template=08-accountability-defense-appeal.yml&title=%5BAPPEAL-DEFENSE%5D+%D8%AB%D8%A8%D8%AA+%D8%AF%D9%81%D8%A7%D8%B9%DB%8C%D9%87+%D9%88+%D8%A7%D8%B9%D8%AA%D8%B1%D8%A7%D8%B6+%D9%85%D8%B3%D8%AA%D9%86%D8%AF+%D8%A8%D9%87+%DA%A9%D8%B3%D9%88%D8%B1%D8%A7%D8%AA+%DA%A9%D8%A7%D8%B1%D9%86%D8%A7%D9%85%D9%87+%D9%BE%D8%A7%D8%B3%D8%AE%DA%AF%D9%88%DB%8C%DB%8C+%28%40parsabr80%29&target_profile_login=parsabr80&citizen_id=PENDING_CITIZEN_BINDING&contested_incident_ids=INC-2026-WN-006%2C+INC-2026-WN-007%2C+INC-2026-MAPAPI-015%2C+INC-2026-MAPAPI-016%2C+INC-2026-MAPWEB-017%2C+INC-2026-APPREA-018%2C+INC-2026-APPREA-019)
+- **قانون احراز هویت قطعی مالکیت (`GOV-PROTO-2026-001`):** ثبت دفاعیه، پیوست شواهد و اعتراض به کسورات این کارنامه **صرفاً** با حساب گیت‌هاب رسمی صاحب کارنامه (`@parsabr80`) مجاز است. ارسال از هر حساب دیگر به‌صورت خودکار رد و بسته می‌شود (`appeal:unauthorized-actor`).
+
+> ℹ️ تاکنون دفاعیه یا اعتراض مستندی برای کسورات این کارنامه ثبت نشده است. صاحب حساب `@parsabr80` می‌تواند از طریق لینک مستقیم بالا دفاعیه و شواهد خود را ثبت کند تا مستقیماً در همین گزارش نمایش داده شود.
 

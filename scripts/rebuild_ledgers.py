@@ -20,16 +20,85 @@ import time
 import urllib.error
 import urllib.request
 from collections import defaultdict
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 README_START_MARKER = "<!-- METARANG-DEVELOPER-RANKING:START -->"
 README_END_MARKER = "<!-- METARANG-DEVELOPER-RANKING:END -->"
 GITHUB_ORG = "WORLD-OF-METARANG"
 HUB_REPO = "task-hub"
+APPEAL_PENDING_STATUS_FA = "⚖️ اعتراض مستند ثبت‌شده — در صف رسیدگی داوران هوشمند حاکمیتی"
 
 VALID_CITIZEN_ID_RE = re.compile(r"^HM-\d{4,10}$")
 SEVERITY_BASE_PENALTIES = {"CRITICAL": -800.0, "HIGH": -400.0, "MEDIUM": -150.0}
 HISTORICAL_TIER_BASE_XP = {"L1": 150.0, "L2": 350.0, "L3": 700.0, "L4": 1200.0}
+
+
+def build_appeal_defense_url(github_login, citizen_id, incident_ids, is_unclaimed=False):
+    clean_login = normalize_github_login(github_login)
+    clean_cid = (
+        "PENDING_CITIZEN_BINDING"
+        if is_unclaimed or not is_valid_citizen_id(citizen_id)
+        else str(citizen_id).strip().upper()
+    )
+    unique_ids = []
+    seen = set()
+    for raw_id in incident_ids or []:
+        inc = str(raw_id or "").strip().upper()
+        if inc and inc not in seen:
+            seen.add(inc)
+            unique_ids.append(inc)
+    params = urlencode(
+        {
+            "template": "08-accountability-defense-appeal.yml",
+            "title": f"[APPEAL-DEFENSE] ثبت دفاعیه و اعتراض مستند به کسورات کارنامه پاسخگویی (@{clean_login})",
+            "target_profile_login": clean_login,
+            "citizen_id": clean_cid,
+            "contested_incident_ids": ", ".join(unique_ids),
+        }
+    )
+    return f"https://github.com/{GITHUB_ORG}/{HUB_REPO}/issues/new?{params}"
+
+
+def normalize_appeals_records(appeals_doc):
+    if not isinstance(appeals_doc, dict):
+        return []
+    raw = appeals_doc.get("appeals", {})
+    if isinstance(raw, dict):
+        items = []
+        for aid, rec in raw.items():
+            if isinstance(rec, dict):
+                copy = dict(rec)
+                copy.setdefault("appeal_id", aid)
+                items.append(copy)
+        return items
+    if isinstance(raw, list):
+        return [dict(r) for r in raw if isinstance(r, dict)]
+    return []
+
+
+def filter_verified_appeals_for_owner(appeals_doc, owner_login, owned_incident_ids):
+    clean_owner = normalize_github_login(owner_login).lower()
+    if not clean_owner:
+        return []
+    owned_set = {str(i).strip().upper() for i in (owned_incident_ids or []) if str(i).strip()}
+    matched = []
+    for rec in normalize_appeals_records(appeals_doc):
+        rec_owner = normalize_github_login(rec.get("profile_owner_login")).lower()
+        if rec_owner != clean_owner:
+            continue
+        submitter = normalize_github_login(rec.get("submitted_by_github_login")).lower()
+        if submitter and submitter != clean_owner:
+            continue
+        rec_inc_ids = [
+            str(x).strip().upper()
+            for x in (rec.get("incident_ids") or ([rec.get("incident_id")] if rec.get("incident_id") else []))
+            if str(x).strip()
+        ]
+        if owned_set and rec_inc_ids and not (set(rec_inc_ids) & owned_set):
+            continue
+        matched.append(rec)
+    matched.sort(key=lambda r: (str(r.get("submitted_at_utc") or ""), str(r.get("appeal_id") or "")), reverse=True)
+    return matched
 
 
 def load_json(path):
@@ -362,7 +431,7 @@ def _extract_pr_key(repo_slug, pr_url=None, pr_number=None):
     return None
 
 
-def compute_dual_ledger_stats(completions_doc, historical_doc=None, accountability_doc=None, registry=None):
+def compute_dual_ledger_stats(completions_doc, historical_doc=None, accountability_doc=None, registry=None, appeals_doc=None):
     """
     Aggregates Live Task-Hub XP + Historical-Verified XP (deduplicated against live PRs)
     minus Active Accountability Penalties (author incidents + 33% Preview Miss) with NO zero floor.
@@ -417,6 +486,7 @@ def compute_dual_ledger_stats(completions_doc, historical_doc=None, accountabili
                 "historical_deliveries": [],
                 "accountability_incidents": [],
                 "preview_miss_records": [],
+                "accountability_appeals": [],
                 "repos_touched": set(),
             }
         st = contrib_stats[profile_key]
@@ -506,7 +576,20 @@ def compute_dual_ledger_stats(completions_doc, historical_doc=None, accountabili
             pm_copy["preview_miss_xp"] = pen["preview_miss_xp"]
             st["preview_miss_records"].append(pm_copy)
 
-    # 4. Final Net XP (NO zero floor!)
+    # 4. Attach owner-verified Specialist Defense & Penalty Appeals
+    if appeals_doc:
+        for st in contrib_stats.values():
+            owned_ids = [
+                r.get("incident_id")
+                for r in (st["accountability_incidents"] + st["preview_miss_records"])
+                if r.get("incident_id")
+            ]
+            if owned_ids:
+                st["accountability_appeals"] = filter_verified_appeals_for_owner(
+                    appeals_doc, st["github"], owned_ids
+                )
+
+    # 5. Final Net XP (NO zero floor!)
     for st in contrib_stats.values():
         st["total_xp"] = round(st["live_xp"] + st["historical_xp"] + st["penalty_xp"], 1)
 
@@ -795,13 +878,28 @@ def render_contributor_profile_markdown(st):
     # Section 3: Engineering Accountability & Preview Miss Log
     pl.append("## ۳. کارنامه پاسخگویی مهندسی و مسئولیت بازبینی (`GOV-PROTO-2026-001`) | Engineering Accountability & Preview Miss\n")
     if st["accountability_incidents"] or st["preview_miss_records"]:
+        owned_incident_ids = [
+            str(r.get("incident_id")).strip()
+            for r in (st["accountability_incidents"] + st["preview_miss_records"])
+            if r.get("incident_id")
+        ]
+        profile_appeals = list(st.get("accountability_appeals") or [])
+        contested_inc_set = set()
+        for apl in profile_appeals:
+            for inc_id in apl.get("incident_ids") or ([apl.get("incident_id")] if apl.get("incident_id") else []):
+                if inc_id:
+                    contested_inc_set.add(str(inc_id).strip().upper())
+
         pl.extend([
-            "| شناسه حادثه | یافته | مخزن | نقش | شدت | ضریب تکرار | وضعیت خوداصلاحی (75%) | کسر امتیاز | موقعیت کد |",
+            "| شناسه حادثه | یافته | مخزن | نقش | شدت | ضریب تکرار | وضعیت خوداصلاحی / اعتراض | کسر امتیاز | موقعیت کد |",
             "| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |",
         ])
         for inc in st["accountability_incidents"]:
             repo_s = re.sub(r"^WORLD-OF-METARANG/", "", str(inc.get("pilot_repo") or inc.get("repository") or ""), flags=re.IGNORECASE)
+            inc_id_u = str(inc.get("incident_id") or "").strip().upper()
             remed = "✅ Self-Remediated (75% forgiven)" if inc.get("self_remediated") else "⏳ Open (75% forgiveness eligible)"
+            if inc_id_u in contested_inc_set or inc.get("appeal_status") == "APPEAL_FILED_PENDING_AI_ARBITRATION":
+                remed = f"{remed} · {APPEAL_PENDING_STATUS_FA}"
             mult = inc.get("repeat_escalation_multiplier", 1.0)
             occ = inc.get("occurrence_in_category", 1)
             loc = inc.get("location") or inc.get("category") or "-"
@@ -810,12 +908,63 @@ def render_contributor_profile_markdown(st):
             )
         for pm in st["preview_miss_records"]:
             repo_s = re.sub(r"^WORLD-OF-METARANG/", "", str(pm.get("pilot_repo") or pm.get("repository") or ""), flags=re.IGNORECASE)
+            inc_id_u = str(pm.get("incident_id") or "").strip().upper()
             loc = pm.get("location") or pm.get("category") or "-"
             pr_n = (pm.get("preview_miss_reviewer") or {}).get("pr_number")
+            pm_status = "Shared Merger/Reviewer Liability"
+            if inc_id_u in contested_inc_set or pm.get("appeal_status") == "APPEAL_FILED_PENDING_AI_ARBITRATION":
+                pm_status = f"{pm_status} · {APPEAL_PENDING_STATUS_FA}"
             pl.append(
-                f"| `{pm.get('incident_id')}` | `{pm.get('finding_id', pm.get('task_uid', '-'))}` | `{repo_s}` | Preview Miss (33% · PR #{pr_n}) | **{pm.get('severity')}** | `0.33x` | Shared Merger/Reviewer Liability | {format_xp_mathjax(pm.get('preview_miss_xp', 0.0))} | `{loc}` |"
+                f"| `{pm.get('incident_id')}` | `{pm.get('finding_id', pm.get('task_uid', '-'))}` | `{repo_s}` | Preview Miss (33% · PR #{pr_n}) | **{pm.get('severity')}** | `0.33x` | {pm_status} | {format_xp_mathjax(pm.get('preview_miss_xp', 0.0))} | `{loc}` |"
             )
         pl.append("")
+
+        appeal_url = build_appeal_defense_url(gh, cid, owned_incident_ids, is_unclaimed=is_unclaimed)
+        pl.extend([
+            "### 🛡️ جایگاه ثبت دفاعیه، اعتراض رسمی و مستندات متخصص (Specialist Defense & Evidence Record)",
+            "",
+            f"- **ورود مستقیم به فرم ثبت دفاعیه و مستندات:** [⚖️ ثبت دفاعیه و مستندات برای این کارنامه (مخصوص حساب @{gh})]({appeal_url})",
+            f"- **قانون احراز هویت قطعی مالکیت (`GOV-PROTO-2026-001`):** ثبت دفاعیه، پیوست شواهد و اعتراض به کسورات این کارنامه **صرفاً** با حساب گیت‌هاب رسمی صاحب کارنامه (`@{gh}`) مجاز است. ارسال از هر حساب دیگر به‌صورت خودکار رد و بسته می‌شود (`appeal:unauthorized-actor`).",
+            "",
+        ])
+
+        if profile_appeals:
+            for apl in profile_appeals:
+                aid = apl.get("appeal_id") or "APL-UNKNOWN"
+                inc_list = apl.get("incident_ids") or ([apl.get("incident_id")] if apl.get("incident_id") else [])
+                inc_badges = ", ".join(f"`{x}`" for x in inc_list) if inc_list else "-"
+                submitted_at = apl.get("submitted_at_utc") or "-"
+                remedy = apl.get("requested_remedy") or "ANNUL_PENALTY"
+                contested_xp = float(apl.get("contested_xp", 0.0))
+                issue_ref = f" · [مشاهده پرونده اعتراض]({apl['issue_url']})" if apl.get("issue_url") else ""
+                stmt = str(apl.get("defense_statement") or "").strip()
+                quoted_stmt = "\n".join(f"> {line}" if line.strip() else ">" for line in stmt.splitlines())
+                ev_links = apl.get("evidence_links") or []
+                verdict = apl.get("smart_arbitration_verdict") or {}
+                ruling = verdict.get("final_ruling") or "Pending Smart Arbitration Council & Had-e-Tasar Quorum"
+
+                pl.extend([
+                    f"#### 📄 دفاعیه ثبت‌شده `{aid}` — {APPEAL_PENDING_STATUS_FA}",
+                    f"- **حوادث مورد اعتراض (Contested Incidents):** {inc_badges} · **مجموع امتیاز مورد اعتراض:** {format_xp_mathjax(contested_xp)}",
+                    f"- **درخواست اصلاحی (Requested Remedy):** `{remedy}` · **زمان ثبت (UTC):** `{submitted_at}` · **ثبت‌کننده احرازشده:** `@{gh}` (GitHub ID: `{apl.get('submitted_by_github_id', '-')}`){issue_ref}",
+                    f"- **وضعیت داوری هوشمند (Smart Arbitration Verdict):** `{ruling}`",
+                    "",
+                    quoted_stmt,
+                    "",
+                ])
+                if ev_links:
+                    pl.append("- **مستندات و شواهد پیوست (Supporting Evidence):**")
+                    for ev in ev_links:
+                        ev_s = str(ev).strip()
+                        if ev_s.startswith(("http://", "https://")):
+                            pl.append(f"  - [{ev_s}]({ev_s})")
+                        else:
+                            pl.append(f"  - `{ev_s}`")
+                    pl.append("")
+        else:
+            pl.append(
+                f"> ℹ️ تاکنون دفاعیه یا اعتراض مستندی برای کسورات این کارنامه ثبت نشده است. صاحب حساب `@{gh}` می‌تواند از طریق لینک مستقیم بالا دفاعیه و شواهد خود را ثبت کند تا مستقیماً در همین گزارش نمایش داده شود.\n"
+            )
     else:
         pl.append("> ✅ بدون حادثه امنیتی یا Preview Miss ثبت‌شده در کارنامه پاسخگویی.\n")
 
@@ -917,6 +1066,8 @@ def main():
     historical_doc = load_json(historical_path) if os.path.exists(historical_path) else {"deliveries": []}
     accountability_path = "ledger/accountability-log.json"
     accountability_doc = load_json(accountability_path) if os.path.exists(accountability_path) else {"records": []}
+    appeals_path = "ledger/accountability-appeals.json"
+    appeals_doc = load_json(appeals_path) if os.path.exists(appeals_path) else {"appeals": {}}
 
     # Auto-claim hook: bind any unclaimed records whose GitHub login now has a verified HM-ID
     claim_res = auto_claim_unclaimed_contributors(
@@ -951,6 +1102,7 @@ def main():
         historical_doc=historical_doc,
         accountability_doc=accountability_doc,
         registry=registry,
+        appeals_doc=appeals_doc,
     )
     contrib_stats = dual["contrib_stats"]
     ranked = dual["ranked"]

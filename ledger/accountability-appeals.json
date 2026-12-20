@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_id": "GOV-PROTO-2026-001",
+  "schema_ref": "schema/accountability-appeals.schema.json",
+  "updated_at": "2026-12-20T21:45:00Z",
+  "policy": {
+    "authentication_mode": "STRICT_GITHUB_WEBHOOK_OWNER_MATCH",
+    "allowed_remedies": [
+      "ANNUL_PENALTY",
+      "RECLASSIFY_BASELINE_OR_TEMPLATE",
+      "RECALCULATE_WEIGHT"
+    ],
+    "default_initial_status": "APPEAL_FILED_PENDING_AI_ARBITRATION"
+  },
+  "appeals": {}
+}
