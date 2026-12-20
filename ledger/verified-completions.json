@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-20T20:24:33.298Z",
+  "updated_at": "2026-12-20T20:24:37.347Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -1455,6 +1455,22 @@
       "github": "hosseinqadiri",
       "pr_url": "https://github.com/WORLD-OF-METARANG/ai-mcp-server/pull/18",
       "merged_at": "2026-12-20T20:24:29Z",
+      "base_score": 1000,
+      "gamma_multiplier": 1,
+      "q_exec": 1.25,
+      "final_score": 1250,
+      "reliability_100": 99.3,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-KV-SHIELD-01.md"
+    },
+    {
+      "task_uid": "MR-KV-SHIELD-01",
+      "target_repo": "github-bale-router",
+      "science_branch": "notification-routing",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/github-bale-router/pull/23",
+      "merged_at": "2026-12-20T20:24:33Z",
       "base_score": 1000,
       "gamma_multiplier": 1,
       "q_exec": 1.25,
