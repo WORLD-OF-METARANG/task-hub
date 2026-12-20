@@ -21,6 +21,6 @@
 | رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
 | 1 | `Unclaimed (@AtoosaBeigi)` | @AtoosaBeigi | $\color{#16a34a}{\textbf{+3,850.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/AtoosaBeigi.md) |
-| 2 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+1,425.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 2 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+2,425.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
 | 3 | `Unclaimed (@abbasajorlou1371)` | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+175.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/abbasajorlou1371.md) |
 | 4 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+175.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |

@@ -38,11 +38,11 @@
 
 | رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | `Unclaimed (@abbasajorlou1371)` | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+57,000.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/abbasajorlou1371.md) |
-| 2 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+25,893.3\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 1 | `Unclaimed (@abbasajorlou1371)` | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+91,850.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/abbasajorlou1371.md) |
+| 2 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+26,593.3\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
 | 3 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+21,825.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
-| 4 | `Unclaimed (@mraura-dev)` | @mraura-dev | $\color{#16a34a}{\textbf{+9,450.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/mraura-dev.md) |
-| 5 | `Unclaimed (@loveumom)` | @loveumom | $\color{#16a34a}{\textbf{+950.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/loveumom.md) |
-| 6 | `Unclaimed (@parsabr80)` | @parsabr80 | $\color{#16a34a}{\textbf{+600.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/parsabr80.md) |
-| 7 | `Unclaimed (@parhamaminloo)` | @parhamaminloo | $\color{#16a34a}{\textbf{+225.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/parhamaminloo.md) |
-| 8 | `Unclaimed (@Ali0011k)` | @Ali0011k | $\color{#16a34a}{\textbf{+175.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/Ali0011k.md) |
+| 4 | `Unclaimed (@mraura-dev)` | @mraura-dev | $\color{#16a34a}{\textbf{+11,475.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/mraura-dev.md) |
+| 5 | `Unclaimed (@parsabr80)` | @parsabr80 | $\color{#16a34a}{\textbf{+1,400.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/parsabr80.md) |
+| 6 | `Unclaimed (@loveumom)` | @loveumom | $\color{#16a34a}{\textbf{+950.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/loveumom.md) |
+| 7 | `Unclaimed (@Ali0011k)` | @Ali0011k | $\color{#16a34a}{\textbf{+175.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/Ali0011k.md) |
+| 8 | `Unclaimed (@parhamaminloo)` | @parhamaminloo | $\color{#16a34a}{\textbf{+150.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/parhamaminloo.md) |
