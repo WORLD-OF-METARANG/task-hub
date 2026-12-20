@@ -1,18 +1,18 @@
 # رزومه بین‌المللی متن‌باز — Unclaimed (@SiyamakSaadatpour)
 
-![Net XP Balance](https://img.shields.io/badge/Net_XP-%2B1%2C700.0%20XP-16a34a?style=for-the-badge) ![Unclaimed Profile](https://img.shields.io/badge/Status-Unclaimed%20%28%40SiyamakSaadatpour%29-f59e0b?style=flat-square)
+![Net XP Balance](https://img.shields.io/badge/Net_XP-%2B2%2C100.0%20XP-16a34a?style=for-the-badge) ![Unclaimed Profile](https://img.shields.io/badge/Status-Unclaimed%20%28%40SiyamakSaadatpour%29-f59e0b?style=flat-square)
 
 **Verified International Open-Source Engineering Portfolio — `WORLD-OF-METARANG`**
 
 - **ارگانیزیشن مرجع (Organization):** [`WORLD-OF-METARANG`](https://github.com/WORLD-OF-METARANG)
 - **شناسه شهروندی (Citizen-ID):** `PENDING_CITIZEN_ID (Unclaimed Profile)`
 - **نشان سطح تخصصی (Engineering Tier):** 🛡️ Senior Builder / توسعه‌دهنده ارشد
-- **تراز خالص کل XP (Net XP Balance):** $\color{#16a34a}{\textbf{+1,700.0\ XP}}$
+- **تراز خالص کل XP (Net XP Balance):** $\color{#16a34a}{\textbf{+2,100.0\ XP}}$
   - امتیاز زنده `task-hub` (Live Verified XP): $\color{#64748b}{\textbf{0.0\ XP}}$
   - امتیاز تاریخی تاییدشده (Historical-Verified XP): $\color{#16a34a}{\textbf{+2,100.0\ XP}}$
-  - جرائم پاسخگویی فعال (Active Accountability Penalties): $\color{#dc2626}{\textbf{-400.0\ XP}}$ (Author: $\color{#dc2626}{\textbf{-400.0\ XP}}$ · Preview Miss 33%: $\color{#64748b}{\textbf{0.0\ XP}}$)
+  - جرائم پاسخگویی فعال (Active Accountability Penalties): $\color{#64748b}{\textbf{0.0\ XP}}$ (Author: $\color{#64748b}{\textbf{0.0\ XP}}$ · Preview Miss 33%: $\color{#64748b}{\textbf{0.0\ XP}}$)
 - **شاخص اعتبار اجرایی (Live Reliability Score):** `Historical Baseline (Awaiting Live PR)`
-- **دامنه مشارکت (Activity Footprint):** `0` تسک زنده · `11` تحویل تاریخی · `1` خطای منتسب · `0` Preview Miss در `1` مخزن (`world-3d-client`)
+- **دامنه مشارکت (Activity Footprint):** `0` تسک زنده · `11` تحویل تاریخی · `0` خطای منتسب · `0` Preview Miss در `1` مخزن (`world-3d-client`)
 
 > 🪪 **پروفایل Unclaimed (در انتظار اتصال شناسه شهروندی):** با مرج اولین Pull Request شامل `Citizen-ID: HM-XXXXXXX` در هر یک از مخازن `WORLD-OF-METARANG`، تمام تحویل‌های تاریخی و کارنامه پاسخگویی این صفحه به‌صورت خودکار به رزومه رسمی `contributors/profiles/HM-XXXXXXX.md` منتقل شده و این فایل حذف می‌گردد.
 
@@ -40,7 +40,5 @@
 
 ## ۳. کارنامه پاسخگویی مهندسی و مسئولیت بازبینی (`GOV-PROTO-2026-001`) | Engineering Accountability & Preview Miss
 
-| شناسه حادثه | یافته | مخزن | نقش | شدت | ضریب تکرار | وضعیت خوداصلاحی (75%) | کسر امتیاز | موقعیت کد |
-| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| `INC-2026-WORLD3-044` | `SEC-W3C-03` | `world-3d-client` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `Assets/Scripts/Network_A/Core/GrpcNativeUnaryClient.cs:127; Assets/Scripts/Network_A/Realtime/Transport/GrpcStreaming/GrpcStreamingRealtimeTransport.cs:284-287; Assets/Scripts/Network_A/Auth/ServerConfig.cs:24,71,183; Assets/Scripts/Network_A/Realtime/Core/RealtimeConfig.cs:9,38,132` |
+> ✅ بدون حادثه امنیتی یا Preview Miss ثبت‌شده در کارنامه پاسخگویی.
 

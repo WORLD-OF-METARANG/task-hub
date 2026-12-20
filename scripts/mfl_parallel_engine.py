@@ -127,26 +127,100 @@ def classify_delivery_tier(title: str, commit_count: int = 1, loc_changed: int =
     return "L1"
 
 
+PRE_AUDIT_WAVE_CUTOFF_ISO = "2026-12-19T23:59:59Z"
+
+PRE_MIGRATION_IMPORT_SUBJECT_RE = re.compile(
+    r"(?:"
+    r"^initial\s+(?:release|commit)\b|"
+    r"^migrated\s+from\b|"
+    r"^extract\s+unchanged\b|"
+    r"^set\s+up\s+a\s+fresh\b|"
+    r"^base\s+build\b|"
+    r"^add\s+files\s+via\s+upload\b|"
+    r"\bfiles\s+via\s+upload\b|"
+    r"^add\s+new\s+files\b|"
+    r"^add\s+files$|"
+    r"^implement\s+go\s+api\s+and\s+next\.js\s+frontend\s+for\s+sso\b|"
+    r"^update\s+and\s+rename\s+.+\.txt\s+to\s+.+\.sol\b"
+    r")",
+    re.IGNORECASE,
+)
+
+SINGLE_WAVE_BOOTSTRAP_SUBJECT_RE = re.compile(
+    r"(?:"
+    r"\bbootstrap\b|"
+    r"\binitialize\b|"
+    r"^feat\((?:hub|router|org|topology|graph|contracts|sdk|audit-engine|security|i18n|abi|seo-geo)\):|"
+    r"^chore(?:\([a-z0-9_-]+\))?:\s*(?:bootstrap|snapshot|install)\b|"
+    r"^ci\(governance\):\s*install\b|"
+    r"^add\s+(?:core\s+functionality|initial\s+configuration)\b|"
+    r"^revise\s+readme\.md\b"
+    r")",
+    re.IGNORECASE,
+)
+
+
+def is_pre_migration_or_bulk_import_commit(subject: str, loc: str = "") -> bool:
+    """Detect wholesale legacy repo migration / initial monorepo import commits.
+
+    Defects present in pre-existing legacy codebases imported during the
+    iranpsc -> WORLD-OF-METARANG transfer are classified as PRE_MIGRATION_BASELINE
+    so the importer is not falsely penalized with personal -XP.
+    """
+    sub = str(subject or "").strip()
+    if not sub:
+        return False
+    return PRE_MIGRATION_IMPORT_SUBJECT_RE.search(sub) is not None
+
+
+def is_single_wave_template_or_bootstrap(
+    subject: str, category: str, location: str, authored_at: str
+) -> bool:
+    """Rule 5 Enforcement: detect pre-audit single-wave template or initial scaffold rollouts.
+
+    Identical template rollouts (e.g., metarang-core.yml across 35 repos) or
+    founding bootstrap commits authored prior to AUDIT-v2026.12.19-R3 discovery
+    count as non-escalating (1.0x) single-wave incidents rather than compounding
+    1.5x -> 2.25x -> 3.5x across repositories.
+    """
+    sub = str(subject or "").strip()
+    loc_low = str(location or "").lower()
+    dt = str(authored_at or "").strip()
+    is_pre_audit = (not dt) or (dt <= PRE_AUDIT_WAVE_CUTOFF_ISO)
+    if not is_pre_audit:
+        return False
+    if category == "ci-workflow-governance-defect" or ".github/workflows/" in loc_low or "metarang-core.yml" in loc_low:
+        return True
+    if SINGLE_WAVE_BOOTSTRAP_SUBJECT_RE.search(sub):
+        return True
+    return False
+
+
 def normalize_finding_category(finding: dict[str, Any]) -> str:
-    text = f"{finding.get('id', '')} {finding.get('title', '')} {finding.get('detail', '')}".lower()
-    if any(k in text for k in ("xss", "innerhtml", "dangerouslysetinnerhtml", "script", "html attribute", "stored xss")):
+    text = " ".join(
+        str(finding.get(k) or "")
+        for k in ("id", "title", "detail", "summary", "description", "location")
+    ).lower()
+    if any(k in text for k in ("xss", "innerhtml", "dangerouslysetinnerhtml", "script", "html attribute", "stored xss", "microdata")):
         return "xss-or-html-injection"
-    if any(k in text for k in ("sql", "fts5", "cypher", "command injection", "path traversal", "ssrf")):
+    if any(k in text for k in ("sql", "fts5", "cypher", "command injection", "path traversal", "ssrf", "eval(")):
         return "injection-or-traversal"
-    if any(k in text for k in ("unauthenticated", "fail-open", "auth", "jwt", "jwks", "bypass", "rbac", "cors", "csrf", "hmac", "constant-time", "timing")):
+    if any(k in text for k in ("unauthenticated", "fail-open", "auth", "jwt", "jwks", "bypass", "rbac", "cors", "csrf", "hmac", "constant-time", "timing", "oauth")):
         return "auth-or-access-control"
     if any(k in text for k in ("secret", "token", "key", "password", "dump", ".env", "credential", "private key")):
         return "secret-or-credential-exposure"
-    if any(k in text for k in ("workflow", "metarang-core", "gemini_api_key", "ai-spec-gate", "actions", "sha", "permissions", "ci-actions")):
+    if any(k in text for k in ("workflow", "metarang-core", "gemini_api_key", "ai-spec-gate", "actions", "permissions", "ci-actions", "codeowners")):
         return "ci-workflow-governance-defect"
     if any(k in text for k in ("reentrancy", "overflow", "solidity", "erc20", "erc721", "uniswap", "slippage", "oracle", "dao", "mint", "burn")):
         return "smart-contract-security"
-    if any(k in text for k in ("rate limit", "dos", "unbounded", "memory", "o(n", "recursive", "cycle", "timeout", "lock")):
+    if any(k in text for k in ("rate limit", "dos", "unbounded", "memory", "o(n", "recursive", "cycle", "timeout", "lock", "kv write", "quota")):
         return "dos-or-resource-exhaustion"
-    if any(k in text for k in ("sha1", "md5", "crypto", "tls", "http://", "mtls", "0-rtt", "hsts", "csp")):
+    if any(k in text for k in ("sha1", "md5", "crypto", "tls", "http://", "mtls", "0-rtt", "hsts", "csp", "caddyfile")):
         return "cryptography-or-transport-security"
-    if any(k in text for k in ("schema", "contract", "drift", "proto", "abi", "mismatch", "registry")):
+    if any(k in text for k in ("schema", "contract", "drift", "proto", "abi", "mismatch", "registry", "rpc")):
         return "contract-or-schema-drift"
+    if any(k in text for k in ("i18n", "rtl", "locale", "translation", "svg", "flag")):
+        return "i18n-or-localization-parity"
     if any(k in text for k in (".pyc", "unpinned", "dependency", "npm", "composer", "requirements.txt", "lockfile")):
         return "supply-chain-or-build-hygiene"
     return "code-quality-or-governance"
@@ -633,14 +707,17 @@ def run_parallel_extraction(max_workers: int = 12, offline: bool = False) -> dic
     )
 
     # Assemble complete accountability-log.json + org-forensic-issues-manifest.json across ALL N repos
-    # Track distinct-feature occurrence per (author_login_lower, category) starting from preserved records
-    occ_tracker: dict[tuple[str, str], set[str]] = defaultdict(set)
+    # Track distinct chronological feature occurrences per (author_login_lower, category)
+    # starting from preserved pilot records (excluding catch-all generic buckets)
+    occ_tracker: dict[tuple[str, str], dict[str, str]] = defaultdict(dict)
     for rec in preserved_acc_records:
         auth_l = str((rec.get("responsible_author") or {}).get("github_login") or "").strip().lstrip("@").lower()
         cat = str(rec.get("category") or "general").strip().lower()
-        feature_key = f"{rec.get('repository') or rec.get('pilot_repo')}:{rec.get('incident_id')}"
-        if auth_l:
-            occ_tracker[(auth_l, cat)].add(feature_key)
+        ic0 = (rec.get("introducing_commits") or [{}])[0]
+        authored_dt = str(ic0.get("authored_at") or "")
+        feature_key = f"{rec.get('repository') or rec.get('pilot_repo')}:{ic0.get('pr_number') or ic0.get('sha') or rec.get('incident_id')}"
+        if auth_l and cat != "code-quality-or-governance":
+            occ_tracker[(auth_l, cat)][feature_key] = authored_dt
 
     new_acc_records: list[dict[str, Any]] = []
     org_manifest_issues: list[dict[str, Any]] = list(preserved_wn_issues)
@@ -649,53 +726,133 @@ def run_parallel_extraction(max_workers: int = 12, offline: bool = False) -> dic
     covered_finding_keys: set[tuple[str, str]] = {
         ("web-nextjs", str(it.get("finding_id") or "").upper()) for it in preserved_wn_issues
     }
-    covered_acc_keys: set[tuple[str, str]] = set()
-    for rec in preserved_acc_records:
-        r_slug = re.sub(r"^WORLD-OF-METARANG/", "", str(rec.get("repository") or rec.get("pilot_repo") or ""), flags=re.IGNORECASE).strip().lower()
-        fid = str(rec.get("finding_id") or "").upper()
-        if fid:
-            covered_acc_keys.add((r_slug, fid))
 
-    inc_seq = 1
+    # Flatten & sort all findings chronologically so escalation only applies to genuinely newer tasks
+    sev_rank = {"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2, "LOW": 3}
+    all_findings_flat: list[tuple[str, str, dict[str, Any]]] = []
     for rr in repo_results:
         slug = rr["slug"]
         repo_code = re.sub(r"[^A-Z0-9]", "", slug.upper())[:6] or "REPO"
         for f in rr["findings"]:
-            fid = f["finding_id"].upper()
-            sev = f["severity"]
-            author_login = str(f.get("responsible_login") or "").strip().lstrip("@")
-            author_cid = login_to_cid.get(author_login.lower(), "PENDING_CITIZEN_ID") if author_login else "ORG_ARCH_DEBT"
-            reviewer_login = str(f.get("preview_miss_reviewer_login") or "").strip().lstrip("@")
-            reviewer_cid = login_to_cid.get(reviewer_login.lower(), "PENDING_CITIZEN_ID") if reviewer_login else ""
+            all_findings_flat.append((slug, repo_code, f))
+    all_findings_flat.sort(
+        key=lambda item: (
+            str(item[2].get("introducing_date") or "9999-12-31"),
+            sev_rank.get(str(item[2].get("severity") or "MEDIUM"), 9),
+            item[0],
+            str(item[2].get("finding_id") or ""),
+        )
+    )
 
-            inc_id = None
-            author_pen_label = "None (Org-Level / Pre-Existing Architecture Debt)"
-            pm_label = "None (No External PR Reviewer)"
+    # Track single-wave template rollouts & per-commit bootstrap collapses (Rule 5)
+    wave_template_incident: dict[tuple[str, str], str] = {}
+    bootstrap_commit_incident: dict[tuple[str, str, str], str] = {}
+    feature_commit_cat_incident: dict[tuple[str, str, str, str], str] = {}
 
-            # Skip duplicating web-nextjs pilot accountability records & issues
-            if slug == "web-nextjs" and (slug, fid) in covered_finding_keys:
-                continue
+    pre_migration_count = 0
+    single_wave_collapsed_count = 0
+    inc_seq = 1
+    for slug, repo_code, f in all_findings_flat:
+        fid = f["finding_id"].upper()
+        sev = f["severity"]
+        author_login = str(f.get("responsible_login") or "").strip().lstrip("@")
+        author_cid = login_to_cid.get(author_login.lower(), "PENDING_CITIZEN_ID") if author_login else "ORG_ARCH_DEBT"
+        reviewer_login = str(f.get("preview_miss_reviewer_login") or "").strip().lstrip("@")
+        reviewer_cid = login_to_cid.get(reviewer_login.lower(), "PENDING_CITIZEN_ID") if reviewer_login else ""
+        intro_subject = str(f.get("introducing_subject") or "").strip()
+        intro_sha = str(f.get("introducing_sha") or "").strip()
+        intro_date = str(f.get("introducing_date") or "").strip()
+        intro_pr = f.get("introducing_pr_number")
+        cat = f["category"]
 
-            if f.get("personal_penalty_eligible") and sev in SEVERITY_BASE_PENALTY and author_login and not is_bot_actor(author_login):
-                base_pen = SEVERITY_BASE_PENALTY[sev]
-                # Distinct-feature repeat escalation: group by (repo, introducing_pr_or_sha, category)
-                cat = f["category"]
-                distinct_key = f"{slug}:{f.get('introducing_pr_number') or f.get('introducing_sha') or fid}:{cat}"
-                occ_tracker[(author_login.lower(), cat)].add(distinct_key)
-                occ = len(occ_tracker[(author_login.lower(), cat)])
-                mult = repeat_multiplier(occ)
-                eff_pen = round(base_pen * mult, 1)
-                inc_id = f"INC-2026-{repo_code}-{inc_seq:03d}"
-                inc_seq += 1
+        inc_id = None
+        blame_classification = "ORG_LEVEL_ARCH_DEBT"
+        author_pen_label = "None (Org-Level / Pre-Existing Architecture Debt)"
+        pm_label = "None (No External PR Reviewer)"
+        manifest_author_label = f"@{author_login} ({author_cid})" if author_login else "Org-Level Architecture Debt"
 
+        # Skip duplicating web-nextjs pilot accountability records & issues
+        if slug == "web-nextjs" and (slug, fid) in covered_finding_keys:
+            continue
+
+        # Rule A: Exclude wholesale legacy org-migration / initial monorepo import commits
+        if f.get("personal_penalty_eligible") and is_pre_migration_or_bulk_import_commit(intro_subject, f.get("location", "")):
+            pre_migration_count += 1
+            blame_classification = "PRE_MIGRATION_BASELINE"
+            manifest_author_label = "PRE_MIGRATION_BASELINE (Legacy Org Transfer)"
+            author_pen_label = "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)"
+            pm_label = "None (Pre-Migration Baseline)"
+        elif f.get("personal_penalty_eligible") and sev in SEVERITY_BASE_PENALTY and author_login and not is_bot_actor(author_login):
+            base_pen = SEVERITY_BASE_PENALTY[sev]
+            auth_key = author_login.lower()
+            commit_or_pr = str(intro_pr or intro_sha[:12] or fid)
+            is_wave = is_single_wave_template_or_bootstrap(intro_subject, cat, f.get("location", ""), intro_date)
+
+            if is_wave and (cat == "ci-workflow-governance-defect" or ".github/workflows/" in str(f.get("location", "")).lower()):
+                wave_key = (auth_key, cat)
+                if wave_key in wave_template_incident:
+                    single_wave_collapsed_count += 1
+                    primary_id = wave_template_incident[wave_key]
+                    blame_classification = "SINGLE_WAVE_TEMPLATE_COLLAPSED"
+                    author_pen_label = f"Consolidated into 1.0x Single-Wave Incident ({primary_id})"
+                    pm_label = "None (Single-Wave Template Rollout — Rule 5)"
+                else:
+                    inc_id = f"INC-2026-{repo_code}-{inc_seq:03d}"
+                    inc_seq += 1
+                    wave_template_incident[wave_key] = inc_id
+                    blame_classification = "SINGLE_WAVE_TEMPLATE_1X"
+                    occ, mult = 1, 1.0
+                    eff_pen = round(base_pen * mult, 1)
+                    author_pen_label = f"{eff_pen:,.1f} XP (1.0x Single-Wave Template)"
+            elif is_wave:
+                boot_key = (auth_key, slug, commit_or_pr)
+                if boot_key in bootstrap_commit_incident:
+                    single_wave_collapsed_count += 1
+                    primary_id = bootstrap_commit_incident[boot_key]
+                    blame_classification = "SINGLE_WAVE_BOOTSTRAP_COLLAPSED"
+                    author_pen_label = f"Consolidated into 1.0x Bootstrap Wave Incident ({primary_id})"
+                    pm_label = "None (Initial Bootstrap Wave — Rule 5)"
+                else:
+                    inc_id = f"INC-2026-{repo_code}-{inc_seq:03d}"
+                    inc_seq += 1
+                    bootstrap_commit_incident[boot_key] = inc_id
+                    blame_classification = "SINGLE_WAVE_BOOTSTRAP_1X"
+                    occ, mult = 1, 1.0
+                    eff_pen = round(base_pen * mult, 1)
+                    author_pen_label = f"{eff_pen:,.1f} XP (1.0x Bootstrap Wave)"
+            else:
+                feat_key = (auth_key, slug, commit_or_pr, cat)
+                if feat_key in feature_commit_cat_incident:
+                    single_wave_collapsed_count += 1
+                    primary_id = feature_commit_cat_incident[feat_key]
+                    blame_classification = "SAME_COMMIT_CONSOLIDATED"
+                    author_pen_label = f"Consolidated into Same-Commit Incident ({primary_id})"
+                    pm_label = "None (Same Commit/PR — Rule 5)"
+                else:
+                    inc_id = f"INC-2026-{repo_code}-{inc_seq:03d}"
+                    inc_seq += 1
+                    feature_commit_cat_incident[feat_key] = inc_id
+                    blame_classification = "PERSONAL_FEATURE_DEFECT"
+                    if cat == "code-quality-or-governance":
+                        occ, mult = 1, 1.0
+                    else:
+                        distinct_feature_id = f"{slug}:{commit_or_pr}"
+                        existing_dates = [d for k, d in occ_tracker[(auth_key, cat)].items() if k != distinct_feature_id]
+                        # Escalate strictly when author repeats the exact defect class on a chronologically distinct later day/task
+                        prior_distinct_days = {d[:10] for d in existing_dates if d and d[:10] < intro_date[:10]}
+                        occ = len(prior_distinct_days) + 1
+                        occ_tracker[(auth_key, cat)][distinct_feature_id] = intro_date
+                        mult = repeat_multiplier(occ)
+                    eff_pen = round(base_pen * mult, 1)
+                    author_pen_label = f"{eff_pen:,.1f} XP ({mult}x)"
+
+            if inc_id is not None:
                 pm_applicable = bool(reviewer_login and reviewer_login.lower() != author_login.lower() and not is_bot_actor(reviewer_login))
                 pm_xp = round(base_pen * 0.33, 1) if pm_applicable else 0.0
-
-                author_pen_label = f"{eff_pen:,.1f} XP ({mult}x)"
                 if pm_applicable:
                     pm_label = f"@{reviewer_login} ({reviewer_cid}): {pm_xp:,.1f} XP (33% Preview Miss)"
-                elif f.get("introducing_pr_number"):
-                    pm_label = f"None (PR #{f['introducing_pr_number']} Self-Merged / No External Reviewer)"
+                elif intro_pr:
+                    pm_label = f"None (PR #{intro_pr} Self-Merged / No External Reviewer)"
                 else:
                     pm_label = "None (Direct Push to main)"
 
@@ -706,6 +863,7 @@ def run_parallel_extraction(max_workers: int = 12, offline: bool = False) -> dic
                     "repository": f"{ORG}/{slug}",
                     "pilot_repo": slug,
                     "category": cat,
+                    "blame_classification": blame_classification,
                     "severity": sev,
                     "base_xp_penalty": base_pen,
                     "occurrence_in_category": occ,
@@ -726,56 +884,62 @@ def run_parallel_extraction(max_workers: int = 12, offline: bool = False) -> dic
                         "github_login": f"@{reviewer_login}" if pm_applicable else "",
                         "citizen_id": reviewer_cid if pm_applicable else "",
                         "role": "merger" if pm_applicable else "none",
-                        "pr_number": f.get("introducing_pr_number"),
+                        "pr_number": intro_pr,
                         "shared_liability_pct": 33 if pm_applicable else 0,
                         "xp_penalty": pm_xp,
                         "classification": "Preview Miss" if pm_applicable else "None",
                     },
                     "introducing_commits": [
                         {
-                            "sha": f.get("introducing_sha") or f.get("baseline_commit_sha"),
-                            "pr_number": f.get("introducing_pr_number"),
-                            "authored_at": f.get("introducing_date"),
-                            "subject": f.get("introducing_subject") or f["title"],
+                            "sha": intro_sha or f.get("baseline_commit_sha"),
+                            "pr_number": intro_pr,
+                            "authored_at": intro_date,
+                            "subject": intro_subject or f["title"],
                             "location": f["location"],
                         }
                     ],
                 })
 
-            # Add 100% of discovered bugs into org-forensic-issues-manifest.json
-            tier_for_sev = "L4-architect" if sev == "CRITICAL" else ("L3-advanced" if sev == "HIGH" else "L2-standard")
-            base_score_for_sev = 1000 if sev == "CRITICAL" else (700 if sev == "HIGH" else 350)
-            pr_num_val = f.get("introducing_pr_number")
-            pr_ref_tag = f"PR #{pr_num_val}" if pr_num_val else ("Direct Push" if f.get("introducing_sha") else "Org-Level Audit")
-            org_manifest_issues.append({
-                "finding_id": fid,
-                "incident_ids": [inc_id] if inc_id else [],
-                "task_uid": f"MR-FIX-{repo_code}-{fid}",
-                "target_repo": slug,
-                "sub_repo": f"{ORG}/{slug}",
-                "hub_repo": f"{ORG}/task-hub",
-                "science_branch": f["science_branch"],
-                "severity": sev,
-                "priority": "P0" if sev == "CRITICAL" else ("P1" if sev == "HIGH" else "P2"),
-                "tier": tier_for_sev,
-                "base_score": base_score_for_sev,
-                "personal_penalty_applicable": inc_id is not None,
-                "attributed_author": f"@{author_login} ({author_cid})" if author_login else "Org-Level Architecture Debt",
-                "author_xp_penalty_label": author_pen_label,
-                "preview_miss_label": pm_label,
-                "location": f["location"],
-                "introducing_ref": f"{(f.get('introducing_sha') or f.get('baseline_commit_sha') or '')[:12]} ({pr_ref_tag})",
-                "dossier_ref": f["dossier_ref"],
-                "hub_title": f"[MR-FIX-{repo_code}-{fid}] {f['title']} ({slug}) | رزومه بین الملل متن باز",
-                "sub_title": f"[MR-FIX-{repo_code}-{fid}] Fix {fid}: {f['title']}",
-                "summary_en": f["detail"],
-            })
+        # Add 100% of discovered bugs into org-forensic-issues-manifest.json
+        tier_for_sev = "L4-architect" if sev == "CRITICAL" else ("L3-advanced" if sev == "HIGH" else "L2-standard")
+        base_score_for_sev = 1000 if sev == "CRITICAL" else (700 if sev == "HIGH" else 350)
+        pr_ref_tag = f"PR #{intro_pr}" if intro_pr else ("Direct Push" if intro_sha else "Org-Level Audit")
+        org_manifest_issues.append({
+            "finding_id": fid,
+            "incident_ids": [inc_id] if inc_id else [],
+            "blame_classification": blame_classification,
+            "task_uid": f"MR-FIX-{repo_code}-{fid}",
+            "target_repo": slug,
+            "sub_repo": f"{ORG}/{slug}",
+            "hub_repo": f"{ORG}/task-hub",
+            "science_branch": f["science_branch"],
+            "severity": sev,
+            "priority": "P0" if sev == "CRITICAL" else ("P1" if sev == "HIGH" else "P2"),
+            "tier": tier_for_sev,
+            "base_score": base_score_for_sev,
+            "personal_penalty_applicable": inc_id is not None,
+            "attributed_author": manifest_author_label,
+            "author_xp_penalty_label": author_pen_label,
+            "preview_miss_label": pm_label,
+            "location": f["location"],
+            "introducing_ref": f"{(intro_sha or f.get('baseline_commit_sha') or '')[:12]} ({pr_ref_tag})",
+            "dossier_ref": f["dossier_ref"],
+            "hub_title": f"[MR-FIX-{repo_code}-{fid}] {f['title']} ({slug}) | رزومه بین الملل متن باز",
+            "sub_title": f"[MR-FIX-{repo_code}-{fid}] Fix {fid}: {f['title']}",
+            "summary_en": f["detail"],
+        })
 
-    # Write accountability-log.json (preserving existing schema_version & policy + INC-2026-001 + INC-2026-WN-* + all new 39-repo incidents)
+    # Write accountability-log.json (preserving existing schema_version & policy + INC-2026-001 + INC-2026-WN-* + calibrated N-repo incidents)
     acc_out = dict(existing_acc)
     acc_out["schema_version"] = existing_acc.get("schema_version", "1.0.0")
     acc_out["updated_at"] = now_iso
     acc_out["total_repositories_audited"] = n_repos
+    acc_out["calibration_policy"] = {
+        "pre_migration_baseline_excluded": pre_migration_count,
+        "single_wave_and_same_commit_collapsed": single_wave_collapsed_count,
+        "rule5_single_wave_non_escalation": True,
+        "chronological_distinct_task_escalation_only": True,
+    }
     acc_out["records"] = preserved_acc_records + new_acc_records
     (ROOT / "ledger" / "accountability-log.json").write_text(
         json.dumps(acc_out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"

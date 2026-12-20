@@ -2,7 +2,7 @@
   "schema_version": "2.0.0",
   "task_uid": "MR-GOV-DYNAMIC-N-01",
   "pilot_task_uid": "MR-RESUME-PILOT-01",
-  "updated_at": "2026-12-20T19:45:27Z",
+  "updated_at": "2026-12-20T20:40:58Z",
   "total_repositories_indexed": 40,
   "scoring_policy": {
     "tiers_base_xp": {
@@ -9743,6 +9743,30 @@
       "xp_formula_fa": "۱۰۰٪ از ۷۰۰ امتیاز پایه ← +۷۰۰.۰ XP (PR مرج‌شده)"
     },
     {
+      "delivery_uid": "HIST-APPREACT-PR-0214",
+      "source_status": "Historical-Verified",
+      "target_repo": "app-reactjs",
+      "science_branch": "frontend-engineering",
+      "github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "delivery_mode": "merged_pr",
+      "pr_number": 214,
+      "pr_url": "https://github.com/WORLD-OF-METARANG/app-reactjs/pull/214",
+      "commit_shas": [
+        "32e8a60396b47cb8c95a8357b57a4d50d8a3ebbf"
+      ],
+      "merged_at": "2026-12-20T20:39:47Z",
+      "title": "docs(i18n-readme): author full-depth 7-language README bundle, Schema.org microdata & GEMINI.md (MR-README-02-WAVE2)",
+      "tier": "L1",
+      "loc_changed": 0,
+      "files_changed": 0,
+      "base_xp": 150.0,
+      "delivery_multiplier": 1.0,
+      "awarded_xp": 150.0,
+      "xp_formula_en": "100% of 150 XP → +150.0 XP (Merged PR)",
+      "xp_formula_fa": "۱۰۰٪ از ۱۵۰ امتیاز پایه ← +۱۵۰.۰ XP (PR مرج‌شده)"
+    },
+    {
       "delivery_uid": "HIST-APPREACT-DP-0001",
       "source_status": "Historical-Verified",
       "target_repo": "app-reactjs",
@@ -9756,12 +9780,11 @@
         "b66f4c50193d3110c333e6f481a5be1aeba7ccf4",
         "8786fb121db62efcf4fd99391321f7f31062dcf4",
         "aef99e6a8104c1e44b6ea67c344793d2d1607aea",
-        "4b648abcd949a874d356f4baf5daace773e77e36",
-        "4fa2032a98be8e5913c364141f2f9a1ee22a2371"
+        "4b648abcd949a874d356f4baf5daace773e77e36"
       ],
-      "commit_count": 5,
+      "commit_count": 4,
       "merged_at": "2025-05-12T06:00:32Z",
-      "title": "feat(Error410Modal): add error toast for 410 status code (+4 commits on 2025-05-12)",
+      "title": "feat(Error410Modal): add error toast for 410 status code (+3 commits on 2025-05-12)",
       "tier": "L3",
       "loc_changed": 0,
       "files_changed": 0,
@@ -20336,32 +20359,31 @@
       "xp_formula_fa": "۱۰۰٪ از ۳۵۰ امتیاز پایه ← +۳۵۰.۰ XP (PR مرج‌شده)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0001",
+      "delivery_uid": "HIST-ADMINPAN-PR-0124",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
-      "github": "parhamaminloo",
-      "citizen_id": "PENDING_CITIZEN_ID",
-      "delivery_mode": "direct_push",
-      "pr_number": null,
-      "pr_url": "https://github.com/WORLD-OF-METARANG/admin-panel/commit/cf23191bbdd3fd4298a9ba861d8fda1304278327",
+      "github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "delivery_mode": "merged_pr",
+      "pr_number": 124,
+      "pr_url": "https://github.com/WORLD-OF-METARANG/admin-panel/pull/124",
       "commit_shas": [
-        "cf23191bbdd3fd4298a9ba861d8fda1304278327"
+        "f29b54f81431b046f611e11fbf6117482afe3eb0"
       ],
-      "commit_count": 1,
-      "merged_at": "2022-12-24T06:16:55Z",
-      "title": "Merge branch 'main' of https://github.com/iranpsc/admin-panel",
+      "merged_at": "2026-12-20T20:38:08Z",
+      "title": "docs(i18n-readme): author full-depth 7-language README bundle, Schema.org microdata & GEMINI.md (MR-README-02-WAVE2)",
       "tier": "L1",
       "loc_changed": 0,
       "files_changed": 0,
       "base_xp": 150.0,
-      "delivery_multiplier": 0.5,
-      "awarded_xp": 75.0,
-      "xp_formula_en": "50% of 150 XP → +75.0 XP (Direct Push)",
-      "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
+      "delivery_multiplier": 1.0,
+      "awarded_xp": 150.0,
+      "xp_formula_en": "100% of 150 XP → +150.0 XP (Merged PR)",
+      "xp_formula_fa": "۱۰۰٪ از ۱۵۰ امتیاز پایه ← +۱۵۰.۰ XP (PR مرج‌شده)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0002",
+      "delivery_uid": "HIST-ADMINPAN-DP-0001",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20387,7 +20409,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0003",
+      "delivery_uid": "HIST-ADMINPAN-DP-0002",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20412,7 +20434,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0004",
+      "delivery_uid": "HIST-ADMINPAN-DP-0003",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20438,7 +20460,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0005",
+      "delivery_uid": "HIST-ADMINPAN-DP-0004",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20463,7 +20485,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0006",
+      "delivery_uid": "HIST-ADMINPAN-DP-0005",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20488,7 +20510,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0007",
+      "delivery_uid": "HIST-ADMINPAN-DP-0006",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20515,7 +20537,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0008",
+      "delivery_uid": "HIST-ADMINPAN-DP-0007",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20541,7 +20563,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0009",
+      "delivery_uid": "HIST-ADMINPAN-DP-0008",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20566,7 +20588,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0010",
+      "delivery_uid": "HIST-ADMINPAN-DP-0009",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20591,7 +20613,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0011",
+      "delivery_uid": "HIST-ADMINPAN-DP-0010",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20616,7 +20638,7 @@
       "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0012",
+      "delivery_uid": "HIST-ADMINPAN-DP-0011",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20641,7 +20663,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0013",
+      "delivery_uid": "HIST-ADMINPAN-DP-0012",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20668,7 +20690,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0014",
+      "delivery_uid": "HIST-ADMINPAN-DP-0013",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20695,7 +20717,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0015",
+      "delivery_uid": "HIST-ADMINPAN-DP-0014",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20728,7 +20750,7 @@
       "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0016",
+      "delivery_uid": "HIST-ADMINPAN-DP-0015",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20754,7 +20776,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0017",
+      "delivery_uid": "HIST-ADMINPAN-DP-0016",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20779,7 +20801,7 @@
       "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0018",
+      "delivery_uid": "HIST-ADMINPAN-DP-0017",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20805,7 +20827,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0019",
+      "delivery_uid": "HIST-ADMINPAN-DP-0018",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20830,7 +20852,7 @@
       "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0020",
+      "delivery_uid": "HIST-ADMINPAN-DP-0019",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20855,7 +20877,7 @@
       "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0021",
+      "delivery_uid": "HIST-ADMINPAN-DP-0020",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20880,7 +20902,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0022",
+      "delivery_uid": "HIST-ADMINPAN-DP-0021",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20905,7 +20927,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0023",
+      "delivery_uid": "HIST-ADMINPAN-DP-0022",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20930,7 +20952,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0024",
+      "delivery_uid": "HIST-ADMINPAN-DP-0023",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20956,7 +20978,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0025",
+      "delivery_uid": "HIST-ADMINPAN-DP-0024",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -20982,7 +21004,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0026",
+      "delivery_uid": "HIST-ADMINPAN-DP-0025",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21008,7 +21030,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0027",
+      "delivery_uid": "HIST-ADMINPAN-DP-0026",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21036,7 +21058,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0028",
+      "delivery_uid": "HIST-ADMINPAN-DP-0027",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21063,7 +21085,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0029",
+      "delivery_uid": "HIST-ADMINPAN-DP-0028",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21088,7 +21110,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0030",
+      "delivery_uid": "HIST-ADMINPAN-DP-0029",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21113,7 +21135,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0031",
+      "delivery_uid": "HIST-ADMINPAN-DP-0030",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21138,7 +21160,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0032",
+      "delivery_uid": "HIST-ADMINPAN-DP-0031",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21163,7 +21185,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0033",
+      "delivery_uid": "HIST-ADMINPAN-DP-0032",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21188,7 +21210,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0034",
+      "delivery_uid": "HIST-ADMINPAN-DP-0033",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21213,7 +21235,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0035",
+      "delivery_uid": "HIST-ADMINPAN-DP-0034",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21238,7 +21260,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0036",
+      "delivery_uid": "HIST-ADMINPAN-DP-0035",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21264,7 +21286,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0037",
+      "delivery_uid": "HIST-ADMINPAN-DP-0036",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21289,7 +21311,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0038",
+      "delivery_uid": "HIST-ADMINPAN-DP-0037",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21315,7 +21337,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0039",
+      "delivery_uid": "HIST-ADMINPAN-DP-0038",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21342,7 +21364,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0040",
+      "delivery_uid": "HIST-ADMINPAN-DP-0039",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21368,7 +21390,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0041",
+      "delivery_uid": "HIST-ADMINPAN-DP-0040",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21398,7 +21420,7 @@
       "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0042",
+      "delivery_uid": "HIST-ADMINPAN-DP-0041",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21424,7 +21446,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0043",
+      "delivery_uid": "HIST-ADMINPAN-DP-0042",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21451,7 +21473,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0044",
+      "delivery_uid": "HIST-ADMINPAN-DP-0043",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21476,7 +21498,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0045",
+      "delivery_uid": "HIST-ADMINPAN-DP-0044",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21501,7 +21523,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0046",
+      "delivery_uid": "HIST-ADMINPAN-DP-0045",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21527,7 +21549,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0047",
+      "delivery_uid": "HIST-ADMINPAN-DP-0046",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21555,7 +21577,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0048",
+      "delivery_uid": "HIST-ADMINPAN-DP-0047",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21580,7 +21602,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0049",
+      "delivery_uid": "HIST-ADMINPAN-DP-0048",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21611,7 +21633,7 @@
       "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0050",
+      "delivery_uid": "HIST-ADMINPAN-DP-0049",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21642,7 +21664,7 @@
       "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0051",
+      "delivery_uid": "HIST-ADMINPAN-DP-0050",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21667,7 +21689,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0052",
+      "delivery_uid": "HIST-ADMINPAN-DP-0051",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21692,7 +21714,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0053",
+      "delivery_uid": "HIST-ADMINPAN-DP-0052",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21718,7 +21740,7 @@
       "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0054",
+      "delivery_uid": "HIST-ADMINPAN-DP-0053",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21745,7 +21767,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0055",
+      "delivery_uid": "HIST-ADMINPAN-DP-0054",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21774,7 +21796,7 @@
       "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0056",
+      "delivery_uid": "HIST-ADMINPAN-DP-0055",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21800,7 +21822,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0057",
+      "delivery_uid": "HIST-ADMINPAN-DP-0056",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21825,7 +21847,7 @@
       "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0058",
+      "delivery_uid": "HIST-ADMINPAN-DP-0057",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21850,7 +21872,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0059",
+      "delivery_uid": "HIST-ADMINPAN-DP-0058",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21875,7 +21897,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0060",
+      "delivery_uid": "HIST-ADMINPAN-DP-0059",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21900,7 +21922,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0061",
+      "delivery_uid": "HIST-ADMINPAN-DP-0060",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21927,7 +21949,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0062",
+      "delivery_uid": "HIST-ADMINPAN-DP-0061",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21953,7 +21975,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0063",
+      "delivery_uid": "HIST-ADMINPAN-DP-0062",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -21978,7 +22000,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0064",
+      "delivery_uid": "HIST-ADMINPAN-DP-0063",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22005,7 +22027,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0065",
+      "delivery_uid": "HIST-ADMINPAN-DP-0064",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22038,7 +22060,7 @@
       "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0066",
+      "delivery_uid": "HIST-ADMINPAN-DP-0065",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22064,7 +22086,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0067",
+      "delivery_uid": "HIST-ADMINPAN-DP-0066",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22089,7 +22111,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0068",
+      "delivery_uid": "HIST-ADMINPAN-DP-0067",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22114,7 +22136,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0069",
+      "delivery_uid": "HIST-ADMINPAN-DP-0068",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22140,7 +22162,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0070",
+      "delivery_uid": "HIST-ADMINPAN-DP-0069",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22166,7 +22188,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0071",
+      "delivery_uid": "HIST-ADMINPAN-DP-0070",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22192,7 +22214,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0072",
+      "delivery_uid": "HIST-ADMINPAN-DP-0071",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22219,7 +22241,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0073",
+      "delivery_uid": "HIST-ADMINPAN-DP-0072",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22244,7 +22266,7 @@
       "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0074",
+      "delivery_uid": "HIST-ADMINPAN-DP-0073",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22269,7 +22291,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0075",
+      "delivery_uid": "HIST-ADMINPAN-DP-0074",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22294,7 +22316,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0076",
+      "delivery_uid": "HIST-ADMINPAN-DP-0075",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22319,7 +22341,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0077",
+      "delivery_uid": "HIST-ADMINPAN-DP-0076",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22344,7 +22366,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0078",
+      "delivery_uid": "HIST-ADMINPAN-DP-0077",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22369,7 +22391,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0079",
+      "delivery_uid": "HIST-ADMINPAN-DP-0078",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22394,7 +22416,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0080",
+      "delivery_uid": "HIST-ADMINPAN-DP-0079",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22420,7 +22442,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0081",
+      "delivery_uid": "HIST-ADMINPAN-DP-0080",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22445,7 +22467,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0082",
+      "delivery_uid": "HIST-ADMINPAN-DP-0081",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22472,7 +22494,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0083",
+      "delivery_uid": "HIST-ADMINPAN-DP-0082",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22502,7 +22524,7 @@
       "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0084",
+      "delivery_uid": "HIST-ADMINPAN-DP-0083",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22529,7 +22551,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0085",
+      "delivery_uid": "HIST-ADMINPAN-DP-0084",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22554,7 +22576,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0086",
+      "delivery_uid": "HIST-ADMINPAN-DP-0085",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22579,7 +22601,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0087",
+      "delivery_uid": "HIST-ADMINPAN-DP-0086",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22605,7 +22627,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0088",
+      "delivery_uid": "HIST-ADMINPAN-DP-0087",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22630,7 +22652,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0089",
+      "delivery_uid": "HIST-ADMINPAN-DP-0088",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22655,7 +22677,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0090",
+      "delivery_uid": "HIST-ADMINPAN-DP-0089",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22684,7 +22706,7 @@
       "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0091",
+      "delivery_uid": "HIST-ADMINPAN-DP-0090",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22709,7 +22731,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0092",
+      "delivery_uid": "HIST-ADMINPAN-DP-0091",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22734,7 +22756,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0093",
+      "delivery_uid": "HIST-ADMINPAN-DP-0092",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22759,7 +22781,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0094",
+      "delivery_uid": "HIST-ADMINPAN-DP-0093",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22785,7 +22807,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0095",
+      "delivery_uid": "HIST-ADMINPAN-DP-0094",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22810,7 +22832,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0096",
+      "delivery_uid": "HIST-ADMINPAN-DP-0095",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22835,7 +22857,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0097",
+      "delivery_uid": "HIST-ADMINPAN-DP-0096",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22861,7 +22883,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0098",
+      "delivery_uid": "HIST-ADMINPAN-DP-0097",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22886,7 +22908,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0099",
+      "delivery_uid": "HIST-ADMINPAN-DP-0098",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22911,7 +22933,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0100",
+      "delivery_uid": "HIST-ADMINPAN-DP-0099",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22936,7 +22958,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0101",
+      "delivery_uid": "HIST-ADMINPAN-DP-0100",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22961,7 +22983,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0102",
+      "delivery_uid": "HIST-ADMINPAN-DP-0101",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -22986,7 +23008,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0103",
+      "delivery_uid": "HIST-ADMINPAN-DP-0102",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23016,7 +23038,7 @@
       "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0104",
+      "delivery_uid": "HIST-ADMINPAN-DP-0103",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23041,7 +23063,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0105",
+      "delivery_uid": "HIST-ADMINPAN-DP-0104",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23066,7 +23088,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0106",
+      "delivery_uid": "HIST-ADMINPAN-DP-0105",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23091,7 +23113,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0107",
+      "delivery_uid": "HIST-ADMINPAN-DP-0106",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23116,7 +23138,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0108",
+      "delivery_uid": "HIST-ADMINPAN-DP-0107",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23141,7 +23163,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0109",
+      "delivery_uid": "HIST-ADMINPAN-DP-0108",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23169,7 +23191,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0110",
+      "delivery_uid": "HIST-ADMINPAN-DP-0109",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23194,7 +23216,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0111",
+      "delivery_uid": "HIST-ADMINPAN-DP-0110",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23220,7 +23242,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0112",
+      "delivery_uid": "HIST-ADMINPAN-DP-0111",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23245,7 +23267,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0113",
+      "delivery_uid": "HIST-ADMINPAN-DP-0112",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23270,7 +23292,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0114",
+      "delivery_uid": "HIST-ADMINPAN-DP-0113",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23295,7 +23317,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0115",
+      "delivery_uid": "HIST-ADMINPAN-DP-0114",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23320,7 +23342,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0116",
+      "delivery_uid": "HIST-ADMINPAN-DP-0115",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23345,7 +23367,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0117",
+      "delivery_uid": "HIST-ADMINPAN-DP-0116",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23371,7 +23393,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0118",
+      "delivery_uid": "HIST-ADMINPAN-DP-0117",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23396,7 +23418,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0119",
+      "delivery_uid": "HIST-ADMINPAN-DP-0118",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23421,7 +23443,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0120",
+      "delivery_uid": "HIST-ADMINPAN-DP-0119",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23448,7 +23470,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0121",
+      "delivery_uid": "HIST-ADMINPAN-DP-0120",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23473,7 +23495,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0122",
+      "delivery_uid": "HIST-ADMINPAN-DP-0121",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23498,7 +23520,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0123",
+      "delivery_uid": "HIST-ADMINPAN-DP-0122",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23523,7 +23545,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0124",
+      "delivery_uid": "HIST-ADMINPAN-DP-0123",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23548,7 +23570,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0125",
+      "delivery_uid": "HIST-ADMINPAN-DP-0124",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23574,7 +23596,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0126",
+      "delivery_uid": "HIST-ADMINPAN-DP-0125",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23599,7 +23621,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0127",
+      "delivery_uid": "HIST-ADMINPAN-DP-0126",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23624,7 +23646,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0128",
+      "delivery_uid": "HIST-ADMINPAN-DP-0127",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23650,7 +23672,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0129",
+      "delivery_uid": "HIST-ADMINPAN-DP-0128",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23677,7 +23699,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0130",
+      "delivery_uid": "HIST-ADMINPAN-DP-0129",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23702,7 +23724,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0131",
+      "delivery_uid": "HIST-ADMINPAN-DP-0130",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23727,7 +23749,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0132",
+      "delivery_uid": "HIST-ADMINPAN-DP-0131",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23752,7 +23774,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0133",
+      "delivery_uid": "HIST-ADMINPAN-DP-0132",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23778,7 +23800,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0134",
+      "delivery_uid": "HIST-ADMINPAN-DP-0133",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23803,7 +23825,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0135",
+      "delivery_uid": "HIST-ADMINPAN-DP-0134",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23828,7 +23850,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0136",
+      "delivery_uid": "HIST-ADMINPAN-DP-0135",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23854,7 +23876,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0137",
+      "delivery_uid": "HIST-ADMINPAN-DP-0136",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23880,7 +23902,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0138",
+      "delivery_uid": "HIST-ADMINPAN-DP-0137",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23909,7 +23931,7 @@
       "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0139",
+      "delivery_uid": "HIST-ADMINPAN-DP-0138",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23935,7 +23957,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0140",
+      "delivery_uid": "HIST-ADMINPAN-DP-0139",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23963,7 +23985,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0141",
+      "delivery_uid": "HIST-ADMINPAN-DP-0140",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -23988,7 +24010,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0142",
+      "delivery_uid": "HIST-ADMINPAN-DP-0141",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24013,7 +24035,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0143",
+      "delivery_uid": "HIST-ADMINPAN-DP-0142",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24042,7 +24064,7 @@
       "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0144",
+      "delivery_uid": "HIST-ADMINPAN-DP-0143",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24070,7 +24092,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0145",
+      "delivery_uid": "HIST-ADMINPAN-DP-0144",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24095,7 +24117,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0146",
+      "delivery_uid": "HIST-ADMINPAN-DP-0145",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24121,7 +24143,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0147",
+      "delivery_uid": "HIST-ADMINPAN-DP-0146",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24146,7 +24168,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0148",
+      "delivery_uid": "HIST-ADMINPAN-DP-0147",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24183,7 +24205,7 @@
       "xp_formula_fa": "۵۰٪ از ۱,۲۰۰ امتیاز پایه ← +۶۰۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0149",
+      "delivery_uid": "HIST-ADMINPAN-DP-0148",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24214,7 +24236,7 @@
       "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0150",
+      "delivery_uid": "HIST-ADMINPAN-DP-0149",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24251,7 +24273,7 @@
       "xp_formula_fa": "۵۰٪ از ۱,۲۰۰ امتیاز پایه ← +۶۰۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0151",
+      "delivery_uid": "HIST-ADMINPAN-DP-0150",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24276,7 +24298,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0152",
+      "delivery_uid": "HIST-ADMINPAN-DP-0151",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24301,7 +24323,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0153",
+      "delivery_uid": "HIST-ADMINPAN-DP-0152",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24326,7 +24348,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0154",
+      "delivery_uid": "HIST-ADMINPAN-DP-0153",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24352,7 +24374,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0155",
+      "delivery_uid": "HIST-ADMINPAN-DP-0154",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24387,7 +24409,7 @@
       "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0156",
+      "delivery_uid": "HIST-ADMINPAN-DP-0155",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24413,7 +24435,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0157",
+      "delivery_uid": "HIST-ADMINPAN-DP-0156",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24439,7 +24461,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0158",
+      "delivery_uid": "HIST-ADMINPAN-DP-0157",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24464,7 +24486,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0159",
+      "delivery_uid": "HIST-ADMINPAN-DP-0158",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24489,7 +24511,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0160",
+      "delivery_uid": "HIST-ADMINPAN-DP-0159",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24514,7 +24536,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0161",
+      "delivery_uid": "HIST-ADMINPAN-DP-0160",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24541,7 +24563,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0162",
+      "delivery_uid": "HIST-ADMINPAN-DP-0161",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24566,7 +24588,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0163",
+      "delivery_uid": "HIST-ADMINPAN-DP-0162",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24601,7 +24623,7 @@
       "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0164",
+      "delivery_uid": "HIST-ADMINPAN-DP-0163",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24626,7 +24648,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0165",
+      "delivery_uid": "HIST-ADMINPAN-DP-0164",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24651,7 +24673,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0166",
+      "delivery_uid": "HIST-ADMINPAN-DP-0165",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24679,7 +24701,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0167",
+      "delivery_uid": "HIST-ADMINPAN-DP-0166",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24704,7 +24726,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0168",
+      "delivery_uid": "HIST-ADMINPAN-DP-0167",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24729,7 +24751,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0169",
+      "delivery_uid": "HIST-ADMINPAN-DP-0168",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24755,7 +24777,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0170",
+      "delivery_uid": "HIST-ADMINPAN-DP-0169",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24781,7 +24803,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0171",
+      "delivery_uid": "HIST-ADMINPAN-DP-0170",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24806,7 +24828,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0172",
+      "delivery_uid": "HIST-ADMINPAN-DP-0171",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24832,7 +24854,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0173",
+      "delivery_uid": "HIST-ADMINPAN-DP-0172",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24857,7 +24879,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0174",
+      "delivery_uid": "HIST-ADMINPAN-DP-0173",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24884,7 +24906,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0175",
+      "delivery_uid": "HIST-ADMINPAN-DP-0174",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24912,7 +24934,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0176",
+      "delivery_uid": "HIST-ADMINPAN-DP-0175",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24947,7 +24969,7 @@
       "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0177",
+      "delivery_uid": "HIST-ADMINPAN-DP-0176",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24972,7 +24994,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0178",
+      "delivery_uid": "HIST-ADMINPAN-DP-0177",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -24997,7 +25019,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0179",
+      "delivery_uid": "HIST-ADMINPAN-DP-0178",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -25022,7 +25044,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0180",
+      "delivery_uid": "HIST-ADMINPAN-DP-0179",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -25047,7 +25069,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0181",
+      "delivery_uid": "HIST-ADMINPAN-DP-0180",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -25074,7 +25096,7 @@
       "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0182",
+      "delivery_uid": "HIST-ADMINPAN-DP-0181",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -25109,7 +25131,7 @@
       "xp_formula_fa": "۵۰٪ از ۱,۲۰۰ امتیاز پایه ← +۶۰۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0183",
+      "delivery_uid": "HIST-ADMINPAN-DP-0182",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -25135,7 +25157,7 @@
       "xp_formula_fa": "۵۰٪ از ۱,۲۰۰ امتیاز پایه ← +۶۰۰.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0184",
+      "delivery_uid": "HIST-ADMINPAN-DP-0183",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -25160,7 +25182,7 @@
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0185",
+      "delivery_uid": "HIST-ADMINPAN-DP-0184",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -25185,7 +25207,7 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-ADMINPAN-DP-0186",
+      "delivery_uid": "HIST-ADMINPAN-DP-0185",
       "source_status": "Historical-Verified",
       "target_repo": "admin-panel",
       "science_branch": "backend-distributed",
@@ -30167,6 +30189,30 @@
       ],
       "merged_at": "2026-11-10T19:03:06Z",
       "title": "Create Instant-Semantic-Release.yml",
+      "tier": "L1",
+      "loc_changed": 0,
+      "files_changed": 0,
+      "base_xp": 150.0,
+      "delivery_multiplier": 1.0,
+      "awarded_xp": 150.0,
+      "xp_formula_en": "100% of 150 XP → +150.0 XP (Merged PR)",
+      "xp_formula_fa": "۱۰۰٪ از ۱۵۰ امتیاز پایه ← +۱۵۰.۰ XP (PR مرج‌شده)"
+    },
+    {
+      "delivery_uid": "HIST-FAQHUBAP-PR-0043",
+      "source_status": "Historical-Verified",
+      "target_repo": "faqhub-api",
+      "science_branch": "backend-distributed",
+      "github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "delivery_mode": "merged_pr",
+      "pr_number": 43,
+      "pr_url": "https://github.com/WORLD-OF-METARANG/faqhub-api/pull/43",
+      "commit_shas": [
+        "37e43d643c679da02c99c497829ff628f0c88cba"
+      ],
+      "merged_at": "2026-12-20T20:40:48Z",
+      "title": "docs(i18n): deploy 7-language README.md, Schema.org microdata & GEMINI.md (MR-README-03-WAVE3)",
       "tier": "L1",
       "loc_changed": 0,
       "files_changed": 0,
@@ -38042,6 +38088,30 @@
       "xp_formula_fa": "۱۰۰٪ از ۷۰۰ امتیاز پایه ← +۷۰۰.۰ XP (PR مرج‌شده)"
     },
     {
+      "delivery_uid": "HIST-CONTRACT-PR-0058",
+      "source_status": "Historical-Verified",
+      "target_repo": "contracts-sovereign-assets",
+      "science_branch": "blockchain-cryptography",
+      "github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "delivery_mode": "merged_pr",
+      "pr_number": 58,
+      "pr_url": "https://github.com/WORLD-OF-METARANG/contracts-sovereign-assets/pull/58",
+      "commit_shas": [
+        "170faea719a4984db18e4fe4f24c4cd8c5f9e151"
+      ],
+      "merged_at": "2026-12-20T20:40:18Z",
+      "title": "docs(readme): deploy full-depth 7-language README.md, Schema.org & GEMINI.md (MR-README-03-WAVE3)",
+      "tier": "L1",
+      "loc_changed": 0,
+      "files_changed": 0,
+      "base_xp": 150.0,
+      "delivery_multiplier": 1.0,
+      "awarded_xp": 150.0,
+      "xp_formula_en": "100% of 150 XP → +150.0 XP (Merged PR)",
+      "xp_formula_fa": "۱۰۰٪ از ۱۵۰ امتیاز پایه ← +۱۵۰.۰ XP (PR مرج‌شده)"
+    },
+    {
       "delivery_uid": "HIST-CONTRACT-DP-0001",
       "source_status": "Historical-Verified",
       "target_repo": "contracts-sovereign-assets",
@@ -39477,6 +39547,30 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
+      "delivery_uid": "HIST-AIMCPSER-PR-0018",
+      "source_status": "Historical-Verified",
+      "target_repo": "ai-mcp-server",
+      "science_branch": "ai-agents-mcp",
+      "github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "delivery_mode": "merged_pr",
+      "pr_number": 18,
+      "pr_url": "https://github.com/WORLD-OF-METARANG/ai-mcp-server/pull/18",
+      "commit_shas": [
+        "039eae27842017960726ddf10631a754f0dc14fb"
+      ],
+      "merged_at": "2026-12-20T20:24:29Z",
+      "title": "fix(deploy): defer unprovisioned CODE_GRAPH binding (10143) & guard KV edge cache (MR-KV-SHIELD-01)",
+      "tier": "L2",
+      "loc_changed": 0,
+      "files_changed": 0,
+      "base_xp": 350.0,
+      "delivery_multiplier": 1.0,
+      "awarded_xp": 350.0,
+      "xp_formula_en": "100% of 350 XP → +350.0 XP (Merged PR)",
+      "xp_formula_fa": "۱۰۰٪ از ۳۵۰ امتیاز پایه ← +۳۵۰.۰ XP (PR مرج‌شده)"
+    },
+    {
       "delivery_uid": "HIST-AIMCPSER-DP-0001",
       "source_status": "Historical-Verified",
       "target_repo": "ai-mcp-server",
@@ -39825,6 +39919,30 @@
       "awarded_xp": 700.0,
       "xp_formula_en": "100% of 700 XP → +700.0 XP (Merged PR)",
       "xp_formula_fa": "۱۰۰٪ از ۷۰۰ امتیاز پایه ← +۷۰۰.۰ XP (PR مرج‌شده)"
+    },
+    {
+      "delivery_uid": "HIST-AINPCENG-PR-0117",
+      "source_status": "Historical-Verified",
+      "target_repo": "ai-npc-engine",
+      "science_branch": "ai-agents-mcp",
+      "github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "delivery_mode": "merged_pr",
+      "pr_number": 117,
+      "pr_url": "https://github.com/WORLD-OF-METARANG/ai-npc-engine/pull/117",
+      "commit_shas": [
+        "53bee7ff8fa6d1cc832edeeeb4a05aacdc259ba1"
+      ],
+      "merged_at": "2026-12-20T20:39:16Z",
+      "title": "docs(i18n-readme): full-depth 8-section 7-language README, GEMINI.md & AUDIT-v2026.12.19-R3 sync (MR-README-03-WAVE3)",
+      "tier": "L4",
+      "loc_changed": 0,
+      "files_changed": 0,
+      "base_xp": 1200.0,
+      "delivery_multiplier": 1.0,
+      "awarded_xp": 1200.0,
+      "xp_formula_en": "100% of 1,200 XP → +1,200.0 XP (Merged PR)",
+      "xp_formula_fa": "۱۰۰٪ از ۱,۲۰۰ امتیاز پایه ← +۱,۲۰۰.۰ XP (PR مرج‌شده)"
     },
     {
       "delivery_uid": "HIST-AINPCENG-DP-0001",
@@ -41184,6 +41302,30 @@
       "xp_formula_fa": "۱۰۰٪ از ۳۵۰ امتیاز پایه ← +۳۵۰.۰ XP (PR مرج‌شده)"
     },
     {
+      "delivery_uid": "HIST-CIACTION-PR-0019",
+      "source_status": "Historical-Verified",
+      "target_repo": "ci-actions",
+      "science_branch": "devsecops-automation",
+      "github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "delivery_mode": "merged_pr",
+      "pr_number": 19,
+      "pr_url": "https://github.com/WORLD-OF-METARANG/ci-actions/pull/19",
+      "commit_shas": [
+        "12bb871959cd448002eb52f34ec0bcc47bd5f901"
+      ],
+      "merged_at": "2026-12-20T20:30:05Z",
+      "title": "feat(ci-gates): add strict Docs-Only CI filter, ci-docs-7lang-parity, stale-PR guard & post-merge doc sync (MR-DOCS-AUTOSYNC-01)",
+      "tier": "L3",
+      "loc_changed": 0,
+      "files_changed": 0,
+      "base_xp": 700.0,
+      "delivery_multiplier": 1.0,
+      "awarded_xp": 700.0,
+      "xp_formula_en": "100% of 700 XP → +700.0 XP (Merged PR)",
+      "xp_formula_fa": "۱۰۰٪ از ۷۰۰ امتیاز پایه ← +۷۰۰.۰ XP (PR مرج‌شده)"
+    },
+    {
       "delivery_uid": "HIST-CIACTION-DP-0001",
       "source_status": "Historical-Verified",
       "target_repo": "ci-actions",
@@ -41437,32 +41579,31 @@
       "xp_formula_fa": "۱۰۰٪ از ۱۵۰ امتیاز پایه ← +۱۵۰.۰ XP (PR مرج‌شده)"
     },
     {
-      "delivery_uid": "HIST-TASKHUB-DP-0001",
+      "delivery_uid": "HIST-TASKHUB-PR-0117",
       "source_status": "Historical-Verified",
       "target_repo": "task-hub",
       "science_branch": "governance-task-ledger",
       "github": "hosseinqadiri",
       "citizen_id": "HM-2000001",
-      "delivery_mode": "direct_push",
-      "pr_number": null,
-      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/commit/98eff32bd55071e88711571a6fb4ebd3fe79aa5a",
+      "delivery_mode": "merged_pr",
+      "pr_number": 117,
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/117",
       "commit_shas": [
-        "98eff32bd55071e88711571a6fb4ebd3fe79aa5a"
+        "8af3f00b82d07e848aa96828ff03e13a9b59b336"
       ],
-      "commit_count": 1,
-      "merged_at": "2026-12-17T11:49:10Z",
-      "title": "feat(worker): inherit task assignees automatically during sub-issue fan-out",
+      "merged_at": "2026-12-20T20:25:54Z",
+      "title": "perf(worker): add zero-KV routine webhook ring buffer & cron idle digest cache (MR-KV-SHIELD-01)",
       "tier": "L3",
       "loc_changed": 0,
       "files_changed": 0,
       "base_xp": 700.0,
-      "delivery_multiplier": 0.5,
-      "awarded_xp": 350.0,
-      "xp_formula_en": "50% of 700 XP → +350.0 XP (Direct Push)",
-      "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
+      "delivery_multiplier": 1.0,
+      "awarded_xp": 700.0,
+      "xp_formula_en": "100% of 700 XP → +700.0 XP (Merged PR)",
+      "xp_formula_fa": "۱۰۰٪ از ۷۰۰ امتیاز پایه ← +۷۰۰.۰ XP (PR مرج‌شده)"
     },
     {
-      "delivery_uid": "HIST-TASKHUB-DP-0002",
+      "delivery_uid": "HIST-TASKHUB-DP-0001",
       "source_status": "Historical-Verified",
       "target_repo": "task-hub",
       "science_branch": "governance-task-ledger",
@@ -41473,12 +41614,11 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/commit/8527a4d2435af75867290e8a1dc43e974938217a",
       "commit_shas": [
         "8527a4d2435af75867290e8a1dc43e974938217a",
-        "22d7613d450fb778e3143cacc7659978a78455c0",
-        "e82ca08c76998f8329e711d7c40d28db7330e75c"
+        "22d7613d450fb778e3143cacc7659978a78455c0"
       ],
-      "commit_count": 3,
+      "commit_count": 2,
       "merged_at": "2026-12-18T08:07:45Z",
-      "title": "feat(governance): add Governance App automated PR approval after 4 green hard gates (+2 commits on 2026-12-18)",
+      "title": "feat(governance): add Governance App automated PR approval after 4 green hard gates (+1 commits on 2026-12-18)",
       "tier": "L3",
       "loc_changed": 0,
       "files_changed": 0,
@@ -41673,6 +41813,30 @@
       "awarded_xp": 75.0,
       "xp_formula_en": "50% of 150 XP → +75.0 XP (Direct Push)",
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
+    },
+    {
+      "delivery_uid": "HIST-GITHUBBA-PR-0023",
+      "source_status": "Historical-Verified",
+      "target_repo": "github-bale-router",
+      "science_branch": "notification-routing",
+      "github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "delivery_mode": "merged_pr",
+      "pr_number": 23,
+      "pr_url": "https://github.com/WORLD-OF-METARANG/github-bale-router/pull/23",
+      "commit_shas": [
+        "8e96beff921099480bc63fc5c375027523bf03c9"
+      ],
+      "merged_at": "2026-12-20T20:24:33Z",
+      "title": "fix(workflow-run): add 30-minute stale-run filter to prevent stale Bale/KV churn (MR-KV-SHIELD-01)",
+      "tier": "L2",
+      "loc_changed": 0,
+      "files_changed": 0,
+      "base_xp": 350.0,
+      "delivery_multiplier": 1.0,
+      "awarded_xp": 350.0,
+      "xp_formula_en": "100% of 350 XP → +350.0 XP (Merged PR)",
+      "xp_formula_fa": "۱۰۰٪ از ۳۵۰ امتیاز پایه ← +۳۵۰.۰ XP (PR مرج‌شده)"
     },
     {
       "delivery_uid": "HIST-GITHUBBA-DP-0001",
@@ -42083,6 +42247,30 @@
       "awarded_xp": 175.0,
       "xp_formula_en": "50% of 350 XP → +175.0 XP (Direct Push)",
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
+    },
+    {
+      "delivery_uid": "HIST-AUDITENG-PR-0011",
+      "source_status": "Historical-Verified",
+      "target_repo": "audit-engine",
+      "science_branch": "devsecops-automation",
+      "github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "delivery_mode": "merged_pr",
+      "pr_number": 11,
+      "pr_url": "https://github.com/WORLD-OF-METARANG/audit-engine/pull/11",
+      "commit_shas": [
+        "fb9f107a56fa4b5c22bdb3ef4e35165507adce34"
+      ],
+      "merged_at": "2026-12-20T20:39:42Z",
+      "title": "feat(governance): upgrade audit-engine to dynamic N-repo schema & 7 metrics (MR-GOV-DYNAMIC-N-01)",
+      "tier": "L4",
+      "loc_changed": 0,
+      "files_changed": 0,
+      "base_xp": 1200.0,
+      "delivery_multiplier": 1.0,
+      "awarded_xp": 1200.0,
+      "xp_formula_en": "100% of 1,200 XP → +1,200.0 XP (Merged PR)",
+      "xp_formula_fa": "۱۰۰٪ از ۱,۲۰۰ امتیاز پایه ← +۱,۲۰۰.۰ XP (PR مرج‌شده)"
     }
   ]
 }

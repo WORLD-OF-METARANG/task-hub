@@ -1,18 +1,18 @@
 # رزومه بین‌المللی متن‌باز — Unclaimed (@parsabr80)
 
-![Net XP Balance](https://img.shields.io/badge/Net_XP-%2B41%2C875.0%20XP-16a34a?style=for-the-badge) ![Unclaimed Profile](https://img.shields.io/badge/Status-Unclaimed%20%28%40parsabr80%29-f59e0b?style=flat-square)
+![Net XP Balance](https://img.shields.io/badge/Net_XP-%2B43%2C075.0%20XP-16a34a?style=for-the-badge) ![Unclaimed Profile](https://img.shields.io/badge/Status-Unclaimed%20%28%40parsabr80%29-f59e0b?style=flat-square)
 
 **Verified International Open-Source Engineering Portfolio — `WORLD-OF-METARANG`**
 
 - **ارگانیزیشن مرجع (Organization):** [`WORLD-OF-METARANG`](https://github.com/WORLD-OF-METARANG)
 - **شناسه شهروندی (Citizen-ID):** `PENDING_CITIZEN_ID (Unclaimed Profile)`
 - **نشان سطح تخصصی (Engineering Tier):** 🌌 Distinguished Systems Architect / معمار ممتاز سیستم‌ها
-- **تراز خالص کل XP (Net XP Balance):** $\color{#16a34a}{\textbf{+41,875.0\ XP}}$
+- **تراز خالص کل XP (Net XP Balance):** $\color{#16a34a}{\textbf{+43,075.0\ XP}}$
   - امتیاز زنده `task-hub` (Live Verified XP): $\color{#64748b}{\textbf{0.0\ XP}}$
   - امتیاز تاریخی تاییدشده (Historical-Verified XP): $\color{#16a34a}{\textbf{+46,875.0\ XP}}$
-  - جرائم پاسخگویی فعال (Active Accountability Penalties): $\color{#dc2626}{\textbf{-5,000.0\ XP}}$ (Author: $\color{#dc2626}{\textbf{-5,000.0\ XP}}$ · Preview Miss 33%: $\color{#64748b}{\textbf{0.0\ XP}}$)
+  - جرائم پاسخگویی فعال (Active Accountability Penalties): $\color{#dc2626}{\textbf{-3,800.0\ XP}}$ (Author: $\color{#dc2626}{\textbf{-3,800.0\ XP}}$ · Preview Miss 33%: $\color{#64748b}{\textbf{0.0\ XP}}$)
 - **شاخص اعتبار اجرایی (Live Reliability Score):** `Historical Baseline (Awaiting Live PR)`
-- **دامنه مشارکت (Activity Footprint):** `0` تسک زنده · `171` تحویل تاریخی · `9` خطای منتسب · `0` Preview Miss در `6` مخزن (`app-reactjs, map-api, map-web, sso-core, sso-web, web-nextjs`)
+- **دامنه مشارکت (Activity Footprint):** `0` تسک زنده · `171` تحویل تاریخی · `7` خطای منتسب · `0` Preview Miss در `6` مخزن (`app-reactjs, map-api, map-web, sso-core, sso-web, web-nextjs`)
 
 > 🪪 **پروفایل Unclaimed (در انتظار اتصال شناسه شهروندی):** با مرج اولین Pull Request شامل `Citizen-ID: HM-XXXXXXX` در هر یک از مخازن `WORLD-OF-METARANG`، تمام تحویل‌های تاریخی و کارنامه پاسخگویی این صفحه به‌صورت خودکار به رزومه رسمی `contributors/profiles/HM-XXXXXXX.md` منتقل شده و این فایل حذف می‌گردد.
 
@@ -204,11 +204,9 @@
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | `INC-2026-WN-006` | `SEC-WN-04` | `web-nextjs` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `src/components/templates/verion/versionDescriptionBox.tsx:144` |
 | `INC-2026-WN-007` | `SEC-WN-04` | `web-nextjs` | Author | **HIGH** | `1.5x` (Occ #2) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-600.0\ XP}}$ | `src/components/templates/envent/EventList.tsx:704` |
-| `INC-2026-APPREA-001` | `SEC-AR-01` | `app-reactjs` | Author | **CRITICAL** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-800.0\ XP}}$ | `src/middleware/AuthMiddleware.jsx:9-25; src/hooks/useAuth.js:119; src/hooks/useRequest.js:62-66` |
-| `INC-2026-APPREA-002` | `SEC-AR-02` | `app-reactjs` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `src/hooks/useRequest.js:10-13 & src/hooks/useWalletLink.js:14-15` |
-| `INC-2026-MAPWEB-009` | `SEC-MW-02` | `map-web` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `src/main.js:91,117-159,184,226; public/tile.json:8,11` |
-| `INC-2026-MAPWEB-010` | `SEC-MW-03` | `map-web` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `src/main.js:205-273; public/office.fbx; public/shahid.fbx` |
-| `INC-2026-MAPAPI-040` | `SEC-MA-01` | `map-api` | Author | **CRITICAL** | `1.5x` (Occ #2) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-1,200.0\ XP}}$ | `index.js:67-78, 84-122, 154-195; .github/readme.md:1-130` |
-| `INC-2026-MAPAPI-041` | `SEC-MA-02` | `map-api` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `index.js:70-122, 171-195` |
-| `INC-2026-MAPAPI-042` | `SEC-MA-03` | `map-api` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `index.js:11-65, 80-82; .env.example:3` |
+| `INC-2026-MAPAPI-015` | `SEC-MA-01` | `map-api` | Author | **CRITICAL** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-800.0\ XP}}$ | `index.js:67-78, 84-122, 154-195; .github/readme.md:1-130` |
+| `INC-2026-MAPAPI-016` | `SEC-MA-02` | `map-api` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `index.js:70-122, 171-195` |
+| `INC-2026-MAPWEB-017` | `SEC-MW-02` | `map-web` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `src/main.js:91,117-159,184,226; public/tile.json:8,11` |
+| `INC-2026-APPREA-018` | `SEC-AR-01` | `app-reactjs` | Author | **CRITICAL** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-800.0\ XP}}$ | `src/middleware/AuthMiddleware.jsx:9-25; src/hooks/useAuth.js:119; src/hooks/useRequest.js:62-66` |
+| `INC-2026-APPREA-019` | `SEC-AR-02` | `app-reactjs` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `src/hooks/useRequest.js:10-13 & src/hooks/useWalletLink.js:14-15` |
 

@@ -1,18 +1,18 @@
 # رزومه بین‌المللی متن‌باز — Unclaimed (@ParsaAbolhasani)
 
-![Net XP Balance](https://img.shields.io/badge/Net_XP-%2B7%2C125.0%20XP-16a34a?style=for-the-badge) ![Unclaimed Profile](https://img.shields.io/badge/Status-Unclaimed%20%28%40ParsaAbolhasani%29-f59e0b?style=flat-square)
+![Net XP Balance](https://img.shields.io/badge/Net_XP-%2B15%2C625.0%20XP-16a34a?style=for-the-badge) ![Unclaimed Profile](https://img.shields.io/badge/Status-Unclaimed%20%28%40ParsaAbolhasani%29-f59e0b?style=flat-square)
 
 **Verified International Open-Source Engineering Portfolio — `WORLD-OF-METARANG`**
 
 - **ارگانیزیشن مرجع (Organization):** [`WORLD-OF-METARANG`](https://github.com/WORLD-OF-METARANG)
 - **شناسه شهروندی (Citizen-ID):** `PENDING_CITIZEN_ID (Unclaimed Profile)`
-- **نشان سطح تخصصی (Engineering Tier):** ⚡ Principal Engineer / مهندس راهبر
-- **تراز خالص کل XP (Net XP Balance):** $\color{#16a34a}{\textbf{+7,125.0\ XP}}$
+- **نشان سطح تخصصی (Engineering Tier):** 🏛️ Grand Architect / معمار ارشد
+- **تراز خالص کل XP (Net XP Balance):** $\color{#16a34a}{\textbf{+15,625.0\ XP}}$
   - امتیاز زنده `task-hub` (Live Verified XP): $\color{#64748b}{\textbf{0.0\ XP}}$
   - امتیاز تاریخی تاییدشده (Historical-Verified XP): $\color{#16a34a}{\textbf{+16,725.0\ XP}}$
-  - جرائم پاسخگویی فعال (Active Accountability Penalties): $\color{#dc2626}{\textbf{-9,600.0\ XP}}$ (Author: $\color{#dc2626}{\textbf{-9,600.0\ XP}}$ · Preview Miss 33%: $\color{#64748b}{\textbf{0.0\ XP}}$)
+  - جرائم پاسخگویی فعال (Active Accountability Penalties): $\color{#dc2626}{\textbf{-1,100.0\ XP}}$ (Author: $\color{#dc2626}{\textbf{-1,100.0\ XP}}$ · Preview Miss 33%: $\color{#64748b}{\textbf{0.0\ XP}}$)
 - **شاخص اعتبار اجرایی (Live Reliability Score):** `Historical Baseline (Awaiting Live PR)`
-- **دامنه مشارکت (Activity Footprint):** `0` تسک زنده · `75` تحویل تاریخی · `15` خطای منتسب · `0` Preview Miss در `6` مخزن (`blockchain-abi, contracts-citizen-levels, contracts-sovereign-assets, defi-uniswap-liquidity, token-psc, token-psd`)
+- **دامنه مشارکت (Activity Footprint):** `0` تسک زنده · `75` تحویل تاریخی · `4` خطای منتسب · `0` Preview Miss در `6` مخزن (`blockchain-abi, contracts-citizen-levels, contracts-sovereign-assets, defi-uniswap-liquidity, token-psc, token-psd`)
 
 > 🪪 **پروفایل Unclaimed (در انتظار اتصال شناسه شهروندی):** با مرج اولین Pull Request شامل `Citizen-ID: HM-XXXXXXX` در هر یک از مخازن `WORLD-OF-METARANG`، تمام تحویل‌های تاریخی و کارنامه پاسخگویی این صفحه به‌صورت خودکار به رزومه رسمی `contributors/profiles/HM-XXXXXXX.md` منتقل شده و این فایل حذف می‌گردد.
 
@@ -106,19 +106,8 @@
 
 | شناسه حادثه | یافته | مخزن | نقش | شدت | ضریب تکرار | وضعیت خوداصلاحی (75%) | کسر امتیاز | موقعیت کد |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| `INC-2026-TOKENP-052` | `SEC-PSC-01` | `token-psc` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `src/PSCTreasury.sol:171-175; src/MerkleAirdrop.sol:86-88` |
-| `INC-2026-TOKENP-053` | `SEC-PSC-02` | `token-psc` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `src/ParadiseSupplyChain.sol:32,39-52; src/PSCTreasury.sol:139,210-253` |
-| `INC-2026-TOKENP-054` | `SEC-PSC-03` | `token-psc` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `src/SupplyChainModule.sol:62-88; blockchain-abi/PSC_ABI.json.txt` |
-| `INC-2026-TOKENP-055` | `SEC-PSC-04` | `token-psc` | Author | **MEDIUM** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-150.0\ XP}}$ | `src/testPSC.t.sol:5-8; .env.example:2-7; package.json.json:1-5; .github/workflows/metarang-core.yml:34` |
-| `INC-2026-TOKENP-056` | `SEC-PSD-01` | `token-psd` | Author | **CRITICAL** | `1.5x` (Occ #2) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-1,200.0\ XP}}$ | `PSD.sol:280-325` |
-| `INC-2026-TOKENP-057` | `SEC-PSD-02` | `token-psd` | Author | **CRITICAL** | `1.5x` (Occ #2) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-1,200.0\ XP}}$ | `PSD.sol:145-216` |
-| `INC-2026-TOKENP-058` | `SEC-PSD-03` | `token-psd` | Author | **HIGH** | `1.5x` (Occ #2) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-600.0\ XP}}$ | `PSD.sol:14-29, 62, 109-136, 220-261` |
-| `INC-2026-TOKENP-059` | `SEC-PSD-04` | `token-psd` | Author | **HIGH** | `1.5x` (Occ #2) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-600.0\ XP}}$ | `PSD.sol:1,18; README.md:6,182; .github/workflows/metarang-core.yml:34` |
-| `INC-2026-CONTRA-060` | `SEC-CLV-01` | `contracts-citizen-levels` | Author | **HIGH** | `1.5x` (Occ #2) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-600.0\ XP}}$ | `HadETasarEngine.sol:316,585-635,648-686,745-776,1013-1030,1049-1076` |
-| `INC-2026-CONTRA-061` | `SEC-CLV-02` | `contracts-citizen-levels` | Author | **HIGH** | `2.25x` (Occ #3) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-900.0\ XP}}$ | `ProductionLevelSystem.sol:56-97; WhitelistWithLevelsAdvanced.sol:66-78; LevelAssets1155.sol:139-166` |
-| `INC-2026-CONTRA-062` | `SEC-CLV-03` | `contracts-citizen-levels` | Author | **HIGH** | `3.5x` (Occ #4) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-1,400.0\ XP}}$ | `tokens/PSDToken.sol:18 vs token-psd/PSD.sol:15; blockchain-abi/dist/index.json; shared-sdk/src/contracts/abis.ts` |
-| `INC-2026-CONTRA-063` | `SEC-SOV-04` | `contracts-sovereign-assets` | Author | **MEDIUM** | `3.5x` (Occ #5) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-525.0\ XP}}$ | `README.md:1-30; The Aryana Island/lib/ & The Middle Tower/lib/; The Earth NFT/; .github/workflows/metarang-core.yml:34` |
-| `INC-2026-DEFIUN-064` | `SEC-DEFI-01` | `defi-uniswap-liquidity` | Author | **HIGH** | `1.5x` (Occ #2) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-600.0\ XP}}$ | `uniswap-config.js:44,52,71; deploy-uniswap-pool.js:90-105; testuniswap-pool.fork.test.js:1-167` |
-| `INC-2026-DEFIUN-065` | `SEC-DEFI-02` | `defi-uniswap-liquidity` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `scripts/uniswap-config.js:49-50; scripts/deploy-uniswap-pool.js:94-104,170-182,211-215` |
-| `INC-2026-DEFIUN-066` | `SEC-DEFI-04` | `defi-uniswap-liquidity` | Author | **MEDIUM** | `1.5x` (Occ #2) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-225.0\ XP}}$ | `scripts/deploy-uniswap-pool.js:123-128,166-167,198-205; .github/workflows/metarang-core.yml:34` |
+| `INC-2026-CONTRA-010` | `SEC-SOV-04` | `contracts-sovereign-assets` | Author | **MEDIUM** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-150.0\ XP}}$ | `README.md:1-30; The Aryana Island/lib/ & The Middle Tower/lib/; The Earth NFT/; .github/workflows/metarang-core.yml:34` |
+| `INC-2026-CONTRA-024` | `SEC-CLV-03` | `contracts-citizen-levels` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `tokens/PSDToken.sol:18 vs token-psd/PSD.sol:15; blockchain-abi/dist/index.json; shared-sdk/src/contracts/abis.ts` |
+| `INC-2026-DEFIUN-025` | `SEC-DEFI-02` | `defi-uniswap-liquidity` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `scripts/uniswap-config.js:49-50; scripts/deploy-uniswap-pool.js:94-104,170-182,211-215` |
+| `INC-2026-DEFIUN-026` | `SEC-DEFI-04` | `defi-uniswap-liquidity` | Author | **MEDIUM** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-150.0\ XP}}$ | `scripts/deploy-uniswap-pool.js:123-128,166-167,198-205; .github/workflows/metarang-core.yml:34` |
 

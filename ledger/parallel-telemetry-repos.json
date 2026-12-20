@@ -1,25 +1,25 @@
 {
   "schema_version": "1.0.0",
   "task_uid": "MR-GOV-DYNAMIC-N-01",
-  "generated_at": "2026-12-20T19:45:27Z",
+  "generated_at": "2026-12-20T20:40:58Z",
   "execution_mode": "live_github_api_and_local_git",
   "active_repositories_n": 40,
   "max_parallel_workers": 12,
-  "wall_clock_parallel_sec": 14.903,
-  "wall_clock_parallel_min": 0.2484,
+  "wall_clock_parallel_sec": 16.099,
+  "wall_clock_parallel_min": 0.2683,
   "sequential_baseline_min_per_repo": 10.0,
   "sequential_baseline_total_min": 400.0,
-  "effective_per_repo_ratio_r_eff_pct": 0.0621,
+  "effective_per_repo_ratio_r_eff_pct": 0.0671,
   "inverse_target_ratio_pct": 2.5,
   "beats_inverse_target": true,
-  "real_speedup_factor_x": 1610.3,
-  "mean_single_repo_sec": 3.813,
-  "sum_of_worker_repo_sec": 152.522,
+  "real_speedup_factor_x": 1490.9,
+  "mean_single_repo_sec": 3.959,
+  "sum_of_worker_repo_sec": 158.365,
   "totals_extracted": {
-    "historical_deliveries": 1636,
-    "merged_pr_deliveries": 553,
-    "direct_push_deliveries": 1083,
-    "accountability_records": 133,
+    "historical_deliveries": 1644,
+    "merged_pr_deliveries": 563,
+    "direct_push_deliveries": 1081,
+    "accountability_records": 59,
     "staged_org_forensic_issues": 205
   },
   "technology_clusters": [
@@ -36,9 +36,9 @@
         "faqhub-web",
         "ui-ux"
       ],
-      "cumulative_worker_sec": 27.4,
-      "critical_path_max_repo_sec": 7.803,
-      "deliveries_extracted": 627,
+      "cumulative_worker_sec": 27.616,
+      "critical_path_max_repo_sec": 8.203,
+      "deliveries_extracted": 628,
       "forensic_findings_extracted": 31
     },
     {
@@ -57,9 +57,9 @@
         "executive-specs",
         "audit-engine"
       ],
-      "cumulative_worker_sec": 27.168,
-      "critical_path_max_repo_sec": 6.008,
-      "deliveries_extracted": 31,
+      "cumulative_worker_sec": 27.319,
+      "critical_path_max_repo_sec": 6.683,
+      "deliveries_extracted": 33,
       "forensic_findings_extracted": 45
     },
     {
@@ -76,9 +76,9 @@
         "blockchain-abi",
         "dao-governance"
       ],
-      "cumulative_worker_sec": 20.975,
-      "critical_path_max_repo_sec": 3.538,
-      "deliveries_extracted": 162,
+      "cumulative_worker_sec": 21.757,
+      "critical_path_max_repo_sec": 3.502,
+      "deliveries_extracted": 163,
       "forensic_findings_extracted": 28
     },
     {
@@ -95,9 +95,9 @@
         "i18n-engine",
         "shared-sdk"
       ],
-      "cumulative_worker_sec": 42.243,
-      "critical_path_max_repo_sec": 8.987,
-      "deliveries_extracted": 638,
+      "cumulative_worker_sec": 45.325,
+      "critical_path_max_repo_sec": 10.467,
+      "deliveries_extracted": 639,
       "forensic_findings_extracted": 44
     },
     {
@@ -113,8 +113,8 @@
         "assets-3d-models",
         "geo-maps"
       ],
-      "cumulative_worker_sec": 15.785,
-      "critical_path_max_repo_sec": 3.033,
+      "cumulative_worker_sec": 18.288,
+      "critical_path_max_repo_sec": 3.314,
       "deliveries_extracted": 129,
       "forensic_findings_extracted": 25
     },
@@ -130,9 +130,9 @@
         "github-bale-router",
         "code-graph"
       ],
-      "cumulative_worker_sec": 18.951,
-      "critical_path_max_repo_sec": 4.661,
-      "deliveries_extracted": 49,
+      "cumulative_worker_sec": 18.06,
+      "critical_path_max_repo_sec": 4.805,
+      "deliveries_extracted": 52,
       "forensic_findings_extracted": 29
     }
   ],
@@ -140,19 +140,19 @@
     "target_n": 500,
     "sequential_baseline_min": 5000.0,
     "inverse_target_ratio_pct": 0.2,
-    "projected_12_workers_min": 2.65,
-    "projected_12_workers_r_eff_pct": 0.053,
-    "projected_64_workers_min": 0.5,
-    "projected_64_workers_r_eff_pct": 0.01,
-    "projected_128_workers_min": 0.25,
-    "projected_128_workers_r_eff_pct": 0.005
+    "projected_12_workers_min": 2.75,
+    "projected_12_workers_r_eff_pct": 0.055,
+    "projected_64_workers_min": 0.52,
+    "projected_64_workers_r_eff_pct": 0.0104,
+    "projected_128_workers_min": 0.26,
+    "projected_128_workers_r_eff_pct": 0.0052
   },
   "per_repo_timings": [
     {
       "repo_slug": "web-nextjs",
       "cluster": "frontend-node-ts",
-      "elapsed_sec": 7.803,
-      "prs_scanned": 150,
+      "elapsed_sec": 8.203,
+      "prs_scanned": 151,
       "commits_scanned": 500,
       "deliveries": 0,
       "findings": 5
@@ -160,16 +160,16 @@
     {
       "repo_slug": "app-reactjs",
       "cluster": "frontend-node-ts",
-      "elapsed_sec": 6.901,
-      "prs_scanned": 88,
+      "elapsed_sec": 6.946,
+      "prs_scanned": 89,
       "commits_scanned": 500,
-      "deliveries": 219,
+      "deliveries": 220,
       "findings": 5
     },
     {
       "repo_slug": "sso-web",
       "cluster": "frontend-node-ts",
-      "elapsed_sec": 3.543,
+      "elapsed_sec": 3.803,
       "prs_scanned": 16,
       "commits_scanned": 49,
       "deliveries": 29,
@@ -178,7 +178,7 @@
     {
       "repo_slug": "shop-3d-web",
       "cluster": "frontend-node-ts",
-      "elapsed_sec": 3.607,
+      "elapsed_sec": 3.517,
       "prs_scanned": 5,
       "commits_scanned": 54,
       "deliveries": 17,
@@ -187,7 +187,7 @@
     {
       "repo_slug": "faqhub-web",
       "cluster": "frontend-node-ts",
-      "elapsed_sec": 3.304,
+      "elapsed_sec": 3.037,
       "prs_scanned": 12,
       "commits_scanned": 124,
       "deliveries": 49,
@@ -196,7 +196,7 @@
     {
       "repo_slug": "map-web",
       "cluster": "spatial-3d-unity-gis",
-      "elapsed_sec": 3.033,
+      "elapsed_sec": 3.119,
       "prs_scanned": 5,
       "commits_scanned": 21,
       "deliveries": 14,
@@ -205,7 +205,7 @@
     {
       "repo_slug": "core-microservices",
       "cluster": "backend-go-php",
-      "elapsed_sec": 8.904,
+      "elapsed_sec": 10.467,
       "prs_scanned": 53,
       "commits_scanned": 500,
       "deliveries": 87,
@@ -214,7 +214,7 @@
     {
       "repo_slug": "sso-core",
       "cluster": "backend-go-php",
-      "elapsed_sec": 4.426,
+      "elapsed_sec": 4.672,
       "prs_scanned": 40,
       "commits_scanned": 74,
       "deliveries": 54,
@@ -223,8 +223,8 @@
     {
       "repo_slug": "admin-panel",
       "cluster": "backend-go-php",
-      "elapsed_sec": 7.539,
-      "prs_scanned": 32,
+      "elapsed_sec": 8.02,
+      "prs_scanned": 33,
       "commits_scanned": 500,
       "deliveries": 218,
       "findings": 5
@@ -232,7 +232,7 @@
     {
       "repo_slug": "shop-3d-api",
       "cluster": "backend-go-php",
-      "elapsed_sec": 8.987,
+      "elapsed_sec": 8.655,
       "prs_scanned": 28,
       "commits_scanned": 500,
       "deliveries": 167,
@@ -241,16 +241,16 @@
     {
       "repo_slug": "faqhub-api",
       "cluster": "backend-go-php",
-      "elapsed_sec": 6.967,
-      "prs_scanned": 27,
-      "commits_scanned": 260,
-      "deliveries": 96,
+      "elapsed_sec": 7.867,
+      "prs_scanned": 28,
+      "commits_scanned": 261,
+      "deliveries": 97,
       "findings": 7
     },
     {
       "repo_slug": "i18n-engine",
       "cluster": "backend-go-php",
-      "elapsed_sec": 2.701,
+      "elapsed_sec": 2.739,
       "prs_scanned": 6,
       "commits_scanned": 40,
       "deliveries": 14,
@@ -259,7 +259,7 @@
     {
       "repo_slug": "map-api",
       "cluster": "spatial-3d-unity-gis",
-      "elapsed_sec": 2.954,
+      "elapsed_sec": 3.232,
       "prs_scanned": 14,
       "commits_scanned": 39,
       "deliveries": 25,
@@ -268,7 +268,7 @@
     {
       "repo_slug": "world-3d-client",
       "cluster": "spatial-3d-unity-gis",
-      "elapsed_sec": 2.42,
+      "elapsed_sec": 3.201,
       "prs_scanned": 8,
       "commits_scanned": 98,
       "deliveries": 47,
@@ -277,7 +277,7 @@
     {
       "repo_slug": "world-3d-server",
       "cluster": "spatial-3d-unity-gis",
-      "elapsed_sec": 2.891,
+      "elapsed_sec": 3.145,
       "prs_scanned": 3,
       "commits_scanned": 23,
       "deliveries": 12,
@@ -286,7 +286,7 @@
     {
       "repo_slug": "assets-3d-models",
       "cluster": "spatial-3d-unity-gis",
-      "elapsed_sec": 2.743,
+      "elapsed_sec": 3.314,
       "prs_scanned": 9,
       "commits_scanned": 60,
       "deliveries": 19,
@@ -295,7 +295,7 @@
     {
       "repo_slug": "geo-maps",
       "cluster": "spatial-3d-unity-gis",
-      "elapsed_sec": 1.744,
+      "elapsed_sec": 2.277,
       "prs_scanned": 5,
       "commits_scanned": 15,
       "deliveries": 12,
@@ -304,7 +304,7 @@
     {
       "repo_slug": "token-psc",
       "cluster": "web3-solidity-defi",
-      "elapsed_sec": 3.416,
+      "elapsed_sec": 3.502,
       "prs_scanned": 19,
       "commits_scanned": 71,
       "deliveries": 46,
@@ -313,7 +313,7 @@
     {
       "repo_slug": "token-psd",
       "cluster": "web3-solidity-defi",
-      "elapsed_sec": 3.4,
+      "elapsed_sec": 3.264,
       "prs_scanned": 2,
       "commits_scanned": 18,
       "deliveries": 11,
@@ -322,7 +322,7 @@
     {
       "repo_slug": "contracts-citizen-levels",
       "cluster": "web3-solidity-defi",
-      "elapsed_sec": 3.368,
+      "elapsed_sec": 3.393,
       "prs_scanned": 36,
       "commits_scanned": 50,
       "deliveries": 44,
@@ -331,16 +331,16 @@
     {
       "repo_slug": "contracts-sovereign-assets",
       "cluster": "web3-solidity-defi",
-      "elapsed_sec": 1.979,
-      "prs_scanned": 7,
-      "commits_scanned": 51,
-      "deliveries": 24,
+      "elapsed_sec": 2.791,
+      "prs_scanned": 8,
+      "commits_scanned": 52,
+      "deliveries": 25,
       "findings": 4
     },
     {
       "repo_slug": "defi-uniswap-liquidity",
       "cluster": "web3-solidity-defi",
-      "elapsed_sec": 2.926,
+      "elapsed_sec": 3.068,
       "prs_scanned": 3,
       "commits_scanned": 54,
       "deliveries": 15,
@@ -349,7 +349,7 @@
     {
       "repo_slug": "blockchain-abi",
       "cluster": "web3-solidity-defi",
-      "elapsed_sec": 2.348,
+      "elapsed_sec": 2.484,
       "prs_scanned": 7,
       "commits_scanned": 28,
       "deliveries": 14,
@@ -358,7 +358,7 @@
     {
       "repo_slug": "dao-governance",
       "cluster": "web3-solidity-defi",
-      "elapsed_sec": 3.538,
+      "elapsed_sec": 3.255,
       "prs_scanned": 0,
       "commits_scanned": 26,
       "deliveries": 8,
@@ -367,25 +367,25 @@
     {
       "repo_slug": "ai-mcp-server",
       "cluster": "edge-workers-ai-mcp",
-      "elapsed_sec": 4.459,
-      "prs_scanned": 4,
-      "commits_scanned": 19,
-      "deliveries": 7,
+      "elapsed_sec": 3.835,
+      "prs_scanned": 5,
+      "commits_scanned": 20,
+      "deliveries": 8,
       "findings": 6
     },
     {
       "repo_slug": "ai-npc-engine",
       "cluster": "edge-workers-ai-mcp",
-      "elapsed_sec": 4.661,
-      "prs_scanned": 7,
-      "commits_scanned": 56,
-      "deliveries": 27,
+      "elapsed_sec": 4.805,
+      "prs_scanned": 8,
+      "commits_scanned": 57,
+      "deliveries": 28,
       "findings": 6
     },
     {
       "repo_slug": "ui-ux",
       "cluster": "frontend-node-ts",
-      "elapsed_sec": 2.242,
+      "elapsed_sec": 2.11,
       "prs_scanned": 8,
       "commits_scanned": 52,
       "deliveries": 18,
@@ -394,7 +394,7 @@
     {
       "repo_slug": "security-http3-api",
       "cluster": "edge-workers-ai-mcp",
-      "elapsed_sec": 2.621,
+      "elapsed_sec": 2.37,
       "prs_scanned": 3,
       "commits_scanned": 13,
       "deliveries": 7,
@@ -403,7 +403,7 @@
     {
       "repo_slug": ".github",
       "cluster": "governance-ci-specs",
-      "elapsed_sec": 2.867,
+      "elapsed_sec": 2.678,
       "prs_scanned": 1,
       "commits_scanned": 14,
       "deliveries": 6,
@@ -412,17 +412,17 @@
     {
       "repo_slug": "ci-actions",
       "cluster": "governance-ci-specs",
-      "elapsed_sec": 2.997,
-      "prs_scanned": 8,
-      "commits_scanned": 46,
-      "deliveries": 9,
+      "elapsed_sec": 2.772,
+      "prs_scanned": 9,
+      "commits_scanned": 47,
+      "deliveries": 10,
       "findings": 5
     },
     {
       "repo_slug": "task-hub",
       "cluster": "governance-ci-specs",
-      "elapsed_sec": 6.008,
-      "prs_scanned": 25,
+      "elapsed_sec": 6.683,
+      "prs_scanned": 26,
       "commits_scanned": 500,
       "deliveries": 3,
       "findings": 6
@@ -430,7 +430,7 @@
     {
       "repo_slug": "repo-topology",
       "cluster": "governance-ci-specs",
-      "elapsed_sec": 2.875,
+      "elapsed_sec": 2.702,
       "prs_scanned": 4,
       "commits_scanned": 17,
       "deliveries": 3,
@@ -439,7 +439,7 @@
     {
       "repo_slug": "core-algorithms",
       "cluster": "governance-ci-specs",
-      "elapsed_sec": 1.128,
+      "elapsed_sec": 1.354,
       "prs_scanned": 1,
       "commits_scanned": 9,
       "deliveries": 4,
@@ -448,16 +448,16 @@
     {
       "repo_slug": "github-bale-router",
       "cluster": "edge-workers-ai-mcp",
-      "elapsed_sec": 4.029,
-      "prs_scanned": 11,
-      "commits_scanned": 25,
-      "deliveries": 6,
+      "elapsed_sec": 3.799,
+      "prs_scanned": 12,
+      "commits_scanned": 26,
+      "deliveries": 7,
       "findings": 6
     },
     {
       "repo_slug": "metarang-media",
       "cluster": "governance-ci-specs",
-      "elapsed_sec": 5.225,
+      "elapsed_sec": 5.002,
       "prs_scanned": 4,
       "commits_scanned": 500,
       "deliveries": 2,
@@ -466,7 +466,7 @@
     {
       "repo_slug": "code-graph",
       "cluster": "edge-workers-ai-mcp",
-      "elapsed_sec": 3.181,
+      "elapsed_sec": 3.251,
       "prs_scanned": 5,
       "commits_scanned": 9,
       "deliveries": 2,
@@ -475,7 +475,7 @@
     {
       "repo_slug": "shared-contracts",
       "cluster": "governance-ci-specs",
-      "elapsed_sec": 2.553,
+      "elapsed_sec": 2.456,
       "prs_scanned": 3,
       "commits_scanned": 7,
       "deliveries": 2,
@@ -484,7 +484,7 @@
     {
       "repo_slug": "shared-sdk",
       "cluster": "backend-go-php",
-      "elapsed_sec": 2.719,
+      "elapsed_sec": 2.905,
       "prs_scanned": 3,
       "commits_scanned": 7,
       "deliveries": 2,
@@ -493,7 +493,7 @@
     {
       "repo_slug": "executive-specs",
       "cluster": "governance-ci-specs",
-      "elapsed_sec": 1.116,
+      "elapsed_sec": 1.139,
       "prs_scanned": 4,
       "commits_scanned": 8,
       "deliveries": 2,
@@ -502,10 +502,10 @@
     {
       "repo_slug": "audit-engine",
       "cluster": "governance-ci-specs",
-      "elapsed_sec": 2.399,
-      "prs_scanned": 7,
-      "commits_scanned": 8,
-      "deliveries": 0,
+      "elapsed_sec": 2.533,
+      "prs_scanned": 8,
+      "commits_scanned": 9,
+      "deliveries": 1,
       "findings": 5
     }
   ]

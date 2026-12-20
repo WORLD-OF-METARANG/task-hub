@@ -1,18 +1,18 @@
 # رزومه بین‌المللی متن‌باز — Unclaimed (@mraura-dev)
 
-![Net XP Balance](https://img.shields.io/badge/Net_XP-%2B12%2C050.0%20XP-16a34a?style=for-the-badge) ![Unclaimed Profile](https://img.shields.io/badge/Status-Unclaimed%20%28%40mraura--dev%29-f59e0b?style=flat-square)
+![Net XP Balance](https://img.shields.io/badge/Net_XP-%2B15%2C025.0%20XP-16a34a?style=for-the-badge) ![Unclaimed Profile](https://img.shields.io/badge/Status-Unclaimed%20%28%40mraura--dev%29-f59e0b?style=flat-square)
 
 **Verified International Open-Source Engineering Portfolio — `WORLD-OF-METARANG`**
 
 - **ارگانیزیشن مرجع (Organization):** [`WORLD-OF-METARANG`](https://github.com/WORLD-OF-METARANG)
 - **شناسه شهروندی (Citizen-ID):** `PENDING_CITIZEN_ID (Unclaimed Profile)`
 - **نشان سطح تخصصی (Engineering Tier):** 🏛️ Grand Architect / معمار ارشد
-- **تراز خالص کل XP (Net XP Balance):** $\color{#16a34a}{\textbf{+12,050.0\ XP}}$
+- **تراز خالص کل XP (Net XP Balance):** $\color{#16a34a}{\textbf{+15,025.0\ XP}}$
   - امتیاز زنده `task-hub` (Live Verified XP): $\color{#64748b}{\textbf{0.0\ XP}}$
   - امتیاز تاریخی تاییدشده (Historical-Verified XP): $\color{#16a34a}{\textbf{+15,825.0\ XP}}$
-  - جرائم پاسخگویی فعال (Active Accountability Penalties): $\color{#dc2626}{\textbf{-3,775.0\ XP}}$ (Author: $\color{#dc2626}{\textbf{-3,775.0\ XP}}$ · Preview Miss 33%: $\color{#64748b}{\textbf{0.0\ XP}}$)
+  - جرائم پاسخگویی فعال (Active Accountability Penalties): $\color{#dc2626}{\textbf{-800.0\ XP}}$ (Author: $\color{#dc2626}{\textbf{-800.0\ XP}}$ · Preview Miss 33%: $\color{#64748b}{\textbf{0.0\ XP}}$)
 - **شاخص اعتبار اجرایی (Live Reliability Score):** `Historical Baseline (Awaiting Live PR)`
-- **دامنه مشارکت (Activity Footprint):** `0` تسک زنده · `48` تحویل تاریخی · `8` خطای منتسب · `0` Preview Miss در `2` مخزن (`sso-core, sso-web`)
+- **دامنه مشارکت (Activity Footprint):** `0` تسک زنده · `48` تحویل تاریخی · `1` خطای منتسب · `0` Preview Miss در `2` مخزن (`sso-core, sso-web`)
 
 > 🪪 **پروفایل Unclaimed (در انتظار اتصال شناسه شهروندی):** با مرج اولین Pull Request شامل `Citizen-ID: HM-XXXXXXX` در هر یک از مخازن `WORLD-OF-METARANG`، تمام تحویل‌های تاریخی و کارنامه پاسخگویی این صفحه به‌صورت خودکار به رزومه رسمی `contributors/profiles/HM-XXXXXXX.md` منتقل شده و این فایل حذف می‌گردد.
 
@@ -80,11 +80,4 @@
 | شناسه حادثه | یافته | مخزن | نقش | شدت | ضریب تکرار | وضعیت خوداصلاحی (75%) | کسر امتیاز | موقعیت کد |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | `INC-2026-001` | `MR-SSO-SEC-01` | `sso-core` | Author | **CRITICAL** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-800.0\ XP}}$ | `sensitive-database-dump-exposure` |
-| `INC-2026-SSOWEB-003` | `SEC-SW-01` | `sso-web` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `next.config.ts:21-24` |
-| `INC-2026-SSOWEB-004` | `SEC-SW-02` | `sso-web` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `src/lib/wallet.ts:11-26 & .env.example:5` |
-| `INC-2026-SSOWEB-005` | `SEC-SW-03` | `sso-web` | Author | **MEDIUM** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-150.0\ XP}}$ | `src/features/auth/oauth-consent.tsx:48 & src/lib/navigation.ts:14` |
-| `INC-2026-SSOCOR-016` | `SEC-SSO-02` | `sso-core` | Author | **HIGH** | `1.5x` (Occ #2) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-600.0\ XP}}$ | `internal/transport/httpapi/server.go:457-458; internal/transport/httpapi/contracts.go:187-199; internal/transport/httpapi/web_contracts.go:357-365` |
-| `INC-2026-SSOCOR-017` | `SEC-SSO-03` | `sso-core` | Author | **HIGH** | `1.5x` (Occ #2) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-600.0\ XP}}$ | `internal/application/oauth.go:160-161, 203-205, 276-279; internal/transport/httpapi/oauth.go:152-182, 246, 264-314; internal/application/password_grant.go:8-38` |
-| `INC-2026-SSOCOR-018` | `SEC-SSO-04` | `sso-core` | Author | **HIGH** | `1.5x` (Occ #2) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-600.0\ XP}}$ | `internal/infrastructure/security/jwt.go:20, 85-86; internal/transport/httpapi/server.go:55-110; internal/application/oauth.go:359-369` |
-| `INC-2026-SSOCOR-019` | `SEC-SSO-06` | `sso-core` | Author | **MEDIUM** | `1.5x` (Occ #2) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-225.0\ XP}}$ | `internal/transport/httpapi/web3.go:62-81; internal/application/web3.go:256-273; internal/transport/httpapi/profile.go:191-195; internal/infrastructure/cache/cache.go:37,161` |
 
