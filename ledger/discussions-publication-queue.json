@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-20T10:56:19Z",
+  "updated_at": "2026-12-20T11:00:36.958Z",
   "total_events": 118,
   "items": [
     {
@@ -3125,9 +3125,9 @@
     },
     {
       "canonicalId": "TASK:MR-SHEETS-SYNC-01",
-      "discussionNumber": null,
+      "discussionNumber": 132,
       "sheetRow": 118,
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "titleEn": "[COMPLETED] MR-SHEETS-SYNC-01: chore(sheets): sync validated 6-tab Apps Script with owner guards & DataValidation coercion (MR-SHEETS-SYNC-01) — Verified +806 XP (task-hub)",
       "titleFa": "[تکمیل‌شده] [MR-SHEETS-SYNC-01] همگام‌سازی اسکریپت اعتبارسنجی‌شده ۶ تبه گوگل شیت با گاردهای مالکیت، انطباق DataValidation و حفظ فرمول‌ها (+806 XP در task-hub)",
       "categorySlug": "tasks",
@@ -3150,7 +3150,9 @@
       "prUrls": [
         "https://github.com/WORLD-OF-METARANG/task-hub/pull/109"
       ],
-      "totalProseWords": 869
+      "totalProseWords": 869,
+      "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/132",
+      "publishedAt": "2026-12-20T11:00:36.958Z"
     },
     {
       "canonicalId": "TASK:MR-SSO-SEC-01",
