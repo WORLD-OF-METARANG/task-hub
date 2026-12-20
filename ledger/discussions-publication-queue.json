@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-20T20:30:05Z",
+  "updated_at": "2026-12-20T20:30:34.993Z",
   "total_events": 123,
   "items": [
     {
@@ -3338,9 +3338,9 @@
     },
     {
       "canonicalId": "TASK:MR-DOCS-AUTOSYNC-01",
-      "discussionNumber": null,
+      "discussionNumber": 138,
       "sheetRow": 124,
-      "status": "QUEUED",
+      "status": "PUBLISHED",
       "titleEn": "[COMPLETED] MR-DOCS-AUTOSYNC-01: feat(ci-gates): add strict Docs-Only CI filter, ci-docs-7lang-parity, stale-PR guard & post-merge doc sync (MR-DOCS-AUTOSYNC-01) — Verified +1240 XP (ci-actions)",
       "titleFa": "[تکمیل‌شده] [MR-DOCS-AUTOSYNC-01] پیاده‌سازی گیت Docs-Only در ci-actions، محافظ ضد-رگرسیون README در PRهای عقب‌مانده، سینک خودکار مستندات پس از مرج و هم‌ترازی nextjs-suites (+1240 XP در ci-actions)",
       "categorySlug": "tasks",
@@ -3363,7 +3363,9 @@
       "prUrls": [
         "https://github.com/WORLD-OF-METARANG/ci-actions/pull/19"
       ],
-      "totalProseWords": 1025
+      "totalProseWords": 1025,
+      "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/138",
+      "publishedAt": "2026-12-20T20:30:34.993Z"
     }
   ]
 }
