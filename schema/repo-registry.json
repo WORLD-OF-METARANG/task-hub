@@ -1010,10 +1010,10 @@
     },
     {
       "name": "audit-engine",
-      "url": "https://github.com/WORLD-OF-METARANG/ci-actions",
+      "url": "https://github.com/WORLD-OF-METARANG/audit-engine",
       "layer": "core",
       "science_branch": "devsecops-automation",
-      "ci_profile": "github-actions",
+      "ci_profile": "python",
       "target_license": "AGPL-3.0",
       "owning_teams": [
         "devsecops-automation"

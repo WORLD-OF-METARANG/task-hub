@@ -1,0 +1,75 @@
+name: Deploy Governance Cloudflare Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "worker/**"
+      - "schema/repo-registry.json"
+      - "repo-registry.json"
+      - ".github/workflows/deploy-worker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-worker-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: "worker/package-lock.json"
+
+      - name: Install worker dependencies
+        run: npm --prefix worker ci
+
+      - name: Run worker unit tests
+        run: npm --prefix worker test
+
+      - name: Deploy world-of-metarang-governance-worker to Cloudflare
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN secret is required to deploy world-of-metarang-governance-worker."
+            exit 1
+          fi
+          npx wrangler deploy
+
+      - name: Sync Worker secrets without echoing values
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          XP_AWARD_HMAC_SECRET: ${{ secrets.XP_AWARD_HMAC_SECRET }}
+          BALE_ROUTER_XP_WEBHOOK_URL: ${{ vars.BALE_ROUTER_XP_WEBHOOK_URL || secrets.BALE_ROUTER_XP_WEBHOOK_URL }}
+        run: |
+          set -euo pipefail
+          if [ -n "${XP_AWARD_HMAC_SECRET:-}" ]; then
+            printf '%s' "$XP_AWARD_HMAC_SECRET" | npx wrangler secret put XP_AWARD_HMAC_SECRET
+            echo "Synced XP_AWARD_HMAC_SECRET to Cloudflare Worker."
+          else
+            echo "XP_AWARD_HMAC_SECRET not provided in secrets; skipping sync."
+          fi
+          if [ -n "${BALE_ROUTER_XP_WEBHOOK_URL:-}" ]; then
+            printf '%s' "$BALE_ROUTER_XP_WEBHOOK_URL" | npx wrangler secret put BALE_ROUTER_XP_WEBHOOK_URL
+            echo "Synced BALE_ROUTER_XP_WEBHOOK_URL to Cloudflare Worker."
+          else
+            echo "BALE_ROUTER_XP_WEBHOOK_URL not provided in vars/secrets; skipping sync."
+          fi

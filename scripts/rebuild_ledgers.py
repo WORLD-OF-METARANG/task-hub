@@ -5,13 +5,21 @@ contributors/ACTIVE_ROSTER.md, contributors/profiles/<HM-ID>.md) AND injects
 the live Bilingual Developer Hall-of-Fame & XP Ranking Showcase directly into
 the middle of README.md for WORLD-OF-METARANG/task-hub.
 """
+import argparse
+import hashlib
+import hmac
 import json
 import os
 import re
+import time
+import urllib.error
+import urllib.request
 from collections import defaultdict
 
 README_START_MARKER = "<!-- METARANG-DEVELOPER-RANKING:START -->"
 README_END_MARKER = "<!-- METARANG-DEVELOPER-RANKING:END -->"
+GITHUB_ORG = "WORLD-OF-METARANG"
+HUB_REPO = "task-hub"
 
 
 def load_json(path):
@@ -35,6 +43,147 @@ def resolve_tier_badge(total_xp):
     if total_xp >= 1200:
         return ("🛡️ Senior Builder / توسعه‌دهنده ارشد", "L2_Senior", "00897B")
     return ("🚀 Open-Source Pioneer / پیشگام متن‌باز", "L1_Pioneer", "1E88E5")
+
+
+def resolve_level_progress(total_xp):
+    xp = max(0.0, float(total_xp or 0.0))
+    tier_label, tier_slug, _ = resolve_tier_badge(xp)
+    if xp >= 10000:
+        return {
+            "developer_level": tier_label,
+            "tier_slug": tier_slug,
+            "next_level_label": "بالاترین سطح سازمانی (Grand Architect)",
+            "next_level_xp_threshold": 10000,
+            "xp_to_next_level": 0.0,
+            "progress_ratio": 1.0,
+        }
+    if xp >= 4000:
+        return {
+            "developer_level": tier_label,
+            "tier_slug": tier_slug,
+            "next_level_label": "🏛️ Grand Architect / معمار ارشد",
+            "next_level_xp_threshold": 10000,
+            "xp_to_next_level": round(10000.0 - xp, 1),
+            "progress_ratio": min(1.0, max(0.0, (xp - 4000.0) / 6000.0)),
+        }
+    if xp >= 1200:
+        return {
+            "developer_level": tier_label,
+            "tier_slug": tier_slug,
+            "next_level_label": "⚡ Principal Engineer / مهندس راهبر",
+            "next_level_xp_threshold": 4000,
+            "xp_to_next_level": round(4000.0 - xp, 1),
+            "progress_ratio": min(1.0, max(0.0, (xp - 1200.0) / 2800.0)),
+        }
+    return {
+        "developer_level": tier_label,
+        "tier_slug": tier_slug,
+        "next_level_label": "🛡️ Senior Builder / توسعه‌دهنده ارشد",
+        "next_level_xp_threshold": 1200,
+        "xp_to_next_level": round(1200.0 - xp, 1),
+        "progress_ratio": min(1.0, max(0.0, xp / 1200.0)),
+    }
+
+
+def build_resume_url(citizen_id, org_name=GITHUB_ORG, hub_repo=HUB_REPO):
+    cid = str(citizen_id or "").strip().upper()
+    if re.fullmatch(r"HM-\d{4,10}", cid) and cid != "HM-0000000":
+        return f"https://github.com/{org_name}/{hub_repo}/blob/main/contributors/profiles/{cid}.md"
+    return f"https://github.com/{org_name}/{hub_repo}#readme"
+
+
+def build_xp_delivery_id(repo_slug, pr_or_issue_url, task_uid):
+    clean_repo = re.sub(r"^WORLD-OF-METARANG/", "", str(repo_slug or "task-hub"), flags=re.IGNORECASE).strip()
+    m = re.search(r"/(pull|issues)/(\d+)", str(pr_or_issue_url or ""), flags=re.IGNORECASE)
+    if m:
+        kind = "pr" if m.group(1).lower() == "pull" else "issue"
+        event_part = f"{kind}-{m.group(2)}"
+    else:
+        event_part = "pr-0"
+    return f"{clean_repo}:{event_part}:{str(task_uid or 'UNKNOWN').strip().upper()}"
+
+
+def build_xp_award_payload_for_completion(completion, contrib_stats, ranked, branch_titles, tasks_by_uid=None):
+    cid = str(completion.get("citizen_id", "HM-PENDING")).strip().upper()
+    st = contrib_stats[cid]
+    rank_idx = next((idx for idx, item in enumerate(ranked, start=1) if item["citizen_id"] == cid), len(ranked) or 1)
+    total_xp = round(float(st["total_xp"]), 1)
+    prog = resolve_level_progress(total_xp)
+
+    repo_slug = str(completion.get("target_repo", "task-hub")).strip()
+    task_uid = str(completion.get("task_uid", "UNKNOWN")).strip().upper()
+    branch_id = str(completion.get("science_branch", "devops-cybersecurity")).strip()
+    br_info = branch_titles.get(branch_id, {"fa": branch_id, "en": branch_id})
+    pr_or_issue_url = str(completion.get("pr_url") or completion.get("issue_url") or f"https://github.com/{GITHUB_ORG}/{repo_slug}").strip()
+    task_meta = (tasks_by_uid or {}).get(task_uid, {})
+    activity_title = str(completion.get("activity_title") or task_meta.get("title") or f"{task_uid} ({repo_slug})").strip()
+    rel = completion.get("reliability_100", 95)
+    rounds = completion.get("review_rounds", 0)
+
+    return {
+        "schema_version": "1.1.0",
+        "delivery_id": build_xp_delivery_id(repo_slug, pr_or_issue_url, task_uid),
+        "event_source": "resume_rebuild",
+        "repo_slug": repo_slug,
+        "task_uid": task_uid,
+        "activity_title": activity_title,
+        "xp_awarded": round(float(completion.get("final_score", 0.0)), 1),
+        "base_score": round(float(completion.get("base_score", 0.0)), 1),
+        "q_exec": round(float(completion.get("q_exec", 1.0)), 2),
+        "gamma_multiplier": round(float(completion.get("gamma_multiplier", 1.0)), 2),
+        "review_quality_note": f"{rounds} دور اصلاح · اعتبار {rel}/100",
+        "github_login": str(completion.get("github") or st.get("github") or "contributor").lstrip("@"),
+        "citizen_id": cid,
+        "total_xp": total_xp,
+        "developer_level": prog["developer_level"],
+        "tier_slug": prog["tier_slug"],
+        "leaderboard_rank": int(rank_idx),
+        "total_contributors": int(len(ranked)),
+        "next_level_label": prog["next_level_label"],
+        "next_level_xp_threshold": prog["next_level_xp_threshold"],
+        "xp_to_next_level": prog["xp_to_next_level"],
+        "progress_ratio": prog["progress_ratio"],
+        "delivered_tasks_count": int(len(st["completed"])),
+        "science_branch": branch_id,
+        "science_branch_fa": br_info["fa"],
+        "science_branch_en": br_info["en"],
+        "branch_xp": round(float(st["branches"].get(branch_id, 0.0)), 1),
+        "resume_url": build_resume_url(cid),
+        "pr_or_issue_url": pr_or_issue_url,
+    }
+
+
+def sign_xp_award_payload(raw_body_bytes, secret, timestamp=None):
+    ts_str = str(int(time.time()) if timestamp is None else int(timestamp))
+    signing_input = ts_str.encode("utf-8") + b"." + raw_body_bytes
+    digest = hmac.new(str(secret).encode("utf-8"), signing_input, hashlib.sha256).hexdigest()
+    return ts_str, f"sha256={digest}"
+
+
+def post_signed_xp_award_callback(payload, webhook_url, hmac_secret, timeout=15):
+    if not webhook_url or not hmac_secret:
+        return {"ok": False, "skipped": True, "reason": "missing_url_or_secret"}
+    raw_bytes = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    ts_str, sig_header = sign_xp_award_payload(raw_bytes, hmac_secret)
+    req = urllib.request.Request(
+        webhook_url,
+        data=raw_bytes,
+        method="POST",
+        headers={
+            "Content-Type": "application/json; charset=utf-8",
+            "X-MetaRang-Signature-256": sig_header,
+            "X-MetaRang-Timestamp": ts_str,
+            "X-MetaRang-Delivery-Id": str(payload.get("delivery_id", "")),
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            body_text = resp.read().decode("utf-8", errors="replace")
+            return {"ok": 200 <= resp.status < 300, "status": resp.status, "body": body_text}
+    except urllib.error.HTTPError as err:
+        return {"ok": False, "status": err.code, "error": err.read().decode("utf-8", errors="replace")}
+    except Exception as exc:
+        return {"ok": False, "error": str(exc)}
 
 
 def rank_medal(rank):
@@ -288,7 +437,87 @@ def main():
                 print("Updated live Developer Hall-of-Fame component inside README.md.")
 
     print(f"Rebuilt all WORLD-OF-METARANG science pages ({total_repos} repos), leaderboard, active roster, profiles, and README showcase.")
+    return {
+        "completions": completions.get("completions", []),
+        "contrib_stats": contrib_stats,
+        "ranked": ranked,
+        "branch_titles": branch_titles,
+        "tasks_by_uid": {
+            str(t.get("task_uid", "")).upper(): t
+            for t in tasks_data.get("tasks", [])
+            if t.get("task_uid")
+        },
+    }
+
+
+def notify_latest_completion_from_ledger():
+    webhook_url = os.environ.get("BALE_ROUTER_XP_WEBHOOK_URL", "").strip()
+    hmac_secret = (
+        os.environ.get("XP_AWARD_HMAC_SECRET", "").strip()
+        or os.environ.get("XP_NOTIFY_HMAC_SECRET", "").strip()
+    )
+    if not webhook_url or not hmac_secret:
+        print("Skipping optional post-resume XP Bale callback (BALE_ROUTER_XP_WEBHOOK_URL or XP_AWARD_HMAC_SECRET not set).")
+        return {"ok": False, "skipped": True}
+
+    taxonomy = load_json("schema/taxonomy-sciences.json")
+    tasks_data = load_json("ledger/tasks-index.json")
+    completions_data = load_json("ledger/verified-completions.json")
+    completions_list = completions_data.get("completions", [])
+    if not completions_list:
+        print("No verified completions found; skipping XP Bale callback.")
+        return {"ok": False, "skipped": True, "reason": "empty_completions"}
+
+    branch_titles = {
+        "ai-codebase-intelligence": {"fa": "هوش مصنوعی و گراف دانش کدبیس", "en": "AI & Codebase Intelligence"},
+        "frontend-web3-engineering": {"fa": "مهندسی فرانت‌اند و Web3 مرورگر", "en": "Frontend & Browser Web3"},
+        "systems-governance": {"fa": "معماری سیستم و حاکمیت دائو", "en": "Systems Architecture & DAO"},
+    }
+    for br in taxonomy.get("branches", []):
+        branch_titles[br["id"]] = {"fa": br["title_fa"], "en": br["title_en"]}
+
+    contrib_stats = defaultdict(lambda: {
+        "github": "", "citizen_id": "", "total_xp": 0.0,
+        "kpi_scores": [], "branches": defaultdict(float), "completed": []
+    })
+    for c in completions_list:
+        cid = c["citizen_id"]
+        st = contrib_stats[cid]
+        st["citizen_id"] = cid
+        st["github"] = c.get("github", "")
+        xp = float(c.get("final_score", 0))
+        st["total_xp"] += xp
+        st["kpi_scores"].append(float(c.get("reliability_100", 85)))
+        st["branches"][c.get("science_branch", "backend-distributed")] += xp
+        st["completed"].append(c)
+
+    ranked = sorted(contrib_stats.values(), key=lambda x: (-x["total_xp"], x["citizen_id"]))
+    tasks_by_uid = {
+        str(t.get("task_uid", "")).upper(): t
+        for t in tasks_data.get("tasks", [])
+        if t.get("task_uid")
+    }
+    latest = completions_list[-1]
+    payload = build_xp_award_payload_for_completion(latest, contrib_stats, ranked, branch_titles, tasks_by_uid)
+    res = post_signed_xp_award_callback(payload, webhook_url, hmac_secret)
+    print(f"Post-resume signed XP callback result for {payload['delivery_id']}: {json.dumps(res, ensure_ascii=False)}")
+    return res
+
+
+def cli():
+    parser = argparse.ArgumentParser(description="Rebuild WORLD-OF-METARANG science pages, leaderboard, and international resumes.")
+    parser.add_argument("--notify-latest", action="store_true", help="Also send optional signed HMAC XP callback for latest completion after rebuild.")
+    parser.add_argument("--notify-only", action="store_true", help="Only send optional signed HMAC XP callback for latest completion without rewriting files.")
+    args = parser.parse_args()
+
+    if args.notify_only:
+        notify_latest_completion_from_ledger()
+        return
+
+    main()
+    if args.notify_latest or os.environ.get("ENABLE_RESUME_BALE_CALLBACK") == "1":
+        notify_latest_completion_from_ledger()
 
 
 if __name__ == "__main__":
-    main()
+    cli()

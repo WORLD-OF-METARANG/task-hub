@@ -2,6 +2,15 @@ import { processNextQueuedDiscussionTick, enqueueStagedMediaDiscussionItem } fro
 import { handleProjectWebhookEvent } from "./projects-sync.js";
 import { normalizeRepoSlug, resolveFanoutTargets, computeProgressRatio, buildMirroredSubIssueBody } from "./fanout-utils.js";
 import { handleExternalMediaPublish, handleMediaWebhookEvent, runMediaCronTick } from "./media-discussions.js";
+import {
+  constantTimeEqualSync,
+  verifyHmacSha256,
+  resolveRepoScienceBranch,
+  computeMultiRepoBaseScore,
+  buildXpAwardPayload,
+  dispatchXpAwardNotification,
+  isValidCitizenId,
+} from "./xp-notify.js";
 /**
  * WORLD-OF-METARANG Governance & Task Hub Worker (v2.1.0)
  *
@@ -199,23 +208,14 @@ async function ghGraphQL(env, query, variables = {}) {
 
 function verifyApiKey(request, env) {
   const key = request.headers.get("X-API-Key") || "";
-  return Boolean(env.WORKER_API_KEY && key === env.WORKER_API_KEY);
+  if (!env || !env.WORKER_API_KEY || !key) return false;
+  return constantTimeEqualSync(key, env.WORKER_API_KEY);
 }
 
 async function verifyGithubSignature(request, env, rawBody) {
-  if (!env.GITHUB_WEBHOOK_SECRET) return true;
+  if (!env || !env.GITHUB_WEBHOOK_SECRET) return false;
   const sig = request.headers.get("X-Hub-Signature-256") || "";
-  const enc = new TextEncoder();
-  const key = await crypto.subtle.importKey(
-    "raw",
-    enc.encode(env.GITHUB_WEBHOOK_SECRET),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"]
-  );
-  const mac = await crypto.subtle.sign("HMAC", key, enc.encode(rawBody));
-  const hex = [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
-  return sig === `sha256=${hex}`;
+  return verifyHmacSha256(rawBody, sig, env.GITHUB_WEBHOOK_SECRET);
 }
 
 function utf8ToBase64(text) {
@@ -266,17 +266,44 @@ async function notifyBale(env, text, repoName = "task-hub", meta = {}) {
   if (env.BALE_ROUTER) {
     try {
       await env.BALE_ROUTER.notifyRepo(repoName || env.HUB_REPO || "task-hub", text, meta);
-      return;
+      return { ok: true, transport: "rpc" };
     } catch (err) {
-      console.error("BALE_ROUTER RPC error:", err?.message || err);
+      console.error(JSON.stringify({
+        level: "error",
+        component: "notify_bale",
+        repo: repoName || env.HUB_REPO || "task-hub",
+        error: err?.message || String(err),
+      }));
     }
   }
-  if (!env.BALE_BOT_TOKEN || !env.BALE_CHAT_ID) return;
-  await fetch(`https://tapi.bale.ai/bot${env.BALE_BOT_TOKEN}/sendMessage`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ chat_id: env.BALE_CHAT_ID, text }),
-  }).catch(() => {});
+  if (!env.BALE_BOT_TOKEN || !env.BALE_CHAT_ID) {
+    return { ok: false, transport: "unconfigured" };
+  }
+  try {
+    const resp = await fetch(`https://tapi.bale.ai/bot${env.BALE_BOT_TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: env.BALE_CHAT_ID, text }),
+    });
+    if (!resp.ok) {
+      console.error(JSON.stringify({
+        level: "error",
+        component: "notify_bale_fallback",
+        status: resp.status,
+        repo: repoName || env.HUB_REPO || "task-hub",
+      }));
+      return { ok: false, transport: "direct_bale", status: resp.status };
+    }
+    return { ok: true, transport: "direct_bale", status: resp.status };
+  } catch (err) {
+    console.error(JSON.stringify({
+      level: "error",
+      component: "notify_bale_fallback",
+      repo: repoName || env.HUB_REPO || "task-hub",
+      error: err?.message || String(err),
+    }));
+    return { ok: false, transport: "direct_bale", error: err?.message || String(err) };
+  }
 }
 
 // --- Auto-Sync Centralized PR Templates from ci-actions/templates/pr/ ---
@@ -1087,7 +1114,217 @@ async function provisionNewOrTransferredRepo(env, repoObj) {
 }
 
 // --- 5. GitHub App Organization Webhook Handler ---
-async function handleGithubWebhook(request, env) {
+async function handleVerifiedIssueClosedXp(env, payload) {
+  const issue = payload.issue || {};
+  const repoName = payload.repository?.name || "";
+  if (!repoName || issue.pull_request || issue.state_reason === "not_planned") {
+    return null;
+  }
+
+  const labelNames = (Array.isArray(issue.labels) ? issue.labels : []).map((l) =>
+    String(typeof l === "string" ? l : l?.name || "").trim().toLowerCase()
+  );
+  const blockedLabels = new Set(["legacy:archived", "duplicate", "invalid", "wontfix"]);
+  if (labelNames.some((l) => blockedLabels.has(l))) {
+    return null;
+  }
+  const hasVerifiedLabel = labelNames.some((l) =>
+    l === "stage:completed" || l === "verified" || l === "xp:verified"
+  );
+  if (!hasVerifiedLabel) {
+    return null;
+  }
+
+  const body = issue.body || "";
+  let issueMeta = {};
+  const metaMatch = body.match(/<!--\s*METARANG-HUB-META\s*(\{[\s\S]*?\})\s*-->/);
+  if (metaMatch) {
+    try {
+      issueMeta = JSON.parse(metaMatch[1]);
+    } catch {}
+  }
+
+  const titleUidMatch = String(issue.title || "").match(/\[((?:EP|MR)-[A-Z0-9-]+)\]/i);
+  const taskUid = String(issueMeta.task_uid || (titleUidMatch ? titleUidMatch[1] : "")).trim().toUpperCase();
+  if (!taskUid) {
+    return null;
+  }
+
+  // Extract Citizen-ID from issue body, issue comments, or applicants-log.json
+  let citizenId = "";
+  const bodyCid = body.match(/\*?\*?Citizen-ID:?\*?\*?:?\s*`?(HM-\d{4,10})`?/i) || body.match(/\b(HM-\d{4,10})\b/i);
+  if (bodyCid && isValidCitizenId(bodyCid[1])) {
+    citizenId = bodyCid[1].toUpperCase();
+  }
+
+  let githubLogin =
+    issue.assignee?.login ||
+    (Array.isArray(issue.assignees) && issue.assignees[0]?.login) ||
+    "";
+
+  if (!citizenId) {
+    try {
+      const comments = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repoName}/issues/${issue.number}/comments`);
+      if (Array.isArray(comments)) {
+        for (let i = comments.length - 1; i >= 0; i--) {
+          const cm = String(comments[i]?.body || "").match(/\b(HM-\d{4,10})\b/i);
+          if (cm && isValidCitizenId(cm[1])) {
+            citizenId = cm[1].toUpperCase();
+            if (!githubLogin) githubLogin = comments[i]?.user?.login || "";
+            break;
+          }
+        }
+      }
+    } catch {}
+  }
+
+  if (!citizenId) {
+    try {
+      const appFile = await getRepoFile(env, env.HUB_REPO, "ledger/applicants-log.json", env.HUB_BRANCH);
+      const appLog = JSON.parse(appFile.text);
+      const entries = [...(appLog.active_assignments || []), ...(appLog.applications || [])];
+      const matchEntry = entries
+        .reverse()
+        .find((e) => String(e.task_uid || "").toUpperCase() === taskUid && isValidCitizenId(e.citizen_id));
+      if (matchEntry) {
+        citizenId = String(matchEntry.citizen_id).toUpperCase();
+        if (!githubLogin && matchEntry.github) githubLogin = matchEntry.github;
+      }
+    } catch {}
+  }
+
+  if (!isValidCitizenId(citizenId)) {
+    return jsonResp({ status: "ignored", reason: "verified_issue_missing_citizen_id", task_uid: taskUid });
+  }
+  if (!githubLogin) {
+    githubLogin = issue.user?.login || payload.sender?.login || "contributor";
+  }
+
+  const [tasksFile, regFile] = await Promise.all([
+    getRepoFile(env, env.HUB_REPO, "ledger/tasks-index.json", env.HUB_BRANCH),
+    getRepoFile(env, env.HUB_REPO, "schema/repo-registry.json", env.HUB_BRANCH).catch(() => ({ text: '{"repositories":[]}' })),
+  ]);
+  const tasksIdx = JSON.parse(tasksFile.text);
+  const repoRegistry = JSON.parse(regFile.text);
+
+  const matched = (tasksIdx.tasks || []).find((t) => (t.task_uid || "").toUpperCase() === taskUid);
+  const taskBaseScore = matched ? Number(matched.base_score) : Number(issueMeta.base_score || 250);
+  const scienceBranch =
+    matched?.science_branch ||
+    resolveRepoScienceBranch(repoName, repoRegistry, "devops-cybersecurity");
+
+  const { repoCount, multiRepoGamma, baseScore } = computeMultiRepoBaseScore({
+    taskBaseScore,
+    matchedTask: matched || issueMeta,
+  });
+
+  let kpiSla = 95;
+  const closedAt = issue.closed_at || new Date().toISOString();
+  if (matched?.sla_due && !Number.isNaN(Date.parse(matched.sla_due))) {
+    const dueMs = Date.parse(matched.sla_due);
+    const closedMs = Date.parse(closedAt);
+    const lateDays = Math.ceil((closedMs - dueMs) / 86400000);
+    kpiSla = lateDays <= 0 ? 100 : Math.max(50, 100 - lateDays * 10);
+  }
+
+  const weighted100 = 100 * 0.25 + 85 * 0.25 + 90 * 0.20 + kpiSla * 0.15 + 85 * 0.15;
+  const qExec = Math.round((0.70 + (weighted100 / 100) * 0.55) * 100) / 100;
+  const finalScore = Math.round(baseScore * qExec * 10) / 10;
+
+  const ledgerRecord = {
+    task_uid: taskUid,
+    target_repo: repoName,
+    science_branch: scienceBranch,
+    citizen_id: citizenId,
+    github: githubLogin,
+    pr_url: issue.html_url,
+    issue_url: issue.html_url,
+    merged_at: closedAt,
+    base_score: baseScore,
+    gamma_multiplier: multiRepoGamma,
+    q_exec: qExec,
+    final_score: finalScore,
+    reliability_100: Math.round(weighted100 * 10) / 10,
+    review_rounds: 0,
+    evaluation_path: "",
+  };
+
+  let finalCompData = null;
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    const compFile = await getRepoFile(env, env.HUB_REPO, "ledger/verified-completions.json", env.HUB_BRANCH);
+    const compData = JSON.parse(compFile.text);
+    compData.completions = compData.completions || [];
+
+    // Deduplicate strictly against merged PRs or prior issue completions for the same (task_uid, target_repo)
+    const alreadyCredited = compData.completions.some(
+      (c) =>
+        (String(c.task_uid || "").toUpperCase() === taskUid &&
+          String(c.target_repo || "").toLowerCase() === repoName.toLowerCase()) ||
+        c.pr_url === issue.html_url ||
+        c.issue_url === issue.html_url
+    );
+    if (alreadyCredited) {
+      return jsonResp({
+        status: "duplicate_ignored",
+        reason: "already_credited_via_pr_or_issue",
+        task_uid: taskUid,
+        issue_url: issue.html_url,
+      });
+    }
+
+    compData.completions.push(ledgerRecord);
+    compData.updated_at = new Date().toISOString();
+
+    try {
+      await putRepoFile(
+        env,
+        env.HUB_REPO,
+        "ledger/verified-completions.json",
+        JSON.stringify(compData, null, 2) + "\n",
+        `chore(ledger): verified issue completion ${taskUid} for ${citizenId} (+${finalScore} XP)`,
+        env.HUB_BRANCH,
+        compFile.sha
+      );
+      finalCompData = compData;
+      break;
+    } catch (err) {
+      if (attempt === 4 || !String(err.message || "").includes("409")) throw err;
+    }
+  }
+
+  const xpPayload = buildXpAwardPayload({
+    repoSlug: repoName,
+    taskUid,
+    activityTitle: issue.title || taskUid,
+    xpAwarded: finalScore,
+    baseScore,
+    qExec,
+    gammaMultiplier: multiRepoGamma,
+    reviewQualityNote: `تحویل تأییدشده ایشو · اعتبار ${ledgerRecord.reliability_100}/100${repoCount > 1 ? ` · ${repoCount} مخزن` : ""}`,
+    githubLogin,
+    citizenId,
+    scienceBranch,
+    prOrIssueUrl: issue.html_url,
+    eventKind: "issue",
+    eventNumber: issue.number,
+    eventSource: "issues.closed",
+    completions: finalCompData?.completions || [ledgerRecord],
+    orgName: env.GITHUB_ORG || "WORLD-OF-METARANG",
+    hubRepo: env.HUB_REPO || "task-hub",
+  });
+
+  const dispatchResult = await dispatchXpAwardNotification(env, xpPayload);
+
+  return jsonResp({
+    status: "issue_completion_recorded",
+    task_uid: taskUid,
+    total_final_score: finalScore,
+    xp_payload: xpPayload,
+    xp_notification: dispatchResult,
+  });
+}
+
+async function handleGithubWebhook(request, env, ctx) {
   const raw = await request.text();
   if (!(await verifyGithubSignature(request, env, raw))) {
     return jsonResp({ error: "Invalid webhook signature" }, 401);
@@ -1112,6 +1349,12 @@ async function handleGithubWebhook(request, env) {
     const projectRes = await handleProjectWebhookEvent(event, payload, env, MEDIA_HELPERS).catch(() => null);
     const mediaRes = await handleMediaWebhookEvent(event, payload, env, MEDIA_HELPERS).catch(() => null);
     return jsonResp({ ...syncRes, project_sync: projectRes, media_sync: mediaRes });
+  }
+
+  // A3. Verified Task Completion via issues.closed (deduplicated against merged PRs)
+  if (event === "issues" && payload.action === "closed") {
+    const issueXpResp = await handleVerifiedIssueClosedXp(env, payload);
+    if (issueXpResp) return issueXpResp;
   }
 
   // B. Track /apply and /assign commands
@@ -1164,21 +1407,27 @@ async function handleGithubWebhook(request, env) {
   }
 
   // C. Merged Pull Request -> Real 5-KPI Calculation + AI Evaluation Archival + Resume Ledger
-        if (event === "workflow_run" && payload.action === "completed" && payload.workflow_run?.conclusion === "success") {
-        const wfPrs = Array.isArray(payload.workflow_run?.pull_requests) ? payload.workflow_run.pull_requests : [];
-        const repoSlug = payload.repository?.name || "";
-        for (const pItem of wfPrs) {
-          if (pItem?.number && repoSlug && env.WORKER_API_KEY) {
-            const synthReq = new Request("https://internal/api/auto-approve-pr", {
-              method: "POST",
-              headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.WORKER_API_KEY}` },
-              body: JSON.stringify({ repo: repoSlug, pr_number: pItem.number }),
-            });
-            ctx.waitUntil(handleAutoApproveGreenPr(synthReq, env).catch(() => {}));
-          }
+  if (event === "workflow_run" && payload.action === "completed" && payload.workflow_run?.conclusion === "success") {
+    const wfPrs = Array.isArray(payload.workflow_run?.pull_requests) ? payload.workflow_run.pull_requests : [];
+    const repoSlug = payload.repository?.name || "";
+    for (const pItem of wfPrs) {
+      if (pItem?.number && repoSlug && env.WORKER_API_KEY) {
+        const synthReq = new Request("https://internal/api/auto-approve-pr", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.WORKER_API_KEY}` },
+          body: JSON.stringify({ repo: repoSlug, pr_number: pItem.number }),
+        });
+        const approveTask = handleAutoApproveGreenPr(synthReq, env).catch((err) => {
+          console.error(JSON.stringify({ level: "error", component: "auto_approve_pr", error: err?.message || String(err) }));
+        });
+        if (ctx && typeof ctx.waitUntil === "function") {
+          ctx.waitUntil(approveTask);
         }
       }
-      if (event === "pull_request" && payload.action === "closed" && payload.pull_request?.merged) {
+    }
+  }
+
+  if (event === "pull_request" && payload.action === "closed" && payload.pull_request?.merged) {
     const pr = payload.pull_request;
     const repoName = payload.repository.name;
     const body = pr.body || "";
@@ -1232,8 +1481,12 @@ async function handleGithubWebhook(request, env) {
       } catch {}
     }
 
-    const tasksFile = await getRepoFile(env, env.HUB_REPO, "ledger/tasks-index.json", env.HUB_BRANCH);
+    const [tasksFile, regFile] = await Promise.all([
+      getRepoFile(env, env.HUB_REPO, "ledger/tasks-index.json", env.HUB_BRANCH),
+      getRepoFile(env, env.HUB_REPO, "schema/repo-registry.json", env.HUB_BRANCH).catch(() => ({ text: '{"repositories":[]}' })),
+    ]);
     const tasksIdx = JSON.parse(tasksFile.text);
+    const repoRegistry = JSON.parse(regFile.text);
 
     const kpiSecurity = 100;
     const kpiTestsQuality = Number(aiMeta.quality_score_0_100 || 85);
@@ -1245,23 +1498,15 @@ async function handleGithubWebhook(request, env) {
     for (const taskUid of taskUids) {
       const matched = (tasksIdx.tasks || []).find((t) => (t.task_uid || "").toUpperCase() === taskUid);
       const taskBaseScore = matched ? Number(matched.base_score) : 250;
-      const scienceBranch = matched ? matched.science_branch : "frontend-engineering";
+      const scienceBranch =
+        matched?.science_branch ||
+        resolveRepoScienceBranch(repoName, repoRegistry, "frontend-engineering");
 
-      // Effort-Preserving Multi-Repo Equity Formula:
-      // Count distinct repositories participating in SPLIT_PER_REPO tasks so specialists get fair per-repo compensation without uncapped N*100% inflation
-      const repoSet = new Set();
-      for (const u of (Array.isArray(matched?.mirrored_issues) ? matched.mirrored_issues : [])) {
-        const m = String(u).match(/github\.com\/[^/]+\/([^/]+)\/issues/i);
-        if (m && m[1]) repoSet.add(m[1].toLowerCase());
-      }
-      for (const raw of [matched?.target_repo || "", ...String(matched?.shared_repos || "").split(/[,;]+/)]) {
-        const slug = String(raw).trim().split("/").pop().toLowerCase();
-        if (slug && slug !== "none" && slug !== "all-39-repos") repoSet.add(slug);
-      }
-      const mirroredRepos = [...repoSet];
-      const repoCount = (matched?.fanout_mode === "SPLIT_PER_REPO" && mirroredRepos.length > 1) ? mirroredRepos.length : 1;
-      const multiRepoGamma = repoCount > 1 ? Math.min(2.0, 1.0 + 0.25 * (repoCount - 1)) : 1.0;
-      const baseScore = Math.round(((taskBaseScore * multiRepoGamma) / repoCount) * 10) / 10;
+      // Effort-Preserving Multi-Repo Equity Formula (SEC-TH-04: excludes all-39-repos & all-40-repos)
+      const { repoCount, multiRepoGamma, baseScore } = computeMultiRepoBaseScore({
+        taskBaseScore,
+        matchedTask: matched,
+      });
       const evalFileSlug = repoCount > 1 ? `${taskUid}__${repoName}` : taskUid;
 
       let kpiSla = 95;
@@ -1311,6 +1556,7 @@ async function handleGithubWebhook(request, env) {
         pr_url: pr.html_url,
         merged_at: pr.merged_at,
         base_score: baseScore,
+        gamma_multiplier: multiRepoGamma,
         q_exec: qExec,
         final_score: finalScore,
         reliability_100: Math.round(weighted100 * 10) / 10,
@@ -1318,18 +1564,28 @@ async function handleGithubWebhook(request, env) {
         evaluation_path: evalPath,
         eval_doc: evalDoc,
         weighted100,
+        repo_count: repoCount,
       });
     }
 
     // Atomic ledger update with optimistic 409 SHA-conflict retry
     let newlyAdded = [];
+    let finalCompData = null;
     for (let attempt = 1; attempt <= 4; attempt++) {
       const compFile = await getRepoFile(env, env.HUB_REPO, "ledger/verified-completions.json", env.HUB_BRANCH);
       const compData = JSON.parse(compFile.text);
       compData.completions = compData.completions || [];
 
       newlyAdded = recordedItems.filter(
-        (item) => !compData.completions.some((c) => (c.pr_url === pr.html_url && c.task_uid === item.task_uid) || (c.task_uid === item.task_uid && c.target_repo === item.target_repo && repoName === item.target_repo && item.evaluation_path.includes('__')))
+        (item) =>
+          !compData.completions.some(
+            (c) =>
+              (c.pr_url === pr.html_url && c.task_uid === item.task_uid) ||
+              (c.task_uid === item.task_uid &&
+                c.target_repo === item.target_repo &&
+                repoName === item.target_repo &&
+                item.evaluation_path.includes("__"))
+          )
       );
       if (!newlyAdded.length) {
         return jsonResp({ status: "duplicate_ignored", task_uids: taskUids, pr_url: pr.html_url });
@@ -1350,7 +1606,7 @@ async function handleGithubWebhook(request, env) {
           env.HUB_BRANCH,
           existingEvalSha
         );
-        const { eval_doc, weighted100, ...ledgerRecord } = item;
+        const { eval_doc, weighted100, repo_count, ...ledgerRecord } = item;
         compData.completions.push(ledgerRecord);
       }
 
@@ -1366,6 +1622,7 @@ async function handleGithubWebhook(request, env) {
           env.HUB_BRANCH,
           compFile.sha
         );
+        finalCompData = compData;
         break;
       } catch (err) {
         if (attempt === 4 || !String(err.message || "").includes("409")) throw err;
@@ -1373,19 +1630,48 @@ async function handleGithubWebhook(request, env) {
     }
 
     const totalXp = Math.round(newlyAdded.reduce((acc, x) => acc + x.final_score, 0) * 10) / 10;
-    const summaryLines = newlyAdded.map((x) => `• ${x.task_uid}: ${x.final_score} XP (پایه: ${x.base_score} × Q_exec: ${x.q_exec})`).join("\n");
-    await notifyBale(
-      env,
-      `🏆 واریز امتیاز تخصصی متارنگ (+${totalXp} XP)\n\n✅ تسک‌های تحویل‌شده در ${env.GITHUB_ORG}/${repoName}:\n${summaryLines}\n👤 مجری: @${pr.user.login} (${citizenId})\n🔗 PR: ${pr.html_url}`,
-      repoName,
-      { event: "xp_awarded", task_uids: newlyAdded.map((x) => x.task_uid), citizen_id: citizenId, final_score: totalXp }
-    );
+    const xpNotifications = [];
+    for (const item of newlyAdded) {
+      const reviewNote = `${item.review_rounds} دور اصلاح · اعتبار ${item.reliability_100}/100${item.repo_count > 1 ? ` · ${item.repo_count} مخزن` : ""}`;
+      const xpPayload = buildXpAwardPayload({
+        repoSlug: repoName,
+        taskUid: item.task_uid,
+        activityTitle: pr.title || item.task_uid,
+        xpAwarded: item.final_score,
+        baseScore: item.base_score,
+        qExec: item.q_exec,
+        gammaMultiplier: item.gamma_multiplier || 1.0,
+        reviewQualityNote: reviewNote,
+        githubLogin: pr.user?.login || "contributor",
+        citizenId,
+        scienceBranch: item.science_branch,
+        prOrIssueUrl: pr.html_url,
+        eventKind: "pr",
+        eventNumber: pr.number,
+        eventSource: "pull_request.closed",
+        completions: finalCompData?.completions || [],
+        orgName: env.GITHUB_ORG || "WORLD-OF-METARANG",
+        hubRepo: env.HUB_REPO || "task-hub",
+      });
+      const dispatchRes = await dispatchXpAwardNotification(env, xpPayload);
+      xpNotifications.push({
+        task_uid: item.task_uid,
+        delivery_id: xpPayload.delivery_id,
+        ...dispatchRes,
+      });
+    }
 
     return jsonResp({
       status: "completion_recorded",
       task_uids: newlyAdded.map((x) => x.task_uid),
       total_final_score: totalXp,
-      items: newlyAdded.map((x) => ({ task_uid: x.task_uid, final_score: x.final_score, q_exec: x.q_exec })),
+      items: newlyAdded.map((x) => ({
+        task_uid: x.task_uid,
+        final_score: x.final_score,
+        q_exec: x.q_exec,
+        gamma_multiplier: x.gamma_multiplier,
+      })),
+      xp_notifications: xpNotifications,
     });
   }
 
@@ -1411,7 +1697,7 @@ const MEDIA_HELPERS = {
 };
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     try {
       const url = new URL(request.url);
       if (request.method === "GET" && url.pathname === "/api/audit/latest") {
@@ -1449,7 +1735,9 @@ export default {
           cur.sha
         );
         if (env.BALE_ROUTER && summary.bale_report_text) {
-          await env.BALE_ROUTER.notifyInfraAudit(summary.bale_report_text, { audit_version: summary.audit_version }).catch(() => {});
+          await env.BALE_ROUTER.notifyInfraAudit(summary.bale_report_text, { audit_version: summary.audit_version }).catch((err) => {
+            console.error(JSON.stringify({ level: "error", component: "audit_ingest_notify", error: err?.message || String(err) }));
+          });
         }
         return jsonResp({ ok: true, ingested_version: summary.audit_version, notified_group: "6129972728" });
       }
@@ -1457,10 +1745,11 @@ export default {
         return jsonResp({
           ok: true,
           service: "world-of-metarang-governance-worker",
-          version: "2.4.0",
+          version: "2.5.0",
           org: env.GITHUB_ORG,
           app_configured: Boolean(env.GITHUB_APP_ID && env.GITHUB_INSTALLATION_ID && env.GITHUB_PRIVATE_KEY_PEM),
           bale_router_bound: Boolean(env.BALE_ROUTER),
+          xp_webhook_fallback_configured: Boolean(env.BALE_ROUTER_XP_WEBHOOK_URL),
         });
       }
       if (request.method === "POST" && url.pathname === "/api/publish-hub-issue") {
@@ -1486,11 +1775,11 @@ export default {
       if (request.method === "POST" && url.pathname === "/api/media/sync-now") {
         if (!verifyApiKey(request, env)) return jsonResp({ error: "Unauthorized" }, 401);
         const res = await processNextQueuedDiscussionTick(env, MEDIA_HELPERS).catch((e) => ({ ok: false, error: String(e?.message || e) }));
-      if (new Date().getUTCMinutes() % 30 < 10) await runMediaCronTick(env, MEDIA_HELPERS);
+        if (new Date().getUTCMinutes() % 30 < 10) await runMediaCronTick(env, MEDIA_HELPERS);
         return jsonResp(res);
       }
       if (request.method === "POST" && url.pathname === "/api/github-webhook") {
-        return await handleGithubWebhook(request, env);
+        return await handleGithubWebhook(request, env, ctx);
       }
       return jsonResp({ error: "Not Found" }, 404);
     } catch (err) {
@@ -1519,7 +1808,7 @@ export default {
 
 async function handleAutoApproveGreenPr(request, env) {
   const auth = request.headers.get("Authorization") || "";
-  if (!env.WORKER_API_KEY || auth !== `Bearer ${env.WORKER_API_KEY}`) {
+  if (!env.WORKER_API_KEY || !constantTimeEqualSync(auth, `Bearer ${env.WORKER_API_KEY}`)) {
     return jsonResp({ ok: false, error: "UNAUTHORIZED" }, 401);
   }
   const body = await request.json();
@@ -1612,3 +1901,10 @@ async function handleAutoApproveGreenPr(request, env) {
   const revJson = await revRes.json();
   return jsonResp({ ok: true, review_id: revJson.id, head_sha: headSha, verified_gates: verified });
 }
+
+export {
+  verifyApiKey,
+  verifyGithubSignature,
+  handleGithubWebhook,
+  notifyBale,
+};
