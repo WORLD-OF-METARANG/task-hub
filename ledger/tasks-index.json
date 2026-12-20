@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-20T10:42:42Z",
+  "updated_at": "2026-12-20T10:52:16.706Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -1558,6 +1558,23 @@
       ],
       "issue_number": 106,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/106",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-SHEETS-SYNC-01",
+      "epic_uid": "EP-INFRA-00",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "tier": "L3-advanced",
+      "base_score": 650,
+      "template_version": "v2.3.0",
+      "stage": "in-progress",
+      "sla_due": "",
+      "depends_on": [
+        "MR-GOV-OPS-HARDEN-01"
+      ],
+      "issue_number": 107,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/107",
       "source": "google-sheets"
     }
   ]
