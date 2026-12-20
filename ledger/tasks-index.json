@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-20T09:40:27.934Z",
+  "updated_at": "2026-12-20T09:40:30.606Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -1142,9 +1142,9 @@
       "target_repo": ".github",
       "science_branch": "governance-org-profile",
       "tier": "L3-advanced",
-      "base_score": 950,
+      "base_score": 775,
       "template_version": "v2.3.0",
-      "stage": "blocked",
+      "stage": "in-progress",
       "sla_due": "",
       "depends_on": [
         "MR-AUDIT-01-ENGINE"
