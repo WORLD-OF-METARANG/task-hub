@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-20T21:29:40.296Z",
+  "updated_at": "2026-12-20T21:44:51.782Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -2070,6 +2070,22 @@
       "reliability_100": 99.4,
       "review_rounds": 0,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-ARBITRATION-GATE-AND-MEDIA-FIX-01.md"
+    },
+    {
+      "task_uid": "MR-DOCS-AUTOSYNC-01",
+      "target_repo": "web-nextjs",
+      "science_branch": "frontend-engineering",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/web-nextjs/pull/249",
+      "merged_at": "2026-12-20T21:44:48Z",
+      "base_score": 1000,
+      "gamma_multiplier": 1,
+      "q_exec": 1.24,
+      "final_score": 1240,
+      "reliability_100": 98.8,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-DOCS-AUTOSYNC-01.md"
     }
   ]
 }
