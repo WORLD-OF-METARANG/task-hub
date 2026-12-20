@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-20T14:00:13.712Z",
+  "updated_at": "2026-12-20T14:00:43.631Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -1327,6 +1327,22 @@
       "github": "hosseinqadiri",
       "pr_url": "https://github.com/WORLD-OF-METARANG/repo-topology/pull/9",
       "merged_at": "2026-12-20T14:00:10Z",
+      "base_score": 1550,
+      "gamma_multiplier": 1,
+      "q_exec": 1.25,
+      "final_score": 1937.5,
+      "reliability_100": 99.3,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-README-01-WAVE1.md"
+    },
+    {
+      "task_uid": "MR-README-01-WAVE1",
+      "target_repo": "executive-specs",
+      "science_branch": "executive-architecture-rfcs",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/executive-specs/pull/5",
+      "merged_at": "2026-12-20T14:00:39Z",
       "base_score": 1550,
       "gamma_multiplier": 1,
       "q_exec": 1.25,
