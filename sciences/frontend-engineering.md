@@ -40,7 +40,7 @@
 | :---: | :--- | :--- | :---: | :--- |
 | 1 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+63,573.5\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
 | 2 | `Unclaimed (@parsabr80)` | @parsabr80 | $\color{#16a34a}{\textbf{+41,675.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/parsabr80.md) |
-| 3 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+27,227.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 3 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+28,467.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
 | 4 | `Unclaimed (@warchief98)` | @warchief98 | $\color{#16a34a}{\textbf{+18,150.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/warchief98.md) |
 | 5 | `Unclaimed (@ehsanmarkazi)` | @ehsanmarkazi | $\color{#16a34a}{\textbf{+15,750.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/ehsanmarkazi.md) |
 | 6 | `Unclaimed (@abbasajorlou1371)` | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+12,000.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/abbasajorlou1371.md) |
