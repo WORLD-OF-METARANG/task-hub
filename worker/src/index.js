@@ -244,6 +244,73 @@ function decodeBase64Utf8(b64String) {
   return new TextDecoder("utf-8").decode(bytes);
 }
 
+const ROUTINE_IGNORED_WEBHOOK_EVENTS = new Set([
+  "check_run",
+  "check_suite",
+  "workflow_job",
+  "status",
+  "push",
+  "deployment",
+  "deployment_status",
+  "ping",
+  "fork",
+  "watch",
+  "commit_comment",
+  "create",
+  "delete",
+]);
+
+const MEDIA_RELEVANT_WEBHOOK_EVENTS = new Set([
+  "star",
+  "discussion",
+  "discussion_comment",
+  "release",
+  "issues",
+]);
+
+const WEBHOOK_RING_BUFFER_MAX = 256;
+
+function getTaskHubIsolateState() {
+  if (!globalThis.__METARANG_TASK_HUB_STATE) {
+    globalThis.__METARANG_TASK_HUB_STATE = {
+      webhookRing: new Map(),
+      autoApproveRing: new Map(),
+      queueIdleCache: { etag: "", sha: "", empty: false, checkedAt: 0 },
+      mediaDigestCache: { lastDigest: "", checkedAt: 0 },
+    };
+  }
+  return globalThis.__METARANG_TASK_HUB_STATE;
+}
+
+function recordRingBuffer(ringMap, key, ttlMs = 15 * 60 * 1000) {
+  const now = Date.now();
+  const existingExp = ringMap.get(key);
+  if (existingExp && existingExp > now) {
+    return true; // already seen within TTL
+  }
+  ringMap.set(key, now + ttlMs);
+  if (ringMap.size > WEBHOOK_RING_BUFFER_MAX) {
+    const oldestKey = ringMap.keys().next().value;
+    if (oldestKey !== undefined) ringMap.delete(oldestKey);
+  }
+  return false;
+}
+
+function isRoutineIgnoredWebhook(event, payload) {
+  const evt = String(event || "").trim().toLowerCase();
+  if (!evt) return true;
+  if (ROUTINE_IGNORED_WEBHOOK_EVENTS.has(evt)) return true;
+  if (evt === "workflow_run") {
+    return !(payload?.action === "completed" && payload?.workflow_run?.conclusion === "success");
+  }
+  if (evt === "pull_request") {
+    const act = String(payload?.action || "").toLowerCase();
+    if (act === "closed" && payload?.pull_request?.merged) return false;
+    return !["opened", "reopened", "closed", "ready_for_review", "assigned", "labeled"].includes(act);
+  }
+  return false;
+}
+
 async function getRepoFile(env, repo, path, branch = "main") {
   const data = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/contents/${path}?ref=${branch}`);
   let rawB64 = data.content || "";
@@ -253,6 +320,44 @@ async function getRepoFile(env, repo, path, branch = "main") {
     rawB64 = blob.content || "";
   }
   return { sha: data.sha, text: decodeBase64Utf8(rawB64) };
+}
+
+async function getRepoFileIfChanged(env, repo, path, branch = "main", cachedEtag = "") {
+  const token = await getInstallationToken(env);
+  const headers = {
+    Accept: "application/vnd.github+json",
+    Authorization: `Bearer ${token}`,
+    "User-Agent": "WORLD-OF-METARANG-Governance-App/2.1.0",
+    "X-GitHub-Api-Version": "2022-11-28",
+  };
+  if (cachedEtag) {
+    headers["If-None-Match"] = cachedEtag;
+  }
+  const res = await fetch(`${GH_API}/repos/${env.GITHUB_ORG}/${repo}/contents/${path}?ref=${branch}`, { headers });
+  if (res.status === 304) {
+    return { notModified: true, etag: cachedEtag };
+  }
+  const text = await res.text();
+  let data = null;
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {
+    data = text;
+  }
+  if (!res.ok) {
+    throw new Error(`GitHub API ${res.status} on ${path}: ${JSON.stringify(data).slice(0, 350)}`);
+  }
+  let rawB64 = data.content || "";
+  if ((!rawB64 || data.encoding === "none") && data.sha) {
+    const blob = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/git/blobs/${data.sha}`);
+    rawB64 = blob.content || "";
+  }
+  return {
+    notModified: false,
+    etag: res.headers.get("ETag") || "",
+    sha: data.sha,
+    text: decodeBase64Utf8(rawB64),
+  };
 }
 
 async function putRepoFile(env, repo, path, textContent, message, branch = "main", sha = undefined) {
@@ -1473,7 +1578,26 @@ async function handleGithubWebhook(request, env, ctx) {
   }
 
   const event = request.headers.get("X-GitHub-Event");
+  const deliveryId = request.headers.get("X-GitHub-Delivery") || "";
   const payload = JSON.parse(raw);
+
+  // Zero-KV / Zero-API Shield: short-circuit routine non-merging webhooks in isolate memory
+  const isolateState = getTaskHubIsolateState();
+  if (isRoutineIgnoredWebhook(event, payload)) {
+    const ringKey = deliveryId || `${event}:${payload.action || ""}:${payload.repository?.name || ""}:${Date.now()}`;
+    const alreadySeen = recordRingBuffer(isolateState.webhookRing, ringKey);
+    return jsonResp({
+      status: "ignored_zero_kv",
+      event,
+      action: payload.action || null,
+      deduplicated: alreadySeen,
+      kv_writes: 0,
+      kv_lists: 0,
+    });
+  }
+  if (deliveryId && recordRingBuffer(isolateState.webhookRing, `deliv:${deliveryId}`)) {
+    return jsonResp({ status: "duplicate_delivery_ignored", delivery_id: deliveryId, kv_writes: 0, kv_lists: 0 });
+  }
 
   // A. Zero-Touch Repo Provisioner on created or transferred
   if (event === "repository" && (payload.action === "created" || payload.action === "transferred")) {
@@ -1552,8 +1676,13 @@ async function handleGithubWebhook(request, env, ctx) {
   if (event === "workflow_run" && payload.action === "completed" && payload.workflow_run?.conclusion === "success") {
     const wfPrs = Array.isArray(payload.workflow_run?.pull_requests) ? payload.workflow_run.pull_requests : [];
     const repoSlug = payload.repository?.name || "";
+    const headSha = payload.workflow_run?.head_sha || "";
     for (const pItem of wfPrs) {
       if (pItem?.number && repoSlug && env.WORKER_API_KEY) {
+        const approveKey = `${repoSlug}#${pItem.number}:${headSha}`;
+        if (recordRingBuffer(isolateState.autoApproveRing, approveKey, 10 * 60 * 1000)) {
+          continue;
+        }
         const synthReq = new Request("https://internal/api/auto-approve-pr", {
           method: "POST",
           headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.WORKER_API_KEY}` },
@@ -1567,6 +1696,7 @@ async function handleGithubWebhook(request, env, ctx) {
         }
       }
     }
+    return jsonResp({ status: "workflow_run_processed", repo: repoSlug, prs_checked: wfPrs.length, kv_writes: 0, kv_lists: 0 });
   }
 
   if (event === "pull_request" && payload.action === "closed" && payload.pull_request?.merged) {
@@ -1850,7 +1980,9 @@ async function handleGithubWebhook(request, env, ctx) {
   }
 
   const projectRes = await handleProjectWebhookEvent(event, payload, env, MEDIA_HELPERS);
-  const mediaRes = await handleMediaWebhookEvent(event, payload, env, MEDIA_HELPERS);
+  const mediaRes = MEDIA_RELEVANT_WEBHOOK_EVENTS.has(String(event || "").toLowerCase())
+    ? await handleMediaWebhookEvent(event, payload, env, MEDIA_HELPERS)
+    : null;
   if (projectRes?.synced_projects?.length) {
     return jsonResp({ status: "project_synced", ...projectRes, media: mediaRes || null });
   }
@@ -1865,6 +1997,7 @@ const MEDIA_HELPERS = {
   ghFetch,
   ghGraphQL,
   getRepoFile,
+  getRepoFileIfChanged,
   putRepoFile,
   verifyApiKey,
   jsonResp,

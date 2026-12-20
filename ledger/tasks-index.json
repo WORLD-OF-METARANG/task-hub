@@ -1613,6 +1613,57 @@
       "issue_number": 114,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/114",
       "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-KV-SHIELD-01",
+      "epic_uid": "EP-ORG-AUDIT-00",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "tier": "L4-architect",
+      "base_score": 1550,
+      "template_version": "2.2.0",
+      "stage": "in-progress",
+      "sla_due": "",
+      "depends_on": [
+        "NONE"
+      ],
+      "issue_number": 116,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/116",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-DOCS-AUTOSYNC-01",
+      "epic_uid": "EP-README-SYNC-00",
+      "target_repo": "ci-actions",
+      "science_branch": "devsecops-automation",
+      "tier": "L4-architect",
+      "base_score": 1000,
+      "template_version": "2.2.0",
+      "stage": "in-progress",
+      "sla_due": "",
+      "depends_on": [
+        "MR-KV-SHIELD-01"
+      ],
+      "issue_number": 118,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/118",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-README-PARITY-FIX-01",
+      "epic_uid": "EP-README-SYNC-00",
+      "target_repo": ".github",
+      "science_branch": "governance-org-profile",
+      "tier": "L3-advanced",
+      "base_score": 500,
+      "template_version": "2.2.0",
+      "stage": "in-progress",
+      "sla_due": "",
+      "depends_on": [
+        "MR-DOCS-AUTOSYNC-01"
+      ],
+      "issue_number": 119,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/119",
+      "source": "google-sheets"
     }
   ]
 }
