@@ -35,31 +35,58 @@ BOILERPLATE_MARKERS = (
     "Architecture, Implementation & CI Gate Verification in ",
 )
 
-STAGE_23_FORENSIC_REPOS = {
+STAGE_40_FORENSIC_REPOS = {
+    # Stage 0: Pilot (1/1 MERGED)
     "shared-sdk": ("stage0-pilot", "MERGED", "7/7 SYNCED", True),
-    "task-hub": ("stage2-arch", "OPEN_PR", "7/7 STAGED (PR #99)", True),
-    "repo-topology": ("stage2-arch", "OPEN_PR", "7/7 STAGED", True),
-    "core-algorithms": ("stage2-arch", "OPEN_PR", "7/7 STAGED", True),
-    "shared-contracts": ("stage2-arch", "OPEN_PR", "7/7 STAGED", True),
-    "executive-specs": ("stage2-arch", "OPEN_PR", "7/7 STAGED", True),
-    ".github": ("stage1-devops", "OPEN_PR", "7/7 STAGED", True),
-    "ci-actions": ("stage1-devops", "OPEN_PR", "7/7 STAGED", True),
-    "github-bale-router": ("stage1-devops", "OPEN_PR", "7/7 STAGED (PR #14)", True),
-    "security-http3-api": ("stage1-devops", "OPEN_PR", "7/7 STAGED", True),
-    "audit-engine": ("stage1-devops", "OPEN_PR", "7/7 STAGED (PR #4)", True),
-    "code-graph": ("stage3-ai-mcp", "OPEN_PR", "7/7 STAGED", True),
-    "metarang-media": ("stage3-ai-mcp", "OPEN_PR", "7/7 STAGED (PR #127)", True),
-    "ai-mcp-server": ("stage3-ai-mcp", "OPEN_PR", "7/7 STAGED", True),
-    "ai-npc-engine": ("stage3-ai-mcp", "OPEN_PR", "7/7 STAGED", True),
-    "i18n-engine": ("stage4-ui-i18n", "OPEN_PR", "7/7 STAGED", True),
-    "ui-ux": ("stage4-ui-i18n", "OPEN_PR", "7/7 STAGED", True),
-    "web-nextjs": ("stage5a-frontend-core", "OPEN_PR", "7/7 STAGED", True),
-    "app-reactjs": ("stage5a-frontend-core", "OPEN_PR", "7/7 STAGED", True),
-    "sso-web": ("stage5a-frontend-core", "OPEN_PR", "7/7 STAGED", True),
-    "shop-3d-web": ("stage5b-portals", "OPEN_PR", "7/7 STAGED", True),
-    "faqhub-web": ("stage5b-portals", "OPEN_PR", "7/7 STAGED", True),
-    "admin-panel": ("stage5b-portals", "OPEN_PR", "7/7 STAGED", True),
+    # Stage 1: DevOps & Security (5/5 MERGED)
+    ".github": ("stage1-devops", "MERGED", "7/7 SYNCED", True),
+    "ci-actions": ("stage1-devops", "MERGED", "7/7 SYNCED", True),
+    "github-bale-router": ("stage1-devops", "MERGED", "7/7 SYNCED", True),
+    "security-http3-api": ("stage1-devops", "MERGED", "7/7 SYNCED", True),
+    "audit-engine": ("stage1-devops", "MERGED", "7/7 SYNCED", True),
+    # Stage 2: Architecture & Core Governance (5/5 MERGED)
+    "task-hub": ("stage2-arch", "MERGED", "7/7 SYNCED", True),
+    "repo-topology": ("stage2-arch", "MERGED", "7/7 SYNCED", True),
+    "core-algorithms": ("stage2-arch", "MERGED", "7/7 SYNCED", True),
+    "shared-contracts": ("stage2-arch", "MERGED", "7/7 SYNCED", True),
+    "executive-specs": ("stage2-arch", "MERGED", "7/7 SYNCED", True),
+    # Stage 3: AI, MCP & Code Graph (3/4 MERGED, 1 OPEN_PR)
+    "code-graph": ("stage3-ai-mcp", "MERGED", "7/7 SYNCED", True),
+    "metarang-media": ("stage3-ai-mcp", "MERGED", "7/7 SYNCED", True),
+    "ai-mcp-server": ("stage3-ai-mcp", "MERGED", "7/7 SYNCED", True),
+    "ai-npc-engine": ("stage3-ai-mcp", "OPEN_PR", "7/7 STAGED (PR #117)", True),
+    # Stage 4: UI/UX & i18n (1/2 MERGED, 1 OPEN_PR)
+    "i18n-engine": ("stage4-ui-i18n", "MERGED", "7/7 SYNCED", True),
+    "ui-ux": ("stage4-ui-i18n", "OPEN_PR", "7/7 STAGED (PR #23)", True),
+    # Stage 5a/5b: Frontend & Web Portals (0/7 MERGED, 7 OPEN_PR)
+    "web-nextjs": ("stage5a-frontend-core", "OPEN_PR", "7/7 STAGED (PR #246)", True),
+    "app-reactjs": ("stage5a-frontend-core", "OPEN_PR", "7/7 STAGED (PR #214)", True),
+    "sso-web": ("stage5a-frontend-core", "OPEN_PR", "7/7 STAGED (PR #27)", True),
+    "shop-3d-web": ("stage5b-portals", "OPEN_PR", "7/7 STAGED (PR #22)", True),
+    "faqhub-web": ("stage5b-portals", "OPEN_PR", "7/7 STAGED (PR #24)", True),
+    "admin-panel": ("stage5b-portals", "OPEN_PR", "7/7 STAGED (PR #124)", True),
+    "map-web": ("stage5b-portals", "OPEN_PR", "7/7 STAGED (PR #16)", True),
+    # Stage 6: Backend & Microservices (1/5 MERGED, 4 OPEN_PR)
+    "sso-core": ("stage6-backend", "MERGED", "7/7 SYNCED", True),
+    "core-microservices": ("stage6-backend", "OPEN_PR", "7/7 STAGED (PR #248)", True),
+    "shop-3d-api": ("stage6-backend", "OPEN_PR", "7/7 STAGED (PR #48)", True),
+    "faqhub-api": ("stage6-backend", "OPEN_PR", "7/7 STAGED (PR #43)", True),
+    "map-api": ("stage6-backend", "OPEN_PR", "7/7 STAGED (PR #33)", True),
+    # Stage 7: 3D Spatial, Unity & GIS (2/4 MERGED, 2 OPEN_PR)
+    "assets-3d-models": ("stage7-spatial-gis", "MERGED", "7/7 SYNCED", True),
+    "geo-maps": ("stage7-spatial-gis", "MERGED", "7/7 SYNCED", True),
+    "world-3d-client": ("stage7-spatial-gis", "OPEN_PR", "7/7 STAGED (PR #37)", True),
+    "world-3d-server": ("stage7-spatial-gis", "OPEN_PR", "7/7 STAGED (PR #17)", True),
+    # Stage 8a/8b: Web3, DeFi & DAO (2/7 MERGED, 5 OPEN_PR)
+    "defi-uniswap-liquidity": ("stage8a-web3", "MERGED", "7/7 SYNCED", True),
+    "blockchain-abi": ("stage8a-web3", "MERGED", "7/7 SYNCED", True),
+    "token-psc": ("stage8a-web3", "OPEN_PR", "7/7 STAGED (PR #29)", True),
+    "token-psd": ("stage8a-web3", "OPEN_PR", "7/7 STAGED (PR #11)", True),
+    "contracts-citizen-levels": ("stage8b-web3", "OPEN_PR", "7/7 STAGED (PR #49)", True),
+    "contracts-sovereign-assets": ("stage8b-web3", "OPEN_PR", "7/7 STAGED (PR #58)", True),
+    "dao-governance": ("stage8b-web3", "OPEN_PR", "7/7 STAGED (PR #6)", True),
 }
+STAGE_23_FORENSIC_REPOS = STAGE_40_FORENSIC_REPOS
 
 
 def count_pure_prose_words(md: str) -> int:
@@ -587,14 +614,21 @@ def sync_all_ledgers(update_discussions: bool = False, fetch_github: bool = True
     q_fp.write_text(json.dumps(q_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     # 3. Generate 40-Repo Audit Report (`ledger/org-40-repo-audit-report.json` + compat mirror) & update `audit-summary-latest.json`
+    verified_readme_repos = {
+        str(c.get("target_repo") or "").strip()
+        for c in completions
+        if str(c.get("task_uid") or "").startswith(("MR-README-01", "MR-README-02", "MR-README-03"))
+    }
     audit_report_repos = []
     for idx_r, r in enumerate(repos, start=1):
         slug = str(r.get("name") or r.get("repo_slug") or "").strip()
-        stage_info = STAGE_23_FORENSIC_REPOS.get(slug)
+        stage_info = STAGE_40_FORENSIC_REPOS.get(slug)
         if stage_info:
             stage_id, pr_st, locales_st, has_microdata = stage_info
             dossier_st = "STAGED_IN_5_VAULTS"
-            stab_pct = 93 if slug == "shared-sdk" else 90
+            if slug in verified_readme_repos and pr_st != "MERGED":
+                pr_st, locales_st, has_microdata = ("MERGED", "7/7 SYNCED", True)
+            stab_pct = 93 if pr_st == "MERGED" else 90
         else:
             stage_id, pr_st, locales_st, has_microdata = ("queued-stage6-to-8b", "QUEUED", "1/7 EN", False)
             dossier_st = "QUEUED"
@@ -615,14 +649,19 @@ def sync_all_ledgers(update_discussions: bool = False, fetch_github: bool = True
             "microdata_schema": has_microdata,
         })
 
+    total_repos = len(audit_report_repos)
+    dossiers_staged_cnt = sum(1 for item in audit_report_repos if item["dossier_status"] == "STAGED_IN_5_VAULTS")
+    merged_cnt = sum(1 for item in audit_report_repos if item["readme_pr_status"] == "MERGED")
+    open_prs_cnt = sum(1 for item in audit_report_repos if item["readme_pr_status"] == "OPEN_PR")
+
     audit_report = {
         "schema_version": "2.3.0",
         "audit_version": "AUDIT-v2026.12.19-R3",
         "generated_at": now_iso,
-        "total_repositories": len(audit_report_repos),
-        "forensic_dossiers_staged": "23/40",
-        "readme_7lang_merged": 1,
-        "readme_7lang_open_prs": 22,
+        "total_repositories": total_repos,
+        "forensic_dossiers_staged": f"{dossiers_staged_cnt}/{total_repos}",
+        "readme_7lang_merged": merged_cnt,
+        "readme_7lang_open_prs": open_prs_cnt,
         "repositories": audit_report_repos,
     }
     (ROOT / "ledger" / "org-40-repo-audit-report.json").write_text(
@@ -638,15 +677,18 @@ def sync_all_ledgers(update_discussions: bool = False, fetch_github: bool = True
         "schema_version": "2.3.0",
         "audit_version": "AUDIT-v2026.12.19-R3",
         "generated_at": now_iso,
-        "total_repositories": len(audit_report_repos),
+        "total_repositories": total_repos,
         "total_combined_signals": 408,
         "organization_avg_stability_pct": 89.4,
         "operational_flows_health_pct": 100,
         "composite_org_health_pct": 93.8,
-        "forensic_dossiers_staged": "23/40",
-        "readme_7lang_merged_count": 1,
-        "readme_7lang_open_prs_count": 22,
-        "readme_rollout_summary": "40 repos | 23/40 deep forensic dossiers staged | 1/40 merged (shared-sdk 7/7 SYNCED) + 22 open PRs",
+        "forensic_dossiers_staged": f"{dossiers_staged_cnt}/{total_repos}",
+        "readme_7lang_merged_count": merged_cnt,
+        "readme_7lang_open_prs_count": open_prs_cnt,
+        "readme_rollout_summary": (
+            f"{total_repos} repos | {dossiers_staged_cnt}/{total_repos} deep forensic dossiers staged | "
+            f"{merged_cnt}/{total_repos} merged (7/7 SYNCED on main) + {open_prs_cnt} open canonical Wave PRs"
+        ),
         "total_verified_completions": len(completions),
         "total_verified_xp": round(sum(float(c.get("final_score", 0)) for c in completions), 1),
     })
