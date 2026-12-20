@@ -57,9 +57,14 @@ jobs:
           git config user.email "6097802+world-of-metarang-governance-app[bot]@users.noreply.github.com"
           git add README.md .github/ISSUE_TEMPLATE sciences contributors
           if ! git diff --cached --quiet; then
-            git commit -m "chore(hub): auto-sync templates, science index and verified resumes"
+            git commit -s -m "chore(hub): auto-sync templates, science index and verified resumes"
             for attempt in 1 2 3; do
               git pull --rebase origin main && git push origin HEAD:main && break
               sleep 3
             done
           fi
+      - name: Optional Signed Bale XP Award Callback (Post-Resume Commit)
+        env:
+          BALE_ROUTER_XP_WEBHOOK_URL: ${{ vars.BALE_ROUTER_XP_WEBHOOK_URL || secrets.BALE_ROUTER_XP_WEBHOOK_URL }}
+          XP_AWARD_HMAC_SECRET: ${{ secrets.XP_AWARD_HMAC_SECRET }}
+        run: python scripts/rebuild_ledgers.py --notify-only
