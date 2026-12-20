@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-20T09:00:43.546Z",
+  "updated_at": "2026-12-20T09:09:27.014Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -854,6 +854,21 @@
       "q_exec": 1.24,
       "final_score": 1984,
       "reliability_100": 98.8,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-XP-BALE-NOTIFY-01.md"
+    },
+    {
+      "task_uid": "MR-XP-BALE-NOTIFY-01",
+      "target_repo": "github-bale-router",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/github-bale-router/pull/17",
+      "merged_at": "2026-12-20T09:09:23Z",
+      "base_score": 1600,
+      "q_exec": 1.23,
+      "final_score": 1968,
+      "reliability_100": 97.3,
       "review_rounds": 0,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-XP-BALE-NOTIFY-01.md"
     }
