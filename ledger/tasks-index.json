@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-20T09:40:49.598Z",
+  "updated_at": "2026-12-20T09:40:51.447Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -1314,7 +1314,7 @@
       "tier": "L3-advanced",
       "base_score": 700,
       "template_version": "v2.3.0",
-      "stage": "blocked",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [
         "MR-AUDIT-04-TITLE-SYNC"
