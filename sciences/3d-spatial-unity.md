@@ -23,7 +23,7 @@
 
 | رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+15,005.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+21,245.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
 | 2 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+5,900.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
 | 3 | `Unclaimed (@DreamFaver)` | @DreamFaver | $\color{#16a34a}{\textbf{+2,250.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/DreamFaver.md) |
 | 4 | `Unclaimed (@SiyamakSaadatpour)` | @SiyamakSaadatpour | $\color{#16a34a}{\textbf{+2,100.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/SiyamakSaadatpour.md) |

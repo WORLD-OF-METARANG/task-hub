@@ -1,7 +1,7 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-20T19:48:36Z",
-  "total_events": 121,
+  "updated_at": "2026-12-20T20:53:12Z",
+  "total_events": 124,
   "items": [
     {
       "canonicalId": "BUGS:ISSUE-CORE-ALGORITHMS-5",

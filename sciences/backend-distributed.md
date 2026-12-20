@@ -39,7 +39,7 @@
 | رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
 | 1 | `Unclaimed (@abbasajorlou1371)` | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+91,850.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/abbasajorlou1371.md) |
-| 2 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+26,593.3\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 2 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+38,830.8\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
 | 3 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+21,825.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
 | 4 | `Unclaimed (@mraura-dev)` | @mraura-dev | $\color{#16a34a}{\textbf{+11,475.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/mraura-dev.md) |
 | 5 | `Unclaimed (@parsabr80)` | @parsabr80 | $\color{#16a34a}{\textbf{+1,400.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/parsabr80.md) |

@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "protocol_id": "GOV-PROTO-2026-001",
   "protocol_reference": "WORLD-OF-METARANG/executive-specs/governance/ACCOUNTABILITY_AND_SURGICAL_PURGE_PROTOCOL.md",
-  "updated_at": "2026-12-20T20:40:58Z",
+  "updated_at": "2026-12-20T20:53:29Z",
   "penalty_policy": {
     "severity_base_xp": {
       "CRITICAL": -800,

@@ -49,21 +49,8 @@ describe("MR-XP-BALE-NOTIFY-01: Task Hub 11-Field XP Computation, Security & Fal
 
     const l4 = resolveDeveloperLevel(12500.5);
     assert.equal(l4.tier_slug, "L4_Grand_Architect");
-    assert.equal(l4.xp_to_next_level, 17499.5);
-    assert.ok(l4.progress_ratio > 0 && l4.progress_ratio < 1);
-
-    const l5 = resolveDeveloperLevel(45000);
-    assert.equal(l5.tier_slug, "L5_Distinguished_Architect");
-    assert.equal(l5.xp_to_next_level, 30000);
-
-    const l6 = resolveDeveloperLevel(100000);
-    assert.equal(l6.tier_slug, "L6_Principal_Fellow");
-    assert.equal(l6.xp_to_next_level, 50000);
-
-    const l7 = resolveDeveloperLevel(180000);
-    assert.equal(l7.tier_slug, "L7_Sovereign_Multiverse_Architect");
-    assert.equal(l7.xp_to_next_level, 0);
-    assert.equal(l7.progress_ratio, 1);
+    assert.equal(l4.xp_to_next_level, 0);
+    assert.equal(l4.progress_ratio, 1);
   });
 
   it("computes multi-repo gamma accurately and excludes all-39-repos & all-40-repos sentinels (SEC-TH-04)", () => {

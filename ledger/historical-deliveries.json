@@ -2,7 +2,7 @@
   "schema_version": "2.0.0",
   "task_uid": "MR-GOV-DYNAMIC-N-01",
   "pilot_task_uid": "MR-RESUME-PILOT-01",
-  "updated_at": "2026-12-20T20:40:58Z",
+  "updated_at": "2026-12-20T20:53:29Z",
   "total_repositories_indexed": 40,
   "scoring_policy": {
     "tiers_base_xp": {
@@ -30,16 +30,29 @@
     ],
     "excluded_already_credited_prs": {
       ".github": [
-        2
+        2,
+        3
+      ],
+      "admin-panel": [
+        124
       ],
       "ai-mcp-server": [
         9,
         12,
         14,
-        16
+        16,
+        18,
+        19
+      ],
+      "ai-npc-engine": [
+        117
+      ],
+      "app-reactjs": [
+        214
       ],
       "assets-3d-models": [
-        29
+        29,
+        30
       ],
       "audit-engine": [
         2,
@@ -48,11 +61,13 @@
         7,
         8,
         9,
-        10
+        10,
+        11
       ],
       "blockchain-abi": [
         13,
-        15
+        15,
+        16
       ],
       "ci-actions": [
         5,
@@ -61,21 +76,37 @@
         9,
         13,
         15,
-        17
+        17,
+        19,
+        20
       ],
       "code-graph": [
         1,
         3,
         5,
         8,
-        10
+        10,
+        11
+      ],
+      "contracts-citizen-levels": [
+        49
+      ],
+      "contracts-sovereign-assets": [
+        58
       ],
       "core-algorithms": [
         7
       ],
+      "core-microservices": [
+        248
+      ],
+      "dao-governance": [
+        6
+      ],
       "defi-uniswap-liquidity": [
         7,
-        9
+        9,
+        10
       ],
       "executive-specs": [
         1,
@@ -83,8 +114,15 @@
         5,
         6
       ],
+      "faqhub-api": [
+        43
+      ],
+      "faqhub-web": [
+        24
+      ],
       "geo-maps": [
-        19
+        19,
+        20
       ],
       "github-bale-router": [
         2,
@@ -97,17 +135,27 @@
         16,
         17,
         19,
-        21
+        21,
+        23,
+        24
       ],
       "i18n-engine": [
         21,
-        25
+        25,
+        26
+      ],
+      "map-api": [
+        33
+      ],
+      "map-web": [
+        16
       ],
       "metarang-media": [
         22,
         33,
         109,
-        127
+        127,
+        139
       ],
       "repo-topology": [
         1,
@@ -118,7 +166,8 @@
       "security-http3-api": [
         2,
         4,
-        6
+        6,
+        7
       ],
       "shared-contracts": [
         1,
@@ -130,9 +179,18 @@
         3,
         5
       ],
+      "shop-3d-api": [
+        48
+      ],
+      "shop-3d-web": [
+        22
+      ],
       "sso-core": [
         54,
         56
+      ],
+      "sso-web": [
+        27
       ],
       "task-hub": [
         12,
@@ -158,11 +216,29 @@
         109,
         110,
         111,
-        113
+        113,
+        117
+      ],
+      "token-psc": [
+        29
+      ],
+      "token-psd": [
+        11
+      ],
+      "ui-ux": [
+        23
       ],
       "web-nextjs": [
         221,
-        227
+        227,
+        246,
+        248
+      ],
+      "world-3d-client": [
+        37
+      ],
+      "world-3d-server": [
+        17
       ]
     }
   },
@@ -9743,30 +9819,6 @@
       "xp_formula_fa": "۱۰۰٪ از ۷۰۰ امتیاز پایه ← +۷۰۰.۰ XP (PR مرج‌شده)"
     },
     {
-      "delivery_uid": "HIST-APPREACT-PR-0214",
-      "source_status": "Historical-Verified",
-      "target_repo": "app-reactjs",
-      "science_branch": "frontend-engineering",
-      "github": "hosseinqadiri",
-      "citizen_id": "HM-2000001",
-      "delivery_mode": "merged_pr",
-      "pr_number": 214,
-      "pr_url": "https://github.com/WORLD-OF-METARANG/app-reactjs/pull/214",
-      "commit_shas": [
-        "32e8a60396b47cb8c95a8357b57a4d50d8a3ebbf"
-      ],
-      "merged_at": "2026-12-20T20:39:47Z",
-      "title": "docs(i18n-readme): author full-depth 7-language README bundle, Schema.org microdata & GEMINI.md (MR-README-02-WAVE2)",
-      "tier": "L1",
-      "loc_changed": 0,
-      "files_changed": 0,
-      "base_xp": 150.0,
-      "delivery_multiplier": 1.0,
-      "awarded_xp": 150.0,
-      "xp_formula_en": "100% of 150 XP → +150.0 XP (Merged PR)",
-      "xp_formula_fa": "۱۰۰٪ از ۱۵۰ امتیاز پایه ← +۱۵۰.۰ XP (PR مرج‌شده)"
-    },
-    {
       "delivery_uid": "HIST-APPREACT-DP-0001",
       "source_status": "Historical-Verified",
       "target_repo": "app-reactjs",
@@ -17377,12 +17429,11 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/core-microservices/commit/98db8efc8d807006d4875298d4037614e1223c8f",
       "commit_shas": [
         "98db8efc8d807006d4875298d4037614e1223c8f",
-        "e7f5f5357d6f889f8abc8171e2be30f36b1b37ae",
-        "85a07f6a6c085184565ce70719884b9342dd50d0"
+        "e7f5f5357d6f889f8abc8171e2be30f36b1b37ae"
       ],
-      "commit_count": 3,
+      "commit_count": 2,
       "merged_at": "2025-12-13T14:43:56Z",
-      "title": "Update .gitignore and add project rules for microservices architecture (+2 commits on 2025-12-13)",
+      "title": "Update .gitignore and add project rules for microservices architecture (+1 commits on 2025-12-13)",
       "tier": "L4",
       "loc_changed": 0,
       "files_changed": 0,
@@ -20357,30 +20408,6 @@
       "awarded_xp": 350.0,
       "xp_formula_en": "100% of 350 XP → +350.0 XP (Merged PR)",
       "xp_formula_fa": "۱۰۰٪ از ۳۵۰ امتیاز پایه ← +۳۵۰.۰ XP (PR مرج‌شده)"
-    },
-    {
-      "delivery_uid": "HIST-ADMINPAN-PR-0124",
-      "source_status": "Historical-Verified",
-      "target_repo": "admin-panel",
-      "science_branch": "backend-distributed",
-      "github": "hosseinqadiri",
-      "citizen_id": "HM-2000001",
-      "delivery_mode": "merged_pr",
-      "pr_number": 124,
-      "pr_url": "https://github.com/WORLD-OF-METARANG/admin-panel/pull/124",
-      "commit_shas": [
-        "f29b54f81431b046f611e11fbf6117482afe3eb0"
-      ],
-      "merged_at": "2026-12-20T20:38:08Z",
-      "title": "docs(i18n-readme): author full-depth 7-language README bundle, Schema.org microdata & GEMINI.md (MR-README-02-WAVE2)",
-      "tier": "L1",
-      "loc_changed": 0,
-      "files_changed": 0,
-      "base_xp": 150.0,
-      "delivery_multiplier": 1.0,
-      "awarded_xp": 150.0,
-      "xp_formula_en": "100% of 150 XP → +150.0 XP (Merged PR)",
-      "xp_formula_fa": "۱۰۰٪ از ۱۵۰ امتیاز پایه ← +۱۵۰.۰ XP (PR مرج‌شده)"
     },
     {
       "delivery_uid": "HIST-ADMINPAN-DP-0001",
@@ -25915,12 +25942,11 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/shop-3d-api/commit/2a6444e8a09b08c77fb62e64474c9a58d9a4ebe7",
       "commit_shas": [
         "2a6444e8a09b08c77fb62e64474c9a58d9a4ebe7",
-        "5d440ad244f853e892f2724f97e3a28449463369",
-        "c159624c5de2b87e44f2ba8ff3f57a303ca678ea"
+        "5d440ad244f853e892f2724f97e3a28449463369"
       ],
-      "commit_count": 3,
+      "commit_count": 2,
       "merged_at": "2023-12-05T14:39:15Z",
-      "title": "Update password bug fixed (+2 commits on 2023-12-05)",
+      "title": "Update password bug fixed (+1 commits on 2023-12-05)",
       "tier": "L2",
       "loc_changed": 0,
       "files_changed": 0,
@@ -30189,30 +30215,6 @@
       ],
       "merged_at": "2026-11-10T19:03:06Z",
       "title": "Create Instant-Semantic-Release.yml",
-      "tier": "L1",
-      "loc_changed": 0,
-      "files_changed": 0,
-      "base_xp": 150.0,
-      "delivery_multiplier": 1.0,
-      "awarded_xp": 150.0,
-      "xp_formula_en": "100% of 150 XP → +150.0 XP (Merged PR)",
-      "xp_formula_fa": "۱۰۰٪ از ۱۵۰ امتیاز پایه ← +۱۵۰.۰ XP (PR مرج‌شده)"
-    },
-    {
-      "delivery_uid": "HIST-FAQHUBAP-PR-0043",
-      "source_status": "Historical-Verified",
-      "target_repo": "faqhub-api",
-      "science_branch": "backend-distributed",
-      "github": "hosseinqadiri",
-      "citizen_id": "HM-2000001",
-      "delivery_mode": "merged_pr",
-      "pr_number": 43,
-      "pr_url": "https://github.com/WORLD-OF-METARANG/faqhub-api/pull/43",
-      "commit_shas": [
-        "37e43d643c679da02c99c497829ff628f0c88cba"
-      ],
-      "merged_at": "2026-12-20T20:40:48Z",
-      "title": "docs(i18n): deploy 7-language README.md, Schema.org microdata & GEMINI.md (MR-README-03-WAVE3)",
       "tier": "L1",
       "loc_changed": 0,
       "files_changed": 0,
@@ -38088,30 +38090,6 @@
       "xp_formula_fa": "۱۰۰٪ از ۷۰۰ امتیاز پایه ← +۷۰۰.۰ XP (PR مرج‌شده)"
     },
     {
-      "delivery_uid": "HIST-CONTRACT-PR-0058",
-      "source_status": "Historical-Verified",
-      "target_repo": "contracts-sovereign-assets",
-      "science_branch": "blockchain-cryptography",
-      "github": "hosseinqadiri",
-      "citizen_id": "HM-2000001",
-      "delivery_mode": "merged_pr",
-      "pr_number": 58,
-      "pr_url": "https://github.com/WORLD-OF-METARANG/contracts-sovereign-assets/pull/58",
-      "commit_shas": [
-        "170faea719a4984db18e4fe4f24c4cd8c5f9e151"
-      ],
-      "merged_at": "2026-12-20T20:40:18Z",
-      "title": "docs(readme): deploy full-depth 7-language README.md, Schema.org & GEMINI.md (MR-README-03-WAVE3)",
-      "tier": "L1",
-      "loc_changed": 0,
-      "files_changed": 0,
-      "base_xp": 150.0,
-      "delivery_multiplier": 1.0,
-      "awarded_xp": 150.0,
-      "xp_formula_en": "100% of 150 XP → +150.0 XP (Merged PR)",
-      "xp_formula_fa": "۱۰۰٪ از ۱۵۰ امتیاز پایه ← +۱۵۰.۰ XP (PR مرج‌شده)"
-    },
-    {
       "delivery_uid": "HIST-CONTRACT-DP-0001",
       "source_status": "Historical-Verified",
       "target_repo": "contracts-sovereign-assets",
@@ -39547,30 +39525,6 @@
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
     },
     {
-      "delivery_uid": "HIST-AIMCPSER-PR-0018",
-      "source_status": "Historical-Verified",
-      "target_repo": "ai-mcp-server",
-      "science_branch": "ai-agents-mcp",
-      "github": "hosseinqadiri",
-      "citizen_id": "HM-2000001",
-      "delivery_mode": "merged_pr",
-      "pr_number": 18,
-      "pr_url": "https://github.com/WORLD-OF-METARANG/ai-mcp-server/pull/18",
-      "commit_shas": [
-        "039eae27842017960726ddf10631a754f0dc14fb"
-      ],
-      "merged_at": "2026-12-20T20:24:29Z",
-      "title": "fix(deploy): defer unprovisioned CODE_GRAPH binding (10143) & guard KV edge cache (MR-KV-SHIELD-01)",
-      "tier": "L2",
-      "loc_changed": 0,
-      "files_changed": 0,
-      "base_xp": 350.0,
-      "delivery_multiplier": 1.0,
-      "awarded_xp": 350.0,
-      "xp_formula_en": "100% of 350 XP → +350.0 XP (Merged PR)",
-      "xp_formula_fa": "۱۰۰٪ از ۳۵۰ امتیاز پایه ← +۳۵۰.۰ XP (PR مرج‌شده)"
-    },
-    {
       "delivery_uid": "HIST-AIMCPSER-DP-0001",
       "source_status": "Historical-Verified",
       "target_repo": "ai-mcp-server",
@@ -39919,30 +39873,6 @@
       "awarded_xp": 700.0,
       "xp_formula_en": "100% of 700 XP → +700.0 XP (Merged PR)",
       "xp_formula_fa": "۱۰۰٪ از ۷۰۰ امتیاز پایه ← +۷۰۰.۰ XP (PR مرج‌شده)"
-    },
-    {
-      "delivery_uid": "HIST-AINPCENG-PR-0117",
-      "source_status": "Historical-Verified",
-      "target_repo": "ai-npc-engine",
-      "science_branch": "ai-agents-mcp",
-      "github": "hosseinqadiri",
-      "citizen_id": "HM-2000001",
-      "delivery_mode": "merged_pr",
-      "pr_number": 117,
-      "pr_url": "https://github.com/WORLD-OF-METARANG/ai-npc-engine/pull/117",
-      "commit_shas": [
-        "53bee7ff8fa6d1cc832edeeeb4a05aacdc259ba1"
-      ],
-      "merged_at": "2026-12-20T20:39:16Z",
-      "title": "docs(i18n-readme): full-depth 8-section 7-language README, GEMINI.md & AUDIT-v2026.12.19-R3 sync (MR-README-03-WAVE3)",
-      "tier": "L4",
-      "loc_changed": 0,
-      "files_changed": 0,
-      "base_xp": 1200.0,
-      "delivery_multiplier": 1.0,
-      "awarded_xp": 1200.0,
-      "xp_formula_en": "100% of 1,200 XP → +1,200.0 XP (Merged PR)",
-      "xp_formula_fa": "۱۰۰٪ از ۱,۲۰۰ امتیاز پایه ← +۱,۲۰۰.۰ XP (PR مرج‌شده)"
     },
     {
       "delivery_uid": "HIST-AINPCENG-DP-0001",
@@ -41302,30 +41232,6 @@
       "xp_formula_fa": "۱۰۰٪ از ۳۵۰ امتیاز پایه ← +۳۵۰.۰ XP (PR مرج‌شده)"
     },
     {
-      "delivery_uid": "HIST-CIACTION-PR-0019",
-      "source_status": "Historical-Verified",
-      "target_repo": "ci-actions",
-      "science_branch": "devsecops-automation",
-      "github": "hosseinqadiri",
-      "citizen_id": "HM-2000001",
-      "delivery_mode": "merged_pr",
-      "pr_number": 19,
-      "pr_url": "https://github.com/WORLD-OF-METARANG/ci-actions/pull/19",
-      "commit_shas": [
-        "12bb871959cd448002eb52f34ec0bcc47bd5f901"
-      ],
-      "merged_at": "2026-12-20T20:30:05Z",
-      "title": "feat(ci-gates): add strict Docs-Only CI filter, ci-docs-7lang-parity, stale-PR guard & post-merge doc sync (MR-DOCS-AUTOSYNC-01)",
-      "tier": "L3",
-      "loc_changed": 0,
-      "files_changed": 0,
-      "base_xp": 700.0,
-      "delivery_multiplier": 1.0,
-      "awarded_xp": 700.0,
-      "xp_formula_en": "100% of 700 XP → +700.0 XP (Merged PR)",
-      "xp_formula_fa": "۱۰۰٪ از ۷۰۰ امتیاز پایه ← +۷۰۰.۰ XP (PR مرج‌شده)"
-    },
-    {
       "delivery_uid": "HIST-CIACTION-DP-0001",
       "source_status": "Historical-Verified",
       "target_repo": "ci-actions",
@@ -41579,56 +41485,6 @@
       "xp_formula_fa": "۱۰۰٪ از ۱۵۰ امتیاز پایه ← +۱۵۰.۰ XP (PR مرج‌شده)"
     },
     {
-      "delivery_uid": "HIST-TASKHUB-PR-0117",
-      "source_status": "Historical-Verified",
-      "target_repo": "task-hub",
-      "science_branch": "governance-task-ledger",
-      "github": "hosseinqadiri",
-      "citizen_id": "HM-2000001",
-      "delivery_mode": "merged_pr",
-      "pr_number": 117,
-      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/117",
-      "commit_shas": [
-        "8af3f00b82d07e848aa96828ff03e13a9b59b336"
-      ],
-      "merged_at": "2026-12-20T20:25:54Z",
-      "title": "perf(worker): add zero-KV routine webhook ring buffer & cron idle digest cache (MR-KV-SHIELD-01)",
-      "tier": "L3",
-      "loc_changed": 0,
-      "files_changed": 0,
-      "base_xp": 700.0,
-      "delivery_multiplier": 1.0,
-      "awarded_xp": 700.0,
-      "xp_formula_en": "100% of 700 XP → +700.0 XP (Merged PR)",
-      "xp_formula_fa": "۱۰۰٪ از ۷۰۰ امتیاز پایه ← +۷۰۰.۰ XP (PR مرج‌شده)"
-    },
-    {
-      "delivery_uid": "HIST-TASKHUB-DP-0001",
-      "source_status": "Historical-Verified",
-      "target_repo": "task-hub",
-      "science_branch": "governance-task-ledger",
-      "github": "hosseinqadiri",
-      "citizen_id": "HM-2000001",
-      "delivery_mode": "direct_push",
-      "pr_number": null,
-      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/commit/8527a4d2435af75867290e8a1dc43e974938217a",
-      "commit_shas": [
-        "8527a4d2435af75867290e8a1dc43e974938217a",
-        "22d7613d450fb778e3143cacc7659978a78455c0"
-      ],
-      "commit_count": 2,
-      "merged_at": "2026-12-18T08:07:45Z",
-      "title": "feat(governance): add Governance App automated PR approval after 4 green hard gates (+1 commits on 2026-12-18)",
-      "tier": "L3",
-      "loc_changed": 0,
-      "files_changed": 0,
-      "base_xp": 700.0,
-      "delivery_multiplier": 0.5,
-      "awarded_xp": 350.0,
-      "xp_formula_en": "50% of 700 XP → +350.0 XP (Direct Push)",
-      "xp_formula_fa": "۵۰٪ از ۷۰۰ امتیاز پایه ← +۳۵۰.۰ XP (پوش مستقیم)"
-    },
-    {
       "delivery_uid": "HIST-REPOTOPO-DP-0001",
       "source_status": "Historical-Verified",
       "target_repo": "repo-topology",
@@ -41813,30 +41669,6 @@
       "awarded_xp": 75.0,
       "xp_formula_en": "50% of 150 XP → +75.0 XP (Direct Push)",
       "xp_formula_fa": "۵۰٪ از ۱۵۰ امتیاز پایه ← +۷۵.۰ XP (پوش مستقیم)"
-    },
-    {
-      "delivery_uid": "HIST-GITHUBBA-PR-0023",
-      "source_status": "Historical-Verified",
-      "target_repo": "github-bale-router",
-      "science_branch": "notification-routing",
-      "github": "hosseinqadiri",
-      "citizen_id": "HM-2000001",
-      "delivery_mode": "merged_pr",
-      "pr_number": 23,
-      "pr_url": "https://github.com/WORLD-OF-METARANG/github-bale-router/pull/23",
-      "commit_shas": [
-        "8e96beff921099480bc63fc5c375027523bf03c9"
-      ],
-      "merged_at": "2026-12-20T20:24:33Z",
-      "title": "fix(workflow-run): add 30-minute stale-run filter to prevent stale Bale/KV churn (MR-KV-SHIELD-01)",
-      "tier": "L2",
-      "loc_changed": 0,
-      "files_changed": 0,
-      "base_xp": 350.0,
-      "delivery_multiplier": 1.0,
-      "awarded_xp": 350.0,
-      "xp_formula_en": "100% of 350 XP → +350.0 XP (Merged PR)",
-      "xp_formula_fa": "۱۰۰٪ از ۳۵۰ امتیاز پایه ← +۳۵۰.۰ XP (PR مرج‌شده)"
     },
     {
       "delivery_uid": "HIST-GITHUBBA-DP-0001",
@@ -42247,30 +42079,6 @@
       "awarded_xp": 175.0,
       "xp_formula_en": "50% of 350 XP → +175.0 XP (Direct Push)",
       "xp_formula_fa": "۵۰٪ از ۳۵۰ امتیاز پایه ← +۱۷۵.۰ XP (پوش مستقیم)"
-    },
-    {
-      "delivery_uid": "HIST-AUDITENG-PR-0011",
-      "source_status": "Historical-Verified",
-      "target_repo": "audit-engine",
-      "science_branch": "devsecops-automation",
-      "github": "hosseinqadiri",
-      "citizen_id": "HM-2000001",
-      "delivery_mode": "merged_pr",
-      "pr_number": 11,
-      "pr_url": "https://github.com/WORLD-OF-METARANG/audit-engine/pull/11",
-      "commit_shas": [
-        "fb9f107a56fa4b5c22bdb3ef4e35165507adce34"
-      ],
-      "merged_at": "2026-12-20T20:39:42Z",
-      "title": "feat(governance): upgrade audit-engine to dynamic N-repo schema & 7 metrics (MR-GOV-DYNAMIC-N-01)",
-      "tier": "L4",
-      "loc_changed": 0,
-      "files_changed": 0,
-      "base_xp": 1200.0,
-      "delivery_multiplier": 1.0,
-      "awarded_xp": 1200.0,
-      "xp_formula_en": "100% of 1,200 XP → +1,200.0 XP (Merged PR)",
-      "xp_formula_fa": "۱۰۰٪ از ۱,۲۰۰ امتیاز پایه ← +۱,۲۰۰.۰ XP (PR مرج‌شده)"
     }
   ]
 }
