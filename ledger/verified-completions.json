@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-20T21:44:51.782Z",
+  "updated_at": "2026-12-20T21:52:50.308Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -2086,6 +2086,38 @@
       "reliability_100": 98.8,
       "review_rounds": 0,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-DOCS-AUTOSYNC-01.md"
+    },
+    {
+      "task_uid": "MR-GOV-DYNAMIC-N-01",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/115",
+      "merged_at": "2026-12-20T21:52:44Z",
+      "base_score": 1800,
+      "gamma_multiplier": 1,
+      "q_exec": 1.24,
+      "final_score": 2232,
+      "reliability_100": 98.8,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-GOV-DYNAMIC-N-01.md"
+    },
+    {
+      "task_uid": "MR-ARBITRATION-GATE-AND-MEDIA-FIX-01",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/115",
+      "merged_at": "2026-12-20T21:52:44Z",
+      "base_score": 1800,
+      "gamma_multiplier": 1,
+      "q_exec": 1.25,
+      "final_score": 2250,
+      "reliability_100": 99.5,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-ARBITRATION-GATE-AND-MEDIA-FIX-01.md"
     }
   ]
 }
