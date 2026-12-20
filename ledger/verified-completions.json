@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-20T14:14:38.053Z",
+  "updated_at": "2026-12-20T19:28:58.758Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -1414,6 +1414,22 @@
       "reliability_100": 98.8,
       "review_rounds": 0,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-README-00-INTEL-MESH.md"
+    },
+    {
+      "task_uid": "MR-RESUME-PILOT-01",
+      "target_repo": "github-bale-router",
+      "science_branch": "notification-routing",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/github-bale-router/pull/21",
+      "merged_at": "2026-12-20T19:28:54Z",
+      "base_score": 1800,
+      "gamma_multiplier": 1,
+      "q_exec": 1.24,
+      "final_score": 2232,
+      "reliability_100": 98.8,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-RESUME-PILOT-01.md"
     }
   ]
 }
