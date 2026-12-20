@@ -1,0 +1,74 @@
+name: "🛡️ ثبت دفاعیه و اعتراض مستند کارنامه پاسخگویی ([APPEAL-DEFENSE]) | Specialist Defense & Penalty Appeal"
+description: "فرم رسمی ثبت دفاعیه فنی، مستندات و اعتراض به کسورات کارنامه پاسخگویی (احراز هویت قطعی: صرفاً با حساب گیت‌هاب صاحب همین کارنامه)"
+title: "[APPEAL-DEFENSE] ثبت دفاعیه و اعتراض مستند به کسورات کارنامه پاسخگویی"
+labels:
+  - "appeal:accountability-defense"
+  - "hub:tracked"
+body:
+  - type: "markdown"
+    attributes:
+      value: |
+        ### 🛡️ فرم رسمی ثبت دفاعیه، اعتراض مستند و پیوست شواهد کارنامه پاسخگویی (`GOV-PROTO-2026-001`)
+        - **قانون قطعی احراز هویت مالکیت (Strict Owner-Only Gate):** این فرم به‌صورت خودکار توسط `WORLD-OF-METARANG Governance Worker` بر اساس حساب احرازشده گیت‌هاب (`payload.sender.login` و `payload.sender.id`) بررسی می‌شود.
+        - **⛔ رد خودکار اشخاص ثالث:** در صورتی که حساب گیت‌هاب ارسال‌کننده دقیقاً با `@github_login` صاحب کارنامه و حوادث مورد اعتراض مطابقت نداشته باشد، درخواست بلافاصله رد، برچسب `appeal:unauthorized-actor` زده، بسته شده و هیچ داده‌ای در دفترکل یا رزومه ثبت نخواهد شد.
+        - **⚖️ نمایش مستقیم در کارنامه و صف داوری هوشمند:** پس از احراز هویت قطعی صاحب کارنامه، متن دفاعیه و لینک مستندات شما در `ledger/accountability-appeals.json` ثبت، مستقیماً در صفحه کارنامه شما نمایش داده شده و وارد صف داوری هوشمند حاکمیتی (`stage:arbitration-queue`) می‌گردد.
+  - type: "input"
+    id: "target_profile_login"
+    attributes:
+      label: "نام کاربری گیت‌هاب صاحب کارنامه (Target Profile GitHub Login)"
+      description: "نام کاربری دقیق گیت‌هاب صاحب همین کارنامه (باید دقیقاً با حساب گیت‌هاب واردشده شما یکسان باشد)."
+      placeholder: "hosseinqadiri"
+    validations:
+      required: true
+  - type: "input"
+    id: "citizen_id"
+    attributes:
+      label: "شناسه شهروندی در صورت ثبت (Citizen-ID — Optional if Unclaimed)"
+      description: "در صورت Claim شدن پروفایل شناسه `HM-XXXXXXX` را وارد کنید؛ برای پروفایل‌های Unclaimed مقدار `PENDING_CITIZEN_BINDING` قرار دهید یا خالی بگذارید."
+      placeholder: "HM-2000001"
+    validations:
+      required: false
+  - type: "input"
+    id: "contested_incident_ids"
+    attributes:
+      label: "شناسه حادثه یا فهرست حوادث مورد اعتراض (Contested Incident ID(s))"
+      description: "شناسه یک حادثه (مثلاً `INC-2026-001`) یا فهرست چند حادثه جداشده با ویرگول برای اعتراض دسته‌ای به کسورات همین کارنامه."
+      placeholder: "INC-2026-001, INC-2026-WN-009"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "requested_remedy"
+    attributes:
+      label: "درخواست اصلاحی / جبرانی (Requested Remedy)"
+      description: "نوع اقدام اصلاحی مورد درخواست از شورای داوران هوشمند حاکمیتی را انتخاب کنید."
+      options:
+        - "ANNUL_PENALTY"
+        - "RECLASSIFY_BASELINE_OR_TEMPLATE"
+        - "RECALCULATE_WEIGHT"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "defense_statement"
+    attributes:
+      label: "متن دفاعیه و توضیحات فنی مستند (Defense & Technical Explanation)"
+      description: "استدلال فنی، زمینه تاریخی کامیت/PR، یا دلیل عدم انطباق خطا با مسئولیت مستقیم شما را دقیق و مستند شرح دهید."
+      placeholder: "شرح کامل دفاعیه فنی و دلایل مستند اعتراض به کسورات..."
+    validations:
+      required: true
+  - type: "textarea"
+    id: "evidence_links"
+    attributes:
+      label: "لینک مستندات، کامیت‌ها، PRها و شواهد پشتیبان (Supporting Evidence Links / Commits / PRs / Docs)"
+      description: "هر لینک، شناسه کامیت (Commit SHA)، شماره PR، مستند یا آرتیفکت را در یک خط جداگانه وارد کنید."
+      placeholder: |
+        https://github.com/WORLD-OF-METARANG/task-hub/pull/115
+        https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/...
+    validations:
+      required: true
+  - type: "checkboxes"
+    id: "owner_attestation"
+    attributes:
+      label: "تعهد احراز هویت و اصالت مستندات (Profile-Owner Authentication Attestation)"
+      options:
+        - label: "تأیید می‌کنم با حساب گیت‌هاب رسمی صاحب همین کارنامه (`@target_profile_login`) این دفاعیه را ثبت می‌کنم و مستندات پیوست‌شده اصیل و قابل راستی‌آزمایی هستند."
+          required: true

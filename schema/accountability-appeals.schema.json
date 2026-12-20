@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/schema/accountability-appeals.schema.json",
+  "title": "WORLD-OF-METARANG Accountability Defense & Penalty Appeal Ledger",
+  "description": "Canonical schema for owner-authenticated specialist defense statements, evidence links, and penalty appeals governed by GOV-PROTO-2026-001.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "schema_ref",
+    "updated_at",
+    "policy",
+    "appeals"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "protocol_id": {
+      "type": "string",
+      "const": "GOV-PROTO-2026-001"
+    },
+    "schema_ref": {
+      "type": "string",
+      "const": "schema/accountability-appeals.schema.json"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authentication_mode",
+        "allowed_remedies",
+        "default_initial_status"
+      ],
+      "properties": {
+        "authentication_mode": {
+          "type": "string",
+          "const": "STRICT_GITHUB_WEBHOOK_OWNER_MATCH"
+        },
+        "allowed_remedies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "ANNUL_PENALTY",
+              "RECLASSIFY_BASELINE_OR_TEMPLATE",
+              "RECALCULATE_WEIGHT"
+            ]
+          },
+          "minItems": 3
+        },
+        "default_initial_status": {
+          "type": "string",
+          "const": "APPEAL_FILED_PENDING_AI_ARBITRATION"
+        }
+      }
+    },
+    "appeals": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/appealRecord"
+      }
+    }
+  },
+  "$defs": {
+    "appealRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "appeal_id",
+        "incident_id",
+        "incident_ids",
+        "profile_owner_login",
+        "citizen_id",
+        "submitted_by_github_id",
+        "submitted_at_utc",
+        "contested_xp",
+        "defense_statement",
+        "evidence_links",
+        "requested_remedy",
+        "status",
+        "smart_arbitration_verdict"
+      ],
+      "properties": {
+        "appeal_id": {
+          "type": "string",
+          "pattern": "^APL-[0-9]{4}-[A-Za-z0-9-]+$"
+        },
+        "incident_id": {
+          "type": ["string", "null"],
+          "minLength": 3
+        },
+        "incident_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 3
+          }
+        },
+        "profile_owner_login": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$"
+        },
+        "citizen_id": {
+          "type": "string",
+          "pattern": "^(HM-[0-9]{4,10}|PENDING_CITIZEN_BINDING)$"
+        },
+        "submitted_by_github_login": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$"
+        },
+        "submitted_by_github_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "submitted_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "issue_number": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "issue_url": {
+          "type": ["string", "null"]
+        },
+        "contested_xp": {
+          "type": "number"
+        },
+        "defense_statement": {
+          "type": "string",
+          "minLength": 10
+        },
+        "evidence_links": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 4
+          }
+        },
+        "requested_remedy": {
+          "type": "string",
+          "enum": [
+            "ANNUL_PENALTY",
+            "RECLASSIFY_BASELINE_OR_TEMPLATE",
+            "RECALCULATE_WEIGHT"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "APPEAL_FILED_PENDING_AI_ARBITRATION",
+            "UNDER_AI_ARBITRATION",
+            "UPHELD_PENALTY_ANNULLED",
+            "UPHELD_RECLASSIFIED",
+            "UPHELD_REWEIGHTED",
+            "REJECTED_PENALTY_MAINTAINED"
+          ]
+        },
+        "smart_arbitration_verdict": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "council_votes",
+            "had_e_tasar_quorum",
+            "final_ruling"
+          ],
+          "properties": {
+            "council_votes": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "had_e_tasar_quorum": {
+              "type": ["number", "boolean", "object", "null"]
+            },
+            "final_ruling": {
+              "type": ["string", "object", "null"]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "protocol_id": "GOV-PROTO-2026-001",
   "protocol_reference": "WORLD-OF-METARANG/executive-specs/governance/ACCOUNTABILITY_AND_SURGICAL_PURGE_PROTOCOL.md",
-  "updated_at": "2026-12-20T14:45:00Z",
+  "updated_at": "2026-12-20T20:53:29Z",
   "penalty_policy": {
     "severity_base_xp": {
       "CRITICAL": -800,
@@ -851,6 +851,1948 @@
       "audit_report_ref": "WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
       "resume_sync_status": "ACTIVE_PILOT_WEB_NEXTJS",
       "redaction_verified": true
+    },
+    {
+      "incident_id": "INC-2026-SHOP3D-001",
+      "finding_id": "SEC-S3A-02",
+      "task_uid": "MR-AUDIT-SHOP3D-SEC-S3A-02",
+      "repository": "WORLD-OF-METARANG/shop-3d-api",
+      "pilot_repo": "shop-3d-api",
+      "category": "auth-or-access-control",
+      "blame_classification": "PERSONAL_FEATURE_DEFECT",
+      "severity": "CRITICAL",
+      "base_xp_penalty": -800.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -800.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "app/Policies/ProductPolicy.php:39-44; app/Http/Resources/ProductResource.php:15, 67",
+      "title": "SEC-S3A-02",
+      "responsible_author": {
+        "git_author_name": "Abbas",
+        "git_author_email": "abbas.ajorlou1371@gmail.com",
+        "github_login": "@abbasajorlou1371",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "50dcf53340b800a63694a93001d6e01e6ab526be",
+          "pr_number": null,
+          "authored_at": "2023-12-04T15:59:32Z",
+          "subject": "Small bug fixes and improvements made",
+          "location": "app/Policies/ProductPolicy.php:39-44; app/Http/Resources/ProductResource.php:15, 67"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-SHOP3D-002",
+      "finding_id": "SEC-S3A-04",
+      "task_uid": "MR-AUDIT-SHOP3D-SEC-S3A-04",
+      "repository": "WORLD-OF-METARANG/shop-3d-api",
+      "pilot_repo": "shop-3d-api",
+      "category": "code-quality-or-governance",
+      "blame_classification": "PERSONAL_FEATURE_DEFECT",
+      "severity": "CRITICAL",
+      "base_xp_penalty": -800.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -800.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "app/Http/Controllers/Api/V1/UserAssetController.php:100-121",
+      "title": "SEC-S3A-04",
+      "responsible_author": {
+        "git_author_name": "abbass",
+        "git_author_email": "abbas.ajorlou1371@gmail.com",
+        "github_login": "@abbasajorlou1371",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "496d543674f65f95da901cb26f0174fae9c51a86",
+          "pr_number": null,
+          "authored_at": "2024-05-25T15:08:14Z",
+          "subject": "User assets api and chunk uploading added",
+          "location": "app/Http/Controllers/Api/V1/UserAssetController.php:100-121"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-FAQHUB-003",
+      "finding_id": "SEC-FHA-01",
+      "task_uid": "MR-AUDIT-FAQHUB-SEC-FHA-01",
+      "repository": "WORLD-OF-METARANG/faqhub-api",
+      "pilot_repo": "faqhub-api",
+      "category": "auth-or-access-control",
+      "blame_classification": "PERSONAL_FEATURE_DEFECT",
+      "severity": "CRITICAL",
+      "base_xp_penalty": -800.0,
+      "occurrence_in_category": 2,
+      "repeat_escalation_multiplier": 1.5,
+      "effective_xp_penalty": -1200.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "app/Http/Controllers/AuthController.php:33, 68-73, 105-110, 158-166; app/Models/User.php:55-72",
+      "title": "SEC-FHA-01",
+      "responsible_author": {
+        "git_author_name": "abbass",
+        "git_author_email": "abbas.ajorlou1371@gmail.com",
+        "github_login": "@abbasajorlou1371",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "4db96cf48ad15398fc28966f3f2f21bbcf0b7728",
+          "pr_number": null,
+          "authored_at": "2025-07-22T11:30:25Z",
+          "subject": "feat: Add BaseModal, BaseTextarea, and LoadingSpinner components",
+          "location": "app/Http/Controllers/AuthController.php:33, 68-73, 105-110, 158-166; app/Models/User.php:55-72"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-FAQHUB-004",
+      "finding_id": "SEC-FHA-05",
+      "task_uid": "MR-AUDIT-FAQHUB-SEC-FHA-05",
+      "repository": "WORLD-OF-METARANG/faqhub-api",
+      "pilot_repo": "faqhub-api",
+      "category": "code-quality-or-governance",
+      "blame_classification": "PERSONAL_FEATURE_DEFECT",
+      "severity": "HIGH",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "app/Http/Controllers/Api/QuestionController.php:24-26, 119-130, 172; app/Http/Controllers/Api/CategoryController.php:95-104; app/Services/ActivityService.php:33-37",
+      "title": "SEC-FHA-05",
+      "responsible_author": {
+        "git_author_name": "abbass",
+        "git_author_email": "abbas.ajorlou1371@gmail.com",
+        "github_login": "@abbasajorlou1371",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "fba2572fe561efde6b871b2f25057b0e85b17798",
+          "pr_number": null,
+          "authored_at": "2025-07-23T04:42:43Z",
+          "subject": "feat: Add Question API resource with controller, requests, and resources",
+          "location": "app/Http/Controllers/Api/QuestionController.php:24-26, 119-130, 172; app/Http/Controllers/Api/CategoryController.php:95-104; app/Services/ActivityService.php:33-37"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-FAQHUB-005",
+      "finding_id": "SEC-FHA-06",
+      "task_uid": "MR-AUDIT-FAQHUB-SEC-FHA-06",
+      "repository": "WORLD-OF-METARANG/faqhub-api",
+      "pilot_repo": "faqhub-api",
+      "category": "auth-or-access-control",
+      "blame_classification": "PERSONAL_FEATURE_DEFECT",
+      "severity": "HIGH",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 3,
+      "repeat_escalation_multiplier": 2.25,
+      "effective_xp_penalty": -900.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "app/Policies/CommentPolicy.php:77-96; app/Http/Controllers/Api/QuestionController.php:414-437; app/Http/Controllers/Api/AuthorController.php:36-42, 114-120; app/Http/Controllers/Api/DashboardController.php:47,110,189,255,291",
+      "title": "SEC-FHA-06",
+      "responsible_author": {
+        "git_author_name": "abbass",
+        "git_author_email": "abbas.ajorlou1371@gmail.com",
+        "github_login": "@abbasajorlou1371",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "7aa06a7625346d5a66a68f04356e083c999b59c7",
+          "pr_number": null,
+          "authored_at": "2025-07-24T12:59:32Z",
+          "subject": "feat: add voting functionality for questions, answers, and comments",
+          "location": "app/Policies/CommentPolicy.php:77-96; app/Http/Controllers/Api/QuestionController.php:414-437; app/Http/Controllers/Api/AuthorController.php:36-42, 114-120; app/Http/Controllers/Api/DashboardController.php:47,110,189,255,291"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-FAQHUB-006",
+      "finding_id": "SEC-FHA-04",
+      "task_uid": "MR-AUDIT-FAQHUB-SEC-FHA-04",
+      "repository": "WORLD-OF-METARANG/faqhub-api",
+      "pilot_repo": "faqhub-api",
+      "category": "auth-or-access-control",
+      "blame_classification": "PERSONAL_FEATURE_DEFECT",
+      "severity": "HIGH",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 4,
+      "repeat_escalation_multiplier": 3.5,
+      "effective_xp_penalty": -1400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "app/Http/Middleware/OptionalAuthSanctum.php:26-52; app/Http/Controllers/AuthController.php:138-140; config/sanctum.php:55",
+      "title": "SEC-FHA-04",
+      "responsible_author": {
+        "git_author_name": "abbass",
+        "git_author_email": "abbas.ajorlou1371@gmail.com",
+        "github_login": "@abbasajorlou1371",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "fb0970251a88b516dd850662cf2d1d1aeaaaf92b",
+          "pr_number": null,
+          "authored_at": "2025-07-28T04:20:04Z",
+          "subject": "feat: refactor authentication and authorization middleware, remove unused models and resources",
+          "location": "app/Http/Middleware/OptionalAuthSanctum.php:26-52; app/Http/Controllers/AuthController.php:138-140; config/sanctum.php:55"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-AINPCE-007",
+      "finding_id": "SEC-NPC-01",
+      "task_uid": "MR-AUDIT-AINPCE-SEC-NPC-01",
+      "repository": "WORLD-OF-METARANG/ai-npc-engine",
+      "pilot_repo": "ai-npc-engine",
+      "category": "injection-or-traversal",
+      "blame_classification": "PERSONAL_FEATURE_DEFECT",
+      "severity": "CRITICAL",
+      "base_xp_penalty": -800.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -800.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "LLM/views.py:134-168, LLM/rag_system.py:77, STT/views.py:105-119, VC/utils.py:23,57, VC/wavlm/WavLM.py:229",
+      "title": "SEC-NPC-01",
+      "responsible_author": {
+        "git_author_name": "Hosein",
+        "git_author_email": "hosein.nasiri@outlook.com",
+        "github_login": "@HoseinNasiriShahraki",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "1e2dff231d77337bf795d2bc6bb6277dcb2761bb",
+          "pr_number": null,
+          "authored_at": "2025-11-09T10:10:01Z",
+          "subject": "Feature: Added LLM and STT updates",
+          "location": "LLM/views.py:134-168, LLM/rag_system.py:77, STT/views.py:105-119, VC/utils.py:23,57, VC/wavlm/WavLM.py:229"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-AINPCE-008",
+      "finding_id": "SEC-NPC-04",
+      "task_uid": "MR-AUDIT-AINPCE-SEC-NPC-04",
+      "repository": "WORLD-OF-METARANG/ai-npc-engine",
+      "pilot_repo": "ai-npc-engine",
+      "category": "xss-or-html-injection",
+      "blame_classification": "PERSONAL_FEATURE_DEFECT",
+      "severity": "HIGH",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "LLM/views.py:295-408, LLM/rag_system.py:210,234,314-412, LLM/templates/rag_chat.html:959",
+      "title": "SEC-NPC-04",
+      "responsible_author": {
+        "git_author_name": "Hosein",
+        "git_author_email": "hosein.nasiri@outlook.com",
+        "github_login": "@HoseinNasiriShahraki",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "1e2dff231d77337bf795d2bc6bb6277dcb2761bb",
+          "pr_number": null,
+          "authored_at": "2025-11-09T10:10:01Z",
+          "subject": "Feature: Added LLM and STT updates",
+          "location": "LLM/views.py:295-408, LLM/rag_system.py:210,234,314-412, LLM/templates/rag_chat.html:959"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-FAQHUB-009",
+      "finding_id": "SEC-FHA-02",
+      "task_uid": "MR-AUDIT-FAQHUB-SEC-FHA-02",
+      "repository": "WORLD-OF-METARANG/faqhub-api",
+      "pilot_repo": "faqhub-api",
+      "category": "xss-or-html-injection",
+      "blame_classification": "PERSONAL_FEATURE_DEFECT",
+      "severity": "CRITICAL",
+      "base_xp_penalty": -800.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -800.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "app/Http/Controllers/Api/{QuestionController:92,196; AnswerController:83; CommentController:62}; app/Services/HtmlSanitizer.php:202-207, 226-237, 247-249, 323-336",
+      "title": "SEC-FHA-02",
+      "responsible_author": {
+        "git_author_name": "abbass",
+        "git_author_email": "abbas.ajorlou1371@gmail.com",
+        "github_login": "@abbasajorlou1371",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "a8da22ffd58c709f413aef19e2ee5b810e53eab8",
+          "pr_number": null,
+          "authored_at": "2025-11-27T11:44:17Z",
+          "subject": "feat: enhance file upload and validation processes",
+          "location": "app/Http/Controllers/Api/{QuestionController:92,196; AnswerController:83; CommentController:62}; app/Services/HtmlSanitizer.php:202-207, 226-237, 247-249, 323-336"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-CONTRA-010",
+      "finding_id": "SEC-SOV-04",
+      "task_uid": "MR-AUDIT-CONTRA-SEC-SOV-04",
+      "repository": "WORLD-OF-METARANG/contracts-sovereign-assets",
+      "pilot_repo": "contracts-sovereign-assets",
+      "category": "secret-or-credential-exposure",
+      "blame_classification": "SINGLE_WAVE_TEMPLATE_1X",
+      "severity": "MEDIUM",
+      "base_xp_penalty": -150.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -150.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "README.md:1-30; The Aryana Island/lib/ & The Middle Tower/lib/; The Earth NFT/; .github/workflows/metarang-core.yml:34",
+      "title": "Misplaced `README.md`, 1,802 vendored dependency files (10 Dependabot alerts), 7/8 untested contracts, CRLF & CI queue drift",
+      "responsible_author": {
+        "git_author_name": "Parsa.Rad",
+        "git_author_email": "87539056+parsaabolhasani@users.noreply.github.com",
+        "github_login": "@ParsaAbolhasani",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "f2ce89d4577480057562ebbcab7067cbcafb790f",
+          "pr_number": null,
+          "authored_at": "2026-05-30T14:41:59Z",
+          "subject": "Create README.md",
+          "location": "README.md:1-30; The Aryana Island/lib/ & The Middle Tower/lib/; The Earth NFT/; .github/workflows/metarang-core.yml:34"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-COREMI-011",
+      "finding_id": "SEC-CORE-06",
+      "task_uid": "MR-AUDIT-COREMI-SEC-CORE-06",
+      "repository": "WORLD-OF-METARANG/core-microservices",
+      "pilot_repo": "core-microservices",
+      "category": "auth-or-access-control",
+      "blame_classification": "PERSONAL_FEATURE_DEFECT",
+      "severity": "HIGH",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 5,
+      "repeat_escalation_multiplier": 3.5,
+      "effective_xp_penalty": -1400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "shared/pkg/grpc/tls.go:15-32,45-75; services/financial-service/internal/service/order_payment.go:159-182; services/financial-service/internal/sadad/client.go:358-364; services/auth-service/internal/service/auth_service.go:392-395; services/websocket-gateway/internal/hub/hub.go:173-176",
+      "title": "SEC-CORE-06",
+      "responsible_author": {
+        "git_author_name": "abbasajorlou1371",
+        "git_author_email": "36292234+abbasajorlou1371@users.noreply.github.com",
+        "github_login": "@abbasajorlou1371",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": 62,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "7b8c49f3a19b5c8a01490f6d6f55f24058079eff",
+          "pr_number": 62,
+          "authored_at": "2026-07-19T11:46:05+03:30",
+          "subject": "Merge pull request #62 from iranpsc/cursor/verify-kubeconfig-7af5",
+          "location": "shared/pkg/grpc/tls.go:15-32,45-75; services/financial-service/internal/service/order_payment.go:159-182; services/financial-service/internal/sadad/client.go:358-364; services/auth-service/internal/service/auth_service.go:392-395; services/websocket-gateway/internal/hub/hub.go:173-176"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-FAQHUB-012",
+      "finding_id": "SEC-FHA-07",
+      "task_uid": "MR-AUDIT-FAQHUB-SEC-FHA-07",
+      "repository": "WORLD-OF-METARANG/faqhub-api",
+      "pilot_repo": "faqhub-api",
+      "category": "secret-or-credential-exposure",
+      "blame_classification": "SINGLE_WAVE_TEMPLATE_1X",
+      "severity": "MEDIUM",
+      "base_xp_penalty": -150.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -150.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "docker-compose.yml:33,47-48,81,112-144; config/reverb.php:85; routes/web.php:8-10; bootstrap/app.php:20; .github/workflows/metarang-core.yml:37; composer.json:3-7,20",
+      "title": "SEC-FHA-07",
+      "responsible_author": {
+        "git_author_name": "abbass",
+        "git_author_email": "abbas.ajorlou1371@gmail.com",
+        "github_login": "@abbasajorlou1371",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "1d35b7835eb7314f7da9bfc7a63606f1d10c289f",
+          "pr_number": null,
+          "authored_at": "2026-08-28T11:17:04Z",
+          "subject": "feat: enhance Docker configuration for static file handling",
+          "location": "docker-compose.yml:33,47-48,81,112-144; config/reverb.php:85; routes/web.php:8-10; bootstrap/app.php:20; .github/workflows/metarang-core.yml:37; composer.json:3-7,20"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-DAOGOV-013",
+      "finding_id": "SEC-DAO-04",
+      "task_uid": "MR-AUDIT-DAOGOV-SEC-DAO-04",
+      "repository": "WORLD-OF-METARANG/dao-governance",
+      "pilot_repo": "dao-governance",
+      "category": "xss-or-html-injection",
+      "blame_classification": "SINGLE_WAVE_TEMPLATE_1X",
+      "severity": "MEDIUM",
+      "base_xp_penalty": -150.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -150.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "package.json; wrangler.toml:4,21-22; docs/DELEGATION_CHARTER.md:51-86; .github/workflows/metarang-core.yml:34",
+      "title": "Zero automated tests, missing `tsconfig.json`/`package-lock.json`, public `workers_dev = true`, broken charter links & CI queue drift",
+      "responsible_author": {
+        "git_author_name": "Hossein Ghadiri",
+        "git_author_email": "112239016+hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "0e72210b6262e176800e19c1814f538d0ad9c18b",
+          "pr_number": null,
+          "authored_at": "2026-10-18T12:10:07Z",
+          "subject": "Add initial configuration for metarang public decision DAO",
+          "location": "package.json; wrangler.toml:4,21-22; docs/DELEGATION_CHARTER.md:51-86; .github/workflows/metarang-core.yml:34"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-DAOGOV-014",
+      "finding_id": "SEC-DAO-01",
+      "task_uid": "MR-AUDIT-DAOGOV-SEC-DAO-01",
+      "repository": "WORLD-OF-METARANG/dao-governance",
+      "pilot_repo": "dao-governance",
+      "category": "auth-or-access-control",
+      "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
+      "severity": "CRITICAL",
+      "base_xp_penalty": -800.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -800.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "workers/index.ts:15,243-292,362-418,632-703",
+      "title": "Complete authentication & tier bypass (`METARANG_SSO_SECRET` unused; self-asserted caller identity & Tier-13 forging)",
+      "responsible_author": {
+        "git_author_name": "Hossein Ghadiri",
+        "git_author_email": "112239016+hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "4ccf2fb354a5ac21a34c478204e7eeefffe8cb8b",
+          "pr_number": null,
+          "authored_at": "2026-10-18T12:11:45Z",
+          "subject": "Add core functionality for MetaRang DAO",
+          "location": "workers/index.ts:15,243-292,362-418,632-703"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-MAPAPI-015",
+      "finding_id": "SEC-MA-01",
+      "task_uid": "MR-AUDIT-MAPAPI-SEC-MA-01",
+      "repository": "WORLD-OF-METARANG/map-api",
+      "pilot_repo": "map-api",
+      "category": "dos-or-resource-exhaustion",
+      "blame_classification": "PERSONAL_FEATURE_DEFECT",
+      "severity": "CRITICAL",
+      "base_xp_penalty": -800.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -800.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "index.js:67-78, 84-122, 154-195; .github/readme.md:1-130",
+      "title": "Hard runtime dependency on external CartoCDN (zero offline sovereignty) & complete spec-to-code divergence vs `.github/readme.md`",
+      "responsible_author": {
+        "git_author_name": "parsa",
+        "git_author_email": "154906383+parsabr80@users.noreply.github.com",
+        "github_login": "@parsabr80",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": 9,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "00cdb480bdc07f402597723bc81fb2d8b3f49b6e",
+          "pr_number": 9,
+          "authored_at": "2026-10-28T05:38:51Z",
+          "subject": "refactor: optimize backend and strengthen security (#9)",
+          "location": "index.js:67-78, 84-122, 154-195; .github/readme.md:1-130"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-MAPAPI-016",
+      "finding_id": "SEC-MA-02",
+      "task_uid": "MR-AUDIT-MAPAPI-SEC-MA-02",
+      "repository": "WORLD-OF-METARANG/map-api",
+      "pilot_repo": "map-api",
+      "category": "injection-or-traversal",
+      "blame_classification": "PERSONAL_FEATURE_DEFECT",
+      "severity": "HIGH",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "index.js:70-122, 171-195",
+      "title": "Unbounded tile coordinates (`z/x/y`), missing rate limiting, missing `timeout`/`maxRedirects` in `downloadTile()`, and MySQL disk-exhaustion DoS",
+      "responsible_author": {
+        "git_author_name": "parsa",
+        "git_author_email": "154906383+parsabr80@users.noreply.github.com",
+        "github_login": "@parsabr80",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": 9,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "00cdb480bdc07f402597723bc81fb2d8b3f49b6e",
+          "pr_number": 9,
+          "authored_at": "2026-10-28T05:38:51Z",
+          "subject": "refactor: optimize backend and strengthen security (#9)",
+          "location": "index.js:70-122, 171-195"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-MAPWEB-017",
+      "finding_id": "SEC-MW-02",
+      "task_uid": "MR-AUDIT-MAPWEB-SEC-MW-02",
+      "repository": "WORLD-OF-METARANG/map-web",
+      "pilot_repo": "map-web",
+      "category": "dos-or-resource-exhaustion",
+      "blame_classification": "PERSONAL_FEATURE_DEFECT",
+      "severity": "HIGH",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "src/main.js:91,117-159,184,226; public/tile.json:8,11",
+      "title": "Unrendered clickable marker layer (`fbx-model-location-points`), malformed HTML attribution, `maxzoom: 14` cap, and Mercator-only projection",
+      "responsible_author": {
+        "git_author_name": "parsa",
+        "git_author_email": "154906383+parsabr80@users.noreply.github.com",
+        "github_login": "@parsabr80",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": 7,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "0ef13ed43242a6b04bfec3e5977e88fe5528c66b",
+          "pr_number": 7,
+          "authored_at": "2026-10-28T09:12:30Z",
+          "subject": "refactor: modernize national map frontend (#7)",
+          "location": "src/main.js:91,117-159,184,226; public/tile.json:8,11"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-APPREA-018",
+      "finding_id": "SEC-AR-01",
+      "task_uid": "MR-AUDIT-APPREA-SEC-AR-01",
+      "repository": "WORLD-OF-METARANG/app-reactjs",
+      "pilot_repo": "app-reactjs",
+      "category": "xss-or-html-injection",
+      "blame_classification": "PERSONAL_FEATURE_DEFECT",
+      "severity": "CRITICAL",
+      "base_xp_penalty": -800.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -800.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "src/middleware/AuthMiddleware.jsx:9-25; src/hooks/useAuth.js:119; src/hooks/useRequest.js:62-66",
+      "title": "SEC-AR-01",
+      "responsible_author": {
+        "git_author_name": "parsa",
+        "git_author_email": "154906383+parsabr80@users.noreply.github.com",
+        "github_login": "@parsabr80",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": 180,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "e1d8d9c4424483b861365e40d645cd213ed9263e",
+          "pr_number": 180,
+          "authored_at": "2026-11-14T12:22:08Z",
+          "subject": "refactor!: improve component reusability, simplify codebase, and optimize security and dependencies (#180)",
+          "location": "src/middleware/AuthMiddleware.jsx:9-25; src/hooks/useAuth.js:119; src/hooks/useRequest.js:62-66"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-APPREA-019",
+      "finding_id": "SEC-AR-02",
+      "task_uid": "MR-AUDIT-APPREA-SEC-AR-02",
+      "repository": "WORLD-OF-METARANG/app-reactjs",
+      "pilot_repo": "app-reactjs",
+      "category": "code-quality-or-governance",
+      "blame_classification": "PERSONAL_FEATURE_DEFECT",
+      "severity": "HIGH",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "src/hooks/useRequest.js:10-13 & src/hooks/useWalletLink.js:14-15",
+      "title": "SEC-AR-02",
+      "responsible_author": {
+        "git_author_name": "parsa",
+        "git_author_email": "154906383+parsabr80@users.noreply.github.com",
+        "github_login": "@parsabr80",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": 180,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "e1d8d9c4424483b861365e40d645cd213ed9263e",
+          "pr_number": 180,
+          "authored_at": "2026-11-14T12:22:08Z",
+          "subject": "refactor!: improve component reusability, simplify codebase, and optimize security and dependencies (#180)",
+          "location": "src/hooks/useRequest.js:10-13 & src/hooks/useWalletLink.js:14-15"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-UIUX-020",
+      "finding_id": "SEC-UI-04",
+      "task_uid": "MR-AUDIT-UIUX-SEC-UI-04",
+      "repository": "WORLD-OF-METARANG/ui-ux",
+      "pilot_repo": "ui-ux",
+      "category": "ci-workflow-governance-defect",
+      "blame_classification": "SINGLE_WAVE_TEMPLATE_1X",
+      "severity": "HIGH",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": ".github/workflows/metarang-core.yml:16-20,37, .github/CODEOWNERS:11, README.md, CONTRIBUTING.md",
+      "title": "SEC-UI-04",
+      "responsible_author": {
+        "git_author_name": "Hossein Ghadiri",
+        "git_author_email": "112239016+hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "0947223eefd83f65a181f41ec83dd3e5dd7d28a6",
+          "pr_number": null,
+          "authored_at": "2026-11-16T06:18:51Z",
+          "subject": "Revise README.md for MetaRang design system details",
+          "location": ".github/workflows/metarang-core.yml:16-20,37, .github/CODEOWNERS:11, README.md, CONTRIBUTING.md"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-ASSETS-021",
+      "finding_id": "SEC-A3D-04",
+      "task_uid": "MR-AUDIT-ASSETS-SEC-A3D-04",
+      "repository": "WORLD-OF-METARANG/assets-3d-models",
+      "pilot_repo": "assets-3d-models",
+      "category": "xss-or-html-injection",
+      "blame_classification": "SINGLE_WAVE_TEMPLATE_1X",
+      "severity": "MEDIUM",
+      "base_xp_penalty": -150.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -150.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "requirements.txt:1; .github/workflows/metarang-core.yml:16-36; scripts/generate_catalog.py",
+      "title": "Zero automated pytest tests, unpinned `pillow>=10.0.0`, and CI `ai-spec-gate` missing `security-gate`",
+      "responsible_author": {
+        "git_author_name": "abbas ajorloo",
+        "git_author_email": "abbas.ajorlou1371@gmail.com",
+        "github_login": "@abbasajorlou1371",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "0373aac330e8a7b9ab1b6530caa9d1ce27e70381",
+          "pr_number": null,
+          "authored_at": "2026-11-21T06:02:23Z",
+          "subject": "feat(catalog): add live main catalog generator and issue auto-linker bot (Phase 3)",
+          "location": "requirements.txt:1; .github/workflows/metarang-core.yml:16-36; scripts/generate_catalog.py"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-ASSETS-022",
+      "finding_id": "SEC-A3D-02",
+      "task_uid": "MR-AUDIT-ASSETS-SEC-A3D-02",
+      "repository": "WORLD-OF-METARANG/assets-3d-models",
+      "pilot_repo": "assets-3d-models",
+      "category": "xss-or-html-injection",
+      "blame_classification": "PERSONAL_FEATURE_DEFECT",
+      "severity": "HIGH",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 2,
+      "repeat_escalation_multiplier": 1.5,
+      "effective_xp_penalty": -600.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "scripts/analyze_3d_model.py:340-356",
+      "title": "KTX2 / Basis Universal texture validation blindness",
+      "responsible_author": {
+        "git_author_name": "abbas ajorloo",
+        "git_author_email": "abbas.ajorlou1371@gmail.com",
+        "github_login": "@abbasajorlou1371",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "e3d16635f9042526898f19290a1b8aeff78882ec",
+          "pr_number": null,
+          "authored_at": "2026-11-21T06:06:43Z",
+          "subject": "feat(ci): add V5.0 plugin-based 3D analyzer, RPM/Unity6 validators and dual-track tester (Phase 4)",
+          "location": "scripts/analyze_3d_model.py:340-356"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-ASSETS-023",
+      "finding_id": "SEC-A3D-03",
+      "task_uid": "MR-AUDIT-ASSETS-SEC-A3D-03",
+      "repository": "WORLD-OF-METARANG/assets-3d-models",
+      "pilot_repo": "assets-3d-models",
+      "category": "xss-or-html-injection",
+      "blame_classification": "PERSONAL_FEATURE_DEFECT",
+      "severity": "HIGH",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "scripts/deploy_webhook.py:37,65,68; scripts/apply-branch-protection.sh:4-5",
+      "title": "Unvalidated webhook URL scheme (`urllib.request.urlopen`) & legacy `iranpsc/Model3d-Metaverse-Rang` references",
+      "responsible_author": {
+        "git_author_name": "Hossein Ghadiri",
+        "git_author_email": "112239016+hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": 9,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "904365eef536db1be1ef56c0e933383a9d6debb2",
+          "pr_number": 9,
+          "authored_at": "2026-11-21T07:20:12Z",
+          "subject": "Feat:/phase6 auto deploy (#9)",
+          "location": "scripts/deploy_webhook.py:37,65,68; scripts/apply-branch-protection.sh:4-5"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-CONTRA-024",
+      "finding_id": "SEC-CLV-03",
+      "task_uid": "MR-AUDIT-CONTRA-SEC-CLV-03",
+      "repository": "WORLD-OF-METARANG/contracts-citizen-levels",
+      "pilot_repo": "contracts-citizen-levels",
+      "category": "secret-or-credential-exposure",
+      "blame_classification": "PERSONAL_FEATURE_DEFECT",
+      "severity": "HIGH",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "tokens/PSDToken.sol:18 vs token-psd/PSD.sol:15; blockchain-abi/dist/index.json; shared-sdk/src/contracts/abis.ts",
+      "title": "10,000x `PSDToken` supply cap conflict vs `token-psd` & missing ABIs for `HadETasarEngine` + 7 contracts",
+      "responsible_author": {
+        "git_author_name": "Parsa.Rad",
+        "git_author_email": "87539056+parsaabolhasani@users.noreply.github.com",
+        "github_login": "@ParsaAbolhasani",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": 16,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "f36f2aea88f5d7cc22a2eee4fd44cb10fb75b177",
+          "pr_number": 16,
+          "authored_at": "2026-11-28T07:07:58Z",
+          "subject": "Create PSDToken.sol (#16)",
+          "location": "tokens/PSDToken.sol:18 vs token-psd/PSD.sol:15; blockchain-abi/dist/index.json; shared-sdk/src/contracts/abis.ts"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-DEFIUN-025",
+      "finding_id": "SEC-DEFI-02",
+      "task_uid": "MR-AUDIT-DEFIUN-SEC-DEFI-02",
+      "repository": "WORLD-OF-METARANG/defi-uniswap-liquidity",
+      "pilot_repo": "defi-uniswap-liquidity",
+      "category": "xss-or-html-injection",
+      "blame_classification": "PERSONAL_FEATURE_DEFECT",
+      "severity": "HIGH",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "scripts/uniswap-config.js:49-50; scripts/deploy-uniswap-pool.js:94-104,170-182,211-215",
+      "title": "Unbounded `SLIPPAGE_BPS`/`TX_DEADLINE_SECONDS` sharp-edges, shallow Safe bytecode check & pre-init front-run TOCTOU window",
+      "responsible_author": {
+        "git_author_name": "Parsa.Rad",
+        "git_author_email": "87539056+parsaabolhasani@users.noreply.github.com",
+        "github_login": "@ParsaAbolhasani",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "7838f96592e4aaa39e4d561127f788764940d35a",
+          "pr_number": null,
+          "authored_at": "2026-11-29T14:33:30Z",
+          "subject": "Create uniswap-config.js",
+          "location": "scripts/uniswap-config.js:49-50; scripts/deploy-uniswap-pool.js:94-104,170-182,211-215"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-DEFIUN-026",
+      "finding_id": "SEC-DEFI-04",
+      "task_uid": "MR-AUDIT-DEFIUN-SEC-DEFI-04",
+      "repository": "WORLD-OF-METARANG/defi-uniswap-liquidity",
+      "pilot_repo": "defi-uniswap-liquidity",
+      "category": "xss-or-html-injection",
+      "blame_classification": "SINGLE_WAVE_TEMPLATE_1X",
+      "severity": "MEDIUM",
+      "base_xp_penalty": -150.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -150.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "scripts/deploy-uniswap-pool.js:123-128,166-167,198-205; .github/workflows/metarang-core.yml:34",
+      "title": "Inline hardcoded Uniswap V3 ABIs due to V2 drift in `blockchain-abi` & CI `ai-spec-gate` queue drift",
+      "responsible_author": {
+        "git_author_name": "Parsa.Rad",
+        "git_author_email": "87539056+parsaabolhasani@users.noreply.github.com",
+        "github_login": "@ParsaAbolhasani",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "a26dfc78bd7e2b1626c4578fa831f0969f95cfd3",
+          "pr_number": null,
+          "authored_at": "2026-11-29T14:34:20Z",
+          "subject": "Create deploy-uniswap-pool.js",
+          "location": "scripts/deploy-uniswap-pool.js:123-128,166-167,198-205; .github/workflows/metarang-core.yml:34"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-AIMCPS-027",
+      "finding_id": "SEC-MCP-01",
+      "task_uid": "MR-AUDIT-AIMCPS-SEC-MCP-01",
+      "repository": "WORLD-OF-METARANG/ai-mcp-server",
+      "pilot_repo": "ai-mcp-server",
+      "category": "auth-or-access-control",
+      "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
+      "severity": "CRITICAL",
+      "base_xp_penalty": -800.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -800.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "src/middleware/auth.ts:19-51",
+      "title": "SEC-MCP-01",
+      "responsible_author": {
+        "git_author_name": "hosseinqadiri",
+        "git_author_email": "hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "d38379f4d74062070ec7011ef5fb2c4637b8b0f2",
+          "pr_number": null,
+          "authored_at": "2026-11-30T12:16:48Z",
+          "subject": "chore: bootstrap Metaverse-Rang-MCP repository, workflows, and issue templates",
+          "location": "src/middleware/auth.ts:19-51"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-GITHUB-028",
+      "finding_id": "SEC-GH-01",
+      "task_uid": "MR-AUDIT-GITHUB-SEC-GH-01",
+      "repository": "WORLD-OF-METARANG/.github",
+      "pilot_repo": ".github",
+      "category": "secret-or-credential-exposure",
+      "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
+      "severity": "CRITICAL",
+      "base_xp_penalty": -800.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -800.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "templates/metarang-core.yml:20-45",
+      "title": "SEC-GH-01",
+      "responsible_author": {
+        "git_author_name": "hosseinqadiri",
+        "git_author_email": "hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "4e9e5993df6c2e2c14352fc89c8df6def5d1526d",
+          "pr_number": null,
+          "authored_at": "2026-12-07T08:48:52Z",
+          "subject": "feat(org): bootstrap WORLD-OF-METARANG governance, nested teams & zero-touch CI/CD core",
+          "location": "templates/metarang-core.yml:20-45"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-TASKHU-029",
+      "finding_id": "SEC-TH-01",
+      "task_uid": "MR-AUDIT-TASKHU-SEC-TH-01",
+      "repository": "WORLD-OF-METARANG/task-hub",
+      "pilot_repo": "task-hub",
+      "category": "auth-or-access-control",
+      "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
+      "severity": "CRITICAL",
+      "base_xp_penalty": -800.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -800.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "worker/src/index.js:205-206",
+      "title": "SEC-TH-01",
+      "responsible_author": {
+        "git_author_name": "hosseinqadiri",
+        "git_author_email": "hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "30aad23e7687240ab93371b07d60cc9d094877e3",
+          "pr_number": null,
+          "authored_at": "2026-12-07T09:16:29Z",
+          "subject": "feat(hub): bootstrap WORLD-OF-METARANG/task-hub v2.1.0",
+          "location": "worker/src/index.js:205-206"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-CIACTI-030",
+      "finding_id": "SEC-CI-01",
+      "task_uid": "MR-AUDIT-CIACTI-SEC-CI-01",
+      "repository": "WORLD-OF-METARANG/ci-actions",
+      "pilot_repo": "ci-actions",
+      "category": "secret-or-credential-exposure",
+      "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
+      "severity": "HIGH",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "actions/scan-secrets/action.yml:13-17",
+      "title": "SEC-CI-01",
+      "responsible_author": {
+        "git_author_name": "hosseinqadiri",
+        "git_author_email": "hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "20de944266f8ceaeccd6f0922907eba3de44de0b",
+          "pr_number": null,
+          "authored_at": "2026-12-08T15:22:39Z",
+          "subject": "feat(security): migrate security-gate into ci-actions v2.2.0 & pin all 3rd-party SHAs",
+          "location": "actions/scan-secrets/action.yml:13-17"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-GITHUB-031",
+      "finding_id": "SEC-BR-01",
+      "task_uid": "MR-AUDIT-GITHUB-SEC-BR-01",
+      "repository": "WORLD-OF-METARANG/github-bale-router",
+      "pilot_repo": "github-bale-router",
+      "category": "auth-or-access-control",
+      "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
+      "severity": "CRITICAL",
+      "base_xp_penalty": -800.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -800.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "worker.js:193-195,1472-1519",
+      "title": "SEC-BR-01",
+      "responsible_author": {
+        "git_author_name": "hosseinqadiri",
+        "git_author_email": "hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "7e8b9caad5a247ee294373a7b90d062f65567dab",
+          "pr_number": null,
+          "authored_at": "2026-12-09T14:40:52Z",
+          "subject": "feat(router): initialize unified github-bale-router v2.1.0 with org CI",
+          "location": "worker.js:193-195,1472-1519"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-REPOTO-032",
+      "finding_id": "SEC-RT-04",
+      "task_uid": "MR-AUDIT-REPOTO-SEC-RT-04",
+      "repository": "WORLD-OF-METARANG/repo-topology",
+      "pilot_repo": "repo-topology",
+      "category": "xss-or-html-injection",
+      "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
+      "severity": "HIGH",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "scripts/init_repo_list.py:32,52; scripts/scan_repo_batch.py:90; scripts/analyze_snapshots.py:147,183",
+      "title": "SEC-RT-04",
+      "responsible_author": {
+        "git_author_name": "hosseinqadiri",
+        "git_author_email": "hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "9a349df6d1e21df36c7af3403ba19a12ee7acb90",
+          "pr_number": null,
+          "authored_at": "2026-12-13T05:58:30Z",
+          "subject": "feat(topology): initialize repo-topology specification, schemas, and incremental discovery state",
+          "location": "scripts/init_repo_list.py:32,52; scripts/scan_repo_batch.py:90; scripts/analyze_snapshots.py:147,183"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-REPOTO-033",
+      "finding_id": "SEC-RT-05",
+      "task_uid": "MR-AUDIT-REPOTO-SEC-RT-05",
+      "repository": "WORLD-OF-METARANG/repo-topology",
+      "pilot_repo": "repo-topology",
+      "category": "xss-or-html-injection",
+      "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
+      "severity": "MEDIUM",
+      "base_xp_penalty": -150.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -150.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "scripts/scan_repo_batch.py:72, scripts/distribute_dna_wave.py:10,30 & metarang.dna.json",
+      "title": "SEC-RT-05",
+      "responsible_author": {
+        "git_author_name": "hosseinqadiri",
+        "git_author_email": "hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "5eec0eeb6a8cbf0755cb105ea3e76c3e64d71246",
+          "pr_number": null,
+          "authored_at": "2026-12-13T06:03:33Z",
+          "subject": "chore(topology): snapshot first 5 repos (.github to app-reactjs)",
+          "location": "scripts/scan_repo_batch.py:72, scripts/distribute_dna_wave.py:10,30 & metarang.dna.json"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-REPOTO-034",
+      "finding_id": "SEC-RT-02",
+      "task_uid": "MR-AUDIT-REPOTO-SEC-RT-02",
+      "repository": "WORLD-OF-METARANG/repo-topology",
+      "pilot_repo": "repo-topology",
+      "category": "xss-or-html-injection",
+      "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
+      "severity": "HIGH",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "scripts/analyze_snapshots.py:9-17, 93, 117",
+      "title": "SEC-RT-02",
+      "responsible_author": {
+        "git_author_name": "hosseinqadiri",
+        "git_author_email": "hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "49b190ec098446747bd896f360559e82ca6da1b2",
+          "pr_number": null,
+          "authored_at": "2026-12-13T06:05:05Z",
+          "subject": "feat(topology): analyze first 5 repos and upsert initial graph edges",
+          "location": "scripts/analyze_snapshots.py:9-17, 93, 117"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-SHARED-035",
+      "finding_id": "SEC-SC-02",
+      "task_uid": "MR-AUDIT-SHARED-SEC-SC-02",
+      "repository": "WORLD-OF-METARANG/shared-contracts",
+      "pilot_repo": "shared-contracts",
+      "category": "xss-or-html-injection",
+      "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
+      "severity": "HIGH",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "abis/index.json, scripts/validate_contracts.py:72, shared-sdk/src/contracts/abis.ts & blockchain-abi/scripts/build-abi-registry.mjs:46",
+      "title": "SEC-SC-02",
+      "responsible_author": {
+        "git_author_name": "Hossein Ghadiri",
+        "git_author_email": "112239016+hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": 1,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "983520d5a349760952ea5f07b16f05d1dcb206f7",
+          "pr_number": 1,
+          "authored_at": "2026-12-14T13:58:07Z",
+          "subject": "feat(contracts): unify Protobufs, OpenAPI registry, normalized ABIs and breaking-change CI gate (#1)",
+          "location": "abis/index.json, scripts/validate_contracts.py:72, shared-sdk/src/contracts/abis.ts & blockchain-abi/scripts/build-abi-registry.mjs:46"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-SHARED-036",
+      "finding_id": "SEC-SDK-03",
+      "task_uid": "MR-AUDIT-SHARED-SEC-SDK-03",
+      "repository": "WORLD-OF-METARANG/shared-sdk",
+      "pilot_repo": "shared-sdk",
+      "category": "auth-or-access-control",
+      "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
+      "severity": "HIGH",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "src/sso/timeTunnelClient.ts:110-112",
+      "title": "SEC-SDK-03",
+      "responsible_author": {
+        "git_author_name": "Hossein Ghadiri",
+        "git_author_email": "112239016+hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": 1,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "7fd47b2e58cd333dfaac7f2d68bcd307e72e1713",
+          "pr_number": 1,
+          "authored_at": "2026-12-14T14:15:11Z",
+          "subject": "feat(sdk): implement typed shared-contracts bindings, viem+wagmi v2 browser Web3 core and Time-Tunnel OAuth 2.1 PKCE client (#1)",
+          "location": "src/sso/timeTunnelClient.ts:110-112"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-CODEGR-037",
+      "finding_id": "SEC-CG-01",
+      "task_uid": "MR-AUDIT-CODEGR-SEC-CG-01",
+      "repository": "WORLD-OF-METARANG/code-graph",
+      "pilot_repo": "code-graph",
+      "category": "auth-or-access-control",
+      "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
+      "severity": "CRITICAL",
+      "base_xp_penalty": -800.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -800.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "gateway/src/middleware/rateLimiter.ts:9-24",
+      "title": "SEC-CG-01",
+      "responsible_author": {
+        "git_author_name": "Hossein Ghadiri",
+        "git_author_email": "112239016+hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": 1,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "2d6c180dc2c092ae394138daa02c007f73db40a3",
+          "pr_number": 1,
+          "authored_at": "2026-12-14T14:31:03Z",
+          "subject": "feat(graph): deploy Go AST concurrent indexer, Cloudflare D1 FTS5 CodeGraphRPC and in-memory PR blast-radius gate (#1)",
+          "location": "gateway/src/middleware/rateLimiter.ts:9-24"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-AIMCPS-038",
+      "finding_id": "SEC-MCP-03",
+      "task_uid": "MR-AUDIT-AIMCPS-SEC-MCP-03",
+      "repository": "WORLD-OF-METARANG/ai-mcp-server",
+      "pilot_repo": "ai-mcp-server",
+      "category": "contract-or-schema-drift",
+      "blame_classification": "PERSONAL_FEATURE_DEFECT",
+      "severity": "CRITICAL",
+      "base_xp_penalty": -800.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -800.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "wrangler.toml:22, src/tools/index.ts:336-388,545-556",
+      "title": "SEC-MCP-03",
+      "responsible_author": {
+        "git_author_name": "Hossein Ghadiri",
+        "git_author_email": "112239016+hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": 9,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "47e7ffd55f027fdccea80f7bfbcee8e10c846529",
+          "pr_number": 9,
+          "authored_at": "2026-12-14T14:43:52Z",
+          "subject": "feat(mcp): migrate ai-mcp-server to Cloudflare Workers with dual /mcp (100M+ edge-cached) and /mcp/dev (CodeGraphRPC) endpoints (#9)",
+          "location": "wrangler.toml:22, src/tools/index.ts:336-388,545-556"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-SECURI-039",
+      "finding_id": "SEC-H3-01",
+      "task_uid": "MR-AUDIT-SECURI-SEC-H3-01",
+      "repository": "WORLD-OF-METARANG/security-http3-api",
+      "pilot_repo": "security-http3-api",
+      "category": "xss-or-html-injection",
+      "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
+      "severity": "HIGH",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "scripts/validate_http3_security.py:7-34",
+      "title": "SEC-H3-01",
+      "responsible_author": {
+        "git_author_name": "Hossein Ghadiri",
+        "git_author_email": "112239016+hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": 2,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "5af756f02f0085c13b3f1ee7d9d7d56423bd8140",
+          "pr_number": 2,
+          "authored_at": "2026-12-15T08:47:19Z",
+          "subject": "feat(security): deploy HTTP/3 + dual-hop mTLS Zero-Override auditor & CI suite [MR-INFRA-03-CI] (#2)",
+          "location": "scripts/validate_http3_security.py:7-34"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-BLOCKC-040",
+      "finding_id": "SEC-ABI-02",
+      "task_uid": "MR-AUDIT-BLOCKC-SEC-ABI-02",
+      "repository": "WORLD-OF-METARANG/blockchain-abi",
+      "pilot_repo": "blockchain-abi",
+      "category": "xss-or-html-injection",
+      "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
+      "severity": "HIGH",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "scripts/build-abi-registry.mjs:46-47,76-78; dist/index.json:6 vs shared-contracts/abis/index.json:6",
+      "title": "Compact vs spaced JSON SHA-256 canonicalization drift (`19082e23...` vs `cf221a91...`) across 11/11 contracts",
+      "responsible_author": {
+        "git_author_name": "Hossein Ghadiri",
+        "git_author_email": "112239016+hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": 13,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "b0b6cb5dbc642be5fe6e8b746068f88ffb883533",
+          "pr_number": 13,
+          "authored_at": "2026-12-18T07:47:01Z",
+          "subject": "feat(abi): add canonical 11-contract SHA-256 ABI build pipeline & test suite (MR-INFRA-07-CONTRACTS) (#13)",
+          "location": "scripts/build-abi-registry.mjs:46-47,76-78; dist/index.json:6 vs shared-contracts/abis/index.json:6"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-I18NEN-041",
+      "finding_id": "SEC-I18N-01",
+      "task_uid": "MR-AUDIT-I18NEN-SEC-I18N-01",
+      "repository": "WORLD-OF-METARANG/i18n-engine",
+      "pilot_repo": "i18n-engine",
+      "category": "xss-or-html-injection",
+      "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
+      "severity": "HIGH",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "scripts/sync-i18n-keys.mjs:9,101-113 & dist/index.mjs:101-112",
+      "title": "SEC-I18N-01",
+      "responsible_author": {
+        "git_author_name": "Hossein Ghadiri",
+        "git_author_email": "112239016+hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": 21,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "6ad6bca3cdce71ce09eab2c80c6aa106544b5541",
+          "pr_number": 21,
+          "authored_at": "2026-12-18T07:47:13Z",
+          "subject": "feat(i18n): add 7-language registry, key parity synchronizer & SHA-256 manifest (MR-INFRA-07-CONTRACTS) (#21)",
+          "location": "scripts/sync-i18n-keys.mjs:9,101-113 & dist/index.mjs:101-112"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-SHARED-042",
+      "finding_id": "SEC-SC-05",
+      "task_uid": "MR-AUDIT-SHARED-SEC-SC-05",
+      "repository": "WORLD-OF-METARANG/shared-contracts",
+      "pilot_repo": "shared-contracts",
+      "category": "contract-or-schema-drift",
+      "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
+      "severity": "MEDIUM",
+      "base_xp_penalty": -150.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -150.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "Root governance manifests & tests/test_contracts_gate.py",
+      "title": "SEC-SC-05",
+      "responsible_author": {
+        "git_author_name": "Hossein Ghadiri",
+        "git_author_email": "112239016+hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": 5,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "9ad017ad5bd355cf2bd1a8ac3ece3e097fa1e0b9",
+          "pr_number": 5,
+          "authored_at": "2026-12-18T08:49:57Z",
+          "subject": "feat(contracts): sync 11 ABI SHA-256 digests & 7-locale contract manifest gate (MR-INFRA-07-CONTRACTS) (#5)",
+          "location": "Root governance manifests & tests/test_contracts_gate.py"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-METARA-043",
+      "finding_id": "SEC-MED-01",
+      "task_uid": "MR-AUDIT-METARA-SEC-MED-01",
+      "repository": "WORLD-OF-METARANG/metarang-media",
+      "pilot_repo": "metarang-media",
+      "category": "xss-or-html-injection",
+      "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
+      "severity": "HIGH",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "scripts/build-seo-geo-index.mjs:44-97",
+      "title": "SEC-MED-01",
+      "responsible_author": {
+        "git_author_name": "Hossein Ghadiri",
+        "git_author_email": "112239016+hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": 22,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "daf9c2f1c62c42d81cfa9794ccfe23cd0db91c29",
+          "pr_number": 22,
+          "authored_at": "2026-12-18T09:42:20Z",
+          "subject": "feat(seo-geo): sync 16 discussion categories, llms.txt & Schema.org JSON-LD/Microdata engine (MR-INFRA-10-MEDIA-BALE) (#22)",
+          "location": "scripts/build-seo-geo-index.mjs:44-97"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-AUDITE-044",
+      "finding_id": "SEC-AE-03",
+      "task_uid": "MR-AUDIT-AUDITE-SEC-AE-03",
+      "repository": "WORLD-OF-METARANG/audit-engine",
+      "pilot_repo": "audit-engine",
+      "category": "auth-or-access-control",
+      "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
+      "severity": "MEDIUM",
+      "base_xp_penalty": -150.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -150.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "engine/operational_flow_probes.py:37-49",
+      "title": "SEC-AE-03",
+      "responsible_author": {
+        "git_author_name": "Hossein Ghadiri",
+        "git_author_email": "112239016+hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": 2,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "f5eb5cb3b388305e5355972be45cc427aaa85376",
+          "pr_number": 2,
+          "authored_at": "2026-12-19T09:59:37Z",
+          "subject": "feat(audit-engine): launch Two-Plane 408-signal auditor, Bilingual Title Gate & AUDIT-v2026.12.19-R2 (MR-AUDIT-02-REPO-BOOTSTRAP) (#2)",
+          "location": "engine/operational_flow_probes.py:37-49"
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-2026-AUDITE-045",
+      "finding_id": "SEC-AE-04",
+      "task_uid": "MR-AUDIT-AUDITE-SEC-AE-04",
+      "repository": "WORLD-OF-METARANG/audit-engine",
+      "pilot_repo": "audit-engine",
+      "category": "auth-or-access-control",
+      "blame_classification": "PERSONAL_FEATURE_DEFECT",
+      "severity": "MEDIUM",
+      "base_xp_penalty": -150.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -150.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "location": "engine/cloud_gemini_7lang_worker.py:384-396",
+      "title": "SEC-AE-04",
+      "responsible_author": {
+        "git_author_name": "Hossein Ghadiri",
+        "git_author_email": "112239016+hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": "",
+        "citizen_id": "",
+        "role": "none",
+        "pr_number": 6,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "None"
+      },
+      "introducing_commits": [
+        {
+          "sha": "d4b7c99c76514edbcd91666366c68746146ab6e5",
+          "pr_number": 6,
+          "authored_at": "2026-12-19T13:05:00Z",
+          "subject": "feat(intel-catalog): archive 8-branch 40-repo technical catalog & evidence pack loader (MR-README-00-INTEL-MESH) (#6)",
+          "location": "engine/cloud_gemini_7lang_worker.py:384-396"
+        }
+      ]
     }
-  ]
+  ],
+  "total_repositories_audited": 40,
+  "calibration_policy": {
+    "pre_migration_baseline_excluded": 42,
+    "single_wave_and_same_commit_collapsed": 32,
+    "rule5_single_wave_non_escalation": true,
+    "chronological_distinct_task_escalation_only": true
+  }
 }

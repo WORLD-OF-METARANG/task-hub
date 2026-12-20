@@ -799,6 +799,139 @@
           "required": true
         }
       ]
+    },
+    {
+      "id": "07-new-repo-idea-rfc",
+      "name": "🌱 New Repository & Idea Charter ([IDEA-RFC]) | پیشنهاد مخزن جدید و منشور ایده",
+      "description": "Official RFC charter to propose a new repository in the dynamic N-repository WORLD-OF-METARANG mesh (gated on status:repo-approved by @hosseinqadiri).",
+      "title_prefix": "[IDEA-RFC] ",
+      "title_suffix": " | New Repository Charter",
+      "labels": [
+        "idea:new-repo-rfc",
+        "stage:backlog",
+        "track:open-source",
+        "domain:devops",
+        "hub:tracked"
+      ],
+      "fields": [
+        {
+          "id": "rfc_uid",
+          "parser_key": "task_uid",
+          "field_level": "mandatory",
+          "type": "input",
+          "label": "شناسه منشور پیشنهاد مخزن (RFC UID)",
+          "placeholder": "مثال: IDEA-RFC-041",
+          "required": true
+        },
+        {
+          "id": "proposed_repo_slug",
+          "parser_key": "target_repo",
+          "field_level": "mandatory",
+          "type": "input",
+          "label": "نام پیشنهادی مخزن (Proposed Repository Slug — lowercase kebab-case)",
+          "placeholder": "e.g. iot-edge-telemetry",
+          "required": true
+        },
+        {
+          "id": "science_branch",
+          "parser_key": "science_branch",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "شاخه علمی هدف (Target Science Branch)",
+          "options": [
+            "ui-ux-design-systems",
+            "frontend-engineering",
+            "backend-distributed",
+            "3d-spatial-unity",
+            "blockchain-cryptography",
+            "ai-agents-mcp",
+            "devops-cybersecurity",
+            "architecture-topology"
+          ],
+          "required": true
+        },
+        {
+          "id": "license_type",
+          "parser_key": "license",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "لایسنس رسمی مخزن (License — Default: GNU AGPL-3.0-only)",
+          "options": [
+            "AGPL-3.0-only (Constitutional Default)",
+            "Apache-2.0 (SDK / Interop Exception)",
+            "MIT (Tooling / Schema Exception)"
+          ],
+          "required": true
+        },
+        {
+          "id": "repo_visibility",
+          "parser_key": "visibility",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "سطح دسترسی و انتشار (Repository Visibility)",
+          "options": [
+            "PUBLIC",
+            "PRIVATE"
+          ],
+          "required": true
+        },
+        {
+          "id": "mfl_iot_device_tiers",
+          "parser_key": "device_tiers",
+          "field_level": "mandatory",
+          "type": "checkboxes",
+          "label": "لایه‌های سازگاری دستگاهی MFL / IoT (Target Device Compatibility Tiers)",
+          "options": [
+            {
+              "label": "Tier 1 — Ultra-Constrained IoT / MCU / Low-Bandwidth Telemetry",
+              "required": false
+            },
+            {
+              "label": "Tier 2 — Edge Workers & Serverless Compute (Cloudflare / MCP)",
+              "required": false
+            },
+            {
+              "label": "Tier 3 — Standard Web / Mobile / Desktop Portals (Next.js / React / 7-Lang)",
+              "required": false
+            },
+            {
+              "label": "Tier 4 — Spatial 3D / Unity 6 / WebGL / XR Clients",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "blast_radius_peers",
+          "parser_key": "shared_repos",
+          "field_level": "mandatory",
+          "type": "input",
+          "label": "مخازن هم‌بسته و شعاع انفجار (Blast-Radius & Atomic-Lock Peer Repositories)",
+          "placeholder": "e.g. shared-contracts, shared-sdk, ci-actions, audit-engine",
+          "required": true
+        },
+        {
+          "id": "mandatory_spec",
+          "parser_key": "mandatory_spec",
+          "field_level": "mandatory",
+          "type": "textarea",
+          "label": "منشور معماری، دلیل تفکیک مخزن، قراردادها و برنامه تست (Architecture Charter & Deduplication Proof)",
+          "placeholder": "Explain why this capability cannot live inside an existing repository (CDR/AOR check), specify contracts, CI gates, and 7-language README ownership...",
+          "required": true
+        },
+        {
+          "id": "approval_gate",
+          "parser_key": "approval_gate",
+          "field_level": "mandatory",
+          "type": "checkboxes",
+          "label": "دروازه تأیید حاکمیتی ایجاد مخزن (Mandatory Approval Gate)",
+          "options": [
+            {
+              "label": "I understand repository provisioning is strictly gated on the `status:repo-approved` label applied exclusively by `@hosseinqadiri` after architectural review.",
+              "required": true
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -11,10 +11,13 @@ on:
     branches: [main]
     paths:
       - "schema/template-schema.json"
+      - "ledger/accountability-appeals.json"
+      - "schema/accountability-appeals.schema.json"
+      - "scripts/verify_appeal_ownership.py"
   workflow_dispatch:
 
 concurrency:
-  group: rebuild-science-resume-${{ github.ref }}
+  group: task-hub-ledger-rebuild
   cancel-in-progress: false
 
 jobs:
@@ -23,11 +26,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
       - name: Dry-Run Conflict Guard & YAML Generator Check (Safe Auto-Merge Gate)
         run: python scripts/sync_templates_from_schema.py
+      - name: Enforce Profile-Owner Appeal Authorship Guard (accountability-appeals.json)
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_AUTHOR_TYPE: ${{ github.event.pull_request.user.type }}
+          APPEAL_BASE_REF: origin/${{ github.base_ref }}
+        run: python scripts/verify_appeal_ownership.py
 
   rebuild-hub-on-main:
     if: "github.event_name != 'pull_request' && !contains(github.event.head_commit.message, 'chore(hub): auto-sync')"
@@ -47,23 +58,71 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
-      - name: Sync Issue Templates from Schema
-        run: python scripts/sync_templates_from_schema.py
-      - name: Rebuild Science Pages, Leaderboard & International Resumes
-        run: python scripts/rebuild_ledgers.py
-      - name: Sync Master Google Sheets Ledgers & Discussions Queue Parity (40 Repos)
-        run: python scripts/sync_master_sheets_ledgers.py --offline
-      - name: Commit Updated Hub Artifacts
+      - name: Rebuild, Commit & Push Updated Hub Artifacts (3-Attempt Conflict-Safe Retry)
         run: |
+          set -euo pipefail
           git config user.name "world-of-metarang-governance-app[bot]"
           git config user.email "6097802+world-of-metarang-governance-app[bot]@users.noreply.github.com"
-          git add README.md .github/ISSUE_TEMPLATE sciences contributors ledger/audit-summary-latest.json ledger/org-40-repo-audit-report.json ledger/org-39-repo-audit-report.json ledger/discussions-publication-queue.json ledger/tasks-index.json
-          if ! git diff --cached --quiet; then
-            git commit -s -m "chore(hub): auto-sync templates, science index and verified resumes"
-            for attempt in 1 2 3; do
-              git pull --rebase origin main && git push origin HEAD:main && break
-              sleep 3
+
+          run_rebuild() {
+            python scripts/sync_templates_from_schema.py
+            python scripts/rebuild_ledgers.py
+            python scripts/sync_master_sheets_ledgers.py --offline
+          }
+
+          STAGE_PATHS=(
+            README.md
+            .github/ISSUE_TEMPLATE
+            sciences
+            contributors
+            ledger/audit-summary-latest.json
+            ledger/org-repo-audit-report.json
+            ledger/org-40-repo-audit-report.json
+            ledger/org-39-repo-audit-report.json
+            ledger/discussions-publication-queue.json
+            ledger/tasks-index.json
+          )
+
+          PUSHED=0
+          for attempt in 1 2 3; do
+            echo "=== Hub ledger rebuild & push attempt ${attempt}/3 ==="
+            if [ "$attempt" -gt 1 ]; then
+              git rebase --abort 2>/dev/null || true
+              git fetch origin main
+              git reset --hard origin/main
+            fi
+
+            run_rebuild
+
+            EXISTING_PATHS=()
+            for p in "${STAGE_PATHS[@]}"; do
+              if [ -e "$p" ]; then
+                EXISTING_PATHS+=("$p")
+              fi
             done
+            git add "${EXISTING_PATHS[@]}"
+
+            if git diff --cached --quiet; then
+              echo "No ledger/template drift detected after rebuild; nothing to push."
+              PUSHED=1
+              break
+            fi
+
+            git commit -s -m "chore(hub): auto-sync templates, science index and verified resumes"
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "Successfully pushed hub rebuild on attempt ${attempt}/3."
+              PUSHED=1
+              break
+            fi
+
+            echo "::warning::Push or rebase race detected on attempt ${attempt}/3; aborting rebase and retrying cleanly on latest origin/main..."
+            git rebase --abort 2>/dev/null || true
+            sleep 3
+          done
+
+          if [ "$PUSHED" -ne 1 ]; then
+            echo "::error::Failed to push hub rebuild after 3 conflict-safe attempts."
+            exit 1
           fi
       - name: Optional Signed Bale XP Award Callback (Post-Resume Commit)
         env:

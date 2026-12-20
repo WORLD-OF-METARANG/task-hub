@@ -43,10 +43,10 @@ class TestMrGovOpsHarden01(unittest.TestCase):
         ua = captured["headers"].get("User-agent") or captured["headers"].get("User-Agent")
         self.assertEqual(ua, "MetaRang-Governance-Engine/2.3 (+https://github.com/WORLD-OF-METARANG/task-hub)")
 
-    def test_fix2_all_40_repos_resolve_to_canonical_bilingual_science_branch(self):
+    def test_fix2_all_active_repos_resolve_to_canonical_bilingual_science_branch(self):
         reg = json.loads((ROOT / "schema/repo-registry.json").read_text(encoding="utf-8"))
         repos = reg.get("repositories", [])
-        self.assertEqual(len(repos), 40)
+        self.assertGreaterEqual(len(repos), 40)
         for repo in repos:
             slug = repo["name"]
             br = repo["science_branch"]
@@ -97,7 +97,7 @@ class TestMrGovOpsHarden01(unittest.TestCase):
         self.assertIn("stage:in-progress", closed_plan["labels_to_remove"])
         self.assertIn("cross:dual-repo", closed_plan["desired_labels"])
 
-    def test_fix4_sheets_22col_lock_social_preservation_and_40_repo_parity(self):
+    def test_fix4_sheets_22col_lock_social_preservation_and_dynamic_repo_parity(self):
         gs_text = (ROOT / "scripts/google-sheets-oneway-discussions-sync.gs").read_text(encoding="utf-8")
         # Exact 22-column lock & SHEET_PUBLISH_LOCKED + columns P..U preservation
         self.assertIn("SHEET_PUBLISH_LOCKED", gs_text)
@@ -122,11 +122,15 @@ class TestMrGovOpsHarden01(unittest.TestCase):
         ):
             self.assertIn(f'"{tab_name}"', gs_text)
 
-        # Verify 40-repo audit report & shared-sdk 7/7 SYNCED under AUDIT-v2026.12.19-R3
-        rep = json.loads((ROOT / "ledger/org-40-repo-audit-report.json").read_text(encoding="utf-8"))
+        # Verify dynamic N-repo canonical report + backward-compatible org-40-repo alias
+        reg = json.loads((ROOT / "schema/repo-registry.json").read_text(encoding="utf-8"))
+        expected_n = len(reg["repositories"])
+        rep = json.loads((ROOT / "ledger/org-repo-audit-report.json").read_text(encoding="utf-8"))
+        rep_compat = json.loads((ROOT / "ledger/org-40-repo-audit-report.json").read_text(encoding="utf-8"))
         self.assertEqual(rep["audit_version"], "AUDIT-v2026.12.19-R3")
-        self.assertEqual(rep["total_repositories"], 40)
-        self.assertEqual(len(rep["repositories"]), 40)
+        self.assertEqual(rep["total_repositories"], expected_n)
+        self.assertEqual(len(rep["repositories"]), expected_n)
+        self.assertEqual(rep_compat["total_repositories"], expected_n)
         by_slug = {r["repo_slug"]: r for r in rep["repositories"]}
         self.assertIn("audit-engine", by_slug)
         self.assertEqual(by_slug["audit-engine"]["repo_id"], "REPO-040")

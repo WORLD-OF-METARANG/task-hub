@@ -115,6 +115,69 @@ export async function enrichWithGeminiEvidenceEngine(item, env, helpers) {
   return item;
 }
 
+export function formatHubIssueRef(issueNumber, verb = "Refs", org = "WORLD-OF-METARANG", hubRepo = "task-hub") {
+  const num = Number(issueNumber);
+  if (!Number.isInteger(num) || num <= 0) {
+    throw new Error(`Invalid hub issue number: ${issueNumber}`);
+  }
+  const cleanVerb = ["Refs", "Closes", "Fixes", "Resolves"].includes(verb) ? verb : "Refs";
+  return `${cleanVerb} ${org}/${hubRepo}#${num}`;
+}
+
+export function buildCanonicalDeliveryId(repoSlug, taskUid, prNumber = null) {
+  const cleanRepo = String(repoSlug || "task-hub").replace(/^WORLD-OF-METARANG\//i, "").trim();
+  const cleanUid = String(taskUid || "TASK").trim().toUpperCase();
+  const num = Number(prNumber || 0);
+  if (Number.isInteger(num) && num > 0) {
+    return `DELIVERY:${cleanRepo}:${cleanUid}:PR-${num}`;
+  }
+  return `DELIVERY:${cleanRepo}:${cleanUid}`;
+}
+
+export function normalizeDiscussionTitleParts(rawTitleEn, rawTitleFa, badgePrefix, uid) {
+  const cleanBadge = String(badgePrefix || "OPEN TASK").trim().toUpperCase();
+  const cleanUid = String(uid || "").trim().toUpperCase();
+  const escapedUid = cleanUid.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  let cleanEn = String(rawTitleEn || cleanUid).trim();
+  let prevEn = "";
+  while (cleanEn !== prevEn) {
+    prevEn = cleanEn;
+    cleanEn = cleanEn
+      .replace(/^\[(?:OPEN TASK|COMPLETED|TASK DELIVERY|DELIVERY|RELEASE)\]\s*/i, "")
+      .trim();
+    if (escapedUid) {
+      cleanEn = cleanEn.replace(new RegExp(`^\\[?${escapedUid}\\]?\\s*[:\\-–—]?\\s*`, "i"), "").trim();
+    }
+  }
+  if (!cleanEn) cleanEn = cleanUid;
+
+  let cleanFa = String(rawTitleFa || cleanUid).trim();
+  let prevFa = "";
+  while (cleanFa !== prevFa) {
+    prevFa = cleanFa;
+    cleanFa = cleanFa
+      .replace(/^\[(?:تکمیل‌شده|تسک باز|تحویل تسک)\]\s*/i, "")
+      .trim();
+    if (escapedUid) {
+      cleanFa = cleanFa.replace(new RegExp(`^\\[${escapedUid}\\]\\s*`, "i"), "").trim();
+    }
+  }
+  if (!cleanFa) cleanFa = cleanEn;
+
+  const displayFa = cleanBadge === "COMPLETED" || cleanBadge === "TASK DELIVERY"
+    ? `[تکمیل‌شده] [${cleanUid}] ${cleanFa}`
+    : `[${cleanUid}] ${cleanFa}`;
+  const fullDiscussionTitle = `[${cleanBadge}] ${cleanUid}: ${cleanEn} | ${displayFa}`.slice(0, 240);
+
+  return {
+    cleanEn,
+    cleanFa,
+    displayFa,
+    fullDiscussionTitle,
+  };
+}
+
 export function renderBilingualDiscussionPayload(item) {
   const sla = item.eventKind === "TASK_DELIVERY"
     ? computeSlaDeliveryBadge(item.createdAt, item.mergedAt, item.slaDue, item.estimatedDays)
@@ -131,11 +194,13 @@ export function renderBilingualDiscussionPayload(item) {
     throw new Error(`Discussion depth gate failed for ${item.uid}: EN=${wordsEn}w, FA=${wordsFa}w (<${MIN_PROSE_WORDS_PER_LANG}w)`);
   }
 
+  const normalized = normalizeDiscussionTitleParts(item.titleEn, item.titleFa, item.badgePrefix, item.uid);
+
   const schemaJsonLd = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
     identifier: item.canonicalId,
-    headline: `${item.titleEn} | ${item.titleFa}`,
+    headline: `${normalized.cleanEn} | ${normalized.displayFa}`,
     inLanguage: ["en", "fa"],
     wordCount: totalProseWords,
     timeRequired: `PT${readMinTotal}M`,
@@ -160,15 +225,15 @@ export function renderBilingualDiscussionPayload(item) {
   const body = [
     `<!-- METARANG-CANONICAL-DISC-ID: ${item.canonicalId} -->`,
     `<!-- METARANG-SHEET-ROW: ${item.sheetRow || ""} -->`,
-    `# 🌐 ${item.titleEn}`,
-    `## 🇮🇷 ${item.titleFa}`,
+    `# 🌐 ${normalized.cleanEn}`,
+    `## 🇮🇷 ${normalized.displayFa}`,
     "",
     `> ⏱️ **Estimated Technical Reading Time / زمان مطالعه تخصصی:** ~${readMinEn} min (English: ${wordsEn} words) | ~${readMinFa} دقیقه (فارسی: ${wordsFa} کلمه) — **Total Analytical Depth:** ${totalProseWords} words (Uncapped Standard)`,
     "",
     "| Metric / شاخص | Verified Value / مقدار تأییدشده |",
     "| :--- | :--- |",
     `| **Event Type / نوع فرآیند** | \`${item.eventKind}\` (\`${item.categorySlug || "engineering"}\`) |`,
-    `| **Canonical ID / شناسه یکتا** | \`${item.uid}\` |`,
+    `| **Canonical ID / شناسه یکتا** | \`${item.uid}\` (\`${item.canonicalId}\`) |`,
     `| **Repository / مخزن هدف** | [\`WORLD-OF-METARANG/${item.targetRepo}\`](https://github.com/WORLD-OF-METARANG/${item.targetRepo}) |`,
     ...(item.specialistGithub && sla
       ? [
@@ -202,7 +267,7 @@ export function renderBilingualDiscussionPayload(item) {
   ].join("\n");
 
   return {
-    title: `[${item.badgePrefix}] ${item.uid}: ${item.titleEn} | ${item.titleFa}`.slice(0, 240),
+    title: normalized.fullDiscussionTitle,
     body,
     sla,
     wordsEn,
@@ -228,7 +293,18 @@ function getQueueIdleCache() {
   return globalThis.__METARANG_QUEUE_CRON_CACHE;
 }
 
-export async function processNextQueuedDiscussionTick(env, helpers) {
+export function invalidateQueueIdleCache() {
+  globalThis.__METARANG_QUEUE_CRON_CACHE = { etag: "", sha: "", empty: false, checkedAt: 0 };
+  if (globalThis.__METARANG_TASK_HUB_STATE?.queueIdleCache) {
+    globalThis.__METARANG_TASK_HUB_STATE.queueIdleCache = { etag: "", sha: "", empty: false, checkedAt: 0 };
+  }
+}
+
+export async function processNextQueuedDiscussionTick(env, helpers, options = {}) {
+  const forceRefresh = Boolean(options?.forceRefresh);
+  if (forceRefresh) {
+    invalidateQueueIdleCache();
+  }
   const idleCache = getQueueIdleCache();
   let qFile;
   try {
@@ -238,9 +314,9 @@ export async function processNextQueuedDiscussionTick(env, helpers) {
         env.HUB_REPO || "task-hub",
         "ledger/discussions-publication-queue.json",
         env.HUB_BRANCH || "main",
-        idleCache.empty ? idleCache.etag : ""
+        !forceRefresh && idleCache.empty ? idleCache.etag : ""
       );
-      if (probe.notModified && idleCache.empty) {
+      if (!forceRefresh && probe.notModified && idleCache.empty) {
         idleCache.checkedAt = Date.now();
         return { ok: true, status: "QUEUE_EMPTY_CACHED_IDLE", cached: true, kv_writes: 0, kv_lists: 0 };
       }
@@ -258,7 +334,7 @@ export async function processNextQueuedDiscussionTick(env, helpers) {
     return { ok: false, reason: "QUEUE_FILE_NOT_FOUND" };
   }
 
-  if (idleCache.empty && qFile?.sha && qFile.sha === idleCache.sha) {
+  if (!forceRefresh && idleCache.empty && qFile?.sha && qFile.sha === idleCache.sha) {
     idleCache.checkedAt = Date.now();
     return { ok: true, status: "QUEUE_EMPTY_CACHED_IDLE", cached: true, kv_writes: 0, kv_lists: 0 };
   }
@@ -315,6 +391,7 @@ export async function processNextQueuedDiscussionTick(env, helpers) {
     env.HUB_BRANCH || "main",
     qFile.sha
   );
+  invalidateQueueIdleCache();
 
   const card = renderBacklinkMarkdownCard(disc.url, disc.number, nextItem.uid, nextItem.targetRepo);
   if (nextItem.hubIssueNumber) {
@@ -476,7 +553,10 @@ export async function enqueueStagedMediaDiscussionItem(env, helpers, itemSeed) {
     return { ok: true, skipped: true, reason: "ALREADY_ENQUEUED", canonicalId: itemSeed.canonicalId };
   }
   const nextSheetRow = items.length + 2;
-  const built = buildAutoLongformBilingualProse(itemSeed);
+  const uid = String(itemSeed.uid || itemSeed.canonicalId.split(":").pop() || "").toUpperCase();
+  const badgePrefix = itemSeed.badgePrefix || "OPEN TASK";
+  const norm = normalizeDiscussionTitleParts(itemSeed.titleEn, itemSeed.titleFa, badgePrefix, uid);
+  const built = buildAutoLongformBilingualProse({ ...itemSeed, uid, titleEn: norm.cleanEn, titleFa: norm.cleanFa });
   const proseEn = (itemSeed.summaryEn && countPureProseWords(itemSeed.summaryEn) >= MIN_PROSE_WORDS_PER_LANG) ? itemSeed.summaryEn : built.proseEn;
   const proseFa = (itemSeed.summaryFa && countPureProseWords(itemSeed.summaryFa) >= MIN_PROSE_WORDS_PER_LANG) ? itemSeed.summaryFa : built.proseFa;
   const wordsEn = countPureProseWords(proseEn);
@@ -486,12 +566,12 @@ export async function enqueueStagedMediaDiscussionItem(env, helpers, itemSeed) {
     discussionNumber: null,
     sheetRow: nextSheetRow,
     status: "QUEUED",
-    titleEn: itemSeed.titleEn,
-    titleFa: itemSeed.titleFa,
+    titleEn: `[${badgePrefix}] ${uid}: ${norm.cleanEn}`.slice(0, 220),
+    titleFa: norm.displayFa.slice(0, 220),
     categorySlug: itemSeed.categorySlug || "tasks",
     eventKind: itemSeed.eventKind || "TASK_REGISTERED",
-    badgePrefix: itemSeed.badgePrefix || "OPEN TASK",
-    uid: itemSeed.uid || itemSeed.canonicalId.split(":").pop(),
+    badgePrefix,
+    uid,
     targetRepo: String(itemSeed.targetRepo || "task-hub").replace(/^WORLD-OF-METARANG\//i, ""),
     specialistGithub: itemSeed.specialistGithub || "",
     citizenId: itemSeed.citizenId || "",
@@ -517,13 +597,17 @@ export async function enqueueStagedMediaDiscussionItem(env, helpers, itemSeed) {
     branch,
     qFile.sha
   );
+  invalidateQueueIdleCache();
   return { ok: true, enqueued: newItem.canonicalId, sheetRow: nextSheetRow };
 }
 
 /**
- * Lifecycle Completion Sync (`[OPEN TASK]` -> `[COMPLETED]`):
- * Updates existing `TASK:<UID>` queue rows (and live GitHub Discussions in `metarang-media`)
- * upon merged PR or verified issue completion across both `task-hub` and target repositories.
+ * Lifecycle Completion Sync (`[OPEN TASK]` -> `[COMPLETED]` + Multi-Repo Per-PR Delivery Keys):
+ * Updates existing `TASK:<UID>` parent queue rows (and live GitHub Discussions in `metarang-media`)
+ * upon merged PR or verified issue completion. When multiple target-repo PRs merge under a shared
+ * multi-repo `Task-UID` (e.g., wave rollouts), also emits a distinct canonical `QUEUED` delivery item
+ * `DELIVERY:<repo_slug>:<task_uid>:PR-<pr_number>` so subsequent repo merges never silently collide
+ * with the already-published parent `TASK:<UID>` row.
  */
 export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completion = {}) {
   const uid = String(completion.taskUid || completion.uid || "").trim().toUpperCase();
@@ -540,8 +624,12 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
   const qExec = Math.round(Number(completion.qExec || 1.25) * 100) / 100;
   const mergedAt = completion.mergedAt || new Date().toISOString();
   const prUrl = String(completion.prUrl || completion.sourceUrl || "").trim();
+  const prNumFromUrl = prUrl.match(/\/pull\/(\d+)/)?.[1] || null;
+  const prNumber = Number(completion.prNumber || prNumFromUrl || 0) || null;
+  const deliveryCanonicalId = prNumber ? buildCanonicalDeliveryId(repoSlug, uid, prNumber) : null;
 
   let updatedItem = null;
+  let enqueuedDeliveryItem = null;
   for (let attempt = 1; attempt <= 3; attempt++) {
     let qFile;
     try {
@@ -551,24 +639,39 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
     }
     const queueDoc = JSON.parse(qFile.text);
     const items = Array.isArray(queueDoc.items) ? queueDoc.items : [];
-    let item = items.find((x) => x.canonicalId === canonicalId || String(x.uid || "").toUpperCase() === uid && String(x.canonicalId || "").startsWith("TASK:"));
+    const item = items.find((x) => x.canonicalId === canonicalId || (String(x.uid || "").toUpperCase() === uid && String(x.canonicalId || "").startsWith("TASK:")));
 
-    const cleanActivity = String(completion.activityTitle || item?.titleEn || uid)
-      .replace(/^\[(?:OPEN TASK|COMPLETED|TASK DELIVERY)\]\s*/i, "")
-      .trim();
-    const cleanTitleFa = String(item?.titleFa || `[${uid}] ${cleanActivity}`)
-      .replace(/^\[تکمیل‌شده\]\s*/i, "")
-      .trim();
+    const existingPrUrls = Array.isArray(item?.prUrls) ? item.prUrls : (item?.sourceUrl && /\/pull\/\d+/.test(item.sourceUrl) ? [item.sourceUrl] : []);
+    const wasAlreadyCompleted = Boolean(item && String(item.badgePrefix || "").toUpperCase() === "COMPLETED");
+    const isAdditionalMultiRepoPr = Boolean(
+      deliveryCanonicalId &&
+      item &&
+      (wasAlreadyCompleted || (existingPrUrls.length > 0 && prUrl && !existingPrUrls.includes(prUrl)) || Boolean(completion.forcePerRepoDelivery))
+    );
 
-    const nextTitleEn = `[COMPLETED] ${uid}: ${cleanActivity} — Verified +${finalXp} XP (${repoSlug})`.slice(0, 220);
-    const nextTitleFa = `[تکمیل‌شده] ${cleanTitleFa} (+${finalXp} XP در ${repoSlug})`.slice(0, 220);
-    const prUrls = [...new Set([...(Array.isArray(item?.prUrls) ? item.prUrls : []), ...(prUrl ? [prUrl] : [])])];
+    const norm = normalizeDiscussionTitleParts(
+      completion.activityTitle || item?.titleEn || uid,
+      item?.titleFa || completion.activityTitle || uid,
+      "COMPLETED",
+      uid
+    );
+    const cleanActivity = norm.cleanEn.replace(/\s+—\s+Verified\s+\+[\d.]+\s+XP\s*\([^)]*\)\s*$/i, "").trim();
+    const cleanFaBody = norm.cleanFa.replace(/\s*\(\+[\d.]+\s+XP(?:\s+در\s+[^)]+)?\)\s*$/i, "").trim();
+
+    const prUrls = [...new Set([...existingPrUrls, ...(prUrl ? [prUrl] : [])])];
+    const deliveredRepos = [...new Set([...(Array.isArray(item?.deliveredRepos) ? item.deliveredRepos : (item?.targetRepo && wasAlreadyCompleted ? [item.targetRepo] : [])), repoSlug])];
+
+    const repoScopeSuffixEn = deliveredRepos.length > 1
+      ? `${repoSlug} (${deliveredRepos.length} repos)`
+      : repoSlug;
+    const nextTitleEn = `[COMPLETED] ${uid}: ${cleanActivity} — Verified +${finalXp} XP (${repoScopeSuffixEn})`.slice(0, 220);
+    const nextTitleFa = `[تکمیل‌شده] [${uid}] ${cleanFaBody} (+${finalXp} XP در ${repoSlug})`.slice(0, 220);
 
     const built = buildAutoLongformBilingualProse({
       uid,
       targetRepo: repoSlug,
-      titleEn: nextTitleEn,
-      titleFa: nextTitleFa,
+      titleEn: cleanActivity,
+      titleFa: cleanFaBody,
       categorySlug: "task-deliveries",
       eventKind: "TASK_DELIVERY",
       badgePrefix: "COMPLETED",
@@ -596,6 +699,7 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
       item.titleEn = nextTitleEn;
       item.titleFa = nextTitleFa;
       item.targetRepo = repoSlug;
+      item.deliveredRepos = deliveredRepos;
       item.specialistGithub = specialistGithub;
       item.citizenId = citizenId;
       item.baseScore = baseScore;
@@ -625,6 +729,7 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
         badgePrefix: "COMPLETED",
         uid,
         targetRepo: repoSlug,
+        deliveredRepos,
         specialistGithub,
         citizenId,
         baseScore,
@@ -641,11 +746,54 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
         summaryFa: built.proseFa,
       };
       items.push(updatedItem);
-      queueDoc.total_events = items.length;
     }
 
+    // Emit distinct per-repo delivery package (`DELIVERY:<repo_slug>:<task_uid>:PR-<pr_number>`)
+    // when multiple PRs merge under the same multi-repo Task-UID so Row 126+ flows cleanly.
+    enqueuedDeliveryItem = null;
+    if (isAdditionalMultiRepoPr && deliveryCanonicalId && !items.some((x) => x.canonicalId === deliveryCanonicalId)) {
+      const deliveryRow = items.length + 2;
+      const deliveryTitleEn = `[COMPLETED] ${uid}: ${cleanActivity} — ${repoSlug}#${prNumber} (+${finalXp} XP)`.slice(0, 220);
+      const deliveryTitleFa = `[تکمیل‌شده] [${uid}] تحویل مخزن ${repoSlug} (#${prNumber}) — ${cleanFaBody} (+${finalXp} XP)`.slice(0, 220);
+      enqueuedDeliveryItem = {
+        canonicalId: deliveryCanonicalId,
+        parentCanonicalId: canonicalId,
+        discussionNumber: null,
+        sheetRow: deliveryRow,
+        status: "QUEUED",
+        titleEn: deliveryTitleEn,
+        titleFa: deliveryTitleFa,
+        categorySlug: "task-deliveries",
+        eventKind: "TASK_DELIVERY",
+        badgePrefix: "COMPLETED",
+        uid,
+        targetRepo: repoSlug,
+        prNumber,
+        specialistGithub,
+        citizenId,
+        baseScore,
+        qExec,
+        finalXp,
+        mergedAt,
+        sourceUrl: prUrl,
+        prUrls: prUrl ? [prUrl] : [],
+        proseWordsEn: wordsEn,
+        proseWordsFa: wordsFa,
+        totalProseWords: wordsEn + wordsFa,
+        estimatedReadMinutes: Math.max(4, Math.round((wordsEn + wordsFa) / 190)),
+        summaryEn: built.proseEn,
+        summaryFa: built.proseFa,
+      };
+      items.push(enqueuedDeliveryItem);
+    }
+
+    queueDoc.total_events = items.length;
     queueDoc.updated_at = mergedAt;
     queueDoc.items = items;
+
+    const commitMsg = enqueuedDeliveryItem
+      ? `chore(media-queue): enqueue ${enqueuedDeliveryItem.canonicalId} (Row ${enqueuedDeliveryItem.sheetRow}) & update ${canonicalId} (+${finalXp} XP)`
+      : `chore(media-queue): mark ${canonicalId} COMPLETED (+${finalXp} XP, ${repoSlug})`;
 
     try {
       await helpers.putRepoFile(
@@ -653,10 +801,11 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
         hubRepo,
         "ledger/discussions-publication-queue.json",
         JSON.stringify(queueDoc, null, 2) + "\n",
-        `chore(media-queue): mark ${canonicalId} COMPLETED (+${finalXp} XP, ${repoSlug})`,
+        commitMsg,
         branch,
         qFile.sha
       );
+      invalidateQueueIdleCache();
       break;
     } catch (err) {
       if (attempt === 3 || !String(err?.message || "").includes("409")) throw err;
@@ -709,6 +858,8 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
     sheetRow: updatedItem?.sheetRow || null,
     discussionNumber: updatedItem?.discussionNumber || null,
     discussionUpdated,
+    deliveryCanonicalId: enqueuedDeliveryItem?.canonicalId || null,
+    deliverySheetRow: enqueuedDeliveryItem?.sheetRow || null,
     finalXp,
   };
 }

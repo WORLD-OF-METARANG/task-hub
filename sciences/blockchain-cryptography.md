@@ -29,4 +29,9 @@
 
 | رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+21,544.3\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+33,994.3\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 2 | `Unclaimed (@ParsaAbolhasani)` | @ParsaAbolhasani | $\color{#16a34a}{\textbf{+15,625.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/ParsaAbolhasani.md) |
+| 3 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+10,650.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
+| 4 | `Unclaimed (@abbasajorlou1371)` | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+875.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/abbasajorlou1371.md) |
+| 5 | `Unclaimed (@alinasirlou2020)` | @alinasirlou2020 | $\color{#16a34a}{\textbf{+750.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/alinasirlou2020.md) |
+| 6 | `Unclaimed (@ablfzlw)` | @ablfzlw | $\color{#16a34a}{\textbf{+150.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/ablfzlw.md) |

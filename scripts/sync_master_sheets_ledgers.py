@@ -35,58 +35,215 @@ BOILERPLATE_MARKERS = (
     "Architecture, Implementation & CI Gate Verification in ",
 )
 
-STAGE_40_FORENSIC_REPOS = {
-    # Stage 0: Pilot (1/1 MERGED)
-    "shared-sdk": ("stage0-pilot", "MERGED", "7/7 SYNCED", True),
-    # Stage 1: DevOps & Security (5/5 MERGED)
-    ".github": ("stage1-devops", "MERGED", "7/7 SYNCED", True),
-    "ci-actions": ("stage1-devops", "MERGED", "7/7 SYNCED", True),
-    "github-bale-router": ("stage1-devops", "MERGED", "7/7 SYNCED", True),
-    "security-http3-api": ("stage1-devops", "MERGED", "7/7 SYNCED", True),
-    "audit-engine": ("stage1-devops", "MERGED", "7/7 SYNCED", True),
-    # Stage 2: Architecture & Core Governance (5/5 MERGED)
-    "task-hub": ("stage2-arch", "MERGED", "7/7 SYNCED", True),
-    "repo-topology": ("stage2-arch", "MERGED", "7/7 SYNCED", True),
-    "core-algorithms": ("stage2-arch", "MERGED", "7/7 SYNCED", True),
-    "shared-contracts": ("stage2-arch", "MERGED", "7/7 SYNCED", True),
-    "executive-specs": ("stage2-arch", "MERGED", "7/7 SYNCED", True),
-    # Stage 3: AI, MCP & Code Graph (3/4 MERGED, 1 OPEN_PR)
-    "code-graph": ("stage3-ai-mcp", "MERGED", "7/7 SYNCED", True),
-    "metarang-media": ("stage3-ai-mcp", "MERGED", "7/7 SYNCED", True),
-    "ai-mcp-server": ("stage3-ai-mcp", "MERGED", "7/7 SYNCED", True),
-    "ai-npc-engine": ("stage3-ai-mcp", "OPEN_PR", "7/7 STAGED (PR #117)", True),
-    # Stage 4: UI/UX & i18n (1/2 MERGED, 1 OPEN_PR)
-    "i18n-engine": ("stage4-ui-i18n", "MERGED", "7/7 SYNCED", True),
-    "ui-ux": ("stage4-ui-i18n", "OPEN_PR", "7/7 STAGED (PR #23)", True),
-    # Stage 5a/5b: Frontend & Web Portals (0/7 MERGED, 7 OPEN_PR)
-    "web-nextjs": ("stage5a-frontend-core", "OPEN_PR", "7/7 STAGED (PR #246)", True),
-    "app-reactjs": ("stage5a-frontend-core", "OPEN_PR", "7/7 STAGED (PR #214)", True),
-    "sso-web": ("stage5a-frontend-core", "OPEN_PR", "7/7 STAGED (PR #27)", True),
-    "shop-3d-web": ("stage5b-portals", "OPEN_PR", "7/7 STAGED (PR #22)", True),
-    "faqhub-web": ("stage5b-portals", "OPEN_PR", "7/7 STAGED (PR #24)", True),
-    "admin-panel": ("stage5b-portals", "OPEN_PR", "7/7 STAGED (PR #124)", True),
-    "map-web": ("stage5b-portals", "OPEN_PR", "7/7 STAGED (PR #16)", True),
-    # Stage 6: Backend & Microservices (1/5 MERGED, 4 OPEN_PR)
-    "sso-core": ("stage6-backend", "MERGED", "7/7 SYNCED", True),
-    "core-microservices": ("stage6-backend", "OPEN_PR", "7/7 STAGED (PR #248)", True),
-    "shop-3d-api": ("stage6-backend", "OPEN_PR", "7/7 STAGED (PR #48)", True),
-    "faqhub-api": ("stage6-backend", "OPEN_PR", "7/7 STAGED (PR #43)", True),
-    "map-api": ("stage6-backend", "OPEN_PR", "7/7 STAGED (PR #33)", True),
-    # Stage 7: 3D Spatial, Unity & GIS (2/4 MERGED, 2 OPEN_PR)
-    "assets-3d-models": ("stage7-spatial-gis", "MERGED", "7/7 SYNCED", True),
-    "geo-maps": ("stage7-spatial-gis", "MERGED", "7/7 SYNCED", True),
-    "world-3d-client": ("stage7-spatial-gis", "OPEN_PR", "7/7 STAGED (PR #37)", True),
-    "world-3d-server": ("stage7-spatial-gis", "OPEN_PR", "7/7 STAGED (PR #17)", True),
-    # Stage 8a/8b: Web3, DeFi & DAO (2/7 MERGED, 5 OPEN_PR)
-    "defi-uniswap-liquidity": ("stage8a-web3", "MERGED", "7/7 SYNCED", True),
-    "blockchain-abi": ("stage8a-web3", "MERGED", "7/7 SYNCED", True),
-    "token-psc": ("stage8a-web3", "OPEN_PR", "7/7 STAGED (PR #29)", True),
-    "token-psd": ("stage8a-web3", "OPEN_PR", "7/7 STAGED (PR #11)", True),
-    "contracts-citizen-levels": ("stage8b-web3", "OPEN_PR", "7/7 STAGED (PR #49)", True),
-    "contracts-sovereign-assets": ("stage8b-web3", "OPEN_PR", "7/7 STAGED (PR #58)", True),
-    "dao-governance": ("stage8b-web3", "OPEN_PR", "7/7 STAGED (PR #6)", True),
+CONTROL_PLANE_WEIGHTS: dict[str, float] = {
+    "task-hub": 22.0,
+    "ci-actions": 14.0,
+    "audit-engine": 12.0,
+    "executive-specs": 10.0,
+    "repo-topology": 10.0,
+    "github-bale-router": 10.0,
+    "code-graph": 7.0,
+    "ai-mcp-server": 6.0,
+    "metarang-media": 5.0,
+    ".github": 4.0,
 }
-STAGE_23_FORENSIC_REPOS = STAGE_40_FORENSIC_REPOS
+
+STACK_TTFG_MINUTES: dict[str, float] = {
+    "declarative-schema-or-ci": 1.6,
+    "cloudflare-workers": 2.4,
+    "node": 4.2,
+    "python": 3.1,
+    "go": 4.8,
+    "php-laravel": 5.4,
+    "solidity-foundry": 4.5,
+    "unity-3d": 6.2,
+    "multi-stack": 3.5,
+}
+
+DEVICE_TIER_MAP: dict[str, dict[str, Any]] = {
+    "tier1_iot_mcu": {
+        "label": "Tier 1 — Ultra-Constrained IoT / MCU / Low-Bandwidth Telemetry",
+        "enabling_repos": {"security-http3-api", "shared-contracts", "core-algorithms", "map-api", "geo-maps", "github-bale-router"},
+        "weight": 0.20,
+    },
+    "tier2_edge_workers": {
+        "label": "Tier 2 — Edge Workers & Serverless Compute (Cloudflare / MCP)",
+        "enabling_repos": {"task-hub", "github-bale-router", "ai-mcp-server", "code-graph", "dao-governance", "ci-actions", "audit-engine"},
+        "weight": 0.25,
+    },
+    "tier3_web_mobile_portal": {
+        "label": "Tier 3 — Standard Web / Mobile / Desktop Portals (Next.js / React / 7-Lang)",
+        "enabling_repos": {"web-nextjs", "app-reactjs", "sso-web", "shop-3d-web", "faqhub-web", "admin-panel", "map-web", "i18n-engine", "shared-sdk", "ui-ux"},
+        "weight": 0.30,
+    },
+    "tier4_spatial_3d_xr": {
+        "label": "Tier 4 — Spatial 3D / Unity 6 / WebGL / XR Clients",
+        "enabling_repos": {"world-3d-client", "world-3d-server", "assets-3d-models", "geo-maps", "shop-3d-web", "shop-3d-api"},
+        "weight": 0.25,
+    },
+}
+
+# Dynamic PR metadata overlay for staged Wave PRs (non-exhaustive; new repos 41..500+ resolve dynamically)
+OPEN_WAVE_PR_OVERLAY: dict[str, tuple[str, str]] = {
+    "ai-npc-engine": ("stage3-ai-mcp", "7/7 STAGED (PR #117)"),
+    "ui-ux": ("stage4-ui-i18n", "7/7 STAGED (PR #23)"),
+    "web-nextjs": ("stage5a-frontend-core", "7/7 STAGED (PR #246)"),
+    "app-reactjs": ("stage5a-frontend-core", "7/7 STAGED (PR #214)"),
+    "sso-web": ("stage5a-frontend-core", "7/7 STAGED (PR #27)"),
+    "shop-3d-web": ("stage5b-portals", "7/7 STAGED (PR #22)"),
+    "faqhub-web": ("stage5b-portals", "7/7 STAGED (PR #24)"),
+    "admin-panel": ("stage5b-portals", "7/7 STAGED (PR #124)"),
+    "map-web": ("stage5b-portals", "7/7 STAGED (PR #16)"),
+    "core-microservices": ("stage6-backend", "7/7 STAGED (PR #248)"),
+    "shop-3d-api": ("stage6-backend", "7/7 STAGED (PR #48)"),
+    "faqhub-api": ("stage6-backend", "7/7 STAGED (PR #43)"),
+    "map-api": ("stage6-backend", "7/7 STAGED (PR #33)"),
+    "world-3d-client": ("stage7-spatial-gis", "7/7 STAGED (PR #37)"),
+    "world-3d-server": ("stage7-spatial-gis", "7/7 STAGED (PR #17)"),
+    "token-psc": ("stage8a-web3", "7/7 STAGED (PR #29)"),
+    "token-psd": ("stage8a-web3", "7/7 STAGED (PR #11)"),
+    "contracts-citizen-levels": ("stage8b-web3", "7/7 STAGED (PR #49)"),
+    "contracts-sovereign-assets": ("stage8b-web3", "7/7 STAGED (PR #58)"),
+    "dao-governance": ("stage8b-web3", "7/7 STAGED (PR #6)"),
+}
+
+
+def resolve_dynamic_repo_forensic_status(
+    slug: str,
+    repo_entry: dict[str, Any],
+    verified_readme_repos: set[str],
+    audit_catalog_repos: dict[str, Any],
+) -> tuple[str, str, str, bool, str, int]:
+    """Resolves forensic & 7-language README status dynamically for any repo N (40 -> 500+)."""
+    rdir = ORG_BASE / slug
+    readme_fp = (rdir / "profile" / "README.md") if slug == ".github" else (rdir / "README.md")
+    has_live_microdata = False
+    live_locales = 0
+    if readme_fp.is_file():
+        txt = readme_fp.read_text(encoding="utf-8", errors="replace")
+        has_live_microdata = 'itemtype="https://schema.org/SoftwareSourceCode"' in txt
+        live_locales = 1 + sum(
+            1 for c in ("fa", "ar", "ru", "zh", "tr", "ja")
+            if (rdir / "docs" / "i18n" / f"README.{c}.md").is_file()
+        )
+    cat_entry = audit_catalog_repos.get(slug) or {}
+    dossier_st = "STAGED_IN_5_VAULTS" if (cat_entry or slug in OPEN_WAVE_PR_OVERLAY or live_locales >= 7) else "REGISTERED_DYNAMIC"
+    if (live_locales >= 7 and has_live_microdata) or slug in verified_readme_repos:
+        return (
+            str(cat_entry.get("stage") or repo_entry.get("layer") or "dynamic-synced"),
+            "MERGED",
+            "7/7 SYNCED",
+            True,
+            dossier_st,
+            93,
+        )
+    if slug in OPEN_WAVE_PR_OVERLAY:
+        st_id, loc_label = OPEN_WAVE_PR_OVERLAY[slug]
+        return (st_id, "OPEN_PR", loc_label, True, "STAGED_IN_5_VAULTS", 90)
+    return (
+        str(repo_entry.get("layer") or "dynamic-onboarding"),
+        "QUEUED",
+        f"{max(1, live_locales)}/7 EN",
+        has_live_microdata,
+        dossier_st,
+        86,
+    )
+
+
+def compute_seven_governance_metrics(
+    repositories: list[dict[str, Any]],
+    operational_health_pct: float = 100.0,
+    readme_merged_count: int | None = None,
+    readme_staged_count: int | None = None,
+) -> dict[str, Any]:
+    """Computes the 7 ratified governance metrics dynamically across N active repositories."""
+    n = max(1, len(repositories))
+    by_slug = {str(r.get("repo_slug") or r.get("name") or "").strip(): r for r in repositories if (r.get("repo_slug") or r.get("name"))}
+    total_cp_weight = sum(CONTROL_PLANE_WEIGHTS.values())
+    gpi_sum = 0.0
+    cp_breakdown = []
+    for cp_slug, weight in CONTROL_PLANE_WEIGHTS.items():
+        rec = by_slug.get(cp_slug)
+        readiness = float(rec.get("stability_score_pct", 90.0)) if rec else 0.0
+        gpi_sum += (weight / total_cp_weight) * readiness
+        cp_breakdown.append({
+            "repo_slug": cp_slug,
+            "weight_pct": weight,
+            "readiness_pct": round(readiness, 1),
+            "weighted_contribution": round((weight / total_cp_weight) * readiness, 3),
+            "present": rec is not None,
+        })
+    gpi_pct = round(gpi_sum, 2)
+
+    shared_adopted = sum(1 for r in repositories if r.get("ci_profile") or r.get("dossier_status") == "STAGED_IN_5_VAULTS")
+    cdr_pct = round((shared_adopted / n) * 100.0, 2)
+
+    branches = {str(r.get("science_branch") or "unassigned").strip().lower() for r in repositories}
+    distinct_branches = len([b for b in branches if b != "unassigned"])
+    clean_boundaries = len({(str(r.get("repo_slug") or r.get("name") or "").lower(), str(r.get("science_branch") or "").lower()) for r in repositories})
+    balance_factor = min(1.0, distinct_branches / 7.0) if n >= 7 else 1.0
+    aor_pct = round((clean_boundaries / n) * 100.0 * (0.92 + 0.08 * balance_factor), 2)
+
+    def _bucket(r: dict[str, Any]) -> str:
+        t = f"{r.get('ci_profile', '')} {r.get('layer', '')}".lower()
+        if "unity" in t or "3d" in t and "shop" not in t:
+            return "unity-3d"
+        if "foundry" in t or "solidity" in t or "hardhat" in t:
+            return "solidity-foundry"
+        if "php" in t or "laravel" in t:
+            return "php-laravel"
+        if "go" in t:
+            return "go"
+        if "python" in t:
+            return "python"
+        if "worker" in t or "cloudflare" in t:
+            return "cloudflare-workers"
+        if "node" in t or "next" in t or "react" in t:
+            return "node"
+        if "declarative" in t or "actions" in t:
+            return "declarative-schema-or-ci"
+        return "multi-stack"
+
+    ttfg_min = round(sum(STACK_TTFG_MINUTES.get(_bucket(r), 3.5) for r in repositories) / n, 2)
+    cp_present = sum(1 for s in CONTROL_PLANE_WEIGHTS if s in by_slug)
+    bri_score = round(min(100.0, max(5.0, (cp_present / n) * 100.0 * 1.45)), 2)
+
+    merged_c = int(readme_merged_count) if readme_merged_count is not None else sum(1 for r in repositories if r.get("readme_pr_status") == "MERGED")
+    staged_c = int(readme_staged_count) if readme_staged_count is not None else sum(1 for r in repositories if r.get("readme_pr_status") == "OPEN_PR")
+    readme_cascade_pct = min(100.0, ((merged_c + 0.5 * staged_c) / n) * 100.0)
+    ccr_pct = round(0.40 * float(operational_health_pct) + 0.35 * cdr_pct + 0.25 * readme_cascade_pct, 2)
+
+    dcr_weighted = 0.0
+    dcr_tiers = {}
+    for tid, meta in DEVICE_TIER_MAP.items():
+        matched = [by_slug[s] for s in meta["enabling_repos"] if s in by_slug]
+        if matched:
+            tier_readiness = sum(float(m.get("stability_score_pct", 88.0)) for m in matched) / len(matched)
+            coverage = len(matched) / max(1, len(meta["enabling_repos"]))
+            tier_reach = round(min(100.0, tier_readiness * (0.5 + 0.5 * coverage)), 2)
+        else:
+            tier_reach = 0.0
+        dcr_weighted += meta["weight"] * tier_reach
+        dcr_tiers[tid] = {"label": meta["label"], "matched_repos": len(matched), "target_repos": len(meta["enabling_repos"]), "reach_pct": tier_reach}
+    dcr_pct = round(dcr_weighted, 2)
+
+    return {
+        "schema_version": "1.0.0",
+        "dynamic_n_repositories": n,
+        "control_plane_weights_pct": dict(CONTROL_PLANE_WEIGHTS),
+        "control_plane_weights_sum_pct": round(total_cp_weight, 2),
+        "metrics": {
+            "GPI": {"name": "Governance Participation Index", "unit": "%", "value": gpi_pct},
+            "CDR": {"name": "Commonality & Deduplication Ratio", "unit": "%", "value": cdr_pct},
+            "AOR": {"name": "Architectural Overlap Score", "unit": "%", "value": aor_pct},
+            "TTFG": {"name": "Time-To-First-Green", "unit": "minutes", "value": ttfg_min},
+            "BRI": {"name": "Blast-Radius Impact", "unit": "score_0_100", "value": bri_score},
+            "CCR": {"name": "Cascade Convergence Rate", "unit": "%", "value": ccr_pct},
+            "DCR": {"name": "Device Compatibility Reach (Tier 1-4 IoT/Edge/Web/XR)", "unit": "%", "value": dcr_pct},
+        },
+        "control_plane_breakdown": cp_breakdown,
+        "device_tier_breakdown": dcr_tiers,
+    }
 
 
 def count_pure_prose_words(md: str) -> int:
@@ -613,26 +770,30 @@ def sync_all_ledgers(update_discussions: bool = False, fetch_github: bool = True
     q_doc["updated_at"] = now_iso
     q_fp.write_text(json.dumps(q_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
-    # 3. Generate 40-Repo Audit Report (`ledger/org-40-repo-audit-report.json` + compat mirror) & update `audit-summary-latest.json`
+    # 3. Generate Dynamic N-Repo Audit Report (`ledger/org-repo-audit-report.json` + backward-compatible aliases) & update `audit-summary-latest.json`
     verified_readme_repos = {
         str(c.get("target_repo") or "").strip()
         for c in completions
         if str(c.get("task_uid") or "").startswith(("MR-README-01", "MR-README-02", "MR-README-03"))
     }
+    audit_catalog_repos: dict[str, Any] = {}
+    for cat_cand in (
+        ORG_BASE / "audit-engine" / "catalog" / "index-repos.json",
+        ORG_BASE / "audit-engine" / "catalog" / "index-40-repos.json",
+    ):
+        if cat_cand.is_file():
+            try:
+                audit_catalog_repos = json.loads(cat_cand.read_text(encoding="utf-8")).get("repositories", {})
+                break
+            except Exception:
+                pass
+
     audit_report_repos = []
     for idx_r, r in enumerate(repos, start=1):
         slug = str(r.get("name") or r.get("repo_slug") or "").strip()
-        stage_info = STAGE_40_FORENSIC_REPOS.get(slug)
-        if stage_info:
-            stage_id, pr_st, locales_st, has_microdata = stage_info
-            dossier_st = "STAGED_IN_5_VAULTS"
-            if slug in verified_readme_repos and pr_st != "MERGED":
-                pr_st, locales_st, has_microdata = ("MERGED", "7/7 SYNCED", True)
-            stab_pct = 93 if pr_st == "MERGED" else 90
-        else:
-            stage_id, pr_st, locales_st, has_microdata = ("queued-stage6-to-8b", "QUEUED", "1/7 EN", False)
-            dossier_st = "QUEUED"
-            stab_pct = 86
+        stage_id, pr_st, locales_st, has_microdata, dossier_st, stab_pct = resolve_dynamic_repo_forensic_status(
+            slug, r, verified_readme_repos, audit_catalog_repos
+        )
         audit_report_repos.append({
             "repo_id": f"REPO-{idx_r:03d}",
             "repo_slug": slug,
@@ -653,32 +814,39 @@ def sync_all_ledgers(update_discussions: bool = False, fetch_github: bool = True
     dossiers_staged_cnt = sum(1 for item in audit_report_repos if item["dossier_status"] == "STAGED_IN_5_VAULTS")
     merged_cnt = sum(1 for item in audit_report_repos if item["readme_pr_status"] == "MERGED")
     open_prs_cnt = sum(1 for item in audit_report_repos if item["readme_pr_status"] == "OPEN_PR")
+    total_signals = total_repos * 10 + 8
+    gov_metrics = compute_seven_governance_metrics(
+        audit_report_repos,
+        operational_health_pct=100.0,
+        readme_merged_count=merged_cnt,
+        readme_staged_count=open_prs_cnt,
+    )
 
     audit_report = {
-        "schema_version": "2.3.0",
+        "schema_version": "2.4.0",
         "audit_version": "AUDIT-v2026.12.19-R3",
         "generated_at": now_iso,
         "total_repositories": total_repos,
+        "total_combined_signals": total_signals,
         "forensic_dossiers_staged": f"{dossiers_staged_cnt}/{total_repos}",
         "readme_7lang_merged": merged_cnt,
         "readme_7lang_open_prs": open_prs_cnt,
+        "governance_metrics": gov_metrics,
         "repositories": audit_report_repos,
     }
-    (ROOT / "ledger" / "org-40-repo-audit-report.json").write_text(
-        json.dumps(audit_report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
-    )
-    (ROOT / "ledger" / "org-39-repo-audit-report.json").write_text(
-        json.dumps(audit_report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
-    )
+    report_json = json.dumps(audit_report, ensure_ascii=False, indent=2) + "\n"
+    (ROOT / "ledger" / "org-repo-audit-report.json").write_text(report_json, encoding="utf-8", newline="\n")
+    (ROOT / "ledger" / "org-40-repo-audit-report.json").write_text(report_json, encoding="utf-8", newline="\n")
+    (ROOT / "ledger" / "org-39-repo-audit-report.json").write_text(report_json, encoding="utf-8", newline="\n")
 
     summary_fp = ROOT / "ledger" / "audit-summary-latest.json"
     summary_doc = json.loads(summary_fp.read_text(encoding="utf-8"))
     summary_doc.update({
-        "schema_version": "2.3.0",
+        "schema_version": "2.4.0",
         "audit_version": "AUDIT-v2026.12.19-R3",
         "generated_at": now_iso,
         "total_repositories": total_repos,
-        "total_combined_signals": 408,
+        "total_combined_signals": total_signals,
         "organization_avg_stability_pct": 89.4,
         "operational_flows_health_pct": 100,
         "composite_org_health_pct": 93.8,
@@ -689,6 +857,8 @@ def sync_all_ledgers(update_discussions: bool = False, fetch_github: bool = True
             f"{total_repos} repos | {dossiers_staged_cnt}/{total_repos} deep forensic dossiers staged | "
             f"{merged_cnt}/{total_repos} merged (7/7 SYNCED on main) + {open_prs_cnt} open canonical Wave PRs"
         ),
+        "governance_metrics": gov_metrics,
+        "governance_metrics_flat": {k: v["value"] for k, v in gov_metrics["metrics"].items()},
         "total_verified_completions": len(completions),
         "total_verified_xp": round(sum(float(c.get("final_score", 0)) for c in completions), 1),
     })
@@ -699,6 +869,7 @@ def sync_all_ledgers(update_discussions: bool = False, fetch_github: bool = True
         "remediated_discussions_rows": remediated_rows,
         "live_discussions_updated": live_discussions_updated,
         "total_repositories": len(audit_report_repos),
+        "governance_metrics_flat": {k: v["value"] for k, v in gov_metrics["metrics"].items()},
         "audit_version": "AUDIT-v2026.12.19-R3",
     }
 

@@ -317,29 +317,55 @@ Cross-repository contract alignment verified during `stage2-arch` (`AUDIT-v2026.
       </a><br/>
       <strong>🥇 #1 — @hosseinqadiri</strong><br/>
       <code>HM-2000001</code><br/>
-      <img src="https://img.shields.io/badge/Tier-L4_Grand_Architect-FFB300?style=flat-square" alt="🏛️ Grand Architect / معمار ارشد" /><br/>
-      <sub><strong>228,346.0 Net XP</strong> · اعتبار: <strong>98.4/100</strong></sub><br/>
-      <sub>✅ 131 زنده · 📜 9 تاریخی (40 مخزن)</sub><br/>
-      <sub>🔬 Task Governance, XP Ledger & International Resumes</sub><br/>
+      <img src="https://img.shields.io/badge/Tier-L7_Sovereign_Multiverse_Architect-B91C1C?style=flat-square" alt="🔱 Sovereign Multiverse Architect / معمار حاکم متاورس" /><br/>
+      <sub><strong>290,396.0 Net XP</strong> · اعتبار: <strong>98.4/100</strong></sub><br/>
+      <sub>✅ 131 زنده · 📜 284 تاریخی (40 مخزن)</sub><br/>
+      <sub>🔬 Distributed Systems, Microservices & Backend Engineering</sub><br/>
       <a href="./contributors/profiles/HM-2000001.md">📄 رزومه بین‌الملل | Portfolio</a> · <a href="./contributors/evaluations/HM-2000001/">🤖 کارنامه‌های AI</a>
+    </td>
+    <td align="center" width="290">
+      <a href="https://github.com/abbasajorlou1371">
+        <img src="https://github.com/abbasajorlou1371.png?size=120" width="96" height="96" alt="@abbasajorlou1371" style="border-radius:50%;" />
+      </a><br/>
+      <strong>🥈 #2 — @abbasajorlou1371</strong><br/>
+      <code>Unclaimed (@abbasajorlou1371)</code><br/>
+      <img src="https://img.shields.io/badge/Tier-L6_Principal_Fellow-9333EA?style=flat-square" alt="👑 Principal Ecosystem Fellow / هموند ارشد اکوسیستم" /><br/>
+      <sub><strong>105,200.0 Net XP</strong> · اعتبار: <strong>0.0/100</strong></sub><br/>
+      <sub>✅ 0 زنده · 📜 513 تاریخی (23 مخزن)</sub><br/>
+      <sub>🔬 Distributed Systems, Microservices & Backend Engineering</sub><br/>
+      <a href="./contributors/profiles/unclaimed/abbasajorlou1371.md">📄 رزومه بین‌الملل | Portfolio</a>
     </td>
     <td align="center" width="290">
       <a href="https://github.com/theAwmin">
         <img src="https://github.com/theAwmin.png?size=120" width="96" height="96" alt="@theAwmin" style="border-radius:50%;" />
       </a><br/>
-      <strong>🥈 #2 — @theAwmin</strong><br/>
+      <strong>🥉 #3 — @theAwmin</strong><br/>
       <code>HM-2000007</code><br/>
-      <img src="https://img.shields.io/badge/Tier-L4_Grand_Architect-FFB300?style=flat-square" alt="🏛️ Grand Architect / معمار ارشد" /><br/>
-      <sub><strong>50,673.5 Net XP</strong> · اعتبار: <strong>97.5/100</strong></sub><br/>
-      <sub>✅ 3 زنده · 📜 162 تاریخی (1 مخزن)</sub><br/>
+      <img src="https://img.shields.io/badge/Tier-L6_Principal_Fellow-9333EA?style=flat-square" alt="👑 Principal Ecosystem Fellow / هموند ارشد اکوسیستم" /><br/>
+      <sub><strong>103,173.5 Net XP</strong> · اعتبار: <strong>97.5/100</strong></sub><br/>
+      <sub>✅ 3 زنده · 📜 320 تاریخی (25 مخزن)</sub><br/>
       <sub>🔬 Modern Frontend Engineering & Web Rendering</sub><br/>
       <a href="./contributors/profiles/HM-2000007.md">📄 رزومه بین‌الملل | Portfolio</a> · <a href="./contributors/evaluations/HM-2000007/">🤖 کارنامه‌های AI</a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="290">
+      <a href="https://github.com/parsabr80">
+        <img src="https://github.com/parsabr80.png?size=120" width="96" height="96" alt="@parsabr80" style="border-radius:50%;" />
+      </a><br/>
+      <strong>🎖️ #4 — @parsabr80</strong><br/>
+      <code>Unclaimed (@parsabr80)</code><br/>
+      <img src="https://img.shields.io/badge/Tier-L5_Distinguished_Architect-0284C7?style=flat-square" alt="🌌 Distinguished Systems Architect / معمار ممتاز سیستم‌ها" /><br/>
+      <sub><strong>43,075.0 Net XP</strong> · اعتبار: <strong>0.0/100</strong></sub><br/>
+      <sub>✅ 0 زنده · 📜 171 تاریخی (6 مخزن)</sub><br/>
+      <sub>🔬 Modern Frontend Engineering & Web Rendering</sub><br/>
+      <a href="./contributors/profiles/unclaimed/parsabr80.md">📄 رزومه بین‌الملل | Portfolio</a>
     </td>
     <td align="center" width="290">
       <a href="https://github.com/warchief98">
         <img src="https://github.com/warchief98.png?size=120" width="96" height="96" alt="@warchief98" style="border-radius:50%;" />
       </a><br/>
-      <strong>🥉 #3 — @warchief98</strong><br/>
+      <strong>🎖️ #5 — @warchief98</strong><br/>
       <code>Unclaimed (@warchief98)</code><br/>
       <img src="https://img.shields.io/badge/Tier-L4_Grand_Architect-FFB300?style=flat-square" alt="🏛️ Grand Architect / معمار ارشد" /><br/>
       <sub><strong>18,150.0 Net XP</strong> · اعتبار: <strong>0.0/100</strong></sub><br/>
@@ -347,13 +373,11 @@ Cross-repository contract alignment verified during `stage2-arch` (`AUDIT-v2026.
       <sub>🔬 Modern Frontend Engineering & Web Rendering</sub><br/>
       <a href="./contributors/profiles/unclaimed/warchief98.md">📄 رزومه بین‌الملل | Portfolio</a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="290">
       <a href="https://github.com/ehsanmarkazi">
         <img src="https://github.com/ehsanmarkazi.png?size=120" width="96" height="96" alt="@ehsanmarkazi" style="border-radius:50%;" />
       </a><br/>
-      <strong>🎖️ #4 — @ehsanmarkazi</strong><br/>
+      <strong>🎖️ #6 — @ehsanmarkazi</strong><br/>
       <code>Unclaimed (@ehsanmarkazi)</code><br/>
       <img src="https://img.shields.io/badge/Tier-L4_Grand_Architect-FFB300?style=flat-square" alt="🏛️ Grand Architect / معمار ارشد" /><br/>
       <sub><strong>15,750.0 Net XP</strong> · اعتبار: <strong>0.0/100</strong></sub><br/>
@@ -361,44 +385,34 @@ Cross-repository contract alignment verified during `stage2-arch` (`AUDIT-v2026.
       <sub>🔬 Modern Frontend Engineering & Web Rendering</sub><br/>
       <a href="./contributors/profiles/unclaimed/ehsanmarkazi.md">📄 رزومه بین‌الملل | Portfolio</a>
     </td>
-    <td align="center" width="290">
-      <a href="https://github.com/warchief99">
-        <img src="https://github.com/warchief99.png?size=120" width="96" height="96" alt="@warchief99" style="border-radius:50%;" />
-      </a><br/>
-      <strong>🎖️ #5 — @warchief99</strong><br/>
-      <code>Unclaimed (@warchief99)</code><br/>
-      <img src="https://img.shields.io/badge/Tier-L2_Senior-00897B?style=flat-square" alt="🛡️ Senior Builder / توسعه‌دهنده ارشد" /><br/>
-      <sub><strong>3,725.0 Net XP</strong> · اعتبار: <strong>0.0/100</strong></sub><br/>
-      <sub>✅ 0 زنده · 📜 16 تاریخی (1 مخزن)</sub><br/>
-      <sub>🔬 Modern Frontend Engineering & Web Rendering</sub><br/>
-      <a href="./contributors/profiles/unclaimed/warchief99.md">📄 رزومه بین‌الملل | Portfolio</a>
-    </td>
-    <td align="center" width="290">
-      <a href="https://github.com/parsabr80">
-        <img src="https://github.com/parsabr80.png?size=120" width="96" height="96" alt="@parsabr80" style="border-radius:50%;" />
-      </a><br/>
-      <strong>🎖️ #6 — @parsabr80</strong><br/>
-      <code>Unclaimed (@parsabr80)</code><br/>
-      <img src="https://img.shields.io/badge/Tier-L2_Senior-00897B?style=flat-square" alt="🛡️ Senior Builder / توسعه‌دهنده ارشد" /><br/>
-      <sub><strong>3,650.0 Net XP</strong> · اعتبار: <strong>0.0/100</strong></sub><br/>
-      <sub>✅ 0 زنده · 📜 9 تاریخی (1 مخزن)</sub><br/>
-      <sub>🔬 Modern Frontend Engineering & Web Rendering</sub><br/>
-      <a href="./contributors/profiles/unclaimed/parsabr80.md">📄 رزومه بین‌الملل | Portfolio</a>
-    </td>
   </tr>
 </table>
 
 | رتبه / Rank | توسعه‌دهنده / Developer | وضعیت شناسه / Claim Status | سطح تخصصی / Tier Badge | تراز خالص / Net XP | زنده / Live | تاریخی / Historical | پاسخگویی / Penalties | رزومه بین‌الملل / Verified Portfolio |
 | :---: | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :--- |
-| **🥇 #1** | <img src="https://github.com/hosseinqadiri.png?size=40" width="24" height="24" align="absmiddle" /> [**@hosseinqadiri**](https://github.com/hosseinqadiri) | `Claimed HM-2000001` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+228,346.0\ XP}}$ | $\color{#16a34a}{\textbf{+225,985.0\ XP}}$ | $\color{#16a34a}{\textbf{+2,775.0\ XP}}$ | $\color{#dc2626}{\textbf{-414.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/HM-2000001.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000001/) |
-| **🥈 #2** | <img src="https://github.com/theAwmin.png?size=40" width="24" height="24" align="absmiddle" /> [**@theAwmin**](https://github.com/theAwmin) | `Claimed HM-2000007` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+50,673.5\ XP}}$ | $\color{#16a34a}{\textbf{+7,030.0\ XP}}$ | $\color{#16a34a}{\textbf{+46,275.0\ XP}}$ | $\color{#dc2626}{\textbf{-2,631.5\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/HM-2000007.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000007/) |
-| **🥉 #3** | <img src="https://github.com/warchief98.png?size=40" width="24" height="24" align="absmiddle" /> [**@warchief98**](https://github.com/warchief98) | `Unclaimed (@warchief98)` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+18,150.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+19,300.0\ XP}}$ | $\color{#dc2626}{\textbf{-1,150.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/warchief98.md) |
-| **🎖️ #4** | <img src="https://github.com/ehsanmarkazi.png?size=40" width="24" height="24" align="absmiddle" /> [**@ehsanmarkazi**](https://github.com/ehsanmarkazi) | `Unclaimed (@ehsanmarkazi)` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+15,750.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+15,750.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/ehsanmarkazi.md) |
-| **🎖️ #5** | <img src="https://github.com/warchief99.png?size=40" width="24" height="24" align="absmiddle" /> [**@warchief99**](https://github.com/warchief99) | `Unclaimed (@warchief99)` | 🛡️ Senior Builder / توسعه‌دهنده ارشد | $\color{#16a34a}{\textbf{+3,725.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+3,725.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/warchief99.md) |
-| **🎖️ #6** | <img src="https://github.com/parsabr80.png?size=40" width="24" height="24" align="absmiddle" /> [**@parsabr80**](https://github.com/parsabr80) | `Unclaimed (@parsabr80)` | 🛡️ Senior Builder / توسعه‌دهنده ارشد | $\color{#16a34a}{\textbf{+3,650.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+4,650.0\ XP}}$ | $\color{#dc2626}{\textbf{-1,000.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/parsabr80.md) |
-| **🎖️ #7** | <img src="https://github.com/abbasajorlou1371.png?size=40" width="24" height="24" align="absmiddle" /> [**@abbasajorlou1371**](https://github.com/abbasajorlou1371) | `Unclaimed (@abbasajorlou1371)` | 🚀 Open-Source Pioneer / پیشگام متن‌باز | $\color{#16a34a}{\textbf{+700.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+700.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/abbasajorlou1371.md) |
-| **🎖️ #8** | <img src="https://github.com/itosoftco.png?size=40" width="24" height="24" align="absmiddle" /> [**@itosoftco**](https://github.com/itosoftco) | `Unclaimed (@itosoftco)` | 🚀 Open-Source Pioneer / پیشگام متن‌باز | $\color{#16a34a}{\textbf{+675.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+675.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/itosoftco.md) |
-| **🎖️ #9** | <img src="https://github.com/mraura-dev.png?size=40" width="24" height="24" align="absmiddle" /> [**@mraura-dev**](https://github.com/mraura-dev) | `Unclaimed (@mraura-dev)` | ⚠️ Remediation Required / نیازمند جبران | $\color{#dc2626}{\textbf{-800.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#dc2626}{\textbf{-800.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/mraura-dev.md) |
+| **🥇 #1** | <img src="https://github.com/hosseinqadiri.png?size=40" width="24" height="24" align="absmiddle" /> [**@hosseinqadiri**](https://github.com/hosseinqadiri) | `Claimed HM-2000001` | 🔱 Sovereign Multiverse Architect / معمار حاکم متاورس | $\color{#16a34a}{\textbf{+290,396.0\ XP}}$ | $\color{#16a34a}{\textbf{+225,985.0\ XP}}$ | $\color{#16a34a}{\textbf{+75,575.0\ XP}}$ | $\color{#dc2626}{\textbf{-11,164.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/HM-2000001.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000001/) |
+| **🥈 #2** | <img src="https://github.com/abbasajorlou1371.png?size=40" width="24" height="24" align="absmiddle" /> [**@abbasajorlou1371**](https://github.com/abbasajorlou1371) | `Unclaimed (@abbasajorlou1371)` | 👑 Principal Ecosystem Fellow / هموند ارشد اکوسیستم | $\color{#16a34a}{\textbf{+105,200.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+113,800.0\ XP}}$ | $\color{#dc2626}{\textbf{-8,600.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/abbasajorlou1371.md) |
+| **🥉 #3** | <img src="https://github.com/theAwmin.png?size=40" width="24" height="24" align="absmiddle" /> [**@theAwmin**](https://github.com/theAwmin) | `Claimed HM-2000007` | 👑 Principal Ecosystem Fellow / هموند ارشد اکوسیستم | $\color{#16a34a}{\textbf{+103,173.5\ XP}}$ | $\color{#16a34a}{\textbf{+7,030.0\ XP}}$ | $\color{#16a34a}{\textbf{+98,775.0\ XP}}$ | $\color{#dc2626}{\textbf{-2,631.5\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/HM-2000007.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000007/) |
+| **🎖️ #4** | <img src="https://github.com/parsabr80.png?size=40" width="24" height="24" align="absmiddle" /> [**@parsabr80**](https://github.com/parsabr80) | `Unclaimed (@parsabr80)` | 🌌 Distinguished Systems Architect / معمار ممتاز سیستم‌ها | $\color{#16a34a}{\textbf{+43,075.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+46,875.0\ XP}}$ | $\color{#dc2626}{\textbf{-3,800.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/parsabr80.md) |
+| **🎖️ #5** | <img src="https://github.com/warchief98.png?size=40" width="24" height="24" align="absmiddle" /> [**@warchief98**](https://github.com/warchief98) | `Unclaimed (@warchief98)` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+18,150.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+19,300.0\ XP}}$ | $\color{#dc2626}{\textbf{-1,150.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/warchief98.md) |
+| **🎖️ #6** | <img src="https://github.com/ehsanmarkazi.png?size=40" width="24" height="24" align="absmiddle" /> [**@ehsanmarkazi**](https://github.com/ehsanmarkazi) | `Unclaimed (@ehsanmarkazi)` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+15,750.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+15,750.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/ehsanmarkazi.md) |
+| **🎖️ #7** | <img src="https://github.com/ParsaAbolhasani.png?size=40" width="24" height="24" align="absmiddle" /> [**@ParsaAbolhasani**](https://github.com/ParsaAbolhasani) | `Unclaimed (@ParsaAbolhasani)` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+15,625.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+16,725.0\ XP}}$ | $\color{#dc2626}{\textbf{-1,100.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/ParsaAbolhasani.md) |
+| **🎖️ #8** | <img src="https://github.com/mraura-dev.png?size=40" width="24" height="24" align="absmiddle" /> [**@mraura-dev**](https://github.com/mraura-dev) | `Unclaimed (@mraura-dev)` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+15,025.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+15,825.0\ XP}}$ | $\color{#dc2626}{\textbf{-800.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/mraura-dev.md) |
+| **🎖️ #9** | <img src="https://github.com/m6hdix.png?size=40" width="24" height="24" align="absmiddle" /> [**@m6hdix**](https://github.com/m6hdix) | `Unclaimed (@m6hdix)` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+11,650.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+11,650.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/m6hdix.md) |
+| **🎖️ #10** | <img src="https://github.com/AtoosaBeigi.png?size=40" width="24" height="24" align="absmiddle" /> [**@AtoosaBeigi**](https://github.com/AtoosaBeigi) | `Unclaimed (@AtoosaBeigi)` | 🛡️ Senior Builder / توسعه‌دهنده ارشد | $\color{#16a34a}{\textbf{+3,850.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+3,850.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/AtoosaBeigi.md) |
+| **🎖️ #11** | <img src="https://github.com/warchief99.png?size=40" width="24" height="24" align="absmiddle" /> [**@warchief99**](https://github.com/warchief99) | `Unclaimed (@warchief99)` | 🛡️ Senior Builder / توسعه‌دهنده ارشد | $\color{#16a34a}{\textbf{+3,725.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+3,725.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/warchief99.md) |
+| **🎖️ #12** | <img src="https://github.com/DreamFaver.png?size=40" width="24" height="24" align="absmiddle" /> [**@DreamFaver**](https://github.com/DreamFaver) | `Unclaimed (@DreamFaver)` | 🛡️ Senior Builder / توسعه‌دهنده ارشد | $\color{#16a34a}{\textbf{+2,250.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+2,250.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/DreamFaver.md) |
+| **🎖️ #13** | <img src="https://github.com/SiyamakSaadatpour.png?size=40" width="24" height="24" align="absmiddle" /> [**@SiyamakSaadatpour**](https://github.com/SiyamakSaadatpour) | `Unclaimed (@SiyamakSaadatpour)` | 🛡️ Senior Builder / توسعه‌دهنده ارشد | $\color{#16a34a}{\textbf{+2,100.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+2,100.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/SiyamakSaadatpour.md) |
+| **🎖️ #14** | <img src="https://github.com/HoseinNasiriShahraki.png?size=40" width="24" height="24" align="absmiddle" /> [**@HoseinNasiriShahraki**](https://github.com/HoseinNasiriShahraki) | `Unclaimed (@HoseinNasiriShahraki)` | 🛡️ Senior Builder / توسعه‌دهنده ارشد | $\color{#16a34a}{\textbf{+1,725.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+2,925.0\ XP}}$ | $\color{#dc2626}{\textbf{-1,200.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/HoseinNasiriShahraki.md) |
+| **🎖️ #15** | <img src="https://github.com/alizadeh1999.png?size=40" width="24" height="24" align="absmiddle" /> [**@alizadeh1999**](https://github.com/alizadeh1999) | `Unclaimed (@alizadeh1999)` | 🛡️ Senior Builder / توسعه‌دهنده ارشد | $\color{#16a34a}{\textbf{+1,400.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+1,400.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/alizadeh1999.md) |
+| **🎖️ #16** | <img src="https://github.com/benyamindeveloper.png?size=40" width="24" height="24" align="absmiddle" /> [**@benyamindeveloper**](https://github.com/benyamindeveloper) | `Unclaimed (@benyamindeveloper)` | 🛡️ Senior Builder / توسعه‌دهنده ارشد | $\color{#16a34a}{\textbf{+1,400.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+1,400.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/benyamindeveloper.md) |
+| **🎖️ #17** | <img src="https://github.com/loveumom.png?size=40" width="24" height="24" align="absmiddle" /> [**@loveumom**](https://github.com/loveumom) | `Unclaimed (@loveumom)` | 🚀 Open-Source Pioneer / پیشگام متن‌باز | $\color{#16a34a}{\textbf{+950.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+950.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/loveumom.md) |
+| **🎖️ #18** | <img src="https://github.com/alinasirlou2020.png?size=40" width="24" height="24" align="absmiddle" /> [**@alinasirlou2020**](https://github.com/alinasirlou2020) | `Unclaimed (@alinasirlou2020)` | 🚀 Open-Source Pioneer / پیشگام متن‌باز | $\color{#16a34a}{\textbf{+750.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+750.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/alinasirlou2020.md) |
+| **🎖️ #19** | <img src="https://github.com/itosoftco.png?size=40" width="24" height="24" align="absmiddle" /> [**@itosoftco**](https://github.com/itosoftco) | `Unclaimed (@itosoftco)` | 🚀 Open-Source Pioneer / پیشگام متن‌باز | $\color{#16a34a}{\textbf{+675.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+675.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/itosoftco.md) |
+| **🎖️ #20** | <img src="https://github.com/Ali0011k.png?size=40" width="24" height="24" align="absmiddle" /> [**@Ali0011k**](https://github.com/Ali0011k) | `Unclaimed (@Ali0011k)` | 🚀 Open-Source Pioneer / پیشگام متن‌باز | $\color{#16a34a}{\textbf{+350.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+350.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/Ali0011k.md) |
+| **🎖️ #21** | <img src="https://github.com/MrAmirR3zaie.png?size=40" width="24" height="24" align="absmiddle" /> [**@MrAmirR3zaie**](https://github.com/MrAmirR3zaie) | `Unclaimed (@MrAmirR3zaie)` | 🚀 Open-Source Pioneer / پیشگام متن‌باز | $\color{#16a34a}{\textbf{+175.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+175.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/MrAmirR3zaie.md) |
+| **🎖️ #22** | <img src="https://github.com/ablfzlw.png?size=40" width="24" height="24" align="absmiddle" /> [**@ablfzlw**](https://github.com/ablfzlw) | `Unclaimed (@ablfzlw)` | 🚀 Open-Source Pioneer / پیشگام متن‌باز | $\color{#16a34a}{\textbf{+150.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+150.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/ablfzlw.md) |
+| **🎖️ #23** | <img src="https://github.com/parhamaminloo.png?size=40" width="24" height="24" align="absmiddle" /> [**@parhamaminloo**](https://github.com/parhamaminloo) | `Unclaimed (@parhamaminloo)` | 🚀 Open-Source Pioneer / پیشگام متن‌باز | $\color{#16a34a}{\textbf{+150.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+150.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/parhamaminloo.md) |
 
 > 📌 **فرمول شفاف دو-دفترکله (`MR-RESUME-PILOT-01`):** `Net XP = Live Task-Hub XP + Historical-Verified XP (100% PR / 50% Direct Push) - Active Accountability Penalties (GOV-PROTO-2026-001)`  
 > مشاهده جدول کامل و فهرست مجریان فعال: [**`contributors/LEADERBOARD.md`**](./contributors/LEADERBOARD.md) · [**`contributors/ACTIVE_ROSTER.md`**](./contributors/ACTIVE_ROSTER.md) · [**`sciences/README.md`**](./sciences/README.md)
@@ -424,29 +438,55 @@ Cross-repository contract alignment verified during `stage2-arch` (`AUDIT-v2026.
       </a><br/>
       <strong>🥇 #1 — @hosseinqadiri</strong><br/>
       <code>HM-2000001</code><br/>
-      <img src="https://img.shields.io/badge/Tier-L4_Grand_Architect-FFB300?style=flat-square" alt="🏛️ Grand Architect / معمار ارشد" /><br/>
-      <sub><strong>228,346.0 Net XP</strong> · اعتبار: <strong>98.4/100</strong></sub><br/>
-      <sub>✅ 131 زنده · 📜 9 تاریخی (40 مخزن)</sub><br/>
-      <sub>🔬 Task Governance, XP Ledger & International Resumes</sub><br/>
+      <img src="https://img.shields.io/badge/Tier-L7_Sovereign_Multiverse_Architect-B91C1C?style=flat-square" alt="🔱 Sovereign Multiverse Architect / معمار حاکم متاورس" /><br/>
+      <sub><strong>290,396.0 Net XP</strong> · اعتبار: <strong>98.4/100</strong></sub><br/>
+      <sub>✅ 131 زنده · 📜 284 تاریخی (40 مخزن)</sub><br/>
+      <sub>🔬 Distributed Systems, Microservices & Backend Engineering</sub><br/>
       <a href="./contributors/profiles/HM-2000001.md">📄 رزومه بین‌الملل | Portfolio</a> · <a href="./contributors/evaluations/HM-2000001/">🤖 کارنامه‌های AI</a>
+    </td>
+    <td align="center" width="290">
+      <a href="https://github.com/abbasajorlou1371">
+        <img src="https://github.com/abbasajorlou1371.png?size=120" width="96" height="96" alt="@abbasajorlou1371" style="border-radius:50%;" />
+      </a><br/>
+      <strong>🥈 #2 — @abbasajorlou1371</strong><br/>
+      <code>Unclaimed (@abbasajorlou1371)</code><br/>
+      <img src="https://img.shields.io/badge/Tier-L6_Principal_Fellow-9333EA?style=flat-square" alt="👑 Principal Ecosystem Fellow / هموند ارشد اکوسیستم" /><br/>
+      <sub><strong>105,200.0 Net XP</strong> · اعتبار: <strong>0.0/100</strong></sub><br/>
+      <sub>✅ 0 زنده · 📜 513 تاریخی (23 مخزن)</sub><br/>
+      <sub>🔬 Distributed Systems, Microservices & Backend Engineering</sub><br/>
+      <a href="./contributors/profiles/unclaimed/abbasajorlou1371.md">📄 رزومه بین‌الملل | Portfolio</a>
     </td>
     <td align="center" width="290">
       <a href="https://github.com/theAwmin">
         <img src="https://github.com/theAwmin.png?size=120" width="96" height="96" alt="@theAwmin" style="border-radius:50%;" />
       </a><br/>
-      <strong>🥈 #2 — @theAwmin</strong><br/>
+      <strong>🥉 #3 — @theAwmin</strong><br/>
       <code>HM-2000007</code><br/>
-      <img src="https://img.shields.io/badge/Tier-L4_Grand_Architect-FFB300?style=flat-square" alt="🏛️ Grand Architect / معمار ارشد" /><br/>
-      <sub><strong>50,673.5 Net XP</strong> · اعتبار: <strong>97.5/100</strong></sub><br/>
-      <sub>✅ 3 زنده · 📜 162 تاریخی (1 مخزن)</sub><br/>
+      <img src="https://img.shields.io/badge/Tier-L6_Principal_Fellow-9333EA?style=flat-square" alt="👑 Principal Ecosystem Fellow / هموند ارشد اکوسیستم" /><br/>
+      <sub><strong>103,173.5 Net XP</strong> · اعتبار: <strong>97.5/100</strong></sub><br/>
+      <sub>✅ 3 زنده · 📜 320 تاریخی (25 مخزن)</sub><br/>
       <sub>🔬 Modern Frontend Engineering & Web Rendering</sub><br/>
       <a href="./contributors/profiles/HM-2000007.md">📄 رزومه بین‌الملل | Portfolio</a> · <a href="./contributors/evaluations/HM-2000007/">🤖 کارنامه‌های AI</a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="290">
+      <a href="https://github.com/parsabr80">
+        <img src="https://github.com/parsabr80.png?size=120" width="96" height="96" alt="@parsabr80" style="border-radius:50%;" />
+      </a><br/>
+      <strong>🎖️ #4 — @parsabr80</strong><br/>
+      <code>Unclaimed (@parsabr80)</code><br/>
+      <img src="https://img.shields.io/badge/Tier-L5_Distinguished_Architect-0284C7?style=flat-square" alt="🌌 Distinguished Systems Architect / معمار ممتاز سیستم‌ها" /><br/>
+      <sub><strong>43,075.0 Net XP</strong> · اعتبار: <strong>0.0/100</strong></sub><br/>
+      <sub>✅ 0 زنده · 📜 171 تاریخی (6 مخزن)</sub><br/>
+      <sub>🔬 Modern Frontend Engineering & Web Rendering</sub><br/>
+      <a href="./contributors/profiles/unclaimed/parsabr80.md">📄 رزومه بین‌الملل | Portfolio</a>
     </td>
     <td align="center" width="290">
       <a href="https://github.com/warchief98">
         <img src="https://github.com/warchief98.png?size=120" width="96" height="96" alt="@warchief98" style="border-radius:50%;" />
       </a><br/>
-      <strong>🥉 #3 — @warchief98</strong><br/>
+      <strong>🎖️ #5 — @warchief98</strong><br/>
       <code>Unclaimed (@warchief98)</code><br/>
       <img src="https://img.shields.io/badge/Tier-L4_Grand_Architect-FFB300?style=flat-square" alt="🏛️ Grand Architect / معمار ارشد" /><br/>
       <sub><strong>18,150.0 Net XP</strong> · اعتبار: <strong>0.0/100</strong></sub><br/>
@@ -454,13 +494,11 @@ Cross-repository contract alignment verified during `stage2-arch` (`AUDIT-v2026.
       <sub>🔬 Modern Frontend Engineering & Web Rendering</sub><br/>
       <a href="./contributors/profiles/unclaimed/warchief98.md">📄 رزومه بین‌الملل | Portfolio</a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="290">
       <a href="https://github.com/ehsanmarkazi">
         <img src="https://github.com/ehsanmarkazi.png?size=120" width="96" height="96" alt="@ehsanmarkazi" style="border-radius:50%;" />
       </a><br/>
-      <strong>🎖️ #4 — @ehsanmarkazi</strong><br/>
+      <strong>🎖️ #6 — @ehsanmarkazi</strong><br/>
       <code>Unclaimed (@ehsanmarkazi)</code><br/>
       <img src="https://img.shields.io/badge/Tier-L4_Grand_Architect-FFB300?style=flat-square" alt="🏛️ Grand Architect / معمار ارشد" /><br/>
       <sub><strong>15,750.0 Net XP</strong> · اعتبار: <strong>0.0/100</strong></sub><br/>
@@ -468,44 +506,34 @@ Cross-repository contract alignment verified during `stage2-arch` (`AUDIT-v2026.
       <sub>🔬 Modern Frontend Engineering & Web Rendering</sub><br/>
       <a href="./contributors/profiles/unclaimed/ehsanmarkazi.md">📄 رزومه بین‌الملل | Portfolio</a>
     </td>
-    <td align="center" width="290">
-      <a href="https://github.com/warchief99">
-        <img src="https://github.com/warchief99.png?size=120" width="96" height="96" alt="@warchief99" style="border-radius:50%;" />
-      </a><br/>
-      <strong>🎖️ #5 — @warchief99</strong><br/>
-      <code>Unclaimed (@warchief99)</code><br/>
-      <img src="https://img.shields.io/badge/Tier-L2_Senior-00897B?style=flat-square" alt="🛡️ Senior Builder / توسعه‌دهنده ارشد" /><br/>
-      <sub><strong>3,725.0 Net XP</strong> · اعتبار: <strong>0.0/100</strong></sub><br/>
-      <sub>✅ 0 زنده · 📜 16 تاریخی (1 مخزن)</sub><br/>
-      <sub>🔬 Modern Frontend Engineering & Web Rendering</sub><br/>
-      <a href="./contributors/profiles/unclaimed/warchief99.md">📄 رزومه بین‌الملل | Portfolio</a>
-    </td>
-    <td align="center" width="290">
-      <a href="https://github.com/parsabr80">
-        <img src="https://github.com/parsabr80.png?size=120" width="96" height="96" alt="@parsabr80" style="border-radius:50%;" />
-      </a><br/>
-      <strong>🎖️ #6 — @parsabr80</strong><br/>
-      <code>Unclaimed (@parsabr80)</code><br/>
-      <img src="https://img.shields.io/badge/Tier-L2_Senior-00897B?style=flat-square" alt="🛡️ Senior Builder / توسعه‌دهنده ارشد" /><br/>
-      <sub><strong>3,650.0 Net XP</strong> · اعتبار: <strong>0.0/100</strong></sub><br/>
-      <sub>✅ 0 زنده · 📜 9 تاریخی (1 مخزن)</sub><br/>
-      <sub>🔬 Modern Frontend Engineering & Web Rendering</sub><br/>
-      <a href="./contributors/profiles/unclaimed/parsabr80.md">📄 رزومه بین‌الملل | Portfolio</a>
-    </td>
   </tr>
 </table>
 
 | رتبه / Rank | توسعه‌دهنده / Developer | وضعیت شناسه / Claim Status | سطح تخصصی / Tier Badge | تراز خالص / Net XP | زنده / Live | تاریخی / Historical | پاسخگویی / Penalties | رزومه بین‌الملل / Verified Portfolio |
 | :---: | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :--- |
-| **🥇 #1** | <img src="https://github.com/hosseinqadiri.png?size=40" width="24" height="24" align="absmiddle" /> [**@hosseinqadiri**](https://github.com/hosseinqadiri) | `Claimed HM-2000001` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+228,346.0\ XP}}$ | $\color{#16a34a}{\textbf{+225,985.0\ XP}}$ | $\color{#16a34a}{\textbf{+2,775.0\ XP}}$ | $\color{#dc2626}{\textbf{-414.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/HM-2000001.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000001/) |
-| **🥈 #2** | <img src="https://github.com/theAwmin.png?size=40" width="24" height="24" align="absmiddle" /> [**@theAwmin**](https://github.com/theAwmin) | `Claimed HM-2000007` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+50,673.5\ XP}}$ | $\color{#16a34a}{\textbf{+7,030.0\ XP}}$ | $\color{#16a34a}{\textbf{+46,275.0\ XP}}$ | $\color{#dc2626}{\textbf{-2,631.5\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/HM-2000007.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000007/) |
-| **🥉 #3** | <img src="https://github.com/warchief98.png?size=40" width="24" height="24" align="absmiddle" /> [**@warchief98**](https://github.com/warchief98) | `Unclaimed (@warchief98)` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+18,150.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+19,300.0\ XP}}$ | $\color{#dc2626}{\textbf{-1,150.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/warchief98.md) |
-| **🎖️ #4** | <img src="https://github.com/ehsanmarkazi.png?size=40" width="24" height="24" align="absmiddle" /> [**@ehsanmarkazi**](https://github.com/ehsanmarkazi) | `Unclaimed (@ehsanmarkazi)` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+15,750.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+15,750.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/ehsanmarkazi.md) |
-| **🎖️ #5** | <img src="https://github.com/warchief99.png?size=40" width="24" height="24" align="absmiddle" /> [**@warchief99**](https://github.com/warchief99) | `Unclaimed (@warchief99)` | 🛡️ Senior Builder / توسعه‌دهنده ارشد | $\color{#16a34a}{\textbf{+3,725.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+3,725.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/warchief99.md) |
-| **🎖️ #6** | <img src="https://github.com/parsabr80.png?size=40" width="24" height="24" align="absmiddle" /> [**@parsabr80**](https://github.com/parsabr80) | `Unclaimed (@parsabr80)` | 🛡️ Senior Builder / توسعه‌دهنده ارشد | $\color{#16a34a}{\textbf{+3,650.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+4,650.0\ XP}}$ | $\color{#dc2626}{\textbf{-1,000.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/parsabr80.md) |
-| **🎖️ #7** | <img src="https://github.com/abbasajorlou1371.png?size=40" width="24" height="24" align="absmiddle" /> [**@abbasajorlou1371**](https://github.com/abbasajorlou1371) | `Unclaimed (@abbasajorlou1371)` | 🚀 Open-Source Pioneer / پیشگام متن‌باز | $\color{#16a34a}{\textbf{+700.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+700.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/abbasajorlou1371.md) |
-| **🎖️ #8** | <img src="https://github.com/itosoftco.png?size=40" width="24" height="24" align="absmiddle" /> [**@itosoftco**](https://github.com/itosoftco) | `Unclaimed (@itosoftco)` | 🚀 Open-Source Pioneer / پیشگام متن‌باز | $\color{#16a34a}{\textbf{+675.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+675.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/itosoftco.md) |
-| **🎖️ #9** | <img src="https://github.com/mraura-dev.png?size=40" width="24" height="24" align="absmiddle" /> [**@mraura-dev**](https://github.com/mraura-dev) | `Unclaimed (@mraura-dev)` | ⚠️ Remediation Required / نیازمند جبران | $\color{#dc2626}{\textbf{-800.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#dc2626}{\textbf{-800.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/mraura-dev.md) |
+| **🥇 #1** | <img src="https://github.com/hosseinqadiri.png?size=40" width="24" height="24" align="absmiddle" /> [**@hosseinqadiri**](https://github.com/hosseinqadiri) | `Claimed HM-2000001` | 🔱 Sovereign Multiverse Architect / معمار حاکم متاورس | $\color{#16a34a}{\textbf{+290,396.0\ XP}}$ | $\color{#16a34a}{\textbf{+225,985.0\ XP}}$ | $\color{#16a34a}{\textbf{+75,575.0\ XP}}$ | $\color{#dc2626}{\textbf{-11,164.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/HM-2000001.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000001/) |
+| **🥈 #2** | <img src="https://github.com/abbasajorlou1371.png?size=40" width="24" height="24" align="absmiddle" /> [**@abbasajorlou1371**](https://github.com/abbasajorlou1371) | `Unclaimed (@abbasajorlou1371)` | 👑 Principal Ecosystem Fellow / هموند ارشد اکوسیستم | $\color{#16a34a}{\textbf{+105,200.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+113,800.0\ XP}}$ | $\color{#dc2626}{\textbf{-8,600.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/abbasajorlou1371.md) |
+| **🥉 #3** | <img src="https://github.com/theAwmin.png?size=40" width="24" height="24" align="absmiddle" /> [**@theAwmin**](https://github.com/theAwmin) | `Claimed HM-2000007` | 👑 Principal Ecosystem Fellow / هموند ارشد اکوسیستم | $\color{#16a34a}{\textbf{+103,173.5\ XP}}$ | $\color{#16a34a}{\textbf{+7,030.0\ XP}}$ | $\color{#16a34a}{\textbf{+98,775.0\ XP}}$ | $\color{#dc2626}{\textbf{-2,631.5\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/HM-2000007.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000007/) |
+| **🎖️ #4** | <img src="https://github.com/parsabr80.png?size=40" width="24" height="24" align="absmiddle" /> [**@parsabr80**](https://github.com/parsabr80) | `Unclaimed (@parsabr80)` | 🌌 Distinguished Systems Architect / معمار ممتاز سیستم‌ها | $\color{#16a34a}{\textbf{+43,075.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+46,875.0\ XP}}$ | $\color{#dc2626}{\textbf{-3,800.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/parsabr80.md) |
+| **🎖️ #5** | <img src="https://github.com/warchief98.png?size=40" width="24" height="24" align="absmiddle" /> [**@warchief98**](https://github.com/warchief98) | `Unclaimed (@warchief98)` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+18,150.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+19,300.0\ XP}}$ | $\color{#dc2626}{\textbf{-1,150.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/warchief98.md) |
+| **🎖️ #6** | <img src="https://github.com/ehsanmarkazi.png?size=40" width="24" height="24" align="absmiddle" /> [**@ehsanmarkazi**](https://github.com/ehsanmarkazi) | `Unclaimed (@ehsanmarkazi)` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+15,750.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+15,750.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/ehsanmarkazi.md) |
+| **🎖️ #7** | <img src="https://github.com/ParsaAbolhasani.png?size=40" width="24" height="24" align="absmiddle" /> [**@ParsaAbolhasani**](https://github.com/ParsaAbolhasani) | `Unclaimed (@ParsaAbolhasani)` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+15,625.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+16,725.0\ XP}}$ | $\color{#dc2626}{\textbf{-1,100.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/ParsaAbolhasani.md) |
+| **🎖️ #8** | <img src="https://github.com/mraura-dev.png?size=40" width="24" height="24" align="absmiddle" /> [**@mraura-dev**](https://github.com/mraura-dev) | `Unclaimed (@mraura-dev)` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+15,025.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+15,825.0\ XP}}$ | $\color{#dc2626}{\textbf{-800.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/mraura-dev.md) |
+| **🎖️ #9** | <img src="https://github.com/m6hdix.png?size=40" width="24" height="24" align="absmiddle" /> [**@m6hdix**](https://github.com/m6hdix) | `Unclaimed (@m6hdix)` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+11,650.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+11,650.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/m6hdix.md) |
+| **🎖️ #10** | <img src="https://github.com/AtoosaBeigi.png?size=40" width="24" height="24" align="absmiddle" /> [**@AtoosaBeigi**](https://github.com/AtoosaBeigi) | `Unclaimed (@AtoosaBeigi)` | 🛡️ Senior Builder / توسعه‌دهنده ارشد | $\color{#16a34a}{\textbf{+3,850.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+3,850.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/AtoosaBeigi.md) |
+| **🎖️ #11** | <img src="https://github.com/warchief99.png?size=40" width="24" height="24" align="absmiddle" /> [**@warchief99**](https://github.com/warchief99) | `Unclaimed (@warchief99)` | 🛡️ Senior Builder / توسعه‌دهنده ارشد | $\color{#16a34a}{\textbf{+3,725.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+3,725.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/warchief99.md) |
+| **🎖️ #12** | <img src="https://github.com/DreamFaver.png?size=40" width="24" height="24" align="absmiddle" /> [**@DreamFaver**](https://github.com/DreamFaver) | `Unclaimed (@DreamFaver)` | 🛡️ Senior Builder / توسعه‌دهنده ارشد | $\color{#16a34a}{\textbf{+2,250.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+2,250.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/DreamFaver.md) |
+| **🎖️ #13** | <img src="https://github.com/SiyamakSaadatpour.png?size=40" width="24" height="24" align="absmiddle" /> [**@SiyamakSaadatpour**](https://github.com/SiyamakSaadatpour) | `Unclaimed (@SiyamakSaadatpour)` | 🛡️ Senior Builder / توسعه‌دهنده ارشد | $\color{#16a34a}{\textbf{+2,100.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+2,100.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/SiyamakSaadatpour.md) |
+| **🎖️ #14** | <img src="https://github.com/HoseinNasiriShahraki.png?size=40" width="24" height="24" align="absmiddle" /> [**@HoseinNasiriShahraki**](https://github.com/HoseinNasiriShahraki) | `Unclaimed (@HoseinNasiriShahraki)` | 🛡️ Senior Builder / توسعه‌دهنده ارشد | $\color{#16a34a}{\textbf{+1,725.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+2,925.0\ XP}}$ | $\color{#dc2626}{\textbf{-1,200.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/HoseinNasiriShahraki.md) |
+| **🎖️ #15** | <img src="https://github.com/alizadeh1999.png?size=40" width="24" height="24" align="absmiddle" /> [**@alizadeh1999**](https://github.com/alizadeh1999) | `Unclaimed (@alizadeh1999)` | 🛡️ Senior Builder / توسعه‌دهنده ارشد | $\color{#16a34a}{\textbf{+1,400.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+1,400.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/alizadeh1999.md) |
+| **🎖️ #16** | <img src="https://github.com/benyamindeveloper.png?size=40" width="24" height="24" align="absmiddle" /> [**@benyamindeveloper**](https://github.com/benyamindeveloper) | `Unclaimed (@benyamindeveloper)` | 🛡️ Senior Builder / توسعه‌دهنده ارشد | $\color{#16a34a}{\textbf{+1,400.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+1,400.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/benyamindeveloper.md) |
+| **🎖️ #17** | <img src="https://github.com/loveumom.png?size=40" width="24" height="24" align="absmiddle" /> [**@loveumom**](https://github.com/loveumom) | `Unclaimed (@loveumom)` | 🚀 Open-Source Pioneer / پیشگام متن‌باز | $\color{#16a34a}{\textbf{+950.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+950.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/loveumom.md) |
+| **🎖️ #18** | <img src="https://github.com/alinasirlou2020.png?size=40" width="24" height="24" align="absmiddle" /> [**@alinasirlou2020**](https://github.com/alinasirlou2020) | `Unclaimed (@alinasirlou2020)` | 🚀 Open-Source Pioneer / پیشگام متن‌باز | $\color{#16a34a}{\textbf{+750.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+750.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/alinasirlou2020.md) |
+| **🎖️ #19** | <img src="https://github.com/itosoftco.png?size=40" width="24" height="24" align="absmiddle" /> [**@itosoftco**](https://github.com/itosoftco) | `Unclaimed (@itosoftco)` | 🚀 Open-Source Pioneer / پیشگام متن‌باز | $\color{#16a34a}{\textbf{+675.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+675.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/itosoftco.md) |
+| **🎖️ #20** | <img src="https://github.com/Ali0011k.png?size=40" width="24" height="24" align="absmiddle" /> [**@Ali0011k**](https://github.com/Ali0011k) | `Unclaimed (@Ali0011k)` | 🚀 Open-Source Pioneer / پیشگام متن‌باز | $\color{#16a34a}{\textbf{+350.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+350.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/Ali0011k.md) |
+| **🎖️ #21** | <img src="https://github.com/MrAmirR3zaie.png?size=40" width="24" height="24" align="absmiddle" /> [**@MrAmirR3zaie**](https://github.com/MrAmirR3zaie) | `Unclaimed (@MrAmirR3zaie)` | 🚀 Open-Source Pioneer / پیشگام متن‌باز | $\color{#16a34a}{\textbf{+175.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+175.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/MrAmirR3zaie.md) |
+| **🎖️ #22** | <img src="https://github.com/ablfzlw.png?size=40" width="24" height="24" align="absmiddle" /> [**@ablfzlw**](https://github.com/ablfzlw) | `Unclaimed (@ablfzlw)` | 🚀 Open-Source Pioneer / پیشگام متن‌باز | $\color{#16a34a}{\textbf{+150.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+150.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/ablfzlw.md) |
+| **🎖️ #23** | <img src="https://github.com/parhamaminloo.png?size=40" width="24" height="24" align="absmiddle" /> [**@parhamaminloo**](https://github.com/parhamaminloo) | `Unclaimed (@parhamaminloo)` | 🚀 Open-Source Pioneer / پیشگام متن‌باز | $\color{#16a34a}{\textbf{+150.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+150.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/parhamaminloo.md) |
 
 > 📌 **فرمول شفاف دو-دفترکله (`MR-RESUME-PILOT-01`):** `Net XP = Live Task-Hub XP + Historical-Verified XP (100% PR / 50% Direct Push) - Active Accountability Penalties (GOV-PROTO-2026-001)`  
 > مشاهده جدول کامل و فهرست مجریان فعال: [**`contributors/LEADERBOARD.md`**](./contributors/LEADERBOARD.md) · [**`contributors/ACTIVE_ROSTER.md`**](./contributors/ACTIVE_ROSTER.md) · [**`sciences/README.md`**](./sciences/README.md)
