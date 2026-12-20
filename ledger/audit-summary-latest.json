@@ -3,7 +3,7 @@
   "producer_repo": "WORLD-OF-METARANG/audit-engine",
   "infra_audit_bale_group_id": "6129972728",
   "audit_version": "AUDIT-v2026.12.19-R3",
-  "generated_at": "2026-12-20T20:31:08Z",
+  "generated_at": "2026-12-20T20:48:32Z",
   "total_repositories": 40,
   "total_combined_signals": 408,
   "organization_avg_stability_pct": 89.4,
@@ -15,9 +15,9 @@
   "security_gate_held_count": 6,
   "healed_discussion_titles_count": 42,
   "forensic_dossiers_staged": "40/40",
-  "readme_7lang_merged_count": 20,
-  "readme_7lang_open_prs_count": 20,
-  "readme_rollout_summary": "40 repos | 40/40 deep forensic dossiers staged | 20/40 merged (7/7 SYNCED on main) + 20 open canonical Wave PRs",
-  "total_verified_completions": 99,
-  "total_verified_xp": 173861.0
+  "readme_7lang_merged_count": 40,
+  "readme_7lang_open_prs_count": 0,
+  "readme_rollout_summary": "40 repos | 40/40 deep forensic dossiers staged | 40/40 merged (7/7 SYNCED on main) + 0 open canonical Wave PRs",
+  "total_verified_completions": 120,
+  "total_verified_xp": 222100.0
 }
