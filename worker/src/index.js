@@ -14,6 +14,7 @@ import {
   buildXpAwardPayload,
   dispatchXpAwardNotification,
   isValidCitizenId,
+  applyAutoClaimToLedgers,
 } from "./xp-notify.js";
 import { ensureAndApplyIssueTaxonomyLabels } from "./taxonomy-labels.js";
 /**
@@ -265,6 +266,89 @@ async function putRepoFile(env, repo, path, textContent, message, branch = "main
       ...(sha ? { sha } : {}),
     }),
   });
+}
+
+async function deleteRepoFile(env, repo, path, message, branch = "main", sha) {
+  return ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/contents/${path}`, {
+    method: "DELETE",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message, branch, sha }),
+  });
+}
+
+async function claimUnclaimedProfileOnMerge(env, githubLogin, citizenId) {
+  const cleanLogin = String(githubLogin || "").replace(/^@/, "").trim();
+  const cleanCid = String(citizenId || "").trim().toUpperCase();
+  if (!cleanLogin || !isValidCitizenId(cleanCid)) {
+    return { claimed: false, reason: "invalid_identity" };
+  }
+
+  let histFile = null;
+  let accFile = null;
+  let unclaimedFile = null;
+  try {
+    histFile = await getRepoFile(env, env.HUB_REPO, "ledger/historical-deliveries.json", env.HUB_BRANCH);
+  } catch {}
+  try {
+    accFile = await getRepoFile(env, env.HUB_REPO, "ledger/accountability-log.json", env.HUB_BRANCH);
+  } catch {}
+
+  const unclaimedPath = `contributors/profiles/unclaimed/${cleanLogin}.md`;
+  try {
+    unclaimedFile = await getRepoFile(env, env.HUB_REPO, unclaimedPath, env.HUB_BRANCH);
+  } catch {}
+
+  const histDoc = histFile ? JSON.parse(histFile.text) : null;
+  const accDoc = accFile ? JSON.parse(accFile.text) : null;
+  const migration = applyAutoClaimToLedgers(cleanLogin, cleanCid, histDoc, accDoc);
+
+  if (migration.historicalUpdated > 0 && histFile) {
+    histDoc.updated_at = new Date().toISOString();
+    await putRepoFile(
+      env,
+      env.HUB_REPO,
+      "ledger/historical-deliveries.json",
+      JSON.stringify(histDoc, null, 2) + "\n",
+      `chore(claim): bind historical deliveries for @${cleanLogin} to ${cleanCid}`,
+      env.HUB_BRANCH,
+      histFile.sha
+    );
+  }
+
+  if (migration.accountabilityUpdated > 0 && accFile) {
+    accDoc.updated_at = new Date().toISOString();
+    await putRepoFile(
+      env,
+      env.HUB_REPO,
+      "ledger/accountability-log.json",
+      JSON.stringify(accDoc, null, 2) + "\n",
+      `chore(claim): bind accountability records for @${cleanLogin} to ${cleanCid}`,
+      env.HUB_BRANCH,
+      accFile.sha
+    );
+  }
+
+  let removedUnclaimedProfile = false;
+  if (unclaimedFile && unclaimedFile.sha) {
+    await deleteRepoFile(
+      env,
+      env.HUB_REPO,
+      unclaimedPath,
+      `chore(claim): migrate unclaimed profile @${cleanLogin} into ${cleanCid}`,
+      env.HUB_BRANCH,
+      unclaimedFile.sha
+    );
+    removedUnclaimedProfile = true;
+  }
+
+  return {
+    claimed: migration.claimed || removedUnclaimedProfile,
+    github_login: cleanLogin,
+    citizen_id: cleanCid,
+    historical_updated: migration.historicalUpdated,
+    accountability_updated: migration.accountabilityUpdated,
+    removed_unclaimed_profile: removedUnclaimedProfile,
+  };
 }
 
 async function notifyBale(env, text, repoName = "task-hub", meta = {}) {
@@ -1744,6 +1828,12 @@ async function handleGithubWebhook(request, env, ctx) {
       }).catch(() => {});
     }
 
+    // Auto-Claim Hook: migrate any unclaimed/<github_login>.md & historical/accountability records to Citizen-ID
+    const autoClaim = await claimUnclaimedProfileOnMerge(env, pr.user?.login, citizenId).catch((err) => ({
+      claimed: false,
+      error: err?.message || String(err),
+    }));
+
     return jsonResp({
       status: "completion_recorded",
       task_uids: newlyAdded.map((x) => x.task_uid),
@@ -1755,6 +1845,7 @@ async function handleGithubWebhook(request, env, ctx) {
         gamma_multiplier: x.gamma_multiplier,
       })),
       xp_notifications: xpNotifications,
+      auto_claim: autoClaim,
     });
   }
 
@@ -1990,4 +2081,5 @@ export {
   verifyGithubSignature,
   handleGithubWebhook,
   notifyBale,
+  claimUnclaimedProfileOnMerge,
 };

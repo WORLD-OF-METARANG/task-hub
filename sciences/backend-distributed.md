@@ -36,6 +36,7 @@
 
 ## برترین مجریان تأییدشده این شاخه
 
-| رتبه | شناسه شهروندی | گیت‌هاب | مجموع XP | رزومه |
+| رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | `HM-2000001` | @hosseinqadiri | **7432.3** | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+7,168.3\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 2 | `Unclaimed (@mraura-dev)` | @mraura-dev | $\color{#dc2626}{\textbf{-800.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/mraura-dev.md) |

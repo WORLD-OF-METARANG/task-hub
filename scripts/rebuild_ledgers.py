@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 """
 Rebuilds all Markdown views (sciences/*.md, contributors/LEADERBOARD.md,
-contributors/ACTIVE_ROSTER.md, contributors/profiles/<HM-ID>.md) AND injects
-the live Bilingual Developer Hall-of-Fame & XP Ranking Showcase directly into
-the middle of README.md for WORLD-OF-METARANG/task-hub.
+contributors/ACTIVE_ROSTER.md, contributors/profiles/<HM-ID>.md, and
+contributors/profiles/unclaimed/<github_login>.md) AND injects the live
+Bilingual Developer Hall-of-Fame & XP Ranking Showcase directly into
+README.md for WORLD-OF-METARANG/task-hub.
+
+Dual-Ledger Formula (`MR-RESUME-PILOT-01` / `GOV-PROTO-2026-001`):
+    Net XP = Live Task-Hub XP + Historical-Verified XP - Active Accountability Penalties
+    (strictly NO zero floor: negative net balances are preserved and sorted verbatim).
 """
 import argparse
 import hashlib
@@ -15,16 +20,30 @@ import time
 import urllib.error
 import urllib.request
 from collections import defaultdict
+from urllib.parse import quote
 
 README_START_MARKER = "<!-- METARANG-DEVELOPER-RANKING:START -->"
 README_END_MARKER = "<!-- METARANG-DEVELOPER-RANKING:END -->"
 GITHUB_ORG = "WORLD-OF-METARANG"
 HUB_REPO = "task-hub"
 
+VALID_CITIZEN_ID_RE = re.compile(r"^HM-\d{4,10}$")
+SEVERITY_BASE_PENALTIES = {"CRITICAL": -800.0, "HIGH": -400.0, "MEDIUM": -150.0}
+HISTORICAL_TIER_BASE_XP = {"L1": 150.0, "L2": 350.0, "L3": 700.0, "L4": 1200.0}
+
 
 def load_json(path):
     with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
+
+
+def write_json(path, obj):
+    d = os.path.dirname(path)
+    if d:
+        os.makedirs(d, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(obj, f, indent=2, ensure_ascii=False)
+        f.write("\n")
 
 
 def write_md(path, text):
@@ -35,20 +54,129 @@ def write_md(path, text):
         f.write(text)
 
 
+def is_valid_citizen_id(citizen_id):
+    cid = str(citizen_id or "").strip().upper()
+    return bool(VALID_CITIZEN_ID_RE.fullmatch(cid)) and cid != "HM-0000000"
+
+
+def normalize_github_login(login):
+    return str(login or "").strip().lstrip("@").strip()
+
+
+def format_xp_mathjax(value, show_plus=True):
+    """GitHub-native MathJax green/red XP formatting (GitHub strips HTML inline styles)."""
+    num = round(float(value or 0.0), 1)
+    if num > 0:
+        sign = "+" if show_plus else ""
+        return f"$\\color{{#16a34a}}{{\\textbf{{{sign}{num:,.1f}\\ XP}}}}$"
+    if num < 0:
+        return f"$\\color{{#dc2626}}{{\\textbf{{-{abs(num):,.1f}\\ XP}}}}$"
+    return "$\\color{#64748b}{\\textbf{0.0\\ XP}}$"
+
+
+def build_net_xp_badge(net_xp):
+    """Green/Red Shields.io SVG net-balance badge for profile headers."""
+    num = round(float(net_xp or 0.0), 1)
+    if num < 0:
+        color = "dc2626"
+        val_txt = f"-{abs(num):,.1f} XP"
+    elif num > 0:
+        color = "16a34a"
+        val_txt = f"+{num:,.1f} XP"
+    else:
+        color = "64748b"
+        val_txt = "0.0 XP"
+    encoded = quote(val_txt.replace("-", "--"), safe="")
+    return f"![Net XP Balance](https://img.shields.io/badge/Net_XP-{encoded}-{color}?style=for-the-badge)"
+
+
+def build_claim_status_badge(citizen_id, github_login, is_unclaimed=False):
+    if is_unclaimed or not is_valid_citizen_id(citizen_id):
+        encoded = quote(f"Unclaimed (@{github_login})".replace("-", "--"), safe="")
+        return f"![Unclaimed Profile](https://img.shields.io/badge/Status-{encoded}-f59e0b?style=flat-square)"
+    encoded = quote(f"Claimed {citizen_id}".replace("-", "--"), safe="")
+    return f"![Claimed Citizen](https://img.shields.io/badge/Status-{encoded}-16a34a?style=flat-square)"
+
+
+def compute_repeat_escalation_multiplier(occurrence_in_category):
+    occ = int(occurrence_in_category or 1)
+    if occ <= 1:
+        return 1.0
+    if occ == 2:
+        return 1.5
+    if occ == 3:
+        return 2.25
+    return 3.5
+
+
+def compute_historical_award(tier, delivery_mode="merged_pr"):
+    """Deterministic 4-tier base XP with 100% merged PR vs 50% direct-push rule."""
+    base = float(HISTORICAL_TIER_BASE_XP.get(str(tier or "L1").upper(), 150.0))
+    mult = 0.5 if str(delivery_mode or "").lower() == "direct_push" else 1.0
+    awarded = round(base * mult, 1)
+    return base, mult, awarded
+
+
+def compute_effective_incident_penalties(record):
+    """Computes active author penalty (respecting 75% Self-Remediated forgiveness) & 33% Preview Miss."""
+    sev = str(record.get("severity") or "MEDIUM").upper()
+    base = float(record.get("base_xp_penalty", SEVERITY_BASE_PENALTIES.get(sev, -150.0)))
+    if base > 0:
+        base = -base
+    occ = int(record.get("occurrence_in_category", 1) or 1)
+    mult = float(record.get("repeat_escalation_multiplier") or compute_repeat_escalation_multiplier(occ))
+    effective = float(record.get("effective_xp_penalty", round(base * mult, 1)))
+    if effective > 0:
+        effective = -effective
+
+    forgiveness_pct = float(record.get("self_remediation_forgiveness_pct", 75) or 75)
+    if bool(record.get("self_remediated")):
+        active_author_xp = round(effective * (1.0 - forgiveness_pct / 100.0), 1)
+    else:
+        active_author_xp = round(effective, 1)
+
+    pm = record.get("preview_miss_reviewer") or {}
+    pm_applicable = bool(pm.get("applicable")) and bool(normalize_github_login(pm.get("github_login")))
+    if pm_applicable:
+        pm_raw = pm.get("xp_penalty")
+        if pm_raw is not None:
+            pm_xp = round(float(pm_raw), 1)
+        else:
+            pct = float(pm.get("shared_liability_pct", 33) or 33) / 100.0
+            pm_xp = round(base * pct, 1)
+        if pm_xp > 0:
+            pm_xp = -pm_xp
+    else:
+        pm_xp = 0.0
+
+    return {
+        "base_xp_penalty": round(base, 1),
+        "repeat_escalation_multiplier": mult,
+        "effective_xp_penalty": round(effective, 1),
+        "active_author_xp": active_author_xp,
+        "preview_miss_applicable": pm_applicable,
+        "preview_miss_xp": pm_xp,
+    }
+
+
 def resolve_tier_badge(total_xp):
-    if total_xp >= 10000:
+    xp = float(total_xp or 0.0)
+    if xp < 0:
+        return ("⚠️ Remediation Required / نیازمند جبران", "Remediation_Required", "DC2626")
+    if xp >= 10000:
         return ("🏛️ Grand Architect / معمار ارشد", "L4_Grand_Architect", "FFB300")
-    if total_xp >= 4000:
+    if xp >= 4000:
         return ("⚡ Principal Engineer / مهندس راهبر", "L3_Principal", "7E57C2")
-    if total_xp >= 1200:
+    if xp >= 1200:
         return ("🛡️ Senior Builder / توسعه‌دهنده ارشد", "L2_Senior", "00897B")
     return ("🚀 Open-Source Pioneer / پیشگام متن‌باز", "L1_Pioneer", "1E88E5")
 
 
 def resolve_level_progress(total_xp):
-    xp = max(0.0, float(total_xp or 0.0))
-    tier_label, tier_slug, _ = resolve_tier_badge(xp)
-    if xp >= 10000:
+    raw_xp = float(total_xp or 0.0)
+    xp = max(0.0, raw_xp)
+    tier_label, tier_slug, _ = resolve_tier_badge(raw_xp)
+    if raw_xp >= 10000:
         return {
             "developer_level": tier_label,
             "tier_slug": tier_slug,
@@ -57,39 +185,51 @@ def resolve_level_progress(total_xp):
             "xp_to_next_level": 0.0,
             "progress_ratio": 1.0,
         }
-    if xp >= 4000:
+    if raw_xp >= 4000:
         return {
             "developer_level": tier_label,
             "tier_slug": tier_slug,
             "next_level_label": "🏛️ Grand Architect / معمار ارشد",
             "next_level_xp_threshold": 10000,
-            "xp_to_next_level": round(10000.0 - xp, 1),
-            "progress_ratio": min(1.0, max(0.0, (xp - 4000.0) / 6000.0)),
+            "xp_to_next_level": round(10000.0 - raw_xp, 1),
+            "progress_ratio": min(1.0, max(0.0, (raw_xp - 4000.0) / 6000.0)),
         }
-    if xp >= 1200:
+    if raw_xp >= 1200:
         return {
             "developer_level": tier_label,
             "tier_slug": tier_slug,
             "next_level_label": "⚡ Principal Engineer / مهندس راهبر",
             "next_level_xp_threshold": 4000,
-            "xp_to_next_level": round(4000.0 - xp, 1),
-            "progress_ratio": min(1.0, max(0.0, (xp - 1200.0) / 2800.0)),
+            "xp_to_next_level": round(4000.0 - raw_xp, 1),
+            "progress_ratio": min(1.0, max(0.0, (raw_xp - 1200.0) / 2800.0)),
         }
     return {
         "developer_level": tier_label,
         "tier_slug": tier_slug,
         "next_level_label": "🛡️ Senior Builder / توسعه‌دهنده ارشد",
         "next_level_xp_threshold": 1200,
-        "xp_to_next_level": round(1200.0 - xp, 1),
+        "xp_to_next_level": round(1200.0 - raw_xp, 1),
         "progress_ratio": min(1.0, max(0.0, xp / 1200.0)),
     }
 
 
 def build_resume_url(citizen_id, org_name=GITHUB_ORG, hub_repo=HUB_REPO):
     cid = str(citizen_id or "").strip().upper()
-    if re.fullmatch(r"HM-\d{4,10}", cid) and cid != "HM-0000000":
+    if is_valid_citizen_id(cid):
         return f"https://github.com/{org_name}/{hub_repo}/blob/main/contributors/profiles/{cid}.md"
     return f"https://github.com/{org_name}/{hub_repo}#readme"
+
+
+def build_profile_rel_path(citizen_id, github_login, is_unclaimed=False, prefix="contributors/profiles"):
+    if not is_unclaimed and is_valid_citizen_id(citizen_id):
+        return f"{prefix}/{str(citizen_id).strip().upper()}.md"
+    login = normalize_github_login(github_login) or "unknown"
+    return f"{prefix}/unclaimed/{login}.md"
+
+
+def build_profile_url(citizen_id, github_login, is_unclaimed=False, org_name=GITHUB_ORG, hub_repo=HUB_REPO):
+    rel = build_profile_rel_path(citizen_id, github_login, is_unclaimed=is_unclaimed)
+    return f"https://github.com/{org_name}/{hub_repo}/blob/main/{rel}"
 
 
 def build_xp_delivery_id(repo_slug, pr_or_issue_url, task_uid):
@@ -101,6 +241,253 @@ def build_xp_delivery_id(repo_slug, pr_or_issue_url, task_uid):
     else:
         event_part = "pr-0"
     return f"{clean_repo}:{event_part}:{str(task_uid or 'UNKNOWN').strip().upper()}"
+
+
+def auto_claim_unclaimed_contributors(
+    completions_doc,
+    historical_doc,
+    accountability_doc,
+    profiles_dir="contributors/profiles",
+    extra_bindings=None,
+):
+    """
+    Deterministic Auto-Claim Hook:
+    Maps every verified `@github_login` with a valid `Citizen-ID: HM-XXXXXXX` in
+    `verified-completions.json` (plus optional `extra_bindings`) onto matching unclaimed
+    records in `historical-deliveries.json` and `accountability-log.json`, and deletes
+    any stale `contributors/profiles/unclaimed/<github_login>.md` file.
+    """
+    login_to_cid = {}
+    for c in (completions_doc or {}).get("completions", []):
+        cid = str(c.get("citizen_id") or "").strip().upper()
+        gh = normalize_github_login(c.get("github"))
+        if gh and is_valid_citizen_id(cid):
+            login_to_cid[gh.lower()] = cid
+
+    for gh, cid in (extra_bindings or {}).items():
+        clean_gh = normalize_github_login(gh)
+        clean_cid = str(cid or "").strip().upper()
+        if clean_gh and is_valid_citizen_id(clean_cid):
+            login_to_cid[clean_gh.lower()] = clean_cid
+
+    migrated_logins = set()
+    hist_changed = False
+    acc_changed = False
+
+    for d in (historical_doc or {}).get("deliveries", []):
+        gh = normalize_github_login(d.get("github"))
+        if not gh:
+            continue
+        bound_cid = login_to_cid.get(gh.lower())
+        if bound_cid and not is_valid_citizen_id(d.get("citizen_id")):
+            d["citizen_id"] = bound_cid
+            migrated_logins.add((gh, bound_cid))
+            hist_changed = True
+
+    for r in (accountability_doc or {}).get("records", []):
+        author = r.get("responsible_author") or {}
+        agh = normalize_github_login(author.get("github_login"))
+        if agh and agh.lower() in login_to_cid and not is_valid_citizen_id(author.get("citizen_id")):
+            author["citizen_id"] = login_to_cid[agh.lower()]
+            migrated_logins.add((agh, login_to_cid[agh.lower()]))
+            acc_changed = True
+        pm = r.get("preview_miss_reviewer") or {}
+        pgh = normalize_github_login(pm.get("github_login"))
+        if pgh and pgh.lower() in login_to_cid and not is_valid_citizen_id(pm.get("citizen_id")):
+            pm["citizen_id"] = login_to_cid[pgh.lower()]
+            migrated_logins.add((pgh, login_to_cid[pgh.lower()]))
+            acc_changed = True
+
+    removed_files = []
+    unclaimed_dir = os.path.join(profiles_dir, "unclaimed")
+    if os.path.isdir(unclaimed_dir):
+        for fname in sorted(os.listdir(unclaimed_dir)):
+            if not fname.endswith(".md"):
+                continue
+            login_stem = fname[:-3]
+            if login_stem.lower() in login_to_cid:
+                full_p = os.path.join(unclaimed_dir, fname)
+                os.remove(full_p)
+                removed_files.append(full_p)
+
+    return {
+        "login_to_cid": login_to_cid,
+        "migrated": sorted(migrated_logins),
+        "hist_changed": hist_changed,
+        "acc_changed": acc_changed,
+        "removed_unclaimed_files": removed_files,
+    }
+
+
+def _extract_pr_key(repo_slug, pr_url=None, pr_number=None):
+    clean_repo = re.sub(r"^WORLD-OF-METARANG/", "", str(repo_slug or ""), flags=re.IGNORECASE).strip().lower()
+    if pr_number is not None:
+        return (clean_repo, int(pr_number))
+    m = re.search(r"/pull/(\d+)", str(pr_url or ""), flags=re.IGNORECASE)
+    if m:
+        return (clean_repo, int(m.group(1)))
+    return None
+
+
+def compute_dual_ledger_stats(completions_doc, historical_doc=None, accountability_doc=None, registry=None):
+    """
+    Aggregates Live Task-Hub XP + Historical-Verified XP (deduplicated against live PRs)
+    minus Active Accountability Penalties (author incidents + 33% Preview Miss) with NO zero floor.
+    """
+    repo_branch_map = {}
+    for r in (registry or {}).get("repositories", []):
+        r_slug = str(r.get("name") or r.get("repo_slug") or "").strip().lower()
+        r_br = str(r.get("science_branch") or "").strip()
+        if r_slug and r_br:
+            repo_branch_map[r_slug] = r_br
+
+    # Resolve known github_login -> HM-XXXXXXX map from verified completions
+    login_to_cid = {}
+    live_pr_keys = set()
+    for c in (completions_doc or {}).get("completions", []):
+        cid = str(c.get("citizen_id") or "").strip().upper()
+        gh = normalize_github_login(c.get("github"))
+        if gh and is_valid_citizen_id(cid):
+            login_to_cid[gh.lower()] = cid
+        pk = _extract_pr_key(c.get("target_repo"), c.get("pr_url"))
+        if pk:
+            live_pr_keys.add(pk)
+
+    def resolve_profile_identity(citizen_id, github_login):
+        gh = normalize_github_login(github_login)
+        cid = str(citizen_id or "").strip().upper()
+        if not is_valid_citizen_id(cid) and gh and gh.lower() in login_to_cid:
+            cid = login_to_cid[gh.lower()]
+        if is_valid_citizen_id(cid):
+            return cid, cid, gh, False
+        key = f"unclaimed:{(gh or 'unknown').lower()}"
+        return key, "PENDING_CITIZEN_ID", gh or "unknown", True
+
+    contrib_stats = {}
+
+    def get_bucket(profile_key, cid, gh, is_unclaimed):
+        if profile_key not in contrib_stats:
+            contrib_stats[profile_key] = {
+                "profile_key": profile_key,
+                "citizen_id": cid,
+                "github": gh,
+                "is_unclaimed": is_unclaimed,
+                "live_xp": 0.0,
+                "historical_xp": 0.0,
+                "penalty_xp": 0.0,
+                "author_penalty_xp": 0.0,
+                "preview_miss_xp": 0.0,
+                "total_xp": 0.0,
+                "kpi_scores": [],
+                "branches": defaultdict(float),
+                "completed": [],
+                "historical_deliveries": [],
+                "accountability_incidents": [],
+                "preview_miss_records": [],
+                "repos_touched": set(),
+            }
+        st = contrib_stats[profile_key]
+        if gh and (not st["github"] or st["github"] == "unknown"):
+            st["github"] = gh
+        return st
+
+    branch_top = defaultdict(lambda: defaultdict(float))
+
+    # 1. Live Task-Hub Verified Completions
+    for c in (completions_doc or {}).get("completions", []):
+        pkey, cid, gh, is_unclaimed = resolve_profile_identity(c.get("citizen_id"), c.get("github"))
+        st = get_bucket(pkey, cid, gh, is_unclaimed)
+        xp = round(float(c.get("final_score", 0.0)), 1)
+        st["live_xp"] = round(st["live_xp"] + xp, 1)
+        st["kpi_scores"].append(float(c.get("reliability_100", 85)))
+        c_repo = str(c.get("target_repo", "")).strip().lower()
+        if c_repo:
+            st["repos_touched"].add(c_repo)
+        br = repo_branch_map.get(c_repo) or c.get("science_branch") or "backend-distributed"
+        st["branches"][br] = round(st["branches"][br] + xp, 1)
+        st["completed"].append(c)
+        branch_top[br][pkey] = round(branch_top[br][pkey] + xp, 1)
+
+    # 2. Historical-Verified Deliveries (strictly deduplicated against live PRs)
+    deduplicated_historical_count = 0
+    for d in (historical_doc or {}).get("deliveries", []):
+        pk = _extract_pr_key(d.get("target_repo"), d.get("pr_url"), d.get("pr_number"))
+        if pk and pk in live_pr_keys:
+            deduplicated_historical_count += 1
+            continue
+        pkey, cid, gh, is_unclaimed = resolve_profile_identity(d.get("citizen_id"), d.get("github"))
+        st = get_bucket(pkey, cid, gh, is_unclaimed)
+        mode = str(d.get("delivery_mode") or "merged_pr").lower()
+        if "awarded_xp" in d and "base_xp" in d:
+            base_xp = round(float(d["base_xp"]), 1)
+            mult = float(d.get("delivery_multiplier", 0.5 if mode == "direct_push" else 1.0))
+            awarded_xp = round(float(d["awarded_xp"]), 1)
+        else:
+            base_xp, mult, awarded_xp = compute_historical_award(d.get("tier", "L1"), mode)
+        enriched = dict(d)
+        enriched["citizen_id"] = cid
+        enriched["base_xp"] = base_xp
+        enriched["delivery_multiplier"] = mult
+        enriched["awarded_xp"] = awarded_xp
+
+        st["historical_xp"] = round(st["historical_xp"] + awarded_xp, 1)
+        d_repo = str(d.get("target_repo", "")).strip().lower()
+        if d_repo:
+            st["repos_touched"].add(d_repo)
+        br = repo_branch_map.get(d_repo) or d.get("science_branch") or "frontend-engineering"
+        st["branches"][br] = round(st["branches"][br] + awarded_xp, 1)
+        st["historical_deliveries"].append(enriched)
+        branch_top[br][pkey] = round(branch_top[br][pkey] + awarded_xp, 1)
+
+    # 3. Accountability Incidents & 33% Preview Miss Penalties
+    for rec in (accountability_doc or {}).get("records", []):
+        pen = compute_effective_incident_penalties(rec)
+        repo_slug = re.sub(r"^WORLD-OF-METARANG/", "", str(rec.get("pilot_repo") or rec.get("repository") or ""), flags=re.IGNORECASE).strip().lower()
+        br = repo_branch_map.get(repo_slug) or "devops-cybersecurity"
+
+        author = rec.get("responsible_author") or {}
+        if author.get("github_login") or is_valid_citizen_id(author.get("citizen_id")):
+            pkey, cid, gh, is_unclaimed = resolve_profile_identity(author.get("citizen_id"), author.get("github_login"))
+            st = get_bucket(pkey, cid, gh, is_unclaimed)
+            st["author_penalty_xp"] = round(st["author_penalty_xp"] + pen["active_author_xp"], 1)
+            st["penalty_xp"] = round(st["penalty_xp"] + pen["active_author_xp"], 1)
+            if repo_slug:
+                st["repos_touched"].add(repo_slug)
+            st["branches"][br] = round(st["branches"][br] + pen["active_author_xp"], 1)
+            branch_top[br][pkey] = round(branch_top[br][pkey] + pen["active_author_xp"], 1)
+            inc_copy = dict(rec)
+            inc_copy["active_xp_penalty"] = pen["active_author_xp"]
+            st["accountability_incidents"].append(inc_copy)
+
+        if pen["preview_miss_applicable"]:
+            pm = rec.get("preview_miss_reviewer") or {}
+            pkey, cid, gh, is_unclaimed = resolve_profile_identity(pm.get("citizen_id"), pm.get("github_login"))
+            st = get_bucket(pkey, cid, gh, is_unclaimed)
+            st["preview_miss_xp"] = round(st["preview_miss_xp"] + pen["preview_miss_xp"], 1)
+            st["penalty_xp"] = round(st["penalty_xp"] + pen["preview_miss_xp"], 1)
+            if repo_slug:
+                st["repos_touched"].add(repo_slug)
+            st["branches"][br] = round(st["branches"][br] + pen["preview_miss_xp"], 1)
+            branch_top[br][pkey] = round(branch_top[br][pkey] + pen["preview_miss_xp"], 1)
+            pm_copy = dict(rec)
+            pm_copy["preview_miss_xp"] = pen["preview_miss_xp"]
+            st["preview_miss_records"].append(pm_copy)
+
+    # 4. Final Net XP (NO zero floor!)
+    for st in contrib_stats.values():
+        st["total_xp"] = round(st["live_xp"] + st["historical_xp"] + st["penalty_xp"], 1)
+
+    ranked = sorted(
+        contrib_stats.values(),
+        key=lambda x: (-float(x["total_xp"]), x["github"].lower(), x["profile_key"]),
+    )
+    return {
+        "contrib_stats": contrib_stats,
+        "ranked": ranked,
+        "branch_top": branch_top,
+        "repo_branch_map": repo_branch_map,
+        "deduplicated_historical_count": deduplicated_historical_count,
+    }
 
 
 def build_xp_award_payload_for_completion(completion, contrib_stats, ranked, branch_titles, tasks_by_uid=None):
@@ -283,23 +670,141 @@ def rank_medal(rank):
     return f"🎖️ #{rank}"
 
 
+def render_contributor_profile_markdown(st):
+    """Generates full dual-ledger profile Markdown with GitHub-native green/red MathJax XP & Shields badges."""
+    gh = st["github"]
+    cid = st["citizen_id"]
+    is_unclaimed = bool(st["is_unclaimed"])
+    net_xp = round(float(st["total_xp"]), 1)
+    live_xp = round(float(st["live_xp"]), 1)
+    hist_xp = round(float(st["historical_xp"]), 1)
+    penalty_xp = round(float(st["penalty_xp"]), 1)
+    author_pen_xp = round(float(st["author_penalty_xp"]), 1)
+    pm_pen_xp = round(float(st["preview_miss_xp"]), 1)
+    rel = sum(st["kpi_scores"]) / len(st["kpi_scores"]) if st["kpi_scores"] else None
+    tier_label, _, _ = resolve_tier_badge(net_xp)
+    repos_set = sorted(st["repos_touched"])
+
+    header_id = f"Unclaimed (@{gh})" if is_unclaimed else f"`{cid}` (@{gh})"
+    net_badge = build_net_xp_badge(net_xp)
+    status_badge = build_claim_status_badge(cid, gh, is_unclaimed=is_unclaimed)
+
+    pl = [
+        f"# رزومه بین‌المللی متن‌باز — {header_id}\n",
+        f"{net_badge} {status_badge}\n",
+        "**Verified International Open-Source Engineering Portfolio — `WORLD-OF-METARANG`**\n",
+        f"- **ارگانیزیشن مرجع (Organization):** [`WORLD-OF-METARANG`](https://github.com/WORLD-OF-METARANG)",
+        f"- **شناسه شهروندی (Citizen-ID):** `{'PENDING_CITIZEN_ID (Unclaimed Profile)' if is_unclaimed else cid}`",
+        f"- **نشان سطح تخصصی (Engineering Tier):** {tier_label}",
+        f"- **تراز خالص کل XP (Net XP Balance):** {format_xp_mathjax(net_xp)}",
+        f"  - امتیاز زنده `task-hub` (Live Verified XP): {format_xp_mathjax(live_xp)}",
+        f"  - امتیاز تاریخی تاییدشده (Historical-Verified XP): {format_xp_mathjax(hist_xp)}",
+        f"  - جرائم پاسخگویی فعال (Active Accountability Penalties): {format_xp_mathjax(penalty_xp)} (Author: {format_xp_mathjax(author_pen_xp)} · Preview Miss 33%: {format_xp_mathjax(pm_pen_xp)})",
+        f"- **شاخص اعتبار اجرایی (Live Reliability Score):** `{f'{rel:.1f} / 100' if rel is not None else 'Historical Baseline (Awaiting Live PR)'}`",
+        f"- **دامنه مشارکت (Activity Footprint):** `{len(st['completed'])}` تسک زنده · `{len(st['historical_deliveries'])}` تحویل تاریخی · `{len(st['accountability_incidents'])}` خطای منتسب · `{len(st['preview_miss_records'])}` Preview Miss در `{len(repos_set)}` مخزن (`{', '.join(repos_set) or '-'}`)\n",
+    ]
+
+    if is_unclaimed:
+        pl.extend([
+            "> 🪪 **پروفایل Unclaimed (در انتظار اتصال شناسه شهروندی):** با مرج اولین Pull Request شامل `Citizen-ID: HM-XXXXXXX` در هر یک از مخازن `WORLD-OF-METARANG`، تمام تحویل‌های تاریخی و کارنامه پاسخگویی این صفحه به‌صورت خودکار به رزومه رسمی `contributors/profiles/HM-XXXXXXX.md` منتقل شده و این فایل حذف می‌گردد.\n",
+        ])
+
+    # Section 1: Live Verified Deliveries
+    pl.append("## ۱. تسک‌های زنده و ارزیابی‌های تخصصی AI | Live Task-Hub Deliveries & AI Audits\n")
+    if st["completed"]:
+        eval_prefix = "../../evaluations" if is_unclaimed else "../evaluations"
+        pl.extend([
+            "| شناسه تسک | مخزن | شاخه علمی | امتیاز پایه | ضریب KPI | امتیاز نهایی | سند ارزیابی AI | لینک PR |",
+            "| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |",
+        ])
+        for c in st["completed"]:
+            eval_link = f"[کارنامه AI]({eval_prefix}/{cid}/{c['task_uid']}.md)" if c.get("evaluation_path") else "-"
+            pl.append(
+                f"| `{c['task_uid']}` | `{c['target_repo']}` | `{c['science_branch']}` | {c['base_score']} | {c['q_exec']} | {format_xp_mathjax(c['final_score'])} | {eval_link} | [PR]({c['pr_url']}) |"
+            )
+        pl.append("")
+    else:
+        pl.append("> هنوز تسک زنده جدیدی پس از راه‌اندازی `task-hub` برای این حساب ثبت نشده است.\n")
+
+    # Section 2: Historical-Verified Deliveries
+    pl.append("## ۲. تحویل‌های تاریخی تاییدشده | Historical-Verified Deliveries (100% PR vs 50% Direct Push)\n")
+    if st["historical_deliveries"]:
+        merged_pr_items = [d for d in st["historical_deliveries"] if d.get("delivery_mode") == "merged_pr"]
+        dp_items = [d for d in st["historical_deliveries"] if d.get("delivery_mode") == "direct_push"]
+        dp_raw_sum = sum(float(d.get("base_xp", 0.0)) for d in dp_items)
+        dp_awd_sum = sum(float(d.get("awarded_xp", 0.0)) for d in dp_items)
+        pr_awd_sum = sum(float(d.get("awarded_xp", 0.0)) for d in merged_pr_items)
+        pl.append(
+            f"- **جمع‌بندی تاریخی:** `{len(merged_pr_items)}` PR مرج‌شده (`100%` → {format_xp_mathjax(pr_awd_sum)}) + `{len(dp_items)}` گروه پوش مستقیم (`50%` از `{dp_raw_sum:,.1f} XP` پایه → {format_xp_mathjax(dp_awd_sum)})\n"
+        )
+        pl.extend([
+            "| شناسه تاریخی | مخزن | تاریخ | سطح | نوع تحویل و تفکیک امتیاز (EN / FA) | امتیاز نهایی | مرجع |",
+            "| :--- | :--- | :---: | :---: | :--- | :---: | :---: |",
+        ])
+        for d in sorted(st["historical_deliveries"], key=lambda x: (x.get("merged_at") or "", x.get("delivery_uid") or ""), reverse=True):
+            mode = d.get("delivery_mode", "merged_pr")
+            base_v = float(d.get("base_xp", 0.0))
+            awd_v = float(d.get("awarded_xp", 0.0))
+            if mode == "direct_push":
+                detail_txt = f"50% of {base_v:,.0f} XP → +{awd_v:,.1f} XP (Direct Push) / ۵۰٪ از {base_v:,.0f} امتیاز پایه ← +{awd_v:,.1f} XP (پوش مستقیم)"
+                ref_lbl = f"[Commit ({d.get('commit_count', len(d.get('commit_shas', [])))}c)]({d.get('pr_url', '')})"
+            else:
+                detail_txt = f"100% of {base_v:,.0f} XP → +{awd_v:,.1f} XP (Merged PR) / ۱۰۰٪ از {base_v:,.0f} امتیاز پایه ← +{awd_v:,.1f} XP (PR مرج‌شده)"
+                ref_lbl = f"[PR #{d.get('pr_number')}]({d.get('pr_url', '')})"
+            dt = str(d.get("merged_at") or "")[:10]
+            pl.append(
+                f"| `{d.get('delivery_uid')}` | `{d.get('target_repo')}` | {dt} | `{d.get('tier')}` | {detail_txt} | {format_xp_mathjax(awd_v)} | {ref_lbl} |"
+            )
+        pl.append("")
+    else:
+        pl.append("> رکورد تاریخی مجزایی ثبت نشده است.\n")
+
+    # Section 3: Engineering Accountability & Preview Miss Log
+    pl.append("## ۳. کارنامه پاسخگویی مهندسی و مسئولیت بازبینی (`GOV-PROTO-2026-001`) | Engineering Accountability & Preview Miss\n")
+    if st["accountability_incidents"] or st["preview_miss_records"]:
+        pl.extend([
+            "| شناسه حادثه | یافته | مخزن | نقش | شدت | ضریب تکرار | وضعیت خوداصلاحی (75%) | کسر امتیاز | موقعیت کد |",
+            "| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |",
+        ])
+        for inc in st["accountability_incidents"]:
+            repo_s = re.sub(r"^WORLD-OF-METARANG/", "", str(inc.get("pilot_repo") or inc.get("repository") or ""), flags=re.IGNORECASE)
+            remed = "✅ Self-Remediated (75% forgiven)" if inc.get("self_remediated") else "⏳ Open (75% forgiveness eligible)"
+            mult = inc.get("repeat_escalation_multiplier", 1.0)
+            occ = inc.get("occurrence_in_category", 1)
+            loc = inc.get("location") or inc.get("category") or "-"
+            pl.append(
+                f"| `{inc.get('incident_id')}` | `{inc.get('finding_id', inc.get('task_uid', '-'))}` | `{repo_s}` | Author | **{inc.get('severity')}** | `{mult}x` (Occ #{occ}) | {remed} | {format_xp_mathjax(inc.get('active_xp_penalty', 0.0))} | `{loc}` |"
+            )
+        for pm in st["preview_miss_records"]:
+            repo_s = re.sub(r"^WORLD-OF-METARANG/", "", str(pm.get("pilot_repo") or pm.get("repository") or ""), flags=re.IGNORECASE)
+            loc = pm.get("location") or pm.get("category") or "-"
+            pr_n = (pm.get("preview_miss_reviewer") or {}).get("pr_number")
+            pl.append(
+                f"| `{pm.get('incident_id')}` | `{pm.get('finding_id', pm.get('task_uid', '-'))}` | `{repo_s}` | Preview Miss (33% · PR #{pr_n}) | **{pm.get('severity')}** | `0.33x` | Shared Merger/Reviewer Liability | {format_xp_mathjax(pm.get('preview_miss_xp', 0.0))} | `{loc}` |"
+            )
+        pl.append("")
+    else:
+        pl.append("> ✅ بدون حادثه امنیتی یا Preview Miss ثبت‌شده در کارنامه پاسخگویی.\n")
+
+    return "\n".join(pl) + "\n"
+
+
 def build_readme_developer_component(ranked, branch_titles):
     lines = [
         README_START_MARKER,
         '<div align="center">',
         "",
-        "### 🏆 تالار افتخارات و رتبه‌بندی زنده توسعه‌دهندگان (بر اساس XP) | Developer Hall of Fame & Live XP Leaderboard",
+        "### 🏆 تالار افتخارات، رزومه تاریخی و رتبه‌بندی خالص توسعه‌دهندگان (بر اساس Net XP) | Developer Hall of Fame & Dual-Ledger Leaderboard",
         "",
-        "در زیست‌بوم متن‌باز **`WORLD-OF-METARANG`**، توسعه‌دهندگان قلب تپنده معماری هستند. هر خط کد پس از تأیید گیت‌های امنیتی و داوری هوشمند **Gemini AI Spec Gate** به امتیاز تخصصی (**XP**) و **رزومه بین‌المللی قابل استناد** تبدیل شده و به‌صورت زنده در میانه این مخزن ارج نهاده می‌شود.",
+        "در زیست‌بوم متن‌باز **`WORLD-OF-METARANG`**، تراز خالص هر متخصص برابر است با `Net XP = Live Task-Hub XP + Historical-Verified XP - Active Accountability Penalties` (بدون کف صفر؛ امتیازهای مثبت به رنگ سبز و جرائم/ترازهای منفی به رنگ قرمز ثبت می‌شوند).",
         "",
-        "*Every merged Pull Request audited by Gemini AI Spec Gate & Zero-Override CI automatically elevates a developer's live XP rank and verifiable international engineering portfolio below.*",
+        "*Dual-ledger transparent ranking combining live audited PRs, verified historical deliveries (100% PR / 50% Direct Push), and `GOV-PROTO-2026-001` accountability deductions.*",
         "",
         "</div>",
         "",
     ]
 
     if ranked:
-        # Spotlight Visual Cards for Top Ranked Developers (up to Top 6 cards)
         lines.append('<table align="center">')
         lines.append("  <tr>")
         for idx, st in enumerate(ranked[:6], start=1):
@@ -307,10 +812,14 @@ def build_readme_developer_component(ranked, branch_titles):
             tier_label, tier_slug, tier_hex = resolve_tier_badge(st["total_xp"])
             top_br_id = max(st["branches"].items(), key=lambda kv: kv[1])[0] if st["branches"] else "backend-distributed"
             top_br_info = branch_titles.get(top_br_id, {"fa": top_br_id, "en": top_br_id})
-            repos_count = len({c.get("target_repo", "") for c in st["completed"] if c.get("target_repo")})
+            repos_count = len(st.get("repos_touched") or {c.get("target_repo", "") for c in st["completed"] if c.get("target_repo")})
             gh_user = st["github"]
             cid = st["citizen_id"]
+            is_unclaimed = bool(st.get("is_unclaimed"))
+            profile_rel = build_profile_rel_path(cid, gh_user, is_unclaimed=is_unclaimed, prefix="./contributors/profiles")
             medal = rank_medal(idx)
+            id_badge = f"<code>Unclaimed (@{gh_user})</code>" if is_unclaimed else f"<code>{cid}</code>"
+            eval_suffix = "" if is_unclaimed else f' · <a href="./contributors/evaluations/{cid}/">🤖 کارنامه‌های AI</a>'
 
             lines.extend([
                 '    <td align="center" width="290">',
@@ -318,12 +827,12 @@ def build_readme_developer_component(ranked, branch_titles):
                 f'        <img src="https://github.com/{gh_user}.png?size=120" width="96" height="96" alt="@{gh_user}" style="border-radius:50%;" />',
                 "      </a><br/>",
                 f"      <strong>{medal} — @{gh_user}</strong><br/>",
-                f"      <code>{cid}</code><br/>",
+                f"      {id_badge}<br/>",
                 f'      <img src="https://img.shields.io/badge/Tier-{tier_slug}-{tier_hex}?style=flat-square" alt="{tier_label}" /><br/>',
-                f"      <sub><strong>{st['total_xp']:,.1f} XP</strong> · اعتبار: <strong>{rel:.1f}/100</strong></sub><br/>",
-                f"      <sub>✅ {len(st['completed'])} تسک در {repos_count} مخزن</sub><br/>",
+                f"      <sub><strong>{st['total_xp']:,.1f} Net XP</strong> · اعتبار: <strong>{rel:.1f}/100</strong></sub><br/>",
+                f"      <sub>✅ {len(st['completed'])} زنده · 📜 {len(st.get('historical_deliveries', []))} تاریخی ({repos_count} مخزن)</sub><br/>",
                 f"      <sub>🔬 {top_br_info['en']}</sub><br/>",
-                f'      <a href="./contributors/profiles/{cid}.md">📄 رزومه بین‌الملل | Portfolio</a> · <a href="./contributors/evaluations/{cid}/">🤖 کارنامه‌های AI</a>',
+                f'      <a href="{profile_rel}">📄 رزومه بین‌الملل | Portfolio</a>{eval_suffix}',
                 "    </td>",
             ])
             if idx % 3 == 0 and idx < min(6, len(ranked)):
@@ -331,33 +840,33 @@ def build_readme_developer_component(ranked, branch_titles):
         lines.append("  </tr>")
         lines.append("</table>\n")
 
-        # Full Bilingual Ranking Table sorted strictly by XP descending
         lines.extend([
-            "| رتبه / Rank | توسعه‌دهنده / Developer | شناسه شهروندی / Citizen ID | سطح تخصصی / Tier Badge | مجموع امتیاز / Total XP | اعتبار اجرایی / Reliability | قوی‌ترین شاخه علمی / Top Science Domain | تسک‌ها (مخازن) / Tasks (Repos) | رزومه بین‌الملل و کارنامه AI / Verified Portfolio |",
-            "| :---: | :--- | :---: | :--- | :---: | :---: | :--- | :---: | :--- |",
+            "| رتبه / Rank | توسعه‌دهنده / Developer | وضعیت شناسه / Claim Status | سطح تخصصی / Tier Badge | تراز خالص / Net XP | زنده / Live | تاریخی / Historical | پاسخگویی / Penalties | رزومه بین‌الملل / Verified Portfolio |",
+            "| :---: | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :--- |",
         ])
 
         for idx, st in enumerate(ranked, start=1):
-            rel = sum(st["kpi_scores"]) / len(st["kpi_scores"]) if st["kpi_scores"] else 0.0
             tier_label, _, _ = resolve_tier_badge(st["total_xp"])
-            top_br_id = max(st["branches"].items(), key=lambda kv: kv[1])[0] if st["branches"] else "backend-distributed"
-            top_br_info = branch_titles.get(top_br_id, {"fa": top_br_id, "en": top_br_id})
-            repos_count = len({c.get("target_repo", "") for c in st["completed"] if c.get("target_repo")})
             gh_user = st["github"]
             cid = st["citizen_id"]
+            is_unclaimed = bool(st.get("is_unclaimed"))
+            profile_rel = build_profile_rel_path(cid, gh_user, is_unclaimed=is_unclaimed, prefix="./contributors/profiles")
             avatar_inline = f'<img src="https://github.com/{gh_user}.png?size=40" width="24" height="24" align="absmiddle" /> [**@{gh_user}**](https://github.com/{gh_user})'
-            domain_label = f"`{top_br_id}` ({top_br_info['fa']})"
-            portfolio_links = f"[📘 رزومه / Resume](./contributors/profiles/{cid}.md) · [🤖 کارنامه AI](./contributors/evaluations/{cid}/)"
-
+            status_cell = f"`Unclaimed (@{gh_user})`" if is_unclaimed else f"`Claimed {cid}`"
+            portfolio_links = (
+                f"[📘 رزومه / Resume]({profile_rel})"
+                if is_unclaimed
+                else f"[📘 رزومه / Resume]({profile_rel}) · [🤖 کارنامه AI](./contributors/evaluations/{cid}/)"
+            )
             lines.append(
-                f"| **{rank_medal(idx)}** | {avatar_inline} | `{cid}` | {tier_label} | **{st['total_xp']:,.1f} XP** | **{rel:.1f} / 100** | {domain_label} | `{len(st['completed'])}` (`{repos_count}` repos) | {portfolio_links} |"
+                f"| **{rank_medal(idx)}** | {avatar_inline} | {status_cell} | {tier_label} | {format_xp_mathjax(st['total_xp'])} | {format_xp_mathjax(st.get('live_xp', st['total_xp']))} | {format_xp_mathjax(st.get('historical_xp', 0.0))} | {format_xp_mathjax(st.get('penalty_xp', 0.0))} | {portfolio_links} |"
             )
     else:
         lines.append("> ⏳ آماده ثبت اولین مشارکت‌کننده تأییدشده توسط Gemini AI Spec Gate | *Awaiting first verified contributor.*\n")
 
     lines.extend([
         "",
-        "> 📌 **فرمول شفاف پاداش مهندسی (`scoring-matrix.json`):** `S_final = B_level × (1 + W_tech + W_platform + W_cross) × Q_exec`  ",
+        "> 📌 **فرمول شفاف دو-دفترکله (`MR-RESUME-PILOT-01`):** `Net XP = Live Task-Hub XP + Historical-Verified XP (100% PR / 50% Direct Push) - Active Accountability Penalties (GOV-PROTO-2026-001)`  ",
         "> مشاهده جدول کامل و فهرست مجریان فعال: [**`contributors/LEADERBOARD.md`**](./contributors/LEADERBOARD.md) · [**`contributors/ACTIVE_ROSTER.md`**](./contributors/ACTIVE_ROSTER.md) · [**`sciences/README.md`**](./sciences/README.md)",
         README_END_MARKER,
     ])
@@ -371,6 +880,23 @@ def main():
     applicants = load_json("ledger/applicants-log.json")
     completions = load_json("ledger/verified-completions.json")
 
+    historical_path = "ledger/historical-deliveries.json"
+    historical_doc = load_json(historical_path) if os.path.exists(historical_path) else {"deliveries": []}
+    accountability_path = "ledger/accountability-log.json"
+    accountability_doc = load_json(accountability_path) if os.path.exists(accountability_path) else {"records": []}
+
+    # Auto-claim hook: bind any unclaimed records whose GitHub login now has a verified HM-ID
+    claim_res = auto_claim_unclaimed_contributors(
+        completions,
+        historical_doc,
+        accountability_doc,
+        profiles_dir="contributors/profiles",
+    )
+    if claim_res["hist_changed"] and os.path.exists(historical_path):
+        write_json(historical_path, historical_doc)
+    if claim_res["acc_changed"] and os.path.exists(accountability_path):
+        write_json(accountability_path, accountability_doc)
+
     total_repos = registry.get("total_repositories") or len(registry.get("repositories", []))
 
     branch_titles = dict(CANONICAL_BRANCH_TITLES)
@@ -378,38 +904,24 @@ def main():
         branch_titles[br["id"]] = {"fa": br["title_fa"], "en": br["title_en"]}
 
     repos_by_branch = defaultdict(list)
-    repo_branch_map = {}
     for r in registry.get("repositories", []):
-        r_slug = str(r.get("name") or r.get("repo_slug") or "").strip().lower()
         r_br = str(r.get("science_branch") or "").strip()
         if r_br:
             repos_by_branch[r_br].append(r)
-        if r_slug and r_br:
-            repo_branch_map[r_slug] = r_br
 
     tasks_by_branch = defaultdict(list)
     for t in tasks_data.get("tasks", []):
         tasks_by_branch[t.get("science_branch", "backend-distributed")].append(t)
 
-    contrib_stats = defaultdict(lambda: {
-        "github": "", "citizen_id": "", "total_xp": 0.0,
-        "kpi_scores": [], "branches": defaultdict(float), "completed": []
-    })
-    branch_top = defaultdict(lambda: defaultdict(float))
-
-    for c in completions.get("completions", []):
-        cid = c["citizen_id"]
-        st = contrib_stats[cid]
-        st["citizen_id"] = cid
-        st["github"] = c.get("github", "")
-        xp = float(c.get("final_score", 0))
-        st["total_xp"] += xp
-        st["kpi_scores"].append(float(c.get("reliability_100", 85)))
-        c_repo = str(c.get("target_repo", "")).strip().lower()
-        br = repo_branch_map.get(c_repo) or c.get("science_branch") or "backend-distributed"
-        st["branches"][br] += xp
-        st["completed"].append(c)
-        branch_top[br][cid] += xp
+    dual = compute_dual_ledger_stats(
+        completions,
+        historical_doc=historical_doc,
+        accountability_doc=accountability_doc,
+        registry=registry,
+    )
+    contrib_stats = dual["contrib_stats"]
+    ranked = dual["ranked"]
+    branch_top = dual["branch_top"]
 
     sci_index = [
         "# 🏛️ نقشه طبقه‌بندی علوم، مخازن استاندارد و متخصصان WORLD-OF-METARANG\n",
@@ -451,11 +963,14 @@ def main():
         lines.append("\n## برترین مجریان تأییدشده این شاخه\n")
         leaders = sorted(branch_top[bid].items(), key=lambda x: x[1], reverse=True)
         if leaders:
-            lines.append("| رتبه | شناسه شهروندی | گیت‌هاب | مجموع XP | رزومه |")
+            lines.append("| رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |")
             lines.append("| :---: | :--- | :--- | :---: | :--- |")
-            for rank, (cid, xp) in enumerate(leaders, start=1):
-                gh = contrib_stats[cid]["github"]
-                lines.append(f"| {rank} | `{cid}` | @{gh} | **{xp:.1f}** | [مشاهده رزومه](../contributors/profiles/{cid}.md) |")
+            for rank, (pkey, xp) in enumerate(leaders, start=1):
+                st = contrib_stats[pkey]
+                gh = st["github"]
+                cid_disp = f"Unclaimed (@{gh})" if st["is_unclaimed"] else st["citizen_id"]
+                prof_rel = build_profile_rel_path(st["citizen_id"], gh, is_unclaimed=st["is_unclaimed"], prefix="../contributors/profiles")
+                lines.append(f"| {rank} | `{cid_disp}` | @{gh} | {format_xp_mathjax(xp)} | [مشاهده رزومه]({prof_rel}) |")
         else:
             lines.append("> پس از مرج اولین Pull Request تأییدشده توسط Gemini Spec Gate، امتیاز مجریان به‌صورت خودکار اینجا ثبت می‌شود.\n")
 
@@ -463,21 +978,30 @@ def main():
 
     write_md("sciences/README.md", "\n".join(sci_index) + "\n")
 
-    ranked = sorted(contrib_stats.values(), key=lambda x: x["total_xp"], reverse=True)
-
     lb = [
-        "# 🏆 جدول رتبه‌بندی و اعتبارسنجی مجریان WORLD-OF-METARANG | Verified Developer Leaderboard\n",
-        "امتیاز نهایی پس از عبور از تمام Hard Gateها (تست ۱۰۰٪، `security-gate` و **Gemini AI Spec Hard Gate**) و محاسبه ۵ شاخص KPI (`S_final = S_task × Q_exec`) ثبت می‌شود.\n",
-        "| رتبه | توسعه‌دهنده | شناسه شهروندی | سطح تخصصی | تسک‌های تکمیل‌شده | مجموع XP | شاخص اعتبار اجرایی | رزومه و کارنامه AI |",
-        "| :---: | :--- | :---: | :--- | :---: | :---: | :---: | :--- |"
+        "# 🏆 جدول رتبه‌بندی دو-دفترکله و کارنامه پاسخگویی WORLD-OF-METARANG | Verified Dual-Ledger Leaderboard\n",
+        "تراز خالص هر مشارکت‌کننده برابر است با `Net XP = Live Task-Hub XP + Historical-Verified XP - Active Accountability Penalties` (بدون کف صفر). امتیازات مثبت با رنگ سبز و جرائم/ترازهای منفی با رنگ قرمز نمایش داده می‌شوند.\n",
+        "| رتبه | توسعه‌دهنده | وضعیت شناسه (Claimed / Unclaimed) | سطح تخصصی | زنده (Live) | تاریخی (Hist) | پاسخگویی (Penalties) | تراز خالص (Net XP) | رزومه و کارنامه AI |",
+        "| :---: | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :--- |"
     ]
     if ranked:
         for i, st in enumerate(ranked, start=1):
-            rel = sum(st["kpi_scores"]) / len(st["kpi_scores"])
             tier_label, _, _ = resolve_tier_badge(st["total_xp"])
-            lb.append(f"| {rank_medal(i)} | @{st['github']} | `{st['citizen_id']}` | {tier_label} | {len(st['completed'])} | **{st['total_xp']:,.1f}** | **{rel:.1f} / 100** | [رزومه](./profiles/{st['citizen_id']}.md) · [کارنامه‌های AI](./evaluations/{st['citizen_id']}/) |")
+            gh = st["github"]
+            cid = st["citizen_id"]
+            is_unclaimed = bool(st["is_unclaimed"])
+            status_lbl = f"🟠 `Unclaimed (@{gh})`" if is_unclaimed else f"🟢 `Claimed {cid}`"
+            prof_rel = build_profile_rel_path(cid, gh, is_unclaimed=is_unclaimed, prefix="./profiles")
+            links = (
+                f"[رزومه Unclaimed]({prof_rel})"
+                if is_unclaimed
+                else f"[رزومه]({prof_rel}) · [کارنامه‌های AI](./evaluations/{cid}/)"
+            )
+            lb.append(
+                f"| {rank_medal(i)} | @{gh} | {status_lbl} | {tier_label} | {format_xp_mathjax(st['live_xp'])} | {format_xp_mathjax(st['historical_xp'])} | {format_xp_mathjax(st['penalty_xp'])} | {format_xp_mathjax(st['total_xp'])} | {links} |"
+            )
     else:
-        lb.append("| - | آماده ثبت اولین مجری تأییدشده در WORLD-OF-METARANG | - | - | 0 | 0 | - | - |")
+        lb.append("| - | آماده ثبت اولین مجری تأییدشده در WORLD-OF-METARANG | - | - | - | - | - | 0 | - |")
     write_md("contributors/LEADERBOARD.md", "\n".join(lb) + "\n")
 
     ar = [
@@ -494,26 +1018,10 @@ def main():
         ar.append("| - | آماده تخصیص تسک‌های تاییدشده (`status:approved`) با دستور `/apply` | - | - | - | - |")
     write_md("contributors/ACTIVE_ROSTER.md", "\n".join(ar) + "\n")
 
-    for cid, st in contrib_stats.items():
-        rel = sum(st["kpi_scores"]) / len(st["kpi_scores"]) if st["kpi_scores"] else 0
-        tier_label, _, _ = resolve_tier_badge(st["total_xp"])
-        repos_set = sorted({c.get("target_repo", "") for c in st["completed"] if c.get("target_repo")})
-        pl = [
-            f"# رزومه بین‌المللی متن‌باز — `{cid}` (@{st['github']})\n",
-            f"**Verified International Open-Source Engineering Portfolio — `WORLD-OF-METARANG`**\n",
-            f"- **ارگانیزیشن مرجع (Organization):** [`WORLD-OF-METARANG`](https://github.com/WORLD-OF-METARANG)",
-            f"- **نشان سطح تخصصی (Engineering Tier):** {tier_label}",
-            f"- **مجموع امتیاز تخصصی (Total Verified XP):** `{st['total_xp']:,.1f} XP`",
-            f"- **شاخص اعتبار اجرایی (Reliability Score):** `{rel:.1f} / 100`",
-            f"- **تعداد تسک‌های تکمیل‌شده (Verified Tasks):** `{len(st['completed'])}` در `{len(repos_set)}` مخزن (`{', '.join(repos_set)}`)\n",
-            "## سابقه تسک‌ها و اسناد ارزیابی تخصصی AI | Verified Deliveries & AI Audits\n",
-            "| شناسه تسک | مخزن | شاخه علمی | امتیاز پایه | ضریب KPI | امتیاز نهایی | سند ارزیابی AI | لینک PR |",
-            "| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |"
-        ]
-        for c in st["completed"]:
-            eval_link = f"[کارنامه AI](../evaluations/{cid}/{c['task_uid']}.md)" if c.get("evaluation_path") else "-"
-            pl.append(f"| `{c['task_uid']}` | `{c['target_repo']}` | `{c['science_branch']}` | {c['base_score']} | {c['q_exec']} | **{c['final_score']}** | {eval_link} | [PR]({c['pr_url']}) |")
-        write_md(f"contributors/profiles/{cid}.md", "\n".join(pl) + "\n")
+    # Write claimed (`contributors/profiles/HM-*.md`) & unclaimed (`contributors/profiles/unclaimed/<login>.md`) profiles
+    for st in ranked:
+        rel_path = build_profile_rel_path(st["citizen_id"], st["github"], is_unclaimed=st["is_unclaimed"])
+        write_md(rel_path, render_contributor_profile_markdown(st))
 
     # Inject live Developer Hall-of-Fame & XP Ranking into the middle of README.md
     if os.path.exists("README.md"):
@@ -526,12 +1034,15 @@ def main():
                 write_md("README.md", updated_readme)
                 print("Updated live Developer Hall-of-Fame component inside README.md.")
 
-    print(f"Rebuilt all WORLD-OF-METARANG science pages ({total_repos} repos), leaderboard, active roster, profiles, and README showcase.")
+    print(
+        f"Rebuilt all WORLD-OF-METARANG science pages ({total_repos} repos), dual-ledger leaderboard ({len(ranked)} contributors), active roster, claimed & unclaimed profiles, and README showcase."
+    )
     return {
         "completions": completions.get("completions", []),
         "contrib_stats": contrib_stats,
         "ranked": ranked,
         "branch_titles": branch_titles,
+        "claim_result": claim_res,
         "tasks_by_uid": {
             str(t.get("task_uid", "")).upper(): t
             for t in tasks_data.get("tasks", [])
@@ -559,34 +1070,17 @@ def notify_latest_completion_from_ledger():
         print("No verified completions found; skipping XP Bale callback.")
         return {"ok": False, "skipped": True, "reason": "empty_completions"}
 
-    repo_branch_map = {
-        str(r.get("name") or r.get("repo_slug") or "").strip().lower(): str(r.get("science_branch") or "").strip()
-        for r in registry.get("repositories", [])
-        if (r.get("name") or r.get("repo_slug")) and r.get("science_branch")
-    }
+    historical_doc = load_json("ledger/historical-deliveries.json") if os.path.exists("ledger/historical-deliveries.json") else {"deliveries": []}
+    accountability_doc = load_json("ledger/accountability-log.json") if os.path.exists("ledger/accountability-log.json") else {"records": []}
+    dual = compute_dual_ledger_stats(completions_data, historical_doc, accountability_doc, registry=registry)
+    repo_branch_map = dual["repo_branch_map"]
+    contrib_stats = dual["contrib_stats"]
+    ranked = dual["ranked"]
 
     branch_titles = dict(CANONICAL_BRANCH_TITLES)
     for br in taxonomy.get("branches", []):
         branch_titles[br["id"]] = {"fa": br["title_fa"], "en": br["title_en"]}
 
-    contrib_stats = defaultdict(lambda: {
-        "github": "", "citizen_id": "", "total_xp": 0.0,
-        "kpi_scores": [], "branches": defaultdict(float), "completed": []
-    })
-    for c in completions_list:
-        cid = c["citizen_id"]
-        st = contrib_stats[cid]
-        st["citizen_id"] = cid
-        st["github"] = c.get("github", "")
-        xp = float(c.get("final_score", 0))
-        st["total_xp"] += xp
-        st["kpi_scores"].append(float(c.get("reliability_100", 85)))
-        c_repo = str(c.get("target_repo", "")).strip().lower()
-        br = repo_branch_map.get(c_repo) or c.get("science_branch") or "backend-distributed"
-        st["branches"][br] += xp
-        st["completed"].append(c)
-
-    ranked = sorted(contrib_stats.values(), key=lambda x: (-x["total_xp"], x["citizen_id"]))
     tasks_by_uid = {
         str(t.get("task_uid", "")).upper(): t
         for t in tasks_data.get("tasks", [])
@@ -603,7 +1097,7 @@ def notify_latest_completion_from_ledger():
 
 
 def cli():
-    parser = argparse.ArgumentParser(description="Rebuild WORLD-OF-METARANG science pages, leaderboard, and international resumes.")
+    parser = argparse.ArgumentParser(description="Rebuild WORLD-OF-METARANG science pages, dual-ledger leaderboard, and international resumes.")
     parser.add_argument("--notify-latest", action="store_true", help="Also send optional signed HMAC XP callback for latest completion after rebuild.")
     parser.add_argument("--notify-only", action="store_true", help="Only send optional signed HMAC XP callback for latest completion without rewriting files.")
     args = parser.parse_args()
