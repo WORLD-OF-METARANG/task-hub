@@ -1,4 +1,8 @@
-import { processNextQueuedDiscussionTick, enqueueStagedMediaDiscussionItem } from "./staged-publication-queue.js";
+import {
+  processNextQueuedDiscussionTick,
+  enqueueStagedMediaDiscussionItem,
+  syncCompletedTaskToDiscussionsQueue,
+} from "./staged-publication-queue.js";
 import { handleProjectWebhookEvent } from "./projects-sync.js";
 import { normalizeRepoSlug, resolveFanoutTargets, computeProgressRatio, buildMirroredSubIssueBody } from "./fanout-utils.js";
 import { handleExternalMediaPublish, handleMediaWebhookEvent, runMediaCronTick } from "./media-discussions.js";
@@ -11,6 +15,7 @@ import {
   dispatchXpAwardNotification,
   isValidCitizenId,
 } from "./xp-notify.js";
+import { ensureAndApplyIssueTaxonomyLabels } from "./taxonomy-labels.js";
 /**
  * WORLD-OF-METARANG Governance & Task Hub Worker (v2.1.0)
  *
@@ -549,6 +554,25 @@ async function handleHubIssueSync(env, issue, action, sender) {
   const repoRegistry = JSON.parse(regFile.text);
   const tasksIdx = JSON.parse(tasksFile.text);
 
+  let taxonomyLabelResult = null;
+  if (action === "opened" || action === "edited") {
+    taxonomyLabelResult = await ensureAndApplyIssueTaxonomyLabels(
+      env,
+      issue,
+      repoRegistry,
+      existingMeta,
+      MEDIA_HELPERS
+    ).catch((err) => ({ applied: false, error: err?.message || String(err) }));
+    if (taxonomyLabelResult?.desiredLabels?.length) {
+      for (const lbl of taxonomyLabelResult.desiredLabels) {
+        if (!labels.includes(lbl)) labels.push(lbl);
+      }
+      if (taxonomyLabelResult.targetRepo && targetRepo === env.HUB_REPO) {
+        targetRepo = taxonomyLabelResult.targetRepo;
+      }
+    }
+  }
+
   const { scienceBranch, platformKey } = resolveScienceAndPlatform(targetRepo, labels, repoRegistry);
 
   const techKey = labels.includes("tech:proposal")
@@ -681,14 +705,23 @@ async function handleHubIssueSync(env, issue, action, sender) {
 
   if (action === "opened") {
     const cleanFa = title.replace(/\|\s*رزومه.*$/i, "").replace(/^\[[^\]]+\]\s*/, "").trim() || taskUid;
+    const repoEntry = (repoRegistry?.repositories || []).find(
+      (r) => String(r.name || r.repo_slug || "").toLowerCase() === String(targetRepo || "").toLowerCase()
+    ) || null;
     await enqueueStagedMediaDiscussionItem(env, MEDIA_HELPERS, {
       canonicalId: `TASK:${taskUid}`,
       categorySlug: "tasks",
       eventKind: "TASK_REGISTERED",
       badgePrefix: "OPEN TASK",
       uid: taskUid,
+      epicUid,
+      tier,
+      scienceBranch,
       targetRepo,
-      titleEn: `[OPEN TASK] ${taskUid}: Architecture, Implementation & CI Gate Verification in ${targetRepo} (${tier})`,
+      sharedRepos: existingMeta?.shared_repos || "",
+      repoEntry,
+      issueBody: body,
+      titleEn: `[OPEN TASK] ${taskUid}: ${cleanFa} — ${targetRepo} (${tier})`,
       titleFa: `[${taskUid}] ${cleanFa}`,
       baseScore,
       sourceUrl: issue.html_url,
@@ -1209,9 +1242,12 @@ async function handleVerifiedIssueClosedXp(env, payload) {
 
   const matched = (tasksIdx.tasks || []).find((t) => (t.task_uid || "").toUpperCase() === taskUid);
   const taskBaseScore = matched ? Number(matched.base_score) : Number(issueMeta.base_score || 250);
+  const repoCanonicalBranch = resolveRepoScienceBranch(repoName, repoRegistry, null);
   const scienceBranch =
+    (repoName !== env.HUB_REPO && repoCanonicalBranch) ||
     matched?.science_branch ||
-    resolveRepoScienceBranch(repoName, repoRegistry, "devops-cybersecurity");
+    repoCanonicalBranch ||
+    "governance-task-ledger";
 
   const { repoCount, multiRepoGamma, baseScore } = computeMultiRepoBaseScore({
     taskBaseScore,
@@ -1315,12 +1351,34 @@ async function handleVerifiedIssueClosedXp(env, payload) {
 
   const dispatchResult = await dispatchXpAwardNotification(env, xpPayload);
 
+  const repoEntry = (repoRegistry?.repositories || []).find(
+    (r) => String(r.name || r.repo_slug || "").toLowerCase() === String(repoName || "").toLowerCase()
+  ) || null;
+  const discussionSync = await syncCompletedTaskToDiscussionsQueue(env, MEDIA_HELPERS, {
+    taskUid,
+    repoSlug: repoName,
+    activityTitle: issue.title || taskUid,
+    githubLogin,
+    citizenId,
+    baseScore,
+    qExec,
+    finalXp: finalScore,
+    mergedAt: closedAt,
+    prUrl: issue.html_url,
+    issueBody: body,
+    repoEntry,
+    scienceBranch,
+    tier: matched?.tier || issueMeta?.tier || "L4-architect",
+    epicUid: matched?.epic_uid || issueMeta?.epic_uid || "EP-INFRA-00",
+  }).catch((err) => ({ ok: false, error: err?.message || String(err) }));
+
   return jsonResp({
     status: "issue_completion_recorded",
     task_uid: taskUid,
     total_final_score: finalScore,
     xp_payload: xpPayload,
     xp_notification: dispatchResult,
+    discussion_sync: discussionSync,
   });
 }
 
@@ -1498,9 +1556,12 @@ async function handleGithubWebhook(request, env, ctx) {
     for (const taskUid of taskUids) {
       const matched = (tasksIdx.tasks || []).find((t) => (t.task_uid || "").toUpperCase() === taskUid);
       const taskBaseScore = matched ? Number(matched.base_score) : 250;
+      const repoCanonicalBranch = resolveRepoScienceBranch(repoName, repoRegistry, null);
       const scienceBranch =
+        (repoName !== env.HUB_REPO && repoCanonicalBranch) ||
         matched?.science_branch ||
-        resolveRepoScienceBranch(repoName, repoRegistry, "frontend-engineering");
+        repoCanonicalBranch ||
+        "governance-task-ledger";
 
       // Effort-Preserving Multi-Repo Equity Formula (SEC-TH-04: excludes all-39-repos & all-40-repos)
       const { repoCount, multiRepoGamma, baseScore } = computeMultiRepoBaseScore({
@@ -1659,6 +1720,28 @@ async function handleGithubWebhook(request, env, ctx) {
         delivery_id: xpPayload.delivery_id,
         ...dispatchRes,
       });
+
+      const matchedTask = (tasksIdx.tasks || []).find((t) => (t.task_uid || "").toUpperCase() === item.task_uid);
+      const repoEntry = (repoRegistry?.repositories || []).find(
+        (r) => String(r.name || r.repo_slug || "").toLowerCase() === String(repoName || "").toLowerCase()
+      ) || null;
+      await syncCompletedTaskToDiscussionsQueue(env, MEDIA_HELPERS, {
+        taskUid: item.task_uid,
+        repoSlug: repoName,
+        activityTitle: pr.title || item.task_uid,
+        githubLogin: pr.user?.login || "contributor",
+        citizenId,
+        baseScore: item.base_score,
+        qExec: item.q_exec,
+        finalXp: item.final_score,
+        mergedAt: pr.merged_at,
+        prUrl: pr.html_url,
+        prBody: body,
+        repoEntry,
+        scienceBranch: item.science_branch,
+        tier: matchedTask?.tier || "L4-architect",
+        epicUid: matchedTask?.epic_uid || "EP-INFRA-00",
+      }).catch(() => {});
     }
 
     return jsonResp({

@@ -95,7 +95,7 @@
     {
       "task_uid": "EP-02-SDK",
       "target_repo": "shared-sdk",
-      "science_branch": "frontend-web3-engineering",
+      "science_branch": "shared-client-runtime-sdk",
       "citizen_id": "HM-2000001",
       "github": "hosseinqadiri",
       "pr_url": "https://github.com/WORLD-OF-METARANG/shared-sdk/pull/1",
@@ -365,7 +365,7 @@
     {
       "task_uid": "MR-INFRA-07-CONTRACTS",
       "target_repo": "shared-sdk",
-      "science_branch": "blockchain-cryptography",
+      "science_branch": "shared-client-runtime-sdk",
       "citizen_id": "HM-2000001",
       "github": "hosseinqadiri",
       "pr_url": "https://github.com/WORLD-OF-METARANG/shared-sdk/pull/3",
@@ -890,7 +890,7 @@
     {
       "task_uid": "MR-README-01-WAVE1",
       "target_repo": "shared-sdk",
-      "science_branch": "devsecops-automation",
+      "science_branch": "shared-client-runtime-sdk",
       "citizen_id": "HM-2000001",
       "github": "hosseinqadiri",
       "pr_url": "https://github.com/WORLD-OF-METARANG/shared-sdk/pull/5",

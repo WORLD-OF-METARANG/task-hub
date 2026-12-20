@@ -160,6 +160,92 @@ def sign_xp_award_payload(raw_body_bytes, secret, timestamp=None):
     return ts_str, f"sha256={digest}"
 
 
+METARANG_USER_AGENT = "MetaRang-Governance-Engine/2.3 (+https://github.com/WORLD-OF-METARANG/task-hub)"
+
+CANONICAL_BRANCH_TITLES = {
+    "ui-ux-design-systems": {
+        "fa": "معماری رابط کاربری، تجربه کاربری و دیزاین سیستم",
+        "en": "UI/UX Architecture & Spatial Design Systems",
+    },
+    "frontend-engineering": {
+        "fa": "مهندسی فرانت‌اند مدرن، وب‌اپلیکیشن و رندرینگ وب",
+        "en": "Modern Frontend Engineering & Web Rendering",
+    },
+    "frontend-web3-engineering": {
+        "fa": "مهندسی فرانت‌اند و Web3 مرورگر",
+        "en": "Frontend & Browser Web3",
+    },
+    "shared-client-runtime-sdk": {
+        "fa": "کیت توسعه کلاینت، Web3 و لایه قرارداد مشترک (Shared SDK)",
+        "en": "Shared Client Runtime SDK & Web3 Contracts",
+    },
+    "contract-bridge-specs": {
+        "fa": "قراردادهای میان‌مخزنی، Protobuf و OpenAPI",
+        "en": "Cross-Repo Contracts, Protobuf & OpenAPI Specs",
+    },
+    "algorithmic-specifications": {
+        "fa": "الگوریتم‌های هسته، محاسبات توزیع‌شده و اقتصاد متارنگ",
+        "en": "Core Algorithms & Mathematical Specifications",
+    },
+    "executive-architecture-rfcs": {
+        "fa": "اسناد معماری کلان، منشور اجرایی و RFCهای سازمانی",
+        "en": "Executive Architecture Charters & RFC Specifications",
+    },
+    "automated-media-intelligence": {
+        "fa": "رسانه خودکار، دیسکاشن‌های دوزبانه و هوشمندی GEO/SEO",
+        "en": "Automated Media Intelligence & GEO/SEO Publishing",
+    },
+    "governance-org-profile": {
+        "fa": "پروفایل حاکمیتی سازمان و استانداردهای جهانی گیت‌هاب",
+        "en": "Organization Governance Profile & Global Standards",
+    },
+    "backend-distributed": {
+        "fa": "سیستم‌های توزیع‌شده، میکروسرویس و مهندسی بک‌اند",
+        "en": "Distributed Systems, Microservices & Backend Engineering",
+    },
+    "3d-spatial-unity": {
+        "fa": "موتور بازی‌سازی یونیتی ۶، دنیای سه‌بعدی و GIS",
+        "en": "3D Spatial Worlds, Unity 6 & Geospatial Systems",
+    },
+    "blockchain-cryptography": {
+        "fa": "بلاک‌چین، قراردادهای هوشمند، توکنومیکس و حاکمیت دائو",
+        "en": "Blockchain, Smart Contracts, Tokenomics & DAO Governance",
+    },
+    "ai-agents-mcp": {
+        "fa": "هوش مصنوعی، پروتکل MCP و عامل‌های نیمه‌هوشمند",
+        "en": "Artificial Intelligence, MCP & Autonomous Agents",
+    },
+    "ai-codebase-intelligence": {
+        "fa": "هوش مصنوعی و گراف دانش کدبیس",
+        "en": "AI & Codebase Intelligence",
+    },
+    "devops-cybersecurity": {
+        "fa": "امنیت سایبری، گیت خودکار CI/CD و زیرساخت ابری",
+        "en": "Cybersecurity, Automated CI/CD Gates & Cloud Infrastructure",
+    },
+    "devsecops-automation": {
+        "fa": "اتوماسیون DevSecOps، پایش زیرساخت و CI/CD",
+        "en": "DevSecOps Automation & Infrastructure Audit",
+    },
+    "governance-task-ledger": {
+        "fa": "حاکمیت تسک‌ها، دفترکل XP و رزومه بین‌المللی",
+        "en": "Task Governance, XP Ledger & International Resumes",
+    },
+    "notification-routing": {
+        "fa": "مسیریابی پیام‌رسان سازمانی و یکپارچه‌سازی اعلان‌ها",
+        "en": "Enterprise Notification Routing & Bale Integration",
+    },
+    "systems-governance": {
+        "fa": "معماری سیستم و حاکمیت دائو",
+        "en": "Systems Architecture & DAO",
+    },
+    "architecture-topology": {
+        "fa": "معماری کلان، توپولوژی و قراردادهای میان‌مخزنی",
+        "en": "Enterprise Architecture, Topology & Shared Contracts",
+    },
+}
+
+
 def post_signed_xp_award_callback(payload, webhook_url, hmac_secret, timeout=15):
     if not webhook_url or not hmac_secret:
         return {"ok": False, "skipped": True, "reason": "missing_url_or_secret"}
@@ -171,6 +257,7 @@ def post_signed_xp_award_callback(payload, webhook_url, hmac_secret, timeout=15)
         method="POST",
         headers={
             "Content-Type": "application/json; charset=utf-8",
+            "User-Agent": METARANG_USER_AGENT,
             "X-MetaRang-Signature-256": sig_header,
             "X-MetaRang-Timestamp": ts_str,
             "X-MetaRang-Delivery-Id": str(payload.get("delivery_id", "")),
@@ -286,17 +373,19 @@ def main():
 
     total_repos = registry.get("total_repositories") or len(registry.get("repositories", []))
 
-    branch_titles = {
-        "ai-codebase-intelligence": {"fa": "هوش مصنوعی و گراف دانش کدبیس", "en": "AI & Codebase Intelligence"},
-        "frontend-web3-engineering": {"fa": "مهندسی فرانت‌اند و Web3 مرورگر", "en": "Frontend & Browser Web3"},
-        "systems-governance": {"fa": "معماری سیستم و حاکمیت دائو", "en": "Systems Architecture & DAO"},
-    }
+    branch_titles = dict(CANONICAL_BRANCH_TITLES)
     for br in taxonomy.get("branches", []):
         branch_titles[br["id"]] = {"fa": br["title_fa"], "en": br["title_en"]}
 
     repos_by_branch = defaultdict(list)
+    repo_branch_map = {}
     for r in registry.get("repositories", []):
-        repos_by_branch[r["science_branch"]].append(r)
+        r_slug = str(r.get("name") or r.get("repo_slug") or "").strip().lower()
+        r_br = str(r.get("science_branch") or "").strip()
+        if r_br:
+            repos_by_branch[r_br].append(r)
+        if r_slug and r_br:
+            repo_branch_map[r_slug] = r_br
 
     tasks_by_branch = defaultdict(list)
     for t in tasks_data.get("tasks", []):
@@ -316,7 +405,8 @@ def main():
         xp = float(c.get("final_score", 0))
         st["total_xp"] += xp
         st["kpi_scores"].append(float(c.get("reliability_100", 85)))
-        br = c.get("science_branch", "backend-distributed")
+        c_repo = str(c.get("target_repo", "")).strip().lower()
+        br = repo_branch_map.get(c_repo) or c.get("science_branch") or "backend-distributed"
         st["branches"][br] += xp
         st["completed"].append(c)
         branch_top[br][cid] += xp
@@ -461,6 +551,7 @@ def notify_latest_completion_from_ledger():
         return {"ok": False, "skipped": True}
 
     taxonomy = load_json("schema/taxonomy-sciences.json")
+    registry = load_json("schema/repo-registry.json")
     tasks_data = load_json("ledger/tasks-index.json")
     completions_data = load_json("ledger/verified-completions.json")
     completions_list = completions_data.get("completions", [])
@@ -468,11 +559,13 @@ def notify_latest_completion_from_ledger():
         print("No verified completions found; skipping XP Bale callback.")
         return {"ok": False, "skipped": True, "reason": "empty_completions"}
 
-    branch_titles = {
-        "ai-codebase-intelligence": {"fa": "هوش مصنوعی و گراف دانش کدبیس", "en": "AI & Codebase Intelligence"},
-        "frontend-web3-engineering": {"fa": "مهندسی فرانت‌اند و Web3 مرورگر", "en": "Frontend & Browser Web3"},
-        "systems-governance": {"fa": "معماری سیستم و حاکمیت دائو", "en": "Systems Architecture & DAO"},
+    repo_branch_map = {
+        str(r.get("name") or r.get("repo_slug") or "").strip().lower(): str(r.get("science_branch") or "").strip()
+        for r in registry.get("repositories", [])
+        if (r.get("name") or r.get("repo_slug")) and r.get("science_branch")
     }
+
+    branch_titles = dict(CANONICAL_BRANCH_TITLES)
     for br in taxonomy.get("branches", []):
         branch_titles[br["id"]] = {"fa": br["title_fa"], "en": br["title_en"]}
 
@@ -488,7 +581,9 @@ def notify_latest_completion_from_ledger():
         xp = float(c.get("final_score", 0))
         st["total_xp"] += xp
         st["kpi_scores"].append(float(c.get("reliability_100", 85)))
-        st["branches"][c.get("science_branch", "backend-distributed")] += xp
+        c_repo = str(c.get("target_repo", "")).strip().lower()
+        br = repo_branch_map.get(c_repo) or c.get("science_branch") or "backend-distributed"
+        st["branches"][br] += xp
         st["completed"].append(c)
 
     ranked = sorted(contrib_stats.values(), key=lambda x: (-x["total_xp"], x["citizen_id"]))
@@ -497,7 +592,10 @@ def notify_latest_completion_from_ledger():
         for t in tasks_data.get("tasks", [])
         if t.get("task_uid")
     }
-    latest = completions_list[-1]
+    latest = dict(completions_list[-1])
+    latest_repo = str(latest.get("target_repo", "")).strip().lower()
+    if latest_repo in repo_branch_map:
+        latest["science_branch"] = repo_branch_map[latest_repo]
     payload = build_xp_award_payload_for_completion(latest, contrib_stats, ranked, branch_titles, tasks_by_uid)
     res = post_signed_xp_award_callback(payload, webhook_url, hmac_secret)
     print(f"Post-resume signed XP callback result for {payload['delivery_id']}: {json.dumps(res, ensure_ascii=False)}")
