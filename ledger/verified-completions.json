@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-20T13:30:02.607Z",
+  "updated_at": "2026-12-20T13:30:26.944Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -1119,6 +1119,22 @@
       "github": "hosseinqadiri",
       "pr_url": "https://github.com/WORLD-OF-METARANG/metarang-media/pull/109",
       "merged_at": "2026-12-20T13:29:58Z",
+      "base_score": 1550,
+      "gamma_multiplier": 1,
+      "q_exec": 1.24,
+      "final_score": 1922,
+      "reliability_100": 98.8,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-README-00-INTEL-MESH.md"
+    },
+    {
+      "task_uid": "MR-README-00-INTEL-MESH",
+      "target_repo": "executive-specs",
+      "science_branch": "executive-architecture-rfcs",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/executive-specs/pull/4",
+      "merged_at": "2026-12-20T13:30:23Z",
       "base_score": 1550,
       "gamma_multiplier": 1,
       "q_exec": 1.24,
