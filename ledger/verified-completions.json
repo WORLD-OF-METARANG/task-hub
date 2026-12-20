@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-20T20:49:18.619Z",
+  "updated_at": "2026-12-20T20:49:38.885Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -1892,6 +1892,22 @@
       "q_exec": 1.24,
       "final_score": 620,
       "reliability_100": 98,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-README-PARITY-FIX-01.md"
+    },
+    {
+      "task_uid": "MR-README-PARITY-FIX-01",
+      "target_repo": "assets-3d-models",
+      "science_branch": "3d-spatial-unity",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/assets-3d-models/pull/30",
+      "merged_at": "2026-12-20T20:49:35Z",
+      "base_score": 500,
+      "gamma_multiplier": 1,
+      "q_exec": 1.24,
+      "final_score": 620,
+      "reliability_100": 97.7,
       "review_rounds": 0,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-README-PARITY-FIX-01.md"
     }
