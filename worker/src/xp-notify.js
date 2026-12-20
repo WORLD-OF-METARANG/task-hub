@@ -131,18 +131,57 @@ export async function verifyHmacSha256(payload, signatureHeader, secret) {
  *   L2_Senior: >= 1200
  *   L3_Principal: >= 4000
  *   L4_Grand_Architect: >= 10000
+ *   L5_Distinguished_Architect: >= 30000
+ *   L6_Principal_Fellow: >= 75000
+ *   L7_Sovereign_Multiverse_Architect: >= 150000 (uncapped)
  */
 export function resolveDeveloperLevel(totalXp) {
   const xp = Math.max(0, Number(totalXp) || 0);
+  if (xp >= 150000) {
+    return {
+      developer_level: "🔱 Sovereign Multiverse Architect / معمار حاکم متاورس",
+      tier_slug: "L7_Sovereign_Multiverse_Architect",
+      prev_threshold: 150000,
+      next_threshold: 150000,
+      next_level_label: "Uncapped Apex Tier (Sovereign Multiverse Architect · 150,000+ XP)",
+      xp_to_next_level: 0,
+      progress_ratio: 1,
+    };
+  }
+  if (xp >= 75000) {
+    const ratio = (xp - 75000) / (150000 - 75000);
+    return {
+      developer_level: "👑 Principal Ecosystem Fellow / هموند ارشد اکوسیستم",
+      tier_slug: "L6_Principal_Fellow",
+      prev_threshold: 75000,
+      next_threshold: 150000,
+      next_level_label: "🔱 Sovereign Multiverse Architect / معمار حاکم متاورس",
+      xp_to_next_level: Math.round((150000 - xp) * 10) / 10,
+      progress_ratio: Math.min(1, Math.max(0, ratio)),
+    };
+  }
+  if (xp >= 30000) {
+    const ratio = (xp - 30000) / (75000 - 30000);
+    return {
+      developer_level: "🌌 Distinguished Systems Architect / معمار ممتاز سیستم‌ها",
+      tier_slug: "L5_Distinguished_Architect",
+      prev_threshold: 30000,
+      next_threshold: 75000,
+      next_level_label: "👑 Principal Ecosystem Fellow / هموند ارشد اکوسیستم",
+      xp_to_next_level: Math.round((75000 - xp) * 10) / 10,
+      progress_ratio: Math.min(1, Math.max(0, ratio)),
+    };
+  }
   if (xp >= 10000) {
+    const ratio = (xp - 10000) / (30000 - 10000);
     return {
       developer_level: "🏛️ Grand Architect / معمار ارشد",
       tier_slug: "L4_Grand_Architect",
       prev_threshold: 10000,
-      next_threshold: 10000,
-      next_level_label: "بالاترین سطح سازمانی (Grand Architect)",
-      xp_to_next_level: 0,
-      progress_ratio: 1,
+      next_threshold: 30000,
+      next_level_label: "🌌 Distinguished Systems Architect / معمار ممتاز سیستم‌ها",
+      xp_to_next_level: Math.round((30000 - xp) * 10) / 10,
+      progress_ratio: Math.min(1, Math.max(0, ratio)),
     };
   }
   if (xp >= 4000) {
@@ -212,8 +251,8 @@ export function buildResumeUrl(citizenId, orgName = "WORLD-OF-METARANG", hubRepo
 }
 
 /**
- * Effort-Preserving Multi-Repo Equity Formula (SEC-TH-04 hardened):
- * Excludes sentinel tokens including BOTH "all-39-repos" and "all-40-repos".
+ * Effort-Preserving Multi-Repo Equity Formula (Dynamic N-Repo Hardened):
+ * Excludes sentinel tokens matching all-repos / all-<N>-repos dynamically.
  */
 export function computeMultiRepoBaseScore({ taskBaseScore, matchedTask = null }) {
   const numericBase = Number(taskBaseScore || 250);
@@ -222,10 +261,11 @@ export function computeMultiRepoBaseScore({ taskBaseScore, matchedTask = null })
     const m = String(u).match(/github\.com\/[^/]+\/([^/]+)\/issues/i);
     if (m && m[1]) repoSet.add(m[1].toLowerCase());
   }
-  const ignoredSentinels = new Set(["", "none", "n/a", "-", "all-39-repos", "all-40-repos", "all_39_repos", "all_40_repos"]);
+  const ignoredSentinels = new Set(["", "none", "n/a", "-", "all-repos", "all_repos", "all-39-repos", "all-40-repos", "all_39_repos", "all_40_repos"]);
+  const dynamicAllReposRe = /^all[-_](?:\d+[-_])?repos$/;
   for (const raw of [matchedTask?.target_repo || "", ...String(matchedTask?.shared_repos || "").split(/[,;]+/)]) {
     const slug = String(raw).trim().replace(/^`|`$/g, "").split("/").pop().toLowerCase();
-    if (slug && !ignoredSentinels.has(slug)) repoSet.add(slug);
+    if (slug && !ignoredSentinels.has(slug) && !dynamicAllReposRe.test(slug)) repoSet.add(slug);
   }
   const mirroredRepos = [...repoSet];
   const repoCount = matchedTask?.fanout_mode === "SPLIT_PER_REPO" && mirroredRepos.length > 1 ? mirroredRepos.length : 1;

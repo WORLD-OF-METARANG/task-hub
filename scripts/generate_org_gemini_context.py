@@ -129,13 +129,15 @@ def generate_all(write_local_siblings: bool = False) -> dict:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate & validate 39-repo GEMINI.md blueprints")
-    parser.add_argument("--check", action="store_true", help="Verify all 39 blueprints exist & contain zero secrets")
+    parser = argparse.ArgumentParser(description="Generate & validate dynamic N-repo GEMINI.md blueprints")
+    parser.add_argument("--check", action="store_true", help="Verify all active repo blueprints exist & contain zero secrets")
     args = parser.parse_args()
+    reg = json.loads((ROOT / "schema" / "repo-registry.json").read_text(encoding="utf-8"))
+    expected_n = len(reg.get("repositories", []))
     manifest = generate_all(write_local_siblings=False)
-    if args.check and manifest["total_repositories"] != 39:
+    if args.check and manifest["total_repositories"] != expected_n:
         return 1
-    print(f"[GEMINI-CONTEXT-OK] Verified {manifest['total_repositories']}/39 GEMINI.md blueprints & Gemini CLI MCP template.")
+    print(f"[GEMINI-CONTEXT-OK] Verified {manifest['total_repositories']}/{expected_n} GEMINI.md blueprints & Gemini CLI MCP template.")
     return 0
 
 

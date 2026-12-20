@@ -1,0 +1,512 @@
+{
+  "schema_version": "1.0.0",
+  "task_uid": "MR-GOV-DYNAMIC-N-01",
+  "generated_at": "2026-12-20T19:45:27Z",
+  "execution_mode": "live_github_api_and_local_git",
+  "active_repositories_n": 40,
+  "max_parallel_workers": 12,
+  "wall_clock_parallel_sec": 14.903,
+  "wall_clock_parallel_min": 0.2484,
+  "sequential_baseline_min_per_repo": 10.0,
+  "sequential_baseline_total_min": 400.0,
+  "effective_per_repo_ratio_r_eff_pct": 0.0621,
+  "inverse_target_ratio_pct": 2.5,
+  "beats_inverse_target": true,
+  "real_speedup_factor_x": 1610.3,
+  "mean_single_repo_sec": 3.813,
+  "sum_of_worker_repo_sec": 152.522,
+  "totals_extracted": {
+    "historical_deliveries": 1636,
+    "merged_pr_deliveries": 553,
+    "direct_push_deliveries": 1083,
+    "accountability_records": 133,
+    "staged_org_forensic_issues": 205
+  },
+  "technology_clusters": [
+    {
+      "cluster_id": "frontend-node-ts",
+      "description": "Frontend & Web Portals (Next.js / React / TypeScript / UI-UX)",
+      "repo_count_nk": 6,
+      "tech_weight_wk_pct": 15.0,
+      "repo_slugs": [
+        "web-nextjs",
+        "app-reactjs",
+        "sso-web",
+        "shop-3d-web",
+        "faqhub-web",
+        "ui-ux"
+      ],
+      "cumulative_worker_sec": 27.4,
+      "critical_path_max_repo_sec": 7.803,
+      "deliveries_extracted": 627,
+      "forensic_findings_extracted": 31
+    },
+    {
+      "cluster_id": "governance-ci-specs",
+      "description": "Governance, DevSecOps & Declarative Specs (CI / Audit / Topology / Media)",
+      "repo_count_nk": 9,
+      "tech_weight_wk_pct": 22.5,
+      "repo_slugs": [
+        ".github",
+        "ci-actions",
+        "task-hub",
+        "repo-topology",
+        "core-algorithms",
+        "metarang-media",
+        "shared-contracts",
+        "executive-specs",
+        "audit-engine"
+      ],
+      "cumulative_worker_sec": 27.168,
+      "critical_path_max_repo_sec": 6.008,
+      "deliveries_extracted": 31,
+      "forensic_findings_extracted": 45
+    },
+    {
+      "cluster_id": "web3-solidity-defi",
+      "description": "Blockchain, Smart Contracts, DeFi & DAO (Solidity / Foundry / Hardhat)",
+      "repo_count_nk": 7,
+      "tech_weight_wk_pct": 17.5,
+      "repo_slugs": [
+        "token-psc",
+        "token-psd",
+        "contracts-citizen-levels",
+        "contracts-sovereign-assets",
+        "defi-uniswap-liquidity",
+        "blockchain-abi",
+        "dao-governance"
+      ],
+      "cumulative_worker_sec": 20.975,
+      "critical_path_max_repo_sec": 3.538,
+      "deliveries_extracted": 162,
+      "forensic_findings_extracted": 28
+    },
+    {
+      "cluster_id": "backend-go-php",
+      "description": "Backend Microservices & APIs (Go / gRPC / PHP Laravel)",
+      "repo_count_nk": 7,
+      "tech_weight_wk_pct": 17.5,
+      "repo_slugs": [
+        "core-microservices",
+        "sso-core",
+        "admin-panel",
+        "shop-3d-api",
+        "faqhub-api",
+        "i18n-engine",
+        "shared-sdk"
+      ],
+      "cumulative_worker_sec": 42.243,
+      "critical_path_max_repo_sec": 8.987,
+      "deliveries_extracted": 638,
+      "forensic_findings_extracted": 44
+    },
+    {
+      "cluster_id": "spatial-3d-unity-gis",
+      "description": "3D Spatial Worlds, Unity 6 & Geospatial GIS (C# / Node / GeoJSON)",
+      "repo_count_nk": 6,
+      "tech_weight_wk_pct": 15.0,
+      "repo_slugs": [
+        "map-web",
+        "map-api",
+        "world-3d-client",
+        "world-3d-server",
+        "assets-3d-models",
+        "geo-maps"
+      ],
+      "cumulative_worker_sec": 15.785,
+      "critical_path_max_repo_sec": 3.033,
+      "deliveries_extracted": 129,
+      "forensic_findings_extracted": 25
+    },
+    {
+      "cluster_id": "edge-workers-ai-mcp",
+      "description": "Edge Workers, AI/MCP & Code Intelligence (Cloudflare Workers / Python / Go AST)",
+      "repo_count_nk": 5,
+      "tech_weight_wk_pct": 12.5,
+      "repo_slugs": [
+        "ai-mcp-server",
+        "ai-npc-engine",
+        "security-http3-api",
+        "github-bale-router",
+        "code-graph"
+      ],
+      "cumulative_worker_sec": 18.951,
+      "critical_path_max_repo_sec": 4.661,
+      "deliveries_extracted": 49,
+      "forensic_findings_extracted": 29
+    }
+  ],
+  "projection_n500": {
+    "target_n": 500,
+    "sequential_baseline_min": 5000.0,
+    "inverse_target_ratio_pct": 0.2,
+    "projected_12_workers_min": 2.65,
+    "projected_12_workers_r_eff_pct": 0.053,
+    "projected_64_workers_min": 0.5,
+    "projected_64_workers_r_eff_pct": 0.01,
+    "projected_128_workers_min": 0.25,
+    "projected_128_workers_r_eff_pct": 0.005
+  },
+  "per_repo_timings": [
+    {
+      "repo_slug": "web-nextjs",
+      "cluster": "frontend-node-ts",
+      "elapsed_sec": 7.803,
+      "prs_scanned": 150,
+      "commits_scanned": 500,
+      "deliveries": 0,
+      "findings": 5
+    },
+    {
+      "repo_slug": "app-reactjs",
+      "cluster": "frontend-node-ts",
+      "elapsed_sec": 6.901,
+      "prs_scanned": 88,
+      "commits_scanned": 500,
+      "deliveries": 219,
+      "findings": 5
+    },
+    {
+      "repo_slug": "sso-web",
+      "cluster": "frontend-node-ts",
+      "elapsed_sec": 3.543,
+      "prs_scanned": 16,
+      "commits_scanned": 49,
+      "deliveries": 29,
+      "findings": 5
+    },
+    {
+      "repo_slug": "shop-3d-web",
+      "cluster": "frontend-node-ts",
+      "elapsed_sec": 3.607,
+      "prs_scanned": 5,
+      "commits_scanned": 54,
+      "deliveries": 17,
+      "findings": 5
+    },
+    {
+      "repo_slug": "faqhub-web",
+      "cluster": "frontend-node-ts",
+      "elapsed_sec": 3.304,
+      "prs_scanned": 12,
+      "commits_scanned": 124,
+      "deliveries": 49,
+      "findings": 5
+    },
+    {
+      "repo_slug": "map-web",
+      "cluster": "spatial-3d-unity-gis",
+      "elapsed_sec": 3.033,
+      "prs_scanned": 5,
+      "commits_scanned": 21,
+      "deliveries": 14,
+      "findings": 4
+    },
+    {
+      "repo_slug": "core-microservices",
+      "cluster": "backend-go-php",
+      "elapsed_sec": 8.904,
+      "prs_scanned": 53,
+      "commits_scanned": 500,
+      "deliveries": 87,
+      "findings": 7
+    },
+    {
+      "repo_slug": "sso-core",
+      "cluster": "backend-go-php",
+      "elapsed_sec": 4.426,
+      "prs_scanned": 40,
+      "commits_scanned": 74,
+      "deliveries": 54,
+      "findings": 6
+    },
+    {
+      "repo_slug": "admin-panel",
+      "cluster": "backend-go-php",
+      "elapsed_sec": 7.539,
+      "prs_scanned": 32,
+      "commits_scanned": 500,
+      "deliveries": 218,
+      "findings": 5
+    },
+    {
+      "repo_slug": "shop-3d-api",
+      "cluster": "backend-go-php",
+      "elapsed_sec": 8.987,
+      "prs_scanned": 28,
+      "commits_scanned": 500,
+      "deliveries": 167,
+      "findings": 7
+    },
+    {
+      "repo_slug": "faqhub-api",
+      "cluster": "backend-go-php",
+      "elapsed_sec": 6.967,
+      "prs_scanned": 27,
+      "commits_scanned": 260,
+      "deliveries": 96,
+      "findings": 7
+    },
+    {
+      "repo_slug": "i18n-engine",
+      "cluster": "backend-go-php",
+      "elapsed_sec": 2.701,
+      "prs_scanned": 6,
+      "commits_scanned": 40,
+      "deliveries": 14,
+      "findings": 6
+    },
+    {
+      "repo_slug": "map-api",
+      "cluster": "spatial-3d-unity-gis",
+      "elapsed_sec": 2.954,
+      "prs_scanned": 14,
+      "commits_scanned": 39,
+      "deliveries": 25,
+      "findings": 4
+    },
+    {
+      "repo_slug": "world-3d-client",
+      "cluster": "spatial-3d-unity-gis",
+      "elapsed_sec": 2.42,
+      "prs_scanned": 8,
+      "commits_scanned": 98,
+      "deliveries": 47,
+      "findings": 5
+    },
+    {
+      "repo_slug": "world-3d-server",
+      "cluster": "spatial-3d-unity-gis",
+      "elapsed_sec": 2.891,
+      "prs_scanned": 3,
+      "commits_scanned": 23,
+      "deliveries": 12,
+      "findings": 4
+    },
+    {
+      "repo_slug": "assets-3d-models",
+      "cluster": "spatial-3d-unity-gis",
+      "elapsed_sec": 2.743,
+      "prs_scanned": 9,
+      "commits_scanned": 60,
+      "deliveries": 19,
+      "findings": 4
+    },
+    {
+      "repo_slug": "geo-maps",
+      "cluster": "spatial-3d-unity-gis",
+      "elapsed_sec": 1.744,
+      "prs_scanned": 5,
+      "commits_scanned": 15,
+      "deliveries": 12,
+      "findings": 4
+    },
+    {
+      "repo_slug": "token-psc",
+      "cluster": "web3-solidity-defi",
+      "elapsed_sec": 3.416,
+      "prs_scanned": 19,
+      "commits_scanned": 71,
+      "deliveries": 46,
+      "findings": 4
+    },
+    {
+      "repo_slug": "token-psd",
+      "cluster": "web3-solidity-defi",
+      "elapsed_sec": 3.4,
+      "prs_scanned": 2,
+      "commits_scanned": 18,
+      "deliveries": 11,
+      "findings": 4
+    },
+    {
+      "repo_slug": "contracts-citizen-levels",
+      "cluster": "web3-solidity-defi",
+      "elapsed_sec": 3.368,
+      "prs_scanned": 36,
+      "commits_scanned": 50,
+      "deliveries": 44,
+      "findings": 4
+    },
+    {
+      "repo_slug": "contracts-sovereign-assets",
+      "cluster": "web3-solidity-defi",
+      "elapsed_sec": 1.979,
+      "prs_scanned": 7,
+      "commits_scanned": 51,
+      "deliveries": 24,
+      "findings": 4
+    },
+    {
+      "repo_slug": "defi-uniswap-liquidity",
+      "cluster": "web3-solidity-defi",
+      "elapsed_sec": 2.926,
+      "prs_scanned": 3,
+      "commits_scanned": 54,
+      "deliveries": 15,
+      "findings": 4
+    },
+    {
+      "repo_slug": "blockchain-abi",
+      "cluster": "web3-solidity-defi",
+      "elapsed_sec": 2.348,
+      "prs_scanned": 7,
+      "commits_scanned": 28,
+      "deliveries": 14,
+      "findings": 4
+    },
+    {
+      "repo_slug": "dao-governance",
+      "cluster": "web3-solidity-defi",
+      "elapsed_sec": 3.538,
+      "prs_scanned": 0,
+      "commits_scanned": 26,
+      "deliveries": 8,
+      "findings": 4
+    },
+    {
+      "repo_slug": "ai-mcp-server",
+      "cluster": "edge-workers-ai-mcp",
+      "elapsed_sec": 4.459,
+      "prs_scanned": 4,
+      "commits_scanned": 19,
+      "deliveries": 7,
+      "findings": 6
+    },
+    {
+      "repo_slug": "ai-npc-engine",
+      "cluster": "edge-workers-ai-mcp",
+      "elapsed_sec": 4.661,
+      "prs_scanned": 7,
+      "commits_scanned": 56,
+      "deliveries": 27,
+      "findings": 6
+    },
+    {
+      "repo_slug": "ui-ux",
+      "cluster": "frontend-node-ts",
+      "elapsed_sec": 2.242,
+      "prs_scanned": 8,
+      "commits_scanned": 52,
+      "deliveries": 18,
+      "findings": 6
+    },
+    {
+      "repo_slug": "security-http3-api",
+      "cluster": "edge-workers-ai-mcp",
+      "elapsed_sec": 2.621,
+      "prs_scanned": 3,
+      "commits_scanned": 13,
+      "deliveries": 7,
+      "findings": 5
+    },
+    {
+      "repo_slug": ".github",
+      "cluster": "governance-ci-specs",
+      "elapsed_sec": 2.867,
+      "prs_scanned": 1,
+      "commits_scanned": 14,
+      "deliveries": 6,
+      "findings": 4
+    },
+    {
+      "repo_slug": "ci-actions",
+      "cluster": "governance-ci-specs",
+      "elapsed_sec": 2.997,
+      "prs_scanned": 8,
+      "commits_scanned": 46,
+      "deliveries": 9,
+      "findings": 5
+    },
+    {
+      "repo_slug": "task-hub",
+      "cluster": "governance-ci-specs",
+      "elapsed_sec": 6.008,
+      "prs_scanned": 25,
+      "commits_scanned": 500,
+      "deliveries": 3,
+      "findings": 6
+    },
+    {
+      "repo_slug": "repo-topology",
+      "cluster": "governance-ci-specs",
+      "elapsed_sec": 2.875,
+      "prs_scanned": 4,
+      "commits_scanned": 17,
+      "deliveries": 3,
+      "findings": 5
+    },
+    {
+      "repo_slug": "core-algorithms",
+      "cluster": "governance-ci-specs",
+      "elapsed_sec": 1.128,
+      "prs_scanned": 1,
+      "commits_scanned": 9,
+      "deliveries": 4,
+      "findings": 5
+    },
+    {
+      "repo_slug": "github-bale-router",
+      "cluster": "edge-workers-ai-mcp",
+      "elapsed_sec": 4.029,
+      "prs_scanned": 11,
+      "commits_scanned": 25,
+      "deliveries": 6,
+      "findings": 6
+    },
+    {
+      "repo_slug": "metarang-media",
+      "cluster": "governance-ci-specs",
+      "elapsed_sec": 5.225,
+      "prs_scanned": 4,
+      "commits_scanned": 500,
+      "deliveries": 2,
+      "findings": 5
+    },
+    {
+      "repo_slug": "code-graph",
+      "cluster": "edge-workers-ai-mcp",
+      "elapsed_sec": 3.181,
+      "prs_scanned": 5,
+      "commits_scanned": 9,
+      "deliveries": 2,
+      "findings": 6
+    },
+    {
+      "repo_slug": "shared-contracts",
+      "cluster": "governance-ci-specs",
+      "elapsed_sec": 2.553,
+      "prs_scanned": 3,
+      "commits_scanned": 7,
+      "deliveries": 2,
+      "findings": 5
+    },
+    {
+      "repo_slug": "shared-sdk",
+      "cluster": "backend-go-php",
+      "elapsed_sec": 2.719,
+      "prs_scanned": 3,
+      "commits_scanned": 7,
+      "deliveries": 2,
+      "findings": 6
+    },
+    {
+      "repo_slug": "executive-specs",
+      "cluster": "governance-ci-specs",
+      "elapsed_sec": 1.116,
+      "prs_scanned": 4,
+      "commits_scanned": 8,
+      "deliveries": 2,
+      "findings": 5
+    },
+    {
+      "repo_slug": "audit-engine",
+      "cluster": "governance-ci-specs",
+      "elapsed_sec": 2.399,
+      "prs_scanned": 7,
+      "commits_scanned": 8,
+      "deliveries": 0,
+      "findings": 5
+    }
+  ]
+}

@@ -23,4 +23,10 @@
 
 | رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+4,980.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+14,855.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 2 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+4,950.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
+| 3 | `Unclaimed (@SiyamakSaadatpour)` | @SiyamakSaadatpour | $\color{#16a34a}{\textbf{+1,700.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/SiyamakSaadatpour.md) |
+| 4 | `Unclaimed (@DreamFaver)` | @DreamFaver | $\color{#16a34a}{\textbf{+1,450.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/DreamFaver.md) |
+| 5 | `Unclaimed (@benyamindeveloper)` | @benyamindeveloper | $\color{#16a34a}{\textbf{+1,400.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/benyamindeveloper.md) |
+| 6 | `Unclaimed (@alizadeh1999)` | @alizadeh1999 | $\color{#16a34a}{\textbf{+1,400.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/alizadeh1999.md) |
+| 7 | `Unclaimed (@abbasajorlou1371)` | @abbasajorlou1371 | $\color{#dc2626}{\textbf{-100.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/abbasajorlou1371.md) |

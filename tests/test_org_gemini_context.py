@@ -11,9 +11,12 @@ import generate_org_gemini_context as ctx_gen  # noqa: E402
 
 
 class TestOrgGeminiContext(unittest.TestCase):
-    def test_generates_all_39_repo_blueprints_without_secrets(self):
+    def test_generates_all_active_repo_blueprints_without_secrets(self):
+        reg = json.loads((ROOT / "schema" / "repo-registry.json").read_text(encoding="utf-8"))
+        expected_n = len(reg.get("repositories", []))
         manifest = ctx_gen.generate_all()
-        self.assertEqual(manifest["total_repositories"], 40)
+        self.assertEqual(manifest["total_repositories"], expected_n)
+        self.assertGreaterEqual(expected_n, 40)
         self.assertTrue((ROOT / "GEMINI.md").is_file())
         self.assertTrue((ROOT / "docs" / "tasks" / "README.md").is_file())
         for rel in manifest["generated_files"]:

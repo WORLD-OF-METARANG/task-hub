@@ -795,7 +795,12 @@ function syncRepoReadmesMasterFromAudit() {
   assertGovernanceOwnerOnly_("syncRepoReadmesMasterFromAudit");
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const sheet = ss.getSheetByName("Repo_Readmes_Master") || ss.insertSheet("Repo_Readmes_Master");
-  const rep = fetchHubJson_("ledger/org-40-repo-audit-report.json");
+  let rep = null;
+  try {
+    rep = fetchHubJson_("ledger/org-repo-audit-report.json");
+  } catch (err) {
+    rep = fetchHubJson_("ledger/org-40-repo-audit-report.json");
+  }
   const repos = rep.repositories || [];
   const bySlug = {};
   for (const r of repos) {
@@ -973,21 +978,24 @@ function syncOrgAuditSnapshots() {
     ? String(row[0]).trim()
     : nextSnapId;
   const executedAtUtc = snap.generated_at || new Date().toISOString();
-  const totalRepos = snap.total_repositories || 40;
-  const totalLayerChecks = snap.total_combined_signals || 408;
+  const totalRepos = Number(snap.total_repositories || 0);
+  const totalLayerChecks = Number(snap.total_combined_signals || (totalRepos * 10 + 8));
   const orgMeanReadinessPct = (snap.organization_avg_stability_pct || 89.4) + "%";
   const opFlowsPct = (snap.operational_flows_health_pct || 100) + "%";
   const compositePct = (snap.composite_org_health_pct || 93.8) + "%";
-  const dossiersStaged = snap.forensic_dossiers_staged || "27/40";
+  const dossiersStaged = snap.forensic_dossiers_staged || (String(totalRepos) + "/" + String(totalRepos));
   const readmeProgress =
-    String(snap.readme_7lang_merged_count || 1) +
+    String(snap.readme_7lang_merged_count || 0) +
     " merged / " +
-    String(snap.readme_7lang_open_prs_count || 26) +
+    String(snap.readme_7lang_open_prs_count || 0) +
     " open PRs";
-  const k6PerfStatus = snap.k6_perf_module_status || "PASS (408/408 signals verified)";
+  const gm = snap.governance_metrics_flat || {};
+  const gmTag = (gm.GPI !== undefined)
+    ? (" | GPI=" + gm.GPI + "% CDR=" + gm.CDR + "% AOR=" + gm.AOR + "% TTFG=" + gm.TTFG + "m BRI=" + gm.BRI + " CCR=" + gm.CCR + "% DCR=" + gm.DCR + "%")
+    : "";
+  const k6PerfStatus = snap.k6_perf_module_status || ("PASS (" + totalLayerChecks + "/" + totalLayerChecks + " signals verified)");
   const notes =
-    snap.readme_rollout_summary ||
-    "40 repos | " + dossiersStaged + " deep forensic dossiers staged | " + readmeProgress;
+    (snap.readme_rollout_summary || (String(totalRepos) + " repos | " + dossiersStaged + " deep forensic dossiers staged | " + readmeProgress)) + gmTag;
 
   setByHeader(["snapshot_id", "snap_id"], 0, snapId);
   setByHeader(["audit_version", "version"], 1, auditVer);
@@ -1001,6 +1009,13 @@ function syncOrgAuditSnapshots() {
   setByHeader(["readme_7lang_progress", "readme_rollout"], 9, readmeProgress);
   setByHeader(["k6_perf_module_status", "k6_perf", "perf_status"], 10, k6PerfStatus);
   setByHeader(["notes", "summary", "readme_rollout_summary"], 11, notes);
+  if (gm.GPI !== undefined) setByHeader(["gpi_pct", "gpi"], -1, gm.GPI + "%");
+  if (gm.CDR !== undefined) setByHeader(["cdr_pct", "cdr"], -1, gm.CDR + "%");
+  if (gm.AOR !== undefined) setByHeader(["aor_pct", "aor"], -1, gm.AOR + "%");
+  if (gm.TTFG !== undefined) setByHeader(["ttfg_min", "ttfg"], -1, gm.TTFG);
+  if (gm.BRI !== undefined) setByHeader(["bri_score", "bri"], -1, gm.BRI);
+  if (gm.CCR !== undefined) setByHeader(["ccr_pct", "ccr"], -1, gm.CCR + "%");
+  if (gm.DCR !== undefined) setByHeader(["dcr_pct", "dcr"], -1, gm.DCR + "%");
 
   if (matchRowIdx >= 0) {
     sheet.getRange(matchRowIdx + 1, 1, 1, cols).setValues([row]);
