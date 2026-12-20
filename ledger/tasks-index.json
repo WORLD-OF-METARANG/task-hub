@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-20T10:52:50Z",
+  "updated_at": "2026-12-20T10:54:15.817Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -1575,6 +1575,21 @@
       ],
       "issue_number": 107,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/107",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-SSO-SEC-01",
+      "epic_uid": "MR-AUDIT-REM-02",
+      "target_repo": "sso-core",
+      "science_branch": "backend-distributed",
+      "tier": "L4-architect",
+      "base_score": 1600,
+      "template_version": "v2.3.0",
+      "stage": "dispatched",
+      "sla_due": "",
+      "depends_on": [],
+      "issue_number": 108,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/108",
       "source": "google-sheets"
     }
   ]
