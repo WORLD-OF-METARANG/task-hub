@@ -318,8 +318,8 @@ Cross-repository contract alignment verified during `stage2-arch` (`AUDIT-v2026.
       <strong>🥇 #1 — @hosseinqadiri</strong><br/>
       <code>HM-2000001</code><br/>
       <img src="https://img.shields.io/badge/Tier-L4_Grand_Architect-FFB300?style=flat-square" alt="🏛️ Grand Architect / معمار ارشد" /><br/>
-      <sub><strong>155,439.5 XP</strong> · اعتبار: <strong>98.1/100</strong></sub><br/>
-      <sub>✅ 89 تسک در 20 مخزن</sub><br/>
+      <sub><strong>157,671.5 XP</strong> · اعتبار: <strong>98.1/100</strong></sub><br/>
+      <sub>✅ 90 تسک در 20 مخزن</sub><br/>
       <sub>🔬 Task Governance, XP Ledger & International Resumes</sub><br/>
       <a href="./contributors/profiles/HM-2000001.md">📄 رزومه بین‌الملل | Portfolio</a> · <a href="./contributors/evaluations/HM-2000001/">🤖 کارنامه‌های AI</a>
     </td>
@@ -340,7 +340,7 @@ Cross-repository contract alignment verified during `stage2-arch` (`AUDIT-v2026.
 
 | رتبه / Rank | توسعه‌دهنده / Developer | شناسه شهروندی / Citizen ID | سطح تخصصی / Tier Badge | مجموع امتیاز / Total XP | اعتبار اجرایی / Reliability | قوی‌ترین شاخه علمی / Top Science Domain | تسک‌ها (مخازن) / Tasks (Repos) | رزومه بین‌الملل و کارنامه AI / Verified Portfolio |
 | :---: | :--- | :---: | :--- | :---: | :---: | :--- | :---: | :--- |
-| **🥇 #1** | <img src="https://github.com/hosseinqadiri.png?size=40" width="24" height="24" align="absmiddle" /> [**@hosseinqadiri**](https://github.com/hosseinqadiri) | `HM-2000001` | 🏛️ Grand Architect / معمار ارشد | **155,439.5 XP** | **98.1 / 100** | `governance-task-ledger` (حاکمیت تسک‌ها، دفترکل XP و رزومه بین‌المللی) | `89` (`20` repos) | [📘 رزومه / Resume](./contributors/profiles/HM-2000001.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000001/) |
+| **🥇 #1** | <img src="https://github.com/hosseinqadiri.png?size=40" width="24" height="24" align="absmiddle" /> [**@hosseinqadiri**](https://github.com/hosseinqadiri) | `HM-2000001` | 🏛️ Grand Architect / معمار ارشد | **157,671.5 XP** | **98.1 / 100** | `governance-task-ledger` (حاکمیت تسک‌ها، دفترکل XP و رزومه بین‌المللی) | `90` (`20` repos) | [📘 رزومه / Resume](./contributors/profiles/HM-2000001.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000001/) |
 | **🥈 #2** | <img src="https://github.com/theAwmin.png?size=40" width="24" height="24" align="absmiddle" /> [**@theAwmin**](https://github.com/theAwmin) | `HM-2000007` | ⚡ Principal Engineer / مهندس راهبر | **7,030.0 XP** | **97.5 / 100** | `frontend-engineering` (مهندسی فرانت‌اند مدرن، وب‌اپلیکیشن و رندرینگ وب) | `3` (`1` repos) | [📘 رزومه / Resume](./contributors/profiles/HM-2000007.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000007/) |
 
 > 📌 **فرمول شفاف پاداش مهندسی (`scoring-matrix.json`):** `S_final = B_level × (1 + W_tech + W_platform + W_cross) × Q_exec`  
@@ -368,8 +368,8 @@ Cross-repository contract alignment verified during `stage2-arch` (`AUDIT-v2026.
       <strong>🥇 #1 — @hosseinqadiri</strong><br/>
       <code>HM-2000001</code><br/>
       <img src="https://img.shields.io/badge/Tier-L4_Grand_Architect-FFB300?style=flat-square" alt="🏛️ Grand Architect / معمار ارشد" /><br/>
-      <sub><strong>155,439.5 XP</strong> · اعتبار: <strong>98.1/100</strong></sub><br/>
-      <sub>✅ 89 تسک در 20 مخزن</sub><br/>
+      <sub><strong>157,671.5 XP</strong> · اعتبار: <strong>98.1/100</strong></sub><br/>
+      <sub>✅ 90 تسک در 20 مخزن</sub><br/>
       <sub>🔬 Task Governance, XP Ledger & International Resumes</sub><br/>
       <a href="./contributors/profiles/HM-2000001.md">📄 رزومه بین‌الملل | Portfolio</a> · <a href="./contributors/evaluations/HM-2000001/">🤖 کارنامه‌های AI</a>
     </td>
@@ -390,7 +390,7 @@ Cross-repository contract alignment verified during `stage2-arch` (`AUDIT-v2026.
 
 | رتبه / Rank | توسعه‌دهنده / Developer | شناسه شهروندی / Citizen ID | سطح تخصصی / Tier Badge | مجموع امتیاز / Total XP | اعتبار اجرایی / Reliability | قوی‌ترین شاخه علمی / Top Science Domain | تسک‌ها (مخازن) / Tasks (Repos) | رزومه بین‌الملل و کارنامه AI / Verified Portfolio |
 | :---: | :--- | :---: | :--- | :---: | :---: | :--- | :---: | :--- |
-| **🥇 #1** | <img src="https://github.com/hosseinqadiri.png?size=40" width="24" height="24" align="absmiddle" /> [**@hosseinqadiri**](https://github.com/hosseinqadiri) | `HM-2000001` | 🏛️ Grand Architect / معمار ارشد | **155,439.5 XP** | **98.1 / 100** | `governance-task-ledger` (حاکمیت تسک‌ها، دفترکل XP و رزومه بین‌المللی) | `89` (`20` repos) | [📘 رزومه / Resume](./contributors/profiles/HM-2000001.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000001/) |
+| **🥇 #1** | <img src="https://github.com/hosseinqadiri.png?size=40" width="24" height="24" align="absmiddle" /> [**@hosseinqadiri**](https://github.com/hosseinqadiri) | `HM-2000001` | 🏛️ Grand Architect / معمار ارشد | **157,671.5 XP** | **98.1 / 100** | `governance-task-ledger` (حاکمیت تسک‌ها، دفترکل XP و رزومه بین‌المللی) | `90` (`20` repos) | [📘 رزومه / Resume](./contributors/profiles/HM-2000001.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000001/) |
 | **🥈 #2** | <img src="https://github.com/theAwmin.png?size=40" width="24" height="24" align="absmiddle" /> [**@theAwmin**](https://github.com/theAwmin) | `HM-2000007` | ⚡ Principal Engineer / مهندس راهبر | **7,030.0 XP** | **97.5 / 100** | `frontend-engineering` (مهندسی فرانت‌اند مدرن، وب‌اپلیکیشن و رندرینگ وب) | `3` (`1` repos) | [📘 رزومه / Resume](./contributors/profiles/HM-2000007.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000007/) |
 
 > 📌 **فرمول شفاف پاداش مهندسی (`scoring-matrix.json`):** `S_final = B_level × (1 + W_tech + W_platform + W_cross) × Q_exec`  
