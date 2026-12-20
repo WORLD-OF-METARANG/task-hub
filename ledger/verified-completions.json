@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-20T09:12:28.954Z",
+  "updated_at": "2026-12-20T09:48:26.239Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -902,6 +902,22 @@
       "reliability_100": 99.3,
       "review_rounds": 0,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-README-01-WAVE1.md"
+    },
+    {
+      "task_uid": "MR-GOV-OPS-HARDEN-01",
+      "target_repo": "github-bale-router",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/github-bale-router/pull/19",
+      "merged_at": "2026-12-20T09:48:22Z",
+      "base_score": 1800,
+      "gamma_multiplier": 1,
+      "q_exec": 1.24,
+      "final_score": 2232,
+      "reliability_100": 98,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-GOV-OPS-HARDEN-01.md"
     }
   ]
 }
