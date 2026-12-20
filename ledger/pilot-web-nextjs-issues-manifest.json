@@ -1,0 +1,383 @@
+{
+  "schema_version": "1.0.0",
+  "pilot_task_uid": "MR-RESUME-PILOT-01",
+  "target_repo": "WORLD-OF-METARANG/web-nextjs",
+  "audit_version": "AUDIT-v2026.12.19-R3",
+  "baseline_commit_sha": "2131b66eb100ab13ec20d700cb9f4d6a18d58bd3",
+  "governance_hold": true,
+  "dispatch_status": "DRY_RUN_STAGED_PENDING_ARCHITECT_SIGN_OFF",
+  "generated_at": "2026-12-20T14:45:00Z",
+  "total_issues": 8,
+  "issues": [
+    {
+      "finding_id": "SEC-WN-01",
+      "incident_ids": [
+        "INC-2026-WN-001"
+      ],
+      "task_uid": "MR-WN-01-LOCK-INSPECTOR",
+      "epic_uid": "MR-NEXT-QA-05-SEC",
+      "severity": "CRITICAL",
+      "priority": "P0",
+      "domain": "react",
+      "tier": "L4-architect",
+      "base_score": 1000,
+      "personal_penalty_applicable": true,
+      "attributed_author": "@theAwmin (HM-2000007)",
+      "author_xp_penalty_label": "-800.0 XP (1.0x)",
+      "preview_miss_label": "None (PR #218 Self-Merged)",
+      "location": "src/app/api/dev/webhook-inspector/route.ts:7-30 & src/lib/webhook-inspector/auth.ts:5-28",
+      "introducing_ref": "4e481b9cbd2ca7bbf0b3401eea3e70fc8bfcc02d (PR #218, 2026-11-28)",
+      "hub_title": "[MR-WN-01-LOCK-INSPECTOR] رفع دسترسی بدون احراز هویت به API بازرس وب‌هوک (/api/dev/webhook-inspector) و الزام isWebhookInspectorAdmin (SEC-WN-01) | رزومه بین الملل متن باز",
+      "sub_title": "[MR-WN-01-LOCK-INSPECTOR] Enforce isWebhookInspectorAdmin() on GET/DELETE /api/dev/webhook-inspector & redact captured headers (SEC-WN-01)",
+      "hub_labels": [
+        "domain:react",
+        "target:web-nextjs",
+        "tier:L4-architect",
+        "track:open-source",
+        "tech:aligned",
+        "stage:backlog",
+        "bug"
+      ],
+      "sub_labels": [
+        "bug",
+        "security"
+      ],
+      "summary_en": "GET and DELETE /api/dev/webhook-inspector only verify WEBHOOK_INSPECTOR_ENABLED === 'true' and never invoke isWebhookInspectorAdmin(request) from src/lib/webhook-inspector/auth.ts, exposing up to 150 captured webhook payloads and sensitive headers to anonymous callers.",
+      "summary_fa": "مسیرهای GET و DELETE در /api/dev/webhook-inspector تنها مقدار WEBHOOK_INSPECTOR_ENABLED را بررسی کرده و هرگز تابع isWebhookInspectorAdmin(request) را فراخوانی نمی‌کنند؛ در نتیجه تا ۱۵۰ پیلود و هدر وب‌هوک به صورت عمومی افشا می‌شود.",
+      "acceptance_criteria": [
+        "Enforce isWebhookInspectorAdmin(request) on both GET and DELETE handlers in src/app/api/dev/webhook-inspector/route.ts (fail-closed HTTP 401/403).",
+        "Redact sensitive headers (Authorization, Cookie, X-Webhook-Secret, X-Hub-Signature-256) before storing webhook observations.",
+        "Add deterministic Vitest regression tests verifying anonymous callers receive 401/403 and authorized admin callers succeed."
+      ],
+      "verification_command": "npm run test:unit -- src/lib/webhook-inspector/store.test.ts && npm run typecheck",
+      "hub_repo": "WORLD-OF-METARANG/task-hub",
+      "sub_repo": "WORLD-OF-METARANG/web-nextjs",
+      "hub_body": "<!-- METARANG-HUB-META {\"task_uid\": \"MR-WN-01-LOCK-INSPECTOR\", \"epic_uid\": \"MR-NEXT-QA-05-SEC\", \"finding_id\": \"SEC-WN-01\", \"incident_ids\": [\"INC-2026-WN-001\"], \"target_repo\": \"web-nextjs\", \"shared_repos\": \"NONE\", \"fanout_mode\": \"SINGLE_REPO\", \"domain\": \"react\", \"tier\": \"L4-architect\", \"base_score\": 1000, \"severity\": \"CRITICAL\", \"template_version\": \"v2.3.0\"} -->\n\n| شناسه تسک | شناسه یافته ممیزی | شدت | مخزن مقصد | متخصص منتسب | مسئولیت بازبینی (33%) |\n| :--- | :---: | :---: | :--- | :--- | :--- |\n| `MR-WN-01-LOCK-INSPECTOR` | `SEC-WN-01` | **`CRITICAL`** | `WORLD-OF-METARANG/web-nextjs` | `@theAwmin (HM-2000007)` (`-800.0 XP (1.0x)`) | `None (PR #218 Self-Merged)` |\n\n## 1. Forensic Evidence & Exact Anchors (شواهد دقیق کد و کامیت)\n- **File:Line Anchor(s):** `src/app/api/dev/webhook-inspector/route.ts:7-30 & src/lib/webhook-inspector/auth.ts:5-28`\n- **Introducing Commit(s) / PR(s):** `4e481b9cbd2ca7bbf0b3401eea3e70fc8bfcc02d (PR #218, 2026-11-28)`\n- **Linked Accountability Incident(s):** `INC-2026-WN-001`\n- **Audit Dossier Source:** `WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md`\n\n### Technical Summary (English)\nGET and DELETE /api/dev/webhook-inspector only verify WEBHOOK_INSPECTOR_ENABLED === 'true' and never invoke isWebhookInspectorAdmin(request) from src/lib/webhook-inspector/auth.ts, exposing up to 150 captured webhook payloads and sensitive headers to anonymous callers.\n\n### شرح فنی و علت ریشه‌ای (فارسی)\nمسیرهای GET و DELETE در /api/dev/webhook-inspector تنها مقدار WEBHOOK_INSPECTOR_ENABLED را بررسی کرده و هرگز تابع isWebhookInspectorAdmin(request) را فراخوانی نمی‌کنند؛ در نتیجه تا ۱۵۰ پیلود و هدر وب‌هوک به صورت عمومی افشا می‌شود.\n\n## 2. Mandatory Remediation Acceptance Criteria (`gemini-spec-hard-gate`)\n- [ ] Enforce isWebhookInspectorAdmin(request) on both GET and DELETE handlers in src/app/api/dev/webhook-inspector/route.ts (fail-closed HTTP 401/403).\n- [ ] Redact sensitive headers (Authorization, Cookie, X-Webhook-Secret, X-Hub-Signature-256) before storing webhook observations.\n- [ ] Add deterministic Vitest regression tests verifying anonymous callers receive 401/403 and authorized admin callers succeed.\n\n## 3. Deterministic Verification Command\n```bash\nnpm run test:unit -- src/lib/webhook-inspector/store.test.ts && npm run typecheck\n```\n\n## 4. Accountability & 75% Self-Remediation Forgiveness Notice\n- **Self-Remediation Forgiveness (`GOV-PROTO-2026-001`):** If the attributed specialist (`@theAwmin (HM-2000007)`) delivers the verified remediation PR passing all 4 `ci-actions@v2` Zero-Override hard gates **and** deterministic automated regression test(s), **75% of the recorded XP penalty is forgiven** and the verifiable `Self-Remediated` badge is permanently added to their open-source resume.\n- **بخشودگی خوداصلاحی (`75% Self-Remediated`):** در صورتی که متخصص منتسب (`@theAwmin (HM-2000007)`) اصلاح کامل را همراه با تست خودکار رگرسیون و عبور از هر ۴ گیت `ci-actions@v2` تحویل دهد، **۷۵٪ از جریمه XP ثبت‌شده بخشوده شده** و نشان `Self-Remediated` در رزومه بین‌المللی وی درج می‌گردد.\n",
+      "sub_body": "<!-- METARANG-HUB-META {\"task_uid\": \"MR-WN-01-LOCK-INSPECTOR\", \"epic_uid\": \"MR-NEXT-QA-05-SEC\", \"finding_id\": \"SEC-WN-01\", \"incident_ids\": [\"INC-2026-WN-001\"], \"target_repo\": \"web-nextjs\", \"shared_repos\": \"NONE\", \"fanout_mode\": \"SINGLE_REPO\", \"domain\": \"react\", \"tier\": \"L4-architect\", \"base_score\": 1000, \"severity\": \"CRITICAL\", \"template_version\": \"v2.3.0\"} -->\n\n### 🔗 ساب‌ایشوی اصلاح باگ ممیزی متصل به `WORLD-OF-METARANG/task-hub`\n- **Task-UID:** `MR-WN-01-LOCK-INSPECTOR` · **Finding:** `SEC-WN-01` (`CRITICAL`)\n- **File:Line Anchor(s):** `src/app/api/dev/webhook-inspector/route.ts:7-30 & src/lib/webhook-inspector/auth.ts:5-28`\n- **Introducing Commit(s) / PR(s):** `4e481b9cbd2ca7bbf0b3401eea3e70fc8bfcc02d (PR #218, 2026-11-28)`\n- **Attributed Author:** `@theAwmin (HM-2000007)` (`-800.0 XP (1.0x)`) · **Preview Miss (33%):** `None (PR #218 Self-Merged)`\n\n## Remediation Scope & Mandatory Acceptance Criteria\n- [ ] Enforce isWebhookInspectorAdmin(request) on both GET and DELETE handlers in src/app/api/dev/webhook-inspector/route.ts (fail-closed HTTP 401/403).\n- [ ] Redact sensitive headers (Authorization, Cookie, X-Webhook-Secret, X-Hub-Signature-256) before storing webhook observations.\n- [ ] Add deterministic Vitest regression tests verifying anonymous callers receive 401/403 and authorized admin callers succeed.\n\n## Verification Command\n```bash\nnpm run test:unit -- src/lib/webhook-inspector/store.test.ts && npm run typecheck\n```\n\n## 75% Self-Remediation Forgiveness Notice\n- **Self-Remediation Forgiveness (`GOV-PROTO-2026-001`):** If the attributed specialist (`@theAwmin (HM-2000007)`) delivers the verified remediation PR passing all 4 `ci-actions@v2` Zero-Override hard gates **and** deterministic automated regression test(s), **75% of the recorded XP penalty is forgiven** and the verifiable `Self-Remediated` badge is permanently added to their open-source resume.\n- **بخشودگی خوداصلاحی (`75% Self-Remediated`):** در صورتی که متخصص منتسب (`@theAwmin (HM-2000007)`) اصلاح کامل را همراه با تست خودکار رگرسیون و عبور از هر ۴ گیت `ci-actions@v2` تحویل دهد، **۷۵٪ از جریمه XP ثبت‌شده بخشوده شده** و نشان `Self-Remediated` در رزومه بین‌المللی وی درج می‌گردد.\n"
+    },
+    {
+      "finding_id": "SEC-WN-02",
+      "incident_ids": [
+        "INC-2026-WN-002"
+      ],
+      "task_uid": "MR-WN-02-SECURITY-HEADERS-CORS",
+      "epic_uid": "MR-NEXT-QA-05-SEC",
+      "severity": "HIGH",
+      "priority": "P0",
+      "domain": "react",
+      "tier": "L3-advanced",
+      "base_score": 700,
+      "personal_penalty_applicable": true,
+      "attributed_author": "@theAwmin (HM-2000007)",
+      "author_xp_penalty_label": "-400.0 XP (1.0x)",
+      "preview_miss_label": "None (Direct Push to main)",
+      "location": "next.config.js:83-140,172-192",
+      "introducing_ref": "089d79bbff / a5e0ce305c / 1a7f909847 (Direct Pushes, 2026-05-26..2026-10-05)",
+      "hub_title": "[MR-WN-02-SECURITY-HEADERS-CORS] افزودن هدرهای امنیتی CSP/HSTS/X-Frame-Options، حذف CORS سراسری * و حذف الگوی http:// غیرامن در next.config.js (SEC-WN-02) | رزومه بین الملل متن باز",
+      "sub_title": "[MR-WN-02-SECURITY-HEADERS-CORS] Configure CSP/HSTS/security headers, restrict /lang CORS, and remove plaintext http:// remotePatterns in next.config.js (SEC-WN-02)",
+      "hub_labels": [
+        "domain:react",
+        "target:web-nextjs",
+        "tier:L3-advanced",
+        "track:open-source",
+        "tech:aligned",
+        "stage:backlog",
+        "bug"
+      ],
+      "sub_labels": [
+        "bug",
+        "security"
+      ],
+      "summary_en": "next.config.js configures zero HTTP security headers (CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy), sets wildcard Access-Control-Allow-Origin: * on /lang/:path*, and allows plaintext http:// production hosts in images.remotePatterns.",
+      "summary_fa": "فایل next.config.js فاقد هدرهای امنیتی استاندارد HTTP است، روی مسیر /lang/:path* سیاست CORS باز (*) اعمال کرده و در images.remotePatterns پروتکل غیرامن http:// را برای دامنه‌های عملیاتی مجاز کرده است.",
+      "acceptance_criteria": [
+        "Add Content-Security-Policy, Strict-Transport-Security, X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Referrer-Policy, and Permissions-Policy headers in next.config.js.",
+        "Replace wildcard Access-Control-Allow-Origin: * on /lang/:path* with an explicit allowlisted origin policy.",
+        "Remove plaintext http:// remotePatterns for production hosts (api.metarang.com, admin.metarang.com, rgb.irpsc.com) and guard localhost strictly to development mode.",
+        "Add automated unit/config test asserting security headers and HTTPS-only remotePatterns."
+      ],
+      "verification_command": "npm run lint && npm run test:unit && npm run build",
+      "hub_repo": "WORLD-OF-METARANG/task-hub",
+      "sub_repo": "WORLD-OF-METARANG/web-nextjs",
+      "hub_body": "<!-- METARANG-HUB-META {\"task_uid\": \"MR-WN-02-SECURITY-HEADERS-CORS\", \"epic_uid\": \"MR-NEXT-QA-05-SEC\", \"finding_id\": \"SEC-WN-02\", \"incident_ids\": [\"INC-2026-WN-002\"], \"target_repo\": \"web-nextjs\", \"shared_repos\": \"NONE\", \"fanout_mode\": \"SINGLE_REPO\", \"domain\": \"react\", \"tier\": \"L3-advanced\", \"base_score\": 700, \"severity\": \"HIGH\", \"template_version\": \"v2.3.0\"} -->\n\n| شناسه تسک | شناسه یافته ممیزی | شدت | مخزن مقصد | متخصص منتسب | مسئولیت بازبینی (33%) |\n| :--- | :---: | :---: | :--- | :--- | :--- |\n| `MR-WN-02-SECURITY-HEADERS-CORS` | `SEC-WN-02` | **`HIGH`** | `WORLD-OF-METARANG/web-nextjs` | `@theAwmin (HM-2000007)` (`-400.0 XP (1.0x)`) | `None (Direct Push to main)` |\n\n## 1. Forensic Evidence & Exact Anchors (شواهد دقیق کد و کامیت)\n- **File:Line Anchor(s):** `next.config.js:83-140,172-192`\n- **Introducing Commit(s) / PR(s):** `089d79bbff / a5e0ce305c / 1a7f909847 (Direct Pushes, 2026-05-26..2026-10-05)`\n- **Linked Accountability Incident(s):** `INC-2026-WN-002`\n- **Audit Dossier Source:** `WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md`\n\n### Technical Summary (English)\nnext.config.js configures zero HTTP security headers (CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy), sets wildcard Access-Control-Allow-Origin: * on /lang/:path*, and allows plaintext http:// production hosts in images.remotePatterns.\n\n### شرح فنی و علت ریشه‌ای (فارسی)\nفایل next.config.js فاقد هدرهای امنیتی استاندارد HTTP است، روی مسیر /lang/:path* سیاست CORS باز (*) اعمال کرده و در images.remotePatterns پروتکل غیرامن http:// را برای دامنه‌های عملیاتی مجاز کرده است.\n\n## 2. Mandatory Remediation Acceptance Criteria (`gemini-spec-hard-gate`)\n- [ ] Add Content-Security-Policy, Strict-Transport-Security, X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Referrer-Policy, and Permissions-Policy headers in next.config.js.\n- [ ] Replace wildcard Access-Control-Allow-Origin: * on /lang/:path* with an explicit allowlisted origin policy.\n- [ ] Remove plaintext http:// remotePatterns for production hosts (api.metarang.com, admin.metarang.com, rgb.irpsc.com) and guard localhost strictly to development mode.\n- [ ] Add automated unit/config test asserting security headers and HTTPS-only remotePatterns.\n\n## 3. Deterministic Verification Command\n```bash\nnpm run lint && npm run test:unit && npm run build\n```\n\n## 4. Accountability & 75% Self-Remediation Forgiveness Notice\n- **Self-Remediation Forgiveness (`GOV-PROTO-2026-001`):** If the attributed specialist (`@theAwmin (HM-2000007)`) delivers the verified remediation PR passing all 4 `ci-actions@v2` Zero-Override hard gates **and** deterministic automated regression test(s), **75% of the recorded XP penalty is forgiven** and the verifiable `Self-Remediated` badge is permanently added to their open-source resume.\n- **بخشودگی خوداصلاحی (`75% Self-Remediated`):** در صورتی که متخصص منتسب (`@theAwmin (HM-2000007)`) اصلاح کامل را همراه با تست خودکار رگرسیون و عبور از هر ۴ گیت `ci-actions@v2` تحویل دهد، **۷۵٪ از جریمه XP ثبت‌شده بخشوده شده** و نشان `Self-Remediated` در رزومه بین‌المللی وی درج می‌گردد.\n",
+      "sub_body": "<!-- METARANG-HUB-META {\"task_uid\": \"MR-WN-02-SECURITY-HEADERS-CORS\", \"epic_uid\": \"MR-NEXT-QA-05-SEC\", \"finding_id\": \"SEC-WN-02\", \"incident_ids\": [\"INC-2026-WN-002\"], \"target_repo\": \"web-nextjs\", \"shared_repos\": \"NONE\", \"fanout_mode\": \"SINGLE_REPO\", \"domain\": \"react\", \"tier\": \"L3-advanced\", \"base_score\": 700, \"severity\": \"HIGH\", \"template_version\": \"v2.3.0\"} -->\n\n### 🔗 ساب‌ایشوی اصلاح باگ ممیزی متصل به `WORLD-OF-METARANG/task-hub`\n- **Task-UID:** `MR-WN-02-SECURITY-HEADERS-CORS` · **Finding:** `SEC-WN-02` (`HIGH`)\n- **File:Line Anchor(s):** `next.config.js:83-140,172-192`\n- **Introducing Commit(s) / PR(s):** `089d79bbff / a5e0ce305c / 1a7f909847 (Direct Pushes, 2026-05-26..2026-10-05)`\n- **Attributed Author:** `@theAwmin (HM-2000007)` (`-400.0 XP (1.0x)`) · **Preview Miss (33%):** `None (Direct Push to main)`\n\n## Remediation Scope & Mandatory Acceptance Criteria\n- [ ] Add Content-Security-Policy, Strict-Transport-Security, X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Referrer-Policy, and Permissions-Policy headers in next.config.js.\n- [ ] Replace wildcard Access-Control-Allow-Origin: * on /lang/:path* with an explicit allowlisted origin policy.\n- [ ] Remove plaintext http:// remotePatterns for production hosts (api.metarang.com, admin.metarang.com, rgb.irpsc.com) and guard localhost strictly to development mode.\n- [ ] Add automated unit/config test asserting security headers and HTTPS-only remotePatterns.\n\n## Verification Command\n```bash\nnpm run lint && npm run test:unit && npm run build\n```\n\n## 75% Self-Remediation Forgiveness Notice\n- **Self-Remediation Forgiveness (`GOV-PROTO-2026-001`):** If the attributed specialist (`@theAwmin (HM-2000007)`) delivers the verified remediation PR passing all 4 `ci-actions@v2` Zero-Override hard gates **and** deterministic automated regression test(s), **75% of the recorded XP penalty is forgiven** and the verifiable `Self-Remediated` badge is permanently added to their open-source resume.\n- **بخشودگی خوداصلاحی (`75% Self-Remediated`):** در صورتی که متخصص منتسب (`@theAwmin (HM-2000007)`) اصلاح کامل را همراه با تست خودکار رگرسیون و عبور از هر ۴ گیت `ci-actions@v2` تحویل دهد، **۷۵٪ از جریمه XP ثبت‌شده بخشوده شده** و نشان `Self-Remediated` در رزومه بین‌المللی وی درج می‌گردد.\n"
+    },
+    {
+      "finding_id": "SEC-WN-03",
+      "incident_ids": [
+        "INC-2026-WN-003"
+      ],
+      "task_uid": "MR-WN-03-WEBHOOK-HMAC-SHA256",
+      "epic_uid": "MR-NEXT-QA-05-SEC",
+      "severity": "HIGH",
+      "priority": "P0",
+      "domain": "react",
+      "tier": "L3-advanced",
+      "base_score": 700,
+      "personal_penalty_applicable": true,
+      "attributed_author": "@theAwmin (HM-2000007)",
+      "author_xp_penalty_label": "-400.0 XP (1.0x)",
+      "preview_miss_label": "None (PR #159 Self-Merged)",
+      "location": "src/app/[lang]/api/webhook/route.ts:12-17,53 & src/app/api/webhook/route.ts:12-17,53",
+      "introducing_ref": "ae218c94e2d2af6186db214777938f0aa4612602 (PR #159, 2026-10-30)",
+      "hub_title": "[MR-WN-03-WEBHOOK-HMAC-SHA256] یکپارچه‌سازی مسیرهای وب‌هوک، جایگزینی مقایسه ساده با HMAC-SHA256 زمان‌ثابت و حذف لاگ خام پیلود (SEC-WN-03) | رزومه بین الملل متن باز",
+      "sub_title": "[MR-WN-03-WEBHOOK-HMAC-SHA256] Replace plaintext !== secret check with timingSafeEqual HMAC-SHA256 and stop logging raw webhook payloads (SEC-WN-03)",
+      "hub_labels": [
+        "domain:react",
+        "target:web-nextjs",
+        "tier:L3-advanced",
+        "track:open-source",
+        "tech:aligned",
+        "stage:backlog",
+        "bug"
+      ],
+      "sub_labels": [
+        "bug",
+        "security"
+      ],
+      "summary_en": "Duplicate webhook handlers compare plaintext x-webhook-secret using non-constant-time !==, log raw payloads with console.log, and leave CACHE_INVALIDATION_HMAC_SECRET / INTERNAL_SERVICE_KEY unimplemented.",
+      "summary_fa": "دو کنترلر تکراری وب‌هوک مقایسه کلید را با عملگر !== غیرامن انجام می‌دهند، پیلود خام را در console.log چاپ می‌کنند و احراز هویت امضاشده HMAC-SHA256 را پیاده‌سازی نکرده‌اند.",
+      "acceptance_criteria": [
+        "Implement fail-closed HMAC-SHA256 verification using CACHE_INVALIDATION_HMAC_SECRET and crypto.timingSafeEqual.",
+        "Remove raw payload console.log statements and log only redacted metadata (event type, status, delivery id).",
+        "Extract shared webhook handler module so both routes delegate to one single source of truth.",
+        "Add Vitest regression tests for missing/invalid/valid HMAC signatures and timing-safe checks."
+      ],
+      "verification_command": "npm run test:unit -- src/app/[lang]/api/webhook/route.test.ts && npm run typecheck",
+      "hub_repo": "WORLD-OF-METARANG/task-hub",
+      "sub_repo": "WORLD-OF-METARANG/web-nextjs",
+      "hub_body": "<!-- METARANG-HUB-META {\"task_uid\": \"MR-WN-03-WEBHOOK-HMAC-SHA256\", \"epic_uid\": \"MR-NEXT-QA-05-SEC\", \"finding_id\": \"SEC-WN-03\", \"incident_ids\": [\"INC-2026-WN-003\"], \"target_repo\": \"web-nextjs\", \"shared_repos\": \"NONE\", \"fanout_mode\": \"SINGLE_REPO\", \"domain\": \"react\", \"tier\": \"L3-advanced\", \"base_score\": 700, \"severity\": \"HIGH\", \"template_version\": \"v2.3.0\"} -->\n\n| شناسه تسک | شناسه یافته ممیزی | شدت | مخزن مقصد | متخصص منتسب | مسئولیت بازبینی (33%) |\n| :--- | :---: | :---: | :--- | :--- | :--- |\n| `MR-WN-03-WEBHOOK-HMAC-SHA256` | `SEC-WN-03` | **`HIGH`** | `WORLD-OF-METARANG/web-nextjs` | `@theAwmin (HM-2000007)` (`-400.0 XP (1.0x)`) | `None (PR #159 Self-Merged)` |\n\n## 1. Forensic Evidence & Exact Anchors (شواهد دقیق کد و کامیت)\n- **File:Line Anchor(s):** `src/app/[lang]/api/webhook/route.ts:12-17,53 & src/app/api/webhook/route.ts:12-17,53`\n- **Introducing Commit(s) / PR(s):** `ae218c94e2d2af6186db214777938f0aa4612602 (PR #159, 2026-10-30)`\n- **Linked Accountability Incident(s):** `INC-2026-WN-003`\n- **Audit Dossier Source:** `WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md`\n\n### Technical Summary (English)\nDuplicate webhook handlers compare plaintext x-webhook-secret using non-constant-time !==, log raw payloads with console.log, and leave CACHE_INVALIDATION_HMAC_SECRET / INTERNAL_SERVICE_KEY unimplemented.\n\n### شرح فنی و علت ریشه‌ای (فارسی)\nدو کنترلر تکراری وب‌هوک مقایسه کلید را با عملگر !== غیرامن انجام می‌دهند، پیلود خام را در console.log چاپ می‌کنند و احراز هویت امضاشده HMAC-SHA256 را پیاده‌سازی نکرده‌اند.\n\n## 2. Mandatory Remediation Acceptance Criteria (`gemini-spec-hard-gate`)\n- [ ] Implement fail-closed HMAC-SHA256 verification using CACHE_INVALIDATION_HMAC_SECRET and crypto.timingSafeEqual.\n- [ ] Remove raw payload console.log statements and log only redacted metadata (event type, status, delivery id).\n- [ ] Extract shared webhook handler module so both routes delegate to one single source of truth.\n- [ ] Add Vitest regression tests for missing/invalid/valid HMAC signatures and timing-safe checks.\n\n## 3. Deterministic Verification Command\n```bash\nnpm run test:unit -- src/app/[lang]/api/webhook/route.test.ts && npm run typecheck\n```\n\n## 4. Accountability & 75% Self-Remediation Forgiveness Notice\n- **Self-Remediation Forgiveness (`GOV-PROTO-2026-001`):** If the attributed specialist (`@theAwmin (HM-2000007)`) delivers the verified remediation PR passing all 4 `ci-actions@v2` Zero-Override hard gates **and** deterministic automated regression test(s), **75% of the recorded XP penalty is forgiven** and the verifiable `Self-Remediated` badge is permanently added to their open-source resume.\n- **بخشودگی خوداصلاحی (`75% Self-Remediated`):** در صورتی که متخصص منتسب (`@theAwmin (HM-2000007)`) اصلاح کامل را همراه با تست خودکار رگرسیون و عبور از هر ۴ گیت `ci-actions@v2` تحویل دهد، **۷۵٪ از جریمه XP ثبت‌شده بخشوده شده** و نشان `Self-Remediated` در رزومه بین‌المللی وی درج می‌گردد.\n",
+      "sub_body": "<!-- METARANG-HUB-META {\"task_uid\": \"MR-WN-03-WEBHOOK-HMAC-SHA256\", \"epic_uid\": \"MR-NEXT-QA-05-SEC\", \"finding_id\": \"SEC-WN-03\", \"incident_ids\": [\"INC-2026-WN-003\"], \"target_repo\": \"web-nextjs\", \"shared_repos\": \"NONE\", \"fanout_mode\": \"SINGLE_REPO\", \"domain\": \"react\", \"tier\": \"L3-advanced\", \"base_score\": 700, \"severity\": \"HIGH\", \"template_version\": \"v2.3.0\"} -->\n\n### 🔗 ساب‌ایشوی اصلاح باگ ممیزی متصل به `WORLD-OF-METARANG/task-hub`\n- **Task-UID:** `MR-WN-03-WEBHOOK-HMAC-SHA256` · **Finding:** `SEC-WN-03` (`HIGH`)\n- **File:Line Anchor(s):** `src/app/[lang]/api/webhook/route.ts:12-17,53 & src/app/api/webhook/route.ts:12-17,53`\n- **Introducing Commit(s) / PR(s):** `ae218c94e2d2af6186db214777938f0aa4612602 (PR #159, 2026-10-30)`\n- **Attributed Author:** `@theAwmin (HM-2000007)` (`-400.0 XP (1.0x)`) · **Preview Miss (33%):** `None (PR #159 Self-Merged)`\n\n## Remediation Scope & Mandatory Acceptance Criteria\n- [ ] Implement fail-closed HMAC-SHA256 verification using CACHE_INVALIDATION_HMAC_SECRET and crypto.timingSafeEqual.\n- [ ] Remove raw payload console.log statements and log only redacted metadata (event type, status, delivery id).\n- [ ] Extract shared webhook handler module so both routes delegate to one single source of truth.\n- [ ] Add Vitest regression tests for missing/invalid/valid HMAC signatures and timing-safe checks.\n\n## Verification Command\n```bash\nnpm run test:unit -- src/app/[lang]/api/webhook/route.test.ts && npm run typecheck\n```\n\n## 75% Self-Remediation Forgiveness Notice\n- **Self-Remediation Forgiveness (`GOV-PROTO-2026-001`):** If the attributed specialist (`@theAwmin (HM-2000007)`) delivers the verified remediation PR passing all 4 `ci-actions@v2` Zero-Override hard gates **and** deterministic automated regression test(s), **75% of the recorded XP penalty is forgiven** and the verifiable `Self-Remediated` badge is permanently added to their open-source resume.\n- **بخشودگی خوداصلاحی (`75% Self-Remediated`):** در صورتی که متخصص منتسب (`@theAwmin (HM-2000007)`) اصلاح کامل را همراه با تست خودکار رگرسیون و عبور از هر ۴ گیت `ci-actions@v2` تحویل دهد، **۷۵٪ از جریمه XP ثبت‌شده بخشوده شده** و نشان `Self-Remediated` در رزومه بین‌المللی وی درج می‌گردد.\n"
+    },
+    {
+      "finding_id": "SEC-WN-04",
+      "incident_ids": [
+        "INC-2026-WN-004",
+        "INC-2026-WN-005",
+        "INC-2026-WN-006",
+        "INC-2026-WN-007",
+        "INC-2026-WN-008"
+      ],
+      "task_uid": "MR-WN-04-XSS-SANITIZE-SINKS",
+      "epic_uid": "MR-NEXT-QA-05-SEC",
+      "severity": "HIGH",
+      "priority": "P0",
+      "domain": "react",
+      "tier": "L4-architect",
+      "base_score": 1000,
+      "personal_penalty_applicable": true,
+      "attributed_author": "@warchief98 (-1,000.0 XP: 1.0x+1.5x), @parsabr80 (-1,000.0 XP: 1.0x+1.5x), @theAwmin (-400.0 XP: 1.0x)",
+      "author_xp_penalty_label": "-2,400.0 XP total across 3 authors",
+      "preview_miss_label": "@theAwmin (HM-2000007): -132.0 XP (PR #4 merger)",
+      "location": "Accordion.tsx:42; versionContent.tsx:12; SingleVideoDetailsModule.tsx:139,148; versionDescriptionBox.tsx:144; EventList.tsx:704; SingleEvent.tsx:282; DashboardHeaderModule.tsx:18,31; SectionTimer.tsx:183; versionList.tsx:491; EducationCategoriesCard.tsx:156; RondCard.tsx:135,172,186",
+      "introducing_ref": "7a996f1db3 & 1787f135f1 (PR #4), 849a2f3c68 (PR #39), 3b978f3c94 (PR #44), 04a85db1de (PR #47), 598908511e (PR #53)",
+      "hub_title": "[MR-WN-04-XSS-SANITIZE-SINKS] ایمن‌سازی تمام ۲۰+ نقطه dangerouslySetInnerHTML با sanitizeHtml و تست رگرسیون ضد XSS (SEC-WN-04) | رزومه بین الملل متن باز",
+      "sub_title": "[MR-WN-04-XSS-SANITIZE-SINKS] Route all 20+ unsanitized dangerouslySetInnerHTML sinks through a single HTML sanitizer with XSS regression tests (SEC-WN-04)",
+      "hub_labels": [
+        "domain:react",
+        "target:web-nextjs",
+        "tier:L4-architect",
+        "track:open-source",
+        "tech:aligned",
+        "stage:backlog",
+        "bug"
+      ],
+      "sub_labels": [
+        "bug",
+        "security"
+      ],
+      "summary_en": "20+ dangerouslySetInnerHTML sinks across components render backend/CMS HTML directly without sanitizeHtml(), creating stored XSS risk if upstream API/CMS content is tampered with.",
+      "summary_fa": "بیش از ۲۰ نقطه استفاده از dangerouslySetInnerHTML در کامپوننت‌های پرتال بدون عبور از تابع sanitizeHtml() محتوای HTML دریافتی از API/CMS را رندر می‌کنند که خطر Stored XSS ایجاد می‌کند.",
+      "acceptance_criteria": [
+        "Route every backend/CMS dangerouslySetInnerHTML sink through a single unified DOMPurify/sanitizeHtml helper.",
+        "Add an automated static/unit guard test ensuring zero new unsanitized dangerouslySetInnerHTML sinks can enter src/.",
+        "Verify XSS payloads (<script>, onerror, javascript: hrefs) are stripped across all affected components."
+      ],
+      "verification_command": "npm run lint && npm run test:unit && npm run build",
+      "hub_repo": "WORLD-OF-METARANG/task-hub",
+      "sub_repo": "WORLD-OF-METARANG/web-nextjs",
+      "hub_body": "<!-- METARANG-HUB-META {\"task_uid\": \"MR-WN-04-XSS-SANITIZE-SINKS\", \"epic_uid\": \"MR-NEXT-QA-05-SEC\", \"finding_id\": \"SEC-WN-04\", \"incident_ids\": [\"INC-2026-WN-004\", \"INC-2026-WN-005\", \"INC-2026-WN-006\", \"INC-2026-WN-007\", \"INC-2026-WN-008\"], \"target_repo\": \"web-nextjs\", \"shared_repos\": \"NONE\", \"fanout_mode\": \"SINGLE_REPO\", \"domain\": \"react\", \"tier\": \"L4-architect\", \"base_score\": 1000, \"severity\": \"HIGH\", \"template_version\": \"v2.3.0\"} -->\n\n| شناسه تسک | شناسه یافته ممیزی | شدت | مخزن مقصد | متخصص منتسب | مسئولیت بازبینی (33%) |\n| :--- | :---: | :---: | :--- | :--- | :--- |\n| `MR-WN-04-XSS-SANITIZE-SINKS` | `SEC-WN-04` | **`HIGH`** | `WORLD-OF-METARANG/web-nextjs` | `@warchief98 (-1,000.0 XP: 1.0x+1.5x), @parsabr80 (-1,000.0 XP: 1.0x+1.5x), @theAwmin (-400.0 XP: 1.0x)` (`-2,400.0 XP total across 3 authors`) | `@theAwmin (HM-2000007): -132.0 XP (PR #4 merger)` |\n\n## 1. Forensic Evidence & Exact Anchors (شواهد دقیق کد و کامیت)\n- **File:Line Anchor(s):** `Accordion.tsx:42; versionContent.tsx:12; SingleVideoDetailsModule.tsx:139,148; versionDescriptionBox.tsx:144; EventList.tsx:704; SingleEvent.tsx:282; DashboardHeaderModule.tsx:18,31; SectionTimer.tsx:183; versionList.tsx:491; EducationCategoriesCard.tsx:156; RondCard.tsx:135,172,186`\n- **Introducing Commit(s) / PR(s):** `7a996f1db3 & 1787f135f1 (PR #4), 849a2f3c68 (PR #39), 3b978f3c94 (PR #44), 04a85db1de (PR #47), 598908511e (PR #53)`\n- **Linked Accountability Incident(s):** `INC-2026-WN-004, INC-2026-WN-005, INC-2026-WN-006, INC-2026-WN-007, INC-2026-WN-008`\n- **Audit Dossier Source:** `WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md`\n\n### Technical Summary (English)\n20+ dangerouslySetInnerHTML sinks across components render backend/CMS HTML directly without sanitizeHtml(), creating stored XSS risk if upstream API/CMS content is tampered with.\n\n### شرح فنی و علت ریشه‌ای (فارسی)\nبیش از ۲۰ نقطه استفاده از dangerouslySetInnerHTML در کامپوننت‌های پرتال بدون عبور از تابع sanitizeHtml() محتوای HTML دریافتی از API/CMS را رندر می‌کنند که خطر Stored XSS ایجاد می‌کند.\n\n## 2. Mandatory Remediation Acceptance Criteria (`gemini-spec-hard-gate`)\n- [ ] Route every backend/CMS dangerouslySetInnerHTML sink through a single unified DOMPurify/sanitizeHtml helper.\n- [ ] Add an automated static/unit guard test ensuring zero new unsanitized dangerouslySetInnerHTML sinks can enter src/.\n- [ ] Verify XSS payloads (<script>, onerror, javascript: hrefs) are stripped across all affected components.\n\n## 3. Deterministic Verification Command\n```bash\nnpm run lint && npm run test:unit && npm run build\n```\n\n## 4. Accountability & 75% Self-Remediation Forgiveness Notice\n- **Self-Remediation Forgiveness (`GOV-PROTO-2026-001`):** If the attributed specialist (`@warchief98 (-1,000.0 XP: 1.0x+1.5x), @parsabr80 (-1,000.0 XP: 1.0x+1.5x), @theAwmin (-400.0 XP: 1.0x)`) delivers the verified remediation PR passing all 4 `ci-actions@v2` Zero-Override hard gates **and** deterministic automated regression test(s), **75% of the recorded XP penalty is forgiven** and the verifiable `Self-Remediated` badge is permanently added to their open-source resume.\n- **بخشودگی خوداصلاحی (`75% Self-Remediated`):** در صورتی که متخصص منتسب (`@warchief98 (-1,000.0 XP: 1.0x+1.5x), @parsabr80 (-1,000.0 XP: 1.0x+1.5x), @theAwmin (-400.0 XP: 1.0x)`) اصلاح کامل را همراه با تست خودکار رگرسیون و عبور از هر ۴ گیت `ci-actions@v2` تحویل دهد، **۷۵٪ از جریمه XP ثبت‌شده بخشوده شده** و نشان `Self-Remediated` در رزومه بین‌المللی وی درج می‌گردد.\n",
+      "sub_body": "<!-- METARANG-HUB-META {\"task_uid\": \"MR-WN-04-XSS-SANITIZE-SINKS\", \"epic_uid\": \"MR-NEXT-QA-05-SEC\", \"finding_id\": \"SEC-WN-04\", \"incident_ids\": [\"INC-2026-WN-004\", \"INC-2026-WN-005\", \"INC-2026-WN-006\", \"INC-2026-WN-007\", \"INC-2026-WN-008\"], \"target_repo\": \"web-nextjs\", \"shared_repos\": \"NONE\", \"fanout_mode\": \"SINGLE_REPO\", \"domain\": \"react\", \"tier\": \"L4-architect\", \"base_score\": 1000, \"severity\": \"HIGH\", \"template_version\": \"v2.3.0\"} -->\n\n### 🔗 ساب‌ایشوی اصلاح باگ ممیزی متصل به `WORLD-OF-METARANG/task-hub`\n- **Task-UID:** `MR-WN-04-XSS-SANITIZE-SINKS` · **Finding:** `SEC-WN-04` (`HIGH`)\n- **File:Line Anchor(s):** `Accordion.tsx:42; versionContent.tsx:12; SingleVideoDetailsModule.tsx:139,148; versionDescriptionBox.tsx:144; EventList.tsx:704; SingleEvent.tsx:282; DashboardHeaderModule.tsx:18,31; SectionTimer.tsx:183; versionList.tsx:491; EducationCategoriesCard.tsx:156; RondCard.tsx:135,172,186`\n- **Introducing Commit(s) / PR(s):** `7a996f1db3 & 1787f135f1 (PR #4), 849a2f3c68 (PR #39), 3b978f3c94 (PR #44), 04a85db1de (PR #47), 598908511e (PR #53)`\n- **Attributed Author:** `@warchief98 (-1,000.0 XP: 1.0x+1.5x), @parsabr80 (-1,000.0 XP: 1.0x+1.5x), @theAwmin (-400.0 XP: 1.0x)` (`-2,400.0 XP total across 3 authors`) · **Preview Miss (33%):** `@theAwmin (HM-2000007): -132.0 XP (PR #4 merger)`\n\n## Remediation Scope & Mandatory Acceptance Criteria\n- [ ] Route every backend/CMS dangerouslySetInnerHTML sink through a single unified DOMPurify/sanitizeHtml helper.\n- [ ] Add an automated static/unit guard test ensuring zero new unsanitized dangerouslySetInnerHTML sinks can enter src/.\n- [ ] Verify XSS payloads (<script>, onerror, javascript: hrefs) are stripped across all affected components.\n\n## Verification Command\n```bash\nnpm run lint && npm run test:unit && npm run build\n```\n\n## 75% Self-Remediation Forgiveness Notice\n- **Self-Remediation Forgiveness (`GOV-PROTO-2026-001`):** If the attributed specialist (`@warchief98 (-1,000.0 XP: 1.0x+1.5x), @parsabr80 (-1,000.0 XP: 1.0x+1.5x), @theAwmin (-400.0 XP: 1.0x)`) delivers the verified remediation PR passing all 4 `ci-actions@v2` Zero-Override hard gates **and** deterministic automated regression test(s), **75% of the recorded XP penalty is forgiven** and the verifiable `Self-Remediated` badge is permanently added to their open-source resume.\n- **بخشودگی خوداصلاحی (`75% Self-Remediated`):** در صورتی که متخصص منتسب (`@warchief98 (-1,000.0 XP: 1.0x+1.5x), @parsabr80 (-1,000.0 XP: 1.0x+1.5x), @theAwmin (-400.0 XP: 1.0x)`) اصلاح کامل را همراه با تست خودکار رگرسیون و عبور از هر ۴ گیت `ci-actions@v2` تحویل دهد، **۷۵٪ از جریمه XP ثبت‌شده بخشوده شده** و نشان `Self-Remediated` در رزومه بین‌المللی وی درج می‌گردد.\n"
+    },
+    {
+      "finding_id": "SEC-WN-05",
+      "incident_ids": [
+        "INC-2026-WN-009",
+        "INC-2026-WN-010"
+      ],
+      "task_uid": "MR-WN-05-CI-QUEUE-HTML-DIR-7LANG",
+      "epic_uid": "MR-ALN-10-NEXT",
+      "severity": "MEDIUM",
+      "priority": "P1",
+      "domain": "react",
+      "tier": "L2-standard",
+      "base_score": 350,
+      "personal_penalty_applicable": true,
+      "attributed_author": "@hosseinqadiri (-150.0 XP CI queue) & @theAwmin (-150.0 XP RTL dir / 5-of-7 locales)",
+      "author_xp_penalty_label": "-150.0 XP each (1.0x)",
+      "preview_miss_label": "None (Direct Push / Self-Merged)",
+      "location": ".github/workflows/metarang-core.yml:35-56; src/app/[lang]/layout.tsx:113-149; .env.example",
+      "introducing_ref": "163db23149 / fa631af291 (CI), cc7579d430 (PR #55), b031e4955b (PR #204)",
+      "hub_title": "[MR-WN-05-CI-QUEUE-HTML-DIR-7LANG] اصلاح صف متوالی ai-spec-gate، انتقال dir به تگ html و تکمیل ۷ زبان رسمی در .env.example (SEC-WN-05) | رزومه بین الملل متن باز",
+      "sub_title": "[MR-WN-05-CI-QUEUE-HTML-DIR-7LANG] Enforce ai-spec-gate needs:[governance, security-gate], move dir to <html>, and enable all 7 locales (SEC-WN-05)",
+      "hub_labels": [
+        "domain:react",
+        "target:web-nextjs",
+        "tier:L2-standard",
+        "track:open-source",
+        "tech:aligned",
+        "stage:backlog",
+        "bug"
+      ],
+      "sub_labels": [
+        "bug"
+      ],
+      "summary_en": "metarang-core.yml omits security-gate from ai-spec-gate.needs (risking Gemini 429 collisions), src/app/[lang]/layout.tsx places dir={langData.direction} on <main> instead of <html>, and .env.example omits tr and ja from MOCK_ACTIVE_LANGUAGES.",
+      "summary_fa": "ورک‌فلو metarang-core.yml وابستگی security-gate را در ai-spec-gate.needs ندارد، ویژگی dir در layout.tsx به‌جای تگ html روی main قرار گرفته و زبان‌های tr و ja در MOCK_ACTIVE_LANGUAGES فایل .env.example غایب هستند.",
+      "acceptance_criteria": [
+        "Update .github/workflows/metarang-core.yml so ai-spec-gate declares needs: [governance, security-gate].",
+        "Move dir={langData.direction} onto <html lang={lang} dir={langData.direction}> in src/app/[lang]/layout.tsx.",
+        "Update MOCK_ACTIVE_LANGUAGES in .env.example to all 7 official MetaRang locales (fa,en,ar,ru,zh,tr,ja) and add regression test."
+      ],
+      "verification_command": "npm run test:unit -- src/middleware.test.ts && npm run typecheck",
+      "hub_repo": "WORLD-OF-METARANG/task-hub",
+      "sub_repo": "WORLD-OF-METARANG/web-nextjs",
+      "hub_body": "<!-- METARANG-HUB-META {\"task_uid\": \"MR-WN-05-CI-QUEUE-HTML-DIR-7LANG\", \"epic_uid\": \"MR-ALN-10-NEXT\", \"finding_id\": \"SEC-WN-05\", \"incident_ids\": [\"INC-2026-WN-009\", \"INC-2026-WN-010\"], \"target_repo\": \"web-nextjs\", \"shared_repos\": \"NONE\", \"fanout_mode\": \"SINGLE_REPO\", \"domain\": \"react\", \"tier\": \"L2-standard\", \"base_score\": 350, \"severity\": \"MEDIUM\", \"template_version\": \"v2.3.0\"} -->\n\n| شناسه تسک | شناسه یافته ممیزی | شدت | مخزن مقصد | متخصص منتسب | مسئولیت بازبینی (33%) |\n| :--- | :---: | :---: | :--- | :--- | :--- |\n| `MR-WN-05-CI-QUEUE-HTML-DIR-7LANG` | `SEC-WN-05` | **`MEDIUM`** | `WORLD-OF-METARANG/web-nextjs` | `@hosseinqadiri (-150.0 XP CI queue) & @theAwmin (-150.0 XP RTL dir / 5-of-7 locales)` (`-150.0 XP each (1.0x)`) | `None (Direct Push / Self-Merged)` |\n\n## 1. Forensic Evidence & Exact Anchors (شواهد دقیق کد و کامیت)\n- **File:Line Anchor(s):** `.github/workflows/metarang-core.yml:35-56; src/app/[lang]/layout.tsx:113-149; .env.example`\n- **Introducing Commit(s) / PR(s):** `163db23149 / fa631af291 (CI), cc7579d430 (PR #55), b031e4955b (PR #204)`\n- **Linked Accountability Incident(s):** `INC-2026-WN-009, INC-2026-WN-010`\n- **Audit Dossier Source:** `WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md`\n\n### Technical Summary (English)\nmetarang-core.yml omits security-gate from ai-spec-gate.needs (risking Gemini 429 collisions), src/app/[lang]/layout.tsx places dir={langData.direction} on <main> instead of <html>, and .env.example omits tr and ja from MOCK_ACTIVE_LANGUAGES.\n\n### شرح فنی و علت ریشه‌ای (فارسی)\nورک‌فلو metarang-core.yml وابستگی security-gate را در ai-spec-gate.needs ندارد، ویژگی dir در layout.tsx به‌جای تگ html روی main قرار گرفته و زبان‌های tr و ja در MOCK_ACTIVE_LANGUAGES فایل .env.example غایب هستند.\n\n## 2. Mandatory Remediation Acceptance Criteria (`gemini-spec-hard-gate`)\n- [ ] Update .github/workflows/metarang-core.yml so ai-spec-gate declares needs: [governance, security-gate].\n- [ ] Move dir={langData.direction} onto <html lang={lang} dir={langData.direction}> in src/app/[lang]/layout.tsx.\n- [ ] Update MOCK_ACTIVE_LANGUAGES in .env.example to all 7 official MetaRang locales (fa,en,ar,ru,zh,tr,ja) and add regression test.\n\n## 3. Deterministic Verification Command\n```bash\nnpm run test:unit -- src/middleware.test.ts && npm run typecheck\n```\n\n## 4. Accountability & 75% Self-Remediation Forgiveness Notice\n- **Self-Remediation Forgiveness (`GOV-PROTO-2026-001`):** If the attributed specialist (`@hosseinqadiri (-150.0 XP CI queue) & @theAwmin (-150.0 XP RTL dir / 5-of-7 locales)`) delivers the verified remediation PR passing all 4 `ci-actions@v2` Zero-Override hard gates **and** deterministic automated regression test(s), **75% of the recorded XP penalty is forgiven** and the verifiable `Self-Remediated` badge is permanently added to their open-source resume.\n- **بخشودگی خوداصلاحی (`75% Self-Remediated`):** در صورتی که متخصص منتسب (`@hosseinqadiri (-150.0 XP CI queue) & @theAwmin (-150.0 XP RTL dir / 5-of-7 locales)`) اصلاح کامل را همراه با تست خودکار رگرسیون و عبور از هر ۴ گیت `ci-actions@v2` تحویل دهد، **۷۵٪ از جریمه XP ثبت‌شده بخشوده شده** و نشان `Self-Remediated` در رزومه بین‌المللی وی درج می‌گردد.\n",
+      "sub_body": "<!-- METARANG-HUB-META {\"task_uid\": \"MR-WN-05-CI-QUEUE-HTML-DIR-7LANG\", \"epic_uid\": \"MR-ALN-10-NEXT\", \"finding_id\": \"SEC-WN-05\", \"incident_ids\": [\"INC-2026-WN-009\", \"INC-2026-WN-010\"], \"target_repo\": \"web-nextjs\", \"shared_repos\": \"NONE\", \"fanout_mode\": \"SINGLE_REPO\", \"domain\": \"react\", \"tier\": \"L2-standard\", \"base_score\": 350, \"severity\": \"MEDIUM\", \"template_version\": \"v2.3.0\"} -->\n\n### 🔗 ساب‌ایشوی اصلاح باگ ممیزی متصل به `WORLD-OF-METARANG/task-hub`\n- **Task-UID:** `MR-WN-05-CI-QUEUE-HTML-DIR-7LANG` · **Finding:** `SEC-WN-05` (`MEDIUM`)\n- **File:Line Anchor(s):** `.github/workflows/metarang-core.yml:35-56; src/app/[lang]/layout.tsx:113-149; .env.example`\n- **Introducing Commit(s) / PR(s):** `163db23149 / fa631af291 (CI), cc7579d430 (PR #55), b031e4955b (PR #204)`\n- **Attributed Author:** `@hosseinqadiri (-150.0 XP CI queue) & @theAwmin (-150.0 XP RTL dir / 5-of-7 locales)` (`-150.0 XP each (1.0x)`) · **Preview Miss (33%):** `None (Direct Push / Self-Merged)`\n\n## Remediation Scope & Mandatory Acceptance Criteria\n- [ ] Update .github/workflows/metarang-core.yml so ai-spec-gate declares needs: [governance, security-gate].\n- [ ] Move dir={langData.direction} onto <html lang={lang} dir={langData.direction}> in src/app/[lang]/layout.tsx.\n- [ ] Update MOCK_ACTIVE_LANGUAGES in .env.example to all 7 official MetaRang locales (fa,en,ar,ru,zh,tr,ja) and add regression test.\n\n## Verification Command\n```bash\nnpm run test:unit -- src/middleware.test.ts && npm run typecheck\n```\n\n## 75% Self-Remediation Forgiveness Notice\n- **Self-Remediation Forgiveness (`GOV-PROTO-2026-001`):** If the attributed specialist (`@hosseinqadiri (-150.0 XP CI queue) & @theAwmin (-150.0 XP RTL dir / 5-of-7 locales)`) delivers the verified remediation PR passing all 4 `ci-actions@v2` Zero-Override hard gates **and** deterministic automated regression test(s), **75% of the recorded XP penalty is forgiven** and the verifiable `Self-Remediated` badge is permanently added to their open-source resume.\n- **بخشودگی خوداصلاحی (`75% Self-Remediated`):** در صورتی که متخصص منتسب (`@hosseinqadiri (-150.0 XP CI queue) & @theAwmin (-150.0 XP RTL dir / 5-of-7 locales)`) اصلاح کامل را همراه با تست خودکار رگرسیون و عبور از هر ۴ گیت `ci-actions@v2` تحویل دهد، **۷۵٪ از جریمه XP ثبت‌شده بخشوده شده** و نشان `Self-Remediated` در رزومه بین‌المللی وی درج می‌گردد.\n"
+    },
+    {
+      "finding_id": "PERF-WN-01",
+      "incident_ids": [
+        "INC-2026-WN-011",
+        "INC-2026-WN-012"
+      ],
+      "task_uid": "MR-WN-06-CAROUSEL-UI-CONSOLIDATION",
+      "epic_uid": "MR-NEXT-QA-03-PPR",
+      "severity": "MEDIUM",
+      "priority": "P2",
+      "domain": "react",
+      "tier": "L3-advanced",
+      "base_score": 700,
+      "personal_penalty_applicable": true,
+      "attributed_author": "@warchief98 (-150.0 XP MUI/Emotion) & @theAwmin (-150.0 XP GSAP)",
+      "author_xp_penalty_label": "-150.0 XP each (1.0x)",
+      "preview_miss_label": "@theAwmin (HM-2000007): -49.5 XP (PR #4 merger)",
+      "location": "package.json:49-96",
+      "introducing_ref": "370e6faf36 (PR #4, 2024-09-10) & 06d4f04241 (PR #95, 2026-07-07)",
+      "hub_title": "[MR-WN-06-CAROUSEL-UI-CONSOLIDATION] یکپارچه‌سازی کتابخانه‌های موازی UI، انیمیشن و اسلایدر برای کاهش حجم باندل در مقیاس 100M+ (PERF-WN-01) | رزومه بین الملل متن باز",
+      "sub_title": "[MR-WN-06-CAROUSEL-UI-CONSOLIDATION] Consolidate overlapping UI/animation/carousel libraries (MUI, GSAP, 4 carousels) to shrink client JS bundle (PERF-WN-01)",
+      "hub_labels": [
+        "domain:react",
+        "target:web-nextjs",
+        "tier:L3-advanced",
+        "track:open-source",
+        "tech:aligned",
+        "stage:backlog",
+        "bug"
+      ],
+      "sub_labels": [
+        "bug",
+        "enhancement"
+      ],
+      "summary_en": "package.json bundles overlapping UI, animation, and slider frameworks (@mui/material + @emotion/* + Tailwind CSS 4 + 4 carousel libraries + gsap + motion + lottie-react + atropos), inflating client JS payload and degrading Core Web Vitals.",
+      "summary_fa": "فایل package.json همزمان چندین فریم‌ورک موازی UI، انیمیشن و ۴ کتابخانه اسلایدر را در باندل کلاینت بارگذاری می‌کند که حجم جاوااسکریپت و شاخص‌های Core Web Vitals را تضعیف می‌کند.",
+      "acceptance_criteria": [
+        "Consolidate the 4 redundant carousel libraries (swiper, react-slick, keen-slider, embla-carousel-react) down to a single tree-shaken primitive aligned with ui-ux tokens.",
+        "Eliminate redundant MUI/Emotion & GSAP overlap where Tailwind CSS 4 + Motion already provide identical primitives.",
+        "Record before/after Next.js bundle analyzer metrics and pass 100% of unit + build checks."
+      ],
+      "verification_command": "ANALYZE=true npm run build && npm run test:unit",
+      "hub_repo": "WORLD-OF-METARANG/task-hub",
+      "sub_repo": "WORLD-OF-METARANG/web-nextjs",
+      "hub_body": "<!-- METARANG-HUB-META {\"task_uid\": \"MR-WN-06-CAROUSEL-UI-CONSOLIDATION\", \"epic_uid\": \"MR-NEXT-QA-03-PPR\", \"finding_id\": \"PERF-WN-01\", \"incident_ids\": [\"INC-2026-WN-011\", \"INC-2026-WN-012\"], \"target_repo\": \"web-nextjs\", \"shared_repos\": \"NONE\", \"fanout_mode\": \"SINGLE_REPO\", \"domain\": \"react\", \"tier\": \"L3-advanced\", \"base_score\": 700, \"severity\": \"MEDIUM\", \"template_version\": \"v2.3.0\"} -->\n\n| شناسه تسک | شناسه یافته ممیزی | شدت | مخزن مقصد | متخصص منتسب | مسئولیت بازبینی (33%) |\n| :--- | :---: | :---: | :--- | :--- | :--- |\n| `MR-WN-06-CAROUSEL-UI-CONSOLIDATION` | `PERF-WN-01` | **`MEDIUM`** | `WORLD-OF-METARANG/web-nextjs` | `@warchief98 (-150.0 XP MUI/Emotion) & @theAwmin (-150.0 XP GSAP)` (`-150.0 XP each (1.0x)`) | `@theAwmin (HM-2000007): -49.5 XP (PR #4 merger)` |\n\n## 1. Forensic Evidence & Exact Anchors (شواهد دقیق کد و کامیت)\n- **File:Line Anchor(s):** `package.json:49-96`\n- **Introducing Commit(s) / PR(s):** `370e6faf36 (PR #4, 2024-09-10) & 06d4f04241 (PR #95, 2026-07-07)`\n- **Linked Accountability Incident(s):** `INC-2026-WN-011, INC-2026-WN-012`\n- **Audit Dossier Source:** `WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md`\n\n### Technical Summary (English)\npackage.json bundles overlapping UI, animation, and slider frameworks (@mui/material + @emotion/* + Tailwind CSS 4 + 4 carousel libraries + gsap + motion + lottie-react + atropos), inflating client JS payload and degrading Core Web Vitals.\n\n### شرح فنی و علت ریشه‌ای (فارسی)\nفایل package.json همزمان چندین فریم‌ورک موازی UI، انیمیشن و ۴ کتابخانه اسلایدر را در باندل کلاینت بارگذاری می‌کند که حجم جاوااسکریپت و شاخص‌های Core Web Vitals را تضعیف می‌کند.\n\n## 2. Mandatory Remediation Acceptance Criteria (`gemini-spec-hard-gate`)\n- [ ] Consolidate the 4 redundant carousel libraries (swiper, react-slick, keen-slider, embla-carousel-react) down to a single tree-shaken primitive aligned with ui-ux tokens.\n- [ ] Eliminate redundant MUI/Emotion & GSAP overlap where Tailwind CSS 4 + Motion already provide identical primitives.\n- [ ] Record before/after Next.js bundle analyzer metrics and pass 100% of unit + build checks.\n\n## 3. Deterministic Verification Command\n```bash\nANALYZE=true npm run build && npm run test:unit\n```\n\n## 4. Accountability & 75% Self-Remediation Forgiveness Notice\n- **Self-Remediation Forgiveness (`GOV-PROTO-2026-001`):** If the attributed specialist (`@warchief98 (-150.0 XP MUI/Emotion) & @theAwmin (-150.0 XP GSAP)`) delivers the verified remediation PR passing all 4 `ci-actions@v2` Zero-Override hard gates **and** deterministic automated regression test(s), **75% of the recorded XP penalty is forgiven** and the verifiable `Self-Remediated` badge is permanently added to their open-source resume.\n- **بخشودگی خوداصلاحی (`75% Self-Remediated`):** در صورتی که متخصص منتسب (`@warchief98 (-150.0 XP MUI/Emotion) & @theAwmin (-150.0 XP GSAP)`) اصلاح کامل را همراه با تست خودکار رگرسیون و عبور از هر ۴ گیت `ci-actions@v2` تحویل دهد، **۷۵٪ از جریمه XP ثبت‌شده بخشوده شده** و نشان `Self-Remediated` در رزومه بین‌المللی وی درج می‌گردد.\n",
+      "sub_body": "<!-- METARANG-HUB-META {\"task_uid\": \"MR-WN-06-CAROUSEL-UI-CONSOLIDATION\", \"epic_uid\": \"MR-NEXT-QA-03-PPR\", \"finding_id\": \"PERF-WN-01\", \"incident_ids\": [\"INC-2026-WN-011\", \"INC-2026-WN-012\"], \"target_repo\": \"web-nextjs\", \"shared_repos\": \"NONE\", \"fanout_mode\": \"SINGLE_REPO\", \"domain\": \"react\", \"tier\": \"L3-advanced\", \"base_score\": 700, \"severity\": \"MEDIUM\", \"template_version\": \"v2.3.0\"} -->\n\n### 🔗 ساب‌ایشوی اصلاح باگ ممیزی متصل به `WORLD-OF-METARANG/task-hub`\n- **Task-UID:** `MR-WN-06-CAROUSEL-UI-CONSOLIDATION` · **Finding:** `PERF-WN-01` (`MEDIUM`)\n- **File:Line Anchor(s):** `package.json:49-96`\n- **Introducing Commit(s) / PR(s):** `370e6faf36 (PR #4, 2024-09-10) & 06d4f04241 (PR #95, 2026-07-07)`\n- **Attributed Author:** `@warchief98 (-150.0 XP MUI/Emotion) & @theAwmin (-150.0 XP GSAP)` (`-150.0 XP each (1.0x)`) · **Preview Miss (33%):** `@theAwmin (HM-2000007): -49.5 XP (PR #4 merger)`\n\n## Remediation Scope & Mandatory Acceptance Criteria\n- [ ] Consolidate the 4 redundant carousel libraries (swiper, react-slick, keen-slider, embla-carousel-react) down to a single tree-shaken primitive aligned with ui-ux tokens.\n- [ ] Eliminate redundant MUI/Emotion & GSAP overlap where Tailwind CSS 4 + Motion already provide identical primitives.\n- [ ] Record before/after Next.js bundle analyzer metrics and pass 100% of unit + build checks.\n\n## Verification Command\n```bash\nANALYZE=true npm run build && npm run test:unit\n```\n\n## 75% Self-Remediation Forgiveness Notice\n- **Self-Remediation Forgiveness (`GOV-PROTO-2026-001`):** If the attributed specialist (`@warchief98 (-150.0 XP MUI/Emotion) & @theAwmin (-150.0 XP GSAP)`) delivers the verified remediation PR passing all 4 `ci-actions@v2` Zero-Override hard gates **and** deterministic automated regression test(s), **75% of the recorded XP penalty is forgiven** and the verifiable `Self-Remediated` badge is permanently added to their open-source resume.\n- **بخشودگی خوداصلاحی (`75% Self-Remediated`):** در صورتی که متخصص منتسب (`@warchief98 (-150.0 XP MUI/Emotion) & @theAwmin (-150.0 XP GSAP)`) اصلاح کامل را همراه با تست خودکار رگرسیون و عبور از هر ۴ گیت `ci-actions@v2` تحویل دهد، **۷۵٪ از جریمه XP ثبت‌شده بخشوده شده** و نشان `Self-Remediated` در رزومه بین‌المللی وی درج می‌گردد.\n"
+    },
+    {
+      "finding_id": "DEBT-WN-01",
+      "incident_ids": [
+        "INC-2026-WN-013"
+      ],
+      "task_uid": "MR-WN-07-DEDUP-WEBHOOK-AND-ENV",
+      "epic_uid": "MR-NEXT-QA-03-PPR",
+      "severity": "MEDIUM",
+      "priority": "P2",
+      "domain": "react",
+      "tier": "L2-standard",
+      "base_score": 350,
+      "personal_penalty_applicable": true,
+      "attributed_author": "@theAwmin (HM-2000007)",
+      "author_xp_penalty_label": "-150.0 XP (1.0x)",
+      "preview_miss_label": "None (Direct Push / PR #159 Self-Merged)",
+      "location": "src/app/[lang]/api/webhook/route.ts & src/app/api/webhook/route.ts & env.example",
+      "introducing_ref": "4aacaf4fa1 (Direct Push, 2026-10-17) & ae218c94e2 (PR #159, 2026-10-30)",
+      "hub_title": "[MR-WN-07-DEDUP-WEBHOOK-AND-ENV] حذف فایل‌های تکراری env.example و LICENSE.txt و یکتاسازی کد تکراری کنترلر وب‌هوک (DEBT-WN-01) | رزومه بین الملل متن باز",
+      "sub_title": "[MR-WN-07-DEDUP-WEBHOOK-AND-ENV] Remove duplicate root env.example / LICENSE.txt and deduplicate 82-LOC webhook route handlers (DEBT-WN-01)",
+      "hub_labels": [
+        "domain:react",
+        "target:web-nextjs",
+        "tier:L2-standard",
+        "track:open-source",
+        "tech:aligned",
+        "stage:backlog",
+        "bug"
+      ],
+      "sub_labels": [
+        "bug"
+      ],
+      "summary_en": "100% duplicated 82-LOC webhook route handlers and dual root .env.example / env.example + LICENSE / LICENSE.txt files create ongoing configuration and maintenance drift.",
+      "summary_fa": "تکرار ۱۰۰ درصدی ۸۲ خط کد در دو مسیر وب‌هوک و وجود همزمان فایل‌های env.example / .env.example و LICENSE / LICENSE.txt باعث انحراف پیکربندی و بدهی فنی می‌شود.",
+      "acceptance_criteria": [
+        "Remove duplicate root env.example (retain canonical .env.example) and legacy LICENSE.txt (retain canonical AGPL-3.0 LICENSE).",
+        "Deduplicate src/app/[lang]/api/webhook/route.ts and src/app/api/webhook/route.ts via one shared handler module.",
+        "Verify unit tests and Next.js standalone build pass cleanly."
+      ],
+      "verification_command": "npm run test:unit && npm run typecheck && npm run build",
+      "hub_repo": "WORLD-OF-METARANG/task-hub",
+      "sub_repo": "WORLD-OF-METARANG/web-nextjs",
+      "hub_body": "<!-- METARANG-HUB-META {\"task_uid\": \"MR-WN-07-DEDUP-WEBHOOK-AND-ENV\", \"epic_uid\": \"MR-NEXT-QA-03-PPR\", \"finding_id\": \"DEBT-WN-01\", \"incident_ids\": [\"INC-2026-WN-013\"], \"target_repo\": \"web-nextjs\", \"shared_repos\": \"NONE\", \"fanout_mode\": \"SINGLE_REPO\", \"domain\": \"react\", \"tier\": \"L2-standard\", \"base_score\": 350, \"severity\": \"MEDIUM\", \"template_version\": \"v2.3.0\"} -->\n\n| شناسه تسک | شناسه یافته ممیزی | شدت | مخزن مقصد | متخصص منتسب | مسئولیت بازبینی (33%) |\n| :--- | :---: | :---: | :--- | :--- | :--- |\n| `MR-WN-07-DEDUP-WEBHOOK-AND-ENV` | `DEBT-WN-01` | **`MEDIUM`** | `WORLD-OF-METARANG/web-nextjs` | `@theAwmin (HM-2000007)` (`-150.0 XP (1.0x)`) | `None (Direct Push / PR #159 Self-Merged)` |\n\n## 1. Forensic Evidence & Exact Anchors (شواهد دقیق کد و کامیت)\n- **File:Line Anchor(s):** `src/app/[lang]/api/webhook/route.ts & src/app/api/webhook/route.ts & env.example`\n- **Introducing Commit(s) / PR(s):** `4aacaf4fa1 (Direct Push, 2026-10-17) & ae218c94e2 (PR #159, 2026-10-30)`\n- **Linked Accountability Incident(s):** `INC-2026-WN-013`\n- **Audit Dossier Source:** `WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md`\n\n### Technical Summary (English)\n100% duplicated 82-LOC webhook route handlers and dual root .env.example / env.example + LICENSE / LICENSE.txt files create ongoing configuration and maintenance drift.\n\n### شرح فنی و علت ریشه‌ای (فارسی)\nتکرار ۱۰۰ درصدی ۸۲ خط کد در دو مسیر وب‌هوک و وجود همزمان فایل‌های env.example / .env.example و LICENSE / LICENSE.txt باعث انحراف پیکربندی و بدهی فنی می‌شود.\n\n## 2. Mandatory Remediation Acceptance Criteria (`gemini-spec-hard-gate`)\n- [ ] Remove duplicate root env.example (retain canonical .env.example) and legacy LICENSE.txt (retain canonical AGPL-3.0 LICENSE).\n- [ ] Deduplicate src/app/[lang]/api/webhook/route.ts and src/app/api/webhook/route.ts via one shared handler module.\n- [ ] Verify unit tests and Next.js standalone build pass cleanly.\n\n## 3. Deterministic Verification Command\n```bash\nnpm run test:unit && npm run typecheck && npm run build\n```\n\n## 4. Accountability & 75% Self-Remediation Forgiveness Notice\n- **Self-Remediation Forgiveness (`GOV-PROTO-2026-001`):** If the attributed specialist (`@theAwmin (HM-2000007)`) delivers the verified remediation PR passing all 4 `ci-actions@v2` Zero-Override hard gates **and** deterministic automated regression test(s), **75% of the recorded XP penalty is forgiven** and the verifiable `Self-Remediated` badge is permanently added to their open-source resume.\n- **بخشودگی خوداصلاحی (`75% Self-Remediated`):** در صورتی که متخصص منتسب (`@theAwmin (HM-2000007)`) اصلاح کامل را همراه با تست خودکار رگرسیون و عبور از هر ۴ گیت `ci-actions@v2` تحویل دهد، **۷۵٪ از جریمه XP ثبت‌شده بخشوده شده** و نشان `Self-Remediated` در رزومه بین‌المللی وی درج می‌گردد.\n",
+      "sub_body": "<!-- METARANG-HUB-META {\"task_uid\": \"MR-WN-07-DEDUP-WEBHOOK-AND-ENV\", \"epic_uid\": \"MR-NEXT-QA-03-PPR\", \"finding_id\": \"DEBT-WN-01\", \"incident_ids\": [\"INC-2026-WN-013\"], \"target_repo\": \"web-nextjs\", \"shared_repos\": \"NONE\", \"fanout_mode\": \"SINGLE_REPO\", \"domain\": \"react\", \"tier\": \"L2-standard\", \"base_score\": 350, \"severity\": \"MEDIUM\", \"template_version\": \"v2.3.0\"} -->\n\n### 🔗 ساب‌ایشوی اصلاح باگ ممیزی متصل به `WORLD-OF-METARANG/task-hub`\n- **Task-UID:** `MR-WN-07-DEDUP-WEBHOOK-AND-ENV` · **Finding:** `DEBT-WN-01` (`MEDIUM`)\n- **File:Line Anchor(s):** `src/app/[lang]/api/webhook/route.ts & src/app/api/webhook/route.ts & env.example`\n- **Introducing Commit(s) / PR(s):** `4aacaf4fa1 (Direct Push, 2026-10-17) & ae218c94e2 (PR #159, 2026-10-30)`\n- **Attributed Author:** `@theAwmin (HM-2000007)` (`-150.0 XP (1.0x)`) · **Preview Miss (33%):** `None (Direct Push / PR #159 Self-Merged)`\n\n## Remediation Scope & Mandatory Acceptance Criteria\n- [ ] Remove duplicate root env.example (retain canonical .env.example) and legacy LICENSE.txt (retain canonical AGPL-3.0 LICENSE).\n- [ ] Deduplicate src/app/[lang]/api/webhook/route.ts and src/app/api/webhook/route.ts via one shared handler module.\n- [ ] Verify unit tests and Next.js standalone build pass cleanly.\n\n## Verification Command\n```bash\nnpm run test:unit && npm run typecheck && npm run build\n```\n\n## 75% Self-Remediation Forgiveness Notice\n- **Self-Remediation Forgiveness (`GOV-PROTO-2026-001`):** If the attributed specialist (`@theAwmin (HM-2000007)`) delivers the verified remediation PR passing all 4 `ci-actions@v2` Zero-Override hard gates **and** deterministic automated regression test(s), **75% of the recorded XP penalty is forgiven** and the verifiable `Self-Remediated` badge is permanently added to their open-source resume.\n- **بخشودگی خوداصلاحی (`75% Self-Remediated`):** در صورتی که متخصص منتسب (`@theAwmin (HM-2000007)`) اصلاح کامل را همراه با تست خودکار رگرسیون و عبور از هر ۴ گیت `ci-actions@v2` تحویل دهد، **۷۵٪ از جریمه XP ثبت‌شده بخشوده شده** و نشان `Self-Remediated` در رزومه بین‌المللی وی درج می‌گردد.\n"
+    },
+    {
+      "finding_id": "ARCH-WN-01",
+      "incident_ids": [],
+      "task_uid": "MR-WN-08-SHARED-SDK-SSO-INTEGRATION",
+      "epic_uid": "MR-ALN-10-NEXT",
+      "severity": "LOW",
+      "priority": "P1",
+      "domain": "react",
+      "tier": "L3-advanced",
+      "base_score": 700,
+      "personal_penalty_applicable": false,
+      "attributed_author": "Repo Backlog (0 personal -XP)",
+      "author_xp_penalty_label": "0.0 XP (LOW Backlog)",
+      "preview_miss_label": "N/A",
+      "location": "package.json & src/components/utils/items.tsx:944",
+      "introducing_ref": "Audit baseline 2131b66eb1 (0 @world-of-metarang/shared-sdk imports)",
+      "hub_title": "[MR-WN-08-SHARED-SDK-SSO-INTEGRATION] یکپارچه‌سازی @world-of-metarang/shared-sdk برای i18n و ورود Time-Tunnel OAuth 2.1 + PKCE (ARCH-WN-01) | رزومه بین الملل متن باز",
+      "sub_title": "[MR-WN-08-SHARED-SDK-SSO-INTEGRATION] Adopt @world-of-metarang/shared-sdk for i18n checksum parity and Time-Tunnel OAuth 2.1 + PKCE (ARCH-WN-01)",
+      "hub_labels": [
+        "domain:react",
+        "target:web-nextjs",
+        "tier:L3-advanced",
+        "track:open-source",
+        "tech:aligned",
+        "stage:backlog"
+      ],
+      "sub_labels": [
+        "enhancement"
+      ],
+      "summary_en": "web-nextjs currently has 0 imports of @world-of-metarang/shared-sdk and links statically to accounts.irpsc.com at src/components/utils/items.tsx:944 instead of using shared-sdk OAuth 2.1 + PKCE & i18n helpers. Tracked as LOW repo backlog (0 personal -XP).",
+      "summary_fa": "مخزن web-nextjs هنوز از پکیج مشترک @world-of-metarang/shared-sdk استفاده نکرده و لینک ورود Time-Tunnel به صورت ایستا در items.tsx:944 قرار دارد. به عنوان بک‌لاگ معماری سطح LOW (بدون جریمه فردی) ثبت شده است.",
+      "acceptance_criteria": [
+        "Install and adopt @world-of-metarang/shared-sdk (./i18n, ./sso, ./contracts) for I18N_BUNDLE_SHA256 verification and isValidCitizenId().",
+        "Replace static accounts.irpsc.com outbound link in src/components/utils/items.tsx:944 with Time-Tunnel OAuth 2.1 + PKCE flow helper.",
+        "Pass typecheck, unit tests, and production standalone build."
+      ],
+      "verification_command": "npm run typecheck && npm run test:unit && npm run build",
+      "hub_repo": "WORLD-OF-METARANG/task-hub",
+      "sub_repo": "WORLD-OF-METARANG/web-nextjs",
+      "hub_body": "<!-- METARANG-HUB-META {\"task_uid\": \"MR-WN-08-SHARED-SDK-SSO-INTEGRATION\", \"epic_uid\": \"MR-ALN-10-NEXT\", \"finding_id\": \"ARCH-WN-01\", \"incident_ids\": [], \"target_repo\": \"web-nextjs\", \"shared_repos\": \"NONE\", \"fanout_mode\": \"SINGLE_REPO\", \"domain\": \"react\", \"tier\": \"L3-advanced\", \"base_score\": 700, \"severity\": \"LOW\", \"template_version\": \"v2.3.0\"} -->\n\n| شناسه تسک | شناسه یافته ممیزی | شدت | مخزن مقصد | متخصص منتسب | مسئولیت بازبینی (33%) |\n| :--- | :---: | :---: | :--- | :--- | :--- |\n| `MR-WN-08-SHARED-SDK-SSO-INTEGRATION` | `ARCH-WN-01` | **`LOW`** | `WORLD-OF-METARANG/web-nextjs` | `Repo Backlog (0 personal -XP)` (`0.0 XP (LOW Backlog)`) | `N/A` |\n\n## 1. Forensic Evidence & Exact Anchors (شواهد دقیق کد و کامیت)\n- **File:Line Anchor(s):** `package.json & src/components/utils/items.tsx:944`\n- **Introducing Commit(s) / PR(s):** `Audit baseline 2131b66eb1 (0 @world-of-metarang/shared-sdk imports)`\n- **Linked Accountability Incident(s):** `N/A (LOW Repo Backlog)`\n- **Audit Dossier Source:** `WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md`\n\n### Technical Summary (English)\nweb-nextjs currently has 0 imports of @world-of-metarang/shared-sdk and links statically to accounts.irpsc.com at src/components/utils/items.tsx:944 instead of using shared-sdk OAuth 2.1 + PKCE & i18n helpers. Tracked as LOW repo backlog (0 personal -XP).\n\n### شرح فنی و علت ریشه‌ای (فارسی)\nمخزن web-nextjs هنوز از پکیج مشترک @world-of-metarang/shared-sdk استفاده نکرده و لینک ورود Time-Tunnel به صورت ایستا در items.tsx:944 قرار دارد. به عنوان بک‌لاگ معماری سطح LOW (بدون جریمه فردی) ثبت شده است.\n\n## 2. Mandatory Remediation Acceptance Criteria (`gemini-spec-hard-gate`)\n- [ ] Install and adopt @world-of-metarang/shared-sdk (./i18n, ./sso, ./contracts) for I18N_BUNDLE_SHA256 verification and isValidCitizenId().\n- [ ] Replace static accounts.irpsc.com outbound link in src/components/utils/items.tsx:944 with Time-Tunnel OAuth 2.1 + PKCE flow helper.\n- [ ] Pass typecheck, unit tests, and production standalone build.\n\n## 3. Deterministic Verification Command\n```bash\nnpm run typecheck && npm run test:unit && npm run build\n```\n\n## 4. Accountability & 75% Self-Remediation Forgiveness Notice\n- **Repo Backlog Classification (`LOW`):** Tracked for architectural parity and bundle hygiene with `0 XP` personal penalty.\n- **بک‌لاگ معماری مخزن (`LOW`):** بدون جریمه فردی (`0 XP`) صرفاً جهت ارتقای آمادگی معماری مخزن ثبت شده است.\n",
+      "sub_body": "<!-- METARANG-HUB-META {\"task_uid\": \"MR-WN-08-SHARED-SDK-SSO-INTEGRATION\", \"epic_uid\": \"MR-ALN-10-NEXT\", \"finding_id\": \"ARCH-WN-01\", \"incident_ids\": [], \"target_repo\": \"web-nextjs\", \"shared_repos\": \"NONE\", \"fanout_mode\": \"SINGLE_REPO\", \"domain\": \"react\", \"tier\": \"L3-advanced\", \"base_score\": 700, \"severity\": \"LOW\", \"template_version\": \"v2.3.0\"} -->\n\n### 🔗 ساب‌ایشوی اصلاح باگ ممیزی متصل به `WORLD-OF-METARANG/task-hub`\n- **Task-UID:** `MR-WN-08-SHARED-SDK-SSO-INTEGRATION` · **Finding:** `ARCH-WN-01` (`LOW`)\n- **File:Line Anchor(s):** `package.json & src/components/utils/items.tsx:944`\n- **Introducing Commit(s) / PR(s):** `Audit baseline 2131b66eb1 (0 @world-of-metarang/shared-sdk imports)`\n- **Attributed Author:** `Repo Backlog (0 personal -XP)` (`0.0 XP (LOW Backlog)`) · **Preview Miss (33%):** `N/A`\n\n## Remediation Scope & Mandatory Acceptance Criteria\n- [ ] Install and adopt @world-of-metarang/shared-sdk (./i18n, ./sso, ./contracts) for I18N_BUNDLE_SHA256 verification and isValidCitizenId().\n- [ ] Replace static accounts.irpsc.com outbound link in src/components/utils/items.tsx:944 with Time-Tunnel OAuth 2.1 + PKCE flow helper.\n- [ ] Pass typecheck, unit tests, and production standalone build.\n\n## Verification Command\n```bash\nnpm run typecheck && npm run test:unit && npm run build\n```\n\n## 75% Self-Remediation Forgiveness Notice\n- **Repo Backlog Classification (`LOW`):** Tracked for architectural parity and bundle hygiene with `0 XP` personal penalty.\n- **بک‌لاگ معماری مخزن (`LOW`):** بدون جریمه فردی (`0 XP`) صرفاً جهت ارتقای آمادگی معماری مخزن ثبت شده است.\n"
+    }
+  ]
+}

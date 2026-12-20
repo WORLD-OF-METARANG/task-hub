@@ -1,8 +1,15 @@
-# 🏆 جدول رتبه‌بندی و اعتبارسنجی مجریان WORLD-OF-METARANG | Verified Developer Leaderboard
+# 🏆 جدول رتبه‌بندی دو-دفترکله و کارنامه پاسخگویی WORLD-OF-METARANG | Verified Dual-Ledger Leaderboard
 
-امتیاز نهایی پس از عبور از تمام Hard Gateها (تست ۱۰۰٪، `security-gate` و **Gemini AI Spec Hard Gate**) و محاسبه ۵ شاخص KPI (`S_final = S_task × Q_exec`) ثبت می‌شود.
+تراز خالص هر مشارکت‌کننده برابر است با `Net XP = Live Task-Hub XP + Historical-Verified XP - Active Accountability Penalties` (بدون کف صفر). امتیازات مثبت با رنگ سبز و جرائم/ترازهای منفی با رنگ قرمز نمایش داده می‌شوند.
 
-| رتبه | توسعه‌دهنده | شناسه شهروندی | سطح تخصصی | تسک‌های تکمیل‌شده | مجموع XP | شاخص اعتبار اجرایی | رزومه و کارنامه AI |
-| :---: | :--- | :---: | :--- | :---: | :---: | :---: | :--- |
-| 🥇 #1 | @hosseinqadiri | `HM-2000001` | 🏛️ Grand Architect / معمار ارشد | 90 | **157,671.5** | **98.1 / 100** | [رزومه](./profiles/HM-2000001.md) · [کارنامه‌های AI](./evaluations/HM-2000001/) |
-| 🥈 #2 | @theAwmin | `HM-2000007` | ⚡ Principal Engineer / مهندس راهبر | 3 | **7,030.0** | **97.5 / 100** | [رزومه](./profiles/HM-2000007.md) · [کارنامه‌های AI](./evaluations/HM-2000007/) |
+| رتبه | توسعه‌دهنده | وضعیت شناسه (Claimed / Unclaimed) | سطح تخصصی | زنده (Live) | تاریخی (Hist) | پاسخگویی (Penalties) | تراز خالص (Net XP) | رزومه و کارنامه AI |
+| :---: | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :--- |
+| 🥇 #1 | @hosseinqadiri | 🟢 `Claimed HM-2000001` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+157,671.5\ XP}}$ | $\color{#16a34a}{\textbf{+2,775.0\ XP}}$ | $\color{#dc2626}{\textbf{-414.0\ XP}}$ | $\color{#16a34a}{\textbf{+160,032.5\ XP}}$ | [رزومه](./profiles/HM-2000001.md) · [کارنامه‌های AI](./evaluations/HM-2000001/) |
+| 🥈 #2 | @theAwmin | 🟢 `Claimed HM-2000007` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+7,030.0\ XP}}$ | $\color{#16a34a}{\textbf{+46,275.0\ XP}}$ | $\color{#dc2626}{\textbf{-2,631.5\ XP}}$ | $\color{#16a34a}{\textbf{+50,673.5\ XP}}$ | [رزومه](./profiles/HM-2000007.md) · [کارنامه‌های AI](./evaluations/HM-2000007/) |
+| 🥉 #3 | @warchief98 | 🟠 `Unclaimed (@warchief98)` | 🏛️ Grand Architect / معمار ارشد | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+19,300.0\ XP}}$ | $\color{#dc2626}{\textbf{-1,150.0\ XP}}$ | $\color{#16a34a}{\textbf{+18,150.0\ XP}}$ | [رزومه Unclaimed](./profiles/unclaimed/warchief98.md) |
+| 🎖️ #4 | @ehsanmarkazi | 🟠 `Unclaimed (@ehsanmarkazi)` | 🏛️ Grand Architect / معمار ارشد | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+15,750.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+15,750.0\ XP}}$ | [رزومه Unclaimed](./profiles/unclaimed/ehsanmarkazi.md) |
+| 🎖️ #5 | @warchief99 | 🟠 `Unclaimed (@warchief99)` | 🛡️ Senior Builder / توسعه‌دهنده ارشد | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+3,725.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+3,725.0\ XP}}$ | [رزومه Unclaimed](./profiles/unclaimed/warchief99.md) |
+| 🎖️ #6 | @parsabr80 | 🟠 `Unclaimed (@parsabr80)` | 🛡️ Senior Builder / توسعه‌دهنده ارشد | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+4,650.0\ XP}}$ | $\color{#dc2626}{\textbf{-1,000.0\ XP}}$ | $\color{#16a34a}{\textbf{+3,650.0\ XP}}$ | [رزومه Unclaimed](./profiles/unclaimed/parsabr80.md) |
+| 🎖️ #7 | @abbasajorlou1371 | 🟠 `Unclaimed (@abbasajorlou1371)` | 🚀 Open-Source Pioneer / پیشگام متن‌باز | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+700.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+700.0\ XP}}$ | [رزومه Unclaimed](./profiles/unclaimed/abbasajorlou1371.md) |
+| 🎖️ #8 | @itosoftco | 🟠 `Unclaimed (@itosoftco)` | 🚀 Open-Source Pioneer / پیشگام متن‌باز | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+675.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+675.0\ XP}}$ | [رزومه Unclaimed](./profiles/unclaimed/itosoftco.md) |
+| 🎖️ #9 | @mraura-dev | 🟠 `Unclaimed (@mraura-dev)` | ⚠️ Remediation Required / نیازمند جبران | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#dc2626}{\textbf{-800.0\ XP}}$ | $\color{#dc2626}{\textbf{-800.0\ XP}}$ | [رزومه Unclaimed](./profiles/unclaimed/mraura-dev.md) |

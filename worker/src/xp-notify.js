@@ -488,3 +488,64 @@ export async function dispatchXpAwardNotification(env, payload, options = {}) {
     };
   }
 }
+
+/**
+ * Deterministic Auto-Claim Migration (`MR-RESUME-PILOT-01`):
+ * Binds matching unclaimed `@githubLogin` records in `historical-deliveries.json`
+ * and `accountability-log.json` to a newly verified `Citizen-ID` (`HM-XXXXXXX`).
+ */
+export function applyAutoClaimToLedgers(githubLogin, citizenId, historicalDoc = null, accountabilityDoc = null) {
+  const cleanLogin = String(githubLogin || "").replace(/^@/, "").trim().toLowerCase();
+  const cleanCid = String(citizenId || "").trim().toUpperCase();
+  if (!cleanLogin || !isValidCitizenId(cleanCid)) {
+    return {
+      claimed: false,
+      historicalUpdated: 0,
+      accountabilityUpdated: 0,
+      historicalDoc,
+      accountabilityDoc,
+    };
+  }
+
+  let historicalUpdated = 0;
+  if (historicalDoc && Array.isArray(historicalDoc.deliveries)) {
+    for (const d of historicalDoc.deliveries) {
+      const gh = String(d.github || "").replace(/^@/, "").trim().toLowerCase();
+      if (gh === cleanLogin && !isValidCitizenId(d.citizen_id)) {
+        d.citizen_id = cleanCid;
+        historicalUpdated += 1;
+      }
+    }
+  }
+
+  let accountabilityUpdated = 0;
+  if (accountabilityDoc && Array.isArray(accountabilityDoc.records)) {
+    for (const r of accountabilityDoc.records) {
+      if (r.responsible_author) {
+        const agh = String(r.responsible_author.github_login || "").replace(/^@/, "").trim().toLowerCase();
+        if (agh === cleanLogin && !isValidCitizenId(r.responsible_author.citizen_id)) {
+          r.responsible_author.citizen_id = cleanCid;
+          accountabilityUpdated += 1;
+        }
+      }
+      if (r.preview_miss_reviewer) {
+        const pgh = String(r.preview_miss_reviewer.github_login || "").replace(/^@/, "").trim().toLowerCase();
+        if (pgh === cleanLogin && !isValidCitizenId(r.preview_miss_reviewer.citizen_id)) {
+          r.preview_miss_reviewer.citizen_id = cleanCid;
+          accountabilityUpdated += 1;
+        }
+      }
+    }
+  }
+
+  return {
+    claimed: historicalUpdated > 0 || accountabilityUpdated > 0,
+    github_login: cleanLogin,
+    citizen_id: cleanCid,
+    historicalUpdated,
+    accountabilityUpdated,
+    historicalDoc,
+    accountabilityDoc,
+  };
+}
+

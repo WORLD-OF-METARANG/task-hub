@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "protocol_id": "GOV-PROTO-2026-001",
   "protocol_reference": "WORLD-OF-METARANG/executive-specs/governance/ACCOUNTABILITY_AND_SURGICAL_PURGE_PROTOCOL.md",
-  "updated_at": "2026-12-20T12:14:00Z",
+  "updated_at": "2026-12-20T14:45:00Z",
   "penalty_policy": {
     "severity_base_xp": {
       "CRITICAL": -800,
@@ -111,6 +111,745 @@
       "purge_authorized_by": "HM-2000001 (@hosseinqadiri)",
       "audit_report_ref": "WORLD-OF-METARANG/audit-engine/incidents/2026/INC-2026-001-sso-core.md",
       "resume_sync_status": "STAGED_FOR_PROFILE_ENGINE",
+      "redaction_verified": true
+    },
+    {
+      "incident_id": "INC-2026-WN-001",
+      "finding_id": "SEC-WN-01",
+      "pilot_repo": "web-nextjs",
+      "task_uid": "MR-WN-01-LOCK-INSPECTOR-AND-HMAC",
+      "hub_issue": "STAGED_MANIFEST:MR-WN-01-LOCK-INSPECTOR-AND-HMAC",
+      "repo_issue": "STAGED_MANIFEST:web-nextjs:SEC-WN-01",
+      "repository": "WORLD-OF-METARANG/web-nextjs",
+      "category": "unauthenticated-dev-admin-endpoint",
+      "severity": "CRITICAL",
+      "location": "src/app/api/dev/webhook-inspector/route.ts:7-30 & src/lib/webhook-inspector/auth.ts:5-28",
+      "summary": "Unauthenticated dev webhook inspector API: GET/DELETE /api/dev/webhook-inspector only checks WEBHOOK_INSPECTOR_ENABLED === 'true' and never invokes isWebhookInspectorAdmin(request), exposing up to 150 captured webhook payloads/headers anonymously.",
+      "base_xp_penalty": -800.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -800.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "responsible_author": {
+        "git_author_name": "theAwmin",
+        "git_author_email": "110162936+theAwmin@users.noreply.github.com",
+        "github_login": "@theAwmin",
+        "citizen_id": "HM-2000007"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": null,
+        "citizen_id": null,
+        "role": null,
+        "pr_number": 218,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "Self-Merged",
+        "self_merged": true,
+        "notes": "PR #218 was self-merged by @theAwmin with 0 external reviewers; no external Preview Miss liability."
+      },
+      "introducing_commits": [
+        {
+          "sha": "4e481b9cbd2ca7bbf0b3401eea3e70fc8bfcc02d",
+          "pr_number": 218,
+          "authored_at": "2026-11-28T08:11:52Z",
+          "subject": "feat: webhook monitor (#218)",
+          "merged_by": "@theAwmin",
+          "files": [
+            "src/app/api/dev/webhook-inspector/route.ts",
+            "src/lib/webhook-inspector/auth.ts"
+          ]
+        }
+      ],
+      "audit_report_ref": "WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
+      "resume_sync_status": "ACTIVE_PILOT_WEB_NEXTJS",
+      "redaction_verified": true
+    },
+    {
+      "incident_id": "INC-2026-WN-002",
+      "finding_id": "SEC-WN-02",
+      "pilot_repo": "web-nextjs",
+      "task_uid": "MR-WN-02-CSP-AND-XSS-SANITIZATION",
+      "hub_issue": "STAGED_MANIFEST:MR-WN-02-CSP-AND-XSS-SANITIZATION",
+      "repo_issue": "STAGED_MANIFEST:web-nextjs:SEC-WN-02",
+      "repository": "WORLD-OF-METARANG/web-nextjs",
+      "category": "missing-http-security-headers-and-wildcard-cors",
+      "severity": "HIGH",
+      "location": "next.config.js:83-140,172-192",
+      "summary": "Zero HTTP security headers configured (CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy); /lang/:path* exposes wildcard Access-Control-Allow-Origin: *; images.remotePatterns permits plaintext http:// hosts.",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "responsible_author": {
+        "git_author_name": "theAwmin",
+        "git_author_email": "110162936+theAwmin@users.noreply.github.com",
+        "github_login": "@theAwmin",
+        "citizen_id": "HM-2000007"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": null,
+        "citizen_id": null,
+        "role": null,
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "Direct Push",
+        "self_merged": true,
+        "notes": "Introduced via direct pushes to main without PR review."
+      },
+      "introducing_commits": [
+        {
+          "sha": "089d79bbff0ef6c61f58180c3e59fcb72d0405aa",
+          "pr_number": null,
+          "authored_at": "2026-05-26T14:51:57Z",
+          "subject": "fix : sidebar newspage position & update nextConfig & add news section in frist page",
+          "merged_by": "@theAwmin",
+          "files": [
+            "next.config.js"
+          ]
+        },
+        {
+          "sha": "a5e0ce305c5035f6909aeb41489aa2584ea6bc95",
+          "pr_number": null,
+          "authored_at": "2026-06-03T08:20:04Z",
+          "subject": "edit next config",
+          "merged_by": "@theAwmin",
+          "files": [
+            "next.config.js"
+          ]
+        },
+        {
+          "sha": "1a7f90984791a0b408466784c69755f69f15ea79",
+          "pr_number": null,
+          "authored_at": "2026-10-05T14:01:27Z",
+          "subject": "fix sentry",
+          "merged_by": "@theAwmin",
+          "files": [
+            "next.config.js"
+          ]
+        }
+      ],
+      "audit_report_ref": "WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
+      "resume_sync_status": "ACTIVE_PILOT_WEB_NEXTJS",
+      "redaction_verified": true
+    },
+    {
+      "incident_id": "INC-2026-WN-003",
+      "finding_id": "SEC-WN-03",
+      "pilot_repo": "web-nextjs",
+      "task_uid": "MR-WN-01-LOCK-INSPECTOR-AND-HMAC",
+      "hub_issue": "STAGED_MANIFEST:MR-WN-01-LOCK-INSPECTOR-AND-HMAC",
+      "repo_issue": "STAGED_MANIFEST:web-nextjs:SEC-WN-03",
+      "repository": "WORLD-OF-METARANG/web-nextjs",
+      "category": "insecure-webhook-secret-verification",
+      "severity": "HIGH",
+      "location": "src/app/[lang]/api/webhook/route.ts:12-17,53 & src/app/api/webhook/route.ts:12-17,53",
+      "summary": "Duplicate webhook handlers compare plaintext x-webhook-secret using non-constant-time !==, log raw payloads via console.log, and omit HMAC-SHA256 verification (CACHE_INVALIDATION_HMAC_SECRET unimplemented). Both files landed in PR #159 (counted as 1.0x single incident).",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "responsible_author": {
+        "git_author_name": "theAwmin",
+        "git_author_email": "110162936+theAwmin@users.noreply.github.com",
+        "github_login": "@theAwmin",
+        "citizen_id": "HM-2000007"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": null,
+        "citizen_id": null,
+        "role": null,
+        "pr_number": 159,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "Self-Merged",
+        "self_merged": true,
+        "notes": "PR #159 was self-merged by @theAwmin with 0 external reviewers."
+      },
+      "introducing_commits": [
+        {
+          "sha": "ae218c94e2d2af6186db214777938f0aa4612602",
+          "pr_number": 159,
+          "authored_at": "2026-10-30T08:02:32Z",
+          "subject": "Dev (#159)",
+          "merged_by": "@theAwmin",
+          "files": [
+            "src/app/[lang]/api/webhook/route.ts",
+            "src/app/api/webhook/route.ts"
+          ]
+        }
+      ],
+      "audit_report_ref": "WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
+      "resume_sync_status": "ACTIVE_PILOT_WEB_NEXTJS",
+      "redaction_verified": true
+    },
+    {
+      "incident_id": "INC-2026-WN-004",
+      "finding_id": "SEC-WN-04",
+      "pilot_repo": "web-nextjs",
+      "task_uid": "MR-WN-02-CSP-AND-XSS-SANITIZATION",
+      "hub_issue": "STAGED_MANIFEST:MR-WN-02-CSP-AND-XSS-SANITIZATION",
+      "repo_issue": "STAGED_MANIFEST:web-nextjs:SEC-WN-04",
+      "repository": "WORLD-OF-METARANG/web-nextjs",
+      "category": "unsanitized-xss-dangerously-set-inner-html",
+      "severity": "HIGH",
+      "location": "src/components/ui/Accordion/Accordion.tsx:42 & src/components/templates/firstpage/versionContent.tsx:12",
+      "summary": "Unsanitized dangerouslySetInnerHTML sinks rendering upstream HTML without sanitizeHtml() across Accordion.tsx and versionContent.tsx (both merged together in PR #4 — consolidated as 1st 1.0x incident per nuanced repeat rule).",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "responsible_author": {
+        "git_author_name": "Amir Mohseni",
+        "git_author_email": "mohseni.amir.eh@gmail.com",
+        "github_login": "@warchief98",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": true,
+        "github_login": "@theAwmin",
+        "citizen_id": "HM-2000007",
+        "role": "merger",
+        "pr_number": 4,
+        "shared_liability_pct": 33,
+        "xp_penalty": -132.0,
+        "classification": "Preview Miss",
+        "self_merged": false,
+        "notes": "PR #4 authored by @warchief98 was merged into main by @theAwmin without catching unsanitized dangerouslySetInnerHTML sinks (33% Preview Miss = -132.0 XP)."
+      },
+      "introducing_commits": [
+        {
+          "sha": "7a996f1db3ce58bf93584b2c37509f8b98e7095b",
+          "pr_number": 4,
+          "authored_at": "2024-08-12T13:11:05Z",
+          "subject": "tsx to jsx, sample3D.tsx had bug on @react-three/fiber",
+          "merged_by": "@theAwmin",
+          "files": [
+            "src/components/ui/Accordion/Accordion.tsx"
+          ]
+        },
+        {
+          "sha": "1787f135f1f2df0e76d7d954429abb62641f1ce3",
+          "pr_number": 4,
+          "authored_at": "2024-09-03T07:47:08Z",
+          "subject": "fixing while online session, font for digit, default user pic, and some changes in landing and also citizen list",
+          "merged_by": "@theAwmin",
+          "files": [
+            "src/components/templates/firstpage/versionContent.tsx"
+          ]
+        }
+      ],
+      "audit_report_ref": "WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
+      "resume_sync_status": "ACTIVE_PILOT_WEB_NEXTJS",
+      "redaction_verified": true
+    },
+    {
+      "incident_id": "INC-2026-WN-005",
+      "finding_id": "SEC-WN-04",
+      "pilot_repo": "web-nextjs",
+      "task_uid": "MR-WN-02-CSP-AND-XSS-SANITIZATION",
+      "hub_issue": "STAGED_MANIFEST:MR-WN-02-CSP-AND-XSS-SANITIZATION",
+      "repo_issue": "STAGED_MANIFEST:web-nextjs:SEC-WN-04",
+      "repository": "WORLD-OF-METARANG/web-nextjs",
+      "category": "unsanitized-xss-dangerously-set-inner-html",
+      "severity": "HIGH",
+      "location": "src/components/features/video/SingleVideoDetailsModule.tsx:139,148",
+      "summary": "2nd distinct-feature occurrence (6 months after PR #4): freshly authored unsanitized dangerouslySetInnerHTML sinks in Education SingleVideoDetailsModule.tsx (lines 139 & 148 in PR #39 count as one incident escalated to 1.5x).",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 2,
+      "repeat_escalation_multiplier": 1.5,
+      "effective_xp_penalty": -600.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "responsible_author": {
+        "git_author_name": "Amir Mohseni",
+        "git_author_email": "mohseni.amir.eh@gmail.com",
+        "github_login": "@warchief98",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": null,
+        "citizen_id": null,
+        "role": null,
+        "pr_number": 39,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "Self-Merged",
+        "self_merged": true,
+        "notes": "PR #39 was self-merged by @warchief98 with 0 external reviewers."
+      },
+      "introducing_commits": [
+        {
+          "sha": "849a2f3c6878ffd9e9668a8f1188162e55385556",
+          "pr_number": 39,
+          "authored_at": "2025-03-10T13:08:31Z",
+          "subject": "fix:single video of education done, need seo and schema",
+          "merged_by": "@warchief98",
+          "files": [
+            "src/components/features/video/SingleVideoDetailsModule.tsx"
+          ]
+        }
+      ],
+      "audit_report_ref": "WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
+      "resume_sync_status": "ACTIVE_PILOT_WEB_NEXTJS",
+      "redaction_verified": true
+    },
+    {
+      "incident_id": "INC-2026-WN-006",
+      "finding_id": "SEC-WN-04",
+      "pilot_repo": "web-nextjs",
+      "task_uid": "MR-WN-02-CSP-AND-XSS-SANITIZATION",
+      "hub_issue": "STAGED_MANIFEST:MR-WN-02-CSP-AND-XSS-SANITIZATION",
+      "repo_issue": "STAGED_MANIFEST:web-nextjs:SEC-WN-04",
+      "repository": "WORLD-OF-METARANG/web-nextjs",
+      "category": "unsanitized-xss-dangerously-set-inner-html",
+      "severity": "HIGH",
+      "location": "src/components/templates/verion/versionDescriptionBox.tsx:144",
+      "summary": "1st occurrence: unsanitized dangerouslySetInnerHTML rendering selectedVersion.description without sanitizeHtml() in Version section (PR #44).",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "responsible_author": {
+        "git_author_name": "parsa",
+        "git_author_email": "154906383+parsabr80@users.noreply.github.com",
+        "github_login": "@parsabr80",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": null,
+        "citizen_id": null,
+        "role": null,
+        "pr_number": 44,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "Self-Merged",
+        "self_merged": true,
+        "notes": "PR #44 was self-merged by @parsabr80."
+      },
+      "introducing_commits": [
+        {
+          "sha": "3b978f3c948b4b6e76a5c1249691aecd8fcef9b3",
+          "pr_number": 44,
+          "authored_at": "2025-04-17T12:40:58Z",
+          "subject": "fix bogs",
+          "merged_by": "@parsabr80",
+          "files": [
+            "src/components/templates/verion/versionDescriptionBox.tsx"
+          ]
+        }
+      ],
+      "audit_report_ref": "WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
+      "resume_sync_status": "ACTIVE_PILOT_WEB_NEXTJS",
+      "redaction_verified": true
+    },
+    {
+      "incident_id": "INC-2026-WN-007",
+      "finding_id": "SEC-WN-04",
+      "pilot_repo": "web-nextjs",
+      "task_uid": "MR-WN-02-CSP-AND-XSS-SANITIZATION",
+      "hub_issue": "STAGED_MANIFEST:MR-WN-02-CSP-AND-XSS-SANITIZATION",
+      "repo_issue": "STAGED_MANIFEST:web-nextjs:SEC-WN-04",
+      "repository": "WORLD-OF-METARANG/web-nextjs",
+      "category": "unsanitized-xss-dangerously-set-inner-html",
+      "severity": "HIGH",
+      "location": "src/components/templates/envent/EventList.tsx:704",
+      "summary": "2nd distinct-feature occurrence (3+ months after PR #44): freshly authored unsanitized dangerouslySetInnerHTML sink in Events Calendar EventList.tsx (PR #47 -> 1.5x escalation).",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 2,
+      "repeat_escalation_multiplier": 1.5,
+      "effective_xp_penalty": -600.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "responsible_author": {
+        "git_author_name": "parsa",
+        "git_author_email": "154906383+parsabr80@users.noreply.github.com",
+        "github_login": "@parsabr80",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": null,
+        "citizen_id": null,
+        "role": null,
+        "pr_number": 47,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "Self-Merged",
+        "self_merged": true,
+        "notes": "PR #47 was self-merged by @parsabr80."
+      },
+      "introducing_commits": [
+        {
+          "sha": "04a85db1de6cd8e1ab0410d5e005ac462fb20576",
+          "pr_number": 47,
+          "authored_at": "2025-07-29T17:45:34Z",
+          "subject": "add events calendar section",
+          "merged_by": "@parsabr80",
+          "files": [
+            "src/components/templates/envent/EventList.tsx"
+          ]
+        }
+      ],
+      "audit_report_ref": "WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
+      "resume_sync_status": "ACTIVE_PILOT_WEB_NEXTJS",
+      "redaction_verified": true
+    },
+    {
+      "incident_id": "INC-2026-WN-008",
+      "finding_id": "SEC-WN-04",
+      "pilot_repo": "web-nextjs",
+      "task_uid": "MR-WN-02-CSP-AND-XSS-SANITIZATION",
+      "hub_issue": "STAGED_MANIFEST:MR-WN-02-CSP-AND-XSS-SANITIZATION",
+      "repo_issue": "STAGED_MANIFEST:web-nextjs:SEC-WN-04",
+      "repository": "WORLD-OF-METARANG/web-nextjs",
+      "category": "unsanitized-xss-dangerously-set-inner-html",
+      "severity": "HIGH",
+      "location": "src/components/templates/envent/SingleEvent.tsx:282",
+      "summary": "1st occurrence: unsanitized dangerouslySetInnerHTML rendering event.desc in SingleEvent.tsx introduced in PR #53 authored & merged by @theAwmin (later refactor commits in NewsContent/ArticleHeader/versionList preserved pre-existing sinks and are not escalated).",
+      "base_xp_penalty": -400.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -400.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "responsible_author": {
+        "git_author_name": "theAwmin",
+        "git_author_email": "110162936+theAwmin@users.noreply.github.com",
+        "github_login": "@theAwmin",
+        "citizen_id": "HM-2000007"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": null,
+        "citizen_id": null,
+        "role": null,
+        "pr_number": 53,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "Self-Merged",
+        "self_merged": true,
+        "notes": "PR #53 was authored and merged by @theAwmin."
+      },
+      "introducing_commits": [
+        {
+          "sha": "598908511ee0076627360f43e2ffb043136360ab",
+          "pr_number": 53,
+          "authored_at": "2025-09-11T11:01:41Z",
+          "subject": "fit : dynamic seo for calandar & fit : single event page",
+          "merged_by": "@theAwmin",
+          "files": [
+            "src/components/templates/envent/SingleEvent.tsx"
+          ]
+        }
+      ],
+      "audit_report_ref": "WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
+      "resume_sync_status": "ACTIVE_PILOT_WEB_NEXTJS",
+      "redaction_verified": true
+    },
+    {
+      "incident_id": "INC-2026-WN-009",
+      "finding_id": "SEC-WN-05",
+      "pilot_repo": "web-nextjs",
+      "task_uid": "MR-WN-03-CI-QUEUE-AND-7LANG-HTML-DIR",
+      "hub_issue": "STAGED_MANIFEST:MR-WN-03-CI-QUEUE-AND-7LANG-HTML-DIR",
+      "repo_issue": "STAGED_MANIFEST:web-nextjs:SEC-WN-05A",
+      "repository": "WORLD-OF-METARANG/web-nextjs",
+      "category": "ci-sequential-ai-queue-omission",
+      "severity": "MEDIUM",
+      "location": ".github/workflows/metarang-core.yml:35-56",
+      "summary": "ai-spec-gate declares needs: [governance] omitting security-gate, violating ci-actions@v2 sequential AI queueing invariant and risking Gemini 429 collisions (Zero-Exception Executive Parity applied).",
+      "base_xp_penalty": -150.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -150.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "responsible_author": {
+        "git_author_name": "Hossein Ghadiri",
+        "git_author_email": "112239016+hosseinqadiri@users.noreply.github.com",
+        "github_login": "@hosseinqadiri",
+        "citizen_id": "HM-2000001"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": null,
+        "citizen_id": null,
+        "role": null,
+        "pr_number": null,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "Direct Push",
+        "self_merged": true,
+        "notes": "Direct governance sync commit by @hosseinqadiri; zero-exception executive parity enforced."
+      },
+      "introducing_commits": [
+        {
+          "sha": "163db23149420295470b08f4bc7ad5e10d304ced",
+          "pr_number": null,
+          "authored_at": "2026-12-08T05:49:36Z",
+          "subject": "ci(governance): install WORLD-OF-METARANG unified zero-touch caller v2.1.0",
+          "merged_by": "@hosseinqadiri",
+          "files": [
+            ".github/workflows/metarang-core.yml"
+          ]
+        },
+        {
+          "sha": "fa631af291b1552a6aa80cafd552a3741ea97c43",
+          "pr_number": null,
+          "authored_at": "2026-12-12T08:54:43Z",
+          "subject": "ci(core): sync metarang-core.yml with security-gate and issue-guard",
+          "merged_by": "@hosseinqadiri",
+          "files": [
+            ".github/workflows/metarang-core.yml"
+          ]
+        }
+      ],
+      "audit_report_ref": "WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
+      "resume_sync_status": "ACTIVE_PILOT_WEB_NEXTJS",
+      "redaction_verified": true
+    },
+    {
+      "incident_id": "INC-2026-WN-010",
+      "finding_id": "SEC-WN-05",
+      "pilot_repo": "web-nextjs",
+      "task_uid": "MR-WN-03-CI-QUEUE-AND-7LANG-HTML-DIR",
+      "hub_issue": "STAGED_MANIFEST:MR-WN-03-CI-QUEUE-AND-7LANG-HTML-DIR",
+      "repo_issue": "STAGED_MANIFEST:web-nextjs:SEC-WN-05B",
+      "repository": "WORLD-OF-METARANG/web-nextjs",
+      "category": "rtl-html-dir-and-i18n-locale-parity",
+      "severity": "MEDIUM",
+      "location": "src/app/[lang]/layout.tsx:113-149 & .env.example",
+      "summary": "dir={langData.direction} is placed on <main> instead of <html> (PR #55), and MOCK_ACTIVE_LANGUAGES in .env.example covers 5/7 locales omitting tr and ja (PR #204).",
+      "base_xp_penalty": -150.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -150.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "responsible_author": {
+        "git_author_name": "theAwmin",
+        "git_author_email": "110162936+theAwmin@users.noreply.github.com",
+        "github_login": "@theAwmin",
+        "citizen_id": "HM-2000007"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": null,
+        "citizen_id": null,
+        "role": null,
+        "pr_number": 55,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "Self-Merged",
+        "self_merged": true,
+        "notes": "PR #55 and PR #204 were self-merged by @theAwmin."
+      },
+      "introducing_commits": [
+        {
+          "sha": "cc7579d430b3d97be31fb3b46ce7652bb81b54b6",
+          "pr_number": 55,
+          "authored_at": "2025-09-16T07:07:01Z",
+          "subject": "move sidebar to layout",
+          "merged_by": "@theAwmin",
+          "files": [
+            "src/app/[lang]/layout.tsx"
+          ]
+        },
+        {
+          "sha": "b031e4955b38259a8293105302a14ed796bcfa1b",
+          "pr_number": 204,
+          "authored_at": "2026-11-14T11:29:51Z",
+          "subject": "feat(Test ): isolated test suite & bugFix (#204)",
+          "merged_by": "@theAwmin",
+          "files": [
+            ".env.example"
+          ]
+        }
+      ],
+      "audit_report_ref": "WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
+      "resume_sync_status": "ACTIVE_PILOT_WEB_NEXTJS",
+      "redaction_verified": true
+    },
+    {
+      "incident_id": "INC-2026-WN-011",
+      "finding_id": "PERF-WN-01",
+      "pilot_repo": "web-nextjs",
+      "task_uid": "MR-WN-05-CAROUSEL-UI-CONSOLIDATION",
+      "hub_issue": "STAGED_MANIFEST:MR-WN-05-CAROUSEL-UI-CONSOLIDATION",
+      "repo_issue": "STAGED_MANIFEST:web-nextjs:PERF-WN-01",
+      "repository": "WORLD-OF-METARANG/web-nextjs",
+      "category": "overlapping-ui-bundle-bloat",
+      "severity": "MEDIUM",
+      "location": "package.json:49-51",
+      "summary": "Added overlapping UI framework (@mui/material + @emotion/react + @emotion/styled) alongside Tailwind CSS in package.json, inflating client JS bundle size at 100M+ scale.",
+      "base_xp_penalty": -150.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -150.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "responsible_author": {
+        "git_author_name": "Amir Mohseni",
+        "git_author_email": "mohseni.amir.eh@gmail.com",
+        "github_login": "@warchief98",
+        "citizen_id": "PENDING_CITIZEN_ID"
+      },
+      "preview_miss_reviewer": {
+        "applicable": true,
+        "github_login": "@theAwmin",
+        "citizen_id": "HM-2000007",
+        "role": "merger",
+        "pr_number": 4,
+        "shared_liability_pct": 33,
+        "xp_penalty": -49.5,
+        "classification": "Preview Miss",
+        "self_merged": false,
+        "notes": "PR #4 authored by @warchief98 was merged into main by @theAwmin without flagging dual MUI + Tailwind UI framework bloat (33% Preview Miss = -49.5 XP)."
+      },
+      "introducing_commits": [
+        {
+          "sha": "370e6faf36edbead608dcac9c309a41f7e9c5200",
+          "pr_number": 4,
+          "authored_at": "2024-09-10T09:04:44Z",
+          "subject": "UserComponent prepared for all purpose now, can have minWidth as props",
+          "merged_by": "@theAwmin",
+          "files": [
+            "package.json"
+          ]
+        }
+      ],
+      "audit_report_ref": "WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
+      "resume_sync_status": "ACTIVE_PILOT_WEB_NEXTJS",
+      "redaction_verified": true
+    },
+    {
+      "incident_id": "INC-2026-WN-012",
+      "finding_id": "PERF-WN-01",
+      "pilot_repo": "web-nextjs",
+      "task_uid": "MR-WN-05-CAROUSEL-UI-CONSOLIDATION",
+      "hub_issue": "STAGED_MANIFEST:MR-WN-05-CAROUSEL-UI-CONSOLIDATION",
+      "repo_issue": "STAGED_MANIFEST:web-nextjs:PERF-WN-01",
+      "repository": "WORLD-OF-METARANG/web-nextjs",
+      "category": "overlapping-ui-bundle-bloat",
+      "severity": "MEDIUM",
+      "location": "package.json:64",
+      "summary": "Added redundant animation library (gsap) on top of existing motion, lottie-react, and atropos stacks in PR #95, compounding client JS bundle bloat.",
+      "base_xp_penalty": -150.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -150.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "responsible_author": {
+        "git_author_name": "theAwmin",
+        "git_author_email": "110162936+theAwmin@users.noreply.github.com",
+        "github_login": "@theAwmin",
+        "citizen_id": "HM-2000007"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": null,
+        "citizen_id": null,
+        "role": null,
+        "pr_number": 95,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "Self-Merged",
+        "self_merged": true,
+        "notes": "PR #95 was self-merged by @theAwmin."
+      },
+      "introducing_commits": [
+        {
+          "sha": "06d4f04241295fcac63d3b78bdeb991b121c202b",
+          "pr_number": 95,
+          "authored_at": "2026-07-07T08:17:06Z",
+          "subject": "add animations",
+          "merged_by": "@theAwmin",
+          "files": [
+            "package.json"
+          ]
+        }
+      ],
+      "audit_report_ref": "WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
+      "resume_sync_status": "ACTIVE_PILOT_WEB_NEXTJS",
+      "redaction_verified": true
+    },
+    {
+      "incident_id": "INC-2026-WN-013",
+      "finding_id": "DEBT-WN-01",
+      "pilot_repo": "web-nextjs",
+      "task_uid": "MR-WN-05-CAROUSEL-UI-CONSOLIDATION",
+      "hub_issue": "STAGED_MANIFEST:MR-WN-05-CAROUSEL-UI-CONSOLIDATION",
+      "repo_issue": "STAGED_MANIFEST:web-nextjs:DEBT-WN-01",
+      "repository": "WORLD-OF-METARANG/web-nextjs",
+      "category": "duplicate-route-and-config-drift",
+      "severity": "MEDIUM",
+      "location": "src/app/[lang]/api/webhook/route.ts & src/app/api/webhook/route.ts & env.example",
+      "summary": "100% duplicated 82-LOC webhook handlers across root and [lang] routes (PR #159) plus duplicate root env.example alongside .env.example (4aacaf4fa1), causing maintenance drift.",
+      "base_xp_penalty": -150.0,
+      "occurrence_in_category": 1,
+      "repeat_escalation_multiplier": 1.0,
+      "effective_xp_penalty": -150.0,
+      "self_remediation_forgiveness_pct": 75,
+      "self_remediated": false,
+      "responsible_author": {
+        "git_author_name": "theAwmin",
+        "git_author_email": "110162936+theAwmin@users.noreply.github.com",
+        "github_login": "@theAwmin",
+        "citizen_id": "HM-2000007"
+      },
+      "preview_miss_reviewer": {
+        "applicable": false,
+        "github_login": null,
+        "citizen_id": null,
+        "role": null,
+        "pr_number": 159,
+        "shared_liability_pct": 0,
+        "xp_penalty": 0.0,
+        "classification": "Self-Merged",
+        "self_merged": true,
+        "notes": "Direct push (4aacaf4fa1) and self-merged PR #159 by @theAwmin."
+      },
+      "introducing_commits": [
+        {
+          "sha": "4aacaf4fa15743cd6083c7c5791daf3168a35bca",
+          "pr_number": null,
+          "authored_at": "2026-10-17T07:25:38Z",
+          "subject": "Create env.example",
+          "merged_by": "@theAwmin",
+          "files": [
+            "env.example"
+          ]
+        },
+        {
+          "sha": "ae218c94e2d2af6186db214777938f0aa4612602",
+          "pr_number": 159,
+          "authored_at": "2026-10-30T08:02:32Z",
+          "subject": "Dev (#159)",
+          "merged_by": "@theAwmin",
+          "files": [
+            "src/app/[lang]/api/webhook/route.ts",
+            "src/app/api/webhook/route.ts"
+          ]
+        }
+      ],
+      "audit_report_ref": "WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
+      "resume_sync_status": "ACTIVE_PILOT_WEB_NEXTJS",
       "redaction_verified": true
     }
   ]

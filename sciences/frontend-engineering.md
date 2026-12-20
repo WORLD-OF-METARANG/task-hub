@@ -36,6 +36,13 @@
 
 ## برترین مجریان تأییدشده این شاخه
 
-| رتبه | شناسه شهروندی | گیت‌هاب | مجموع XP | رزومه |
+| رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | `HM-2000007` | @theAwmin | **7030.0** | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
+| 1 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+50,673.5\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
+| 2 | `Unclaimed (@warchief98)` | @warchief98 | $\color{#16a34a}{\textbf{+18,150.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/warchief98.md) |
+| 3 | `Unclaimed (@ehsanmarkazi)` | @ehsanmarkazi | $\color{#16a34a}{\textbf{+15,750.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/ehsanmarkazi.md) |
+| 4 | `Unclaimed (@warchief99)` | @warchief99 | $\color{#16a34a}{\textbf{+3,725.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/warchief99.md) |
+| 5 | `Unclaimed (@parsabr80)` | @parsabr80 | $\color{#16a34a}{\textbf{+3,650.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/parsabr80.md) |
+| 6 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+2,625.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 7 | `Unclaimed (@abbasajorlou1371)` | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+700.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/abbasajorlou1371.md) |
+| 8 | `Unclaimed (@itosoftco)` | @itosoftco | $\color{#16a34a}{\textbf{+675.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/itosoftco.md) |
