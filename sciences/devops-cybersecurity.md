@@ -19,4 +19,4 @@
 
 | رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+6,480.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+7,100.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |

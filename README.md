@@ -318,8 +318,8 @@ Cross-repository contract alignment verified during `stage2-arch` (`AUDIT-v2026.
       <strong>🥇 #1 — @hosseinqadiri</strong><br/>
       <code>HM-2000001</code><br/>
       <img src="https://img.shields.io/badge/Tier-L4_Grand_Architect-FFB300?style=flat-square" alt="🏛️ Grand Architect / معمار ارشد" /><br/>
-      <sub><strong>220,516.0 Net XP</strong> · اعتبار: <strong>98.3/100</strong></sub><br/>
-      <sub>✅ 122 زنده · 📜 9 تاریخی (40 مخزن)</sub><br/>
+      <sub><strong>224,856.0 Net XP</strong> · اعتبار: <strong>98.3/100</strong></sub><br/>
+      <sub>✅ 129 زنده · 📜 9 تاریخی (40 مخزن)</sub><br/>
       <sub>🔬 Task Governance, XP Ledger & International Resumes</sub><br/>
       <a href="./contributors/profiles/HM-2000001.md">📄 رزومه بین‌الملل | Portfolio</a> · <a href="./contributors/evaluations/HM-2000001/">🤖 کارنامه‌های AI</a>
     </td>
@@ -390,7 +390,7 @@ Cross-repository contract alignment verified during `stage2-arch` (`AUDIT-v2026.
 
 | رتبه / Rank | توسعه‌دهنده / Developer | وضعیت شناسه / Claim Status | سطح تخصصی / Tier Badge | تراز خالص / Net XP | زنده / Live | تاریخی / Historical | پاسخگویی / Penalties | رزومه بین‌الملل / Verified Portfolio |
 | :---: | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :--- |
-| **🥇 #1** | <img src="https://github.com/hosseinqadiri.png?size=40" width="24" height="24" align="absmiddle" /> [**@hosseinqadiri**](https://github.com/hosseinqadiri) | `Claimed HM-2000001` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+220,516.0\ XP}}$ | $\color{#16a34a}{\textbf{+218,155.0\ XP}}$ | $\color{#16a34a}{\textbf{+2,775.0\ XP}}$ | $\color{#dc2626}{\textbf{-414.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/HM-2000001.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000001/) |
+| **🥇 #1** | <img src="https://github.com/hosseinqadiri.png?size=40" width="24" height="24" align="absmiddle" /> [**@hosseinqadiri**](https://github.com/hosseinqadiri) | `Claimed HM-2000001` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+224,856.0\ XP}}$ | $\color{#16a34a}{\textbf{+222,495.0\ XP}}$ | $\color{#16a34a}{\textbf{+2,775.0\ XP}}$ | $\color{#dc2626}{\textbf{-414.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/HM-2000001.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000001/) |
 | **🥈 #2** | <img src="https://github.com/theAwmin.png?size=40" width="24" height="24" align="absmiddle" /> [**@theAwmin**](https://github.com/theAwmin) | `Claimed HM-2000007` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+50,673.5\ XP}}$ | $\color{#16a34a}{\textbf{+7,030.0\ XP}}$ | $\color{#16a34a}{\textbf{+46,275.0\ XP}}$ | $\color{#dc2626}{\textbf{-2,631.5\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/HM-2000007.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000007/) |
 | **🥉 #3** | <img src="https://github.com/warchief98.png?size=40" width="24" height="24" align="absmiddle" /> [**@warchief98**](https://github.com/warchief98) | `Unclaimed (@warchief98)` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+18,150.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+19,300.0\ XP}}$ | $\color{#dc2626}{\textbf{-1,150.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/warchief98.md) |
 | **🎖️ #4** | <img src="https://github.com/ehsanmarkazi.png?size=40" width="24" height="24" align="absmiddle" /> [**@ehsanmarkazi**](https://github.com/ehsanmarkazi) | `Unclaimed (@ehsanmarkazi)` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+15,750.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+15,750.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/ehsanmarkazi.md) |
@@ -425,8 +425,8 @@ Cross-repository contract alignment verified during `stage2-arch` (`AUDIT-v2026.
       <strong>🥇 #1 — @hosseinqadiri</strong><br/>
       <code>HM-2000001</code><br/>
       <img src="https://img.shields.io/badge/Tier-L4_Grand_Architect-FFB300?style=flat-square" alt="🏛️ Grand Architect / معمار ارشد" /><br/>
-      <sub><strong>220,516.0 Net XP</strong> · اعتبار: <strong>98.3/100</strong></sub><br/>
-      <sub>✅ 122 زنده · 📜 9 تاریخی (40 مخزن)</sub><br/>
+      <sub><strong>224,856.0 Net XP</strong> · اعتبار: <strong>98.3/100</strong></sub><br/>
+      <sub>✅ 129 زنده · 📜 9 تاریخی (40 مخزن)</sub><br/>
       <sub>🔬 Task Governance, XP Ledger & International Resumes</sub><br/>
       <a href="./contributors/profiles/HM-2000001.md">📄 رزومه بین‌الملل | Portfolio</a> · <a href="./contributors/evaluations/HM-2000001/">🤖 کارنامه‌های AI</a>
     </td>
@@ -497,7 +497,7 @@ Cross-repository contract alignment verified during `stage2-arch` (`AUDIT-v2026.
 
 | رتبه / Rank | توسعه‌دهنده / Developer | وضعیت شناسه / Claim Status | سطح تخصصی / Tier Badge | تراز خالص / Net XP | زنده / Live | تاریخی / Historical | پاسخگویی / Penalties | رزومه بین‌الملل / Verified Portfolio |
 | :---: | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :--- |
-| **🥇 #1** | <img src="https://github.com/hosseinqadiri.png?size=40" width="24" height="24" align="absmiddle" /> [**@hosseinqadiri**](https://github.com/hosseinqadiri) | `Claimed HM-2000001` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+220,516.0\ XP}}$ | $\color{#16a34a}{\textbf{+218,155.0\ XP}}$ | $\color{#16a34a}{\textbf{+2,775.0\ XP}}$ | $\color{#dc2626}{\textbf{-414.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/HM-2000001.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000001/) |
+| **🥇 #1** | <img src="https://github.com/hosseinqadiri.png?size=40" width="24" height="24" align="absmiddle" /> [**@hosseinqadiri**](https://github.com/hosseinqadiri) | `Claimed HM-2000001` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+224,856.0\ XP}}$ | $\color{#16a34a}{\textbf{+222,495.0\ XP}}$ | $\color{#16a34a}{\textbf{+2,775.0\ XP}}$ | $\color{#dc2626}{\textbf{-414.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/HM-2000001.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000001/) |
 | **🥈 #2** | <img src="https://github.com/theAwmin.png?size=40" width="24" height="24" align="absmiddle" /> [**@theAwmin**](https://github.com/theAwmin) | `Claimed HM-2000007` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+50,673.5\ XP}}$ | $\color{#16a34a}{\textbf{+7,030.0\ XP}}$ | $\color{#16a34a}{\textbf{+46,275.0\ XP}}$ | $\color{#dc2626}{\textbf{-2,631.5\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/HM-2000007.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000007/) |
 | **🥉 #3** | <img src="https://github.com/warchief98.png?size=40" width="24" height="24" align="absmiddle" /> [**@warchief98**](https://github.com/warchief98) | `Unclaimed (@warchief98)` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+18,150.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+19,300.0\ XP}}$ | $\color{#dc2626}{\textbf{-1,150.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/warchief98.md) |
 | **🎖️ #4** | <img src="https://github.com/ehsanmarkazi.png?size=40" width="24" height="24" align="absmiddle" /> [**@ehsanmarkazi**](https://github.com/ehsanmarkazi) | `Unclaimed (@ehsanmarkazi)` | 🏛️ Grand Architect / معمار ارشد | $\color{#16a34a}{\textbf{+15,750.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+15,750.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/ehsanmarkazi.md) |
