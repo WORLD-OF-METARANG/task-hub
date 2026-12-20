@@ -3,6 +3,8 @@
  * Constant-Time HMAC-SHA256 Signing & RPC-to-HTTP Fallback Dispatcher (`MR-XP-BALE-NOTIFY-01`).
  */
 
+export const METARANG_USER_AGENT = "MetaRang-Governance-Engine/2.3 (+https://github.com/WORLD-OF-METARANG/task-hub)";
+
 export const SCIENCE_BRANCH_LABELS = {
   "ui-ux-design-systems": {
     fa: "معماری رابط کاربری، تجربه کاربری و دیزاین سیستم",
@@ -15,6 +17,30 @@ export const SCIENCE_BRANCH_LABELS = {
   "frontend-web3-engineering": {
     fa: "مهندسی فرانت‌اند و Web3 مرورگر",
     en: "Frontend & Browser Web3",
+  },
+  "shared-client-runtime-sdk": {
+    fa: "کیت توسعه کلاینت، Web3 و لایه قرارداد مشترک (Shared SDK)",
+    en: "Shared Client Runtime SDK & Web3 Contracts",
+  },
+  "contract-bridge-specs": {
+    fa: "قراردادهای میان‌مخزنی، Protobuf و OpenAPI",
+    en: "Cross-Repo Contracts, Protobuf & OpenAPI Specs",
+  },
+  "algorithmic-specifications": {
+    fa: "الگوریتم‌های هسته، محاسبات توزیع‌شده و اقتصاد متارنگ",
+    en: "Core Algorithms & Mathematical Specifications",
+  },
+  "executive-architecture-rfcs": {
+    fa: "اسناد معماری کلان، منشور اجرایی و RFCهای سازمانی",
+    en: "Executive Architecture Charters & RFC Specifications",
+  },
+  "automated-media-intelligence": {
+    fa: "رسانه خودکار، دیسکاشن‌های دوزبانه و هوشمندی GEO/SEO",
+    en: "Automated Media Intelligence & GEO/SEO Publishing",
+  },
+  "governance-org-profile": {
+    fa: "پروفایل حاکمیتی سازمان و استانداردهای جهانی گیت‌هاب",
+    en: "Organization Governance Profile & Global Standards",
   },
   "backend-distributed": {
     fa: "سیستم‌های توزیع‌شده، میکروسرویس و مهندسی بک‌اند",
@@ -165,9 +191,10 @@ export function resolveRepoScienceBranch(repoSlug, repoRegistry = null, fallback
   const clean = String(repoSlug || "").replace(/^WORLD-OF-METARANG\//i, "").trim().toLowerCase();
   const repos = Array.isArray(repoRegistry?.repositories) ? repoRegistry.repositories : [];
   const entry = repos.find(
-    (r) => String(r.name || r.repo_slug || "").trim().toLowerCase() === clean
+    (r) => String(r.name || r.repo_slug || r.repo || "").trim().toLowerCase() === clean
   );
   if (entry && entry.science_branch) return String(entry.science_branch).trim();
+  if (fallbackBranch === null || fallbackBranch === undefined) return null;
   return String(fallbackBranch || "frontend-engineering").trim();
 }
 
@@ -401,6 +428,7 @@ export async function dispatchXpAwardNotification(env, payload, options = {}) {
       method: "POST",
       headers: {
         "Content-Type": "application/json; charset=utf-8",
+        "User-Agent": METARANG_USER_AGENT,
         "X-MetaRang-Signature-256": `sha256=${sigHex}`,
         "X-MetaRang-Timestamp": tsStr,
         "X-MetaRang-Delivery-Id": String(payload.delivery_id || ""),

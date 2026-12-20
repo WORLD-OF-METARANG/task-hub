@@ -58,6 +58,13 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Enforce Canonical Issue Taxonomy Labels (MR-GOV-OPS-HARDEN-01)
+        if: github.event.action == 'opened' || github.event.action == 'edited'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: python scripts/enforce_issue_taxonomy_labels.py --issue "$ISSUE_NUMBER" --apply
+
       - name: Execute Pre-Flight AI Audit / status:approved Provisioner / task:reprovision Relocator
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token || github.token }}

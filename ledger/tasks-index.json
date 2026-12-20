@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-20T09:41:05.646Z",
+  "updated_at": "2026-12-20T09:49:47Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -1083,7 +1083,11 @@
       ],
       "issue_number": 74,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/74",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[EP-ORG-AUDIT-00] اپیک بازرسی خودکار و مستمر ۳۹ مخزن، تحلیل ارتباطات عملیاتی میان‌مخزنی و صدور خودکار ایشوهای خطا و پیشنهاد توسعه در task-hub | رزومه بین الملل متن باز",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_status": "IN_HUB"
     },
     {
       "task_uid": "MR-AUDIT-01-ENGINE",
@@ -1100,7 +1104,11 @@
       ],
       "issue_number": 75,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/75",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-AUDIT-01-ENGINE] موتور بازرسی خودکار ۳۱۲ شاخص در ۳۹ مخزن، ممیزی قراردادهای میان‌مخزنی، مهر نسخه بازرسی و صدور خودکار ایشوهای رفع خطا و توسعه | رزومه بین الملل متن باز",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-AUDIT-REM-01",
@@ -1117,7 +1125,11 @@
       ],
       "issue_number": 77,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/77",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-AUDIT-REM-01] رفع خطاها و ارتقای استاندارد شاخه «3D Marketplace & Assets» (3 مخزن — AUDIT-v2026.12.18-R1) | رزومه بین الملل متن باز",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_status": "IN_HUB"
     },
     {
       "task_uid": "MR-AUDIT-REM-02",
@@ -1134,7 +1146,11 @@
       ],
       "issue_number": 78,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/78",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-AUDIT-REM-02] رفع خطاها و ارتقای استاندارد شاخه «Core Backend, SSO & API Security» (5 مخزن — AUDIT-v2026.12.18-R1) | رزومه بین الملل متن باز",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_status": "IN_HUB"
     },
     {
       "task_uid": "MR-AUDIT-REM-03",
@@ -1151,7 +1167,11 @@
       ],
       "issue_number": 79,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/79",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-AUDIT-REM-03] رفع خطاها و ارتقای استاندارد شاخه «DevSecOps & Git Governance» (3 مخزن — AUDIT-v2026.12.18-R1) | رزومه بین الملل متن باز",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_status": "IN_HUB"
     },
     {
       "task_uid": "MR-AUDIT-REM-04",
@@ -1168,7 +1188,11 @@
       ],
       "issue_number": 80,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/80",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-AUDIT-REM-04] رفع خطاها و ارتقای استاندارد شاخه «Knowledge Base, AI & Media» (5 مخزن — AUDIT-v2026.12.18-R1) | رزومه بین الملل متن باز",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_status": "IN_HUB"
     },
     {
       "task_uid": "MR-AUDIT-REM-05",
@@ -1185,7 +1209,11 @@
       ],
       "issue_number": 81,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/81",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-AUDIT-REM-05] رفع خطاها و ارتقای استاندارد شاخه «Task, Algorithms & Code Graph» (7 مخزن — AUDIT-v2026.12.18-R1) | رزومه بین الملل متن باز",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_status": "IN_HUB"
     },
     {
       "task_uid": "MR-AUDIT-REM-06",
@@ -1202,7 +1230,11 @@
       ],
       "issue_number": 82,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/82",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-AUDIT-REM-06] رفع خطاها و ارتقای استاندارد شاخه «UI/UX, Frontend & i18n» (4 مخزن — AUDIT-v2026.12.18-R1) | رزومه بین الملل متن باز",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_status": "IN_HUB"
     },
     {
       "task_uid": "MR-AUDIT-REM-07",
@@ -1219,7 +1251,11 @@
       ],
       "issue_number": 83,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/83",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-AUDIT-REM-07] رفع خطاها و ارتقای استاندارد شاخه «Unity 3D World & National GIS Map» (5 مخزن — AUDIT-v2026.12.18-R1) | رزومه بین الملل متن باز",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_status": "IN_HUB"
     },
     {
       "task_uid": "MR-AUDIT-REM-08",
@@ -1229,14 +1265,18 @@
       "tier": "L4-architect",
       "base_score": 1700,
       "template_version": "v2.3.0",
-      "stage": "in-progress",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [
         "MR-AUDIT-01-ENGINE"
       ],
       "issue_number": 84,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/84",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-AUDIT-REM-08] رفع خطاها و ارتقای استاندارد شاخه «Web3, Blockchain & DeFi» (7 مخزن — AUDIT-v2026.12.18-R1) | رزومه بین الملل متن باز",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-INFRA-16-CRON-VERIFY",
@@ -1253,7 +1293,11 @@
       ],
       "issue_number": 85,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/85",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-INFRA-16-CRON-VERIFY] هم‌ترازسازی کامل ۲۶ دیسکاشن زنده با سطرهای ۲ تا ۲۷ شیت مرکزی و تضمین اجرای تیک ۱۰ دقیقه‌ای انتشار در گروه رسانه | رزومه بین الملل متن باز",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-AUDIT-03-BALE-RECEIPTS",
@@ -1270,7 +1314,11 @@
       ],
       "issue_number": 87,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/87",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-AUDIT-03-BALE-RECEIPTS] ثبت رسید قطعی تحویل پیام به سرور بله در KV، اندپوینت امن بازرسی /audit/bale-receipts و مسیردهی گروه بازرسی زیرساخت (6129972728) | رزومه بین الملل متن باز",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-AUDIT-02-REPO-BOOTSTRAP",
@@ -1287,7 +1335,11 @@
       ],
       "issue_number": 88,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/88",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-AUDIT-02-REPO-BOOTSTRAP] استقرار مخزن دوصفحه‌ای WORLD-OF-METARANG/audit-engine (۴۰۰ شاخص ساختاری + ۸ کاوشگر فرآیندی)، موتور خودترمیمی ضددومینو و اتصال گروه بله بازرسی زیرساخت | رزومه بین الملل متن باز",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-AUDIT-04-TITLE-SYNC",
@@ -1304,7 +1356,11 @@
       ],
       "issue_number": 90,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/90",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-AUDIT-04-TITLE-SYNC] همگام‌سازی خودترمیمی عناوین دوزبانه فارسی و انگلیسی دیسکاشن‌های #67 تا #102 در فایل صف گوگل شیت مرکزی | رزومه بین الملل متن باز",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-AUDIT-05-RESUME-CI-FIX",
@@ -1321,7 +1377,11 @@
       ],
       "issue_number": 92,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/92",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-AUDIT-05-RESUME-CI-FIX] یکسان‌سازی کلیدهای REPO-040 در repo-registry و افزودن قفل Concurrency و Rebase به ورک‌فلو بازسازی رزومه‌ها | رزومه بین الملل متن باز",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-INFRA-17-MEDIA-AUTO-ENQUEUE",
@@ -1338,7 +1398,11 @@
       ],
       "issue_number": 94,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/94",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-INFRA-17-MEDIA-AUTO-ENQUEUE] ثبت ۱۷ بسته خبری زیرساخت بازرسی و تسک‌های جدید در صف شیت رسانه (سطرهای ۹۵ تا ۱۱۱) و فعال‌سازی تزریق خودکار رویدادهای آتی به صف ۱۰ دقیقه‌ای | رزومه بین الملل متن باز",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-INFRA-18-BALE-DEDUP",
@@ -1355,7 +1419,11 @@
       ],
       "issue_number": 96,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/96",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-INFRA-18-BALE-DEDUP] حذف ارسال تکراری پیام‌های انتشار نسخه و ورک‌فلو در روتر بله با قفل معنایی هم‌زمان (In-Memory Isolate + KV Content Hash) | رزومه بین الملل متن باز",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "EP-README-SYNC-00",
@@ -1372,7 +1440,11 @@
       ],
       "issue_number": 97,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/97",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[EP-README-SYNC-00] اپیک اتوماسیون چرخه‌ای ۷+N زبانه README.md مخازن از audit-engine، میکرودیتای Schema.org و درج خودکار نسخه بازرسی | رزومه بین الملل متن باز",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_status": "IN_HUB"
     },
     {
       "task_uid": "MR-README-01-WAVE1",
@@ -1382,14 +1454,18 @@
       "tier": "L4-architect",
       "base_score": 1550,
       "template_version": "v2.3.0",
-      "stage": "in-progress",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [
         "MR-AUDIT-02-REPO-BOOTSTRAP"
       ],
       "issue_number": 98,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/98",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-README-01-WAVE1] اجرای موج 1 اتوماسیون ۷ زبانه README.md، میکرودیتای Schema.org و بج بازرسی (12 مخزن) | رزومه بین الملل متن باز",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-README-00-INTEL-MESH",
@@ -1399,14 +1475,18 @@
       "tier": "L4-architect",
       "base_score": 1550,
       "template_version": "v2.3.0",
-      "stage": "in-progress",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [
         "MR-AUDIT-02-REPO-BOOTSTRAP"
       ],
       "issue_number": 100,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/100",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-README-00-INTEL-MESH] استقرار شبکه یکپارچه کالبدشکافی ۴۰ مخزن، سرور محلی/لبه MCP برای Gemini CLI و بایگانی چندبعدی تحلیل‌ها در مخازن حاکمیتی | رزومه بین الملل متن باز",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-README-02-WAVE2",
@@ -1423,7 +1503,11 @@
       ],
       "issue_number": 101,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/101",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-README-02-WAVE2] اجرای موج 2 اتوماسیون ۷ زبانه README.md، میکرودیتای Schema.org و بج بازرسی (Stage 2 & Stage 4+) | رزومه بین الملل متن باز",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_status": "IN_HUB"
     },
     {
       "task_uid": "MR-XP-BALE-NOTIFY-01",
@@ -1438,7 +1522,11 @@
       "depends_on": [],
       "issue_number": 102,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/102",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-XP-BALE-NOTIFY-01] پیاده‌سازی اعلان غنی و امضاشده واریز امتیاز XP و رزومه در گروه بله هر مخزن (11 فیلد، RPC + HMAC-SHA256) | رزومه بین الملل متن باز",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-GOV-OPS-HARDEN-01",
@@ -1448,12 +1536,16 @@
       "tier": "L4-architect",
       "base_score": 1800,
       "template_version": "v2.3.0",
-      "stage": "in-progress",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [],
       "issue_number": 104,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/104",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-GOV-OPS-HARDEN-01] بهینه‌سازی بحرانی مصرف KV روتر بله، رفع خطای 1010، اصلاح نگاشت شاخه علمی ۴۰ مخزن، برچسب‌گذاری خودکار تاکسونومی و همگام‌سازی شیت مرکزی | رزومه بین الملل متن باز",
+      "assignee_github": "hosseinqadiri",
+      "citizen_id": "HM-2000001",
+      "hub_status": "COMPLETED"
     }
   ]
 }
