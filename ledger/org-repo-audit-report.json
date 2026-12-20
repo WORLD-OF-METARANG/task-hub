@@ -1,10 +1,10 @@
 {
   "schema_version": "2.4.0",
   "audit_version": "AUDIT-v2026.12.19-R3",
-  "generated_at": "2026-12-20T21:50:46Z",
+  "generated_at": "2026-12-20T21:53:04Z",
   "total_repositories": 40,
   "total_combined_signals": 408,
-  "forensic_dossiers_staged": "40/40",
+  "forensic_dossiers_staged": "21/40",
   "readme_7lang_merged": 40,
   "readme_7lang_open_prs": 0,
   "governance_metrics": {
@@ -275,7 +275,7 @@
       "ci_profile": "golang",
       "stability_score_pct": 93,
       "forensic_stage": "backend",
-      "dossier_status": "STAGED_IN_5_VAULTS",
+      "dossier_status": "REGISTERED_DYNAMIC",
       "readme_pr_status": "MERGED",
       "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
@@ -335,7 +335,7 @@
       "ci_profile": "i18n-json",
       "stability_score_pct": 93,
       "forensic_stage": "backend",
-      "dossier_status": "STAGED_IN_5_VAULTS",
+      "dossier_status": "REGISTERED_DYNAMIC",
       "readme_pr_status": "MERGED",
       "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
@@ -395,7 +395,7 @@
       "ci_profile": "assets-3d-glb",
       "stability_score_pct": 93,
       "forensic_stage": "3d-unity",
-      "dossier_status": "STAGED_IN_5_VAULTS",
+      "dossier_status": "REGISTERED_DYNAMIC",
       "readme_pr_status": "MERGED",
       "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
@@ -410,7 +410,7 @@
       "ci_profile": "gis-geojson",
       "stability_score_pct": 93,
       "forensic_stage": "gis",
-      "dossier_status": "STAGED_IN_5_VAULTS",
+      "dossier_status": "REGISTERED_DYNAMIC",
       "readme_pr_status": "MERGED",
       "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
@@ -485,7 +485,7 @@
       "ci_profile": "solidity-js",
       "stability_score_pct": 93,
       "forensic_stage": "blockchain",
-      "dossier_status": "STAGED_IN_5_VAULTS",
+      "dossier_status": "REGISTERED_DYNAMIC",
       "readme_pr_status": "MERGED",
       "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
@@ -500,7 +500,7 @@
       "ci_profile": "abi-json",
       "stability_score_pct": 93,
       "forensic_stage": "blockchain",
-      "dossier_status": "STAGED_IN_5_VAULTS",
+      "dossier_status": "REGISTERED_DYNAMIC",
       "readme_pr_status": "MERGED",
       "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
@@ -530,7 +530,7 @@
       "ci_profile": "node-ts",
       "stability_score_pct": 93,
       "forensic_stage": "ai",
-      "dossier_status": "STAGED_IN_5_VAULTS",
+      "dossier_status": "REGISTERED_DYNAMIC",
       "readme_pr_status": "MERGED",
       "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
@@ -575,7 +575,7 @@
       "ci_profile": "golang",
       "stability_score_pct": 93,
       "forensic_stage": "security",
-      "dossier_status": "STAGED_IN_5_VAULTS",
+      "dossier_status": "REGISTERED_DYNAMIC",
       "readme_pr_status": "MERGED",
       "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
@@ -590,7 +590,7 @@
       "ci_profile": "org-profile",
       "stability_score_pct": 93,
       "forensic_stage": "core",
-      "dossier_status": "STAGED_IN_5_VAULTS",
+      "dossier_status": "REGISTERED_DYNAMIC",
       "readme_pr_status": "MERGED",
       "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
@@ -605,7 +605,7 @@
       "ci_profile": "github-actions",
       "stability_score_pct": 93,
       "forensic_stage": "core",
-      "dossier_status": "STAGED_IN_5_VAULTS",
+      "dossier_status": "REGISTERED_DYNAMIC",
       "readme_pr_status": "MERGED",
       "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
@@ -635,7 +635,7 @@
       "ci_profile": "python-topology",
       "stability_score_pct": 93,
       "forensic_stage": "core",
-      "dossier_status": "STAGED_IN_5_VAULTS",
+      "dossier_status": "REGISTERED_DYNAMIC",
       "readme_pr_status": "MERGED",
       "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
@@ -650,7 +650,7 @@
       "ci_profile": "spec-markdown",
       "stability_score_pct": 93,
       "forensic_stage": "core",
-      "dossier_status": "STAGED_IN_5_VAULTS",
+      "dossier_status": "REGISTERED_DYNAMIC",
       "readme_pr_status": "MERGED",
       "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
@@ -665,7 +665,7 @@
       "ci_profile": "cloudflare-worker",
       "stability_score_pct": 93,
       "forensic_stage": "edge",
-      "dossier_status": "STAGED_IN_5_VAULTS",
+      "dossier_status": "REGISTERED_DYNAMIC",
       "readme_pr_status": "MERGED",
       "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
@@ -680,7 +680,7 @@
       "ci_profile": "media-automation",
       "stability_score_pct": 93,
       "forensic_stage": "repos",
-      "dossier_status": "STAGED_IN_5_VAULTS",
+      "dossier_status": "REGISTERED_DYNAMIC",
       "readme_pr_status": "MERGED",
       "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
@@ -695,7 +695,7 @@
       "ci_profile": "go-cloudflare-d1",
       "stability_score_pct": 93,
       "forensic_stage": "edge",
-      "dossier_status": "STAGED_IN_5_VAULTS",
+      "dossier_status": "REGISTERED_DYNAMIC",
       "readme_pr_status": "MERGED",
       "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
@@ -710,7 +710,7 @@
       "ci_profile": "proto-openapi-abi",
       "stability_score_pct": 93,
       "forensic_stage": "core",
-      "dossier_status": "STAGED_IN_5_VAULTS",
+      "dossier_status": "REGISTERED_DYNAMIC",
       "readme_pr_status": "MERGED",
       "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
@@ -725,7 +725,7 @@
       "ci_profile": "ts-go-web3-viem",
       "stability_score_pct": 93,
       "forensic_stage": "core",
-      "dossier_status": "STAGED_IN_5_VAULTS",
+      "dossier_status": "REGISTERED_DYNAMIC",
       "readme_pr_status": "MERGED",
       "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
@@ -740,7 +740,7 @@
       "ci_profile": "governance-specs",
       "stability_score_pct": 93,
       "forensic_stage": "core",
-      "dossier_status": "STAGED_IN_5_VAULTS",
+      "dossier_status": "REGISTERED_DYNAMIC",
       "readme_pr_status": "MERGED",
       "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
@@ -755,7 +755,7 @@
       "ci_profile": "python",
       "stability_score_pct": 93,
       "forensic_stage": "core",
-      "dossier_status": "STAGED_IN_5_VAULTS",
+      "dossier_status": "REGISTERED_DYNAMIC",
       "readme_pr_status": "MERGED",
       "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
