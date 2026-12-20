@@ -319,7 +319,25 @@ export async function runMediaCronTick(env, helpers) {
     "آمار سلامت و انتشار رسانه‌های رسمی هر ۳۰ دقیقه پایش شده و در `archives/YYYY/MM/Wxx/DD/` بایگانی می‌گردد.",
   ].join("\n");
 
-  // 4. Upsert (Edit in-place) Live Discussion Threads for SEO Freshness
+  // 4. Digest-First Guard: skip live Discussion edits & commits when snapshot is unchanged
+  const stableMediaStatuses = mediaStatuses.map(({ checked_at, ...rest }) => rest);
+  const snapshotPayload = JSON.stringify({ ranked, mediaStatuses: stableMediaStatuses });
+  const hasBothLiveThreads = Boolean(
+    state.live_threads?.specialist_rankings_id && state.live_threads?.active_media_status_id
+  );
+  if (snapshotPayload === state.last_archive_hash && hasBothLiveThreads) {
+    return {
+      ok: true,
+      status: "MEDIA_SNAPSHOT_UNCHANGED_IDLE",
+      archive_dir: archiveDir,
+      specialists: ranked.length,
+      channels: mediaStatuses.length,
+      kv_writes: 0,
+      kv_lists: 0,
+    };
+  }
+
+  // 5. Upsert (Edit in-place) Live Discussion Threads ONLY when state/snapshot changed
   let stateChanged = false;
   if (state.live_threads.specialist_rankings_id) {
     await updateDiscussion(env, helpers, state.live_threads.specialist_rankings_id, rankTitle, rankBody);
@@ -341,9 +359,7 @@ export async function runMediaCronTick(env, helpers) {
     }
   }
 
-  // 5. Tree-Structured Archival (only commit if snapshot changed)
-  const stableMediaStatuses = mediaStatuses.map(({ checked_at, ...rest }) => rest);
-  const snapshotPayload = JSON.stringify({ ranked, mediaStatuses: stableMediaStatuses });
+  // 6. Tree-Structured Archival (only commit if snapshot changed)
   if (snapshotPayload !== state.last_archive_hash) {
     const putSafe = async (path, obj, msg) => {
       let sha;

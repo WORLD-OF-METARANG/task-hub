@@ -221,18 +221,58 @@ export function renderBacklinkMarkdownCard(discussionUrl, discussionNumber, uid,
   ].join("\n");
 }
 
+function getQueueIdleCache() {
+  if (!globalThis.__METARANG_QUEUE_CRON_CACHE) {
+    globalThis.__METARANG_QUEUE_CRON_CACHE = { etag: "", sha: "", empty: false, checkedAt: 0 };
+  }
+  return globalThis.__METARANG_QUEUE_CRON_CACHE;
+}
+
 export async function processNextQueuedDiscussionTick(env, helpers) {
+  const idleCache = getQueueIdleCache();
   let qFile;
   try {
-    qFile = await helpers.getRepoFile(env, env.HUB_REPO || "task-hub", "ledger/discussions-publication-queue.json", env.HUB_BRANCH || "main");
+    if (typeof helpers.getRepoFileIfChanged === "function") {
+      const probe = await helpers.getRepoFileIfChanged(
+        env,
+        env.HUB_REPO || "task-hub",
+        "ledger/discussions-publication-queue.json",
+        env.HUB_BRANCH || "main",
+        idleCache.empty ? idleCache.etag : ""
+      );
+      if (probe.notModified && idleCache.empty) {
+        idleCache.checkedAt = Date.now();
+        return { ok: true, status: "QUEUE_EMPTY_CACHED_IDLE", cached: true, kv_writes: 0, kv_lists: 0 };
+      }
+      qFile = probe;
+      if (probe.etag) idleCache.etag = probe.etag;
+    } else {
+      qFile = await helpers.getRepoFile(
+        env,
+        env.HUB_REPO || "task-hub",
+        "ledger/discussions-publication-queue.json",
+        env.HUB_BRANCH || "main"
+      );
+    }
   } catch {
     return { ok: false, reason: "QUEUE_FILE_NOT_FOUND" };
   }
+
+  if (idleCache.empty && qFile?.sha && qFile.sha === idleCache.sha) {
+    idleCache.checkedAt = Date.now();
+    return { ok: true, status: "QUEUE_EMPTY_CACHED_IDLE", cached: true, kv_writes: 0, kv_lists: 0 };
+  }
+
   const qDoc = JSON.parse(qFile.text);
   const nextItem = (qDoc.items || []).find((x) => x.status === "QUEUED");
   if (!nextItem) {
-    return { ok: true, status: "QUEUE_EMPTY_ALL_PUBLISHED" };
+    idleCache.sha = qFile?.sha || "";
+    idleCache.empty = true;
+    idleCache.checkedAt = Date.now();
+    return { ok: true, status: "QUEUE_EMPTY_ALL_PUBLISHED", kv_writes: 0, kv_lists: 0 };
   }
+  idleCache.empty = false;
+  idleCache.sha = qFile?.sha || "";
 
   await enrichWithGeminiEvidenceEngine(nextItem, env, helpers);
   const rendered = renderBilingualDiscussionPayload({ ...nextItem, enforceDepthGate: true });
