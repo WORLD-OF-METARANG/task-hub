@@ -192,6 +192,13 @@ export async function handleMediaWebhookEvent(event, payload, env, helpers) {
   return { activityType, pointsToAdd };
 }
 
+export function invalidateMediaDigestCache() {
+  if (globalThis.__METARANG_TASK_HUB_STATE?.mediaDigestCache) {
+    globalThis.__METARANG_TASK_HUB_STATE.mediaDigestCache = { lastDigest: "", checkedAt: 0 };
+  }
+  globalThis.__METARANG_MEDIA_DIGEST_CACHE = { lastDigest: "", checkedAt: 0 };
+}
+
 export async function runMediaCronTick(env, helpers) {
   const now = new Date();
   const yyyy = String(now.getUTCFullYear());

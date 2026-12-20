@@ -2,10 +2,17 @@ import {
   processNextQueuedDiscussionTick,
   enqueueStagedMediaDiscussionItem,
   syncCompletedTaskToDiscussionsQueue,
+  invalidateQueueIdleCache,
+  formatHubIssueRef,
 } from "./staged-publication-queue.js";
 import { handleProjectWebhookEvent } from "./projects-sync.js";
 import { normalizeRepoSlug, resolveFanoutTargets, computeProgressRatio, buildMirroredSubIssueBody } from "./fanout-utils.js";
-import { handleExternalMediaPublish, handleMediaWebhookEvent, runMediaCronTick } from "./media-discussions.js";
+import {
+  handleExternalMediaPublish,
+  handleMediaWebhookEvent,
+  runMediaCronTick,
+  invalidateMediaDigestCache,
+} from "./media-discussions.js";
 import {
   constantTimeEqualSync,
   verifyHmacSha256,
@@ -17,6 +24,7 @@ import {
   applyAutoClaimToLedgers,
 } from "./xp-notify.js";
 import { ensureAndApplyIssueTaxonomyLabels } from "./taxonomy-labels.js";
+import { runPullRequestArbitration } from "./arbitration-council.js";
 /**
  * WORLD-OF-METARANG Governance & Task Hub Worker (v2.1.0)
  *
@@ -306,7 +314,7 @@ function isRoutineIgnoredWebhook(event, payload) {
   if (evt === "pull_request") {
     const act = String(payload?.action || "").toLowerCase();
     if (act === "closed" && payload?.pull_request?.merged) return false;
-    return !["opened", "reopened", "closed", "ready_for_review", "assigned", "labeled"].includes(act);
+    return !["opened", "synchronize", "reopened", "closed", "ready_for_review", "assigned", "labeled"].includes(act);
   }
   return false;
 }
@@ -910,7 +918,7 @@ async function handleHubIssueSync(env, issue, action, sender) {
       sharedRepos: existingMeta?.shared_repos || "",
       repoEntry,
       issueBody: body,
-      titleEn: `[OPEN TASK] ${taskUid}: ${cleanFa} — ${targetRepo} (${tier})`,
+      titleEn: `${cleanFa} — ${targetRepo} (${tier})`,
       titleFa: `[${taskUid}] ${cleanFa}`,
       baseScore,
       sourceUrl: issue.html_url,
@@ -1699,6 +1707,16 @@ async function handleGithubWebhook(request, env, ctx) {
     return jsonResp({ status: "workflow_run_processed", repo: repoSlug, prs_checked: wfPrs.length, kv_writes: 0, kv_lists: 0 });
   }
 
+  // C0. Control-Plane 5-Vault Governance Arbitration Council & Auto-Metadata (opened, synchronize, reopened)
+  if (
+    event === "pull_request" &&
+    ["opened", "synchronize", "reopened"].includes(String(payload.action || "").toLowerCase()) &&
+    payload.pull_request
+  ) {
+    const arbRes = await runPullRequestArbitration(env, payload, { ...MEDIA_HELPERS, notifyBale });
+    return jsonResp({ status: "arbitration_evaluated", ...arbRes });
+  }
+
   if (event === "pull_request" && payload.action === "closed" && payload.pull_request?.merged) {
     const pr = payload.pull_request;
     const repoName = payload.repository.name;
@@ -1942,6 +1960,7 @@ async function handleGithubWebhook(request, env, ctx) {
       await syncCompletedTaskToDiscussionsQueue(env, MEDIA_HELPERS, {
         taskUid: item.task_uid,
         repoSlug: repoName,
+        prNumber: pr.number,
         activityTitle: pr.title || item.task_uid,
         githubLogin: pr.user?.login || "contributor",
         citizenId,
@@ -1957,6 +1976,8 @@ async function handleGithubWebhook(request, env, ctx) {
         epicUid: matchedTask?.epic_uid || "EP-INFRA-00",
       }).catch(() => {});
     }
+    invalidateQueueIdleCache();
+    invalidateMediaDigestCache();
 
     // Auto-Claim Hook: migrate any unclaimed/<github_login>.md & historical/accountability records to Citizen-ID
     const autoClaim = await claimUnclaimedProfileOnMerge(env, pr.user?.login, citizenId).catch((err) => ({
@@ -2001,6 +2022,7 @@ const MEDIA_HELPERS = {
   putRepoFile,
   verifyApiKey,
   jsonResp,
+  notifyBale,
 };
 
 export default {
@@ -2052,7 +2074,7 @@ export default {
         return jsonResp({
           ok: true,
           service: "world-of-metarang-governance-worker",
-          version: "2.5.0",
+          version: "2.6.0",
           org: env.GITHUB_ORG,
           app_configured: Boolean(env.GITHUB_APP_ID && env.GITHUB_INSTALLATION_ID && env.GITHUB_PRIVATE_KEY_PEM),
           bale_router_bound: Boolean(env.BALE_ROUTER),
@@ -2081,7 +2103,7 @@ export default {
       }
       if (request.method === "POST" && url.pathname === "/api/media/sync-now") {
         if (!verifyApiKey(request, env)) return jsonResp({ error: "Unauthorized" }, 401);
-        const res = await processNextQueuedDiscussionTick(env, MEDIA_HELPERS).catch((e) => ({ ok: false, error: String(e?.message || e) }));
+        const res = await processNextQueuedDiscussionTick(env, MEDIA_HELPERS, { forceRefresh: true }).catch((e) => ({ ok: false, error: String(e?.message || e) }));
         if (new Date().getUTCMinutes() % 30 < 10) await runMediaCronTick(env, MEDIA_HELPERS);
         return jsonResp(res);
       }
@@ -2125,13 +2147,14 @@ async function handleAutoApproveGreenPr(request, env) {
     return jsonResp({ ok: false, error: "MISSING_REPO_OR_PR" }, 400);
   }
 
-  const prRes = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/pulls/${prNumber}`);
-  if (!prRes.ok) {
-    return jsonResp({ ok: false, error: "PR_NOT_FOUND", status: prRes.status }, 404);
+  let pr;
+  try {
+    pr = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/pulls/${prNumber}`);
+  } catch (err) {
+    return jsonResp({ ok: false, error: "PR_NOT_FOUND", detail: err?.message || String(err) }, 404);
   }
-  const pr = await prRes.json();
-  if (pr.state !== "open") {
-    return jsonResp({ ok: false, error: "PR_NOT_OPEN", state: pr.state }, 409);
+  if (!pr || pr.state !== "open") {
+    return jsonResp({ ok: false, error: "PR_NOT_OPEN", state: pr?.state || null }, 409);
   }
   if (String(pr.user?.login || "").toLowerCase() !== "hosseinqadiri") {
     return jsonResp({
@@ -2142,12 +2165,21 @@ async function handleAutoApproveGreenPr(request, env) {
   }
 
   const headSha = pr.head.sha;
-  const checksRes = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/commits/${headSha}/check-runs?per_page=100`);
-  if (!checksRes.ok) {
-    return jsonResp({ ok: false, error: "CHECKS_FETCH_FAILED" }, 502);
+  let checksData;
+  try {
+    checksData = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/commits/${headSha}/check-runs?per_page=100`);
+  } catch (err) {
+    return jsonResp({ ok: false, error: "CHECKS_FETCH_FAILED", detail: err?.message || String(err) }, 502);
   }
-  const checksData = await checksRes.json();
-  const runs = Array.isArray(checksData.check_runs) ? checksData.check_runs : [];
+  const runs = Array.isArray(checksData?.check_runs) ? checksData.check_runs : [];
+
+  // Never auto-approve if governance-arbitration-quorum has cast a VETO
+  const arbVeto = runs.find(
+    (r) => String(r.name || "") === "governance-arbitration-quorum" && r.status === "completed" && r.conclusion !== "success"
+  );
+  if (arbVeto) {
+    return jsonResp({ ok: false, error: "ARBITRATION_VETO_ACTIVE", check_run_id: arbVeto.id }, 412);
+  }
 
   const requiredMatchers = [
     { key: "governance", match: (n) => n.includes("Validate Conventional Title") || n.endsWith("/ governance") || n === "governance" },
@@ -2191,22 +2223,21 @@ async function handleAutoApproveGreenPr(request, env) {
     "_Approved automatically by WORLD-OF-METARANG Governance App per Organization Branch Protection Standard (Option A — Zero `--admin` Bypass)._",
   ].join("\n");
 
-  const revRes = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/pulls/${prNumber}/reviews`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      commit_id: headSha,
-      event: "APPROVE",
-      body: reviewBody,
-    }),
-  });
-
-  if (!revRes.ok) {
-    const errTxt = await revRes.text();
-    return jsonResp({ ok: false, error: "REVIEW_POST_FAILED", status: revRes.status, details: errTxt }, 502);
+  let revJson;
+  try {
+    revJson = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/pulls/${prNumber}/reviews`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        commit_id: headSha,
+        event: "APPROVE",
+        body: reviewBody,
+      }),
+    });
+  } catch (err) {
+    return jsonResp({ ok: false, error: "REVIEW_POST_FAILED", detail: err?.message || String(err) }, 502);
   }
-  const revJson = await revRes.json();
-  return jsonResp({ ok: true, review_id: revJson.id, head_sha: headSha, verified_gates: verified });
+  return jsonResp({ ok: true, review_id: revJson?.id || null, head_sha: headSha, verified_gates: verified });
 }
 
 export {
@@ -2215,4 +2246,6 @@ export {
   handleGithubWebhook,
   notifyBale,
   claimUnclaimedProfileOnMerge,
+  formatHubIssueRef,
+  runPullRequestArbitration,
 };
