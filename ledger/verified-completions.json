@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-20T20:24:37.347Z",
+  "updated_at": "2026-12-20T20:25:58.748Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -1475,6 +1475,22 @@
       "gamma_multiplier": 1,
       "q_exec": 1.25,
       "final_score": 1250,
+      "reliability_100": 99.3,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-KV-SHIELD-01.md"
+    },
+    {
+      "task_uid": "MR-KV-SHIELD-01",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/117",
+      "merged_at": "2026-12-20T20:25:54Z",
+      "base_score": 1550,
+      "gamma_multiplier": 1,
+      "q_exec": 1.25,
+      "final_score": 1937.5,
       "reliability_100": 99.3,
       "review_rounds": 0,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-KV-SHIELD-01.md"
