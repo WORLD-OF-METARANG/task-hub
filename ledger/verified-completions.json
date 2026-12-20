@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-20T13:28:49.074Z",
+  "updated_at": "2026-12-20T13:29:13.843Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -1071,6 +1071,22 @@
       "github": "hosseinqadiri",
       "pr_url": "https://github.com/WORLD-OF-METARANG/audit-engine/pull/10",
       "merged_at": "2026-12-20T13:28:45Z",
+      "base_score": 1550,
+      "gamma_multiplier": 1,
+      "q_exec": 1.24,
+      "final_score": 1922,
+      "reliability_100": 98.8,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-README-00-INTEL-MESH.md"
+    },
+    {
+      "task_uid": "MR-README-00-INTEL-MESH",
+      "target_repo": "code-graph",
+      "science_branch": "ai-codebase-intelligence",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/code-graph/pull/8",
+      "merged_at": "2026-12-20T13:29:10Z",
       "base_score": 1550,
       "gamma_multiplier": 1,
       "q_exec": 1.24,
