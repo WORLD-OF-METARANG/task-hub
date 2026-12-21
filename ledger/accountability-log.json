@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "protocol_id": "GOV-PROTO-2026-001",
   "protocol_reference": "WORLD-OF-METARANG/executive-specs/governance/ACCOUNTABILITY_AND_SURGICAL_PURGE_PROTOCOL.md",
-  "updated_at": "2026-12-20T20:53:29Z",
+  "updated_at": "2026-12-21T11:30:37Z",
   "penalty_policy": {
     "severity_base_xp": {
       "CRITICAL": -800,
@@ -111,7 +111,17 @@
       "purge_authorized_by": "HM-2000001 (@hosseinqadiri)",
       "audit_report_ref": "WORLD-OF-METARANG/audit-engine/incidents/2026/INC-2026-001-sso-core.md",
       "resume_sync_status": "STAGED_FOR_PROFILE_ENGINE",
-      "redaction_verified": true
+      "redaction_verified": true,
+      "remediation_status": "REMEDIATED_BY_PEER",
+      "base_escalated_penalty_xp": -800.0,
+      "effective_penalty_xp": -800.0,
+      "forgiven_xp": 0.0,
+      "remediated_by": "@hosseinqadiri",
+      "remediated_task_uid": "MR-SSO-SEC-01",
+      "remediated_pr_url": "https://github.com/WORLD-OF-METARANG/sso-core/pull/56",
+      "remediated_at": "2026-12-20T12:24:55Z",
+      "regression_test_verified": false,
+      "ci_passed_verified": true
     },
     {
       "incident_id": "INC-2026-WN-001",
