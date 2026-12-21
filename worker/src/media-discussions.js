@@ -1,4 +1,5 @@
 // WORLD-OF-METARANG Phase 4: Automated Bilingual Discussions, Live Credit Ledger & Tree Archival
+import { resolveActiveRepoCount, toPersianDigits } from "./staged-publication-queue.js";
 
 const MEDIA_REPO = "metarang-media";
 
@@ -237,6 +238,8 @@ export async function runMediaCronTick(env, helpers) {
     ? ranked.map((r, i) => `| #${i + 1} | @${r.github} | \`${r.citizen_id}\` | **${Math.round(r.score)}** | ${r.last_activity || "—"} |`).join("\n")
     : "| — | _Awaiting first verified activity_ | — | 0 | — |";
 
+  const activeRepoCount = await resolveActiveRepoCount(env, helpers);
+  const activeRepoCountFa = toPersianDigits(activeRepoCount);
   const rankTitle = "🏅 Live Specialist Rankings & International Credit Leaderboard | رتبه‌بندی زنده متخصصان";
   const rankBody = [
     `## 🌐 WORLD OF METARANG — Live Specialist Rankings`,
@@ -248,7 +251,7 @@ export async function runMediaCronTick(env, helpers) {
     "",
     "---",
     "## 🇮🇷 رتبه‌بندی تخصصی و اعتبار زنده شهروندان",
-    "این جدول هر ۳۰ دقیقه بر اساس کل فعالیت‌های تأییدشده در ۳۹ مخزن (مرج کد، رفع باگ، فیچر، انتشار نسخه، دیسکاشن و ستاره‌گذاری) بروزرسانی و در ساختار درختی بایگانی می‌شود.",
+    `این جدول هر ۳۰ دقیقه بر اساس کل فعالیت‌های تأییدشده در ${activeRepoCountFa} مخزن (مرج کد، رفع باگ، فیچر، انتشار نسخه، دیسکاشن و ستاره‌گذاری) بروزرسانی و در ساختار درختی بایگانی می‌شود.`,
   ].join("\n");
 
   // 3. Probe Active Media & External API health

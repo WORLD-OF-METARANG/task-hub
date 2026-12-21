@@ -300,6 +300,106 @@ export function invalidateQueueIdleCache() {
   }
 }
 
+export function toPersianDigits(val) {
+  const map = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
+  return String(val ?? "").replace(/\d/g, (d) => map[Number(d)]);
+}
+
+const ACTIVE_REPO_COUNT_CACHE_TTL_MS = 30 * 60 * 1000;
+
+export function invalidateActiveRepoCountCache() {
+  globalThis.__METARANG_ACTIVE_REPO_COUNT_CACHE = { count: null, exp: 0 };
+}
+
+export async function resolveActiveRepoCount(env, helpers, fallbackCount = 40) {
+  if (env && Number.isInteger(Number(env.ACTIVE_REPO_COUNT_OVERRIDE)) && Number(env.ACTIVE_REPO_COUNT_OVERRIDE) > 0) {
+    return Number(env.ACTIVE_REPO_COUNT_OVERRIDE);
+  }
+  const now = Date.now();
+  const cached = globalThis.__METARANG_ACTIVE_REPO_COUNT_CACHE;
+  if (cached && Number.isInteger(cached.count) && cached.count > 0 && cached.exp > now && !helpers?.bypassRepoCountCache) {
+    return cached.count;
+  }
+  if (helpers && typeof helpers.getRepoFile === "function") {
+    try {
+      const regFile = await helpers.getRepoFile(
+        env,
+        env?.HUB_REPO || "task-hub",
+        "schema/repo-registry.json",
+        env?.HUB_BRANCH || "main"
+      );
+      if (regFile?.text) {
+        const parsed = JSON.parse(regFile.text);
+        let count = 0;
+        if (Array.isArray(parsed?.repositories) && parsed.repositories.length > 0) {
+          count = parsed.repositories.filter(
+            (r) => String(r?.migration_status || "active").toLowerCase() !== "archived"
+          ).length;
+        } else if (Number.isInteger(Number(parsed?.total_repositories)) && Number(parsed.total_repositories) > 0) {
+          count = Number(parsed.total_repositories);
+        }
+        if (count > 0) {
+          globalThis.__METARANG_ACTIVE_REPO_COUNT_CACHE = {
+            count,
+            exp: now + ACTIVE_REPO_COUNT_CACHE_TTL_MS,
+          };
+          return count;
+        }
+      }
+    } catch {}
+  }
+  return Number(fallbackCount) || 40;
+}
+
+export async function dispatchMediaCardToBale(item, env, helpers, options = {}) {
+  const discNum = Number(item?.discussionNumber || 0) || null;
+  const payload = {
+    canonical_id: item?.canonicalId || `DISC-${discNum || "NEW"}`,
+    discussion_number: discNum,
+    discussion_url: item?.discussionUrl || "",
+    category_slug: item?.categorySlug || "news",
+    target_repo: item?.targetRepo || "metarang-media",
+    sheet_row: Number(item?.sheetRow || 0),
+    title: item?.titleFa || item?.titleEn || item?.uid || "بسته خبری متارنگ",
+    title_en: item?.titleEn || "",
+    title_fa: item?.titleFa || "",
+    specialist_github: item?.specialistGithub || "",
+    citizen_id: item?.citizenId || "",
+    final_xp: item?.finalXp || null,
+    summary_fa_excerpt: String(item?.summaryFa || "").slice(0, 360),
+    force_retry: Boolean(options?.forceRetry),
+  };
+
+  try {
+    if (helpers && typeof helpers.notifyMediaBale === "function") {
+      const res = await helpers.notifyMediaBale(env, payload);
+      return { ok: Boolean(res?.ok), response: res || null, error: res?.ok ? null : String(res?.error || "BALE_HELPER_FAILED") };
+    }
+    if (env?.BALE_ROUTER && typeof env.BALE_ROUTER.notifyMediaPackage === "function") {
+      const res = await env.BALE_ROUTER.notifyMediaPackage(payload);
+      return { ok: Boolean(res?.ok), response: res || null, error: res?.ok ? null : String(res?.error || "BALE_RPC_FAILED") };
+    }
+    if (env?.BALE_ROUTER && typeof env.BALE_ROUTER.notifyRepo === "function") {
+      const cardText = [
+        `📣🎬 بسته خبری آماده بازنشر در رسانه‌ها | دیسکاشن #${discNum || "NEW"}`,
+        `━━━━━━━━━━━━━━━━━━━━`,
+        `📂 دسته‌بندی: ${payload.category_slug} | 📦 مخزن: WORLD-OF-METARANG/${payload.target_repo}`,
+        `📌 عنوان: ${payload.title}`,
+        `🔗 لینک دیسکاشن: ${payload.discussion_url}`,
+      ].join("\n");
+      const res = await env.BALE_ROUTER.notifyRepo("metarang-media", cardText, {
+        event: "discussion",
+        task_uid: item?.uid || payload.canonical_id,
+        disc_number: discNum,
+      });
+      return { ok: Boolean(res?.ok !== false), response: res || null, error: null };
+    }
+    return { ok: false, skipped: true, error: "BALE_ROUTER_NOT_BOUND" };
+  } catch (err) {
+    return { ok: false, error: String(err?.message || err).slice(0, 220) };
+  }
+}
+
 export async function processNextQueuedDiscussionTick(env, helpers, options = {}) {
   const forceRefresh = Boolean(options?.forceRefresh);
   if (forceRefresh) {
@@ -340,7 +440,64 @@ export async function processNextQueuedDiscussionTick(env, helpers, options = {}
   }
 
   const qDoc = JSON.parse(qFile.text);
-  const nextItem = (qDoc.items || []).find((x) => x.status === "QUEUED");
+  const items = Array.isArray(qDoc.items) ? qDoc.items : [];
+
+  // 1. Post-Reset Bale Media Card Retry Recovery (`status === "PUBLISHED" && bale_notified === false`)
+  // Automatically retries missing Bale media cards without creating a duplicate GitHub Discussion.
+  const canDispatchBale = Boolean(
+    (helpers && typeof helpers.notifyMediaBale === "function") ||
+    (env?.BALE_ROUTER && (typeof env.BALE_ROUTER.notifyMediaPackage === "function" || typeof env.BALE_ROUTER.notifyRepo === "function"))
+  );
+  const pendingBaleRetry = canDispatchBale
+    ? items.find((x) => x.status === "PUBLISHED" && x.bale_notified === false && Boolean(x.discussionUrl || x.discussionNumber))
+    : null;
+
+  if (pendingBaleRetry) {
+    idleCache.empty = false;
+    idleCache.sha = qFile?.sha || "";
+    const retryRes = await dispatchMediaCardToBale(pendingBaleRetry, env, helpers, { forceRetry: true });
+    const nowIso = new Date().toISOString();
+    if (retryRes.ok) {
+      pendingBaleRetry.bale_notified = true;
+      pendingBaleRetry.bale_notified_at = nowIso;
+      delete pendingBaleRetry.bale_last_error;
+      qDoc.updated_at = nowIso;
+      await helpers.putRepoFile(
+        env,
+        env.HUB_REPO,
+        "ledger/discussions-publication-queue.json",
+        JSON.stringify(qDoc, null, 2) + "\n",
+        `chore(media-queue): mark bale_notified=true after recovery retry for ${pendingBaleRetry.canonicalId}`,
+        env.HUB_BRANCH || "main",
+        qFile.sha
+      );
+      invalidateQueueIdleCache();
+      return {
+        ok: true,
+        status: "BALE_MEDIA_CARD_RETRIED",
+        retried: pendingBaleRetry.canonicalId,
+        bale_notified: true,
+        discussionNumber: pendingBaleRetry.discussionNumber || null,
+        discussionUrl: pendingBaleRetry.discussionUrl || "",
+        duplicate_discussion_created: false,
+      };
+    }
+
+    pendingBaleRetry.bale_notified = false;
+    pendingBaleRetry.bale_retry_count = Number(pendingBaleRetry.bale_retry_count || 0) + 1;
+    pendingBaleRetry.bale_last_error = retryRes.error || "BALE_DISPATCH_FAILED";
+    return {
+      ok: false,
+      status: "BALE_MEDIA_CARD_RETRY_FAILED",
+      canonicalId: pendingBaleRetry.canonicalId,
+      bale_notified: false,
+      duplicate_discussion_created: false,
+      error: pendingBaleRetry.bale_last_error,
+    };
+  }
+
+  // 2. Publish next QUEUED item to GitHub Discussions + dispatch Bale Media Card
+  const nextItem = items.find((x) => x.status === "QUEUED");
   if (!nextItem) {
     idleCache.sha = qFile?.sha || "";
     idleCache.empty = true;
@@ -376,11 +533,28 @@ export async function processNextQueuedDiscussionTick(env, helpers, options = {}
     return { ok: false, reason: "CREATE_DISCUSSION_FAILED" };
   }
 
+  const nowIso = new Date().toISOString();
   nextItem.status = "PUBLISHED";
   nextItem.discussionNumber = disc.number;
   nextItem.discussionUrl = disc.url;
-  nextItem.publishedAt = new Date().toISOString();
-  qDoc.updated_at = nextItem.publishedAt;
+  nextItem.publishedAt = nowIso;
+
+  // Dispatch Bale media card & track `bale_notified` independently of `status: "PUBLISHED"`
+  if (canDispatchBale) {
+    const baleRes = await dispatchMediaCardToBale(nextItem, env, helpers, { forceRetry: false });
+    if (baleRes.ok) {
+      nextItem.bale_notified = true;
+      nextItem.bale_notified_at = nowIso;
+      delete nextItem.bale_last_error;
+    } else {
+      nextItem.bale_notified = false;
+      nextItem.bale_last_error = baleRes.error || "BALE_DISPATCH_FAILED";
+    }
+  } else {
+    nextItem.bale_notified = false;
+  }
+
+  qDoc.updated_at = nowIso;
 
   await helpers.putRepoFile(
     env,
@@ -410,7 +584,13 @@ export async function processNextQueuedDiscussionTick(env, helpers, options = {}
     }).catch(() => {});
   }
 
-  return { ok: true, published: nextItem.canonicalId, words: rendered.totalProseWords, discussion: disc };
+  return {
+    ok: true,
+    published: nextItem.canonicalId,
+    bale_notified: nextItem.bale_notified,
+    words: rendered.totalProseWords,
+    discussion: disc,
+  };
 }
 
 function extractGroundTruthSignals(seed) {
@@ -467,7 +647,13 @@ export function buildAutoLongformBilingualProse(seed) {
     String(seed.badgePrefix || "").toUpperCase().includes("COMPLETED") ||
     Boolean(seed.finalXp && Number(seed.finalXp) > 0);
   const tier = seed.tier || "L4-architect";
-  const epicUid = seed.epicUid || "EP-INFRA-00";
+  const epicUid = String(seed.epicUid || (uid.startsWith("EP-") ? uid : "EP-INFRA-00")).trim().toUpperCase();
+  const isTopLevelEpic = uid === epicUid;
+  const activeRepoCount =
+    Number.isInteger(Number(seed.activeRepoCount)) && Number(seed.activeRepoCount) > 0
+      ? Number(seed.activeRepoCount)
+      : 40;
+  const activeRepoCountFa = toPersianDigits(activeRepoCount);
   const { modules, criteria, stackList, ciProfile, layer, scienceBranch, sharedRepos } = extractGroundTruthSignals(seed);
 
   const stackSummaryEn = stackList.length
@@ -505,9 +691,16 @@ export function buildAutoLongformBilingualProse(seed) {
     ? seed.prUrls.join(", ")
     : sourceLink;
 
+  const subjectIntroEn = isTopLevelEpic
+    ? `Top-level Epic \`${uid}\` (master cross-repository initiative, qualification tier \`${tier}\`)`
+    : `Task \`${uid}\` (Epic \`${epicUid}\`, qualification tier \`${tier}\`)`;
+  const subjectIntroFa = isTopLevelEpic
+    ? `اپیک کلان \`${uid}\` (برنامه مادر میان‌مخزنی در سطح تخصصی \`${tier}\`)`
+    : `تسک \`${uid}\` (زیرمجموعه اپیک \`${epicUid}\` در سطح تخصصی \`${tier}\`)`;
+
   const proseEn = [
     `### 1. Task Scope, Target Repository & Architectural Context`,
-    `Task \`${uid}\` (Epic \`${epicUid}\`, qualification tier \`${tier}\`) targets \`WORLD-OF-METARANG/${repo}\` inside the \`${layer}\` architectural layer and \`${scienceBranch}\` science branch of the 40-repository WORLD-OF-METARANG ecosystem. Technical mandate: ${cleanTitleEn}. The repository operates on the ${stackSummaryEn} toolchain (CI profile: \`${ciProfile}\`) with cross-repository coordination across ${peersEn}.`,
+    `${subjectIntroEn} targets \`WORLD-OF-METARANG/${repo}\` inside the \`${layer}\` architectural layer and \`${scienceBranch}\` science branch of the ${activeRepoCount}-repository WORLD-OF-METARANG ecosystem. Technical mandate: ${cleanTitleEn}. The repository operates on the ${stackSummaryEn} toolchain (CI profile: \`${ciProfile}\`) with cross-repository coordination across ${peersEn}.`,
     `### 2. Ground-Truth Deliverables, Affected Modules & Acceptance Criteria`,
     `${criteriaSummaryEn} Concrete code, configuration, and contract artifacts in scope span ${modulesEn}. Every modified interface is anchored to deterministic tests and bilingual task handoff notes under \`docs/tasks/${uid}/README.md\` so downstream services and Gemini CLI agents can inspect exact behavior without ambiguity.`,
     `### 3. CI/CD Hard Gates, Security Hygiene & Blast-Radius Verification`,
@@ -523,8 +716,8 @@ export function buildAutoLongformBilingualProse(seed) {
   ].join("\n\n");
 
   const proseFa = [
-    `### ۱. دامنه تسک، مخزن هدف و جایگاه معماری در اکوسیستم ۴۰ مخزنی`,
-    `تسک \`${uid}\` (زیرمجموعه اپیک \`${epicUid}\` در سطح تخصصی \`${tier}\`) روی مخزن \`WORLD-OF-METARANG/${repo}\` در لایه معماری \`${layer}\` و شاخه علمی \`${scienceBranch}\` از زیست‌بوم چهل مخزنی WORLD-OF-METARANG (متاورس رنگ) متمرکز است. عنوان و مأموریت اجرایی: «${cleanTitleFa}». پشته فنی این مخزن مبتنی بر ${stackSummaryEn} (پروفایل CI: \`${ciProfile}\`) بوده و هماهنگی میان‌مخزنی آن با ${peersFa} برقرار می‌شود.`,
+    `### ۱. دامنه تسک، مخزن هدف و جایگاه معماری در اکوسیستم ${activeRepoCountFa} مخزنی`,
+    `${subjectIntroFa} روی مخزن \`WORLD-OF-METARANG/${repo}\` در لایه معماری \`${layer}\` و شاخه علمی \`${scienceBranch}\` از زیست‌بوم ${activeRepoCountFa} مخزنی WORLD-OF-METARANG (متاورس رنگ) متمرکز است. عنوان و مأموریت اجرایی: «${cleanTitleFa}». پشته فنی این مخزن مبتنی بر ${stackSummaryEn} (پروفایل CI: \`${ciProfile}\`) بوده و هماهنگی میان‌مخزنی آن با ${peersFa} برقرار می‌شود.`,
     `### ۲. خروجی‌های مستند، ماژول‌های درگیر و معیارهای پذیرش واقعی`,
     `${criteriaSummaryFa} فایل‌ها، اسکریپت‌ها و ماژول‌های کلیدی درگیر در این تغییر شامل ${modulesFa} هستند. تمامی تغییرات همراه با تست‌های واحد تکرارپذیر و سند تحویل دوزبانه در مسیر \`docs/tasks/${uid}/README.md\` ثبت می‌شوند تا هم توسعه‌دهندگان و هم عامل‌های هوشمند Gemini CLI امکان راستی‌آزمایی دقیق خروجی‌ها را داشته باشند.`,
     `### ۳. دروازه‌های کنترل کیفیت CI/CD، امنیت Zero-Override و شعاع اثر`,
@@ -539,7 +732,7 @@ export function buildAutoLongformBilingualProse(seed) {
     `محور خبر فنی برای \`${uid}\`: «${cleanTitleFa}» در مخزن \`WORLD-OF-METARANG/${repo}\` با تکیه بر ${stackSummaryEn} و ماژول‌های ${modulesFa}. این دستاورد در شاخه علمی \`${scienceBranch}\` آماده بازنشر تخصصی در لینکدین، مقالات تحلیلی مدیوم و ساب‌استک، پرتال خبری متارنگ و دانشگاه متاورس است.`,
   ].join("\n\n");
 
-  return { proseEn, proseFa };
+  return { proseEn, proseFa, activeRepoCount, isTopLevelEpic };
 }
 
 export async function enqueueStagedMediaDiscussionItem(env, helpers, itemSeed) {
@@ -552,11 +745,18 @@ export async function enqueueStagedMediaDiscussionItem(env, helpers, itemSeed) {
   if (items.some((x) => x.canonicalId === itemSeed.canonicalId)) {
     return { ok: true, skipped: true, reason: "ALREADY_ENQUEUED", canonicalId: itemSeed.canonicalId };
   }
+  const activeRepoCount = Number(itemSeed.activeRepoCount) || await resolveActiveRepoCount(env, helpers);
   const nextSheetRow = items.length + 2;
   const uid = String(itemSeed.uid || itemSeed.canonicalId.split(":").pop() || "").toUpperCase();
   const badgePrefix = itemSeed.badgePrefix || "OPEN TASK";
   const norm = normalizeDiscussionTitleParts(itemSeed.titleEn, itemSeed.titleFa, badgePrefix, uid);
-  const built = buildAutoLongformBilingualProse({ ...itemSeed, uid, titleEn: norm.cleanEn, titleFa: norm.cleanFa });
+  const built = buildAutoLongformBilingualProse({
+    ...itemSeed,
+    uid,
+    activeRepoCount,
+    titleEn: norm.cleanEn,
+    titleFa: norm.cleanFa,
+  });
   const proseEn = (itemSeed.summaryEn && countPureProseWords(itemSeed.summaryEn) >= MIN_PROSE_WORDS_PER_LANG) ? itemSeed.summaryEn : built.proseEn;
   const proseFa = (itemSeed.summaryFa && countPureProseWords(itemSeed.summaryFa) >= MIN_PROSE_WORDS_PER_LANG) ? itemSeed.summaryFa : built.proseFa;
   const wordsEn = countPureProseWords(proseEn);
@@ -566,6 +766,7 @@ export async function enqueueStagedMediaDiscussionItem(env, helpers, itemSeed) {
     discussionNumber: null,
     sheetRow: nextSheetRow,
     status: "QUEUED",
+    bale_notified: false,
     titleEn: `[${badgePrefix}] ${uid}: ${norm.cleanEn}`.slice(0, 220),
     titleFa: norm.displayFa.slice(0, 220),
     categorySlug: itemSeed.categorySlug || "tasks",
@@ -627,6 +828,7 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
   const prNumFromUrl = prUrl.match(/\/pull\/(\d+)/)?.[1] || null;
   const prNumber = Number(completion.prNumber || prNumFromUrl || 0) || null;
   const deliveryCanonicalId = prNumber ? buildCanonicalDeliveryId(repoSlug, uid, prNumber) : null;
+  const activeRepoCount = Number(completion.activeRepoCount) || await resolveActiveRepoCount(env, helpers);
 
   let updatedItem = null;
   let enqueuedDeliveryItem = null;
@@ -670,6 +872,7 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
     const built = buildAutoLongformBilingualProse({
       uid,
       targetRepo: repoSlug,
+      activeRepoCount,
       titleEn: cleanActivity,
       titleFa: cleanFaBody,
       categorySlug: "task-deliveries",
@@ -687,7 +890,7 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
       repoEntry: completion.repoEntry || null,
       scienceBranch: completion.scienceBranch || "",
       tier: completion.tier || "L4-architect",
-      epicUid: completion.epicUid || "EP-INFRA-00",
+      epicUid: completion.epicUid || (uid.startsWith("EP-") ? uid : "EP-INFRA-00"),
     });
 
     const wordsEn = countPureProseWords(built.proseEn);
@@ -722,6 +925,7 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
         discussionNumber: null,
         sheetRow: nextSheetRow,
         status: "QUEUED",
+        bale_notified: false,
         titleEn: nextTitleEn,
         titleFa: nextTitleFa,
         categorySlug: "task-deliveries",
@@ -761,6 +965,7 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
         discussionNumber: null,
         sheetRow: deliveryRow,
         status: "QUEUED",
+        bale_notified: false,
         titleEn: deliveryTitleEn,
         titleFa: deliveryTitleFa,
         categorySlug: "task-deliveries",
