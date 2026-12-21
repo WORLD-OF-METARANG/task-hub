@@ -12,7 +12,7 @@
 **Официальные языки (7/7):** [English](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.ja.md)
 > **Архитектурная роль (`architecture-topology` · `REPO-001`):** Единая точка входа, автономный оркестратор управления 40 репозиториями, Cloudflare Worker управления (v2.4.0) и Реестр опыта XP и международного резюме Метавселенной Метаранг.
 <!-- METARANG-7LANG-HEADER-END -->
-<!-- METARANG-DOC-REV: 2026-12-21T16:50:51Z | MR-DEEP-HISTORICAL-TASKS-AND-PROFILES-41REPOS -->
+<!-- METARANG-DOC-REV: 2026-12-21T21:26:45Z | MR-DEEP-HISTORICAL-TASKS-AND-PROFILES-41REPOS -->
 
 # Метавселенная Метаранг / `task-hub` (`REPO-001`)
 
