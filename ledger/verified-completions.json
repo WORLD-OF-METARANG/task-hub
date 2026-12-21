@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-21T14:32:01.963Z",
+  "updated_at": "2026-12-21T14:32:06.460Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -2960,6 +2960,24 @@
       "q_exec": 1.25,
       "final_score": 1875,
       "reliability_100": 99.4,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-STAGE2-LIVING-CONSTITUTION-AND-CORE-ALGORITHMS.md"
+    },
+    {
+      "task_uid": "MR-STAGE2-LIVING-CONSTITUTION-AND-CORE-ALGORITHMS",
+      "target_repo": "ai-mcp-server",
+      "science_branch": "ai-agents-mcp",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/ai-mcp-server/pull/29",
+      "merged_at": "2026-12-21T14:32:01Z",
+      "base_score": 1500,
+      "gamma_multiplier": 1,
+      "q_exec": 1.25,
+      "final_score": 1875,
+      "reliability_100": 99.5,
       "review_rounds": 0,
       "has_regression_test": true,
       "ci_passed": true,
