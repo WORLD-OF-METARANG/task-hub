@@ -30,9 +30,19 @@ jobs:
     if: github.event_name == 'pull_request'
     uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-domain-pr-gates.yml@v2
 
+  security-gate:
+    if: github.event_name == 'pull_request'
+    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-security-gate.yml@v2
+    secrets:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
+  arbitration-gate:
+    if: github.event_name == 'pull_request'
+    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-arbitration-gate.yml@v2
+
   ai-spec-gate:
     if: github.event_name == 'pull_request'
-    needs: [governance]
+    needs: [governance, security-gate]
     uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-ai-spec-gate.yml@v2
     with:
       is_hub_tracked: ${{ needs.governance.outputs.is_hub_tracked }}
