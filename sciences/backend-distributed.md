@@ -33,6 +33,7 @@
 | `MR-ENTRY-02-CORE` | `EP-ENTRY-00` | `core-microservices` | `L4-architect` | **1900** | `v2.3.0` | `blocked` |
 | `MR-ENTRY-05-MON` | `EP-ENTRY-00` | `core-microservices` | `L3-advanced` | **900** | `v2.3.0` | `blocked` |
 | `MR-SSO-SEC-01` | `MR-AUDIT-REM-02` | `sso-core` | `L4-architect` | **1600** | `v2.3.0` | `dispatched` |
+| `EP-MFL-CORE-00` | `EP-MFL-CORE-00` | `multiverse-foundation` | `L4-architect` | **2000** | `2.2.0` | `backlog` |
 
 ## برترین مجریان تأییدشده این شاخه
 
