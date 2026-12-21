@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-21T14:33:39.025Z",
+  "updated_at": "2026-12-21T16:25:12.633Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -3000,6 +3000,24 @@
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-STAGE2-LIVING-CONSTITUTION-AND-CORE-ALGORITHMS.md"
+    },
+    {
+      "task_uid": "MR-STAGE3-FULL-MAIN-ANCESTRY-CONTRIBUTORS",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/144",
+      "merged_at": "2026-12-21T16:25:06Z",
+      "base_score": 250,
+      "gamma_multiplier": 1,
+      "q_exec": 1.24,
+      "final_score": 310,
+      "reliability_100": 98.7,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-STAGE3-FULL-MAIN-ANCESTRY-CONTRIBUTORS.md"
     }
   ]
 }
