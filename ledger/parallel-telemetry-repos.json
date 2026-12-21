@@ -3,7 +3,7 @@
   "task_uid": "MR-GOV-DYNAMIC-N-01",
   "generated_at": "2026-12-20T20:53:29Z",
   "execution_mode": "live_github_api_and_local_git",
-  "active_repositories_n": 40,
+  "active_repositories_n": 41,
   "max_parallel_workers": 12,
   "wall_clock_parallel_sec": 15.729,
   "wall_clock_parallel_min": 0.2621,
@@ -121,7 +121,7 @@
     {
       "cluster_id": "edge-workers-ai-mcp",
       "description": "Edge Workers, AI/MCP & Code Intelligence (Cloudflare Workers / Python / Go AST)",
-      "repo_count_nk": 5,
+      "repo_count_nk": 6,
       "tech_weight_wk_pct": 12.5,
       "repo_slugs": [
         "ai-mcp-server",

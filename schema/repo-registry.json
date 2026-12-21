@@ -3,8 +3,8 @@
   "organization": "WORLD-OF-METARANG",
   "legacy_organization": "iranpsc",
   "domain": "metarang.com",
-  "updated_at": "2026-12-15",
-  "total_repositories": 40,
+  "updated_at": "2026-12-21",
+  "total_repositories": 41,
   "default_license_policy": "AGPL-3.0",
   "repositories": [
     {
@@ -1027,6 +1027,31 @@
       "full_name": "WORLD-OF-METARANG/audit-engine",
       "domain_category": "DevSecOps & Git Governance",
       "primary_stack": "Python/TypeScript/k6/SVG Badges",
+      "ci_actions_version": "ci-actions@v2",
+      "issue_guard_status": "Bug-Only-Locked",
+      "status": "ACTIVE",
+      "schema_version": "schema:v2.3"
+    },
+    {
+      "name": "multiverse-foundation",
+      "url": "https://github.com/WORLD-OF-METARANG/multiverse-foundation",
+      "layer": "core",
+      "science_branch": "ai-agents-mcp",
+      "ci_profile": "python",
+      "target_license": "AGPL-3.0",
+      "owning_teams": [
+        "ai-agents-mcp",
+        "architecture-topology"
+      ],
+      "migration_status": "active",
+      "governance_mode": "Single-Point-Of-Entry (task-hub)",
+      "issue_guard": "bug-only-locked",
+      "repo_id": "REPO-041",
+      "org_name": "WORLD-OF-METARANG",
+      "repo_slug": "multiverse-foundation",
+      "full_name": "WORLD-OF-METARANG/multiverse-foundation",
+      "domain_category": "AI, Compiler & IoT Multiverse Mesh",
+      "primary_stack": "Python/MFL-Compiler/C99/TypeScript/C#",
       "ci_actions_version": "ci-actions@v2",
       "issue_guard_status": "Bug-Only-Locked",
       "status": "ACTIVE",

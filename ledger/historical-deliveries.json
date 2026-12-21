@@ -3,7 +3,7 @@
   "task_uid": "MR-GOV-DYNAMIC-N-01",
   "pilot_task_uid": "MR-RESUME-PILOT-01",
   "updated_at": "2026-12-20T20:53:29Z",
-  "total_repositories_indexed": 40,
+  "total_repositories_indexed": 41,
   "scoring_policy": {
     "tiers_base_xp": {
       "L1": 150,
@@ -282,7 +282,8 @@
     "shared-contracts",
     "shared-sdk",
     "executive-specs",
-    "audit-engine"
+    "audit-engine",
+    "multiverse-foundation"
   ],
   "deliveries": [
     {

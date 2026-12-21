@@ -5,7 +5,7 @@
   "governance_hold": true,
   "dispatch_status": "DRY_RUN_STAGED_PENDING_ARCHITECT_SIGN_OFF",
   "generated_at": "2026-12-20T20:53:29Z",
-  "total_repositories": 40,
+  "total_repositories": 41,
   "total_issues": 205,
   "severity_breakdown": {
     "CRITICAL": 36,
@@ -5202,5 +5202,6 @@
       "sub_title": "[MR-FIX-SECURI-SEC-H3-05] Fix SEC-H3-05: SEC-H3-05",
       "summary_en": "SEC-H3-05"
     }
-  ]
+  ],
+  "mfl_cascade_auto_spawn_enabled": false
 }

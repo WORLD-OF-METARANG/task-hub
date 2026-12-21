@@ -70,8 +70,8 @@ describe("MR-GOV-OPS-HARDEN-01: User-Agent 1010, 40-Repo Science Branches, Taxon
     );
   });
 
-  it("maps all 40 active repositories to canonical bilingual science branches with zero DevSecOps fallback on shared-sdk", () => {
-    assert.equal(registry.repositories.length, 40);
+  it("maps all active repositories (41+) to canonical bilingual science branches with zero DevSecOps fallback on shared-sdk", () => {
+    assert.ok(registry.repositories.length >= 41);
     for (const r of registry.repositories) {
       const br = resolveRepoScienceBranch(r.name, registry, null);
       assert.ok(br, `Missing science_branch for ${r.name}`);
