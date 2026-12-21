@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-21T07:50:36.530Z",
+  "updated_at": "2026-12-21T07:55:20.185Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -2255,6 +2255,22 @@
       "github": "hosseinqadiri",
       "pr_url": "https://github.com/WORLD-OF-METARANG/audit-engine/pull/12",
       "merged_at": "2026-12-21T07:50:32Z",
+      "base_score": 250,
+      "gamma_multiplier": 1,
+      "q_exec": 1.24,
+      "final_score": 310,
+      "reliability_100": 98.8,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-IDEA-RFC-001-BIRTH-REPO041-MFL.md"
+    },
+    {
+      "task_uid": "MR-IDEA-RFC-001-BIRTH-REPO041-MFL",
+      "target_repo": "metarang-media",
+      "science_branch": "automated-media-intelligence",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/metarang-media/pull/150",
+      "merged_at": "2026-12-21T07:55:16Z",
       "base_score": 250,
       "gamma_multiplier": 1,
       "q_exec": 1.24,
