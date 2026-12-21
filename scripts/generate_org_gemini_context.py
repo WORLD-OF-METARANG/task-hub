@@ -50,6 +50,12 @@ def render_gemini_md(repo: dict) -> str:
     return "\n".join([
         f"# GEMINI.md — Canonical AI Agent & Gemini CLI Context (`WORLD-OF-METARANG/{slug}`)",
         "",
+        "## 0. Autonomous Preflight Bootloader (Self-Discovering Governance Context)",
+        "Before designing, editing, or opening Pull Requests in any `WORLD-OF-METARANG` repository, autonomous AI agents (Antigravity / Gemini CLI) MUST extract live governance laws, contract boundaries, active `TH-04` leases, forensic dossiers, and registered algorithms directly from the repositories instead of relying on static prompt memory:",
+        f"- **Local CLI Preflight:** `python3 ../task-hub/scripts/metarang_preflight.py --repos {slug}`",
+        f"- **Edge MCP Tool (`/mcp/dev`):** `metarang_get_live_governance_context({{ \"repos\": [\"{slug}\"] }})`",
+        "- **Living Constitution:** `WORLD-OF-METARANG/executive-specs/constitution/governance-constitution.json`",
+        "",
         "## 1. Repository Role, Stack & Cross-Repo Topology",
         f"- **Repository:** `WORLD-OF-METARANG/{slug}`",
         f"- **Architectural Domain:** {repo['domain']}",

@@ -26,6 +26,10 @@ import {
 import { ensureAndApplyIssueTaxonomyLabels } from "./taxonomy-labels.js";
 import { runPullRequestArbitration, handlePullRequestClosedUnblockQueue } from "./arbitration-council.js";
 import {
+  dispatchPostMergeAlgorithmSync,
+  dispatchConstitutionRefreshIfNeeded,
+} from "./algorithm-drift-monitor.js";
+import {
   isAccountabilityAppealIssue,
   isAppealSlashCommand,
   handleAccountabilityAppealEvent,
@@ -1857,6 +1861,33 @@ async function handleGithubWebhook(request, env, ctx) {
     const pr = payload.pull_request;
     const repoName = payload.repository.name;
     const body = pr.body || "";
+
+    // Post-Merge Algorithm Drift & Living Constitution Digest Dispatch (GOV-ALGO-10, 0 KV writes)
+    const orgSlug = env.GITHUB_ORG || "WORLD-OF-METARANG";
+    const postMergeSyncTask = (async () => {
+      try {
+        const mergedFiles = await ghFetch(env, `/repos/${orgSlug}/${repoName}/pulls/${pr.number}/files?per_page=100`);
+        if (Array.isArray(mergedFiles) && mergedFiles.length > 0) {
+          await dispatchPostMergeAlgorithmSync(env, MEDIA_HELPERS, {
+            org: orgSlug,
+            repoName,
+            prNumber: pr.number,
+            mergeSha: pr.merge_commit_sha || pr.head?.sha || "main",
+            changedFiles: mergedFiles,
+          });
+          await dispatchConstitutionRefreshIfNeeded(env, MEDIA_HELPERS, {
+            org: orgSlug,
+            repoName,
+            changedFiles: mergedFiles,
+          });
+        }
+      } catch (err) {
+        console.error(JSON.stringify({ level: "error", component: "post_merge_algo_sync", error: err?.message || String(err) }));
+      }
+    })();
+    if (ctx && typeof ctx.waitUntil === "function") {
+      ctx.waitUntil(postMergeSyncTask);
+    }
 
     // Auto-sync centralized PR templates & metarang-core.yml caller when ci-actions PR merges
     let ciSyncResults = null;
