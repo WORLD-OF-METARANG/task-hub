@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-21T11:44:26.532Z",
+  "updated_at": "2026-12-21T12:00:29.421Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -2460,6 +2460,42 @@
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-FIX-SSOCOR-SEC-SSO-05.md"
+    },
+    {
+      "task_uid": "MR-FIX-SHARED-SEC-SDK-01",
+      "target_repo": "shared-sdk",
+      "science_branch": "shared-client-runtime-sdk",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/shared-sdk/pull/12",
+      "merged_at": "2026-12-21T12:00:21Z",
+      "base_score": 1000,
+      "gamma_multiplier": 1,
+      "q_exec": 1.25,
+      "final_score": 1250,
+      "reliability_100": 99.3,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": false,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-FIX-SHARED-SEC-SDK-01.md"
+    },
+    {
+      "task_uid": "MR-FIX-SHARED-SEC-SDK-02",
+      "target_repo": "shared-sdk",
+      "science_branch": "shared-client-runtime-sdk",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/shared-sdk/pull/12",
+      "merged_at": "2026-12-21T12:00:21Z",
+      "base_score": 700,
+      "gamma_multiplier": 1,
+      "q_exec": 1.25,
+      "final_score": 875,
+      "reliability_100": 99.3,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": false,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-FIX-SHARED-SEC-SDK-02.md"
     }
   ]
 }
