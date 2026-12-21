@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-21T15:00:54Z",
+  "updated_at": "2026-12-21T15:10:34.744Z",
   "total_events": 175,
   "items": [
     {
@@ -4899,10 +4899,10 @@
     },
     {
       "canonicalId": "TASK:MR-STAGE1-CROSSREPO-ARBITER-TH04-AND-DOSSIER-LINKS",
-      "discussionNumber": null,
+      "discussionNumber": 194,
       "sheetRow": 167,
-      "status": "QUEUED",
-      "bale_notified": false,
+      "status": "PUBLISHED",
+      "bale_notified": true,
       "titleEn": "[COMPLETED] MR-STAGE1-CROSSREPO-ARBITER-TH04-AND-DOSSIER-LINKS: fix(csp): allow embedded Aparat/YouTube/Google Maps frame-src and MetaRang/IRPSC SSO form-action origins (MR-STAGE1-CROSSREPO-ARBITER-TH04-AND-DOSSIER-LINKS",
       "titleFa": "[تکمیل‌شده] [MR-STAGE1-CROSSREPO-ARBITER-TH04-AND-DOSSIER-LINKS] ارتقای شورای داوری با داور عدم تداخل مخازن مصرف‌کننده (Next/React/Unity)، رفع بن‌بست TH-04، اصلاح لینک‌های FORENSIC_DOSSIER و ممیزی سلامت موج ۱ (+1875 XP د",
       "categorySlug": "tasks",
@@ -4934,7 +4934,10 @@
         "https://github.com/WORLD-OF-METARANG/task-hub/pull/140",
         "https://github.com/WORLD-OF-METARANG/web-nextjs/pull/259"
       ],
-      "totalProseWords": 920
+      "totalProseWords": 920,
+      "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/194",
+      "publishedAt": "2026-12-21T15:10:34.744Z",
+      "bale_notified_at": "2026-12-21T15:10:34.744Z"
     },
     {
       "canonicalId": "DELIVERY:ci-actions:MR-STAGE1-CROSSREPO-ARBITER-TH04-AND-DOSSIER-LINKS:PR-31",
