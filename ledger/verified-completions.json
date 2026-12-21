@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-21T06:01:55.916Z",
+  "updated_at": "2026-12-21T06:15:59.515Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -2175,6 +2175,22 @@
       "github": "hosseinqadiri",
       "pr_url": "https://github.com/WORLD-OF-METARANG/github-bale-router/pull/29",
       "merged_at": "2026-12-21T06:01:52Z",
+      "base_score": 500,
+      "gamma_multiplier": 1,
+      "q_exec": 1.25,
+      "final_score": 625,
+      "reliability_100": 99.4,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-MEDIA-DEDUP-AND-REGRESSION-GUARD-01.md"
+    },
+    {
+      "task_uid": "MR-MEDIA-DEDUP-AND-REGRESSION-GUARD-01",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/125",
+      "merged_at": "2026-12-21T06:15:55Z",
       "base_score": 500,
       "gamma_multiplier": 1,
       "q_exec": 1.25,
