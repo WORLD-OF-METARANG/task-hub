@@ -379,6 +379,115 @@ def extract_dossier_finding_detail(item):
     return summary_en, verification_cmd
 
 
+CANONICAL_DOSSIER_CATEGORY_BY_REPO = {
+    ".github": "devops-cybersecurity",
+    "admin-panel": "frontend-engineering",
+    "ai-mcp-server": "ai-mcp-graph",
+    "ai-npc-engine": "ai-mcp-graph",
+    "app-reactjs": "frontend-engineering",
+    "assets-3d-models": "3d-spatial-unity",
+    "audit-engine": "devops-cybersecurity",
+    "blockchain-abi": "blockchain-cryptography",
+    "ci-actions": "devops-cybersecurity",
+    "code-graph": "ai-mcp-graph",
+    "contracts-citizen-levels": "blockchain-cryptography",
+    "contracts-sovereign-assets": "blockchain-cryptography",
+    "core-algorithms": "architecture-topology",
+    "core-microservices": "backend-distributed",
+    "dao-governance": "blockchain-cryptography",
+    "defi-uniswap-liquidity": "blockchain-cryptography",
+    "executive-specs": "architecture-topology",
+    "faqhub-api": "backend-distributed",
+    "faqhub-web": "frontend-engineering",
+    "geo-maps": "3d-spatial-unity",
+    "github-bale-router": "devops-cybersecurity",
+    "i18n-engine": "ui-ux-design-systems",
+    "map-api": "3d-spatial-unity",
+    "map-web": "3d-spatial-unity",
+    "metarang-media": "ai-mcp-graph",
+    "multiverse-foundation": "ai-mcp-graph",
+    "repo-topology": "architecture-topology",
+    "security-http3-api": "devops-cybersecurity",
+    "shared-contracts": "architecture-topology",
+    "shared-sdk": "frontend-engineering",
+    "shop-3d-api": "backend-distributed",
+    "shop-3d-web": "frontend-engineering",
+    "sso-core": "backend-distributed",
+    "sso-web": "frontend-engineering",
+    "task-hub": "architecture-topology",
+    "token-psc": "blockchain-cryptography",
+    "token-psd": "blockchain-cryptography",
+    "ui-ux": "ui-ux-design-systems",
+    "web-nextjs": "frontend-engineering",
+    "world-3d-client": "3d-spatial-unity",
+    "world-3d-server": "3d-spatial-unity",
+}
+
+AUDIT_ENGINE_BLOB_BASE = "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main"
+DOSSIER_URL_INDEX_PATH = ORG_ROOT / "audit-engine" / "catalog" / "dossier-url-index.json"
+FILE_ANCHOR_RE = re.compile(
+    r"(?<![A-Za-z0-9_/:.-])([A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*\.[A-Za-z0-9]+):(\d+(?:-\d+)?(?:\s*,\s*\d+(?:-\d+)?)*)"
+)
+
+
+def load_canonical_dossier_index(index_path=DOSSIER_URL_INDEX_PATH):
+    """Load verified 41-repo dossier URL map from audit-engine/catalog/dossier-url-index.json with built-in fallback."""
+    url_map = {
+        slug: f"{AUDIT_ENGINE_BLOB_BASE}/catalog/{cat}/{slug}/FORENSIC_DOSSIER.md"
+        for slug, cat in CANONICAL_DOSSIER_CATEGORY_BY_REPO.items()
+    }
+    p = pathlib.Path(index_path)
+    if p.is_file():
+        try:
+            doc = json.loads(p.read_text(encoding="utf-8"))
+            for slug, rec in (doc.get("repositories") or {}).items():
+                if rec.get("dossier_url"):
+                    url_map[slug] = rec["dossier_url"]
+        except Exception:
+            pass
+    return url_map
+
+
+def resolve_clickable_dossier_url(repo_slug, raw_ref="", index_path=DOSSIER_URL_INDEX_PATH):
+    clean_repo = str(repo_slug or "").replace("WORLD-OF-METARANG/", "").strip()
+    url_map = load_canonical_dossier_index(index_path)
+    if clean_repo in url_map:
+        return url_map[clean_repo]
+    m = re.search(r"catalog/([a-z0-9-]+)/([A-Za-z0-9._-]+)/FORENSIC_DOSSIER\.md", str(raw_ref or ""))
+    if m:
+        return f"{AUDIT_ENGINE_BLOB_BASE}/catalog/{m.group(1)}/{m.group(2)}/FORENSIC_DOSSIER.md"
+    return f"{AUDIT_ENGINE_BLOB_BASE}/catalog/devops-cybersecurity/{clean_repo or 'audit-engine'}/FORENSIC_DOSSIER.md"
+
+
+def format_source_anchor_links(repo_slug, location_str, branch="main"):
+    """Format `file:line` anchor with clickable GitHub blob `#L<start>-L<end>` links."""
+    clean_repo = str(repo_slug or "").replace("WORLD-OF-METARANG/", "").strip()
+    loc = str(location_str or "").strip()
+    if not clean_repo or not loc or "https://github.com/WORLD-OF-METARANG/" in loc:
+        return f"`{loc}`" if loc else "`See Forensic Dossier`"
+
+    links = []
+    seen = set()
+    for m in FILE_ANCHOR_RE.finditer(loc):
+        fpath = m.group(1).lstrip("/")
+        if ".." in fpath:
+            continue
+        ranges = [r.strip() for r in m.group(2).split(",") if r.strip()]
+        for rng in ranges:
+            if "-" in rng:
+                s, e = rng.split("-", 1)
+                frag = f"#L{int(s)}-L{int(e)}"
+            else:
+                frag = f"#L{int(rng)}"
+            url = f"https://github.com/WORLD-OF-METARANG/{clean_repo}/blob/{branch}/{fpath}{frag}"
+            if url not in seen:
+                seen.add(url)
+                links.append(f"[`{fpath}:{rng}`]({url})")
+    if not links:
+        return f"`{loc}`"
+    return f"`{loc}` — " + " · ".join(links[:4])
+
+
 def build_bilingual_target_issue(item, parent_info):
     """Construct standardized bilingual title, canonical labels, and rich FA+EN Markdown body."""
     uid = item["task_uid"]
@@ -390,7 +499,8 @@ def build_bilingual_target_issue(item, parent_info):
     domain = item.get("domain") or REPO_DOMAIN_LABEL_MAP.get(repo_slug, "devops")
     base_score = int(item.get("base_score") or (1000 if severity == "CRITICAL" else 700 if severity == "HIGH" else 350 if severity == "MEDIUM" else 150))
     location = item.get("location") or "See Forensic Dossier"
-    dossier_ref = item.get("dossier_ref") or f"WORLD-OF-METARANG/audit-engine"
+    dossier_url = resolve_clickable_dossier_url(repo_slug, item.get("dossier_ref") or "")
+    clickable_anchor = format_source_anchor_links(repo_slug, location)
 
     summary_en, verification_cmd = extract_dossier_finding_detail(item)
     summary_fa = str(item.get("summary_fa") or "").strip()
@@ -456,8 +566,8 @@ def build_bilingual_target_issue(item, parent_info):
 
     if not summary_fa:
         summary_fa = (
-            f"یافته ممیزی `{fid}` با شدت **{sev_fa}** در مسیر `{location}` شناسایی شده است. "
-            f"جزئیات فنی و شواهد کامل در پرونده جرم‌شناسی `{dossier_ref}` ثبت شده و رفع ریشه‌ای آن به همراه تست رگرسیون خودکار الزامی است."
+            f"یافته ممیزی `{fid}` با شدت **{sev_fa}** در مسیر {clickable_anchor} شناسایی شده است. "
+            f"جزئیات فنی و شواهد کامل در [پرونده جرم‌شناسی `FORENSIC_DOSSIER.md`]({dossier_url}) ثبت شده و رفع ریشه‌ای آن به همراه تست رگرسیون خودکار الزامی است."
         )
 
     acceptance = item.get("acceptance_criteria") or [
@@ -491,8 +601,8 @@ def build_bilingual_target_issue(item, parent_info):
         f"- **Parent Hub Issue:** https://github.com/WORLD-OF-METARANG/task-hub/issues/{parent_info['number']} (`{parent_info['uid']}` — {parent_info['cluster']})",
         f"- **Master Audit Epic:** https://github.com/WORLD-OF-METARANG/task-hub/issues/74 (`EP-ORG-AUDIT-00`)",
         f"- **Task-UID:** `{uid}` · **Finding ID:** `{fid}` · **Severity:** `{severity}` · **Tier:** `{tier}` · **Base Score:** `{base_score} XP`",
-        f"- **Forensic Anchor (`file:line`):** `{location}`",
-        f"- **Forensic Dossier:** `{dossier_ref}`",
+        f"- **Forensic Anchor (`file:line`):** {clickable_anchor}",
+        f"- **Forensic Dossier:** {dossier_url}",
         "",
         "---",
         "",
