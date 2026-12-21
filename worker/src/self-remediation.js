@@ -26,7 +26,6 @@ const FAILED_CHECK_CONCLUSIONS = new Set([
   "failure",
   "timed_out",
   "action_required",
-  "cancelled",
 ]);
 
 export function normalizeGithubLogin(login) {
@@ -52,11 +51,27 @@ export function hasRegressionTestFile(files = []) {
 
 export function didCiCheckRunsPass(checkRuns = []) {
   if (!Array.isArray(checkRuns) || checkRuns.length === 0) return true;
-  return !checkRuns.some(
-    (r) =>
-      String(r?.status || "").toLowerCase() === "completed" &&
-      FAILED_CHECK_CONCLUSIONS.has(String(r?.conclusion || "").toLowerCase())
-  );
+  const latestByName = new Map();
+  let idx = 0;
+  for (const run of checkRuns) {
+    idx += 1;
+    const status = String(run?.status || "").toLowerCase();
+    const conclusion = String(run?.conclusion || "").toLowerCase();
+    if (status !== "completed" || conclusion === "cancelled") continue;
+    const key = String(run?.name || `check-${idx}`).trim().toLowerCase();
+    const prev = latestByName.get(key);
+    const ts = String(run?.completed_at || run?.started_at || "");
+    const prevTs = String(prev?.completed_at || prev?.started_at || "");
+    const id = Number(run?.id || idx);
+    const prevId = Number(prev?.id || 0);
+    if (!prev || ts > prevTs || (ts === prevTs && id >= prevId)) {
+      latestByName.set(key, { conclusion, completed_at: ts, id });
+    }
+  }
+  for (const entry of latestByName.values()) {
+    if (FAILED_CHECK_CONCLUSIONS.has(entry.conclusion)) return false;
+  }
+  return true;
 }
 
 export function extractFindingIdFromTaskUid(taskUid) {

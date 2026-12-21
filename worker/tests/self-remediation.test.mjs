@@ -184,8 +184,22 @@ test("helper utilities detect regression test files, CI outcomes, and finding ID
   assert.equal(hasRegressionTestFile([{ filename: "tests/test_workflows.py", status: "added" }]), true);
   assert.equal(hasRegressionTestFile([{ filename: "src/app/route.ts", status: "modified" }]), false);
   assert.equal(hasRegressionTestFile([{ filename: "tests/old.test.ts", status: "removed" }]), false);
-  assert.equal(didCiCheckRunsPass([{ status: "completed", conclusion: "success" }]), true);
-  assert.equal(didCiCheckRunsPass([{ status: "completed", conclusion: "failure" }]), false);
+  assert.equal(didCiCheckRunsPass([{ name: "auto-ci", status: "completed", conclusion: "success" }]), true);
+  assert.equal(didCiCheckRunsPass([{ name: "auto-ci", status: "completed", conclusion: "failure" }]), false);
+  assert.equal(
+    didCiCheckRunsPass([
+      { id: 1, name: "security-gate", status: "completed", conclusion: "cancelled", completed_at: "2026-12-21T11:58:00Z" },
+      { id: 2, name: "security-gate", status: "completed", conclusion: "success", completed_at: "2026-12-21T12:00:00Z" },
+    ]),
+    true
+  );
+  assert.equal(
+    didCiCheckRunsPass([
+      { id: 1, name: "auto-ci", status: "completed", conclusion: "failure", completed_at: "2026-12-21T11:58:00Z" },
+      { id: 2, name: "auto-ci", status: "completed", conclusion: "success", completed_at: "2026-12-21T12:00:00Z" },
+    ]),
+    true
+  );
   assert.equal(extractFindingIdFromTaskUid("MR-FIX-GITHUB-SEC-GH-01"), "SEC-GH-01");
 });
 

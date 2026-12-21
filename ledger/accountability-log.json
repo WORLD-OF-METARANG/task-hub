@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "protocol_id": "GOV-PROTO-2026-001",
   "protocol_reference": "WORLD-OF-METARANG/executive-specs/governance/ACCOUNTABILITY_AND_SURGICAL_PURGE_PROTOCOL.md",
-  "updated_at": "2026-12-21T11:30:37Z",
+  "updated_at": "2026-12-21T12:23:34Z",
   "penalty_policy": {
     "severity_base_xp": {
       "CRITICAL": -800,
@@ -1693,7 +1693,7 @@
       "repeat_escalation_multiplier": 1.0,
       "effective_xp_penalty": -400.0,
       "self_remediation_forgiveness_pct": 75,
-      "self_remediated": false,
+      "self_remediated": true,
       "location": ".github/workflows/metarang-core.yml:16-20,37, .github/CODEOWNERS:11, README.md, CONTRIBUTING.md",
       "title": "SEC-UI-04",
       "responsible_author": {
@@ -1720,7 +1720,17 @@
           "subject": "Revise README.md for MetaRang design system details",
           "location": ".github/workflows/metarang-core.yml:16-20,37, .github/CODEOWNERS:11, README.md, CONTRIBUTING.md"
         }
-      ]
+      ],
+      "remediation_status": "SELF_REMEDIATED",
+      "base_escalated_penalty_xp": -400.0,
+      "effective_penalty_xp": -100.0,
+      "forgiven_xp": 300.0,
+      "remediated_by": "@hosseinqadiri",
+      "remediated_task_uid": "MR-FIX-UIUX-SEC-UI-04",
+      "remediated_pr_url": "https://github.com/WORLD-OF-METARANG/ui-ux/pull/31",
+      "remediated_at": "2026-12-21T12:03:45Z",
+      "regression_test_verified": true,
+      "ci_passed_verified": true
     },
     {
       "incident_id": "INC-2026-ASSETS-021",
@@ -2037,7 +2047,7 @@
       "repeat_escalation_multiplier": 1.0,
       "effective_xp_penalty": -800.0,
       "self_remediation_forgiveness_pct": 75,
-      "self_remediated": false,
+      "self_remediated": true,
       "location": "templates/metarang-core.yml:20-45",
       "title": "SEC-GH-01",
       "responsible_author": {
@@ -2064,7 +2074,17 @@
           "subject": "feat(org): bootstrap WORLD-OF-METARANG governance, nested teams & zero-touch CI/CD core",
           "location": "templates/metarang-core.yml:20-45"
         }
-      ]
+      ],
+      "remediation_status": "SELF_REMEDIATED",
+      "base_escalated_penalty_xp": -800.0,
+      "effective_penalty_xp": -200.0,
+      "forgiven_xp": 600.0,
+      "remediated_by": "@hosseinqadiri",
+      "remediated_task_uid": "MR-FIX-GITHUB-SEC-GH-01",
+      "remediated_pr_url": "https://github.com/WORLD-OF-METARANG/.github/pull/9",
+      "remediated_at": "2026-12-21T11:31:09Z",
+      "regression_test_verified": true,
+      "ci_passed_verified": true
     },
     {
       "incident_id": "INC-2026-TASKHU-029",

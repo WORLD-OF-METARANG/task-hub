@@ -2602,7 +2602,7 @@
       "reliability_100": 98.8,
       "review_rounds": 0,
       "has_regression_test": true,
-      "ci_passed": false,
+      "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-FIX-UIUX-SEC-UI-04.md"
     },
     {
@@ -2640,6 +2640,42 @@
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-FIX-METARA-SEC-MED-03.md"
+    },
+    {
+      "task_uid": "MR-FIX-GITHUB-SEC-GH-01",
+      "target_repo": ".github",
+      "science_branch": "devops-cybersecurity",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/.github/pull/9",
+      "merged_at": "2026-12-21T11:31:09Z",
+      "base_score": 1000,
+      "gamma_multiplier": 1,
+      "q_exec": 1.25,
+      "final_score": 1250,
+      "reliability_100": 100.0,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-FIX-GITHUB-SEC-GH-01.md"
+    },
+    {
+      "task_uid": "MR-FIX-GITHUB-SEC-GH-02",
+      "target_repo": ".github",
+      "science_branch": "devops-cybersecurity",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/.github/pull/9",
+      "merged_at": "2026-12-21T11:31:09Z",
+      "base_score": 700,
+      "gamma_multiplier": 1,
+      "q_exec": 1.25,
+      "final_score": 875,
+      "reliability_100": 100.0,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-FIX-GITHUB-SEC-GH-02.md"
     }
   ]
 }
