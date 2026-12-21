@@ -81,11 +81,14 @@
 
 | رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | `Unclaimed (@abbasajorlou1371)` | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+91,850.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/abbasajorlou1371.md) |
-| 2 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+38,830.8\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
-| 3 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+21,825.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
-| 4 | `Unclaimed (@mraura-dev)` | @mraura-dev | $\color{#16a34a}{\textbf{+11,475.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/mraura-dev.md) |
-| 5 | `Unclaimed (@parsabr80)` | @parsabr80 | $\color{#16a34a}{\textbf{+1,400.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/parsabr80.md) |
-| 6 | `Unclaimed (@loveumom)` | @loveumom | $\color{#16a34a}{\textbf{+950.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/loveumom.md) |
-| 7 | `Unclaimed (@Ali0011k)` | @Ali0011k | $\color{#16a34a}{\textbf{+175.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/Ali0011k.md) |
-| 8 | `Unclaimed (@parhamaminloo)` | @parhamaminloo | $\color{#16a34a}{\textbf{+150.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/parhamaminloo.md) |
+| 1 | `Unclaimed (@abbasajorlou1371)` | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+151,051.7\ XP}}$ | [مشاهده رزومه](../contributors/profiles/abbasajorlou1371.md) |
+| 2 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+31,441.1\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 3 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+23,978.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
+| 4 | `Unclaimed (@loveumom)` | @loveumom | $\color{#16a34a}{\textbf{+3,675.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/loveumom.md) |
+| 5 | `Unclaimed (@mraura-dev)` | @mraura-dev | $\color{#16a34a}{\textbf{+2,825.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/mraura-dev.md) |
+| 6 | `Unclaimed (@git-abbas-ajorloo)` | @git-abbas-ajorloo | $\color{#16a34a}{\textbf{+2,650.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/git-abbas-ajorloo.md) |
+| 7 | `Unclaimed (@AmirHosseinAminiDev)` | @AmirHosseinAminiDev | $\color{#16a34a}{\textbf{+1,200.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/AmirHosseinAminiDev.md) |
+| 8 | `Unclaimed (@parhamaminloo)` | @parhamaminloo | $\color{#16a34a}{\textbf{+600.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/parhamaminloo.md) |
+| 9 | `Unclaimed (@git-root)` | @git-root | $\color{#16a34a}{\textbf{+350.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/git-root.md) |
+| 10 | `Unclaimed (@parsabr80)` | @parsabr80 | $\color{#16a34a}{\textbf{+250.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/parsabr80.md) |
+| 11 | `Unclaimed (@Ali0011k)` | @Ali0011k | $\color{#16a34a}{\textbf{+75.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/Ali0011k.md) |

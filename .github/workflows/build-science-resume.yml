@@ -72,6 +72,7 @@ jobs:
 
           STAGE_PATHS=(
             README.md
+            docs/i18n
             .github/ISSUE_TEMPLATE
             sciences
             contributors
@@ -81,6 +82,12 @@ jobs:
             ledger/org-39-repo-audit-report.json
             ledger/discussions-publication-queue.json
             ledger/tasks-index.json
+            ledger/contributors-xp.json
+            ledger/contributors-master-sheet.json
+            ledger/historical-deliveries.json
+            ledger/historical-tasks-catalog.json
+            ledger/supervisor-reviews.json
+            ledger/accountability-log.json
           )
 
           PUSHED=0

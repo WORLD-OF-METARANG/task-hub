@@ -601,7 +601,7 @@ export async function handleAccountabilityAppealEvent(event, payload, env, helpe
 
   const profilePath = isValidCitizenId(finalCitizenId)
     ? `contributors/profiles/${finalCitizenId}.md`
-    : `contributors/profiles/unclaimed/${authCheck.expectedOwnerLogin}.md`;
+    : `contributors/profiles/${authCheck.expectedOwnerLogin}.md`;
   const profileUrl = `https://github.com/${env.GITHUB_ORG}/${hubRepo}/blob/${hubBranch}/${profilePath}`;
 
   const receiptBody = [

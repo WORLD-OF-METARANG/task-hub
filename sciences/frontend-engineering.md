@@ -70,14 +70,14 @@
 
 | رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+63,573.5\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
-| 2 | `Unclaimed (@parsabr80)` | @parsabr80 | $\color{#16a34a}{\textbf{+41,675.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/parsabr80.md) |
-| 3 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+28,467.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
-| 4 | `Unclaimed (@warchief98)` | @warchief98 | $\color{#16a34a}{\textbf{+18,150.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/warchief98.md) |
-| 5 | `Unclaimed (@ehsanmarkazi)` | @ehsanmarkazi | $\color{#16a34a}{\textbf{+15,750.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/ehsanmarkazi.md) |
-| 6 | `Unclaimed (@abbasajorlou1371)` | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+12,000.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/abbasajorlou1371.md) |
-| 7 | `Unclaimed (@m6hdix)` | @m6hdix | $\color{#16a34a}{\textbf{+11,650.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/m6hdix.md) |
-| 8 | `Unclaimed (@warchief99)` | @warchief99 | $\color{#16a34a}{\textbf{+3,725.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/warchief99.md) |
-| 9 | `Unclaimed (@mraura-dev)` | @mraura-dev | $\color{#16a34a}{\textbf{+3,550.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/mraura-dev.md) |
-| 10 | `Unclaimed (@itosoftco)` | @itosoftco | $\color{#16a34a}{\textbf{+675.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/itosoftco.md) |
-| 11 | `Unclaimed (@Ali0011k)` | @Ali0011k | $\color{#16a34a}{\textbf{+175.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/Ali0011k.md) |
+| 1 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+64,123.1\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
+| 2 | `Unclaimed (@m6hdix)` | @m6hdix | $\color{#16a34a}{\textbf{+49,030.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/m6hdix.md) |
+| 3 | `Unclaimed (@parsabr80)` | @parsabr80 | $\color{#16a34a}{\textbf{+32,500.3\ XP}}$ | [مشاهده رزومه](../contributors/profiles/parsabr80.md) |
+| 4 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+20,743.5\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 5 | `Unclaimed (@warchief98)` | @warchief98 | $\color{#16a34a}{\textbf{+20,095.8\ XP}}$ | [مشاهده رزومه](../contributors/profiles/warchief98.md) |
+| 6 | `Unclaimed (@ehsanmarkazi)` | @ehsanmarkazi | $\color{#16a34a}{\textbf{+19,975.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/ehsanmarkazi.md) |
+| 7 | `Unclaimed (@abbasajorlou1371)` | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+16,517.9\ XP}}$ | [مشاهده رزومه](../contributors/profiles/abbasajorlou1371.md) |
+| 8 | `Unclaimed (@mraura-dev)` | @mraura-dev | $\color{#16a34a}{\textbf{+3,200.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/mraura-dev.md) |
+| 9 | `Unclaimed (@itosoftco)` | @itosoftco | $\color{#16a34a}{\textbf{+675.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/itosoftco.md) |
+| 10 | `Unclaimed (@warchief99)` | @warchief99 | $\color{#16a34a}{\textbf{+150.4\ XP}}$ | [مشاهده رزومه](../contributors/profiles/warchief99.md) |
+| 11 | `Unclaimed (@Ali0011k)` | @Ali0011k | $\color{#16a34a}{\textbf{+4.5\ XP}}$ | [مشاهده رزومه](../contributors/profiles/Ali0011k.md) |

@@ -63,6 +63,8 @@ def build_specialist_summary_payloads(repo_slug=DEFAULT_REPO_SLUG, hub_root=REPO
     completions_doc = rebuild_ledgers.load_json(hub_root / "ledger/verified-completions.json")
     historical_path = hub_root / "ledger/historical-deliveries.json"
     historical_doc = rebuild_ledgers.load_json(historical_path) if historical_path.exists() else {"deliveries": []}
+    supervisor_path = hub_root / "ledger/supervisor-reviews.json"
+    supervisor_doc = rebuild_ledgers.load_json(supervisor_path) if supervisor_path.exists() else {"reviews": []}
     accountability_path = hub_root / "ledger/accountability-log.json"
     accountability_doc = rebuild_ledgers.load_json(accountability_path) if accountability_path.exists() else {"records": []}
     registry = rebuild_ledgers.load_json(hub_root / "schema/repo-registry.json")
@@ -72,6 +74,7 @@ def build_specialist_summary_payloads(repo_slug=DEFAULT_REPO_SLUG, hub_root=REPO
         historical_doc,
         accountability_doc,
         registry=registry,
+        supervisor_doc=supervisor_doc,
     )
     ranked = dual["ranked"]
     total_contributors = len(ranked)
