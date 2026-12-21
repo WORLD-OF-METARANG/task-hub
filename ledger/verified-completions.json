@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-21T13:29:10.915Z",
+  "updated_at": "2026-12-21T13:44:33.135Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -2869,6 +2869,24 @@
       "gamma_multiplier": 1,
       "q_exec": 1.25,
       "final_score": 1875,
+      "reliability_100": 99.5,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-STAGE1-CROSSREPO-ARBITER-TH04-AND-DOSSIER-LINKS.md"
+    },
+    {
+      "task_uid": "MR-STAGE1-CROSSREPO-ARBITER-TH04-AND-DOSSIER-LINKS",
+      "target_repo": "web-nextjs",
+      "science_branch": "frontend-engineering",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/web-nextjs/pull/259",
+      "merged_at": "2026-12-21T13:44:28Z",
+      "base_score": 1550,
+      "gamma_multiplier": 1,
+      "q_exec": 1.25,
+      "final_score": 1937.5,
       "reliability_100": 99.5,
       "review_rounds": 0,
       "has_regression_test": true,
