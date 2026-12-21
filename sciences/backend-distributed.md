@@ -82,7 +82,7 @@
 | رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
 | 1 | `Unclaimed (@abbasajorlou1371)` | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+151,051.7\ XP}}$ | [مشاهده رزومه](../contributors/profiles/abbasajorlou1371.md) |
-| 2 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+31,441.1\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 2 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+32,302.1\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
 | 3 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+23,978.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
 | 4 | `Unclaimed (@loveumom)` | @loveumom | $\color{#16a34a}{\textbf{+3,675.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/loveumom.md) |
 | 5 | `Unclaimed (@mraura-dev)` | @mraura-dev | $\color{#16a34a}{\textbf{+2,825.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/mraura-dev.md) |
