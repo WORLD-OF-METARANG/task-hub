@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-21T06:20:57Z",
+  "updated_at": "2026-12-21T07:29:38.396Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -1727,6 +1727,21 @@
       ],
       "issue_number": 124,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/124",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "EP-MFL-CORE-00",
+      "epic_uid": "EP-MFL-CORE-00",
+      "target_repo": "multiverse-foundation",
+      "science_branch": "backend-distributed",
+      "tier": "L4-architect",
+      "base_score": 2000,
+      "template_version": "2.2.0",
+      "stage": "backlog",
+      "sla_due": "",
+      "depends_on": [],
+      "issue_number": 127,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/127",
       "source": "google-sheets"
     }
   ]
