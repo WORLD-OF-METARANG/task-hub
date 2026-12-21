@@ -186,6 +186,21 @@ def compute_historical_award(tier, delivery_mode="merged_pr"):
     return base, mult, awarded
 
 
+FINDING_ID_FROM_UID_RE = re.compile(
+    r"^MR-(?:FIX|AUDIT)-[A-Z0-9]+-((?:SEC|PERF|DEBT|ARCH|GAP)-[A-Z0-9-]+)$",
+    re.IGNORECASE,
+)
+
+
+def extract_finding_id_from_task_uid(task_uid):
+    m = FINDING_ID_FROM_UID_RE.match(str(task_uid or "").strip().upper())
+    return m.group(1).upper() if m else ""
+
+
+def _normalize_repo_slug_lower(repo):
+    return re.sub(r"^WORLD-OF-METARANG/", "", str(repo or ""), flags=re.IGNORECASE).strip().lower()
+
+
 def compute_effective_incident_penalties(record):
     """Computes active author penalty (respecting 75% Self-Remediated forgiveness) & 33% Preview Miss."""
     sev = str(record.get("severity") or "MEDIUM").upper()
@@ -194,15 +209,24 @@ def compute_effective_incident_penalties(record):
         base = -base
     occ = int(record.get("occurrence_in_category", 1) or 1)
     mult = float(record.get("repeat_escalation_multiplier") or compute_repeat_escalation_multiplier(occ))
-    effective = float(record.get("effective_xp_penalty", round(base * mult, 1)))
-    if effective > 0:
-        effective = -effective
+
+    raw_base_escalated = record.get("base_escalated_penalty_xp")
+    if raw_base_escalated is None:
+        raw_base_escalated = record.get("effective_xp_penalty", round(base * mult, 1))
+    base_escalated = float(raw_base_escalated)
+    if base_escalated > 0:
+        base_escalated = -base_escalated
+    base_escalated = round(base_escalated, 1)
 
     forgiveness_pct = float(record.get("self_remediation_forgiveness_pct", 75) or 75)
-    if bool(record.get("self_remediated")):
-        active_author_xp = round(effective * (1.0 - forgiveness_pct / 100.0), 1)
+    remed_status = str(record.get("remediation_status") or "").strip().upper()
+    is_self_remediated = remed_status == "SELF_REMEDIATED" or bool(record.get("self_remediated"))
+    if is_self_remediated:
+        active_author_xp = round(base_escalated * (1.0 - forgiveness_pct / 100.0), 1)
+        forgiven_xp = round(abs(base_escalated - active_author_xp), 1)
     else:
-        active_author_xp = round(effective, 1)
+        active_author_xp = round(base_escalated, 1)
+        forgiven_xp = 0.0
 
     pm = record.get("preview_miss_reviewer") or {}
     pm_applicable = bool(pm.get("applicable")) and bool(normalize_github_login(pm.get("github_login")))
@@ -221,10 +245,166 @@ def compute_effective_incident_penalties(record):
     return {
         "base_xp_penalty": round(base, 1),
         "repeat_escalation_multiplier": mult,
-        "effective_xp_penalty": round(effective, 1),
+        "base_escalated_penalty_xp": base_escalated,
+        "effective_xp_penalty": base_escalated,
+        "effective_penalty_xp": active_author_xp,
+        "forgiven_xp": forgiven_xp,
         "active_author_xp": active_author_xp,
         "preview_miss_applicable": pm_applicable,
         "preview_miss_xp": pm_xp,
+    }
+
+
+def reconcile_accountability_remediations(completions_doc, accountability_doc, dispatch_state_doc=None):
+    """
+    Deterministic 75% Self-Remediation & Peer-Remediation Reconciliation (`GOV-PROTO-2026-001`):
+    Inspects verified completions with `has_regression_test: true` (and `ci_passed != False`)
+    against `ledger/accountability-log.json` and `ledger/forensic-bug-dispatch-state.json`:
+      - Same author (`merged_pr_author.lower() == attributed_author.lower()`) with regression test & passing CI:
+          -> `remediation_status = "SELF_REMEDIATED"`, `self_remediated = True`,
+             `effective_penalty_xp = round(base_escalated_penalty_xp * 0.25, 1)`, `forgiven_xp` recorded.
+      - Different contributor:
+          -> `remediation_status = "REMEDIATED_BY_PEER"`, `self_remediated = False`,
+             original author's full historical penalty preserved (`forgiven_xp = 0.0`).
+    """
+    records = (accountability_doc or {}).get("records") or []
+    completions = (completions_doc or {}).get("completions") or []
+    dispatched = (dispatch_state_doc or {}).get("dispatched") or {}
+    if not records or not completions:
+        return {"changed": False, "self_remediated": 0, "peer_remediated": 0, "transitions": []}
+
+    changed = False
+    self_count = 0
+    peer_count = 0
+    transitions = []
+
+    for comp in completions:
+        if not isinstance(comp, dict):
+            continue
+        pr_author = normalize_github_login(comp.get("github"))
+        task_uid = str(comp.get("task_uid") or "").strip().upper()
+        if not pr_author or not task_uid:
+            continue
+
+        has_reg_test = bool(comp.get("has_regression_test"))
+        ci_passed = comp.get("ci_passed", True) is not False
+        comp_repo = _normalize_repo_slug_lower(comp.get("target_repo"))
+        d_entry = dispatched.get(task_uid) if isinstance(dispatched, dict) else None
+        finding_id = str(
+            comp.get("finding_id")
+            or (d_entry.get("finding_id") if isinstance(d_entry, dict) else "")
+            or extract_finding_id_from_task_uid(task_uid)
+        ).strip().upper()
+        d_repo = _normalize_repo_slug_lower(
+            (d_entry.get("target_repo") if isinstance(d_entry, dict) else "") or comp_repo
+        )
+        explicit_inc_ids = {
+            str(x).strip().upper()
+            for x in (
+                (comp.get("incident_ids") or [])
+                + (d_entry.get("incident_ids") if isinstance(d_entry, dict) and isinstance(d_entry.get("incident_ids"), list) else [])
+            )
+            if str(x).strip()
+        }
+
+        for rec in records:
+            rec_inc_id = str(rec.get("incident_id") or "").strip().upper()
+            rec_uid = str(rec.get("task_uid") or "").strip().upper()
+            rec_finding = str(rec.get("finding_id") or "").strip().upper()
+            rec_repo = _normalize_repo_slug_lower(rec.get("pilot_repo") or rec.get("repository"))
+
+            matched = False
+            if rec_inc_id and rec_inc_id in explicit_inc_ids:
+                matched = True
+            elif rec_uid and rec_uid == task_uid:
+                matched = True
+            elif finding_id and rec_finding == finding_id and d_repo and rec_repo == d_repo:
+                matched = True
+
+            if not matched:
+                continue
+
+            attributed = normalize_github_login((rec.get("responsible_author") or {}).get("github_login"))
+            if not attributed:
+                continue
+
+            pen = compute_effective_incident_penalties(rec)
+            base_escalated = pen["base_escalated_penalty_xp"]
+            forgiveness_pct = float(rec.get("self_remediation_forgiveness_pct", 75) or 75)
+            prev_status = str(rec.get("remediation_status") or "").strip().upper()
+            same_author = pr_author.lower() == attributed.lower()
+
+            if same_author:
+                if not has_reg_test or not ci_passed:
+                    continue
+                eff_pen = round(base_escalated * (1.0 - forgiveness_pct / 100.0), 1)
+                forgiven = round(abs(base_escalated - eff_pen), 1)
+                already = (
+                    prev_status == "SELF_REMEDIATED"
+                    and bool(rec.get("self_remediated"))
+                    and round(float(rec.get("effective_penalty_xp", 0.0)), 1) == eff_pen
+                    and round(float(rec.get("forgiven_xp", 0.0)), 1) == forgiven
+                )
+                rec["remediation_status"] = "SELF_REMEDIATED"
+                rec["self_remediated"] = True
+                rec["base_escalated_penalty_xp"] = base_escalated
+                rec["effective_penalty_xp"] = eff_pen
+                rec["forgiven_xp"] = forgiven
+                rec["remediated_by"] = f"@{pr_author}"
+                rec["remediated_task_uid"] = task_uid
+                if comp.get("pr_url"):
+                    rec["remediated_pr_url"] = comp["pr_url"]
+                if comp.get("merged_at"):
+                    rec["remediated_at"] = comp["merged_at"]
+                rec["regression_test_verified"] = True
+                rec["ci_passed_verified"] = True
+                if not already:
+                    changed = True
+                    self_count += 1
+                    transitions.append({
+                        "incident_id": rec.get("incident_id"),
+                        "remediation_status": "SELF_REMEDIATED",
+                        "forgiven_xp": forgiven,
+                        "effective_penalty_xp": eff_pen,
+                    })
+            else:
+                if prev_status == "SELF_REMEDIATED" or bool(rec.get("self_remediated")):
+                    continue
+                if not has_reg_test and not comp.get("pr_url"):
+                    continue
+                already = (
+                    prev_status == "REMEDIATED_BY_PEER"
+                    and not bool(rec.get("self_remediated"))
+                    and round(float(rec.get("effective_penalty_xp", 0.0)), 1) == base_escalated
+                )
+                rec["remediation_status"] = "REMEDIATED_BY_PEER"
+                rec["self_remediated"] = False
+                rec["base_escalated_penalty_xp"] = base_escalated
+                rec["effective_penalty_xp"] = base_escalated
+                rec["forgiven_xp"] = 0.0
+                rec["remediated_by"] = f"@{pr_author}"
+                rec["remediated_task_uid"] = task_uid
+                if comp.get("pr_url"):
+                    rec["remediated_pr_url"] = comp["pr_url"]
+                if comp.get("merged_at"):
+                    rec["remediated_at"] = comp["merged_at"]
+                rec["regression_test_verified"] = has_reg_test
+                rec["ci_passed_verified"] = ci_passed
+                if not already:
+                    changed = True
+                    peer_count += 1
+                    transitions.append({
+                        "incident_id": rec.get("incident_id"),
+                        "remediation_status": "REMEDIATED_BY_PEER",
+                        "forgiven_xp": 0.0,
+                        "effective_penalty_xp": base_escalated,
+                    })
+
+    return {
+        "changed": changed,
+        "self_remediated": self_count,
+        "peer_remediated": peer_count,
+        "transitions": transitions,
     }
 
 
@@ -1025,7 +1205,14 @@ def render_contributor_profile_markdown(st):
         for inc in st["accountability_incidents"]:
             repo_s = re.sub(r"^WORLD-OF-METARANG/", "", str(inc.get("pilot_repo") or inc.get("repository") or ""), flags=re.IGNORECASE)
             inc_id_u = str(inc.get("incident_id") or "").strip().upper()
-            remed = "✅ Self-Remediated (75% forgiven)" if inc.get("self_remediated") else "⏳ Open (75% forgiveness eligible)"
+            remed_status = str(inc.get("remediation_status") or "").strip().upper()
+            if remed_status == "SELF_REMEDIATED" or inc.get("self_remediated"):
+                remed = "🛡️ Self-Remediated (75% Forgiven)"
+            elif remed_status == "REMEDIATED_BY_PEER":
+                peer_by = inc.get("remediated_by") or "peer"
+                remed = f"🤝 Remediated by Peer ({peer_by})"
+            else:
+                remed = "⏳ Open (75% forgiveness eligible)"
             if inc_id_u in contested_inc_set or inc.get("appeal_status") == "APPEAL_FILED_PENDING_AI_ARBITRATION":
                 remed = f"{remed} · {APPEAL_PENDING_STATUS_FA}"
             mult = inc.get("repeat_escalation_multiplier", 1.0)
@@ -1437,6 +1624,8 @@ def main():
     accountability_doc = load_json(accountability_path) if os.path.exists(accountability_path) else {"records": []}
     appeals_path = "ledger/accountability-appeals.json"
     appeals_doc = load_json(appeals_path) if os.path.exists(appeals_path) else {"appeals": {}}
+    dispatch_state_path = "ledger/forensic-bug-dispatch-state.json"
+    dispatch_state_doc = load_json(dispatch_state_path) if os.path.exists(dispatch_state_path) else None
 
     # Auto-claim hook: bind any unclaimed records whose GitHub login now has a verified HM-ID
     claim_res = auto_claim_unclaimed_contributors(
@@ -1447,9 +1636,19 @@ def main():
         supervisor_doc=supervisor_doc,
         catalog_doc=catalog_doc,
     )
+
+    # Automated 75% Self-Remediated forgiveness & peer-remediation reconciliation
+    remed_res = reconcile_accountability_remediations(
+        completions,
+        accountability_doc,
+        dispatch_state_doc=dispatch_state_doc,
+    )
+    if remed_res["changed"]:
+        accountability_doc["updated_at"] = now_iso
+
     if claim_res["hist_changed"] and os.path.exists(historical_path):
         write_json(historical_path, historical_doc)
-    if claim_res["acc_changed"] and os.path.exists(accountability_path):
+    if (claim_res["acc_changed"] or remed_res["changed"]) and os.path.exists(accountability_path):
         write_json(accountability_path, accountability_doc)
     if claim_res["sup_changed"] and os.path.exists(supervisor_path):
         write_json(supervisor_path, supervisor_doc)

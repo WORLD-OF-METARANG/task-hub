@@ -13,7 +13,7 @@
     "owning_teams": [
       "governance-task-ledger"
     ],
-    "has_agents_md": false
+    "has_agents_md": true
   },
   "hyperscale_profile": {
     "target_user_scale": "100M+_concurrent_ecosystem",
@@ -37,7 +37,15 @@
     "web3_client_stack": []
   },
   "pre_merge_refactor_guards": {
-    "atomic_lock_peers": [],
+    "atomic_lock_peers": [
+      "ci-actions",
+      "github-bale-router",
+      "repo-topology",
+      "code-graph",
+      "audit-engine",
+      "executive-specs",
+      "metarang-media"
+    ],
     "breaking_change_globs": [
       "**/*.proto",
       "**/*openapi*.*",
@@ -47,7 +55,10 @@
       "**/migrations/*.sql",
       "wrangler.toml"
     ],
-    "mandatory_verification_commands": [],
+    "mandatory_verification_commands": [
+      "pytest -v",
+      "npm --prefix worker test"
+    ],
     "require_code_graph_blast_radius": true,
     "require_task_hub_linked_issue": true
   },
