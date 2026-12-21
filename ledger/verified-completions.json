@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-21T07:58:43.060Z",
+  "updated_at": "2026-12-21T09:03:20.234Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -2326,6 +2326,22 @@
       "reliability_100": 98.8,
       "review_rounds": 0,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-IDEA-RFC-001-BIRTH-REPO041-MFL.md"
+    },
+    {
+      "task_uid": "MR-ARB-CHRONOLOGICAL-BILINGUAL-01",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/130",
+      "merged_at": "2026-12-21T09:03:15Z",
+      "base_score": 250,
+      "gamma_multiplier": 1,
+      "q_exec": 1.25,
+      "final_score": 312.5,
+      "reliability_100": 99.3,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-ARB-CHRONOLOGICAL-BILINGUAL-01.md"
     }
   ]
 }
