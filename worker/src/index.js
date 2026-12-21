@@ -30,6 +30,11 @@ import {
   isAppealSlashCommand,
   handleAccountabilityAppealEvent,
 } from "./accountability-appeals.js";
+import {
+  hasRegressionTestFile,
+  didCiCheckRunsPass,
+  applyRemediationToAccountabilityLog,
+} from "./self-remediation.js";
 /**
  * WORLD-OF-METARANG Governance & Task Hub Worker (v2.1.0)
  *
@@ -506,6 +511,73 @@ async function claimUnclaimedProfileOnMerge(env, githubLogin, citizenId) {
     removed_unclaimed_profile: removedUnclaimedProfile,
     migrated_profile_path: targetProfilePath,
   };
+}
+
+async function reconcileAccountabilityRemediationOnMerge(
+  env,
+  {
+    taskUids = [],
+    targetRepo = "",
+    prAuthorLogin = "",
+    prUrl = "",
+    prNumber = null,
+    mergedAt = "",
+    hasRegressionTest = false,
+    ciPassed = true,
+  } = {}
+) {
+  let dispatchStateDoc = null;
+  try {
+    const dispFile = await getRepoFile(env, env.HUB_REPO, "ledger/forensic-bug-dispatch-state.json", env.HUB_BRANCH);
+    dispatchStateDoc = JSON.parse(dispFile.text);
+  } catch {
+    dispatchStateDoc = null;
+  }
+
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    let accFile;
+    try {
+      accFile = await getRepoFile(env, env.HUB_REPO, "ledger/accountability-log.json", env.HUB_BRANCH);
+    } catch {
+      return { updatedCount: 0, selfRemediatedCount: 0, peerRemediatedCount: 0, totalForgivenXp: 0, transitions: [] };
+    }
+    const accDoc = JSON.parse(accFile.text);
+    const res = applyRemediationToAccountabilityLog({
+      accountabilityDoc: accDoc,
+      dispatchStateDoc,
+      taskUids,
+      targetRepo,
+      prAuthorLogin,
+      prUrl,
+      prNumber,
+      mergedAt,
+      hasRegressionTest,
+      ciPassed,
+    });
+    if (res.updatedCount === 0) {
+      return res;
+    }
+    accDoc.updated_at = new Date().toISOString();
+    const summaryLabel =
+      res.selfRemediatedCount > 0
+        ? `75% self-remediation forgiveness (+${res.totalForgivenXp} XP forgiven)`
+        : `peer remediation recorded (${res.peerRemediatedCount} incident(s))`;
+    try {
+      await putRepoFile(
+        env,
+        env.HUB_REPO,
+        "ledger/accountability-log.json",
+        JSON.stringify(accDoc, null, 2) + "\n",
+        `chore(accountability): ${summaryLabel} for ${taskUids.join(", ")}`,
+        env.HUB_BRANCH,
+        accFile.sha
+      );
+      return res;
+    } catch (err) {
+      if (attempt === 4 || !String(err.message || "").includes("409")) throw err;
+    }
+  }
+  return { updatedCount: 0, selfRemediatedCount: 0, peerRemediatedCount: 0, totalForgivenXp: 0, transitions: [] };
 }
 
 async function notifyBale(env, text, repoName = "task-hub", meta = {}) {
@@ -1811,6 +1883,24 @@ async function handleGithubWebhook(request, env, ctx) {
     const reviews = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repoName}/pulls/${pr.number}/reviews`);
     const changeRounds = reviews.filter((r) => r.state === "CHANGES_REQUESTED").length;
 
+    // Inspect PR changed files & check runs for deterministic Self-Remediation regression-test + CI verification
+    let prChangedFiles = [];
+    try {
+      const filesResp = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repoName}/pulls/${pr.number}/files?per_page=100`);
+      if (Array.isArray(filesResp)) prChangedFiles = filesResp;
+    } catch {}
+    const hasRegressionTest = hasRegressionTestFile(prChangedFiles);
+
+    let ciPassed = true;
+    if (pr.head?.sha) {
+      try {
+        const checksResp = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repoName}/commits/${pr.head.sha}/check-runs?per_page=100`);
+        if (Array.isArray(checksResp?.check_runs)) {
+          ciPassed = didCiCheckRunsPass(checksResp.check_runs);
+        }
+      } catch {}
+    }
+
     // Fetch PR comments to extract Gemini AI Spec Gate evaluation JSON & summary
     const comments = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repoName}/issues/${pr.number}/comments`);
     const aiComments = comments.filter((c) => (c.body || "").includes("<!-- METARANG-AI-REVIEW"));
@@ -1906,6 +1996,8 @@ async function handleGithubWebhook(request, env, ctx) {
         final_score: finalScore,
         reliability_100: Math.round(weighted100 * 10) / 10,
         review_rounds: changeRounds,
+        has_regression_test: hasRegressionTest,
+        ci_passed: ciPassed,
         evaluation_path: evalPath,
         eval_doc: evalDoc,
         weighted100,
@@ -2037,6 +2129,21 @@ async function handleGithubWebhook(request, env, ctx) {
       error: err?.message || String(err),
     }));
 
+    // Automated 75% Self-Remediated Forgiveness & Peer-Remediation Hook (GOV-PROTO-2026-001)
+    const accountabilityRemediation = await reconcileAccountabilityRemediationOnMerge(env, {
+      taskUids: newlyAdded.map((x) => x.task_uid),
+      targetRepo: repoName,
+      prAuthorLogin: pr.user?.login,
+      prUrl: pr.html_url,
+      prNumber: pr.number,
+      mergedAt: pr.merged_at,
+      hasRegressionTest,
+      ciPassed,
+    }).catch((err) => ({
+      updatedCount: 0,
+      error: err?.message || String(err),
+    }));
+
     return jsonResp({
       status: "completion_recorded",
       task_uids: newlyAdded.map((x) => x.task_uid),
@@ -2049,6 +2156,7 @@ async function handleGithubWebhook(request, env, ctx) {
       })),
       xp_notifications: xpNotifications,
       auto_claim: autoClaim,
+      accountability_remediation: accountabilityRemediation,
     });
   }
 
@@ -2298,6 +2406,8 @@ export {
   handleGithubWebhook,
   notifyBale,
   claimUnclaimedProfileOnMerge,
+  reconcileAccountabilityRemediationOnMerge,
+  applyRemediationToAccountabilityLog,
   formatHubIssueRef,
   runPullRequestArbitration,
 };

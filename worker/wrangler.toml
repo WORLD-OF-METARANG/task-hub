@@ -7,7 +7,7 @@ GITHUB_ORG = "WORLD-OF-METARANG"
 HUB_REPO = "task-hub"
 HUB_BRANCH = "main"
 
-# Cron Trigger: every 30 minutes heartbeat for scheduled tasks
+# Cron Trigger: every 10 minutes heartbeat for scheduled tasks & media queue
 [triggers]
 crons = ["*/10 * * * *"]
 
