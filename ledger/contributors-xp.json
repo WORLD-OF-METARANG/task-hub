@@ -1,12 +1,12 @@
 {
   "schema_version": "2.0.0",
   "task_uid": "MR-DEEP-HISTORICAL-TASKS-AND-PROFILES-41REPOS",
-  "updated_at": "2026-12-21T12:23:34Z",
+  "updated_at": "2026-12-21T12:26:17Z",
   "formula": "Net XP = Live Task-Hub XP + Historical-Verified Task XP + Supervisor/Arbiter Review XP (20%) - Active Accountability Penalties",
   "total_contributors": 26,
   "claimed_count": 2,
   "unclaimed_count": 24,
-  "total_net_xp": 754552.0,
+  "total_net_xp": 754862.0,
   "contributors": [
     {
       "rank": 1,
@@ -61,18 +61,18 @@
         "world-3d-client",
         "world-3d-server"
       ],
-      "live_tasks_count": 166,
+      "live_tasks_count": 167,
       "historical_tasks_count": 348,
       "historical_deliveries_count": 348,
       "supervisor_reviews_awarded_count": 25,
-      "live_xp": 258887.5,
+      "live_xp": 259197.5,
       "historical_verified_xp": 48794.5,
       "supervisor_arbiter_xp": 2735.0,
       "active_penalties_xp": -10264.0,
       "author_penalty_xp": -10000.0,
       "preview_miss_xp": -264.0,
       "appeal_status": "NO_APPEAL_FILED (PENALTIES_ACTIVE)",
-      "net_total_xp": 300153.0,
+      "net_total_xp": 300463.0,
       "profile_rel_path": "contributors/profiles/HM-2000001.md",
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/HM-2000001.md"
     },
