@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "protocol_id": "GOV-PROTO-2026-001",
   "protocol_reference": "WORLD-OF-METARANG/executive-specs/governance/ACCOUNTABILITY_AND_SURGICAL_PURGE_PROTOCOL.md",
-  "updated_at": "2026-12-21T12:23:34Z",
+  "updated_at": "2026-12-21T12:27:23Z",
   "penalty_policy": {
     "severity_base_xp": {
       "CRITICAL": -800,
@@ -174,7 +174,17 @@
       ],
       "audit_report_ref": "WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
       "resume_sync_status": "ACTIVE_PILOT_WEB_NEXTJS",
-      "redaction_verified": true
+      "redaction_verified": true,
+      "remediation_status": "REMEDIATED_BY_PEER",
+      "base_escalated_penalty_xp": -800.0,
+      "effective_penalty_xp": -800.0,
+      "forgiven_xp": 0.0,
+      "remediated_by": "@hosseinqadiri",
+      "remediated_task_uid": "MR-WN-01-LOCK-INSPECTOR",
+      "remediated_pr_url": "https://github.com/WORLD-OF-METARANG/web-nextjs/pull/258",
+      "remediated_at": "2026-12-21T12:26:44Z",
+      "regression_test_verified": true,
+      "ci_passed_verified": true
     },
     {
       "incident_id": "INC-2026-WN-002",
