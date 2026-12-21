@@ -109,8 +109,8 @@ const CONSUMER_PRIORITY_ORDER = [
 ];
 
 const ROUTE_PATTERNS = [
-  /\.(GET|POST|PUT|PATCH|DELETE|Handle|HandleFunc)\s*\(\s*["']([^"']+)["']/i,
-  /Route::(get|post|put|patch|delete|any)\s*\(\s*['"]([^'"]+)['"]/i,
+  /\.(GET|POST|PUT|PATCH|DELETE|Handle|HandleFunc)\s*\(\s*["'](\/[^"']*)["']/i,
+  /Route::(get|post|put|patch|delete|any)\s*\(\s*['"](\/[^'"]*)['"]/i,
   /^\s*(\/[a-zA-Z0-9_./{}-]+)\s*:\s*$/,
 ];
 
