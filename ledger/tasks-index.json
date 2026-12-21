@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-20T22:00:48Z",
+  "updated_at": "2026-12-21T05:08:01.461Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -1693,6 +1693,23 @@
       "depends_on": [],
       "issue_number": 121,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/121",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-BALE-DYNAMIC-UI-AND-KV-FAILSAFE-01",
+      "epic_uid": "EP-INFRA-00",
+      "target_repo": "github-bale-router",
+      "science_branch": "notification-routing",
+      "tier": "L4-architect",
+      "base_score": 1800,
+      "template_version": "v2.3.0",
+      "stage": "in-progress",
+      "sla_due": "2026-12-24T23:59:59Z",
+      "depends_on": [
+        "MR-ARBITRATION-GATE-AND-MEDIA-FIX-01"
+      ],
+      "issue_number": 122,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/122",
       "source": "google-sheets"
     }
   ]
