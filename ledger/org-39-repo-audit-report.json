@@ -1,7 +1,7 @@
 {
   "schema_version": "2.4.0",
   "audit_version": "AUDIT-v2026.12.19-R3",
-  "generated_at": "2026-12-21T05:24:30Z",
+  "generated_at": "2026-12-21T05:27:35Z",
   "total_repositories": 40,
   "total_combined_signals": 408,
   "forensic_dossiers_staged": "21/40",
