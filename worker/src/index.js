@@ -24,7 +24,7 @@ import {
   applyAutoClaimToLedgers,
 } from "./xp-notify.js";
 import { ensureAndApplyIssueTaxonomyLabels } from "./taxonomy-labels.js";
-import { runPullRequestArbitration } from "./arbitration-council.js";
+import { runPullRequestArbitration, handlePullRequestClosedUnblockQueue } from "./arbitration-council.js";
 import {
   isAccountabilityAppealIssue,
   isAppealSlashCommand,
@@ -1841,7 +1841,19 @@ async function handleGithubWebhook(request, env, ctx) {
     return jsonResp({ status: "arbitration_evaluated", ...arbRes });
   }
 
+  // C0b. Post-Close / Post-Merge Automatic TH-04 Queue Unblock & Branch Update
+  if (event === "pull_request" && payload.action === "closed" && payload.pull_request && !payload.pull_request.merged) {
+    const unblockRes = await handlePullRequestClosedUnblockQueue(env, payload, { ...MEDIA_HELPERS, notifyBale });
+    return jsonResp({ status: "th04_unblock_evaluated", ...unblockRes });
+  }
+
   if (event === "pull_request" && payload.action === "closed" && payload.pull_request?.merged) {
+    const unblockTask = handlePullRequestClosedUnblockQueue(env, payload, { ...MEDIA_HELPERS, notifyBale }).catch((err) => {
+      console.error(JSON.stringify({ level: "error", component: "th04_post_merge_unblock", error: err?.message || String(err) }));
+    });
+    if (ctx && typeof ctx.waitUntil === "function") {
+      ctx.waitUntil(unblockTask);
+    }
     const pr = payload.pull_request;
     const repoName = payload.repository.name;
     const body = pr.body || "";
@@ -2410,4 +2422,5 @@ export {
   applyRemediationToAccountabilityLog,
   formatHubIssueRef,
   runPullRequestArbitration,
+  handlePullRequestClosedUnblockQueue,
 };

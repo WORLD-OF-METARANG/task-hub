@@ -1,27 +1,33 @@
 /**
  * WORLD-OF-METARANG Control-Plane 5-Vault Governance Bot Arbitration Council & Veto Engine
- * Task-UID: MR-ARBITRATION-GATE-AND-MEDIA-FIX-01 / MR-ARB-CHRONOLOGICAL-BILINGUAL-01
+ * + Deterministic TH-04 Priority-Lease Queue + Post-Merge Auto-Unblock + Cross-Repo Consumer Arbiters
+ * Task-UID: MR-ARBITRATION-GATE-AND-MEDIA-FIX-01 / MR-ARB-CHRONOLOGICAL-BILINGUAL-01 / MR-STAGE1-CROSSREPO-ARBITER-TH04-AND-DOSSIER-LINKS
  *
- * Executes on pull_request (opened, synchronize, reopened):
+ * Executes on pull_request (opened, synchronize, reopened) & pull_request.closed:
  *   1. Auto-populates canonical PR taxonomy labels & assigns PR author if unassigned.
- *   2. Evaluates 5 specialized control-plane arbiters:
- *        - arbiter:task-hub                 (Task-UID scope, Refs/Closes #N linkage, concurrent-PR file overlap)
+ *   2. Evaluates 5 specialized control-plane arbiters + dynamic downstream consumer arbiters:
+ *        - arbiter:task-hub                 (Task-UID scope with Dependabot MR-MAINT-DEPS auto-bind,
+ *                                            Refs/Closes #N linkage, TH-04 deterministic Priority-Lease)
  *        - arbiter:ci-actions               (workflow/action SHA pinning, secret hygiene, Zero-Override non-bypass)
  *        - arbiter:repo-topology-code-graph (cross-repo contract parity, structural deletions, blast-radius safety)
  *        - arbiter:audit-engine             (10-layer stability regression & test/guard deletion check)
  *        - arbiter:executive-specs-docs     (architectural charter compliance & monotonic METARANG-DOC-REV)
+ *        - arbiter:consumer:<repo>          (downstream Next.js/React/Unity/client API & contract compatibility
+ *                                            + idempotent [MR-SYNC-...] auto-issue + LOCKSTEP_READY gate)
  *   3. Publishes deterministic GitHub Check Run `governance-arbitration-quorum`.
- *   4. Preserves the multi-bot, append-only chronological PR timeline (NO bot consolidation, NO in-place PATCH):
+ *   4. Preserves the multi-bot, append-only chronological PR timeline (NO bot consolidation, NO in-place comment PATCH):
  *        - Strictly deduplicates webhook redeliveries ONLY on `(repo, pr_number, head_sha, evaluation_kind)`.
- *        - Every new commit SHA appends a fresh timestamped Bilingual (Persian + English) report box at the bottom
- *          of the PR timeline without ever editing earlier boxes (`0` PATCH calls).
- *        - Human PRs receive a formal PR Review (`REQUEST_CHANGES` on VETO, `APPROVE` on 5/5) with automatic
- *          fallback to a chronological PR Comment if GitHub rejects self-authored reviews.
- *        - Bot-authored PRs (e.g., Dependabot, governance bots) receive a chronological PR Comment box so every
- *          verdict (especially VETO) is clearly explained inside the PR conversation.
+ *        - Every new commit SHA (or post-unblock re-evaluation) appends a fresh timestamped Bilingual (FA + EN)
+ *          report box at the bottom of the PR timeline without ever editing earlier boxes (`0` comment PATCH calls).
  */
 
 import { mapRepoToDomain, getLabelStyle } from "./taxonomy-labels.js";
+import {
+  evaluateCrossRepoConsumerArbiters,
+  fetchCompanionPrStatuses,
+  ensureCompanionSyncIssues,
+  mergeTopologyEdgesIntoGraph,
+} from "./cross-repo-consumer-arbiter.js";
 
 export const ARBITRATION_CHECK_NAME = "governance-arbitration-quorum";
 export const DEFAULT_EVALUATION_KIND = "arbitration-quorum";
@@ -30,7 +36,7 @@ export const ARBITER_DEFINITIONS = Object.freeze([
   {
     id: "arbiter:task-hub",
     domain: "Task-UID Scope, Linkage & Concurrent Overlap",
-    domainFa: "هم‌ترازی Task-UID، ارجاع ایشو و ایزوله‌سازی PR هم‌زمان",
+    domainFa: "هم‌ترازی Task-UID، ارجاع ایشو و صف اولویت‌دار TH-04",
   },
   {
     id: "arbiter:ci-actions",
@@ -63,6 +69,7 @@ const TEST_FILE_RE = /(?:^|\/)(?:__tests__|tests?)\/|(?:^|\/)(?:test_|spec_)|(?:
 const RUNTIME_CODE_RE = /\.(?:js|mjs|cjs|ts|tsx|py|go|php|sol|cs)$/i;
 const BUGFIX_BRANCH_RE = /^(?:fix|bugfix|hotfix)\//i;
 const BUGFIX_TITLE_RE = /^fix(?:\([^)]*\))?!?:/i;
+const STAGING_PROMOTE_RE = /^promote\s+staging\s+to\s+main\b/i;
 const CRITICAL_CONTRACT_REPOS = new Set(["shared-contracts", "blockchain-abi", "shared-sdk", "i18n-engine"]);
 const ARBITRATION_BOX_MARKER_PREFIX = "<!-- METARANG-ARBITRATION-BOX ";
 const ARBITRATION_BOX_MARKER_RE = /<!--\s*METARANG-ARBITRATION-BOX\s+(\{[^\n\r]*?\})\s*-->/g;
@@ -79,8 +86,8 @@ const BYPASS_PATTERNS = [
 ];
 
 const ARBITRATION_LABEL_STYLES = Object.freeze({
-  "arbitration:approved": { color: "16A34A", description: "5/5 Control-Plane Arbitration Quorum Approved" },
-  "arbitration:veto": { color: "DC2626", description: "Blocked by Control-Plane Governance Arbiter VETO" },
+  "arbitration:approved": { color: "16A34A", description: "Control-Plane & Consumer Arbitration Quorum Approved" },
+  "arbitration:veto": { color: "DC2626", description: "Blocked by Control-Plane or Consumer Arbiter VETO" },
 });
 
 function extractAddedLines(patch = "") {
@@ -105,7 +112,7 @@ function escapeTableCell(text = "") {
 
 function extractTaskUid(prTitle = "", prBody = "", explicitTaskUid = "") {
   const direct = String(explicitTaskUid || "").trim();
-  if (direct) return direct;
+  if (direct) return direct.toUpperCase();
   const uidLine = String(prBody || "").match(/\*?\*?Task-UIDs?:?\*?\*?:?\s*([^\n\r]+)/i);
   const fromBodyLine = uidLine ? uidLine[1].match(TASK_UID_RE) || [] : [];
   if (fromBodyLine.length > 0) return fromBodyLine[0].toUpperCase();
@@ -114,6 +121,216 @@ function extractTaskUid(prTitle = "", prBody = "", explicitTaskUid = "") {
   const fromBodyAny = String(prBody || "").match(TASK_UID_RE) || [];
   if (fromBodyAny.length > 0) return fromBodyAny[0].toUpperCase();
   return "";
+}
+
+export function isDependabotPullRequest({ author = "", headRef = "", isDependabot = false } = {}) {
+  if (isDependabot) return true;
+  const login = String(author || "").trim().toLowerCase();
+  if (login === "dependabot[bot]" || login === "dependabot" || login === "app/dependabot") {
+    return true;
+  }
+  return String(headRef || "").trim().toLowerCase().startsWith("dependabot/");
+}
+
+export function buildDependabotMaintTaskUid(repoSlug = "") {
+  const clean = String(repoSlug || "REPO")
+    .replace(/^WORLD-OF-METARANG\//i, "")
+    .trim()
+    .toUpperCase()
+    .replace(/[^A-Z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return `MR-MAINT-DEPS-${clean || "REPO"}`;
+}
+
+function computeSeverityWeight(title = "", body = "", labels = []) {
+  const lblSet = new Set(
+    (Array.isArray(labels) ? labels : [])
+      .map((l) => String(typeof l === "string" ? l : l?.name || "").trim().toLowerCase())
+      .filter(Boolean)
+  );
+  const text = `${title}\n${body}`.toUpperCase();
+  if (lblSet.has("tier:l4-architect") || text.includes("CRITICAL")) return 4;
+  if (lblSet.has("tier:l3-advanced") || text.includes("HIGH") || text.includes("SEC-") || lblSet.has("security") || lblSet.has("bug")) return 3;
+  if (lblSet.has("tier:l2-standard") || text.includes("MEDIUM")) return 2;
+  if (text.includes("LOW")) return 1;
+  return 0;
+}
+
+function computePriorityTuple(meta = {}, { assumePeerLinkedIfMinimal = false } = {}) {
+  const prNum = Number(meta.prNumber || meta.pr_number || 999999999);
+  const title = String(meta.title || meta.prTitle || "");
+  const body = String(meta.body || meta.prBody || "");
+  const author = String(meta.author || meta.prAuthor || "");
+  const headRef = String(meta.headRef || meta.head_ref || "");
+  const labels = Array.isArray(meta.labels) ? meta.labels : [];
+  const hasMetadata = Boolean(
+    title ||
+    body ||
+    author ||
+    headRef ||
+    labels.length > 0 ||
+    meta.isBot !== undefined ||
+    meta.is_bot !== undefined ||
+    meta.isDependabot !== undefined ||
+    meta.is_dependabot !== undefined
+  );
+
+  if (!hasMetadata && assumePeerLinkedIfMinimal) {
+    // Legacy minimal overlap entry `{ prNumber, files }`: treat as same-tier human peer so smaller PR# deterministically wins
+    return [0, -3, prNum];
+  }
+
+  const isDep = isDependabotPullRequest({
+    author,
+    headRef,
+    isDependabot: Boolean(meta.isDependabot || meta.is_dependabot),
+  });
+  const isBot = Boolean(meta.isBot || meta.is_bot || author.toLowerCase().endsWith("[bot]") || isDep);
+  const taskUid = String(meta.taskUid || meta.task_uid || extractTaskUid(title, body)).toUpperCase();
+  const hasRealTaskUid = Boolean(taskUid) && !taskUid.startsWith("MR-MAINT-DEPS-");
+
+  let tier = 1;
+  if (isDep) tier = 3;
+  else if (isBot) tier = 2;
+  else if (hasRealTaskUid) tier = 0;
+
+  const sev = computeSeverityWeight(title, body, labels);
+  return [tier, -sev, prNum];
+}
+
+function comparePriorityTuples(a, b) {
+  for (let i = 0; i < Math.min(a.length, b.length); i++) {
+    if (a[i] !== b[i]) return a[i] - b[i];
+  }
+  return 0;
+}
+
+function detectSupersededOverlap(myMeta, otherMeta, sharedFiles = []) {
+  const myNum = Number(myMeta.prNumber || 0);
+  const otherNum = Number(otherMeta.prNumber || 0);
+  const myUid = String(myMeta.taskUid || "").toUpperCase();
+  const otherUid = String(otherMeta.taskUid || "").toUpperCase();
+  const otherTitle = String(otherMeta.title || "");
+  const myIsBot = Boolean(myMeta.isBot);
+  const otherIsBot = Boolean(otherMeta.isBot);
+
+  // 1. Exact same Task-UID: newer / human PR supersedes older duplicate PR
+  if (myUid && otherUid && myUid === otherUid && !myUid.startsWith("MR-MAINT-DEPS-")) {
+    if ((!myIsBot && otherIsBot) || myNum > otherNum) {
+      return "SUPERSEDED_SAME_TASK_UID";
+    }
+  }
+
+  // 2. Stale staging-promotion (`Promote staging to main`) or older bot PR overlapping metarang-core.yml vs linked MR-FIX PR
+  if (
+    sharedFiles.includes(".github/workflows/metarang-core.yml") &&
+    myUid.startsWith("MR-FIX-") &&
+    !myIsBot
+  ) {
+    if (STAGING_PROMOTE_RE.test(otherTitle) || (otherIsBot && otherNum < myNum)) {
+      return "SUPERSEDED_STALE_WORKFLOW_PR";
+    }
+  }
+
+  return null;
+}
+
+export function resolveTh04PriorityLease(myPr = {}, concurrentOverlaps = []) {
+  const activeBlockers = [];
+  const queuedFollowers = [];
+  const supersededPrs = [];
+
+  const myKey = computePriorityTuple(myPr);
+
+  for (const ov of Array.isArray(concurrentOverlaps) ? concurrentOverlaps : []) {
+    const shared = Array.isArray(ov?.files) ? ov.files : [];
+    if (!shared.length) continue;
+
+    const otherNum = Number(ov.prNumber || ov.pr_number || 0);
+    const otherAuthor = String(ov.author || ov.prAuthor || "");
+    const otherHeadRef = String(ov.headRef || ov.head_ref || "");
+    const otherIsDep = isDependabotPullRequest({
+      author: otherAuthor,
+      headRef: otherHeadRef,
+      isDependabot: Boolean(ov.isDependabot || ov.is_dependabot),
+    });
+    const otherMeta = {
+      prNumber: otherNum,
+      title: String(ov.title || ov.prTitle || ""),
+      body: String(ov.body || ov.prBody || ""),
+      author: otherAuthor,
+      headRef: otherHeadRef,
+      labels: Array.isArray(ov.labels) ? ov.labels : [],
+      isBot:
+        ov.isBot !== undefined || ov.is_bot !== undefined
+          ? Boolean(ov.isBot || ov.is_bot)
+          : otherAuthor
+            ? otherAuthor.toLowerCase().endsWith("[bot]") || otherIsDep
+            : undefined,
+      isDependabot:
+        ov.isDependabot !== undefined || ov.is_dependabot !== undefined
+          ? Boolean(ov.isDependabot || ov.is_dependabot)
+          : otherIsDep
+            ? true
+            : undefined,
+      taskUid: String(ov.taskUid || ov.task_uid || extractTaskUid(ov.title || "", ov.body || "")).toUpperCase(),
+    };
+
+    const supReason = detectSupersededOverlap(myPr, otherMeta, shared);
+    if (supReason) {
+      supersededPrs.push({ prNumber: otherNum, reason: supReason, files: shared, title: otherMeta.title });
+      continue;
+    }
+
+    const revSup = detectSupersededOverlap(otherMeta, myPr, shared);
+    if (revSup) {
+      activeBlockers.push({
+        prNumber: otherNum,
+        files: shared,
+        priorityKey: computePriorityTuple(otherMeta, { assumePeerLinkedIfMinimal: true }),
+        supersededByOther: true,
+        reason: revSup,
+      });
+      continue;
+    }
+
+    const otherKey = computePriorityTuple(otherMeta, { assumePeerLinkedIfMinimal: true });
+    if (comparePriorityTuples(otherKey, myKey) < 0) {
+      activeBlockers.push({
+        prNumber: otherNum,
+        files: shared,
+        priorityKey: otherKey,
+        supersededByOther: false,
+      });
+    } else {
+      queuedFollowers.push({
+        prNumber: otherNum,
+        files: shared,
+        priorityKey: otherKey,
+      });
+    }
+  }
+
+  activeBlockers.sort((a, b) => comparePriorityTuples(a.priorityKey, b.priorityKey));
+  queuedFollowers.sort((a, b) => comparePriorityTuples(a.priorityKey, b.priorityKey));
+
+  if (activeBlockers.length === 0) {
+    return {
+      status: queuedFollowers.length > 0 ? "LEASE_HOLDER" : "ISOLATED",
+      leaseHolderPr: Number(myPr.prNumber || 0),
+      activeBlockers: [],
+      queuedFollowers,
+      supersededPrs,
+    };
+  }
+
+  return {
+    status: "QUEUED_BEHIND_LEASE_HOLDER",
+    leaseHolderPr: activeBlockers[0].prNumber,
+    activeBlockers,
+    queuedFollowers,
+    supersededPrs,
+  };
 }
 
 export function buildArbitrationDedupKey({
@@ -250,6 +467,7 @@ export function evaluateFiveVaultArbitration(context = {}) {
   const prNumber = Number(context.prNumber || context.pr_number || 0);
   const prTitle = String(context.prTitle || "");
   const prBody = String(context.prBody || "");
+  const prAuthor = String(context.prAuthor || context.author || "").trim();
   const prHeadRef = String(context.prHeadRef || context.headRef || "").trim();
   const headSha = String(context.headSha || context.head_sha || "").trim();
   const shortSha = headSha ? headSha.slice(0, 8) : "N/A";
@@ -265,18 +483,29 @@ export function evaluateFiveVaultArbitration(context = {}) {
       .map((l) => String(typeof l === "string" ? l : l?.name || "").trim().toLowerCase())
       .filter(Boolean)
   );
-  const isBot = Boolean(context.isBot);
+  const isDependabot = isDependabotPullRequest({
+    author: prAuthor,
+    headRef: prHeadRef,
+    isDependabot: Boolean(context.isDependabot || context.is_dependabot),
+  });
+  const isBot = Boolean(context.isBot || isDependabot);
   const files = Array.isArray(context.files) ? context.files : [];
   const concurrentOverlaps = Array.isArray(context.concurrentOverlaps) ? context.concurrentOverlaps : [];
   const baseDocRevs = context.baseDocRevs && typeof context.baseDocRevs === "object" ? context.baseDocRevs : {};
   const headDocRevs = context.headDocRevs && typeof context.headDocRevs === "object" ? context.headDocRevs : {};
-  const resolvedTaskUid = extractTaskUid(prTitle, prBody, context.taskUid || context.task_uid);
+
+  let resolvedTaskUid = extractTaskUid(prTitle, prBody, context.taskUid || context.task_uid);
+  let autoBoundMaintUid = "";
+  if (!resolvedTaskUid && isDependabot) {
+    autoBoundMaintUid = buildDependabotMaintTaskUid(repo);
+    resolvedTaskUid = autoBoundMaintUid;
+  }
 
   const votes = [];
 
-  // 1. arbiter:task-hub — Task-UID scope alignment, sub-issue linkage, concurrent-PR overlap
+  // 1. arbiter:task-hub — Task-UID scope (with Dependabot MR-MAINT-DEPS auto-bind), linkage, TH-04 Priority-Lease
   const thFindings = [];
-  if (!isBot) {
+  if (!isBot && !isDependabot) {
     const uidLine = prBody.match(/\*?\*?Task-UIDs?:?\*?\*?:?\s*([^\n\r]+)/i);
     const uids = uidLine ? uidLine[1].match(TASK_UID_RE) || [] : [];
     if (uids.length === 0) {
@@ -311,36 +540,73 @@ export function evaluateFiveVaultArbitration(context = {}) {
       });
     }
   }
-  for (const ov of concurrentOverlaps) {
-    const shared = Array.isArray(ov?.files) ? ov.files : [];
-    if (shared.length > 0) {
-      const sampleFiles = shared.slice(0, 5).map((fn) => `\`${fn}\``).join(", ");
-      const rawFiles = shared.slice(0, 5).join(", ");
+
+  const th04Lease = resolveTh04PriorityLease(
+    {
+      prNumber,
+      title: prTitle,
+      body: prBody,
+      author: prAuthor,
+      headRef: prHeadRef,
+      labels: [...prLabels],
+      isBot,
+      isDependabot,
+      taskUid: resolvedTaskUid,
+    },
+    concurrentOverlaps
+  );
+
+  if (th04Lease.status === "QUEUED_BEHIND_LEASE_HOLDER") {
+    for (const blocker of th04Lease.activeBlockers) {
+      const sampleFiles = blocker.files.slice(0, 5).map((fn) => `\`${fn}\``).join(", ");
+      const rawFiles = blocker.files.slice(0, 5).join(", ");
       thFindings.push({
-        ruleCode: "TH-04",
-        evidence: `Overlap with PR #${ov.prNumber}: ${sampleFiles}`,
-        reasonEn: `Concurrent open PR #${ov.prNumber} modifies overlapping file(s): ${rawFiles}.`,
-        reasonFa: `تداخل هم‌زمان فایل‌ها با PR باز #${ov.prNumber} روی فایل(های): ${sampleFiles}.`,
-        remediationEn: `Serialize merges to avoid silent conflict drift: merge or close PR #${ov.prNumber} first, then rebase this branch (\`git fetch origin && git rebase origin/main && git push --force-with-lease\`) — or comment \`@dependabot rebase\` for Dependabot PRs.`,
-        remediationFa: `ابتدا PR #${ov.prNumber} را ادغام یا تعیین‌تکلیف کنید و سپس این شاخه را روی \`main\` جدید بازپایه (\`git rebase origin/main\`) کنید (برای PRهای Dependabot پس از ادغام PR متداخل، عبارت \`@dependabot rebase\` را کامنت کنید).`,
+        ruleCode: "TH-04-QUEUED",
+        evidence: `Queued behind Lease-Holder PR #${blocker.prNumber}: ${sampleFiles}`,
+        reasonEn: `TH-04-QUEUED: Queued behind active Lease-Holder PR #${blocker.prNumber} on overlapping file(s): ${rawFiles}.`,
+        reasonFa: `در صف ادغام پس از دارنده مجوز فعال (Lease-Holder) PR #${blocker.prNumber} روی فایل(های) مشترک: ${sampleFiles}.`,
+        remediationEn: `Wait for active Lease-Holder PR #${blocker.prNumber} to merge/close; upon merge, the governance worker will automatically trigger \`update-branch\` / \`@dependabot rebase\` and re-run arbitration to promote this PR to Lease-Holder.`,
+        remediationFa: `منتظر ادغام/بسته‌شدن PR #${blocker.prNumber} (دارنده اجاره ادغام) بمانید؛ پس از ادغام آن، ورکر حاکمیتی به صورت خودکار شاخه را به‌روزرسانی (\`update-branch\` یا \`@dependabot rebase\`) کرده و داوری را مجدداً اجرا می‌کند.`,
       });
     }
   }
+
+  const thPassEvidence =
+    th04Lease.status === "LEASE_HOLDER"
+      ? `\`TH-04-LEASE\`: ${resolvedTaskUid ? `Task-UID \`${resolvedTaskUid}\`` : "Isolated PR"} · Active Merge Lease Holder (queued: ${th04Lease.queuedFollowers.map((f) => `#${f.prNumber}`).join(", ")})`
+      : `\`TH-PASS\`: ${resolvedTaskUid ? `Task-UID \`${resolvedTaskUid}\`${autoBoundMaintUid ? " (Auto-Bound Dependabot)" : ""}` : "Bot/Isolated PR"} · 0 blockers`;
+
+  const thPassReasonsEn = [];
+  const thPassReasonsFa = [];
+  if (autoBoundMaintUid) {
+    thPassReasonsEn.push(`Authorized Dependabot PR auto-bound to maintenance tracker \`${autoBoundMaintUid}\`.`);
+    thPassReasonsFa.push(`PR مجاز Dependabot به صورت خودکار به شناسه نگهداری \`${autoBoundMaintUid}\` متصل شد.`);
+  }
+  if (th04Lease.status === "LEASE_HOLDER") {
+    const fList = th04Lease.queuedFollowers.map((f) => `#${f.prNumber}`).join(", ");
+    thPassReasonsEn.push(`TH-04: PASS [Active Merge Lease Holder] — holds merge priority over queued PR(s) ${fList}.`);
+    thPassReasonsFa.push(`تأیید TH-04 [دارنده مجوز فعال ادغام / Active Lease Holder] — اولویت ادغام نسبت به PRهای صف (${fList}) تایید شد.`);
+  }
+  if (!thPassReasonsEn.length) {
+    thPassReasonsEn.push("Task-UID scope, Hub issue linkage, and concurrent-PR isolation verified.");
+    thPassReasonsFa.push("هم‌ترازی Task-UID، ارجاع ایشوی مرکزی و نبود تداخل هم‌زمان با سایر PRهای باز تأیید شد.");
+  }
+
   votes.push({
     arbiter: "arbiter:task-hub",
     domain: ARBITER_DEFINITIONS[0].domain,
     domainFa: ARBITER_DEFINITIONS[0].domainFa,
     vote: thFindings.length ? "VETO" : "APPROVE",
-    ruleCodes: thFindings.length ? [...new Set(thFindings.map((f) => f.ruleCode))] : ["TH-PASS"],
+    ruleCodes: thFindings.length
+      ? [...new Set(thFindings.map((f) => f.ruleCode))]
+      : th04Lease.status === "LEASE_HOLDER"
+        ? ["TH-04-LEASE"]
+        : ["TH-PASS"],
     evidence: thFindings.length
       ? thFindings.map((f) => `\`${f.ruleCode}\`: ${f.evidence}`).join("; ")
-      : `\`TH-PASS\`: ${resolvedTaskUid ? `Task-UID \`${resolvedTaskUid}\`` : "Bot/Isolated PR"} · 0 overlaps`,
-    reasons: thFindings.length
-      ? thFindings.map((f) => f.reasonEn)
-      : ["Task-UID scope, Hub issue linkage, and concurrent-PR isolation verified."],
-    reasonsFa: thFindings.length
-      ? thFindings.map((f) => f.reasonFa)
-      : ["هم‌ترازی Task-UID، ارجاع ایشوی مرکزی و نبود تداخل هم‌زمان با سایر PRهای باز تأیید شد."],
+      : thPassEvidence,
+    reasons: thFindings.length ? thFindings.map((f) => f.reasonEn) : thPassReasonsEn,
+    reasonsFa: thFindings.length ? thFindings.map((f) => f.reasonFa) : thPassReasonsFa,
     findings: thFindings,
   });
 
@@ -633,8 +899,25 @@ export function evaluateFiveVaultArbitration(context = {}) {
     findings: docsFindings,
   });
 
+  // 6+. Dynamic Downstream Consumer Arbiters (`arbiter:consumer:<repo>`)
+  const consumerEval = evaluateCrossRepoConsumerArbiters({
+    repo,
+    prNumber,
+    prTitle,
+    prBody,
+    files,
+    companionPrs: context.companionPrs || context.companion_prs || {},
+    consumerGraph: context.consumerGraph || null,
+    topologyEdgesDoc: context.topologyEdgesDoc || null,
+    impactedConsumers: context.impactedConsumers || null,
+  });
+  for (const cv of consumerEval.votes) {
+    votes.push(cv);
+  }
+
   const vetoArbiters = votes.filter((v) => v.vote === "VETO").map((v) => v.arbiter);
   const approvedCount = votes.filter((v) => v.vote === "APPROVE").length;
+  const totalArbiters = votes.length;
   const verdict = vetoArbiters.length > 0 ? "VETO" : "APPROVE";
   const allVetoReasons = votes
     .filter((v) => v.vote === "VETO")
@@ -660,9 +943,13 @@ export function evaluateFiveVaultArbitration(context = {}) {
   const headerLine =
     verdict === "VETO"
       ? "### ⛔ وتوی شورای داوری حاکمیتی — توقف ادغام | Governance Arbitration VETO — Merge Blocked"
-      : "### ✅ تأیید اجماع شورای داوری حاکمیتی (۵/۵) | Governance Arbitration Quorum Approved";
+      : totalArbiters > 5
+        ? `### ✅ تأیید اجماع شورای داوری و داوران مصرف‌کننده (${approvedCount}/${totalArbiters}) | Governance & Consumer Arbitration Approved`
+        : "### ✅ تأیید اجماع شورای داوری حاکمیتی (۵/۵) | Governance Arbitration Quorum Approved";
 
-  const taskUidDisplay = resolvedTaskUid ? `\`${resolvedTaskUid}\`` : "`N/A (Automated / Unlinked)`";
+  const taskUidDisplay = resolvedTaskUid
+    ? `\`${resolvedTaskUid}\`${autoBoundMaintUid ? " *(Auto-Bound Dependabot Maintenance)*" : ""}`
+    : "`N/A (Automated / Unlinked)`";
 
   const voteRows = votes
     .map((v) => {
@@ -672,18 +959,34 @@ export function evaluateFiveVaultArbitration(context = {}) {
     })
     .join("\n");
 
+  const metaLines = [
+    `- **Commit SHA / کامیت ارزیابی‌شده:** \`${shortSha}\`${headSha ? ` (\`${headSha}\`)` : ""}`,
+    `- **Evaluated At / زمان ارزیابی (UTC):** \`${evaluatedAt}\``,
+    `- **Task-UID / شناسه تسک:** ${taskUidDisplay}`,
+    `- **Check Run:** \`${ARBITRATION_CHECK_NAME}\` · **Quorum Tally / نتیجه اجماع:** \`${approvedCount}/${totalArbiters} APPROVE\` · \`${vetoArbiters.length}/${totalArbiters} VETO\``,
+  ];
+  if (th04Lease.status !== "ISOLATED") {
+    metaLines.push(
+      `- **TH-04 Merge Lease / وضعیت صف ادغام:** \`${th04Lease.status}\` · **Active Lease-Holder:** \`PR #${th04Lease.leaseHolderPr}\``
+    );
+  }
+  if (consumerEval.lockstepStatus !== "NOT_APPLICABLE") {
+    metaLines.push(
+      `- **Cross-Repo Lockstep / هماهنگی مصرف‌کنندگان:** \`${consumerEval.lockstepStatus}\` · **Lockstep-Group-UID:** \`${consumerEval.lockstepGroupUid}\``
+    );
+  }
+  metaLines.push(
+    verdict === "VETO"
+      ? `- **Merge Enforcement / وضعیت ادغام:** ⛔ **مسدودشده (BLOCKED)** — وتو توسط ${vetoArbiters.map((a) => `\`${a}\``).join("، ")}`
+      : `- **Merge Enforcement / وضعیت ادغام:** ✅ **آزاد برای ادغام (CLEARED)** — تأیید کامل ${approvedCount}/${totalArbiters} داور بدون وتو`
+  );
+
   const sections = [
     legacyMarker,
     boxMarker,
     headerLine,
     "",
-    `- **Commit SHA / کامیت ارزیابی‌شده:** \`${shortSha}\`${headSha ? ` (\`${headSha}\`)` : ""}`,
-    `- **Evaluated At / زمان ارزیابی (UTC):** \`${evaluatedAt}\``,
-    `- **Task-UID / شناسه تسک:** ${taskUidDisplay}`,
-    `- **Check Run:** \`${ARBITRATION_CHECK_NAME}\` · **Quorum Tally / نتیجه اجماع:** \`${approvedCount}/5 APPROVE\` · \`${vetoArbiters.length}/5 VETO\``,
-    verdict === "VETO"
-      ? `- **Merge Enforcement / وضعیت ادغام:** ⛔ **مسدودشده (BLOCKED)** — وتو توسط ${vetoArbiters.map((a) => `\`${a}\``).join("، ")}`
-      : `- **Merge Enforcement / وضعیت ادغام:** ✅ **آزاد برای ادغام (CLEARED)** — تأیید کامل هر ۵ داور کنترل‌پلین بدون وتو`,
+    ...metaLines,
     "",
     "| داور / Arbiter | رأی / Verdict | کد قانون و شواهد فایل / Rule & File Evidence | شرح دوزبانه (فارسی + English) |",
     "| :--- | :---: | :--- | :--- |",
@@ -719,6 +1022,7 @@ export function evaluateFiveVaultArbitration(context = {}) {
     verdict,
     approvedCount,
     vetoCount: vetoArbiters.length,
+    totalArbiters,
     vetoArbiters,
     allVetoReasons,
     allVetoFindings,
@@ -727,6 +1031,11 @@ export function evaluateFiveVaultArbitration(context = {}) {
     shortSha,
     evaluatedAt,
     taskUid: resolvedTaskUid,
+    autoBoundMaintUid,
+    th04Lease,
+    lockstepStatus: consumerEval.lockstepStatus,
+    lockstepGroupUid: consumerEval.lockstepGroupUid,
+    requiredSyncIssues: consumerEval.requiredSyncIssues,
     evaluationKind,
     dedupKey: buildArbitrationDedupKey({ repo, prNumber, headSha, evaluationKind }),
     boxMarker,
@@ -800,12 +1109,18 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
   const headSha = String(pr.head?.sha || "").trim();
   const evaluationKind = String(options.evaluationKind || DEFAULT_EVALUATION_KIND).trim();
   const evaluatedAt = String(options.evaluatedAt || new Date().toISOString());
+  const prAuthor = String(pr.user?.login || "").trim();
+  const isDependabot = isDependabotPullRequest({
+    author: prAuthor,
+    headRef: pr.head?.ref || "",
+  });
   const isBotAuthor =
     pr.user?.type === "Bot" ||
-    String(pr.user?.login || "").endsWith("[bot]") ||
+    prAuthor.endsWith("[bot]") ||
+    isDependabot ||
     (pr.labels || []).some((l) => (typeof l === "string" ? l : l?.name) === "automation:auto-merge");
 
-  // 1. Load repo registry (optional, falls back gracefully)
+  // 1. Load repo registry & live topology edges (optional, falls back gracefully)
   let repoRegistry = options.repoRegistry || null;
   if (!repoRegistry && typeof helpers.getRepoFile === "function") {
     try {
@@ -818,6 +1133,16 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
       repoRegistry = JSON.parse(regFile.text);
     } catch {
       repoRegistry = { repositories: [] };
+    }
+  }
+
+  let topologyEdgesDoc = options.topologyEdgesDoc || null;
+  if (!topologyEdgesDoc && typeof helpers.getRepoFile === "function") {
+    try {
+      const edgesFile = await helpers.getRepoFile(env, "repo-topology", "topology/edges.json", "main");
+      topologyEdgesDoc = JSON.parse(edgesFile.text);
+    } catch {
+      topologyEdgesDoc = null;
     }
   }
 
@@ -837,7 +1162,7 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
   }
   if (metaPlan.assigneesToAdd.length > 0) {
     await helpers
-      .ghFetch(env, `/repos/${org}/${repoSlug}/issues/${prNumber}/assignees`, {
+      .ghFetch(env, `/repos/${org}/${repoSlug}/assignees` ? `/repos/${org}/${repoSlug}/issues/${prNumber}/assignees` : "", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ assignees: metaPlan.assigneesToAdd }),
@@ -845,7 +1170,7 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
       .catch(() => {});
   }
 
-  // 3. Gather PR changed files and detect concurrent open-PR file overlaps
+  // 3. Gather PR changed files and detect concurrent open-PR file overlaps (with full metadata for Priority-Lease)
   let files = Array.isArray(options.files) ? options.files : [];
   if (!Array.isArray(options.files)) {
     try {
@@ -868,7 +1193,7 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
     );
     if (myFiles.size > 0) {
       try {
-        const openPrs = await helpers.ghFetch(env, `/repos/${org}/${repoSlug}/pulls?state=open&per_page=15`);
+        const openPrs = await helpers.ghFetch(env, `/repos/${org}/${repoSlug}/pulls?state=open&per_page=20`);
         if (Array.isArray(openPrs)) {
           for (const other of openPrs) {
             if (!other?.number || Number(other.number) === prNumber) continue;
@@ -881,7 +1206,19 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
                 .map((f) => String(f.filename || ""))
                 .filter((fn) => myFiles.has(fn));
               if (shared.length > 0) {
-                concurrentOverlaps.push({ prNumber: other.number, files: shared });
+                const otherLogin = String(other.user?.login || "");
+                const otherDep = isDependabotPullRequest({ author: otherLogin, headRef: other.head?.ref || "" });
+                concurrentOverlaps.push({
+                  prNumber: other.number,
+                  title: other.title || "",
+                  body: other.body || "",
+                  author: otherLogin,
+                  headRef: other.head?.ref || "",
+                  labels: (other.labels || []).map((l) => (typeof l === "string" ? l : l?.name)).filter(Boolean),
+                  isBot: other.user?.type === "Bot" || otherLogin.endsWith("[bot]") || otherDep,
+                  isDependabot: otherDep,
+                  files: shared,
+                });
               }
             } catch {}
           }
@@ -890,23 +1227,97 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
     }
   }
 
-  // 4. Evaluate the 5 Specialized Control-Plane Arbiters
+  // 3b. Pre-check companion PR statuses for impacted consumers when breaking contract surfaces exist
+  const consumerGraph = options.consumerGraph || mergeTopologyEdgesIntoGraph(topologyEdgesDoc);
+  let companionPrs = options.companionPrs || null;
+  if (!companionPrs && Array.isArray(consumerGraph[repoSlug]) && consumerGraph[repoSlug].length > 0) {
+    const preEval = evaluateCrossRepoConsumerArbiters({
+      repo: repoSlug,
+      prNumber,
+      prTitle: pr.title || "",
+      prBody: pr.body || "",
+      files,
+      consumerGraph,
+      impactedConsumers: options.impactedConsumers || null,
+    });
+    if (preEval.analysis.hasBreakingChanges && !preEval.analysis.hasBackwardCompatAdapter) {
+      const targetConsumers = preEval.requiredSyncIssues.map((s) => s.consumerRepo);
+      companionPrs = await fetchCompanionPrStatuses(env, helpers, {
+        org,
+        upstreamRepo: repoSlug,
+        prNumber,
+        consumers: targetConsumers,
+      });
+    }
+  }
+
+  // 4. Evaluate 5 Control-Plane Arbiters + Dynamic Downstream Consumer Arbiters
   const evaluation = evaluateFiveVaultArbitration({
     repo: repoSlug,
     prNumber,
     prTitle: pr.title || "",
     prBody: pr.body || "",
+    prAuthor,
     prHeadRef: pr.head?.ref || "",
     headSha,
     evaluatedAt,
     evaluationKind,
     prLabels: (pr.labels || []).map((l) => (typeof l === "string" ? l : l?.name)).filter(Boolean),
     isBot: isBotAuthor,
+    isDependabot,
     files,
     concurrentOverlaps,
     baseDocRevs: options.baseDocRevs || {},
     headDocRevs: options.headDocRevs || {},
+    companionPrs: companionPrs || {},
+    consumerGraph,
+    impactedConsumers: options.impactedConsumers || null,
   });
+
+  // 4b. Auto-supersede stale duplicate / obsolete workflow PRs if detected
+  const supersededClosed = [];
+  if (
+    options.autoCloseSuperseded !== false &&
+    Array.isArray(evaluation.th04Lease?.supersededPrs) &&
+    evaluation.th04Lease.supersededPrs.length > 0
+  ) {
+    for (const sup of evaluation.th04Lease.supersededPrs) {
+      try {
+        await helpers.ghFetch(env, `/repos/${org}/${repoSlug}/issues/${sup.prNumber}/comments`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            body: [
+              `### ♻️ بسته‌شدن خودکار PR منسوخ/تکراری (\`${sup.reason}\`) | Auto-Superseded Stale PR`,
+              "",
+              `- **فارسی:** این PR به دلیل جایگزینی توسط PR جدیدتر و فعال #${prNumber} روی فایل(های) \`${sup.files.join(", ")}\` منسوخ تشخیص داده شد و جهت رفع بن‌بست صف ادغام \`TH-04\` به صورت خودکار بسته می‌شود.`,
+              `- **English:** Automatically superseded and closed by active PR #${prNumber} on \`${sup.files.join(", ")}\` (\`${sup.reason}\`) to prevent \`TH-04\` overlap deadlocks.`,
+            ].join("\n"),
+          }),
+        });
+        await helpers.ghFetch(env, `/repos/${org}/${repoSlug}/pulls/${sup.prNumber}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ state: "closed" }),
+        });
+        supersededClosed.push({ prNumber: sup.prNumber, reason: sup.reason, closed: true });
+      } catch {
+        supersededClosed.push({ prNumber: sup.prNumber, reason: sup.reason, closed: false });
+      }
+    }
+  }
+
+  // 4c. Idempotently auto-register companion downstream adaptation issues `[MR-SYNC-...]` on breaking contract VETO
+  let syncIssuesRegistered = [];
+  if (
+    options.autoRegisterSyncIssues !== false &&
+    Array.isArray(evaluation.requiredSyncIssues) &&
+    evaluation.requiredSyncIssues.length > 0
+  ) {
+    syncIssuesRegistered = await ensureCompanionSyncIssues(env, helpers, evaluation.requiredSyncIssues, {
+      existingHubIssues: options.existingHubIssues,
+    });
+  }
 
   // 5. Same-SHA Retry Guard ONLY — deduplicate strictly on (repo, pr_number, head_sha, evaluation_kind).
   //    Every new commit SHA appends a fresh chronological box; earlier comments are NEVER PATCHed.
@@ -935,8 +1346,8 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
           output: {
             title:
               evaluation.verdict === "VETO"
-                ? `⛔ VETO (${evaluation.approvedCount}/5 APPROVE, ${evaluation.vetoCount}/5 VETO)`
-                : `✅ APPROVED (5/5 Control-Plane Arbiters)`,
+                ? `⛔ VETO (${evaluation.approvedCount}/${evaluation.totalArbiters} APPROVE, ${evaluation.vetoCount}/${evaluation.totalArbiters} VETO)`
+                : `✅ APPROVED (${evaluation.approvedCount}/${evaluation.totalArbiters} Control-Plane & Consumer Arbiters)`,
             summary: evaluation.summaryMarkdown,
           },
         }),
@@ -964,10 +1375,7 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
     )
     .catch(() => {});
 
-  // 8. Append-Only Chronological PR Box Posting (NEVER PATCH earlier comments/reviews):
-  //    - Human PRs: formal PR Review (`REQUEST_CHANGES` on VETO, `APPROVE` on 5/5); on self-review 422/error,
-  //      automatically fall back to a brand-new PR issue comment so the bilingual explanation is always visible.
-  //    - Bot PRs (e.g., dependabot[bot], governance bots): post a brand-new chronological PR issue comment.
+  // 8. Append-Only Chronological PR Box Posting (NEVER PATCH earlier comments/reviews)
   let reviewSubmitted = null;
   let timelinePost = null;
   if (duplicateRetrySkipped) {
@@ -1052,7 +1460,7 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
           repo_slug: repoSlug,
           pr_number: prNumber,
           pr_title: pr.title || "",
-          pr_author: pr.user?.login || "contributor",
+          pr_author: prAuthor || "contributor",
           pr_url: pr.html_url || `https://github.com/${org}/${repoSlug}/pull/${prNumber}`,
           verdict: "VETO",
           approved_count: evaluation.approvedCount,
@@ -1087,7 +1495,126 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
     review_submitted: reviewSubmitted,
     timeline_post: timelinePost,
     duplicate_retry_skipped: duplicateRetrySkipped,
+    superseded_closed: supersededClosed,
+    sync_issues_registered: syncIssuesRegistered,
     bale_veto_notified: baleVetoNotified,
     ...evaluation,
+  };
+}
+
+/**
+ * Post-Merge / Post-Close Automatic Unblock & Branch Update (`pull_request.closed`):
+ * Finds open PRs in the same repo holding `TH-04-QUEUED` / `arbitration:veto` against
+ * the closed/merged PR #N, triggers `update-branch` (or `@dependabot rebase`), and
+ * automatically re-runs `runPullRequestArbitration` to promote the next Lease-Holder.
+ */
+export async function handlePullRequestClosedUnblockQueue(env, payload, helpers, options = {}) {
+  const closedPr = payload?.pull_request;
+  const repoSlug = String(payload?.repository?.name || "").trim();
+  if (!closedPr || !repoSlug) {
+    return { ok: false, reason: "MISSING_PR_OR_REPO", unblocked: [] };
+  }
+
+  const org = env.GITHUB_ORG || "WORLD-OF-METARANG";
+  const closedNum = Number(closedPr.number);
+  const wasMerged = Boolean(closedPr.merged);
+  const unblocked = [];
+
+  let openPrs = Array.isArray(options.openPrs) ? options.openPrs : [];
+  if (!Array.isArray(options.openPrs)) {
+    try {
+      const fetched = await helpers.ghFetch(env, `/repos/${org}/${repoSlug}/pulls?state=open&per_page=25`);
+      if (Array.isArray(fetched)) openPrs = fetched;
+    } catch {
+      openPrs = [];
+    }
+  }
+
+  for (const candidate of openPrs) {
+    if (!candidate?.number || Number(candidate.number) === closedNum) continue;
+    const labels = (candidate.labels || []).map((l) => String(typeof l === "string" ? l : l?.name || "").toLowerCase());
+    let queuedAgainstClosed = labels.includes("arbitration:veto");
+
+    if (!queuedAgainstClosed) {
+      try {
+        const comments = await helpers.ghFetch(
+          env,
+          `/repos/${org}/${repoSlug}/issues/${candidate.number}/comments?per_page=50`
+        );
+        if (Array.isArray(comments)) {
+          queuedAgainstClosed = comments.some((c) => {
+            const b = String(c?.body || "");
+            return (
+              (b.includes("TH-04-QUEUED") || b.includes("TH-04")) &&
+              b.includes(`#${closedNum}`)
+            );
+          });
+        }
+      } catch {}
+    }
+
+    if (!queuedAgainstClosed) continue;
+
+    const candAuthor = String(candidate.user?.login || "");
+    const candIsDep = isDependabotPullRequest({ author: candAuthor, headRef: candidate.head?.ref || "" });
+    let branchAction = "none";
+
+    if (wasMerged) {
+      if (candIsDep) {
+        try {
+          await helpers.ghFetch(env, `/repos/${org}/${repoSlug}/issues/${candidate.number}/comments`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              body: `@dependabot rebase\n\n<!-- METARANG-TH04-UNBLOCK {"closed_pr":${closedNum},"target_pr":${candidate.number}} -->\n> 🔄 Active Lease-Holder PR #${closedNum} merged — triggering automatic Dependabot rebase & TH-04 re-arbitration.`,
+            }),
+          });
+          branchAction = "dependabot_rebase";
+        } catch {
+          branchAction = "dependabot_rebase_failed";
+        }
+      } else {
+        try {
+          await helpers.ghFetch(env, `/repos/${org}/${repoSlug}/pulls/${candidate.number}/update-branch`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(
+              candidate.head?.sha ? { expected_head_sha: candidate.head.sha } : {}
+            ),
+          });
+          branchAction = "update_branch";
+        } catch {
+          branchAction = "update_branch_skipped";
+        }
+      }
+    }
+
+    const arbResult = await runPullRequestArbitration(
+      env,
+      { repository: { name: repoSlug }, pull_request: candidate },
+      helpers,
+      {
+        ...options,
+        evaluationKind: `arbitration-quorum-unblock-${closedNum}`,
+        files: options.filesByPr?.[candidate.number],
+        concurrentOverlaps: options.overlapsByPr?.[candidate.number],
+      }
+    );
+
+    unblocked.push({
+      pr_number: candidate.number,
+      branch_action: branchAction,
+      new_verdict: arbResult.verdict,
+      th04_status: arbResult.th04Lease?.status || "UNKNOWN",
+    });
+  }
+
+  return {
+    ok: true,
+    repo: repoSlug,
+    closed_pr: closedNum,
+    merged: wasMerged,
+    unblocked_count: unblocked.length,
+    unblocked,
   };
 }
