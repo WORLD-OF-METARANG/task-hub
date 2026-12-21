@@ -14,7 +14,7 @@
 **زبان‌های رسمی (۷/۷):** [English](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.ja.md)
 > **نقش معماری (`architecture-topology` · `REPO-001`):** نقطه ورود واحد، ارکستراتور حکمرانی خودکار ۴۰ مخزن، ورکر کلودفلر حکمرانی (v2.4.0) و دفترکل منصفانه امتیاز XP و رزومه بین‌المللی برای متاورس رنگ (متارنگ).
 <!-- METARANG-7LANG-HEADER-END -->
-<!-- METARANG-DOC-REV: 2026-12-21T13:44:51Z | MR-DEEP-HISTORICAL-TASKS-AND-PROFILES-41REPOS -->
+<!-- METARANG-DOC-REV: 2026-12-21T13:50:53Z | MR-DEEP-HISTORICAL-TASKS-AND-PROFILES-41REPOS -->
 
 # متاورس رنگ (متارنگ) / `task-hub` (`REPO-001`)
 
