@@ -1,10 +1,10 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-STAGE2-LIVING-CONSTITUTION-AND-CORE-ALGORITHMS
 
-- **مخزن:** `WORLD-OF-METARANG/ci-actions`
-- **شاخه علمی:** `devsecops-automation`
+- **مخزن:** `WORLD-OF-METARANG/ai-mcp-server`
+- **شاخه علمی:** `ai-agents-mcp`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/ci-actions/pull/33
-- **تاریخ مرج:** 2026-12-21T14:31:55Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/ai-mcp-server/pull/29
+- **تاریخ مرج:** 2026-12-21T14:32:01Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
@@ -13,21 +13,21 @@
 | پوشش تست و کیفیت مهندسی (Gemini AI) | 25% | 98 |
 | بهره‌وری بازبینی کد (0 دور اصلاح) | 20% | 100 |
 | تحویل به‌موقع (SLA) | 15% | 100 |
-| مستندسازی و Conventional Commits | 15% | 99 |
-| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **99.3 / 1.25 / 1875 XP** |
+| مستندسازی و Conventional Commits | 15% | 100 |
+| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **99.5 / 1.25 / 1875 XP** |
 
 ---
 
-<!-- METARANG-AI-REVIEW {"task_uid":"MR-STAGE2-LIVING-CONSTITUTION-AND-CORE-ALGORITHMS","citizen_id":"HM-2000001","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":99,"override":false} -->
+<!-- METARANG-AI-REVIEW {"task_uid":"MR-STAGE2-LIVING-CONSTITUTION-AND-CORE-ALGORITHMS","citizen_id":"HM-2000001","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":100,"override":false} -->
 ### 🤖 گزارش گیت هوشمند انطباق تسک — Gemini AI Spec Gate (✅ PASS)
 
 | شاخص ارزیابی | نتیجه |
 | :--- | :---: |
 | انطباق با فیلدهای الزامی تسک | **✅ PASS** |
 | امتیاز کیفیت مهندسی | **98 / 100** |
-| امتیاز مستندسازی و خوانایی | **99 / 100** |
+| امتیاز مستندسازی و خوانایی | **100 / 100** |
 
 **تحلیل تخصصی (قابل ثبت در کارنامه مجری):**
-این درخواست ادغام (PR) با کیفیت بسیار بالا، قانون جدید CG-ALGO-01 را برای نظارت بر رانش الگوریتم‌ها، ورک‌فلو سنک پس از ادغام و تست هم‌ترازی قانون اساسی به شکل کاملاً استاندارد پیاده‌سازی کرده است. تمامی چک‌لیست‌های امنیتی، استانداردهای DCO و تست‌های واحد با موفقیت گذرانده شدند.
+تغییرات این پول ریکوئست شامل پیاده‌سازی موفق ابزار MCP زنده metarang_get_live_governance_context در مسیر /mcp/dev، به‌روزرسانی راهنماهای GEMINI.md و AGENTS.md برای راه‌اندازی بوت‌لودر پیش‌پرواز خودمختار، و افزودن تست‌های واحد جامع در tests/health.test.mjs است. تمام معیارهای اجباری، استانداردهای DCO و مستندسازی تسک هندوور به طور کامل و با کیفیت بسیار بالا رعایت شده‌اند.
 
 **تمامی الزامات اصلی تسک پوشش داده شده‌اند.**
