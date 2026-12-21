@@ -403,22 +403,35 @@ async function claimUnclaimedProfileOnMerge(env, githubLogin, citizenId) {
 
   let histFile = null;
   let accFile = null;
-  let unclaimedFile = null;
+  let supFile = null;
+  let flatProfileFile = null;
+  let legacyUnclaimedFile = null;
   try {
     histFile = await getRepoFile(env, env.HUB_REPO, "ledger/historical-deliveries.json", env.HUB_BRANCH);
   } catch {}
   try {
     accFile = await getRepoFile(env, env.HUB_REPO, "ledger/accountability-log.json", env.HUB_BRANCH);
   } catch {}
-
-  const unclaimedPath = `contributors/profiles/unclaimed/${cleanLogin}.md`;
   try {
-    unclaimedFile = await getRepoFile(env, env.HUB_REPO, unclaimedPath, env.HUB_BRANCH);
+    supFile = await getRepoFile(env, env.HUB_REPO, "ledger/supervisor-reviews.json", env.HUB_BRANCH);
+  } catch {}
+
+  const flatProfilePath = `contributors/profiles/${cleanLogin}.md`;
+  const targetProfilePath = `contributors/profiles/${cleanCid}.md`;
+  const legacyUnclaimedPath = `contributors/profiles/unclaimed/${cleanLogin}.md`;
+  if (flatProfilePath.toLowerCase() !== targetProfilePath.toLowerCase()) {
+    try {
+      flatProfileFile = await getRepoFile(env, env.HUB_REPO, flatProfilePath, env.HUB_BRANCH);
+    } catch {}
+  }
+  try {
+    legacyUnclaimedFile = await getRepoFile(env, env.HUB_REPO, legacyUnclaimedPath, env.HUB_BRANCH);
   } catch {}
 
   const histDoc = histFile ? JSON.parse(histFile.text) : null;
   const accDoc = accFile ? JSON.parse(accFile.text) : null;
-  const migration = applyAutoClaimToLedgers(cleanLogin, cleanCid, histDoc, accDoc);
+  const supDoc = supFile ? JSON.parse(supFile.text) : null;
+  const migration = applyAutoClaimToLedgers(cleanLogin, cleanCid, histDoc, accDoc, supDoc);
 
   if (migration.historicalUpdated > 0 && histFile) {
     histDoc.updated_at = new Date().toISOString();
@@ -446,15 +459,39 @@ async function claimUnclaimedProfileOnMerge(env, githubLogin, citizenId) {
     );
   }
 
+  if (migration.supervisorReviewsUpdated > 0 && supFile) {
+    supDoc.updated_at = new Date().toISOString();
+    await putRepoFile(
+      env,
+      env.HUB_REPO,
+      "ledger/supervisor-reviews.json",
+      JSON.stringify(supDoc, null, 2) + "\n",
+      `chore(claim): bind supervisor reviews for @${cleanLogin} to ${cleanCid}`,
+      env.HUB_BRANCH,
+      supFile.sha
+    );
+  }
+
   let removedUnclaimedProfile = false;
-  if (unclaimedFile && unclaimedFile.sha) {
+  if (flatProfileFile && flatProfileFile.sha) {
     await deleteRepoFile(
       env,
       env.HUB_REPO,
-      unclaimedPath,
-      `chore(claim): migrate unclaimed profile @${cleanLogin} into ${cleanCid}`,
+      flatProfilePath,
+      `chore(claim): migrate flat profile @${cleanLogin} into ${cleanCid}`,
       env.HUB_BRANCH,
-      unclaimedFile.sha
+      flatProfileFile.sha
+    );
+    removedUnclaimedProfile = true;
+  }
+  if (legacyUnclaimedFile && legacyUnclaimedFile.sha) {
+    await deleteRepoFile(
+      env,
+      env.HUB_REPO,
+      legacyUnclaimedPath,
+      `chore(claim): remove legacy unclaimed profile @${cleanLogin} after ${cleanCid} binding`,
+      env.HUB_BRANCH,
+      legacyUnclaimedFile.sha
     );
     removedUnclaimedProfile = true;
   }
@@ -465,7 +502,9 @@ async function claimUnclaimedProfileOnMerge(env, githubLogin, citizenId) {
     citizen_id: cleanCid,
     historical_updated: migration.historicalUpdated,
     accountability_updated: migration.accountabilityUpdated,
+    supervisor_reviews_updated: migration.supervisorReviewsUpdated,
     removed_unclaimed_profile: removedUnclaimedProfile,
+    migrated_profile_path: targetProfilePath,
   };
 }
 

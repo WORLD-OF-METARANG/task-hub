@@ -297,7 +297,8 @@ class TestMrResumePilot01(unittest.TestCase):
         self.assertIn("وب‌سایت و پرتال عمومی متارنگ (Next.js)", card)
         self.assertIn("در انتظار ثبت شناسه شهروندی — پروفایل Unclaimed", card)
         self.assertIn("75% Self-Remediated", card)
-        self.assertIn("contributors/profiles/unclaimed/warchief98.md", card)
+        self.assertIn("contributors/profiles/warchief98.md", card)
+        self.assertNotIn("contributors/profiles/unclaimed/", card)
 
         captured_reqs = []
 

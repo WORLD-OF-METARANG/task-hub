@@ -134,4 +134,94 @@ describe("MR-RESUME-PILOT-01: Auto-Claim Unclaimed -> Citizen-ID Migration in Ta
       globalThis.fetch = origFetch;
     }
   });
+
+  it("migrates flat contributors/profiles/<login>.md and binds supervisor-reviews.json on auto-claim", async () => {
+    const repoFiles = new Map([
+      [
+        "ledger/historical-deliveries.json",
+        {
+          sha: "sha-hist-flat",
+          text: JSON.stringify({
+            schema_version: "3.0.0",
+            deliveries: [
+              { delivery_uid: "HIST-WN-PR-0081", historical_task_uid: "HT-WN-0138", github: "m6hdix", citizen_id: "PENDING_CITIZEN_ID", awarded_xp: 350 },
+            ],
+          }),
+        },
+      ],
+      [
+        "ledger/supervisor-reviews.json",
+        {
+          sha: "sha-sup-flat",
+          text: JSON.stringify({
+            schema_version: "1.0.0",
+            reviews: [
+              { review_uid: "SUP-AR-PR-0010-1", reviewer_login: "m6hdix", citizen_id: "PENDING_CITIZEN_ID", awarded_xp: 140, status: "AWARDED_DEFECT_FREE" },
+            ],
+          }),
+        },
+      ],
+      [
+        "contributors/profiles/m6hdix.md",
+        {
+          sha: "sha-flat-profile-1",
+          text: "# Unclaimed (@m6hdix)\n",
+        },
+      ],
+    ]);
+
+    const deletedPaths = [];
+    const origFetch = globalThis.fetch;
+    globalThis.fetch = async (url, init = {}) => {
+      const u = String(url);
+      const m = u.match(/\/contents\/([^?]+)/);
+      if (m) {
+        const filePath = m[1];
+        const method = init.method || "GET";
+        if (method === "PUT") {
+          const body = JSON.parse(init.body);
+          repoFiles.set(filePath, {
+            sha: `sha-updated-${Date.now()}`,
+            text: Buffer.from(body.content, "base64").toString("utf8"),
+          });
+          return new Response(JSON.stringify({ content: { sha: "sha-new" } }), { status: 200 });
+        }
+        if (method === "DELETE") {
+          deletedPaths.push(filePath);
+          repoFiles.delete(filePath);
+          return new Response(JSON.stringify({ commit: { sha: "sha-del" } }), { status: 200 });
+        }
+        const entry = repoFiles.get(filePath);
+        if (!entry) return new Response(JSON.stringify({ message: "Not Found" }), { status: 404 });
+        return new Response(
+          JSON.stringify({ sha: entry.sha, content: utf8ToB64(entry.text), encoding: "base64" }),
+          { status: 200 }
+        );
+      }
+      return new Response(JSON.stringify({}), { status: 200 });
+    };
+
+    try {
+      const env = {
+        GITHUB_ORG: "WORLD-OF-METARANG",
+        HUB_REPO: "task-hub",
+        HUB_BRANCH: "main",
+        GITHUB_TOKEN: "unit-test-token",
+      };
+      const out = await claimUnclaimedProfileOnMerge(env, "m6hdix", "HM-2000123");
+      assert.equal(out.claimed, true);
+      assert.equal(out.historical_updated, 1);
+      assert.equal(out.supervisor_reviews_updated, 1);
+      assert.equal(out.removed_unclaimed_profile, true);
+      assert.equal(out.migrated_profile_path, "contributors/profiles/HM-2000123.md");
+      assert.deepEqual(deletedPaths, ["contributors/profiles/m6hdix.md"]);
+
+      const updatedSup = JSON.parse(repoFiles.get("ledger/supervisor-reviews.json").text);
+      assert.equal(updatedSup.reviews[0].citizen_id, "HM-2000123");
+      assert.equal(repoFiles.has("contributors/profiles/m6hdix.md"), false);
+    } finally {
+      globalThis.fetch = origFetch;
+    }
+  });
 });
+

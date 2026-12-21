@@ -10,15 +10,17 @@
  *     ONLY the 6 human social syndication columns `P2:U` editable by media editors.
  *   - `installTenMinuteOneWayMirrorTrigger()` schedules `syncAllMasterTabsOneWay` every 10 minutes.
  *
- * Synchronized Tabs (6):
+ * Synchronized Tabs (7):
  *   1) Discussions_Queue     (22 cols A..V, SHEET_PUBLISH_LOCKED, preserves P..U social URLs)
- *   2) Repo_Registry         (11 cols A..K: repo_id..schema_version, 40 repos incl. REPO-040 audit-engine)
- *   3) Dashboard_Summary     (40-repo parity + live XP/completion totals, preserves existing cell formulas)
+ *   2) Repo_Registry         (11 cols A..K: repo_id..schema_version, 41+ repos incl. REPO-040 & REPO-041)
+ *   3) Dashboard_Summary     (41-repo parity + live XP/completion totals, preserves existing cell formulas)
  *   4) Issues_Queue          (#74..latest, strips `domain:` prefix in col J, `WORLD-OF-METARANG/<slug>` target_repo,
- *                             DataValidation coercion + 39->40 repo list expansion, preserves existing cell formulas)
- *   5) Repo_Readmes_Master   (14 cols A..N with repo_id in col A and repo_slug in col B, 40 repos)
+ *                             DataValidation coercion + dynamic repo list expansion, preserves existing cell formulas)
+ *   5) Repo_Readmes_Master   (14 cols A..N with repo_id in col A and repo_slug in col B, 41+ repos)
  *   6) Org_Audit_Snapshots   (12 cols A..L with SNAP-00X, executed_at_utc, total_layer_checks,
  *                             org_mean_readiness_pct, k6_perf_module_status, notes)
+ *   7) Contributors_Master   (15 cols A..O: unified all-contributor leaderboard across 41 repos including
+ *                             Live XP, Historical XP, Supervisor +20% XP, Penalties, Net XP, and flat profile URLs)
  */
 
 const RAW_BASE_URL = "https://raw.githubusercontent.com/WORLD-OF-METARANG/task-hub/main";
@@ -83,6 +85,24 @@ const ORG_AUDIT_SNAPSHOTS_HEADERS = [
   "readme_7lang_progress",
   "k6_perf_module_status",
   "notes"
+];
+
+const CONTRIBUTORS_MASTER_HEADERS = [
+  "rank",
+  "profile_id_or_login",
+  "citizen_id_status",
+  "github_login",
+  "career_tier",
+  "repos_contributed_count",
+  "historical_tasks_count",
+  "live_xp",
+  "historical_verified_xp",
+  "supervisor_arbiter_xp",
+  "active_penalties_xp",
+  "appeal_status",
+  "net_total_xp",
+  "profile_github_url",
+  "updated_at_utc"
 ];
 
 /* ============================================================================
@@ -1026,7 +1046,64 @@ function syncOrgAuditSnapshots() {
 }
 
 /* ============================================================================
- * 8. Master Orchestrator Entrypoint (Scheduled Every 10 Minutes)
+ * 8. Tab 7 — Contributors_Master (15 Columns A..O, Auto-Create & Formula-Safe)
+ * ============================================================================ */
+
+function syncContributorsMasterTab() {
+  assertGovernanceOwnerOnly_("syncContributorsMasterTab");
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const tabName = "Contributors_Master";
+  const sheet = ss.getSheetByName(tabName) || ss.insertSheet(tabName);
+
+  const doc = fetchHubJson_("ledger/contributors-master-sheet.json");
+  const rows = Array.isArray(doc.rows) ? doc.rows : [];
+  const cols = CONTRIBUTORS_MASTER_HEADERS.length;
+  const nowIso = doc.updated_at_utc || new Date().toISOString();
+
+  const outRows = [CONTRIBUTORS_MASTER_HEADERS.slice()];
+  for (const r of rows) {
+    outRows.push([
+      Number(r.rank || 0),
+      String(r.profile_id_or_login || ""),
+      String(r.citizen_id_status || ""),
+      String(r.github_login || ""),
+      String(r.career_tier || ""),
+      Number(r.repos_contributed_count || 0),
+      Number(r.historical_tasks_count || 0),
+      Number(r.live_xp || 0),
+      Number(r.historical_verified_xp || 0),
+      Number(r.supervisor_arbiter_xp || 0),
+      Number(r.active_penalties_xp || 0),
+      String(r.appeal_status || "CLEAN_RECORD"),
+      Number(r.net_total_xp || 0),
+      String(r.profile_github_url || ""),
+      String(r.updated_at_utc || nowIso)
+    ]);
+  }
+
+  ensureSheetDimensions_(sheet, outRows.length, cols);
+  const existingLastRow = sheet.getLastRow();
+  let finalRows = outRows;
+  if (existingLastRow >= 1) {
+    const readRows = Math.min(existingLastRow, outRows.length);
+    const existingFormulas = sheet.getRange(1, 1, readRows, cols).getFormulas();
+    if (existingFormulas.length < outRows.length) {
+      for (let i = existingFormulas.length; i < outRows.length; i++) {
+        existingFormulas.push(new Array(cols).fill(""));
+      }
+    }
+    finalRows = preserveExistingFormulas_(outRows, existingFormulas);
+  }
+
+  sheet.getRange(1, 1, finalRows.length, cols).setValues(finalRows);
+  if (existingLastRow > finalRows.length) {
+    sheet.getRange(finalRows.length + 1, 1, existingLastRow - finalRows.length, cols).clearContent();
+  }
+  sheet.setFrozenRows(1);
+}
+
+/* ============================================================================
+ * 9. Master Orchestrator Entrypoint (Scheduled Every 10 Minutes — 7 Tabs)
  * ============================================================================ */
 
 function syncAllMasterTabsOneWay() {
@@ -1036,4 +1113,5 @@ function syncAllMasterTabsOneWay() {
   syncIssuesQueueFromGitHub();
   syncRepoReadmesMasterFromAudit();
   syncOrgAuditSnapshots();
+  syncContributorsMasterTab();
 }

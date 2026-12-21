@@ -918,11 +918,40 @@ def sync_all_ledgers(update_discussions: bool = False, fetch_github: bool = True
     })
     summary_fp.write_text(json.dumps(summary_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
+    # 4. Emit 7th Google Sheet Tab payload (`ledger/contributors-master-sheet.json`) & `ledger/contributors-xp.json`
+    import sys as _sys
+    _scripts_dir = str(ROOT / "scripts")
+    if _scripts_dir not in _sys.path:
+        _sys.path.insert(0, _scripts_dir)
+    import rebuild_ledgers as _rl  # noqa: E402
+
+    _hist_fp = ROOT / "ledger" / "historical-deliveries.json"
+    _sup_fp = ROOT / "ledger" / "supervisor-reviews.json"
+    _acc_fp = ROOT / "ledger" / "accountability-log.json"
+    _apl_fp = ROOT / "ledger" / "accountability-appeals.json"
+    _dual = _rl.compute_dual_ledger_stats(
+        comp_doc,
+        historical_doc=json.loads(_hist_fp.read_text(encoding="utf-8")) if _hist_fp.is_file() else {"deliveries": []},
+        accountability_doc=json.loads(_acc_fp.read_text(encoding="utf-8")) if _acc_fp.is_file() else {"records": []},
+        registry=reg_doc,
+        appeals_doc=json.loads(_apl_fp.read_text(encoding="utf-8")) if _apl_fp.is_file() else {"appeals": {}},
+        supervisor_doc=json.loads(_sup_fp.read_text(encoding="utf-8")) if _sup_fp.is_file() else {"reviews": []},
+    )
+    _cxp_doc = _rl.build_contributors_xp_doc(_dual["ranked"], now_iso)
+    _sheet_doc = _rl.build_contributors_master_sheet_doc(_dual["ranked"], now_iso)
+    (ROOT / "ledger" / "contributors-xp.json").write_text(
+        json.dumps(_cxp_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
+    (ROOT / "ledger" / "contributors-master-sheet.json").write_text(
+        json.dumps(_sheet_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
+
     return {
         "tasks_updated": tasks_updated,
         "remediated_discussions_rows": remediated_rows,
         "live_discussions_updated": live_discussions_updated,
         "total_repositories": len(audit_report_repos),
+        "contributors_master_rows": _sheet_doc["total_rows"],
         "governance_metrics_flat": {k: v["value"] for k, v in gov_metrics["metrics"].items()},
         "audit_version": "AUDIT-v2026.12.19-R3",
     }

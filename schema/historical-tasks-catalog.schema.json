@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/WORLD-OF-METARANG/task-hub/schema/historical-tasks-catalog.schema.json",
+  "title": "WORLD-OF-METARANG Historical Tasks Catalog (HT-*)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "task_uid",
+    "generated_at",
+    "total_repositories_audited",
+    "total_historical_tasks",
+    "policy",
+    "repositories_summary",
+    "tasks"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "task_uid": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "total_repositories_audited": { "type": "integer", "minimum": 1 },
+    "total_historical_tasks": { "type": "integer", "minimum": 0 },
+    "policy": {
+      "type": "object",
+      "required": [
+        "scope",
+        "tiers_base_xp",
+        "merged_pr_multiplier",
+        "direct_push_multiplier",
+        "supervisor_arbiter_bonus_pct",
+        "mass_format_tier_cap",
+        "revert_policy"
+      ]
+    },
+    "repositories_summary": { "type": "object" },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "historical_task_uid",
+          "repo_slug",
+          "repo_code",
+          "science_branch",
+          "capability_domain",
+          "feature_module",
+          "title_en",
+          "title_fa",
+          "delivery_type",
+          "source_pr_or_commits",
+          "completed_at_utc",
+          "key_files_touched",
+          "tier",
+          "raw_base_xp",
+          "delivery_multiplier",
+          "effective_pool_xp",
+          "mass_format_capped",
+          "reverted_net_zero",
+          "contributors",
+          "supervisor_reviews",
+          "evolution_ready_anchor"
+        ],
+        "properties": {
+          "historical_task_uid": {
+            "type": "string",
+            "pattern": "^HT-[A-Z0-9]+-[0-9]{4,}$"
+          },
+          "repo_slug": { "type": "string", "minLength": 1 },
+          "repo_code": { "type": "string", "minLength": 1 },
+          "science_branch": { "type": "string", "minLength": 1 },
+          "capability_domain": { "type": "string", "minLength": 1 },
+          "feature_module": { "type": "string", "minLength": 1 },
+          "title_en": { "type": "string", "minLength": 1 },
+          "title_fa": { "type": "string", "minLength": 1 },
+          "delivery_type": {
+            "type": "string",
+            "enum": ["MERGED_PR", "DIRECT_PUSH_MAIN", "REVERTED_NET_ZERO"]
+          },
+          "tier": {
+            "type": "string",
+            "enum": ["L1", "L2", "L3", "L4", "REVERTED"]
+          },
+          "raw_base_xp": { "type": "number", "minimum": 0 },
+          "delivery_multiplier": { "type": "number", "minimum": 0, "maximum": 1 },
+          "effective_pool_xp": { "type": "number", "minimum": 0 },
+          "mass_format_capped": { "type": "boolean" },
+          "reverted_net_zero": { "type": "boolean" },
+          "evolution_ready_anchor": {
+            "type": "string",
+            "pattern": "^Evolves-From: HT-[A-Z0-9]+-[0-9]{4,}$"
+          },
+          "contributors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["github", "citizen_id", "share_pct", "awarded_xp"],
+              "properties": {
+                "github": { "type": "string", "minLength": 1 },
+                "citizen_id": { "type": "string", "minLength": 1 },
+                "share_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+                "awarded_xp": { "type": "number", "minimum": 0 }
+              }
+            }
+          },
+          "supervisor_reviews": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["reviewer_login", "citizen_id", "role", "bonus_pct", "awarded_xp", "status"],
+              "properties": {
+                "reviewer_login": { "type": "string", "minLength": 1 },
+                "citizen_id": { "type": "string", "minLength": 1 },
+                "role": { "type": "string" },
+                "bonus_pct": { "type": "number", "minimum": 0, "maximum": 20 },
+                "awarded_xp": { "type": "number", "minimum": 0 },
+                "status": {
+                  "type": "string",
+                  "enum": ["AWARDED_DEFECT_FREE", "DENIED_FAULTY_PR"]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
