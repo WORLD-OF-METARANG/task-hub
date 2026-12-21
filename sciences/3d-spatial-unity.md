@@ -40,9 +40,9 @@
 
 | رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+18,462.7\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
-| 2 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+7,495.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
-| 3 | `Unclaimed (@DreamFaver)` | @DreamFaver | $\color{#16a34a}{\textbf{+2,300.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/DreamFaver.md) |
-| 4 | `Unclaimed (@alizadeh1999)` | @alizadeh1999 | $\color{#16a34a}{\textbf{+600.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/alizadeh1999.md) |
+| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+18,702.7\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 2 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+6,895.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
+| 3 | `Unclaimed (@alizadeh1999)` | @alizadeh1999 | $\color{#16a34a}{\textbf{+2,400.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/alizadeh1999.md) |
+| 4 | `Unclaimed (@DreamFaver)` | @DreamFaver | $\color{#16a34a}{\textbf{+2,296.4\ XP}}$ | [مشاهده رزومه](../contributors/profiles/DreamFaver.md) |
 | 5 | `Unclaimed (@abbasajorlou1371)` | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+372.3\ XP}}$ | [مشاهده رزومه](../contributors/profiles/abbasajorlou1371.md) |
-| 6 | `Unclaimed (@SiyamakSaadatpour)` | @SiyamakSaadatpour | $\color{#16a34a}{\textbf{+100.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/SiyamakSaadatpour.md) |
+| 6 | `Unclaimed (@SiyamakSaadatpour)` | @SiyamakSaadatpour | $\color{#16a34a}{\textbf{+103.6\ XP}}$ | [مشاهده رزومه](../contributors/profiles/SiyamakSaadatpour.md) |

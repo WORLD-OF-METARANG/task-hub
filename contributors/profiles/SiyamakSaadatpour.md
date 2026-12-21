@@ -1,15 +1,15 @@
 # رزومه بین‌المللی متن‌باز — Unclaimed (@SiyamakSaadatpour)
 
-![Net XP Balance](https://img.shields.io/badge/Net_XP-%2B100.0%20XP-16a34a?style=for-the-badge) ![Unclaimed Profile](https://img.shields.io/badge/Status-Unclaimed%20%28%40SiyamakSaadatpour%29-f59e0b?style=flat-square)
+![Net XP Balance](https://img.shields.io/badge/Net_XP-%2B103.6%20XP-16a34a?style=for-the-badge) ![Unclaimed Profile](https://img.shields.io/badge/Status-Unclaimed%20%28%40SiyamakSaadatpour%29-f59e0b?style=flat-square)
 
 **Verified International Open-Source Engineering Portfolio — `WORLD-OF-METARANG`**
 
 - **ارگانیزیشن مرجع (Organization):** [`WORLD-OF-METARANG`](https://github.com/WORLD-OF-METARANG)
 - **شناسه شهروندی (Citizen-ID):** `PENDING_CITIZEN_ID (Unclaimed Profile)`
 - **نشان سطح تخصصی (Engineering Tier):** 🚀 Open-Source Pioneer / پیشگام متن‌باز
-- **تراز خالص کل XP (Net XP Balance):** $\color{#16a34a}{\textbf{+100.0\ XP}}$
+- **تراز خالص کل XP (Net XP Balance):** $\color{#16a34a}{\textbf{+103.6\ XP}}$
   - امتیاز زنده `task-hub` (Live Verified XP): $\color{#64748b}{\textbf{0.0\ XP}}$
-  - امتیاز تاریخی تاییدشده (Historical-Verified Task XP): $\color{#16a34a}{\textbf{+100.0\ XP}}$
+  - امتیاز تاریخی تاییدشده (Historical-Verified Task XP): $\color{#16a34a}{\textbf{+103.6\ XP}}$
   - امتیاز بازبینی، ضمانت کد و داوری نهایی سرپرست — ۲۰٪ (Supervisor/Arbiter Review XP): $\color{#64748b}{\textbf{0.0\ XP}}$
   - جرائم پاسخگویی فعال (Active Accountability Penalties): $\color{#64748b}{\textbf{0.0\ XP}}$ (Author: $\color{#64748b}{\textbf{0.0\ XP}}$ · Preview Miss 33%: $\color{#64748b}{\textbf{0.0\ XP}}$)
 - **شاخص اعتبار اجرایی (Live Reliability Score):** `Historical Baseline (Awaiting Live PR)`
@@ -23,11 +23,11 @@
 
 ## ۲. تحویل‌های تاریخی تاییدشده (`HT-*`) | Historical-Verified Tasks (100% PR / Multi-Author Split / 50% Direct Push)
 
-- **جمع‌بندی تاریخی:** `1` PR مرج‌شده (`1` چندنفره → $\color{#16a34a}{\textbf{+100.0\ XP}}$) + `0` گروه پوش مستقیم (`50%` از `0.0 XP` پایه → $\color{#64748b}{\textbf{0.0\ XP}}$)
+- **جمع‌بندی تاریخی:** `1` PR مرج‌شده (`1` چندنفره → $\color{#16a34a}{\textbf{+103.6\ XP}}$) + `0` گروه پوش مستقیم (`50%` از `0.0 XP` پایه → $\color{#64748b}{\textbf{0.0\ XP}}$)
 
 | شناسه تسک تاریخی (`HT-*`) | مخزن | تاریخ | سطح | سهم (`share_pct%`) | استخر پایه و تفکیک امتیاز (EN / FA) | امتیاز نهایی | مرجع |
 | :--- | :--- | :---: | :---: | :---: | :--- | :---: | :---: |
-| `HT-W3DC-0005` | `world-3d-client` | 2026-07-06 | `L4` | `8.33%` | 8.33% share of 1,200 XP pool → +100.0 XP (Multi-Author PR) / سهم 8.33٪ از استخر 1,200 XP ← +100.0 XP | $\color{#16a34a}{\textbf{+100.0\ XP}}$ | [PR #1](https://github.com/WORLD-OF-METARANG/world-3d-client/pull/1) |
+| `HT-W3DC-0005` | `world-3d-client` | 2026-07-06 | `L4` | `8.63%` | 8.63% share of 1,200 XP pool → +103.6 XP (Multi-Author PR) / سهم 8.63٪ از استخر 1,200 XP ← +103.6 XP | $\color{#16a34a}{\textbf{+103.6\ XP}}$ | [PR #1](https://github.com/WORLD-OF-METARANG/world-3d-client/pull/1) |
 
 ## ۳. امتیاز بازبینی، ضمانت کد و داوری نهایی سرپرست — ۲۰٪ | Supervisor & Final Human Code Arbiter Credit (+20%)
 
