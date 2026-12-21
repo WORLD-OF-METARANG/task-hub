@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-21T11:39:00.207Z",
+  "updated_at": "2026-12-21T11:44:26.532Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -2442,6 +2442,24 @@
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-FIX-CODEGR-SEC-CG-02.md"
+    },
+    {
+      "task_uid": "MR-FIX-SSOCOR-SEC-SSO-05",
+      "target_repo": "sso-core",
+      "science_branch": "backend-distributed",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/sso-core/pull/62",
+      "merged_at": "2026-12-21T11:44:22Z",
+      "base_score": 700,
+      "gamma_multiplier": 1,
+      "q_exec": 1.23,
+      "final_score": 861,
+      "reliability_100": 96.9,
+      "review_rounds": 1,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-FIX-SSOCOR-SEC-SSO-05.md"
     }
   ]
 }
