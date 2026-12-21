@@ -33,7 +33,10 @@ const VALID_LINK_RE = /(?:Closes|Fixes|Resolves|Refs)\s+\[?(?:(?:WORLD-OF-METARA
 const MISSING_HASH_RE = /(?:Closes|Fixes|Resolves|Refs)\s+(?:WORLD-OF-METARANG\/)?task-hub(\d+)\b/i;
 const DOC_REV_RE = /<!--\s*METARANG-DOC-REV:\s*([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z)\s*\|\s*([A-Za-z0-9._-]+)\s*-->/;
 const SECURITY_GUARD_PATH_RE = /^(?:\.github\/workflows\/metarang-core\.yml|configs\/gate-status\.json|configs\/semgrep-custom-rules\.yml|configs\/gitleaks\.toml)$/;
-const TEST_FILE_RE = /(?:^|\/)tests?\/|(?:\.test\.|_test\.|test_[^/]+\.py$)/i;
+const TEST_FILE_RE = /(?:^|\/)(?:__tests__|tests?)\/|(?:^|\/)(?:test_|spec_)|(?:^|\/)(?:tests?|specs?)\.[a-z0-9]+$|(?:[._-](?:tests?|specs?)\.)|(?:(?:Test|Tests|Spec|Specs)\.[a-z0-9]+$)|(?:\.t\.sol$)/i;
+const RUNTIME_CODE_RE = /\.(?:js|mjs|cjs|ts|tsx|py|go|php|sol|cs)$/i;
+const BUGFIX_BRANCH_RE = /^(?:fix|bugfix|hotfix)\//i;
+const BUGFIX_TITLE_RE = /^fix(?:\([^)]*\))?!?:/i;
 const CRITICAL_CONTRACT_REPOS = new Set(["shared-contracts", "blockchain-abi", "shared-sdk", "i18n-engine"]);
 
 const BYPASS_PATTERNS = [
@@ -112,6 +115,15 @@ export function evaluateFiveVaultArbitration(context = {}) {
   const repo = String(context.repo || "task-hub").replace(/^WORLD-OF-METARANG\//i, "").trim();
   const prTitle = String(context.prTitle || "");
   const prBody = String(context.prBody || "");
+  const prHeadRef = String(context.prHeadRef || context.headRef || "").trim();
+  const rawLabels = Array.isArray(context.prLabels)
+    ? context.prLabels
+    : (Array.isArray(context.labels) ? context.labels : []);
+  const prLabels = new Set(
+    rawLabels
+      .map((l) => String(typeof l === "string" ? l : l?.name || "").trim().toLowerCase())
+      .filter(Boolean)
+  );
   const isBot = Boolean(context.isBot);
   const files = Array.isArray(context.files) ? context.files : [];
   const concurrentOverlaps = Array.isArray(context.concurrentOverlaps) ? context.concurrentOverlaps : [];
@@ -223,7 +235,7 @@ export function evaluateFiveVaultArbitration(context = {}) {
     reasons: topoReasons.length ? topoReasons : ["Cross-repo contract parity and blast-radius invariants preserved."],
   });
 
-  // 4. arbiter:audit-engine — 10-layer stability regression & test/guard deletion check
+  // 4. arbiter:audit-engine — 10-layer stability regression, bugfix test guard & test/guard deletion check
   const auditReasons = [];
   const removedTests = files
     .filter((f) => String(f.status || "") === "removed" && TEST_FILE_RE.test(String(f.filename || "")))
@@ -242,6 +254,24 @@ export function evaluateFiveVaultArbitration(context = {}) {
     if (fname.endsWith(".pyc") || fname.includes("__pycache__/")) {
       auditReasons.push(`Committed compiled Python artifact detected: \`${fname}\`.`);
     }
+  }
+  const isBugfixPr =
+    prLabels.has("bug") ||
+    BUGFIX_BRANCH_RE.test(prHeadRef) ||
+    BUGFIX_TITLE_RE.test(prTitle.trim());
+  const modifiedRuntimeFiles = files
+    .filter((f) => {
+      const fname = String(f.filename || "");
+      return String(f.status || "") !== "removed" && RUNTIME_CODE_RE.test(fname) && !TEST_FILE_RE.test(fname);
+    })
+    .map((f) => String(f.filename));
+  const touchedTestFiles = files
+    .filter((f) => String(f.status || "") !== "removed" && TEST_FILE_RE.test(String(f.filename || "")))
+    .map((f) => String(f.filename));
+  if (!isBot && isBugfixPr && modifiedRuntimeFiles.length > 0 && touchedTestFiles.length === 0) {
+    auditReasons.push(
+      `Bugfix PR modifies runtime code (${modifiedRuntimeFiles.slice(0, 5).join(", ")}) without adding or updating a regression test file (\`*test*\`, \`*spec*\`, \`tests/**\`, \`__tests__/**\`). Add a regression test before merge.`
+    );
   }
   votes.push({
     arbiter: "arbiter:audit-engine",
@@ -430,6 +460,8 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
     repo: repoSlug,
     prTitle: pr.title || "",
     prBody: pr.body || "",
+    prHeadRef: pr.head?.ref || "",
+    prLabels: (pr.labels || []).map((l) => (typeof l === "string" ? l : l?.name)).filter(Boolean),
     isBot: isBotAuthor,
     files,
     concurrentOverlaps,

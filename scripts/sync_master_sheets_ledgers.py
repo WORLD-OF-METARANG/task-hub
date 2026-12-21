@@ -316,17 +316,44 @@ def extract_issue_signals(issue: dict[str, Any] | None) -> tuple[list[str], list
     return list(dict.fromkeys(mods))[:12], list(dict.fromkeys(crits))[:6]
 
 
+PERSIAN_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
+
+
+def to_persian_digits(val: int | str) -> str:
+    return str(val).translate(PERSIAN_DIGITS)
+
+
+def resolve_active_repo_count(registry_path: Path | None = None, fallback: int = 40) -> int:
+    path = registry_path or (ROOT / "schema" / "repo-registry.json")
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        repos = data.get("repositories")
+        if isinstance(repos, list) and repos:
+            active = [r for r in repos if str(r.get("migration_status") or "active").lower() != "archived"]
+            if active:
+                return len(active)
+        total = int(data.get("total_repositories") or 0)
+        if total > 0:
+            return total
+    except Exception:
+        pass
+    return int(fallback)
+
+
 def synthesize_task_specific_bilingual_prose(
     item: dict[str, Any],
     repo_entry: dict[str, Any],
     completions: list[dict[str, Any]],
     issue_data: dict[str, Any] | None,
     task_meta: dict[str, Any],
+    active_repo_count: int | None = None,
 ) -> tuple[str, str]:
     uid = str(item.get("uid") or "").upper()
     repo = str(item.get("targetRepo") or task_meta.get("target_repo") or "task-hub").replace("WORLD-OF-METARANG/", "")
     epic_uid = str(task_meta.get("epic_uid") or "EP-INFRA-00")
     tier = str(task_meta.get("tier") or "L4-architect")
+    repo_count = int(active_repo_count) if (active_repo_count and int(active_repo_count) > 0) else resolve_active_repo_count()
+    repo_count_fa = to_persian_digits(repo_count)
     science_branch = str(
         (completions[-1].get("science_branch") if completions else "")
         or repo_entry.get("science_branch")
@@ -404,7 +431,7 @@ def synthesize_task_specific_bilingual_prose(
 
     prose_en = "\n\n".join([
         f"### 1. Task Scope, Target Repository & Architectural Context\n"
-        f"Engineering record `{uid}` (Epic `{epic_uid}`, tier `{tier}`) targets `{', '.join(f'WORLD-OF-METARANG/{r}' for r in involved_repos)}` in the `{layer}` architectural layer and `{science_branch}` science branch of the 40-repository `WORLD-OF-METARANG` ecosystem. "
+        f"Engineering record `{uid}` (Epic `{epic_uid}`, tier `{tier}`) targets `{', '.join(f'WORLD-OF-METARANG/{r}' for r in involved_repos)}` in the `{layer}` architectural layer and `{science_branch}` science branch of the {repo_count}-repository `WORLD-OF-METARANG` ecosystem. "
         f"Focused mandate: {clean_title_en}. The target repository runs on `{stack_str}` (CI profile: `{ci_profile}`) under strict single-point-of-entry governance in `WORLD-OF-METARANG/task-hub`.",
 
         f"### 2. Ground-Truth Deliverables, Changed Modules & Acceptance Criteria\n"
@@ -430,8 +457,8 @@ def synthesize_task_specific_bilingual_prose(
     ])
 
     prose_fa = "\n\n".join([
-        f"### ۱. دامنه اجرایی تسک، مخزن هدف و جایگاه معماری در اکوسیستم ۴۰ مخزنی\n"
-        f"سند مهندسی `{uid}` (اپیک `{epic_uid}` در سطح `{tier}`) روی مخازن `{', '.join(f'WORLD-OF-METARANG/{r}' for r in involved_repos)}` در لایه معماری `{layer}` و شاخه علمی `{science_branch}` از زیست‌بوم چهل مخزنی `WORLD-OF-METARANG` (متاورس رنگ) متمرکز است. "
+        f"### ۱. دامنه اجرایی تسک، مخزن هدف و جایگاه معماری در اکوسیستم {repo_count_fa} مخزنی\n"
+        f"سند مهندسی `{uid}` (اپیک `{epic_uid}` در سطح `{tier}`) روی مخازن `{', '.join(f'WORLD-OF-METARANG/{r}' for r in involved_repos)}` در لایه معماری `{layer}` و شاخه علمی `{science_branch}` از زیست‌بوم {repo_count_fa} مخزنی `WORLD-OF-METARANG` (متاورس رنگ) متمرکز است. "
         f"مأموریت مشخص این تسک: «{clean_title_fa}». مخزن هدف بر بستر فناوری `{stack_str}` (پروفایل CI: `{ci_profile}`) و تحت حاکمیت متمرکز `WORLD-OF-METARANG/task-hub` توسعه می‌یابد.",
 
         f"### ۲. خروجی‌های مستند، ماژول‌های تغییریافته و معیارهای پذیرش واقعی\n"

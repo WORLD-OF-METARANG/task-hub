@@ -100,19 +100,44 @@ def inspect_local_repo_evidence(repo_slug: str, uid: str) -> dict:
     return info
 
 
-def synthesize_item_longform(item: dict, tasks_by_uid: dict, completions_by_uid: dict, repos_by_slug: dict, dna_edges: list) -> None:
+def _to_persian_digits(val) -> str:
+    return str(val).translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹"))
+
+
+def _resolve_active_repo_count(repos_by_slug: dict, fallback: int = 40) -> int:
+    if isinstance(repos_by_slug, dict) and repos_by_slug:
+        active = [
+            k for k, v in repos_by_slug.items()
+            if str((v or {}).get("migration_status") or "active").lower() != "archived"
+        ]
+        if active:
+            return len(active)
+    try:
+        reg = json.loads((ROOT / "schema" / "repo-registry.json").read_text(encoding="utf-8"))
+        repos = reg.get("repositories") or []
+        active = [r for r in repos if str(r.get("migration_status") or "active").lower() != "archived"]
+        if active:
+            return len(active)
+    except Exception:
+        pass
+    return int(fallback)
+
+
+def synthesize_item_longform(item: dict, tasks_by_uid: dict, completions_by_uid: dict, repos_by_slug: dict, dna_edges: list, active_repo_count: int | None = None) -> None:
     uid = item.get("uid", "")
     repo_slug = item.get("targetRepo", "task-hub")
     cat = item.get("categorySlug", "technologies")
     t_meta = tasks_by_uid.get(uid.upper(), {})
     c_rows = completions_by_uid.get(uid.upper(), [])
     r_meta = repos_by_slug.get(repo_slug, {})
+    repo_count = int(active_repo_count) if (active_repo_count and int(active_repo_count) > 0) else _resolve_active_repo_count(repos_by_slug)
+    repo_count_fa = _to_persian_digits(repo_count)
 
     shared_raw = str(t_meta.get("shared_repos") or "")
     shared_slugs = [
         s.strip().split("/")[-1]
         for s in re.split(r"[,;]+", shared_raw)
-        if s.strip() and s.strip().upper() not in ("NONE", "ALL-39-REPOS")
+        if s.strip() and s.strip().upper() not in ("NONE", "ALL-39-REPOS", "ALL-40-REPOS")
     ]
     all_involved_repos = [repo_slug] + [s for s in shared_slugs if s != repo_slug]
 
@@ -207,7 +232,7 @@ def synthesize_item_longform(item: dict, tasks_by_uid: dict, completions_by_uid:
 
     long_en = "\n\n".join([
         f"### 1. Architectural Context & Operational Mandate\n"
-        f"{seed_en} Within the 39-repository `WORLD-OF-METARANG` ecosystem (Metaverse Rang), `{', '.join(f'WORLD-OF-METARANG/{r}' for r in all_involved_repos)}` operates in the **{domain_name}** layer powered by **{stack_name}**. "
+        f"{seed_en} Within the {repo_count}-repository `WORLD-OF-METARANG` ecosystem (Metaverse Rang), `{', '.join(f'WORLD-OF-METARANG/{r}' for r in all_involved_repos)}` operates in the **{domain_name}** layer powered by **{stack_name}**. "
         f"In distributed metaverse engineering—where Arbitrum One smart contracts (`PSC` and `PSD` economies), Golang microservices, Time-Tunnel OAuth 2.1 SSO, PostGIS spatial maps, Unity 6 3D worlds, and 7-language web portals interact continuously—isolated ad-hoc changes create contract drift and operational bottlenecks. "
         f"This record documents the concrete engineering structure, runtime mechanisms, and verifiable governance artifacts established for `{uid}` under category `{cat}`.",
 
@@ -239,7 +264,7 @@ def synthesize_item_longform(item: dict, tasks_by_uid: dict, completions_by_uid:
 
     long_fa = "\n\n".join([
         f"### ۱. زمینه معماری، ضرورت اجرایی و جایگاه در اکوسیستم متارنگ\n"
-        f"{seed_fa} در معماری یکپارچه ۳۹ مخزنی سازمان بین‌المللی `WORLD-OF-METARANG` (متاورس رنگ)، مخازن `{', '.join(all_involved_repos)}` در لایه تخصصی **«{domain_name}»** و بر بستر پشته فناوری **{stack_name}** ایفای نقش می‌کنند. "
+        f"{seed_fa} در معماری یکپارچه {repo_count_fa} مخزنی سازمان بین‌المللی `WORLD-OF-METARANG` (متاورس رنگ)، مخازن `{', '.join(all_involved_repos)}` در لایه تخصصی **«{domain_name}»** و بر بستر پشته فناوری **{stack_name}** ایفای نقش می‌کنند. "
         f"در یک اکوسیستم مقیاس‌پذیر که قراردادهای هوشمند شبکه Arbitrum One (توکن‌های `PSC` و `PSD`)، میکروسرویس‌های Golang، سامانه احراز هویت تونل زمان (`OAuth 2.1 SSO`)، نقشه‌های مکانی `PostGIS`، کلاینت و سرور سه‌بعدی `Unity 6` و درگاه‌های ۷ زبانه وب به صورت هم‌زمان با یکدیگر تبادل داده دارند، هرگونه تغییر بدون قرارداد و بدون ممیزی می‌تواند به ناهماهنگی میان‌مخزنی منجر شود. "
         f"این سند تحلیلی، جزئیات مهندسی پیاده‌سازی‌شده، مکانیزم‌های عملیاتی و شواهد ممیزی مربوط به شناسه `{uid}` را در دسته‌بندی رسمی `{cat}` به شکل مستند ثبت و تبیین می‌نماید.",
 
