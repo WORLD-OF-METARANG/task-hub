@@ -1,6 +1,12 @@
 # AI Agent Engineering Guide — `WORLD-OF-METARANG/task-hub`
 
-This repository is part of the 39-repository **WORLD-OF-METARANG** hyperscale open-source mesh (`100M+` concurrent user architecture). Machine-readable specifications reside in `metarang.dna.json`.
+## 0. Autonomous Preflight Bootloader
+Before designing, editing, or opening Pull Requests, run live preflight discovery:
+- **CLI:** `python3 scripts/metarang_preflight.py --repos task-hub`
+- **MCP (`/mcp/dev`):** `metarang_get_live_governance_context({ "repos": ["task-hub"] })`
+- **Living Constitution:** `WORLD-OF-METARANG/executive-specs/constitution/governance-constitution.json`
+
+This repository is part of the **WORLD-OF-METARANG** hyperscale open-source mesh (`100M+` concurrent user architecture; active repositories resolved dynamically from `schema/repo-registry.json`). Machine-readable specifications reside in `metarang.dna.json`.
 
 ## 1. Architectural Identity & Criticality
 - **Layer / Group:** `core` / `Core Cortex`

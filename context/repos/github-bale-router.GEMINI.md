@@ -1,5 +1,11 @@
 # GEMINI.md — Canonical AI Agent & Gemini CLI Context (`WORLD-OF-METARANG/github-bale-router`)
 
+## 0. Autonomous Preflight Bootloader (Self-Discovering Governance Context)
+Before designing, editing, or opening Pull Requests in any `WORLD-OF-METARANG` repository, autonomous AI agents (Antigravity / Gemini CLI) MUST extract live governance laws, contract boundaries, active `TH-04` leases, forensic dossiers, and registered algorithms directly from the repositories instead of relying on static prompt memory:
+- **Local CLI Preflight:** `python3 ../task-hub/scripts/metarang_preflight.py --repos github-bale-router`
+- **Edge MCP Tool (`/mcp/dev`):** `metarang_get_live_governance_context({ "repos": ["github-bale-router"] })`
+- **Living Constitution:** `WORLD-OF-METARANG/executive-specs/constitution/governance-constitution.json`
+
 ## 1. Repository Role, Stack & Cross-Repo Topology
 - **Repository:** `WORLD-OF-METARANG/github-bale-router`
 - **Architectural Domain:** Enterprise Platform

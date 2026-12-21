@@ -1,0 +1,81 @@
+import json
+import pathlib
+import re
+import sys
+import unittest
+import urllib.request
+
+HUB_ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HUB_ROOT / "scripts"))
+
+import metarang_preflight as pf  # noqa: E402
+
+RULE_CODE_LITERAL_RE = re.compile(
+    r"""["']((?:TH|CI|TOPO|AUD|DOC|CONS)-(?:[0-9]{2}(?:-[A-Z]+)?|PASS|LEASE|QUEUED)|CG-ALGO-01|LOCKSTEP_READY)["']"""
+)
+
+
+def _load_constitution() -> dict:
+    local_sibling = HUB_ROOT.parent / "executive-specs" / "constitution" / "governance-constitution.json"
+    if local_sibling.is_file():
+        return json.loads(local_sibling.read_text(encoding="utf-8"))
+    url = "https://raw.githubusercontent.com/WORLD-OF-METARANG/executive-specs/main/constitution/governance-constitution.json"
+    req = urllib.request.Request(url, headers={"User-Agent": "WORLD-OF-METARANG-Hub-Parity-Check"})
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+class TestConstitutionArbiterParityAndPreflight(unittest.TestCase):
+    def test_worker_arbiter_rule_codes_match_living_constitution_100_percent(self):
+        constitution = _load_constitution()
+        registered = {r["rule_code"] for r in constitution.get("arbiter_rule_registry", [])}
+        self.assertGreaterEqual(len(registered), 20)
+
+        worker_sources = [
+            HUB_ROOT / "worker" / "src" / "arbitration-council.js",
+            HUB_ROOT / "worker" / "src" / "cross-repo-consumer-arbiter.js",
+            HUB_ROOT / "worker" / "src" / "algorithm-drift-monitor.js",
+        ]
+        enforced: set[str] = set()
+        for fp in worker_sources:
+            self.assertTrue(fp.is_file(), f"Missing {fp}")
+            enforced.update(RULE_CODE_LITERAL_RE.findall(fp.read_text(encoding="utf-8")))
+
+        self.assertIn("CG-ALGO-01", enforced)
+        self.assertIn("TH-04-QUEUED", enforced)
+        self.assertIn("CONS-01", enforced)
+        missing = enforced - registered
+        self.assertEqual(missing, set(), f"Unregistered Worker arbiter rule code(s): {sorted(missing)}")
+
+    def test_preflight_brief_dynamic_repo_count_and_markdown_render(self):
+        reg = json.loads((HUB_ROOT / "schema" / "repo-registry.json").read_text(encoding="utf-8"))
+        expected_n = len(reg.get("repositories", []))
+
+        brief = pf.build_preflight_brief(
+            ["core-microservices", "web-nextjs"],
+            org_root=HUB_ROOT.parent,
+            live_leases=False,
+            allow_network=True,
+        )
+        self.assertEqual(brief["active_repository_count"], expected_n)
+        self.assertEqual(len(brief["active_laws"]), 10)
+        self.assertEqual(len(brief["repositories"]), 2)
+        self.assertIn("CG-ALGO-01", brief["registered_arbiter_rule_codes"])
+
+        md = pf.render_markdown_brief(brief)
+        self.assertIn("WORLD-OF-METARANG/core-microservices", md)
+        self.assertIn("WORLD-OF-METARANG/web-nextjs", md)
+        self.assertIn("GOV-ALGO-10", md)
+
+    def test_bootloaders_present_and_no_hardcoded_repo_count_in_preflight(self):
+        pf_text = (HUB_ROOT / "scripts" / "metarang_preflight.py").read_text(encoding="utf-8")
+        self.assertIn("repo-registry.json", pf_text)
+        self.assertIsNone(re.search(r"\b(35|39|40|41)\s+repositor", pf_text, re.IGNORECASE))
+        for fp in (HUB_ROOT / "GEMINI.md", HUB_ROOT / "AGENTS.md"):
+            txt = fp.read_text(encoding="utf-8")
+            self.assertIn("Autonomous Preflight Bootloader", txt)
+            self.assertIn("metarang_preflight.py", txt)
+
+
+if __name__ == "__main__":
+    unittest.main()

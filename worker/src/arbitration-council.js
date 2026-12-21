@@ -28,6 +28,11 @@ import {
   ensureCompanionSyncIssues,
   mergeTopologyEdgesIntoGraph,
 } from "./cross-repo-consumer-arbiter.js";
+import {
+  evaluateAlgorithmImpact,
+  formatAlgorithmImpactNoticeMarkdown,
+  fetchAlgorithmRegistryCached,
+} from "./algorithm-drift-monitor.js";
 
 export const ARBITRATION_CHECK_NAME = "governance-arbitration-quorum";
 export const DEFAULT_EVALUATION_KIND = "arbitration-quorum";
@@ -733,21 +738,41 @@ export function evaluateFiveVaultArbitration(context = {}) {
       });
     }
   }
+  const algoEval = evaluateAlgorithmImpact({
+    repo,
+    files,
+    algorithmRegistry: context.algorithmRegistry || null,
+    isBot,
+  });
+  for (const vf of algoEval.vetoFindings) {
+    topoFindings.push(vf);
+  }
+  const topoHasImpacts = algoEval.impacts.length > 0;
   votes.push({
     arbiter: "arbiter:repo-topology-code-graph",
     domain: ARBITER_DEFINITIONS[2].domain,
     domainFa: ARBITER_DEFINITIONS[2].domainFa,
     vote: topoFindings.length ? "VETO" : "APPROVE",
-    ruleCodes: topoFindings.length ? [...new Set(topoFindings.map((f) => f.ruleCode))] : ["TOPO-PASS"],
+    ruleCodes: topoFindings.length
+      ? [...new Set(topoFindings.map((f) => f.ruleCode))]
+      : topoHasImpacts
+        ? ["CG-ALGO-01", "TOPO-PASS"]
+        : ["TOPO-PASS"],
     evidence: topoFindings.length
       ? topoFindings.map((f) => `\`${f.ruleCode}\`: ${f.evidence}`).join("; ")
-      : `\`TOPO-PASS\`: ${files.length} file(s) · 0 contract/schema breaks`,
+      : topoHasImpacts
+        ? `\`CG-ALGO-01\`: ${algoEval.impacts.map((i) => `\`${i.algoId}\``).join(", ")} · auto-sync queued`
+        : `\`TOPO-PASS\`: ${files.length} file(s) · 0 contract/schema breaks`,
     reasons: topoFindings.length
       ? topoFindings.map((f) => f.reasonEn)
-      : ["Cross-repo contract parity and blast-radius invariants preserved."],
+      : topoHasImpacts
+        ? algoEval.advisoryReasonsEn
+        : ["Cross-repo contract parity and blast-radius invariants preserved."],
     reasonsFa: topoFindings.length
       ? topoFindings.map((f) => f.reasonFa)
-      : ["تطابق قراردادهای میان‌مخزنی و ایمنی شعاع انفجار بدون حذف ساختاری حفظ شده است."],
+      : topoHasImpacts
+        ? algoEval.advisoryReasonsFa
+        : ["تطابق قراردادهای میان‌مخزنی و ایمنی شعاع انفجار بدون حذف ساختاری حفظ شده است."],
     findings: topoFindings,
   });
 
@@ -993,6 +1018,11 @@ export function evaluateFiveVaultArbitration(context = {}) {
     voteRows,
   ];
 
+  const algoNoticeLines = formatAlgorithmImpactNoticeMarkdown(algoEval.impacts);
+  if (algoNoticeLines.length > 0) {
+    sections.push(...algoNoticeLines);
+  }
+
   if (allVetoFindings.length > 0) {
     sections.push(
       "",
@@ -1026,6 +1056,7 @@ export function evaluateFiveVaultArbitration(context = {}) {
     vetoArbiters,
     allVetoReasons,
     allVetoFindings,
+    algorithmImpacts: algoEval.impacts,
     votes,
     headSha,
     shortSha,
@@ -1251,7 +1282,11 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
     }
   }
 
-  // 4. Evaluate 5 Control-Plane Arbiters + Dynamic Downstream Consumer Arbiters
+  // 4. Evaluate 5 Control-Plane Arbiters + Dynamic Downstream Consumer Arbiters + CG-ALGO-01
+  const algorithmRegistry =
+    options.algorithmRegistry !== undefined
+      ? options.algorithmRegistry
+      : await fetchAlgorithmRegistryCached(env, helpers, org);
   const evaluation = evaluateFiveVaultArbitration({
     repo: repoSlug,
     prNumber,
@@ -1272,6 +1307,7 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
     companionPrs: companionPrs || {},
     consumerGraph,
     impactedConsumers: options.impactedConsumers || null,
+    algorithmRegistry,
   });
 
   // 4b. Auto-supersede stale duplicate / obsolete workflow PRs if detected
