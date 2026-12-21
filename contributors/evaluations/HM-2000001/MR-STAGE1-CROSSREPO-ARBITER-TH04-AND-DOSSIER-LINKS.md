@@ -1,10 +1,10 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-STAGE1-CROSSREPO-ARBITER-TH04-AND-DOSSIER-LINKS
 
-- **مخزن:** `WORLD-OF-METARANG/ci-actions`
-- **شاخه علمی:** `devsecops-automation`
+- **مخزن:** `WORLD-OF-METARANG/task-hub`
+- **شاخه علمی:** `governance-task-ledger`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/ci-actions/pull/31
-- **تاریخ مرج:** 2026-12-21T13:28:30Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/task-hub/pull/140
+- **تاریخ مرج:** 2026-12-21T13:29:05Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
@@ -13,21 +13,21 @@
 | پوشش تست و کیفیت مهندسی (Gemini AI) | 25% | 98 |
 | بهره‌وری بازبینی کد (0 دور اصلاح) | 20% | 100 |
 | تحویل به‌موقع (SLA) | 15% | 100 |
-| مستندسازی و Conventional Commits | 15% | 96 |
-| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **98.9 / 1.24 / 1860 XP** |
+| مستندسازی و Conventional Commits | 15% | 100 |
+| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **99.5 / 1.25 / 1875 XP** |
 
 ---
 
-<!-- METARANG-AI-REVIEW {"task_uid":"MR-STAGE1-CROSSREPO-ARBITER-TH04-AND-DOSSIER-LINKS","citizen_id":"HM-2000001","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":96,"override":false} -->
+<!-- METARANG-AI-REVIEW {"task_uid":"MR-STAGE1-CROSSREPO-ARBITER-TH04-AND-DOSSIER-LINKS","citizen_id":"HM-2000001","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":100,"override":false} -->
 ### 🤖 گزارش گیت هوشمند انطباق تسک — Gemini AI Spec Gate (✅ PASS)
 
 | شاخص ارزیابی | نتیجه |
 | :--- | :---: |
 | انطباق با فیلدهای الزامی تسک | **✅ PASS** |
 | امتیاز کیفیت مهندسی | **98 / 100** |
-| امتیاز مستندسازی و خوانایی | **96 / 100** |
+| امتیاز مستندسازی و خوانایی | **100 / 100** |
 
 **تحلیل تخصصی (قابل ثبت در کارنامه مجری):**
-تغییرات ارزشمند و دقیق ارتقای گیت داوری TH-04 و موتور بررسی قراردادهای بین مخازنی (cross_repo_contract_arbiter.py) با موفقیت بازبینی شد. الگوریتم جدید اجاره‌داری انحصاری (Priority-Lease)، اتصال خودکار Dependabot به شناسه‌های نگهداری، و تحلیل تاثیر مصرف‌کنندگان با تست‌های رگرسیون کامل به تایید رسید و تمامی معیارهای پذیرش (Acceptance Criteria) به طور کامل محقق شدند.
+ممیزی تخصصی نشان می‌دهد این پول ریکوئست تمامی الزامات مأموریت MR-STAGE1-CROSSREPO-ARBITER-TH04-AND-DOSSIER-LINKS را با کیفیت عالی و استانداردهای سخت‌گیرانه حاکمیت بدون تداخل متارنگ پیاده‌سازی کرده است. لینک‌های ۴۱ مخزن، موتور TH-04 با مدیریت صف هوشمند، داورهای عدم تداخل مصرف‌کننده و گیت LOCKSTEP_READY به شکل کاملاً مستند و تست‌شده پیاده شده‌اند.
 
 **تمامی الزامات اصلی تسک پوشش داده شده‌اند.**
