@@ -156,7 +156,7 @@ export async function handleMediaWebhookEvent(event, payload, env, helpers) {
       activityType = "feature_proposed_approved";
     }
     if (targetSlug) {
-      const title = `[${targetSlug.toUpperCase()}] ${repoName} #${iss.number}: ${iss.title}`;
+      const title = `[${targetSlug.toUpperCase()}] ${repoName} (Issue-${iss.number}): ${iss.title}`;
       const body = [
         `## 🌐 Tracked ${targetSlug === "bugs" ? "Bug" : "Feature"} in \`${repoName}\``,
         `- **Issue:** ${iss.html_url}`,

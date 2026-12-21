@@ -134,12 +134,41 @@ export function buildCanonicalDeliveryId(repoSlug, taskUid, prNumber = null) {
   return `DELIVERY:${cleanRepo}:${cleanUid}`;
 }
 
+export function formatCleanEntityRef(repoSlug, number, kind = "PR") {
+  const cleanRepo = String(repoSlug || "task-hub").replace(/^WORLD-OF-METARANG\//i, "").trim();
+  const num = Number(number);
+  const label = String(kind || "PR").trim().toLowerCase() === "issue" ? "Issue" : "PR";
+  if (!Number.isInteger(num) || num <= 0) {
+    return cleanRepo;
+  }
+  return `${cleanRepo} (${label}-${num})`;
+}
+
+export function sanitizeHashEntityRefs(text, defaultKind = "PR") {
+  if (!text) return "";
+  const label = String(defaultKind || "PR").trim().toLowerCase() === "issue" ? "Issue" : "PR";
+  return String(text)
+    .replace(
+      /(issue|issues|closes|fixes|resolves|refs|ایشو)\s+((?:[a-zA-Z0-9._-]+\/)?[a-zA-Z0-9._-]+)#(\d+)\b/gi,
+      (_m, verb, repoRef, num) => `${verb} ${repoRef} (Issue-${num})`
+    )
+    .replace(
+      /\b([a-zA-Z0-9][a-zA-Z0-9._-]*)#(\d+)\b/g,
+      (_m, repoRef, num) => `${repoRef} (${label}-${num})`
+    )
+    .replace(
+      /(تحویل مخزن\s+[a-zA-Z0-9._-]+)\s*\(#(\d+)\)/g,
+      (_m, prefix, num) => `${prefix} (PR-${num})`
+    );
+}
+
 export function normalizeDiscussionTitleParts(rawTitleEn, rawTitleFa, badgePrefix, uid) {
   const cleanBadge = String(badgePrefix || "OPEN TASK").trim().toUpperCase();
   const cleanUid = String(uid || "").trim().toUpperCase();
   const escapedUid = cleanUid.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const defaultRefKind = cleanBadge === "OPEN TASK" ? "Issue" : "PR";
 
-  let cleanEn = String(rawTitleEn || cleanUid).trim();
+  let cleanEn = sanitizeHashEntityRefs(String(rawTitleEn || cleanUid).trim(), defaultRefKind);
   let prevEn = "";
   while (cleanEn !== prevEn) {
     prevEn = cleanEn;
@@ -152,7 +181,7 @@ export function normalizeDiscussionTitleParts(rawTitleEn, rawTitleFa, badgePrefi
   }
   if (!cleanEn) cleanEn = cleanUid;
 
-  let cleanFa = String(rawTitleFa || cleanUid).trim();
+  let cleanFa = sanitizeHashEntityRefs(String(rawTitleFa || cleanUid).trim(), defaultRefKind);
   let prevFa = "";
   while (cleanFa !== prevFa) {
     prevFa = cleanFa;
@@ -351,22 +380,69 @@ export async function resolveActiveRepoCount(env, helpers, fallbackCount = 40) {
   return Number(fallbackCount) || 40;
 }
 
+export function resolveQueueItemLifecycleStage(item = {}) {
+  const badge = String(item?.badgePrefix || "").toUpperCase();
+  const kind = String(item?.eventKind || "").toUpperCase();
+  const cat = String(item?.categorySlug || "").toLowerCase();
+  const canonical = String(item?.canonicalId || "").toUpperCase();
+  if (
+    kind === "TASK_DELIVERY" ||
+    cat === "task-deliveries" ||
+    canonical.startsWith("DELIVERY:") ||
+    badge.includes("COMPLETED") ||
+    badge.includes("DELIVERY") ||
+    Number(item?.finalXp || 0) > 0
+  ) {
+    return "COMPLETED";
+  }
+  return "OPEN_TASK";
+}
+
 export async function dispatchMediaCardToBale(item, env, helpers, options = {}) {
   const discNum = Number(item?.discussionNumber || 0) || null;
+  const lifecycleStage = options?.lifecycleStage || resolveQueueItemLifecycleStage(item);
+  const rendered = options?.rendered || null;
+  const normalizedTitle = rendered?.title
+    || normalizeDiscussionTitleParts(item?.titleEn, item?.titleFa, item?.badgePrefix, item?.uid).fullDiscussionTitle;
+  const wordsEn = Number(item?.proseWordsEn || rendered?.wordsEn || countPureProseWords(item?.summaryEn));
+  const wordsFa = Number(item?.proseWordsFa || rendered?.wordsFa || countPureProseWords(item?.summaryFa));
+  const totalProseWords = Number(rendered?.totalProseWords || item?.totalProseWords || (wordsEn + wordsFa) || 0);
+  const slaObj = rendered?.sla || (lifecycleStage === "COMPLETED"
+    ? computeSlaDeliveryBadge(item?.createdAt, item?.mergedAt, item?.slaDue, item?.estimatedDays)
+    : null);
+  const faFirstParaMatch = String(item?.summaryFa || "").match(/###\s*۱\.[^\n]*\n+([^\n#]+)/);
+  const summaryFaExcerpt = (faFirstParaMatch && faFirstParaMatch[1] ? faFirstParaMatch[1] : String(item?.summaryFa || ""))
+    .replace(/[*_`]/g, "")
+    .trim()
+    .slice(0, 360);
+
   const payload = {
     canonical_id: item?.canonicalId || `DISC-${discNum || "NEW"}`,
     discussion_number: discNum,
     discussion_url: item?.discussionUrl || "",
     category_slug: item?.categorySlug || "news",
+    category_name: item?.categoryName || item?.categorySlug || "news",
     target_repo: item?.targetRepo || "metarang-media",
     sheet_row: Number(item?.sheetRow || 0),
-    title: item?.titleFa || item?.titleEn || item?.uid || "بسته خبری متارنگ",
+    lifecycle_stage: lifecycleStage,
+    event_kind: item?.eventKind || "",
+    badge_prefix: item?.badgePrefix || "",
+    title: normalizedTitle,
     title_en: item?.titleEn || "",
     title_fa: item?.titleFa || "",
     specialist_github: item?.specialistGithub || "",
     citizen_id: item?.citizenId || "",
+    base_score: item?.baseScore || null,
     final_xp: item?.finalXp || null,
-    summary_fa_excerpt: String(item?.summaryFa || "").slice(0, 360),
+    q_exec: item?.qExec || null,
+    sla_status: slaObj?.status || "",
+    sla_label_fa: slaObj?.status === "ON_TIME"
+      ? "✅ بدون تأخیر (On-Time SLA)"
+      : slaObj?.status === "DELAYED"
+        ? "⚠️ با تأخیر (Delayed)"
+        : "",
+    total_prose_words: totalProseWords || null,
+    summary_fa_excerpt: summaryFaExcerpt,
     force_retry: Boolean(options?.forceRetry),
   };
 
@@ -380,12 +456,28 @@ export async function dispatchMediaCardToBale(item, env, helpers, options = {}) 
       return { ok: Boolean(res?.ok), response: res || null, error: res?.ok ? null : String(res?.error || "BALE_RPC_FAILED") };
     }
     if (env?.BALE_ROUTER && typeof env.BALE_ROUTER.notifyRepo === "function") {
+      const row = payload.sheet_row;
       const cardText = [
         `📣🎬 بسته خبری آماده بازنشر در رسانه‌ها | دیسکاشن #${discNum || "NEW"}`,
         `━━━━━━━━━━━━━━━━━━━━`,
-        `📂 دسته‌بندی: ${payload.category_slug} | 📦 مخزن: WORLD-OF-METARANG/${payload.target_repo}`,
+        `📂 دسته‌بندی: ${payload.category_name} (${payload.category_slug}) | 📦 مخزن: WORLD-OF-METARANG/${payload.target_repo}`,
         `📌 عنوان: ${payload.title}`,
-        `🔗 لینک دیسکاشن: ${payload.discussion_url}`,
+        `━━━━━━━━━━━━━━━━━━━━`,
+        `📊 موقعیت دقیق برداشت و ثبت در گوگل شیت مرکزی:`,
+        `🗂 نام شیت: WORLD-OF-METARANG — Task Hub V2 (Master Registry & Issues Queue)`,
+        `📑 نام تب (کاربرگ): Discussions_Queue`,
+        row > 1
+          ? `📍 شماره سطر: سطر ${row} (کد رهگیری سلول A${row}: ${payload.canonical_id})`
+          : `📍 شماره سطر: کد رهگیری ستون A: ${payload.canonical_id}`,
+        row > 1
+          ? `📥 سلول‌های برداشت محتوا: عنوان EN/FA در K${row} و L${row} | متن کامل انگلیسی در M${row} | متن کامل فارسی در N${row} | لینک مرجع کد در O${row}`
+          : `📥 سلول‌های برداشت محتوا: ستون‌های K تا O`,
+        row > 1
+          ? `📤 سلول‌های ثبت لینک بازنشر: لینکدین در P${row} | مدیوم/ساب‌استک در Q${row} | اینستاگرام در R${row} | پرتال سایت در S${row} | یوتیوب در T${row} | دانشگاه متاورس در U${row}`
+          : `📤 سلول‌های ثبت لینک بازنشر: ستون‌های P تا U`,
+        `━━━━━━━━━━━━━━━━━━━━`,
+        `🔗 لینک مستقیم دیسکاشن در صفحه اصلی سازمان (FA/EN + JSON-LD):`,
+        payload.discussion_url,
       ].join("\n");
       const res = await env.BALE_ROUTER.notifyRepo("metarang-media", cardText, {
         event: "discussion",
@@ -541,7 +633,7 @@ export async function processNextQueuedDiscussionTick(env, helpers, options = {}
 
   // Dispatch Bale media card & track `bale_notified` independently of `status: "PUBLISHED"`
   if (canDispatchBale) {
-    const baleRes = await dispatchMediaCardToBale(nextItem, env, helpers, { forceRetry: false });
+    const baleRes = await dispatchMediaCardToBale(nextItem, env, helpers, { forceRetry: false, rendered });
     if (baleRes.ok) {
       nextItem.bale_notified = true;
       nextItem.bale_notified_at = nowIso;
@@ -957,8 +1049,9 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
     enqueuedDeliveryItem = null;
     if (isAdditionalMultiRepoPr && deliveryCanonicalId && !items.some((x) => x.canonicalId === deliveryCanonicalId)) {
       const deliveryRow = items.length + 2;
-      const deliveryTitleEn = `[COMPLETED] ${uid}: ${cleanActivity} — ${repoSlug}#${prNumber} (+${finalXp} XP)`.slice(0, 220);
-      const deliveryTitleFa = `[تکمیل‌شده] [${uid}] تحویل مخزن ${repoSlug} (#${prNumber}) — ${cleanFaBody} (+${finalXp} XP)`.slice(0, 220);
+      const cleanPrRef = formatCleanEntityRef(repoSlug, prNumber, "PR");
+      const deliveryTitleEn = `[COMPLETED] ${uid}: ${cleanActivity} — ${cleanPrRef} (+${finalXp} XP)`.slice(0, 220);
+      const deliveryTitleFa = `[تکمیل‌شده] [${uid}] تحویل مخزن ${repoSlug} (PR-${prNumber}) — ${cleanFaBody} (+${finalXp} XP)`.slice(0, 220);
       enqueuedDeliveryItem = {
         canonicalId: deliveryCanonicalId,
         parentCanonicalId: canonicalId,
