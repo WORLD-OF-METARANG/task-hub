@@ -42,10 +42,11 @@ describe("WORLD-OF-METARANG Task Hub 39-Repo Sub-Issue Fan-Out Engine", () => {
       hubRepo: "task-hub",
       repoRegistry: registry,
     });
-    assert.equal(all38Peers.length, 39);
+    assert.equal(all38Peers.length, registry.repositories.length - 1);
     assert.ok(!all38Peers.includes("task-hub"));
     assert.ok(all38Peers.includes("code-graph"));
     assert.ok(all38Peers.includes("github-bale-router"));
+    assert.ok(all38Peers.includes("multiverse-foundation"));
   });
 
   it("builds structured METARANG-HUB-META sub-issue body and proportional base_score", () => {

@@ -984,9 +984,10 @@ function syncOrgAuditSnapshots() {
   const opFlowsPct = (snap.operational_flows_health_pct || 100) + "%";
   const compositePct = (snap.composite_org_health_pct || 93.8) + "%";
   const dossiersStaged = snap.forensic_dossiers_staged || (String(totalRepos) + "/" + String(totalRepos));
+  const syncedRatio = snap.readme_7lang_synced_repos || (String(snap.readme_7lang_merged_count || 0) + "/" + String(totalRepos));
   const readmeProgress =
-    String(snap.readme_7lang_merged_count || 0) +
-    " merged / " +
+    syncedRatio +
+    " merged (7/7 SYNCED on main) / " +
     String(snap.readme_7lang_open_prs_count || 0) +
     " open PRs";
   const gm = snap.governance_metrics_flat || {};

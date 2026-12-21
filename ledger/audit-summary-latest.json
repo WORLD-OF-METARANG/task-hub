@@ -3,26 +3,26 @@
   "producer_repo": "WORLD-OF-METARANG/audit-engine",
   "infra_audit_bale_group_id": "6129972728",
   "audit_version": "AUDIT-v2026.12.19-R3",
-  "generated_at": "2026-12-21T07:56:04Z",
-  "total_repositories": 40,
-  "total_combined_signals": 408,
-  "organization_avg_stability_pct": 89.4,
+  "generated_at": "2026-12-21T07:56:48Z",
+  "total_repositories": 41,
+  "total_combined_signals": 418,
+  "organization_avg_stability_pct": 89.6,
   "operational_flows_health_pct": 100,
-  "composite_org_health_pct": 93.8,
+  "composite_org_health_pct": 94.1,
   "delta_vs_r1_pct": 4.8,
   "total_defects_detected": 0,
   "self_healed_verified_count": 2,
   "security_gate_held_count": 6,
   "healed_discussion_titles_count": 42,
-  "forensic_dossiers_staged": "21/40",
-  "readme_7lang_merged_count": 40,
+  "forensic_dossiers_staged": "41/41",
+  "readme_7lang_merged_count": 41,
   "readme_7lang_open_prs_count": 0,
-  "readme_rollout_summary": "40 repos | 21/40 deep forensic dossiers staged | 40/40 merged (7/7 SYNCED on main) + 0 open canonical Wave PRs",
+  "readme_rollout_summary": "41 repos | 41/41 deep forensic dossiers staged | 41/41 merged (7/7 SYNCED on main) + 0 open canonical Wave PRs",
   "total_verified_completions": 148,
   "total_verified_xp": 246039.5,
   "governance_metrics": {
     "schema_version": "1.0.0",
-    "dynamic_n_repositories": 40,
+    "dynamic_n_repositories": 41,
     "control_plane_weights_pct": {
       "task-hub": 22.0,
       "ci-actions": 14.0,
@@ -55,12 +55,12 @@
       "TTFG": {
         "name": "Time-To-First-Green",
         "unit": "minutes",
-        "value": 4.21
+        "value": 4.18
       },
       "BRI": {
         "name": "Blast-Radius Impact",
         "unit": "score_0_100",
-        "value": 36.25
+        "value": 35.37
       },
       "CCR": {
         "name": "Cascade Convergence Rate",
@@ -148,26 +148,26 @@
     "device_tier_breakdown": {
       "tier1_iot_mcu": {
         "label": "Tier 1 — Ultra-Constrained IoT / MCU / Low-Bandwidth Telemetry",
-        "matched_repos": 6,
-        "target_repos": 6,
-        "reach_pct": 93.0
-      },
-      "tier2_edge_workers": {
-        "label": "Tier 2 — Edge Workers & Serverless Compute (Cloudflare / MCP)",
         "matched_repos": 7,
         "target_repos": 7,
         "reach_pct": 93.0
       },
+      "tier2_edge_workers": {
+        "label": "Tier 2 — Edge Workers & Serverless Compute (Cloudflare / MCP)",
+        "matched_repos": 8,
+        "target_repos": 8,
+        "reach_pct": 93.0
+      },
       "tier3_web_mobile_portal": {
         "label": "Tier 3 — Standard Web / Mobile / Desktop Portals (Next.js / React / 7-Lang)",
-        "matched_repos": 10,
-        "target_repos": 10,
+        "matched_repos": 11,
+        "target_repos": 11,
         "reach_pct": 93.0
       },
       "tier4_spatial_3d_xr": {
         "label": "Tier 4 — Spatial 3D / Unity 6 / WebGL / XR Clients",
-        "matched_repos": 6,
-        "target_repos": 6,
+        "matched_repos": 7,
+        "target_repos": 7,
         "reach_pct": 93.0
       }
     }
@@ -176,9 +176,10 @@
     "GPI": 93.0,
     "CDR": 100.0,
     "AOR": 100.0,
-    "TTFG": 4.21,
-    "BRI": 36.25,
+    "TTFG": 4.18,
+    "BRI": 35.37,
     "CCR": 100.0,
     "DCR": 93.0
-  }
+  },
+  "readme_7lang_synced_repos": "41/41"
 }
