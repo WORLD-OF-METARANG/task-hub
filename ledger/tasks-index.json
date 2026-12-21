@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-21T13:29:28Z",
+  "updated_at": "2026-12-21T13:30:09.600Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -5675,7 +5675,7 @@
       "target_repo": "task-hub",
       "science_branch": "governance-task-ledger",
       "tier": "L4-architect",
-      "base_score": 1500,
+      "base_score": 1550,
       "template_version": "v2.3.0",
       "stage": "in-progress",
       "sla_due": "2026-12-28T23:59:59Z",
