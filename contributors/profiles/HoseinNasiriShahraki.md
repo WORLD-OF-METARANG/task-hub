@@ -1,19 +1,19 @@
 # رزومه بین‌المللی متن‌باز — Unclaimed (@HoseinNasiriShahraki)
 
-![Net XP Balance](https://img.shields.io/badge/Net_XP-%2B5%2C050.0%20XP-16a34a?style=for-the-badge) ![Unclaimed Profile](https://img.shields.io/badge/Status-Unclaimed%20%28%40HoseinNasiriShahraki%29-f59e0b?style=flat-square)
+![Net XP Balance](https://img.shields.io/badge/Net_XP-%2B5%2C125.0%20XP-16a34a?style=for-the-badge) ![Unclaimed Profile](https://img.shields.io/badge/Status-Unclaimed%20%28%40HoseinNasiriShahraki%29-f59e0b?style=flat-square)
 
 **Verified International Open-Source Engineering Portfolio — `WORLD-OF-METARANG`**
 
 - **ارگانیزیشن مرجع (Organization):** [`WORLD-OF-METARANG`](https://github.com/WORLD-OF-METARANG)
 - **شناسه شهروندی (Citizen-ID):** `PENDING_CITIZEN_ID (Unclaimed Profile)`
 - **نشان سطح تخصصی (Engineering Tier):** ⚡ Principal Engineer / مهندس راهبر
-- **تراز خالص کل XP (Net XP Balance):** $\color{#16a34a}{\textbf{+5,050.0\ XP}}$
+- **تراز خالص کل XP (Net XP Balance):** $\color{#16a34a}{\textbf{+5,125.0\ XP}}$
   - امتیاز زنده `task-hub` (Live Verified XP): $\color{#64748b}{\textbf{0.0\ XP}}$
-  - امتیاز تاریخی تاییدشده (Historical-Verified Task XP): $\color{#16a34a}{\textbf{+6,250.0\ XP}}$
+  - امتیاز تاریخی تاییدشده (Historical-Verified Task XP): $\color{#16a34a}{\textbf{+6,325.0\ XP}}$
   - امتیاز بازبینی، ضمانت کد و داوری نهایی سرپرست — ۲۰٪ (Supervisor/Arbiter Review XP): $\color{#64748b}{\textbf{0.0\ XP}}$
   - جرائم پاسخگویی فعال (Active Accountability Penalties): $\color{#dc2626}{\textbf{-1,200.0\ XP}}$ (Author: $\color{#dc2626}{\textbf{-1,200.0\ XP}}$ · Preview Miss 33%: $\color{#64748b}{\textbf{0.0\ XP}}$)
 - **شاخص اعتبار اجرایی (Live Reliability Score):** `Historical Baseline (Awaiting Live PR)`
-- **دامنه مشارکت (Activity Footprint):** `0` تسک زنده · `11` تسک تاریخی (`HT-*`) · `0` بازبینی داوری سرپرست (+20%) · `2` خطای منتسب · `0` Preview Miss در `1` مخزن (`ai-npc-engine`)
+- **دامنه مشارکت (Activity Footprint):** `0` تسک زنده · `12` تسک تاریخی (`HT-*`) · `0` بازبینی داوری سرپرست (+20%) · `2` خطای منتسب · `0` Preview Miss در `1` مخزن (`ai-npc-engine`)
 
 > 🪪 **پروفایل Unclaimed (در انتظار اتصال شناسه شهروندی):** با مرج اولین Pull Request شامل `Citizen-ID: HM-XXXXXXX` در هر یک از مخازن `WORLD-OF-METARANG`، تمام تسک‌های تاریخی (`HT-*`)، امتیاز داوری سرپرست و کارنامه پاسخگویی این صفحه به‌صورت خودکار به رزومه رسمی `contributors/profiles/HM-XXXXXXX.md` منتقل شده و فایل `contributors/profiles/HoseinNasiriShahraki.md` حذف می‌گردد.
 
@@ -23,15 +23,16 @@
 
 ## ۲. تحویل‌های تاریخی تاییدشده (`HT-*`) | Historical-Verified Tasks (100% PR / Multi-Author Split / 50% Direct Push)
 
-- **جمع‌بندی تاریخی:** `3` PR مرج‌شده (`0` چندنفره → $\color{#16a34a}{\textbf{+2,550.0\ XP}}$) + `8` گروه پوش مستقیم (`50%` از `7,400.0 XP` پایه → $\color{#16a34a}{\textbf{+3,700.0\ XP}}$)
+- **جمع‌بندی تاریخی:** `3` PR مرج‌شده (`0` چندنفره → $\color{#16a34a}{\textbf{+2,550.0\ XP}}$) + `9` گروه پوش مستقیم (`50%` از `7,550.0 XP` پایه → $\color{#16a34a}{\textbf{+3,775.0\ XP}}$)
 
 | شناسه تسک تاریخی (`HT-*`) | مخزن | تاریخ | سطح | سهم (`share_pct%`) | استخر پایه و تفکیک امتیاز (EN / FA) | امتیاز نهایی | مرجع |
 | :--- | :--- | :---: | :---: | :---: | :--- | :---: | :---: |
-| `HT-NPC-0012` | `ai-npc-engine` | 2026-09-06 | `L1` | `100.00%` | 100% of 150 XP → +150.0 XP (Merged PR) / ۱۰۰٪ از 150 امتیاز پایه ← +150.0 XP (PR مرج‌شده) | $\color{#16a34a}{\textbf{+150.0\ XP}}$ | [PR #71](https://github.com/WORLD-OF-METARANG/ai-npc-engine/pull/71) |
-| `HT-NPC-0011` | `ai-npc-engine` | 2026-09-06 | `L4` | `100.00%` | 100% of 1,200 XP → +1,200.0 XP (Merged PR) / ۱۰۰٪ از 1,200 امتیاز پایه ← +1,200.0 XP (PR مرج‌شده) | $\color{#16a34a}{\textbf{+1,200.0\ XP}}$ | [PR #67](https://github.com/WORLD-OF-METARANG/ai-npc-engine/pull/67) |
-| `HT-NPC-0010` | `ai-npc-engine` | 2026-08-17 | `L4` | `100.00%` | 100% of 1,200 XP → +1,200.0 XP (Merged PR) / ۱۰۰٪ از 1,200 امتیاز پایه ← +1,200.0 XP (PR مرج‌شده) | $\color{#16a34a}{\textbf{+1,200.0\ XP}}$ | [PR #16](https://github.com/WORLD-OF-METARANG/ai-npc-engine/pull/16) |
-| `HT-NPC-0008` | `ai-npc-engine` | 2026-07-16 | `L4` | `100.00%` | 50% of 1,200 XP → +600.0 XP (Direct Push) / ۵۰٪ از 1,200 امتیاز پایه ← +600.0 XP (پوش مستقیم) | $\color{#16a34a}{\textbf{+600.0\ XP}}$ | [Commit (8c)](https://github.com/WORLD-OF-METARANG/ai-npc-engine/commit/f90ebbb0b5d098ad984b76f96783534cd20aa49e) |
-| `HT-NPC-0007` | `ai-npc-engine` | 2026-07-09 | `L3` | `100.00%` | 50% of 700 XP → +350.0 XP (Direct Push) / ۵۰٪ از 700 امتیاز پایه ← +350.0 XP (پوش مستقیم) | $\color{#16a34a}{\textbf{+350.0\ XP}}$ | [Commit (3c)](https://github.com/WORLD-OF-METARANG/ai-npc-engine/commit/1739281164f07e2cbbdb75b1872af1d85714d485) |
+| `HT-NPC-0014` | `ai-npc-engine` | 2026-09-06 | `L1` | `100.00%` | 100% of 150 XP → +150.0 XP (Merged PR) / ۱۰۰٪ از 150 امتیاز پایه ← +150.0 XP (PR مرج‌شده) | $\color{#16a34a}{\textbf{+150.0\ XP}}$ | [PR #71](https://github.com/WORLD-OF-METARANG/ai-npc-engine/pull/71) |
+| `HT-NPC-0013` | `ai-npc-engine` | 2026-09-06 | `L4` | `100.00%` | 100% of 1,200 XP → +1,200.0 XP (Merged PR) / ۱۰۰٪ از 1,200 امتیاز پایه ← +1,200.0 XP (PR مرج‌شده) | $\color{#16a34a}{\textbf{+1,200.0\ XP}}$ | [PR #67](https://github.com/WORLD-OF-METARANG/ai-npc-engine/pull/67) |
+| `HT-NPC-0012` | `ai-npc-engine` | 2026-08-17 | `L4` | `100.00%` | 100% of 1,200 XP → +1,200.0 XP (Merged PR) / ۱۰۰٪ از 1,200 امتیاز پایه ← +1,200.0 XP (PR مرج‌شده) | $\color{#16a34a}{\textbf{+1,200.0\ XP}}$ | [PR #16](https://github.com/WORLD-OF-METARANG/ai-npc-engine/pull/16) |
+| `HT-NPC-0010` | `ai-npc-engine` | 2026-07-16 | `L4` | `100.00%` | 50% of 1,200 XP → +600.0 XP (Direct Push) / ۵۰٪ از 1,200 امتیاز پایه ← +600.0 XP (پوش مستقیم) | $\color{#16a34a}{\textbf{+600.0\ XP}}$ | [Commit (8c)](https://github.com/WORLD-OF-METARANG/ai-npc-engine/commit/f90ebbb0b5d098ad984b76f96783534cd20aa49e) |
+| `HT-NPC-0009` | `ai-npc-engine` | 2026-07-09 | `L3` | `100.00%` | 50% of 700 XP → +350.0 XP (Direct Push) / ۵۰٪ از 700 امتیاز پایه ← +350.0 XP (پوش مستقیم) | $\color{#16a34a}{\textbf{+350.0\ XP}}$ | [Commit (3c)](https://github.com/WORLD-OF-METARANG/ai-npc-engine/commit/1739281164f07e2cbbdb75b1872af1d85714d485) |
+| `HT-NPC-0008` | `ai-npc-engine` | 2026-07-08 | `L1` | `100.00%` | 50% of 150 XP → +75.0 XP (Direct Push) / ۵۰٪ از 150 امتیاز پایه ← +75.0 XP (پوش مستقیم) | $\color{#16a34a}{\textbf{+75.0\ XP}}$ | [Commit (1c)](https://github.com/WORLD-OF-METARANG/ai-npc-engine/commit/53c2fe56ef773c246e8628c7ac9b01e4fd5b7138) |
 | `HT-NPC-0006` | `ai-npc-engine` | 2026-01-02 | `L2` | `100.00%` | 50% of 350 XP → +175.0 XP (Direct Push) / ۵۰٪ از 350 امتیاز پایه ← +175.0 XP (پوش مستقیم) | $\color{#16a34a}{\textbf{+175.0\ XP}}$ | [Commit (1c)](https://github.com/WORLD-OF-METARANG/ai-npc-engine/commit/7baea6a4c8df34a2a27a50ae98dafc5f1173cbb3) |
 | `HT-NPC-0005` | `ai-npc-engine` | 2025-12-27 | `L4` | `100.00%` | 50% of 1,200 XP → +600.0 XP (Direct Push) / ۵۰٪ از 1,200 امتیاز پایه ← +600.0 XP (پوش مستقیم) | $\color{#16a34a}{\textbf{+600.0\ XP}}$ | [Commit (1c)](https://github.com/WORLD-OF-METARANG/ai-npc-engine/commit/e2e00162562159becf0aec028aca19204e7ba265) |
 | `HT-NPC-0004` | `ai-npc-engine` | 2025-12-07 | `L4` | `100.00%` | 50% of 1,200 XP → +600.0 XP (Direct Push) / ۵۰٪ از 1,200 امتیاز پایه ← +600.0 XP (پوش مستقیم) | $\color{#16a34a}{\textbf{+600.0\ XP}}$ | [Commit (6c)](https://github.com/WORLD-OF-METARANG/ai-npc-engine/commit/61f80c47616895b1e93f7d20f0a5d6287129624f) |

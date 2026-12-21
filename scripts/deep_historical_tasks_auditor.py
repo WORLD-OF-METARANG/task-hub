@@ -1,25 +1,34 @@
 #!/usr/bin/env python3
 """
-MR-DEEP-HISTORICAL-TASKS-AND-PROFILES-41REPOS — Deep `origin/main` Historical Auditor.
+MR-STAGE3-FULL-MAIN-ANCESTRY-CONTRIBUTORS — Full `origin/main` Ancestry Historical Auditor.
 
 Strictly read-only against all 41 WORLD-OF-METARANG repositories (via bare blobless
 `origin/main` clones in a scratch cache + batched GitHub GraphQL/REST metadata).
 
 Key invariants enforced:
-1. Strict `origin/main` scope: only merged PRs whose merge commit landed on `main`
-   (excluding PRs already credited in `ledger/verified-completions.json`) plus cohesive
-   human direct-push commit units on `main`'s first-parent history.
-2. No account merging (1 Account = 1 Independent Profile): every distinct human GitHub
+1. Full `origin/main` ancestry scope (`git rev-list origin/main`, NOT solely `--first-parent`):
+   recovers every merged PR whose `merge_commit_sha` is an ancestor of `origin/main` OR whose
+   commits/patch-ids landed on `origin/main` via squash-promotion or history-rewritten PR
+   references (including GitFlow `feature -> dev/develop/develop2/release/* -> main`), while
+   keeping unmerged `staging`/`dev` work and reverse `main -> dev` sync PRs strictly excluded.
+2. Zero double-counting on umbrella promotion PRs (e.g., `Develop to main`, `Dev`):
+   underlying `feature -> dev` PRs are credited as `HT-*` tasks (`100%` to their real
+   specialist authors, proportional `share_pct` on multi-author PRs, `+20%` defect-free
+   supervisor review credit), and their already-credited commit SHAs are excluded from the
+   umbrella PR's authoring LOC while preserving `+20%` supervisor integration credit and
+   any net-new commits authored directly in the promotion PR.
+3. No account merging (1 Account = 1 Independent Profile): every distinct human GitHub
    `@login` stays independent unless bound to a verified `Citizen-ID` (`HM-XXXXXXX`).
    Unresolved legacy git authors map deterministically to `git-<handle>`. Bots excluded.
-3. Revert neutralization (`REVERTED_NET_ZERO`, `0 XP`) & mass-formatting/lint/whitespace
+4. Revert neutralization (`REVERTED_NET_ZERO`, `0 XP`) & mass-formatting/lint/whitespace
    sweep cap strictly at `L1` (`150 XP` base).
-4. Retroactive Historical Task Catalog (`HT-<REPO_CODE>-<NNNN>`) with `capability_domain`,
+5. Retroactive Historical Task Catalog (`HT-<REPO_CODE>-<NNNN>`) with `capability_domain`,
    `feature_module`, bilingual titles, `evolution_ready_anchor` (`Evolves-From: HT-*`),
-   and schema validation.
-5. Multi-Author PR proportional attribution (`share_pct` summing to `100.0%`) excluding
-   bots, merge-back commits, and lockfiles/generated vendor files.
-6. Supervisor / Human Final Code Arbiter Credit (`+20%` of PR base XP, split evenly if
+   and per-repo contributor reconciliation proof (`GET /contributors?anon=1` + full ancestry).
+6. Multi-Author PR proportional attribution (`share_pct` summing to `100.0%`) excluding
+   bots, merge-back commits, and lockfiles/generated vendor files, with full >50-commit
+   hydration from GraphQL history stats + REST fallback.
+7. Supervisor / Human Final Code Arbiter Credit (`+20%` of PR base XP, split evenly if
    multiple distinct human supervisors approved/merged; strictly `0 XP` when the PR
    introduced an attributed engineering fault in `ledger/accountability-log.json`).
 """
@@ -143,13 +152,17 @@ BOT_EMAIL_MARKERS = (
     "semantic-release@",
     "governance-app[bot]",
     "metarang-bot@",
+    "bot@metarang.com",
     "jules@",
     "codex@",
+    "noreply@github.com",
 )
 
 BOT_NAMES_EXACT = {
     "cursor agent",
+    "cursor",
     "cursoragent",
+    "github",
     "github actions",
     "dependabot",
     "actions-user",
@@ -158,6 +171,7 @@ BOT_NAMES_EXACT = {
     "github copilot",
     "google labs jules",
     "semantic-release-bot",
+    "metarang catalog bot",
 }
 
 AUTOMATED_COMMIT_PATTERNS = (
@@ -218,7 +232,15 @@ REVERT_PR_RE = re.compile(r"Reverts\s+(?:[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)?#(\d+)
 PR_NUM_IN_SUBJECT_RE = re.compile(r"\(#(\d+)\)\s*$")
 MERGE_PR_SUBJECT_RE = re.compile(r"^Merge\s+pull\s+request\s+#(\d+)\b", re.IGNORECASE)
 MERGE_BACK_RE = re.compile(
-    r"^Merge\s+(?:remote-tracking\s+)?branch\s+['\"]?(?:origin/)?(?:main|master|develop|staging)['\"]?",
+    r"^Merge\s+(?:remote-tracking\s+)?branch\s+['\"]?(?:origin/)?(?:main|master|develop|develop2|development|dev|staging)['\"]?",
+    re.IGNORECASE,
+)
+REVERSE_SYNC_TITLE_RE = re.compile(
+    r"^(?:Merge\s+(?:main|master)\s+(?:into|to)\s+|chore:\s*(?:sync|merge)\s+(?:latest\s+)?(?:main|master)\s+into\s+)",
+    re.IGNORECASE,
+)
+UMBRELLA_HEAD_BRANCH_RE = re.compile(
+    r"^(?:dev|develop|develop2|development|staging|release/.+)$",
     re.IGNORECASE,
 )
 
@@ -671,7 +693,8 @@ def ensure_bare_main_clone(repo_slug: str, cache_dir: pathlib.Path) -> tuple[pat
 
 def parse_local_main_history(bare_path: pathlib.Path, default_branch: str) -> dict[str, Any]:
     """
-    Reads `main` branch commit graph and changed filenames locally with ZERO blob fetches.
+    Reads FULL `origin/main` branch commit graph (all reachable ancestry, not just
+    `--first-parent`) and changed filenames locally with ZERO blob fetches.
     """
     rev_all = subprocess.run(
         ["git", "--git-dir", str(bare_path), "rev-list", default_branch],
@@ -680,33 +703,51 @@ def parse_local_main_history(bare_path: pathlib.Path, default_branch: str) -> di
         check=False,
     )
     if rev_all.returncode != 0:
-        return {"reachable": set(), "first_parent": [], "files_by_sha": {}, "meta_by_sha": {}}
+        return {
+            "reachable": set(),
+            "first_parent_shas": set(),
+            "first_parent": [],
+            "all_commits": [],
+            "files_by_sha": {},
+            "meta_by_sha": {},
+            "pr_ref_shas": {},
+        }
 
     reachable = {line.strip() for line in rev_all.stdout.splitlines() if line.strip()}
 
-    # First-parent commits in chronological order (--reverse) with changed filenames
+    rev_fp = subprocess.run(
+        ["git", "--git-dir", str(bare_path), "rev-list", "--first-parent", default_branch],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    first_parent_shas = {line.strip() for line in rev_fp.stdout.splitlines() if line.strip()}
+
+    # ALL reachable commits on origin/main in chronological/topological order with changed filenames
     sep = "\x1e"
-    fmt = f"__CMT__%H{sep}%P{sep}%aI{sep}%cI{sep}%an{sep}%ae{sep}%s{sep}%b__ENDBODY__"
-    log_fp = subprocess.run(
-        ["git", "--git-dir", str(bare_path), "log", "--first-parent", "--reverse", f"--format={fmt}", "--name-only", default_branch],
+    fmt = f"__CMT__%H{sep}%P{sep}%aI{sep}%cI{sep}%an{sep}%ae{sep}%cn{sep}%ce{sep}%s{sep}%b__ENDBODY__"
+    log_all = subprocess.run(
+        ["git", "--git-dir", str(bare_path), "log", "--reverse", f"--format={fmt}", "--name-only", default_branch],
         capture_output=True,
         text=True,
         errors="replace",
         check=False,
     )
+    all_commits: list[dict[str, Any]] = []
     first_parent: list[dict[str, Any]] = []
     files_by_sha: dict[str, list[str]] = {}
     meta_by_sha: dict[str, dict[str, Any]] = {}
+    pr_ref_shas: dict[int, list[str]] = defaultdict(list)
 
-    chunks = log_fp.stdout.split("__CMT__")
+    chunks = log_all.stdout.split("__CMT__")
     for ch in chunks:
         if not ch.strip() or "__ENDBODY__" not in ch:
             continue
         header_part, files_part = ch.split("__ENDBODY__", 1)
         fields = header_part.split(sep)
-        if len(fields) < 8:
+        if len(fields) < 10:
             continue
-        sha, parents_s, a_iso, c_iso, aname, aemail, subj, body = fields[:8]
+        sha, parents_s, a_iso, c_iso, aname, aemail, cname, cemail, subj, body = fields[:10]
         sha = sha.strip()
         files = [ln.strip() for ln in files_part.splitlines() if ln.strip()]
         parents = [p for p in parents_s.strip().split() if p]
@@ -717,41 +758,75 @@ def parse_local_main_history(bare_path: pathlib.Path, default_branch: str) -> di
             "committed_at": c_iso.strip(),
             "author_name": aname.strip(),
             "author_email": aemail.strip(),
+            "committer_name": cname.strip(),
+            "committer_email": cemail.strip(),
             "subject": subj.strip(),
             "body": body.strip(),
             "files": files,
+            "is_first_parent": sha in first_parent_shas,
         }
-        first_parent.append(rec)
+        all_commits.append(rec)
+        if sha in first_parent_shas:
+            first_parent.append(rec)
         files_by_sha[sha] = files
         meta_by_sha[sha] = rec
 
-    # Also build files_by_sha for ALL reachable commits (for multi-author PR commit file filtering)
-    log_all = subprocess.run(
-        ["git", "--git-dir", str(bare_path), "log", "--format=__SHA__%H", "--name-only", default_branch],
+        m_mpr = MERGE_PR_SUBJECT_RE.search(rec["subject"])
+        m_sq = PR_NUM_IN_SUBJECT_RE.search(rec["subject"])
+        ref_num = int(m_mpr.group(1)) if m_mpr else (int(m_sq.group(1)) if m_sq else None)
+        if ref_num is not None:
+            pr_ref_shas[ref_num].append(sha)
+
+    return {
+        "reachable": reachable,
+        "first_parent_shas": first_parent_shas,
+        "first_parent": first_parent,
+        "all_commits": all_commits,
+        "files_by_sha": files_by_sha,
+        "meta_by_sha": meta_by_sha,
+        "pr_ref_shas": dict(pr_ref_shas),
+    }
+
+
+def compute_patch_id_for_commit(bare_path: pathlib.Path, sha: str) -> str | None:
+    """Computes stable `git patch-id --stable` for a commit when checking squash/rebase landings."""
+    show = subprocess.run(
+        ["git", "--git-dir", str(bare_path), "show", "--format=", "--patch", sha],
         capture_output=True,
         text=True,
         errors="replace",
         check=False,
     )
-    cur_sha = None
-    cur_files: list[str] = []
-    for ln in log_all.stdout.splitlines():
-        if ln.startswith("__SHA__"):
-            if cur_sha and cur_sha not in files_by_sha:
-                files_by_sha[cur_sha] = cur_files
-            cur_sha = ln[7:].strip()
-            cur_files = []
-        elif ln.strip():
-            cur_files.append(ln.strip())
-    if cur_sha and cur_sha not in files_by_sha:
-        files_by_sha[cur_sha] = cur_files
+    if show.returncode != 0 or not show.stdout.strip():
+        return None
+    pid = subprocess.run(
+        ["git", "patch-id", "--stable"],
+        input=show.stdout,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if pid.returncode != 0 or not pid.stdout.strip():
+        return None
+    first = pid.stdout.strip().splitlines()[0].split()
+    return first[0] if first else None
 
-    return {
-        "reachable": reachable,
-        "first_parent": first_parent,
-        "files_by_sha": files_by_sha,
-        "meta_by_sha": meta_by_sha,
-    }
+
+def get_merge_commit_branch_shas(bare_path: pathlib.Path, merge_sha: str) -> set[str]:
+    """
+    Returns commit SHAs introduced by the second parent of a merge commit (`M^1..M^2`).
+    Used to map history-rewritten PR merge commits (e.g. after `git filter-repo`) to their
+    rewritten branch commits so Pass 3 never double-counts them as direct pushes.
+    """
+    proc = subprocess.run(
+        ["git", "--git-dir", str(bare_path), "rev-list", f"{merge_sha}^1..{merge_sha}^2"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        return set()
+    return {ln.strip() for ln in proc.stdout.splitlines() if ln.strip()}
 
 
 PR_GRAPHQL_QUERY = """
@@ -764,6 +839,7 @@ query($owner: String!, $name: String!, $pageSize: Int!, $cursor: String) {
         title
         url
         baseRefName
+        headRefName
         mergedAt
         additions
         deletions
@@ -803,6 +879,11 @@ query($owner: String!, $name: String!, $pageSize: Int!, $cursor: String) {
                 email
                 user { login }
               }
+              committer {
+                name
+                email
+                user { login }
+              }
             }
           }
         }
@@ -833,6 +914,11 @@ query($owner: String!, $name: String!, $branch: String!, $cursor: String) {
                 email
                 user { login }
               }
+              committer {
+                name
+                email
+                user { login }
+              }
             }
           }
         }
@@ -844,7 +930,7 @@ query($owner: String!, $name: String!, $branch: String!, $cursor: String) {
 
 
 def fetch_merged_prs_graphql(repo_slug: str, cache_dir: pathlib.Path | None = None) -> list[dict[str, Any]]:
-    cache_file = (cache_dir / "graphql" / f"{repo_slug.replace('/', '__')}.prs.json") if cache_dir else None
+    cache_file = (cache_dir / "graphql_v2" / f"{repo_slug.replace('/', '__')}.prs.json") if cache_dir else None
     if cache_file and cache_file.is_file():
         return json.loads(cache_file.read_text(encoding="utf-8"))
 
@@ -887,8 +973,8 @@ def fetch_merged_prs_graphql(repo_slug: str, cache_dir: pathlib.Path | None = No
 
 
 def fetch_main_commit_stats_graphql(repo_slug: str, default_branch: str, cache_dir: pathlib.Path | None = None) -> dict[str, dict[str, Any]]:
-    """Fetches GitHub author login + additions/deletions for commits on default_branch."""
-    cache_file = (cache_dir / "graphql" / f"{repo_slug.replace('/', '__')}.history.json") if cache_dir else None
+    """Fetches GitHub author/committer login + additions/deletions for ALL reachable commits on default_branch."""
+    cache_file = (cache_dir / "graphql_v2" / f"{repo_slug.replace('/', '__')}.history.json") if cache_dir else None
     if cache_file and cache_file.is_file():
         return json.loads(cache_file.read_text(encoding="utf-8"))
 
@@ -911,7 +997,9 @@ def fetch_main_commit_stats_graphql(repo_slug: str, default_branch: str, cache_d
             if not isinstance(node, dict) or not node.get("oid"):
                 continue
             auth = node.get("author") or {}
+            comm = node.get("committer") or {}
             login = ((auth.get("user") or {}).get("login") or "").strip()
+            comm_login = ((comm.get("user") or {}).get("login") or "").strip()
             stats[node["oid"]] = {
                 "oid": node["oid"],
                 "additions": int(node.get("additions") or 0),
@@ -920,6 +1008,9 @@ def fetch_main_commit_stats_graphql(repo_slug: str, default_branch: str, cache_d
                 "login": login,
                 "author_name": str(auth.get("name") or "").strip(),
                 "author_email": str(auth.get("email") or "").strip(),
+                "committer_login": comm_login,
+                "committer_name": str(comm.get("name") or "").strip(),
+                "committer_email": str(comm.get("email") or "").strip(),
             }
         page = hist.get("pageInfo") or {}
         if not page.get("hasNextPage") or not page.get("endCursor"):
@@ -931,15 +1022,64 @@ def fetch_main_commit_stats_graphql(repo_slug: str, default_branch: str, cache_d
     return stats
 
 
-def fetch_pr_extra_commits_rest(repo_slug: str, pr_number: int) -> list[dict[str, Any]]:
-    """Fallback for large PRs with >100 commits."""
+def fetch_repo_contributors_rest(repo_slug: str, cache_dir: pathlib.Path | None = None) -> list[dict[str, Any]]:
+    """Fetches GitHub `GET /repos/{org}/{repo}/contributors?anon=1` (paginated & cached)."""
+    cache_file = (cache_dir / "rest_v2" / f"{repo_slug.replace('/', '__')}.contributors.json") if cache_dir else None
+    if cache_file and cache_file.is_file():
+        return json.loads(cache_file.read_text(encoding="utf-8"))
+
+    rows: list[dict[str, Any]] = []
     try:
-        items = _run_gh_json(["api", "--paginate", f"repos/{ORG}/{repo_slug}/pulls/{pr_number}/commits?per_page=100"])
-        if isinstance(items, list):
-            return items
+        pages = _run_gh_json(
+            ["api", "--paginate", "--slurp", f"repos/{ORG}/{repo_slug}/contributors?anon=1&per_page=100"],
+            retries=3,
+        )
+        if isinstance(pages, list):
+            for pg in pages:
+                if isinstance(pg, list):
+                    rows.extend([it for it in pg if isinstance(it, dict)])
+                elif isinstance(pg, dict):
+                    rows.append(pg)
     except Exception:
         pass
-    return []
+
+    if cache_file:
+        write_json(cache_file, rows)
+    return rows
+
+
+def fetch_pr_extra_commits_rest(
+    repo_slug: str,
+    pr_number: int,
+    cache_dir: pathlib.Path | None = None,
+) -> list[dict[str, Any]]:
+    """Paginated REST fallback (`--slurp`) for PRs with >50 commits."""
+    cache_file = (
+        cache_dir / "rest_v2" / f"{repo_slug.replace('/', '__')}.pr{pr_number}.commits.json"
+        if cache_dir
+        else None
+    )
+    if cache_file and cache_file.is_file():
+        return json.loads(cache_file.read_text(encoding="utf-8"))
+
+    rows: list[dict[str, Any]] = []
+    try:
+        pages = _run_gh_json(
+            ["api", "--paginate", "--slurp", f"repos/{ORG}/{repo_slug}/pulls/{pr_number}/commits?per_page=100"],
+            retries=3,
+        )
+        if isinstance(pages, list):
+            for pg in pages:
+                if isinstance(pg, list):
+                    rows.extend([it for it in pg if isinstance(it, dict)])
+                elif isinstance(pg, dict):
+                    rows.append(pg)
+    except Exception:
+        pass
+
+    if cache_file:
+        write_json(cache_file, rows)
+    return rows
 
 
 def fetch_commit_files_rest(repo_slug: str, sha: str, cache: dict[str, dict[str, Any]]) -> dict[str, Any] | None:
@@ -991,9 +1131,55 @@ def resolve_author_login(
     return normalize_git_handle(name, email)
 
 
+def resolve_commit_human_actors(
+    gh_login: str | None,
+    author_name: str | None,
+    author_email: str | None,
+    body: str | None,
+    unambiguous_email_to_login: dict[str, str],
+    known_logins_by_low: dict[str, str] | None = None,
+    committer_login: str | None = None,
+    committer_name: str | None = None,
+    committer_email: str | None = None,
+) -> list[str]:
+    """
+    Resolves all human actors for a commit:
+    1. Primary git/GitHub author (if non-bot)
+    2. All human `Co-authored-by:` trailers in the commit body
+    3. Distinct human committer fallback ONLY when primary author is a bot and no human co-authors exist
+       (excludes `GitHub <noreply@github.com>` / `web-flow`).
+    """
+    actors: list[str] = []
+    seen_low: set[str] = set()
+
+    primary = resolve_author_login(gh_login, author_name, author_email, unambiguous_email_to_login, known_logins_by_low)
+    if primary:
+        actors.append(primary)
+        seen_low.add(primary.lower())
+
+    for co_name, co_email in CO_AUTHOR_RE.findall(body or ""):
+        co_actor = resolve_author_login(
+            None, co_name.strip(), co_email.strip(), unambiguous_email_to_login, known_logins_by_low
+        )
+        if co_actor and co_actor.lower() not in seen_low:
+            actors.append(co_actor)
+            seen_low.add(co_actor.lower())
+
+    if not actors and (committer_login or committer_email):
+        comm_actor = resolve_author_login(
+            committer_login, committer_name, committer_email, unambiguous_email_to_login, known_logins_by_low
+        )
+        if comm_actor and comm_actor.lower() not in seen_low:
+            actors.append(comm_actor)
+            seen_low.add(comm_actor.lower())
+
+    return actors
+
+
 def build_unambiguous_email_map(
     commit_stats: dict[str, dict[str, Any]],
     prs: list[dict[str, Any]],
+    contributors_rest: list[dict[str, Any]] | None = None,
 ) -> tuple[dict[str, str], dict[str, str]]:
     """
     Maps an email -> GitHub login ONLY if that exact email resolved to strictly ONE GitHub
@@ -1003,23 +1189,51 @@ def build_unambiguous_email_map(
     email_logins: dict[str, set[str]] = defaultdict(set)
     login_case: dict[str, str] = {}
 
-    def _rec(email: str | None, login: str | None) -> None:
+    def _rec(email: str | None, login: str | None, name: str | None = None) -> None:
         e = str(email or "").strip().lower()
         l = str(login or "").strip().lstrip("@")
-        if l and not is_bot_actor(login=l, email=e):
+        if l and not is_bot_actor(login=l, name=name, email=e):
             login_case.setdefault(l.lower(), l)
             if e:
                 email_logins[e].add(l.lower())
 
     for st in commit_stats.values():
-        _rec(st.get("author_email"), st.get("login"))
+        _rec(st.get("author_email"), st.get("login"), st.get("author_name"))
+        _rec(st.get("committer_email"), st.get("committer_login"), st.get("committer_name"))
     for pr in prs:
         _rec(None, ((pr.get("author") or {}).get("login") or ""))
         _rec(None, ((pr.get("mergedBy") or {}).get("login") or ""))
+        for rv in ((pr.get("reviews") or {}).get("nodes") or []):
+            _rec(None, (((rv or {}).get("author") or {}).get("login") or ""))
         for cn in ((pr.get("commits") or {}).get("nodes") or []):
             c = (cn or {}).get("commit") or {}
             a = c.get("author") or {}
-            _rec(a.get("email"), (a.get("user") or {}).get("login"))
+            _rec(a.get("email"), (a.get("user") or {}).get("login"), a.get("name"))
+            cm = c.get("committer") or {}
+            _rec(cm.get("email"), (cm.get("user") or {}).get("login"), cm.get("name"))
+
+    # Add human REST /contributors logins (excluding placeholder bot emails already checked in commit_stats)
+    placeholder_bot_logins: set[str] = set()
+    login_has_human_commit: set[str] = set()
+    for st in commit_stats.values():
+        l = str(st.get("login") or "").strip().lstrip("@").lower()
+        if not l:
+            continue
+        if is_bot_actor(login=None, name=st.get("author_name"), email=st.get("author_email")):
+            placeholder_bot_logins.add(l)
+        else:
+            login_has_human_commit.add(l)
+    pure_placeholder_logins = placeholder_bot_logins - login_has_human_commit
+
+    for row in contributors_rest or []:
+        l = str(row.get("login") or "").strip().lstrip("@")
+        if not l:
+            continue
+        if str(row.get("type") or "").lower() == "bot":
+            continue
+        if l.lower() in pure_placeholder_logins:
+            continue
+        _rec(None, l)
 
     email_map = {
         e: login_case[next(iter(logins))]
@@ -1088,6 +1302,468 @@ def _iso_to_ts(iso_str: str) -> float:
         return 0.0
 
 
+def is_reverse_sync_pr(pr: dict[str, Any], default_branch: str) -> bool:
+    """
+    Returns True for reverse merge-back PRs (`main -> dev/develop/staging/feature`)
+    that sync `main` down into a development branch rather than delivering new code to `main`.
+    """
+    base_ref = str(pr.get("baseRefName") or "").strip()
+    head_ref = str(pr.get("headRefName") or "").strip()
+    title = str(pr.get("title") or "").strip()
+    if base_ref and base_ref != default_branch:
+        if head_ref == default_branch:
+            return True
+        if REVERSE_SYNC_TITLE_RE.search(title):
+            return True
+    return False
+
+
+def is_umbrella_head_branch(head_ref: str) -> bool:
+    return bool(UMBRELLA_HEAD_BRANCH_RE.match(str(head_ref or "").strip()))
+
+
+def hydrate_pr_commits(
+    pr: dict[str, Any],
+    repo_slug: str,
+    commit_stats: dict[str, dict[str, Any]],
+    files_by_sha: dict[str, list[str]],
+    cache_dir: pathlib.Path | None = None,
+    extra_commits_fetcher: Any = None,
+) -> list[dict[str, Any]]:
+    """
+    Collects ALL commits belonging to a PR, paginating via REST (`--slurp`) when GraphQL
+    `commits(first: 50)` has `hasNextPage=True`, and hydrating `additions`/`deletions`/
+    `changedFilesIfAvailable` + `author`/`committer` from `commit_stats` so >50-commit
+    multi-author PRs (e.g. `world-3d-client` PR #1) never starve trailing commits.
+    """
+    num = int(pr["number"])
+    commits_conn = pr.get("commits") or {}
+    commit_objs: list[dict[str, Any]] = []
+    seen_oids: set[str] = set()
+    for cn in commits_conn.get("nodes") or []:
+        c = (cn or {}).get("commit")
+        if isinstance(c, dict) and c.get("oid") and c["oid"] not in seen_oids:
+            seen_oids.add(c["oid"])
+            commit_objs.append(c)
+
+    if (commits_conn.get("pageInfo") or {}).get("hasNextPage"):
+        fetcher = extra_commits_fetcher or (lambda r, n: fetch_pr_extra_commits_rest(r, n, cache_dir=cache_dir))
+        for rc in fetcher(repo_slug, num):
+            oid = rc.get("sha")
+            if not oid or oid in seen_oids:
+                continue
+            seen_oids.add(oid)
+            cm = rc.get("commit") or {}
+            msg_lines = str(cm.get("message") or "").splitlines()
+            st = commit_stats.get(oid) or {}
+            c_auth_login = ((rc.get("author") or {}).get("login") or st.get("login") or "").strip()
+            c_comm_login = ((rc.get("committer") or {}).get("login") or st.get("committer_login") or "").strip()
+            commit_objs.append({
+                "oid": oid,
+                "messageHeadline": msg_lines[0] if msg_lines else "",
+                "messageBody": "\n".join(msg_lines[1:]) if len(msg_lines) > 1 else "",
+                "additions": int(st.get("additions") or 0),
+                "deletions": int(st.get("deletions") or 0),
+                "changedFilesIfAvailable": int(st.get("changed_files") or len(files_by_sha.get(oid, []))),
+                "authoredDate": (cm.get("author") or {}).get("date", ""),
+                "parents": {"totalCount": len(rc.get("parents") or [])},
+                "author": {
+                    "name": (cm.get("author") or {}).get("name") or st.get("author_name") or "",
+                    "email": (cm.get("author") or {}).get("email") or st.get("author_email") or "",
+                    "user": {"login": c_auth_login},
+                },
+                "committer": {
+                    "name": (cm.get("committer") or {}).get("name") or st.get("committer_name") or "",
+                    "email": (cm.get("committer") or {}).get("email") or st.get("committer_email") or "",
+                    "user": {"login": c_comm_login},
+                },
+            })
+    return commit_objs
+
+
+def classify_landed_prs(
+    all_merged_prs: list[dict[str, Any]],
+    default_branch: str,
+    reachable_shas: set[str],
+    pr_ref_shas: dict[int, list[str]],
+    live_pr_set: set[int],
+    repo_slug: str,
+    commit_stats: dict[str, dict[str, Any]],
+    files_by_sha: dict[str, list[str]],
+    cache_dir: pathlib.Path | None = None,
+    main_patch_ids: dict[str, str] | None = None,
+    pr_patch_ids: dict[int, str] | None = None,
+    extra_commits_fetcher: Any = None,
+) -> dict[str, Any]:
+    """
+    Deterministically classifies which merged PRs actually landed on `origin/main` across:
+      1. Direct ancestry (`merge_commit_sha` in full `git rev-list origin/main` — covers BOTH
+         direct `feature -> main` AND GitFlow `feature -> dev/develop/release/* -> main` merges).
+      2. History-rewritten SHA match (`Merge pull request #N` / `(#N)` in `origin/main`, e.g.
+         after `git filter-repo` secret purge on `sso-core`).
+      3. Squash-promoted umbrella containment (`feature -> dev` PR's `merge_commit_sha` or
+         unique head commit SHA appears inside a landed `dev/develop/staging -> main` umbrella PR).
+      4. Stable `git patch-id` fallback match (`pr_patch_ids[num] in main_patch_ids`).
+
+    Excludes:
+      - Unmerged `staging`/`dev` PRs whose commits have NOT landed on `origin/main`.
+      - Reverse merge-back PRs (`main -> dev/develop/staging/feature`).
+      - Non-main PRs promoted EXCLUSIVELY by an already live-credited umbrella PR in `live_pr_set`.
+
+    Also records `promoting_umbrella_mergers[child_pr_num]` so distinct human release arbiters
+    who promoted `dev -> main` receive `+20%` supervisor integration credit on underlying PRs.
+    """
+    landed_prs: dict[int, dict[str, Any]] = {}
+    landing_mode: dict[int, str] = {}
+    commits_cache: dict[int, list[dict[str, Any]]] = {}
+    reverse_sync_excluded: list[int] = []
+    unmerged_non_main_excluded: list[int] = []
+    live_umbrella_covered: list[int] = []
+    promoting_umbrella_mergers: dict[int, list[str]] = defaultdict(list)
+
+    def _get_commits(pr_obj: dict[str, Any]) -> list[dict[str, Any]]:
+        n = int(pr_obj["number"])
+        if n not in commits_cache:
+            commits_cache[n] = hydrate_pr_commits(
+                pr_obj,
+                repo_slug,
+                commit_stats,
+                files_by_sha,
+                cache_dir=cache_dir,
+                extra_commits_fetcher=extra_commits_fetcher,
+            )
+        return commits_cache[n]
+
+    # Phase A: Direct full-ancestry (`reachable_shas`) and history-rewritten PR reference matches
+    unresolved_non_main: list[dict[str, Any]] = []
+    for pr in all_merged_prs:
+        num = int(pr["number"])
+        if is_reverse_sync_pr(pr, default_branch):
+            reverse_sync_excluded.append(num)
+            continue
+        m_oid = ((pr.get("mergeCommit") or {}).get("oid") or "").strip()
+        base_ref = str(pr.get("baseRefName") or "").strip()
+
+        if m_oid and m_oid in reachable_shas:
+            landed_prs[num] = pr
+            landing_mode[num] = "DIRECT_ANCESTRY" if base_ref == default_branch else "GITFLOW_ANCESTRY"
+        elif num in pr_ref_shas:
+            landed_prs[num] = pr
+            landing_mode[num] = "REWRITTEN_SHA_REF" if base_ref == default_branch else "GITFLOW_REWRITTEN_REF"
+        elif base_ref != default_branch:
+            unresolved_non_main.append(pr)
+
+    # Map commit SHAs inside ALL landed main-targeting PRs (sorted chronologically) -> list of umbrella PRs
+    landed_main_prs = sorted(
+        [p for p in landed_prs.values() if str(p.get("baseRefName") or "").strip() == default_branch],
+        key=lambda p: (str(p.get("mergedAt") or ""), int(p.get("number") or 0)),
+    )
+    sha_to_landed_umbrellas: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    # Hydrate landed main-targeting PRs when there are non-main PRs (either directly landed or unresolved)
+    has_non_main_prs = bool(unresolved_non_main) or any(
+        str(p.get("baseRefName") or "").strip() != default_branch for p in landed_prs.values()
+    )
+    if has_non_main_prs:
+        for u in landed_main_prs:
+            u_head = str(u.get("headRefName") or "").strip()
+            # Always hydrate umbrella-like PRs (dev/develop/staging/release/*) or any PR with commits
+            if is_umbrella_head_branch(u_head) or ((u.get("commits") or {}).get("totalCount") or 0) <= 50:
+                u_commits = _get_commits(u)
+            else:
+                u_commits = [
+                    (cn or {}).get("commit")
+                    for cn in ((u.get("commits") or {}).get("nodes") or [])
+                    if isinstance((cn or {}).get("commit"), dict) and ((cn or {}).get("commit") or {}).get("oid")
+                ]
+            for c in u_commits:
+                oid = c.get("oid")
+                if oid:
+                    sha_to_landed_umbrellas[oid].append(u)
+
+    # Record promoting umbrella release mergers for Phase-A GitFlow PRs too
+    for num, pr in list(landed_prs.items()):
+        if str(pr.get("baseRefName") or "").strip() == default_branch:
+            continue
+        m_oid = ((pr.get("mergeCommit") or {}).get("oid") or "").strip()
+        umbs = sha_to_landed_umbrellas.get(m_oid, [])
+        if umbs:
+            first_u = umbs[0]
+            u_merger = ((first_u.get("mergedBy") or {}).get("login") or "").strip()
+            if u_merger and not is_bot_actor(login=u_merger):
+                promoting_umbrella_mergers[num].append(u_merger)
+
+    # Phase B: Squash-promoted / patch-id matched non-main PRs
+    for pr in sorted(unresolved_non_main, key=lambda p: (str(p.get("mergedAt") or ""), int(p.get("number") or 0))):
+        num = int(pr["number"])
+        m_oid = ((pr.get("mergeCommit") or {}).get("oid") or "").strip()
+        matched_umbs: list[dict[str, Any]] = []
+        mode: str | None = None
+
+        if m_oid and m_oid in sha_to_landed_umbrellas:
+            matched_umbs = sha_to_landed_umbrellas[m_oid]
+            mode = "SQUASH_PROMOTED_UMBRELLA"
+        else:
+            # Check the PR's head-unique commit(s) (excluding commits already on main prior to PR merge)
+            pr_commits = _get_commits(pr)
+            if pr_commits:
+                tail_c = pr_commits[-1]
+                tail_oid = tail_c.get("oid") or ""
+                if tail_oid and tail_oid not in reachable_shas and tail_oid in sha_to_landed_umbrellas:
+                    matched_umbs = sha_to_landed_umbrellas[tail_oid]
+                    mode = "SQUASH_PROMOTED_COMMIT"
+                elif tail_oid and tail_oid in reachable_shas:
+                    # Only count if tail commit was authored at/around PR lifecycle (not ancient main baseline)
+                    pr_author_low = ((pr.get("author") or {}).get("login") or "").strip().lower()
+                    tail_author_low = (((tail_c.get("author") or {}).get("user") or {}).get("login") or "").strip().lower()
+                    if pr_author_low and tail_author_low == pr_author_low:
+                        mode = "COMMIT_IN_MAIN_ANCESTRY"
+
+        if not mode and main_patch_ids and pr_patch_ids:
+            pid = pr_patch_ids.get(num)
+            if pid and pid in main_patch_ids:
+                mode = "PATCH_ID_MATCH"
+
+        if not mode:
+            unmerged_non_main_excluded.append(num)
+            continue
+
+        # If promoted EXCLUSIVELY by an already live-credited umbrella PR (e.g. web-nextjs PR #219 -> live PR #227),
+        # exclude from historical catalog to guarantee ZERO double-counting against verified-completions.json.
+        if matched_umbs:
+            earliest_u = matched_umbs[0]
+            if int(earliest_u["number"]) in live_pr_set:
+                live_umbrella_covered.append(num)
+                continue
+            u_merger = ((earliest_u.get("mergedBy") or {}).get("login") or "").strip()
+            if u_merger and not is_bot_actor(login=u_merger):
+                promoting_umbrella_mergers[num].append(u_merger)
+
+        landed_prs[num] = pr
+        landing_mode[num] = mode
+
+    # Deterministic chronological bottom-up processing order:
+    # Sort strictly by mergedAt ascending, breaking ties with non-main (`feature -> dev`) PRs
+    # before main-targeting umbrella PRs so:
+    #   - Earlier main PRs (e.g. geo-maps #11) are credited BEFORE later feature->dev PRs (#14)
+    #     that may carry an old copy of the earlier PR's commit in their branch history; AND
+    #   - Every underlying `feature -> dev` PR ALWAYS precedes the umbrella `dev -> main` PR that promoted it.
+    ordered_landed_prs = sorted(
+        landed_prs.values(),
+        key=lambda p: (
+            str(p.get("mergedAt") or ""),
+            0 if str(p.get("baseRefName") or "").strip() != default_branch else 1,
+            int(p.get("number") or 0),
+        ),
+    )
+
+    return {
+        "ordered_prs": ordered_landed_prs,
+        "pr_by_number": landed_prs,
+        "landing_mode": landing_mode,
+        "commits_cache": commits_cache,
+        "promoting_umbrella_mergers": dict(promoting_umbrella_mergers),
+        "reverse_sync_excluded": sorted(reverse_sync_excluded),
+        "unmerged_non_main_excluded": sorted(unmerged_non_main_excluded),
+        "live_umbrella_covered": sorted(live_umbrella_covered),
+    }
+
+
+def deduplicate_umbrella_pr_commits(
+    pr_number: int,
+    commit_objs: list[dict[str, Any]],
+    credited_commit_shas: set[str],
+    credited_pr_numbers: set[int],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """
+    Separates commits in a PR into `(net_new_commits, already_credited_commits)` so umbrella
+    promotion PRs (`Develop to main`, `Dev`, etc.) NEVER double-count commits already credited
+    to underlying `feature -> dev` PRs or earlier landed PRs.
+    """
+    net_new: list[dict[str, Any]] = []
+    already_credited: list[dict[str, Any]] = []
+
+    for c in commit_objs:
+        oid = str(c.get("oid") or "").strip()
+        headline = str(c.get("messageHeadline") or "").strip()
+        m_mpr = MERGE_PR_SUBJECT_RE.search(headline)
+        m_sq = PR_NUM_IN_SUBJECT_RE.search(headline)
+        ref_num = int(m_mpr.group(1)) if m_mpr else (int(m_sq.group(1)) if m_sq else None)
+
+        if (oid and oid in credited_commit_shas) or (
+            ref_num is not None and ref_num != pr_number and ref_num in credited_pr_numbers
+        ):
+            already_credited.append(c)
+        else:
+            net_new.append(c)
+
+    return net_new, already_credited
+
+
+def verify_rest_author_is_placeholder_bot(
+    repo_slug: str,
+    login: str,
+    cache_dir: pathlib.Path | None = None,
+) -> str | None:
+    """
+    Verifies whether a GitHub `/contributors` login with zero human commits in local git ancestry
+    is an artifact of a bot-authored commit using a placeholder email (e.g., `GitHub Actions <your-email@example.com>`).
+    Returns a descriptive exclusion reason if ALL sampled commits for `login` have bot author names/emails,
+    otherwise returns None (meaning the contributor is a real human who must not be excluded).
+    """
+    cache_file = (
+        cache_dir / "rest_v2" / f"{repo_slug.replace('/', '__')}.authorcheck.{login.lower()}.json"
+        if cache_dir
+        else None
+    )
+    commits: list[dict[str, Any]] | None = None
+    if cache_file and cache_file.is_file():
+        commits = json.loads(cache_file.read_text(encoding="utf-8"))
+    else:
+        try:
+            data = _run_gh_json(
+                ["api", f"repos/{ORG}/{repo_slug}/commits?author={login}&per_page=5"],
+                retries=2,
+            )
+            if isinstance(data, list):
+                commits = data
+                if cache_file:
+                    write_json(cache_file, commits)
+        except Exception:
+            commits = None
+
+    if not commits:
+        return None
+    sample_desc = ""
+    for item in commits:
+        cm_auth = ((item or {}).get("commit") or {}).get("author") or {}
+        cname = str(cm_auth.get("name") or "").strip()
+        cemail = str(cm_auth.get("email") or "").strip()
+        if not is_bot_actor(login=None, name=cname, email=cemail):
+            return None
+        if not sample_desc:
+            sample_desc = f"{cname} <{cemail}>"
+    return f"{login} (placeholder-email bot artifact: {sample_desc})"
+
+
+def reconcile_repo_contributors(
+    repo_slug: str,
+    contributors_rest: list[dict[str, Any]],
+    all_commits: list[dict[str, Any]],
+    commit_stats: dict[str, dict[str, Any]],
+    unambiguous_email_map: dict[str, str],
+    known_logins_by_low: dict[str, str],
+    tasks: list[dict[str, Any]],
+    supervisor_reviews: list[dict[str, Any]],
+    live_repo_authors: set[str],
+    placeholder_bot_verifier: Any = None,
+) -> dict[str, Any]:
+    """
+    Cross-checks every non-bot human contributor from:
+      - `GET /repos/WORLD-OF-METARANG/{repo}/contributors?anon=1`
+      - Full `git rev-list origin/main` commit ancestry (author + Co-authored-by + committer)
+    against the set of human contributors credited across tasks, supervisor reviews, and
+    live verified completions for this repository.
+    """
+    # Identify GitHub accounts whose ONLY commits in this repo are bot-authored placeholder emails
+    # (e.g., `GitHub Actions <your-email@example.com>` mapped by GitHub to an unrelated user).
+    placeholder_bot_logins: set[str] = set()
+    login_has_human_commit: set[str] = set()
+    for st in commit_stats.values():
+        l = str(st.get("login") or "").strip().lstrip("@").lower()
+        if not l:
+            continue
+        if is_bot_actor(login=None, name=st.get("author_name"), email=st.get("author_email")):
+            placeholder_bot_logins.add(l)
+        else:
+            login_has_human_commit.add(l)
+    pure_placeholder_logins = placeholder_bot_logins - login_has_human_commit
+
+    gh_human: dict[str, str] = {}
+    bot_excluded: set[str] = set()
+
+    for row in contributors_rest or []:
+        rtype = str(row.get("type") or "").strip().lower()
+        login = str(row.get("login") or "").strip().lstrip("@")
+        if login:
+            if rtype == "bot" or is_bot_actor(login=login):
+                bot_excluded.add(f"{login} (bot)")
+                continue
+            if login.lower() in pure_placeholder_logins:
+                bot_excluded.add(f"{login} (placeholder-email bot artifact: GitHub Actions <your-email@example.com>)")
+                continue
+            gh_human[login.lower()] = login
+        else:
+            aname = str(row.get("name") or "").strip()
+            aemail = str(row.get("email") or "").strip()
+            resolved = resolve_author_login(None, aname, aemail, unambiguous_email_map, known_logins_by_low)
+            if not resolved:
+                bot_excluded.add(f"anon:{aname}<{aemail}> (bot)")
+                continue
+            gh_human[resolved.lower()] = resolved
+
+    git_human: dict[str, str] = {}
+    for c in all_commits:
+        if len(c["parents"]) >= 2:
+            continue
+        if is_automated_commit_message(c["subject"]):
+            continue
+        st = commit_stats.get(c["sha"]) or {}
+        actors = resolve_commit_human_actors(
+            st.get("login"),
+            c["author_name"],
+            c["author_email"],
+            c["body"],
+            unambiguous_email_map,
+            known_logins_by_low,
+            committer_login=st.get("committer_login"),
+            committer_name=c.get("committer_name"),
+            committer_email=c.get("committer_email"),
+        )
+        for a in actors:
+            git_human[a.lower()] = a
+
+    credited: dict[str, str] = {}
+    for t in tasks:
+        for ce in t.get("contributors") or []:
+            g = str(ce.get("github") or "").strip()
+            if g:
+                credited[g.lower()] = g
+    for sr in supervisor_reviews:
+        rl = str(sr.get("reviewer_login") or "").strip()
+        if rl:
+            credited[rl.lower()] = rl
+    for la in live_repo_authors:
+        clean = str(la or "").strip().lstrip("@")
+        if clean:
+            credited[clean.lower()] = clean
+
+    # If a REST /contributors login is absent from both `git_human` and `credited`, verify via REST
+    # whether its commits are actually bot-authored placeholder emails (e.g. `GitHub Actions <your-email@example.com>`).
+    if placeholder_bot_verifier is not None:
+        for low in list(gh_human.keys()):
+            if low not in credited and low not in git_human:
+                reason = placeholder_bot_verifier(repo_slug, gh_human[low])
+                if reason:
+                    bot_excluded.add(reason)
+                    del gh_human[low]
+
+    expected_human = {**git_human, **gh_human}
+    missing = sorted(expected_human[k] for k in expected_human if k not in credited)
+
+    return {
+        "repo_slug": repo_slug,
+        "status": "COMPLETE" if not missing else "MISSING_CONTRIBUTORS",
+        "github_contributors_human_count": len(gh_human),
+        "git_ancestry_human_count": len(git_human),
+        "credited_human_count": len(credited),
+        "github_contributors_human": sorted(gh_human.values(), key=str.lower),
+        "git_ancestry_human": sorted(git_human.values(), key=str.lower),
+        "credited_human_contributors": sorted(credited.values(), key=str.lower),
+        "bot_or_placeholder_excluded": sorted(bot_excluded, key=str.lower),
+        "missing_human_contributors": missing,
+    }
+
+
 def audit_single_repository(
     repo_entry: dict[str, Any],
     credited_prs: dict[str, set[int]],
@@ -1095,55 +1771,60 @@ def audit_single_repository(
     faulty_prs: dict[tuple[str, int], list[str]],
     faulty_shas: dict[tuple[str, str], list[str]],
     cache_dir: pathlib.Path,
+    live_authors_by_repo: dict[str, set[str]] | None = None,
 ) -> dict[str, Any]:
     repo_slug = str(repo_entry.get("name") or repo_entry.get("repo_slug") or "").strip()
     science_branch = str(repo_entry.get("science_branch") or "devops-cybersecurity").strip()
     repo_code = get_repo_code(repo_slug)
     repo_low = repo_slug.lower()
     live_pr_set = credited_prs.get(repo_low, set())
+    live_repo_authors = (live_authors_by_repo or {}).get(repo_low, set())
 
     bare_path, default_branch = ensure_bare_main_clone(repo_slug, cache_dir)
     local_hist = parse_local_main_history(bare_path, default_branch)
     reachable_shas: set[str] = local_hist["reachable"]
     first_parent: list[dict[str, Any]] = local_hist["first_parent"]
+    all_commits: list[dict[str, Any]] = local_hist["all_commits"]
     files_by_sha: dict[str, list[str]] = local_hist["files_by_sha"]
-    first_parent_shas = {c["sha"] for c in first_parent}
+    pr_ref_shas: dict[int, list[str]] = local_hist["pr_ref_shas"]
 
     all_merged_prs = fetch_merged_prs_graphql(repo_slug, cache_dir=cache_dir)
     commit_stats = fetch_main_commit_stats_graphql(repo_slug, default_branch, cache_dir=cache_dir)
-    unambiguous_email_map, known_logins_by_low = build_unambiguous_email_map(commit_stats, all_merged_prs)
+    contributors_rest = fetch_repo_contributors_rest(repo_slug, cache_dir=cache_dir)
+    unambiguous_email_map, known_logins_by_low = build_unambiguous_email_map(
+        commit_stats, all_merged_prs, contributors_rest=contributors_rest
+    )
 
-    # Filter strictly to PRs whose merge commit landed on `origin/main` first-parent
-    # (or baseRefName == default_branch and reachable on main, never unmerged staging/dev).
-    main_prs: list[dict[str, Any]] = []
-    pr_by_merge_sha: dict[str, dict[str, Any]] = {}
-    pr_by_number: dict[int, dict[str, Any]] = {}
+    # Classify ALL PRs that landed on `origin/main` (including GitFlow feature -> dev -> main,
+    # squash-promotions, and history-rewritten SHA refs), excluding unmerged dev/staging & reverse syncs.
+    cls = classify_landed_prs(
+        all_merged_prs=all_merged_prs,
+        default_branch=default_branch,
+        reachable_shas=reachable_shas,
+        pr_ref_shas=pr_ref_shas,
+        live_pr_set=live_pr_set,
+        repo_slug=repo_slug,
+        commit_stats=commit_stats,
+        files_by_sha=files_by_sha,
+        cache_dir=cache_dir,
+    )
+    main_prs: list[dict[str, Any]] = cls["ordered_prs"]
+    pr_by_number: dict[int, dict[str, Any]] = cls["pr_by_number"]
+    landing_mode: dict[int, str] = cls["landing_mode"]
+    commits_cache: dict[int, list[dict[str, Any]]] = cls["commits_cache"]
+    promoting_umbrella_mergers: dict[int, list[str]] = cls["promoting_umbrella_mergers"]
 
-    for pr in all_merged_prs:
+    # Track all SHAs matched to PRs for revert scanning & Pass 3 deduplication
+    pr_matched_shas: set[str] = set()
+    for pr in main_prs:
         num = int(pr["number"])
         m_oid = ((pr.get("mergeCommit") or {}).get("oid") or "").strip()
-        base_ref = str(pr.get("baseRefName") or "").strip()
-        on_main_first_parent = bool(m_oid and m_oid in first_parent_shas)
-        on_main_base = bool(m_oid and m_oid in reachable_shas and base_ref == default_branch)
-        if not (on_main_first_parent or on_main_base):
-            continue
-        main_prs.append(pr)
-        pr_by_merge_sha[m_oid] = pr
-        pr_by_number[num] = pr
+        if m_oid:
+            pr_matched_shas.add(m_oid)
+        for ref_sha in pr_ref_shas.get(num, []):
+            pr_matched_shas.add(ref_sha)
 
-    # Also match first-parent commits that reference `(#N)` or `Merge pull request #N` to a main PR
-    matched_fp_shas: set[str] = set(pr_by_merge_sha.keys())
-    for c in first_parent:
-        sha = c["sha"]
-        if sha in matched_fp_shas:
-            continue
-        m_mpr = MERGE_PR_SUBJECT_RE.search(c["subject"])
-        m_sq = PR_NUM_IN_SUBJECT_RE.search(c["subject"])
-        cand_num = int(m_mpr.group(1)) if m_mpr else (int(m_sq.group(1)) if m_sq else None)
-        if cand_num and cand_num in pr_by_number:
-            matched_fp_shas.add(sha)
-
-    # Pass 1: Detect reverts across main PRs and direct-push first-parent commits
+    # Pass 1: Detect reverts across landed PRs and ALL reachable commits on `origin/main`
     reverted_pr_numbers: dict[int, str] = {}
     reverted_commit_shas: dict[str, str] = {}
     revert_pr_numbers: set[int] = set()
@@ -1166,8 +1847,8 @@ def audit_single_repository(
             for rsha in rev_shas:
                 reverted_commit_shas[rsha[:7]] = f"PR #{num}"
 
-    for c in first_parent:
-        if c["sha"] in matched_fp_shas:
+    for c in all_commits:
+        if c["sha"] in pr_matched_shas:
             continue
         is_rev, rev_shas, rev_prs = detect_revert_target(c["subject"], c["body"])
         if is_rev:
@@ -1180,16 +1861,30 @@ def audit_single_repository(
     rest_commit_cache: dict[str, dict[str, Any]] = {}
     raw_work_units: list[dict[str, Any]] = []
     live_pr_supervisor_reviews: list[dict[str, Any]] = []
+    credited_commit_shas: set[str] = set()
+    credited_pr_numbers: set[int] = set()
+    pure_umbrella_prs_deduplicated = 0
+    partial_umbrella_prs_deduplicated = 0
+    gitflow_prs_recovered = 0
 
-    # Pass 2: Process every main PR (live PRs skip historical authoring XP, but still evaluate +20% supervisor reviews)
-    for pr in sorted(main_prs, key=lambda p: (str(p.get("mergedAt") or ""), int(p.get("number") or 0))):
+    # Pass 2: Process every landed PR bottom-up (underlying feature->dev PRs FIRST, then main PRs)
+    for pr in main_prs:
         num = int(pr["number"])
+        base_ref = str(pr.get("baseRefName") or default_branch).strip()
         pr_author_login = ((pr.get("author") or {}).get("login") or "").strip()
         merged_by_login = ((pr.get("mergedBy") or {}).get("login") or "").strip()
         merge_oid = ((pr.get("mergeCommit") or {}).get("oid") or "").strip()
         pr_title = str(pr.get("title") or f"PR #{num}").strip()
         pr_url = str(pr.get("url") or f"https://github.com/{ORG}/{repo_slug}/pull/{num}").strip()
         merged_at = str(pr.get("mergedAt") or "").strip()
+        l_mode = landing_mode.get(num, "DIRECT_ANCESTRY")
+
+        # Hydrate all PR commits (including >50 commits hydrated from GraphQL commit_stats)
+        if num in commits_cache:
+            commit_objs = commits_cache[num]
+        else:
+            commit_objs = hydrate_pr_commits(pr, repo_slug, commit_stats, files_by_sha, cache_dir=cache_dir)
+            commits_cache[num] = commit_objs
 
         # Collect PR files (effective vs ignored)
         pr_file_nodes = ((pr.get("files") or {}).get("nodes") or [])
@@ -1212,15 +1907,35 @@ def audit_single_repository(
             eff_file_cnt = len(eff_files) if all_files else int(pr.get("changedFiles") or 0)
 
         if num in live_pr_set:
-            # Already credited in verified-completions.json for authoring XP; check distinct human supervisor review only
+            # Already credited in verified-completions.json for authoring XP; mark all its SHAs credited
+            # so Pass 3 never double-counts its commits (even after history rewrites like sso-core #56).
+            if merge_oid:
+                credited_commit_shas.add(merge_oid)
+            for ref_sha in pr_ref_shas.get(num, []):
+                credited_commit_shas.add(ref_sha)
+            for c in commit_objs:
+                if c.get("oid"):
+                    credited_commit_shas.add(c["oid"])
+            credited_pr_numbers.add(num)
+
             _, live_base_xp = classify_tier(eff_add + eff_del, eff_file_cnt)
             live_authors_low: set[str] = set()
             if pr_author_login and not is_bot_actor(login=pr_author_login):
                 live_authors_low.add(pr_author_login.lower())
-            for cn in ((pr.get("commits") or {}).get("nodes") or []):
-                ca = ((cn or {}).get("commit") or {}).get("author") or {}
-                la = resolve_author_login((ca.get("user") or {}).get("login"), ca.get("name"), ca.get("email"), unambiguous_email_map, known_logins_by_low)
-                if la:
+            for c in commit_objs:
+                ca = c.get("author") or {}
+                cc = c.get("committer") or {}
+                for la in resolve_commit_human_actors(
+                    (ca.get("user") or {}).get("login"),
+                    ca.get("name"),
+                    ca.get("email"),
+                    c.get("messageBody"),
+                    unambiguous_email_map,
+                    known_logins_by_low,
+                    committer_login=(cc.get("user") or {}).get("login"),
+                    committer_name=cc.get("name"),
+                    committer_email=cc.get("email"),
+                ):
                     live_authors_low.add(la.lower())
             approved_revs = [
                 str(((rv or {}).get("author") or {}).get("login") or "").strip()
@@ -1261,64 +1976,40 @@ def audit_single_repository(
                 })
             continue
 
-        # Collect PR commits
-        commits_conn = pr.get("commits") or {}
-        commit_objs: list[dict[str, Any]] = []
-        for cn in commits_conn.get("nodes") or []:
-            c = (cn or {}).get("commit")
-            if isinstance(c, dict) and c.get("oid"):
-                commit_objs.append(c)
-        if (commits_conn.get("pageInfo") or {}).get("hasNextPage"):
-            # Paginate via REST for >100 commit PRs
-            seen_oids = {c["oid"] for c in commit_objs}
-            for rc in fetch_pr_extra_commits_rest(repo_slug, num):
-                oid = rc.get("sha")
-                if not oid or oid in seen_oids:
-                    continue
-                seen_oids.add(oid)
-                cm = rc.get("commit") or {}
-                msg_lines = str(cm.get("message") or "").splitlines()
-                commit_objs.append({
-                    "oid": oid,
-                    "messageHeadline": msg_lines[0] if msg_lines else "",
-                    "messageBody": "\n".join(msg_lines[1:]) if len(msg_lines) > 1 else "",
-                    "additions": 0,
-                    "deletions": 0,
-                    "changedFilesIfAvailable": len(files_by_sha.get(oid, [])),
-                    "authoredDate": (cm.get("author") or {}).get("date", ""),
-                    "parents": {"totalCount": len(rc.get("parents") or [])},
-                    "author": {
-                        "name": (cm.get("author") or {}).get("name", ""),
-                        "email": (cm.get("author") or {}).get("email", ""),
-                        "user": {"login": ((rc.get("author") or {}).get("login") or "")},
-                    },
-                })
+        # Zero double-counting on umbrella promotion PRs:
+        # Exclude any commit SHAs already credited to underlying `feature -> dev` PRs or earlier landed PRs.
+        net_new_commits, already_credited_commits = deduplicate_umbrella_pr_commits(
+            num, commit_objs, credited_commit_shas, credited_pr_numbers
+        )
+        is_umbrella_deduped = len(already_credited_commits) > 0
+        active_commit_objs = net_new_commits if is_umbrella_deduped else commit_objs
 
-        # Determine human contributors & multi-author weights
+        # Determine human contributors & multi-author weights from active_commit_objs
         commit_author_candidates: list[tuple[dict[str, Any], list[str]]] = []
         distinct_humans: set[str] = set()
         human_case_map: dict[str, str] = {}
 
-        for c in commit_objs:
+        for c in active_commit_objs:
             headline = str(c.get("messageHeadline") or "").strip()
             body = str(c.get("messageBody") or "").strip()
             p_cnt = int(((c.get("parents") or {}).get("totalCount") or 1))
-            if p_cnt >= 2 and MERGE_BACK_RE.search(headline):
+            if p_cnt >= 2 and (MERGE_BACK_RE.search(headline) or MERGE_PR_SUBJECT_RE.search(headline)):
+                continue
+            if is_automated_commit_message(headline):
                 continue
             auth = c.get("author") or {}
-            c_login = ((auth.get("user") or {}).get("login") or "").strip()
-            c_name = str(auth.get("name") or "").strip()
-            c_email = str(auth.get("email") or "").strip()
-            primary_actor = resolve_author_login(c_login, c_name, c_email, unambiguous_email_map, known_logins_by_low)
-
-            actors: list[str] = []
-            if primary_actor:
-                actors.append(primary_actor)
-            for co_name, co_email in CO_AUTHOR_RE.findall(body):
-                co_actor = resolve_author_login(None, co_name.strip(), co_email.strip(), unambiguous_email_map, known_logins_by_low)
-                if co_actor and co_actor.lower() not in {a.lower() for a in actors}:
-                    actors.append(co_actor)
-
+            comm = c.get("committer") or {}
+            actors = resolve_commit_human_actors(
+                (auth.get("user") or {}).get("login"),
+                auth.get("name"),
+                auth.get("email"),
+                body,
+                unambiguous_email_map,
+                known_logins_by_low,
+                committer_login=(comm.get("user") or {}).get("login"),
+                committer_name=comm.get("name"),
+                committer_email=comm.get("email"),
+            )
             if not actors:
                 continue
             for a in actors:
@@ -1326,16 +2017,63 @@ def audit_single_repository(
                 human_case_map.setdefault(a.lower(), a)
             commit_author_candidates.append((c, actors))
 
-        # Fallback to PR author if commits had no non-merge human commit (e.g. squash-merged with empty commit list)
+        # If this umbrella PR had 100% of its human commits already credited in underlying `feature -> dev` PRs:
+        # skip duplicate authoring XP completely (release merger already gets +20% integration credit on the underlying PRs).
+        if is_umbrella_deduped and not commit_author_candidates:
+            pure_umbrella_prs_deduplicated += 1
+            if merge_oid:
+                credited_commit_shas.add(merge_oid)
+            for ref_sha in pr_ref_shas.get(num, []):
+                credited_commit_shas.add(ref_sha)
+                if l_mode in ("REWRITTEN_SHA_REF", "GITFLOW_REWRITTEN_REF"):
+                    ref_meta = local_hist["meta_by_sha"].get(ref_sha) or {}
+                    if len(ref_meta.get("parents") or []) >= 2:
+                        credited_commit_shas.update(get_merge_commit_branch_shas(bare_path, ref_sha))
+            credited_pr_numbers.add(num)
+            continue
+
+        # If partially deduplicated umbrella PR, recompute LOC & file counts strictly from net-new human commits
+        if is_umbrella_deduped and commit_author_candidates:
+            partial_umbrella_prs_deduplicated += 1
+            nn_files_all: list[str] = []
+            nn_eff_add = 0
+            nn_eff_del = 0
+            for c, _ in commit_author_candidates:
+                oid = c["oid"]
+                c_files = files_by_sha.get(oid, [])
+                nn_files_all.extend(c_files)
+                c_add = int(c.get("additions") or (commit_stats.get(oid) or {}).get("additions") or 0)
+                c_del = int(c.get("deletions") or (commit_stats.get(oid) or {}).get("deletions") or 0)
+                eff_cf = [f for f in c_files if not is_ignored_path(f)]
+                ratio = (len(eff_cf) / max(len(c_files), 1)) if c_files else 1.0
+                nn_eff_add += int(round(c_add * ratio))
+                nn_eff_del += int(round(c_del * ratio))
+            nn_files_uniq = list(dict.fromkeys(nn_files_all))
+            nn_eff_files = [f for f in nn_files_uniq if not is_ignored_path(f)]
+            if nn_files_uniq:
+                all_files = nn_files_uniq
+                eff_files = nn_eff_files
+                eff_file_cnt = len(nn_eff_files)
+            else:
+                eff_file_cnt = max(1, sum(int(c.get("changedFilesIfAvailable") or 0) for c, _ in commit_author_candidates))
+            eff_add = nn_eff_add
+            eff_del = nn_eff_del
+
+        # Fallback to PR author if non-umbrella PR had no non-merge human commit (e.g. squash-merged with empty commit list)
         if not distinct_humans:
             pr_actor = resolve_author_login(pr_author_login, None, None, unambiguous_email_map, known_logins_by_low)
             if not pr_actor:
                 # Pure bot PR -> exclude completely
+                if merge_oid:
+                    credited_commit_shas.add(merge_oid)
+                for ref_sha in pr_ref_shas.get(num, []):
+                    credited_commit_shas.add(ref_sha)
+                credited_pr_numbers.add(num)
                 continue
             distinct_humans.add(pr_actor.lower())
             human_case_map[pr_actor.lower()] = pr_actor
 
-        # Compute exact per-contributor weights (fetching REST per-file stats ONLY for multi-author PRs!)
+        # Compute exact per-contributor weights (all commits already hydrated from GraphQL + commit_stats!)
         is_multi_author = len(distinct_humans) > 1
         weights_by_low: dict[str, float] = defaultdict(float)
         commits_cnt_by_low: dict[str, int] = defaultdict(int)
@@ -1343,14 +2081,17 @@ def audit_single_repository(
         if is_multi_author and commit_author_candidates:
             for c, actors in commit_author_candidates:
                 oid = c["oid"]
+                st_c = commit_stats.get(oid) or {}
                 c_files = files_by_sha.get(oid, [])
-                c_add = int(c.get("additions") or 0)
-                c_del = int(c.get("deletions") or 0)
-                c_fc = int(c.get("changedFilesIfAvailable") or len(c_files))
+                c_add = int(c.get("additions") or st_c.get("additions") or 0)
+                c_del = int(c.get("deletions") or st_c.get("deletions") or 0)
+                c_fc = int(c.get("changedFilesIfAvailable") or st_c.get("changed_files") or len(c_files))
 
-                # Use exact per-file REST stats when commit touches ignored paths or lacks GraphQL stats (<= 60 commits)
                 has_ignored = any(is_ignored_path(f) for f in c_files)
-                if (has_ignored or (c_add == 0 and c_del == 0)) and len(commit_author_candidates) <= 60:
+                needs_rest_stats = (c_add == 0 and c_del == 0 and len(commit_author_candidates) <= 120) or (
+                    has_ignored and len(commit_author_candidates) <= 25
+                )
+                if needs_rest_stats:
                     rest_c = fetch_commit_files_rest(repo_slug, oid, rest_commit_cache)
                     if rest_c and isinstance(rest_c.get("files"), list):
                         eff_rest_files = [
@@ -1364,7 +2105,7 @@ def audit_single_repository(
                     else:
                         eff_cf = [f for f in c_files if not is_ignored_path(f)]
                         ratio = (len(eff_cf) / max(len(c_files), 1)) if c_files else 1.0
-                        w = float((c_add + c_del) * ratio + 10 * len(eff_cf))
+                        w = float((c_add + c_del) * ratio + 10 * (len(eff_cf) if c_files else c_fc))
                 else:
                     eff_cf = [f for f in c_files if not is_ignored_path(f)]
                     ratio = (len(eff_cf) / max(len(c_files), 1)) if c_files else 1.0
@@ -1380,7 +2121,6 @@ def audit_single_repository(
             weights_by_low[sole_low] = float(max(1, eff_add + eff_del + 10 * eff_file_cnt))
             commits_cnt_by_low[sole_low] = max(1, len(commit_author_candidates))
 
-        # Prune strictly zero-weight contributors if at least one contributor has positive effective weight
         if any(w > 0.0 for w in weights_by_low.values()):
             weights_by_low = {low: w for low, w in weights_by_low.items() if w > 0.0}
 
@@ -1390,7 +2130,7 @@ def audit_single_repository(
             "SELF_REVERT_PR" if num in revert_pr_numbers
             else reverted_pr_numbers.get(num) or reverted_commit_shas.get(merge_oid[:7])
         )
-        commit_msgs = [str(c.get("messageHeadline") or "") for c in commit_objs]
+        commit_msgs = [str(c.get("messageHeadline") or "") for c in active_commit_objs]
         mass_fmt = False if is_reverted else detect_mass_format_sweep(pr_title, commit_msgs, all_files, eff_add, eff_del)
         tier, base_xp = classify_tier(eff_add + eff_del, eff_file_cnt, mass_format_capped=mass_fmt, reverted_net_zero=is_reverted)
         delivery_type = "REVERTED_NET_ZERO" if is_reverted else "MERGED_PR"
@@ -1413,6 +2153,8 @@ def audit_single_repository(
         ]
 
         # Supervisor / Human Final Code Arbiter Credit (+20%)
+        # For underlying GitFlow `feature -> dev` PRs promoted by a distinct umbrella release merger,
+        # include that umbrella release arbiter as a supervisor candidate (capped strictly at 20% total).
         code_authors_low = {c["github"].lower() for c in contributors_list}
         if pr_author_login and not is_bot_actor(login=pr_author_login):
             code_authors_low.add(pr_author_login.lower())
@@ -1421,6 +2163,9 @@ def audit_single_repository(
             for rv in ((pr.get("reviews") or {}).get("nodes") or [])
             if isinstance(rv, dict) and str(rv.get("state") or "").upper() == "APPROVED"
         ]
+        for umb_m in promoting_umbrella_mergers.get(num, []):
+            if umb_m.lower() not in {r.lower() for r in approved_revs} and umb_m.lower() != merged_by_login.lower():
+                approved_revs.append(umb_m)
         sup_credits = compute_supervisor_credits(
             repo_slug=repo_slug,
             pr_number=num,
@@ -1432,6 +2177,22 @@ def audit_single_repository(
             login_to_cid=login_to_cid,
             reverted_net_zero=is_reverted,
         )
+
+        # Mark all commits of this credited PR so neither umbrella PRs nor Pass 3 double-count them!
+        if merge_oid:
+            credited_commit_shas.add(merge_oid)
+        for ref_sha in pr_ref_shas.get(num, []):
+            credited_commit_shas.add(ref_sha)
+            if l_mode in ("REWRITTEN_SHA_REF", "GITFLOW_REWRITTEN_REF"):
+                ref_meta = local_hist["meta_by_sha"].get(ref_sha) or {}
+                if len(ref_meta.get("parents") or []) >= 2:
+                    credited_commit_shas.update(get_merge_commit_branch_shas(bare_path, ref_sha))
+        for c in active_commit_objs:
+            if c.get("oid"):
+                credited_commit_shas.add(c["oid"])
+        credited_pr_numbers.add(num)
+        if base_ref != default_branch:
+            gitflow_prs_recovered += 1
 
         linked_incs = sorted(set(faulty_prs.get((repo_low, num), [])))
         cap_dom, feat_mod, title_en, title_fa = infer_capability_and_titles(
@@ -1454,9 +2215,12 @@ def audit_single_repository(
             "source_pr_or_commits": {
                 "pr_number": num,
                 "pr_url": pr_url,
+                "base_ref": base_ref,
+                "landing_mode": l_mode,
+                "umbrella_deduplicated": is_umbrella_deduped,
                 "merge_commit_sha": merge_oid,
-                "commit_shas": [c["oid"] for c in commit_objs] or ([merge_oid] if merge_oid else []),
-                "commit_count": max(1, len(commit_objs)),
+                "commit_shas": [c["oid"] for c in active_commit_objs] or ([merge_oid] if merge_oid else []),
+                "commit_count": max(1, len(active_commit_objs)),
             },
             "completed_at_utc": merged_at,
             "key_files_touched": (eff_files or all_files)[:15],
@@ -1475,21 +2239,36 @@ def audit_single_repository(
             "accountability_incidents": linked_incs,
         })
 
-    # Pass 3: Direct-push commits on `origin/main` first-parent history (excluding PR merges & bots)
+    # Pass 3: ALL reachable non-merge direct-push commits on `origin/main` (NOT just `--first-parent`!)
+    # Excludes commits already credited via live or historical PRs, merge commits, bots, and automated commits.
     dp_commits: list[dict[str, Any]] = []
-    for c in first_parent:
+    non_first_parent_direct_commits_recovered = 0
+    for c in all_commits:
         sha = c["sha"]
-        if sha in matched_fp_shas:
+        if sha in credited_commit_shas:
+            continue
+        # Skip merge commits (their authored work lives in their non-merge parent commits, already in all_commits)
+        if len(c["parents"]) >= 2:
             continue
         if is_automated_commit_message(c["subject"]):
             continue
-        # Skip pure merge-back commits on main
-        if len(c["parents"]) >= 2 and MERGE_BACK_RE.search(c["subject"]):
-            continue
         st = commit_stats.get(sha) or {}
-        actor = resolve_author_login(st.get("login"), c["author_name"], c["author_email"], unambiguous_email_map, known_logins_by_low)
-        if not actor:
+        actors = resolve_commit_human_actors(
+            st.get("login"),
+            c["author_name"],
+            c["author_email"],
+            c["body"],
+            unambiguous_email_map,
+            known_logins_by_low,
+            committer_login=st.get("committer_login"),
+            committer_name=c.get("committer_name"),
+            committer_email=c.get("committer_email"),
+        )
+        if not actors:
             continue
+        if not c.get("is_first_parent", True):
+            non_first_parent_direct_commits_recovered += 1
+
         files = c["files"]
         eff_files = [f for f in files if not is_ignored_path(f)]
         raw_add = int(st.get("additions") or 0)
@@ -1500,10 +2279,11 @@ def audit_single_repository(
 
         is_rev = (sha in revert_commit_shas) or (sha[:7] in reverted_commit_shas)
         rev_by = "SELF_REVERT_COMMIT" if sha in revert_commit_shas else reverted_commit_shas.get(sha[:7])
+        actors_key = tuple(sorted(a.lower() for a in actors))
         dp_commits.append({
             "sha": sha,
-            "actor": actor,
-            "actor_low": actor.lower(),
+            "actors": actors,
+            "actors_key": actors_key,
             "committed_at": c["committed_at"] or c["authored_at"],
             "day": (c["committed_at"] or c["authored_at"])[:10],
             "ts": _iso_to_ts(c["committed_at"] or c["authored_at"]),
@@ -1516,14 +2296,14 @@ def audit_single_repository(
             "reverted_by": rev_by,
         })
 
-    # Group consecutive direct pushes by same author on same UTC calendar day (reverts isolated)
+    # Group consecutive direct pushes by same actor(s) on same UTC calendar day (within 6h, reverts isolated)
     dp_groups: list[list[dict[str, Any]]] = []
     for item in dp_commits:
         if (
             dp_groups
             and not item["is_reverted"]
             and not dp_groups[-1][0]["is_reverted"]
-            and dp_groups[-1][0]["actor_low"] == item["actor_low"]
+            and dp_groups[-1][0]["actors_key"] == item["actors_key"]
             and dp_groups[-1][0]["day"] == item["day"]
             and abs(item["ts"] - dp_groups[-1][-1]["ts"]) <= 6 * 3600
         ):
@@ -1532,8 +2312,7 @@ def audit_single_repository(
             dp_groups.append([item])
 
     for grp in dp_groups:
-        actor = grp[0]["actor"]
-        actor_low = grp[0]["actor_low"]
+        actors_canonical = grp[0]["actors"]
         is_reverted = grp[0]["is_reverted"]
         reverted_by = grp[0]["reverted_by"]
         all_files = list(dict.fromkeys(f for x in grp for f in x["files"]))
@@ -1553,6 +2332,21 @@ def audit_single_repository(
         delivery_type = "REVERTED_NET_ZERO" if is_reverted else "DIRECT_PUSH_MAIN"
         mult = 0.0 if is_reverted else 0.5
         pool_xp = round(base_xp * mult, 1)
+
+        total_w = float(max(1, eff_add + eff_del + 10 * eff_file_cnt))
+        dp_weights = {a: total_w / len(actors_canonical) for a in actors_canonical}
+        dp_allocs = allocate_proportional_shares(dp_weights, pool_xp)
+        dp_contribs = [
+            {
+                "github": al["login"],
+                "citizen_id": login_to_cid.get(al["login"].lower(), "PENDING_CITIZEN_ID"),
+                "share_pct": al["share_pct"],
+                "awarded_xp": al["awarded_xp"],
+                "commits_count": len(shas),
+                "effective_weight": al["effective_weight"],
+            }
+            for al in dp_allocs
+        ]
 
         linked_incs: list[str] = []
         for s in shas:
@@ -1593,17 +2387,8 @@ def audit_single_repository(
             "mass_format_capped": mass_fmt,
             "reverted_net_zero": is_reverted,
             "reverted_by": reverted_by,
-            "is_multi_author": False,
-            "contributors": [
-                {
-                    "github": actor,
-                    "citizen_id": login_to_cid.get(actor_low, "PENDING_CITIZEN_ID"),
-                    "share_pct": 100.0,
-                    "awarded_xp": pool_xp,
-                    "commits_count": len(shas),
-                    "effective_weight": float(max(1, eff_add + eff_del + 10 * eff_file_cnt)),
-                }
-            ],
+            "is_multi_author": len(dp_contribs) > 1,
+            "contributors": dp_contribs,
             "supervisor_reviews": [],
             "accountability_incidents": linked_incs,
         })
@@ -1703,42 +2488,50 @@ def audit_single_repository(
                     })
             else:
                 dp_seq += 1
-                c_entry = u["contributors"][0]
                 pool_b = u["raw_base_xp"]
-                awd = c_entry["awarded_xp"]
                 cap_tag_en = " [Mass-Format L1 Cap]" if u["mass_format_capped"] else ""
                 cap_tag_fa = " [سقف L1 فرمت انبوه]" if u["mass_format_capped"] else ""
-                deliveries.append({
-                    "delivery_uid": f"HIST-{repo_code}-DP-{dp_seq:04d}",
-                    "historical_task_uid": ht_uid,
-                    "evolution_ready_anchor": evolution_anchor,
-                    "source_status": "Historical-Verified",
-                    "target_repo": repo_slug,
-                    "science_branch": science_branch,
-                    "capability_domain": u["capability_domain"],
-                    "feature_module": u["feature_module"],
-                    "github": c_entry["github"],
-                    "citizen_id": c_entry["citizen_id"],
-                    "delivery_mode": "direct_push",
-                    "pr_number": None,
-                    "pr_url": src["pr_url"],
-                    "commit_shas": src["commit_shas"],
-                    "commit_count": src["commit_count"],
-                    "merged_at": u["completed_at_utc"],
-                    "title": u["raw_title"],
-                    "tier": u["tier"],
-                    "loc_changed": u["loc_changed"],
-                    "files_changed": u["files_changed"],
-                    "pool_base_xp": pool_b,
-                    "share_pct": 100.0,
-                    "is_multi_author": False,
-                    "mass_format_capped": u["mass_format_capped"],
-                    "base_xp": pool_b,
-                    "delivery_multiplier": 0.5,
-                    "awarded_xp": awd,
-                    "xp_formula_en": f"50% of {pool_b:,.0f} XP → +{awd:,.1f} XP (Direct Push){cap_tag_en}",
-                    "xp_formula_fa": f"۵۰٪ از {to_persian_digits(f'{pool_b:,.0f}')} امتیاز پایه ← +{to_persian_digits(f'{awd:,.1f}')} XP (پوش مستقیم){cap_tag_fa}",
-                })
+                for c_idx, c_entry in enumerate(u["contributors"], start=1):
+                    suffix = f"-C{c_idx}" if len(u["contributors"]) > 1 else ""
+                    share = c_entry["share_pct"]
+                    awd = c_entry["awarded_xp"]
+                    if len(u["contributors"]) > 1:
+                        en_f = f"50% x {share:.2f}% of {pool_b:,.0f} XP → +{awd:,.1f} XP (Co-Authored Direct Push){cap_tag_en}"
+                        fa_f = f"۵۰٪ × {to_persian_digits(f'{share:.2f}')}٪ از {to_persian_digits(f'{pool_b:,.0f}')} امتیاز پایه ← +{to_persian_digits(f'{awd:,.1f}')} XP (پوش مستقیم مشترک){cap_tag_fa}"
+                    else:
+                        en_f = f"50% of {pool_b:,.0f} XP → +{awd:,.1f} XP (Direct Push){cap_tag_en}"
+                        fa_f = f"۵۰٪ از {to_persian_digits(f'{pool_b:,.0f}')} امتیاز پایه ← +{to_persian_digits(f'{awd:,.1f}')} XP (پوش مستقیم){cap_tag_fa}"
+                    deliveries.append({
+                        "delivery_uid": f"HIST-{repo_code}-DP-{dp_seq:04d}{suffix}",
+                        "historical_task_uid": ht_uid,
+                        "evolution_ready_anchor": evolution_anchor,
+                        "source_status": "Historical-Verified",
+                        "target_repo": repo_slug,
+                        "science_branch": science_branch,
+                        "capability_domain": u["capability_domain"],
+                        "feature_module": u["feature_module"],
+                        "github": c_entry["github"],
+                        "citizen_id": c_entry["citizen_id"],
+                        "delivery_mode": "direct_push",
+                        "pr_number": None,
+                        "pr_url": src["pr_url"],
+                        "commit_shas": src["commit_shas"],
+                        "commit_count": src["commit_count"],
+                        "merged_at": u["completed_at_utc"],
+                        "title": u["raw_title"],
+                        "tier": u["tier"],
+                        "loc_changed": u["loc_changed"],
+                        "files_changed": u["files_changed"],
+                        "pool_base_xp": pool_b,
+                        "share_pct": share,
+                        "is_multi_author": len(u["contributors"]) > 1,
+                        "mass_format_capped": u["mass_format_capped"],
+                        "base_xp": pool_b,
+                        "delivery_multiplier": 0.5,
+                        "awarded_xp": awd,
+                        "xp_formula_en": en_f,
+                        "xp_formula_fa": fa_f,
+                    })
 
             # Emit supervisor review records
             for s_idx, sr in enumerate(u["supervisor_reviews"], start=1):
@@ -1767,6 +2560,19 @@ def audit_single_repository(
     supervisor_reviews.extend(live_pr_supervisor_reviews)
     supervisor_reviews.sort(key=lambda r: (str(r.get("merged_at") or ""), int(r.get("pr_number") or 0), str(r.get("review_uid") or "")))
 
+    reconciliation = reconcile_repo_contributors(
+        repo_slug=repo_slug,
+        contributors_rest=contributors_rest,
+        all_commits=all_commits,
+        commit_stats=commit_stats,
+        unambiguous_email_map=unambiguous_email_map,
+        known_logins_by_low=known_logins_by_low,
+        tasks=tasks,
+        supervisor_reviews=supervisor_reviews,
+        live_repo_authors=live_repo_authors,
+        placeholder_bot_verifier=lambda r, l: verify_rest_author_is_placeholder_bot(r, l, cache_dir=cache_dir),
+    )
+
     summary = {
         "repo_slug": repo_slug,
         "repo_code": repo_code,
@@ -1774,7 +2580,15 @@ def audit_single_repository(
         "science_branch": science_branch,
         "main_commits_total": len(reachable_shas),
         "main_first_parent_commits": len(first_parent),
+        "main_non_first_parent_commits": len(reachable_shas) - len(first_parent),
         "main_merged_prs_total": len(main_prs),
+        "gitflow_prs_recovered": gitflow_prs_recovered,
+        "pure_umbrella_prs_deduplicated": pure_umbrella_prs_deduplicated,
+        "partial_umbrella_prs_deduplicated": partial_umbrella_prs_deduplicated,
+        "non_first_parent_direct_commits_recovered": non_first_parent_direct_commits_recovered,
+        "unmerged_non_main_prs_excluded": cls["unmerged_non_main_excluded"],
+        "reverse_sync_prs_excluded": cls["reverse_sync_excluded"],
+        "live_umbrella_covered_prs_excluded": cls["live_umbrella_covered"],
         "live_credited_prs_excluded": sorted(live_pr_set),
         "historical_tasks_count": len(tasks),
         "merged_pr_tasks": sum(1 for t in tasks if t["delivery_type"] == "MERGED_PR"),
@@ -1786,6 +2600,7 @@ def audit_single_repository(
         "supervisor_reviews_denied_faulty": sum(1 for r in supervisor_reviews if r["status"] == "DENIED_FAULTY_PR"),
         "total_historical_xp": round(sum(d["awarded_xp"] for d in deliveries), 1),
         "total_supervisor_xp": round(sum(r["awarded_xp"] for r in supervisor_reviews), 1),
+        "contributor_reconciliation": reconciliation,
     }
 
     return {
@@ -1832,6 +2647,11 @@ def validate_catalog_invariants(catalog_doc: dict[str, Any]) -> list[str]:
                 for s in sups:
                     if float(s.get("awarded_xp", 0)) != 0.0:
                         errors.append(f"Faulty PR {uid} granted non-zero supervisor bonus")
+    for slug, rs in (catalog_doc.get("repositories_summary") or {}).items():
+        rec = rs.get("contributor_reconciliation") or {}
+        missing = rec.get("missing_human_contributors") or []
+        if missing:
+            errors.append(f"Repo {slug} has missing origin/main human contributors: {missing}")
     return errors
 
 
@@ -1854,6 +2674,12 @@ def run_audit(
     accountability = json.loads(accountability_path.read_text(encoding="utf-8")) if accountability_path.exists() else {"records": []}
 
     credited_prs, login_to_cid = extract_live_credited_prs(completions)
+    live_authors_by_repo: dict[str, set[str]] = defaultdict(set)
+    for c in (completions or {}).get("completions", []):
+        r = re.sub(r"^WORLD-OF-METARANG/", "", str(c.get("target_repo") or ""), flags=re.I).strip().lower()
+        gh = str(c.get("github") or "").strip().lstrip("@")
+        if r and gh:
+            live_authors_by_repo[r].add(gh)
     faulty_prs, faulty_shas = extract_faulty_prs_from_accountability(accountability)
 
     all_repos = registry.get("repositories", [])
@@ -1880,12 +2706,23 @@ def run_audit(
     if len(target_repos) == 1 or max_workers <= 1:
         for r in target_repos:
             slug = r["name"]
-            print(f"[AUDIT] Auditing {ORG}/{slug} (main-only)...", flush=True)
-            results_by_repo[slug] = audit_single_repository(r, credited_prs, login_to_cid, faulty_prs, faulty_shas, cache_dir)
+            print(f"[AUDIT] Auditing {ORG}/{slug} (full origin/main ancestry)...", flush=True)
+            results_by_repo[slug] = audit_single_repository(
+                r, credited_prs, login_to_cid, faulty_prs, faulty_shas, cache_dir, live_authors_by_repo=live_authors_by_repo
+            )
     else:
         with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
             futs = {
-                pool.submit(audit_single_repository, r, credited_prs, login_to_cid, faulty_prs, faulty_shas, cache_dir): r["name"]
+                pool.submit(
+                    audit_single_repository,
+                    r,
+                    credited_prs,
+                    login_to_cid,
+                    faulty_prs,
+                    faulty_shas,
+                    cache_dir,
+                    live_authors_by_repo,
+                ): r["name"]
                 for r in target_repos
             }
             for fut in concurrent.futures.as_completed(futs):
@@ -1893,11 +2730,12 @@ def run_audit(
                 res = fut.result()
                 results_by_repo[slug] = res
                 s = res["summary"]
+                rec = s["contributor_reconciliation"]
                 print(
                     f"[AUDIT] {slug}: {s['historical_tasks_count']} HT-* "
-                    f"(PR={s['merged_pr_tasks']}, DP={s['direct_push_tasks']}, Multi={s['multi_author_pr_tasks']}, "
-                    f"Rev0={s['reverted_net_zero_tasks']}, L1Cap={s['mass_format_capped_tasks']}, "
-                    f"Sup+20%={s['supervisor_reviews_awarded']}/{s['supervisor_reviews_denied_faulty']}denied)",
+                    f"(PR={s['merged_pr_tasks']}, GF={s['gitflow_prs_recovered']}, UmbDedup={s['pure_umbrella_prs_deduplicated']}/{s['partial_umbrella_prs_deduplicated']}, "
+                    f"DP={s['direct_push_tasks']}, NFP_DP={s['non_first_parent_direct_commits_recovered']}, "
+                    f"Sup+20%={s['supervisor_reviews_awarded']}, Reconcile={rec['status']} {rec['credited_human_count']}h/{len(rec['missing_human_contributors'])}miss)",
                     flush=True,
                 )
 
@@ -1916,13 +2754,14 @@ def run_audit(
         all_sup_reviews.extend(res["supervisor_reviews"])
 
     catalog_doc = {
-        "schema_version": "1.0.0",
-        "task_uid": "MR-DEEP-HISTORICAL-TASKS-AND-PROFILES-41REPOS",
+        "schema_version": "1.1.0",
+        "task_uid": "MR-STAGE3-FULL-MAIN-ANCESTRY-CONTRIBUTORS",
         "generated_at": now_iso,
         "total_repositories_audited": len(target_repos),
         "total_historical_tasks": len(all_tasks),
         "policy": {
-            "scope": "origin/main strictly (unmerged staging/dev/feature branches excluded)",
+            "scope": "full origin/main commit ancestry (`git rev-list origin/main`, including GitFlow feature->dev->main PRs landed via ancestry/squash-promotion/rewritten-SHA; unmerged staging/dev and reverse main->dev sync PRs excluded)",
+            "umbrella_deduplication": "underlying feature->dev PRs credited 100% to specialist authors; already-credited commit SHAs excluded from umbrella PR authoring LOC; distinct release merger receives +20% supervisor integration credit + net-new direct commits",
             "tiers_base_xp": {k: int(v) for k, v in TIERS_BASE_XP.items()},
             "merged_pr_multiplier": 1.0,
             "direct_push_multiplier": 0.5,
@@ -1942,8 +2781,8 @@ def run_audit(
 
     excluded_prs_map = {k: sorted(v) for k, v in sorted(credited_prs.items()) if v}
     deliveries_doc = {
-        "schema_version": "3.0.0",
-        "task_uid": "MR-DEEP-HISTORICAL-TASKS-AND-PROFILES-41REPOS",
+        "schema_version": "3.1.0",
+        "task_uid": "MR-STAGE3-FULL-MAIN-ANCESTRY-CONTRIBUTORS",
         "pilot_task_uid": "MR-RESUME-PILOT-01",
         "updated_at": now_iso,
         "total_repositories_indexed": len(target_repos),
@@ -1955,6 +2794,8 @@ def run_audit(
             "supervisor_arbiter_bonus_pct": 20.0,
             "mass_format_tier_cap": "L1",
             "revert_policy": "REVERTED_NET_ZERO",
+            "umbrella_pr_deduplication": True,
+            "full_main_ancestry_recovery": True,
             "deduplication_source": "ledger/verified-completions.json",
             "excluded_bot_logins": sorted(BOT_LOGINS_EXACT),
             "excluded_already_credited_prs": excluded_prs_map,
@@ -1963,8 +2804,8 @@ def run_audit(
     }
 
     supervisor_doc = {
-        "schema_version": "1.0.0",
-        "task_uid": "MR-DEEP-HISTORICAL-TASKS-AND-PROFILES-41REPOS",
+        "schema_version": "1.1.0",
+        "task_uid": "MR-STAGE3-FULL-MAIN-ANCESTRY-CONTRIBUTORS",
         "updated_at": now_iso,
         "bonus_rate_pct": 20.0,
         "faulty_pr_policy": "0 XP positive bonus when PR introduced attributed fault in ledger/accountability-log.json (-33% Preview Miss applies)",
