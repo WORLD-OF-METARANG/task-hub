@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "task_uid": "MR-DEEP-HISTORICAL-TASKS-AND-PROFILES-41REPOS",
-  "updated_at": "2026-12-21T12:30:51Z",
+  "updated_at": "2026-12-21T12:41:07Z",
   "formula": "Net XP = Live Task-Hub XP + Historical-Verified Task XP + Supervisor/Arbiter Review XP (20%) - Active Accountability Penalties",
   "total_contributors": 26,
   "claimed_count": 2,
