@@ -9,6 +9,7 @@
 | :--- | :--- | :--- | :---: | :---: | :--- |
 | [ai-mcp-server](https://github.com/WORLD-OF-METARANG/ai-mcp-server) | `Metaverse-Rang-MCP` | Docker, TypeScript (^5.8.2), MCP SDK (^1.12.0), Vitest (^3.1.1), Express (^5.1.0) | 3 | `MIT` | `ai-agent-developers`, `ai-developers` |
 | [ai-npc-engine](https://github.com/WORLD-OF-METARANG/ai-npc-engine) | `Metaverse-Rang-Semi-intelligent-NPC` | Docker, FastAPI, Django, LangChain, LiveKit | 3 | `AGPL-3.0` | `ai-developers`, `ai-agent-developers`, `game-development` |
+| [multiverse-foundation](https://github.com/WORLD-OF-METARANG/multiverse-foundation) | `-` | - | 1 | `AGPL-3.0` | `ai-agents-mcp`, `architecture-topology` |
 
 ## تسک‌های ثبت‌شده در صف این شاخه
 
@@ -21,7 +22,7 @@
 
 | رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+15,391.8\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+15,704.3\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
 | 2 | `Unclaimed (@HoseinNasiriShahraki)` | @HoseinNasiriShahraki | $\color{#16a34a}{\textbf{+1,725.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/HoseinNasiriShahraki.md) |
 | 3 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+1,050.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
 | 4 | `Unclaimed (@abbasajorlou1371)` | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+175.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/unclaimed/abbasajorlou1371.md) |
