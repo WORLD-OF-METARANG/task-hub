@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-21T15:40:53Z",
+  "updated_at": "2026-12-21T15:50:36.847Z",
   "total_events": 175,
   "items": [
     {
@@ -5046,10 +5046,10 @@
     },
     {
       "canonicalId": "TASK:MR-STAGE2-LIVING-CONSTITUTION-AND-CORE-ALGORITHMS",
-      "discussionNumber": null,
+      "discussionNumber": 198,
       "sheetRow": 171,
-      "status": "QUEUED",
-      "bale_notified": false,
+      "status": "PUBLISHED",
+      "bale_notified": true,
       "titleEn": "[COMPLETED] MR-STAGE2-LIVING-CONSTITUTION-AND-CORE-ALGORITHMS: feat(governance): add metarang_preflight.py, CG-ALGO-01 drift monitor, post-merge algorithm sync & constitution parity (MR-STAGE2-LIVING-CONSTITUTION-AND-COR",
       "titleFa": "[تکمیل‌شده] [MR-STAGE2-LIVING-CONSTITUTION-AND-CORE-ALGORITHMS] استقرار قانون اساسی زنده خودکاشف (Preflight & MCP Context) و استخراج، طبقه‌بندی و پایش خودکار الگوریتم‌های ۴۱ مخزن در core-algorithms (+1860 XP در executive",
       "categorySlug": "tasks",
@@ -5085,7 +5085,10 @@
         "https://github.com/WORLD-OF-METARANG/ai-mcp-server/pull/29",
         "https://github.com/WORLD-OF-METARANG/task-hub/pull/142"
       ],
-      "totalProseWords": 954
+      "totalProseWords": 954,
+      "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/198",
+      "publishedAt": "2026-12-21T15:50:36.847Z",
+      "bale_notified_at": "2026-12-21T15:50:36.847Z"
     },
     {
       "canonicalId": "DELIVERY:core-algorithms:MR-STAGE2-LIVING-CONSTITUTION-AND-CORE-ALGORITHMS:PR-15",
