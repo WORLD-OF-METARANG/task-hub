@@ -33,6 +33,38 @@
 | `MR-AUDIT-REM-04` | `EP-ORG-AUDIT-00` | `faqhub-web` | `L3-advanced` | **700** | `v2.3.0` | `in-progress` |
 | `MR-AUDIT-REM-06` | `EP-ORG-AUDIT-00` | `web-nextjs` | `L3-advanced` | **700** | `v2.3.0` | `in-progress` |
 | `MR-AUDIT-REM-07` | `EP-ORG-AUDIT-00` | `map-web` | `L3-advanced` | **700** | `v2.3.0` | `in-progress` |
+| `MR-WN-01-LOCK-INSPECTOR` | `MR-NEXT-QA-05-SEC` | `web-nextjs` | `L4-architect` | **1000** | `v2.3.0` | `dispatched` |
+| `MR-WN-02-SECURITY-HEADERS-CORS` | `MR-NEXT-QA-05-SEC` | `web-nextjs` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-WN-03-WEBHOOK-HMAC-SHA256` | `MR-NEXT-QA-05-SEC` | `web-nextjs` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-WN-04-XSS-SANITIZE-SINKS` | `MR-NEXT-QA-05-SEC` | `web-nextjs` | `L4-architect` | **1000** | `v2.3.0` | `dispatched` |
+| `MR-WN-05-CI-QUEUE-HTML-DIR-7LANG` | `MR-ALN-10-NEXT` | `web-nextjs` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-WN-06-CAROUSEL-UI-CONSOLIDATION` | `MR-NEXT-QA-03-PPR` | `web-nextjs` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-WN-07-DEDUP-WEBHOOK-AND-ENV` | `MR-NEXT-QA-03-PPR` | `web-nextjs` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-WN-08-SHARED-SDK-SSO-INTEGRATION` | `MR-ALN-10-NEXT` | `web-nextjs` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-FAQHUB-SEC-FHW-03` | `EP-ORG-AUDIT-00` | `faqhub-web` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-FIX-SHOP3D-SEC-S3W-01` | `EP-ORG-AUDIT-00` | `shop-3d-web` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-SHOP3D-SEC-S3W-04` | `EP-ORG-AUDIT-00` | `shop-3d-web` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-FIX-SSOWEB-SEC-SW-01` | `EP-ORG-AUDIT-00` | `sso-web` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-SSOWEB-SEC-SW-02` | `EP-ORG-AUDIT-00` | `sso-web` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-SSOWEB-SEC-SW-03` | `EP-ORG-AUDIT-00` | `sso-web` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-FIX-MAPWEB-SEC-MW-02` | `EP-ORG-AUDIT-00` | `map-web` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-MAPWEB-SEC-MW-03` | `EP-ORG-AUDIT-00` | `map-web` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-APPREA-SEC-AR-01` | `EP-ORG-AUDIT-00` | `app-reactjs` | `L4-architect` | **1000** | `v2.3.0` | `dispatched` |
+| `MR-FIX-APPREA-SEC-AR-02` | `EP-ORG-AUDIT-00` | `app-reactjs` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-APPREA-SEC-AR-03` | `EP-ORG-AUDIT-00` | `app-reactjs` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-APPREA-SEC-AR-04` | `EP-ORG-AUDIT-00` | `app-reactjs` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-APPREA-SEC-AR-05` | `EP-ORG-AUDIT-00` | `app-reactjs` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-FIX-SHOP3D-SEC-S3W-02` | `EP-ORG-AUDIT-00` | `shop-3d-web` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-SHOP3D-SEC-S3W-03` | `EP-ORG-AUDIT-00` | `shop-3d-web` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-SHOP3D-SEC-S3W-05` | `EP-ORG-AUDIT-00` | `shop-3d-web` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-FIX-SSOWEB-SEC-SW-04` | `EP-ORG-AUDIT-00` | `sso-web` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-FIX-SSOWEB-SEC-SW-05` | `EP-ORG-AUDIT-00` | `sso-web` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-FIX-FAQHUB-SEC-FHW-01` | `EP-ORG-AUDIT-00` | `faqhub-web` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-FAQHUB-SEC-FHW-02` | `EP-ORG-AUDIT-00` | `faqhub-web` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-FAQHUB-SEC-FHW-04` | `EP-ORG-AUDIT-00` | `faqhub-web` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-FIX-FAQHUB-SEC-FHW-05` | `EP-ORG-AUDIT-00` | `faqhub-web` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-FIX-MAPWEB-SEC-MW-01` | `EP-ORG-AUDIT-00` | `map-web` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-MAPWEB-SEC-MW-04` | `EP-ORG-AUDIT-00` | `map-web` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
 
 ## برترین مجریان تأییدشده این شاخه
 

@@ -24,6 +24,34 @@
 | `MR-ALN-05-DEFI` | `EP-ALN-00` | `defi-uniswap-liquidity` | `L4-architect` | **2050** | `v2.3.0` | `blocked` |
 | `MR-INFRA-07-CONTRACTS` | `EP-INFRA-00` | `blockchain-abi` | `L4-architect` | **1900** | `v2.3.0` | `completed` |
 | `MR-AUDIT-REM-08` | `EP-ORG-AUDIT-00` | `token-psc` | `L4-architect` | **1700** | `v2.3.0` | `completed` |
+| `MR-FIX-CONTRA-SEC-SOV-04` | `EP-ORG-AUDIT-00` | `contracts-sovereign-assets` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-FIX-TOKENP-SEC-PSD-01` | `EP-ORG-AUDIT-00` | `token-psd` | `L4-architect` | **1000** | `v2.3.0` | `dispatched` |
+| `MR-FIX-TOKENP-SEC-PSD-02` | `EP-ORG-AUDIT-00` | `token-psd` | `L4-architect` | **1000** | `v2.3.0` | `dispatched` |
+| `MR-FIX-TOKENP-SEC-PSD-03` | `EP-ORG-AUDIT-00` | `token-psd` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-TOKENP-SEC-PSD-04` | `EP-ORG-AUDIT-00` | `token-psd` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-DAOGOV-SEC-DAO-04` | `EP-ORG-AUDIT-00` | `dao-governance` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-FIX-DAOGOV-SEC-DAO-01` | `EP-ORG-AUDIT-00` | `dao-governance` | `L4-architect` | **1000** | `v2.3.0` | `dispatched` |
+| `MR-FIX-DAOGOV-SEC-DAO-02` | `EP-ORG-AUDIT-00` | `dao-governance` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-DAOGOV-SEC-DAO-03` | `EP-ORG-AUDIT-00` | `dao-governance` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-TOKENP-SEC-PSC-01` | `EP-ORG-AUDIT-00` | `token-psc` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-TOKENP-SEC-PSC-02` | `EP-ORG-AUDIT-00` | `token-psc` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-TOKENP-SEC-PSC-03` | `EP-ORG-AUDIT-00` | `token-psc` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-DEFIUN-SEC-DEFI-01` | `EP-ORG-AUDIT-00` | `defi-uniswap-liquidity` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-TOKENP-SEC-PSC-04` | `EP-ORG-AUDIT-00` | `token-psc` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-FIX-CONTRA-SEC-CLV-02` | `EP-ORG-AUDIT-00` | `contracts-citizen-levels` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-CONTRA-SEC-CLV-01` | `EP-ORG-AUDIT-00` | `contracts-citizen-levels` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-CONTRA-SEC-CLV-03` | `EP-ORG-AUDIT-00` | `contracts-citizen-levels` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-DEFIUN-SEC-DEFI-02` | `EP-ORG-AUDIT-00` | `defi-uniswap-liquidity` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-DEFIUN-SEC-DEFI-04` | `EP-ORG-AUDIT-00` | `defi-uniswap-liquidity` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-FIX-BLOCKC-SEC-ABI-02` | `EP-ORG-AUDIT-00` | `blockchain-abi` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-BLOCKC-SEC-ABI-04` | `EP-ORG-AUDIT-00` | `blockchain-abi` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-FIX-CONTRA-SEC-SOV-01` | `EP-ORG-AUDIT-00` | `contracts-sovereign-assets` | `L4-architect` | **1000** | `v2.3.0` | `dispatched` |
+| `MR-FIX-CONTRA-SEC-SOV-02` | `EP-ORG-AUDIT-00` | `contracts-sovereign-assets` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-CONTRA-SEC-SOV-03` | `EP-ORG-AUDIT-00` | `contracts-sovereign-assets` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-CONTRA-SEC-CLV-04` | `EP-ORG-AUDIT-00` | `contracts-citizen-levels` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-FIX-BLOCKC-SEC-ABI-01` | `EP-ORG-AUDIT-00` | `blockchain-abi` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-BLOCKC-SEC-ABI-03` | `EP-ORG-AUDIT-00` | `blockchain-abi` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-FIX-DEFIUN-SEC-DEFI-03` | `EP-ORG-AUDIT-00` | `defi-uniswap-liquidity` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
 
 ## برترین مجریان تأییدشده این شاخه
 

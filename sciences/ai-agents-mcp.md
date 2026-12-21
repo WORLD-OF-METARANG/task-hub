@@ -17,6 +17,18 @@
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
 | `MR-ALN-16-AI-MCP` | `EP-ALN-00` | `ai-mcp-server` | `L4-architect` | **2000** | `v2.3.0` | `blocked` |
 | `MR-INFRA-05-MCP` | `EP-INFRA-00` | `ai-mcp-server` | `L4-architect` | **1250** | `v2.3.0` | `completed` |
+| `MR-FIX-AINPCE-SEC-NPC-03` | `EP-ORG-AUDIT-00` | `ai-npc-engine` | `L4-architect` | **1000** | `v2.3.0` | `dispatched` |
+| `MR-FIX-AINPCE-SEC-NPC-01` | `EP-ORG-AUDIT-00` | `ai-npc-engine` | `L4-architect` | **1000** | `v2.3.0` | `dispatched` |
+| `MR-FIX-AINPCE-SEC-NPC-02` | `EP-ORG-AUDIT-00` | `ai-npc-engine` | `L4-architect` | **1000** | `v2.3.0` | `dispatched` |
+| `MR-FIX-AINPCE-SEC-NPC-04` | `EP-ORG-AUDIT-00` | `ai-npc-engine` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-AINPCE-SEC-NPC-05` | `EP-ORG-AUDIT-00` | `ai-npc-engine` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-AIMCPS-SEC-MCP-01` | `EP-ORG-AUDIT-00` | `ai-mcp-server` | `L4-architect` | **1000** | `v2.3.0` | `dispatched` |
+| `MR-FIX-AIMCPS-SEC-MCP-02` | `EP-ORG-AUDIT-00` | `ai-mcp-server` | `L4-architect` | **1000** | `v2.3.0` | `dispatched` |
+| `MR-FIX-AIMCPS-SEC-MCP-04` | `EP-ORG-AUDIT-00` | `ai-mcp-server` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-AIMCPS-SEC-MCP-05` | `EP-ORG-AUDIT-00` | `ai-mcp-server` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-AIMCPS-SEC-MCP-03` | `EP-ORG-AUDIT-00` | `ai-mcp-server` | `L4-architect` | **1000** | `v2.3.0` | `dispatched` |
+| `MR-FIX-AINPCE-SEC-NPC-06` | `EP-ORG-AUDIT-00` | `ai-npc-engine` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-AIMCPS-SEC-MCP-06` | `EP-ORG-AUDIT-00` | `ai-mcp-server` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
 
 ## برترین مجریان تأییدشده این شاخه
 

@@ -318,8 +318,8 @@ Cross-repository contract alignment verified during `stage2-arch` (`AUDIT-v2026.
       <strong>🥇 #1 — @hosseinqadiri</strong><br/>
       <code>HM-2000001</code><br/>
       <img src="https://img.shields.io/badge/Tier-L7_Sovereign_Multiverse_Architect-B91C1C?style=flat-square" alt="🔱 Sovereign Multiverse Architect / معمار حاکم متاورس" /><br/>
-      <sub><strong>304,043.0 Net XP</strong> · اعتبار: <strong>98.4/100</strong></sub><br/>
-      <sub>✅ 147 زنده · 📜 284 تاریخی (41 مخزن)</sub><br/>
+      <sub><strong>305,965.0 Net XP</strong> · اعتبار: <strong>98.4/100</strong></sub><br/>
+      <sub>✅ 148 زنده · 📜 284 تاریخی (41 مخزن)</sub><br/>
       <sub>🔬 Task Governance, XP Ledger & International Resumes</sub><br/>
       <a href="./contributors/profiles/HM-2000001.md">📄 رزومه بین‌الملل | Portfolio</a> · <a href="./contributors/evaluations/HM-2000001/">🤖 کارنامه‌های AI</a>
     </td>
@@ -390,7 +390,7 @@ Cross-repository contract alignment verified during `stage2-arch` (`AUDIT-v2026.
 
 | رتبه / Rank | توسعه‌دهنده / Developer | وضعیت شناسه / Claim Status | سطح تخصصی / Tier Badge | تراز خالص / Net XP | زنده / Live | تاریخی / Historical | پاسخگویی / Penalties | رزومه بین‌الملل / Verified Portfolio |
 | :---: | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :--- |
-| **🥇 #1** | <img src="https://github.com/hosseinqadiri.png?size=40" width="24" height="24" align="absmiddle" /> [**@hosseinqadiri**](https://github.com/hosseinqadiri) | `Claimed HM-2000001` | 🔱 Sovereign Multiverse Architect / معمار حاکم متاورس | $\color{#16a34a}{\textbf{+304,043.0\ XP}}$ | $\color{#16a34a}{\textbf{+239,632.0\ XP}}$ | $\color{#16a34a}{\textbf{+75,575.0\ XP}}$ | $\color{#dc2626}{\textbf{-11,164.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/HM-2000001.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000001/) |
+| **🥇 #1** | <img src="https://github.com/hosseinqadiri.png?size=40" width="24" height="24" align="absmiddle" /> [**@hosseinqadiri**](https://github.com/hosseinqadiri) | `Claimed HM-2000001` | 🔱 Sovereign Multiverse Architect / معمار حاکم متاورس | $\color{#16a34a}{\textbf{+305,965.0\ XP}}$ | $\color{#16a34a}{\textbf{+241,554.0\ XP}}$ | $\color{#16a34a}{\textbf{+75,575.0\ XP}}$ | $\color{#dc2626}{\textbf{-11,164.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/HM-2000001.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000001/) |
 | **🥈 #2** | <img src="https://github.com/abbasajorlou1371.png?size=40" width="24" height="24" align="absmiddle" /> [**@abbasajorlou1371**](https://github.com/abbasajorlou1371) | `Unclaimed (@abbasajorlou1371)` | 👑 Principal Ecosystem Fellow / هموند ارشد اکوسیستم | $\color{#16a34a}{\textbf{+105,200.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+113,800.0\ XP}}$ | $\color{#dc2626}{\textbf{-8,600.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/abbasajorlou1371.md) |
 | **🥉 #3** | <img src="https://github.com/theAwmin.png?size=40" width="24" height="24" align="absmiddle" /> [**@theAwmin**](https://github.com/theAwmin) | `Claimed HM-2000007` | 👑 Principal Ecosystem Fellow / هموند ارشد اکوسیستم | $\color{#16a34a}{\textbf{+103,173.5\ XP}}$ | $\color{#16a34a}{\textbf{+7,030.0\ XP}}$ | $\color{#16a34a}{\textbf{+98,775.0\ XP}}$ | $\color{#dc2626}{\textbf{-2,631.5\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/HM-2000007.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000007/) |
 | **🎖️ #4** | <img src="https://github.com/parsabr80.png?size=40" width="24" height="24" align="absmiddle" /> [**@parsabr80**](https://github.com/parsabr80) | `Unclaimed (@parsabr80)` | 🌌 Distinguished Systems Architect / معمار ممتاز سیستم‌ها | $\color{#16a34a}{\textbf{+43,075.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+46,875.0\ XP}}$ | $\color{#dc2626}{\textbf{-3,800.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/parsabr80.md) |
@@ -439,8 +439,8 @@ Cross-repository contract alignment verified during `stage2-arch` (`AUDIT-v2026.
       <strong>🥇 #1 — @hosseinqadiri</strong><br/>
       <code>HM-2000001</code><br/>
       <img src="https://img.shields.io/badge/Tier-L7_Sovereign_Multiverse_Architect-B91C1C?style=flat-square" alt="🔱 Sovereign Multiverse Architect / معمار حاکم متاورس" /><br/>
-      <sub><strong>304,043.0 Net XP</strong> · اعتبار: <strong>98.4/100</strong></sub><br/>
-      <sub>✅ 147 زنده · 📜 284 تاریخی (41 مخزن)</sub><br/>
+      <sub><strong>305,965.0 Net XP</strong> · اعتبار: <strong>98.4/100</strong></sub><br/>
+      <sub>✅ 148 زنده · 📜 284 تاریخی (41 مخزن)</sub><br/>
       <sub>🔬 Task Governance, XP Ledger & International Resumes</sub><br/>
       <a href="./contributors/profiles/HM-2000001.md">📄 رزومه بین‌الملل | Portfolio</a> · <a href="./contributors/evaluations/HM-2000001/">🤖 کارنامه‌های AI</a>
     </td>
@@ -511,7 +511,7 @@ Cross-repository contract alignment verified during `stage2-arch` (`AUDIT-v2026.
 
 | رتبه / Rank | توسعه‌دهنده / Developer | وضعیت شناسه / Claim Status | سطح تخصصی / Tier Badge | تراز خالص / Net XP | زنده / Live | تاریخی / Historical | پاسخگویی / Penalties | رزومه بین‌الملل / Verified Portfolio |
 | :---: | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :--- |
-| **🥇 #1** | <img src="https://github.com/hosseinqadiri.png?size=40" width="24" height="24" align="absmiddle" /> [**@hosseinqadiri**](https://github.com/hosseinqadiri) | `Claimed HM-2000001` | 🔱 Sovereign Multiverse Architect / معمار حاکم متاورس | $\color{#16a34a}{\textbf{+304,043.0\ XP}}$ | $\color{#16a34a}{\textbf{+239,632.0\ XP}}$ | $\color{#16a34a}{\textbf{+75,575.0\ XP}}$ | $\color{#dc2626}{\textbf{-11,164.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/HM-2000001.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000001/) |
+| **🥇 #1** | <img src="https://github.com/hosseinqadiri.png?size=40" width="24" height="24" align="absmiddle" /> [**@hosseinqadiri**](https://github.com/hosseinqadiri) | `Claimed HM-2000001` | 🔱 Sovereign Multiverse Architect / معمار حاکم متاورس | $\color{#16a34a}{\textbf{+305,965.0\ XP}}$ | $\color{#16a34a}{\textbf{+241,554.0\ XP}}$ | $\color{#16a34a}{\textbf{+75,575.0\ XP}}$ | $\color{#dc2626}{\textbf{-11,164.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/HM-2000001.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000001/) |
 | **🥈 #2** | <img src="https://github.com/abbasajorlou1371.png?size=40" width="24" height="24" align="absmiddle" /> [**@abbasajorlou1371**](https://github.com/abbasajorlou1371) | `Unclaimed (@abbasajorlou1371)` | 👑 Principal Ecosystem Fellow / هموند ارشد اکوسیستم | $\color{#16a34a}{\textbf{+105,200.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+113,800.0\ XP}}$ | $\color{#dc2626}{\textbf{-8,600.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/abbasajorlou1371.md) |
 | **🥉 #3** | <img src="https://github.com/theAwmin.png?size=40" width="24" height="24" align="absmiddle" /> [**@theAwmin**](https://github.com/theAwmin) | `Claimed HM-2000007` | 👑 Principal Ecosystem Fellow / هموند ارشد اکوسیستم | $\color{#16a34a}{\textbf{+103,173.5\ XP}}$ | $\color{#16a34a}{\textbf{+7,030.0\ XP}}$ | $\color{#16a34a}{\textbf{+98,775.0\ XP}}$ | $\color{#dc2626}{\textbf{-2,631.5\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/HM-2000007.md) · [🤖 کارنامه AI](./contributors/evaluations/HM-2000007/) |
 | **🎖️ #4** | <img src="https://github.com/parsabr80.png?size=40" width="24" height="24" align="absmiddle" /> [**@parsabr80**](https://github.com/parsabr80) | `Unclaimed (@parsabr80)` | 🌌 Distinguished Systems Architect / معمار ممتاز سیستم‌ها | $\color{#16a34a}{\textbf{+43,075.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+46,875.0\ XP}}$ | $\color{#dc2626}{\textbf{-3,800.0\ XP}}$ | [📘 رزومه / Resume](./contributors/profiles/unclaimed/parsabr80.md) |

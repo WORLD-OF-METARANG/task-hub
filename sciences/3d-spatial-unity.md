@@ -18,6 +18,23 @@
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
 | `MR-ALN-12-3D` | `EP-ALN-00` | `world-3d-client` | `L3-advanced` | **875** | `v2.3.0` | `blocked` |
 | `MR-ENTRY-03-3DSRV` | `EP-ENTRY-00` | `world-3d-server` | `L4-architect` | **1950** | `v2.3.0` | `blocked` |
+| `MR-FIX-WORLD3-SEC-W3C-02` | `EP-ORG-AUDIT-00` | `world-3d-client` | `L4-architect` | **1000** | `v2.3.0` | `dispatched` |
+| `MR-FIX-WORLD3-SEC-W3C-03` | `EP-ORG-AUDIT-00` | `world-3d-client` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-WORLD3-SEC-W3S-01` | `EP-ORG-AUDIT-00` | `world-3d-server` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-WORLD3-SEC-W3S-02` | `EP-ORG-AUDIT-00` | `world-3d-server` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-WORLD3-SEC-W3S-03` | `EP-ORG-AUDIT-00` | `world-3d-server` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-FIX-GEOMAP-SEC-GM-04` | `EP-ORG-AUDIT-00` | `geo-maps` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-FIX-ASSETS-SEC-A3D-04` | `EP-ORG-AUDIT-00` | `assets-3d-models` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-FIX-ASSETS-SEC-A3D-02` | `EP-ORG-AUDIT-00` | `assets-3d-models` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-ASSETS-SEC-A3D-03` | `EP-ORG-AUDIT-00` | `assets-3d-models` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-WORLD3-SEC-W3C-01` | `EP-ORG-AUDIT-00` | `world-3d-client` | `L4-architect` | **1000** | `v2.3.0` | `dispatched` |
+| `MR-FIX-WORLD3-SEC-W3C-04` | `EP-ORG-AUDIT-00` | `world-3d-client` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-WORLD3-SEC-W3C-05` | `EP-ORG-AUDIT-00` | `world-3d-client` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-WORLD3-SEC-W3S-04` | `EP-ORG-AUDIT-00` | `world-3d-server` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-ASSETS-SEC-A3D-01` | `EP-ORG-AUDIT-00` | `assets-3d-models` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-GEOMAP-SEC-GM-01` | `EP-ORG-AUDIT-00` | `geo-maps` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-GEOMAP-SEC-GM-02` | `EP-ORG-AUDIT-00` | `geo-maps` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-GEOMAP-SEC-GM-03` | `EP-ORG-AUDIT-00` | `geo-maps` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
 
 ## برترین مجریان تأییدشده این شاخه
 

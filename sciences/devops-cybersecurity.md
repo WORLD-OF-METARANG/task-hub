@@ -14,6 +14,11 @@
 | شناسه تسک | اپیک | مخزن مقصد | سطح | امتیاز پایه | نسخه تمپلیت | وضعیت |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
 | `EP-01-INT` | `EP-01` | `security-gate` | `L3-advanced` | **850** | `v2.1.0` | `blocked` |
+| `MR-FIX-SECURI-SEC-H3-01` | `EP-ORG-AUDIT-00` | `security-http3-api` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-SECURI-SEC-H3-02` | `EP-ORG-AUDIT-00` | `security-http3-api` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-SECURI-SEC-H3-03` | `EP-ORG-AUDIT-00` | `security-http3-api` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-FIX-SECURI-SEC-H3-04` | `EP-ORG-AUDIT-00` | `security-http3-api` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-FIX-SECURI-SEC-H3-05` | `EP-ORG-AUDIT-00` | `security-http3-api` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
 
 ## برترین مجریان تأییدشده این شاخه
 
