@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-21T05:24:13.495Z",
+  "updated_at": "2026-12-21T05:27:18.906Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -2132,6 +2132,22 @@
       "q_exec": 1.25,
       "final_score": 2250,
       "reliability_100": 100,
+      "review_rounds": 0,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-BALE-DYNAMIC-UI-AND-KV-FAILSAFE-01.md"
+    },
+    {
+      "task_uid": "MR-BALE-DYNAMIC-UI-AND-KV-FAILSAFE-01",
+      "target_repo": "task-hub",
+      "science_branch": "notification-routing",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/123",
+      "merged_at": "2026-12-21T05:27:14Z",
+      "base_score": 1800,
+      "gamma_multiplier": 1,
+      "q_exec": 1.25,
+      "final_score": 2250,
+      "reliability_100": 99.5,
       "review_rounds": 0,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-BALE-DYNAMIC-UI-AND-KV-FAILSAFE-01.md"
     }
