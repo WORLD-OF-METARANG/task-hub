@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-21T12:11:16.442Z",
+  "updated_at": "2026-12-21T12:25:53.534Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -2653,7 +2653,7 @@
       "gamma_multiplier": 1,
       "q_exec": 1.25,
       "final_score": 1250,
-      "reliability_100": 100.0,
+      "reliability_100": 100,
       "review_rounds": 0,
       "has_regression_test": true,
       "ci_passed": true,
@@ -2671,11 +2671,29 @@
       "gamma_multiplier": 1,
       "q_exec": 1.25,
       "final_score": 875,
-      "reliability_100": 100.0,
+      "reliability_100": 100,
       "review_rounds": 0,
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-FIX-GITHUB-SEC-GH-02.md"
+    },
+    {
+      "task_uid": "MR-BUG-WAVE1-GREEN-MAIN-AND-CI-SWEEP",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/138",
+      "merged_at": "2026-12-21T12:25:48Z",
+      "base_score": 250,
+      "gamma_multiplier": 1,
+      "q_exec": 1.24,
+      "final_score": 310,
+      "reliability_100": 98.6,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-BUG-WAVE1-GREEN-MAIN-AND-CI-SWEEP.md"
     }
   ]
 }
