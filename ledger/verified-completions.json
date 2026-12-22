@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-22T06:54:07.195Z",
+  "updated_at": "2026-12-22T07:02:06.783Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -3176,6 +3176,24 @@
       "q_exec": 1.25,
       "final_score": 1875,
       "reliability_100": 100,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-PATH1-STEP2-RCA-COMMENT-TO-MILESTONE-ENGINE.md"
+    },
+    {
+      "task_uid": "MR-PATH1-STEP2-RCA-COMMENT-TO-MILESTONE-ENGINE",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/148",
+      "merged_at": "2026-12-22T07:02:01Z",
+      "base_score": 1500,
+      "gamma_multiplier": 1,
+      "q_exec": 1.25,
+      "final_score": 1875,
+      "reliability_100": 99.5,
       "review_rounds": 0,
       "has_regression_test": true,
       "ci_passed": true,
