@@ -12,7 +12,7 @@
 **官方语言 (7/7):** [English](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.ja.md)
 > **架构职责 (`architecture-topology` · `REPO-001`):** Metarang 国际开源元宇宙的单一入口治理中枢、40 仓库自治编排器、Cloudflare Governance Worker (v2.4.0) 及 XP 贡献积分账本与国际工程履历引擎。
 <!-- METARANG-7LANG-HEADER-END -->
-<!-- METARANG-DOC-REV: 2026-12-22T05:50:52Z | MR-DEEP-HISTORICAL-TASKS-AND-PROFILES-41REPOS -->
+<!-- METARANG-DOC-REV: 2026-12-22T05:56:21Z | MR-DEEP-HISTORICAL-TASKS-AND-PROFILES-41REPOS -->
 
 # Metarang 国际开源元宇宙 / `task-hub` (`REPO-001`)
 
@@ -320,8 +320,8 @@ sequenceDiagram
       <strong>🥇 #1 — @hosseinqadiri</strong><br/>
       <code>HM-2000001</code><br/>
       <img src="https://img.shields.io/badge/Tier-L7_Sovereign_Multiverse_Architect-B91C1C?style=flat-square" alt="🔱 Sovereign Multiverse Architect / معمار حاکم متاورس" /><br/>
-      <sub><strong>330,019.6 Net XP</strong> · Sup+20%: <strong>+3,405.0</strong> · KPI: <strong>98.6/100</strong></sub><br/>
-      <sub>✅ 188 Live · 📜 339 HT-* (41 repos)</sub><br/>
+      <sub><strong>331,894.6 Net XP</strong> · Sup+20%: <strong>+3,405.0</strong> · KPI: <strong>98.6/100</strong></sub><br/>
+      <sub>✅ 189 Live · 📜 339 HT-* (41 repos)</sub><br/>
       <sub>🔬 Task Governance, XP Ledger & International Resumes</sub><br/>
       <a href="../../contributors/profiles/HM-2000001.md">📘 履历</a> · <a href="../../contributors/evaluations/HM-2000001/">🤖 AI 评审</a>
     </td>
@@ -392,7 +392,7 @@ sequenceDiagram
 
 | 排名 | 开发者 | 身份状态 | 专业等级 | 实时 XP | 历史 XP | 主管评审 (+20%) | 问责扣分 | 净总 XP | HT-* 任务数 | 国际履历 |
 | :---: | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **🥇 #1** | <img src="https://github.com/hosseinqadiri.png?size=40" width="24" height="24" align="absmiddle" /> [**@hosseinqadiri**](https://github.com/hosseinqadiri) | `Claimed HM-2000001` | 🔱 Sovereign Multiverse Architect / معمار حاکم متاورس | $\color{#16a34a}{\textbf{+287,015.0\ XP}}$ | $\color{#16a34a}{\textbf{+49,863.6\ XP}}$ | $\color{#16a34a}{\textbf{+3,405.0\ XP}}$ | $\color{#dc2626}{\textbf{-10,264.0\ XP}}$ | $\color{#16a34a}{\textbf{+330,019.6\ XP}}$ | `339` | [📘 履历](../../contributors/profiles/HM-2000001.md) · [🤖 AI 评审](../../contributors/evaluations/HM-2000001/) |
+| **🥇 #1** | <img src="https://github.com/hosseinqadiri.png?size=40" width="24" height="24" align="absmiddle" /> [**@hosseinqadiri**](https://github.com/hosseinqadiri) | `Claimed HM-2000001` | 🔱 Sovereign Multiverse Architect / معمار حاکم متاورس | $\color{#16a34a}{\textbf{+288,890.0\ XP}}$ | $\color{#16a34a}{\textbf{+49,863.6\ XP}}$ | $\color{#16a34a}{\textbf{+3,405.0\ XP}}$ | $\color{#dc2626}{\textbf{-10,264.0\ XP}}$ | $\color{#16a34a}{\textbf{+331,894.6\ XP}}$ | `339` | [📘 履历](../../contributors/profiles/HM-2000001.md) · [🤖 AI 评审](../../contributors/evaluations/HM-2000001/) |
 | **🥈 #2** | <img src="https://github.com/abbasajorlou1371.png?size=40" width="24" height="24" align="absmiddle" /> [**@abbasajorlou1371**](https://github.com/abbasajorlou1371) | `Unclaimed (@abbasajorlou1371)` | 🔱 Sovereign Multiverse Architect / معمار حاکم متاورس | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+191,315.2\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#dc2626}{\textbf{-8,600.0\ XP}}$ | $\color{#16a34a}{\textbf{+182,715.2\ XP}}$ | `562` | [📘 履历](../../contributors/profiles/abbasajorlou1371.md) |
 | **🥉 #3** | <img src="https://github.com/theAwmin.png?size=40" width="24" height="24" align="absmiddle" /> [**@theAwmin**](https://github.com/theAwmin) | `Claimed HM-2000007` | 👑 Principal Ecosystem Fellow / هموند ارشد اکوسیستم | $\color{#16a34a}{\textbf{+7,030.0\ XP}}$ | $\color{#16a34a}{\textbf{+93,151.8\ XP}}$ | $\color{#16a34a}{\textbf{+18,390.0\ XP}}$ | $\color{#dc2626}{\textbf{-2,631.5\ XP}}$ | $\color{#16a34a}{\textbf{+115,940.3\ XP}}$ | `287` | [📘 履历](../../contributors/profiles/HM-2000007.md) · [🤖 AI 评审](../../contributors/evaluations/HM-2000007/) |
 | **🎖️ #4** | <img src="https://github.com/m6hdix.png?size=40" width="24" height="24" align="absmiddle" /> [**@m6hdix**](https://github.com/m6hdix) | `Unclaimed (@m6hdix)` | 🌌 Distinguished Systems Architect / معمار ممتاز سیستم‌ها | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+48,150.0\ XP}}$ | $\color{#16a34a}{\textbf{+880.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+49,030.0\ XP}}$ | `167` | [📘 履历](../../contributors/profiles/m6hdix.md) |
