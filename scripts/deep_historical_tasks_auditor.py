@@ -314,7 +314,7 @@ def get_repo_code(repo_slug: str) -> str:
 
 def is_valid_citizen_id(cid: Any) -> bool:
     s = str(cid or "").strip().upper()
-    return bool(VALID_CITIZEN_ID_RE.fullmatch(s)) and s != "HM-0000000"
+    return bool(VALID_CITIZEN_ID_RE.fullmatch(s)) and s.upper() != "HM-0000000"
 
 
 def is_bot_actor(login: str | None = None, name: str | None = None, email: str | None = None) -> bool:

@@ -75,6 +75,8 @@ const RUNTIME_CODE_RE = /\.(?:js|mjs|cjs|ts|tsx|py|go|php|sol|cs)$/i;
 const BUGFIX_BRANCH_RE = /^(?:fix|bugfix|hotfix)\//i;
 const BUGFIX_TITLE_RE = /^fix(?:\([^)]*\))?!?:/i;
 const STAGING_PROMOTE_RE = /^promote\s+staging\s+to\s+main\b/i;
+const PROMOTE_HEAD_BRANCH_RE = /^promote\/[A-Za-z0-9._-]+$/i;
+const STAGE_K6_EVIDENCE_RE = /<!--\s*METARANG-STAGE-K6-EVIDENCE\s+(\{[\s\S]*?\})\s*-->/g;
 const CRITICAL_CONTRACT_REPOS = new Set(["shared-contracts", "blockchain-abi", "shared-sdk", "i18n-engine"]);
 const ARBITRATION_BOX_MARKER_PREFIX = "<!-- METARANG-ARBITRATION-BOX ";
 const ARBITRATION_BOX_MARKER_RE = /<!--\s*METARANG-ARBITRATION-BOX\s+(\{[^\n\r]*?\})\s*-->/g;
@@ -94,6 +96,133 @@ const ARBITRATION_LABEL_STYLES = Object.freeze({
   "arbitration:approved": { color: "16A34A", description: "Control-Plane & Consumer Arbitration Quorum Approved" },
   "arbitration:veto": { color: "DC2626", description: "Blocked by Control-Plane or Consumer Arbiter VETO" },
 });
+
+const AUTH_CONTEXT_PATH_RE = /(?:auth|login|logout|oauth|sso|session|token|cookie|redirect|rbac|citizen|permission|guard|middleware)/i;
+const AUTH_REDIRECT_EXACT_RE = /\b(?:destination|dest|redirect_?to|redirectTo|back_?url|backURL|backUrl)\b\s*(?:===?|!==?)\s*\b(?:configured|frontEndURL|frontendURL|frontendUrl|allowedOrigin|baseURL|appURL|publicURL)\b/i;
+const AUTH_REDIRECT_SAFE_RE = /(?:url\.Parse|new\s+URL|\.Hostname\(|\.origin\b|EqualFold|allowedOrigins)/i;
+const AUTH_COOKIE_SET_RE = /\b(?:setCookie|Cookies\.set)\s*\(\s*["'](?:auth|token|access_token|refresh_token|session|sso|jwt|metarang_auth|hm_session)["']\s*,([^;\n]+)\)/i;
+const AUTH_DOC_COOKIE_RE = /document\.cookie\s*=\s*([^\n]+(?:auth|token|session|sso|jwt)\s*=[^\n]+)/i;
+const AUTH_SILENT_CATCH_RE = /\bcatch\s*(?:\([^)]*\))?\s*\{([^{}]*)\}/g;
+const AUTH_HM_CASE_RE = /(?:["']HM-\d{4,10}["']\s*(?:===?|!==?)\s*[^\n;)]+|[^\n;(]+\s*(?:===?|!==?)\s*["']HM-\d{4,10}["'])/i;
+const AUTH_CITIZEN_VAR_CASE_RE = /\b(?:citizen_?id|citizenId|citizenCode|hm_?code|hmCode)\b[^\n;()]*\s*(?:===?|!==?)\s*[^\n;()]+/i;
+const AUTH_CASE_FOLD_RE = /(?:toLowerCase|toUpperCase|EqualFold|ToLower|ToUpper|strtolower|strtoupper|strcasecmp|\.lower\(|\.upper\()/i;
+const AUTH_EMPTY_CMP_RE = /(?:===?|!==?)\s*(?:""|''|null|undefined|nil|None|false|true|0)\b/i;
+
+export function isOfficialStagePromotionPr({ baseRef = "", headRef = "", labels = [], stageBranch = "staging" } = {}) {
+  const base = String(baseRef || "").trim().toLowerCase();
+  const head = String(headRef || "").trim();
+  const stage = String(stageBranch || "staging").trim().toLowerCase() || "staging";
+  const lblSet = new Set(
+    (Array.isArray(labels) ? labels : [...(labels || [])])
+      .map((l) => String(typeof l === "string" ? l : l?.name || "").trim().toLowerCase())
+      .filter(Boolean)
+  );
+  if (base !== "main") return false;
+  return (
+    head.toLowerCase() === stage ||
+    PROMOTE_HEAD_BRANCH_RE.test(head) ||
+    lblSet.has("promotion:staging-to-main")
+  );
+}
+
+export function extractStageK6Evidence(prBody = "", prComments = []) {
+  const texts = [];
+  if (prBody) texts.push(String(prBody));
+  for (const c of Array.isArray(prComments) ? prComments : []) {
+    texts.push(typeof c === "string" ? c : String(c?.body || ""));
+  }
+  let latest = null;
+  for (const text of texts) {
+    STAGE_K6_EVIDENCE_RE.lastIndex = 0;
+    let m;
+    while ((m = STAGE_K6_EVIDENCE_RE.exec(text)) !== null) {
+      try {
+        const parsed = JSON.parse(m[1]);
+        if (parsed && typeof parsed === "object") latest = parsed;
+      } catch {}
+    }
+  }
+  return latest;
+}
+
+function shasMatch(actual = "", expected = "") {
+  const a = String(actual || "").trim().toLowerCase();
+  const b = String(expected || "").trim().toLowerCase();
+  if (!a || !b || Math.min(a.length, b.length) < 7) return false;
+  return a === b || a.startsWith(b) || b.startsWith(a);
+}
+
+export function scanPrFilesForAuthContracts(files = []) {
+  const violations = [];
+  for (const f of Array.isArray(files) ? files : []) {
+    const fname = String(f?.filename || "");
+    if (!fname || String(f?.status || "") === "removed") continue;
+    if (!RUNTIME_CODE_RE.test(fname) || TEST_FILE_RE.test(fname)) continue;
+    if (fname.endsWith("arbitration-council.js") || fname.endsWith("auth_contract_gate.py")) continue;
+    const patch = String(f?.patch || "");
+    const added = extractAddedLines(patch);
+    if (!added.length) continue;
+    const addedBlock = added.join("\n");
+    const isAuthContext = AUTH_CONTEXT_PATH_RE.test(fname) || /(?:auth|login|oauth|sso|session|setCookie|redirect_to|back_url|HM-\d{4,10})/i.test(addedBlock);
+
+    for (const ln of added) {
+      const trimmed = ln.trim();
+      if (!trimmed || /^(?:\/\/|#|\/\*|\*)/.test(trimmed)) continue;
+      if (isAuthContext && AUTH_REDIRECT_EXACT_RE.test(trimmed) && !AUTH_REDIRECT_SAFE_RE.test(addedBlock)) {
+        violations.push({
+          ruleId: "AUTH-REDIRECT-EXACT",
+          file: fname,
+          reasonEn: `\`${fname}\` uses single-origin exact equality on OAuth redirect_to/back_url/destination; parse URL and validate origin allowlist.`,
+          reasonFa: `فایل \`${fname}\` از مقایسه دقیق رشته‌ای برای \`redirect_to\`/\`back_url\` استفاده کرده است؛ مبدا (Origin) را با allowlist بررسی کنید.`,
+        });
+      }
+      const cookieMatch = trimmed.match(AUTH_COOKIE_SET_RE);
+      if (cookieMatch && !/\bpath\s*:\s*["']\/["']/i.test(cookieMatch[1])) {
+        violations.push({
+          ruleId: "AUTH-COOKIE-PATH",
+          file: fname,
+          reasonEn: `\`${fname}\` writes auth cookie without root \`path: "/"\`.`,
+          reasonFa: `فایل \`${fname}\` کوکی احراز هویت را بدون مسیر ریشه \`path: "/"\` ثبت کرده است.`,
+        });
+      }
+      const docCookieMatch = trimmed.match(AUTH_DOC_COOKIE_RE);
+      if (docCookieMatch && !/\bpath\s*=\s*\//i.test(docCookieMatch[1])) {
+        violations.push({
+          ruleId: "AUTH-COOKIE-PATH",
+          file: fname,
+          reasonEn: `\`${fname}\` writes auth cookie via \`document.cookie\` without \`path=/\`.`,
+          reasonFa: `فایل \`${fname}\` کوکی احراز هویت را بدون \`path=/\` در \`document.cookie\` نوشته است.`,
+        });
+      }
+      if (!AUTH_CASE_FOLD_RE.test(trimmed)) {
+        if (AUTH_HM_CASE_RE.test(trimmed) || (AUTH_CITIZEN_VAR_CASE_RE.test(trimmed) && !AUTH_EMPTY_CMP_RE.test(trimmed))) {
+          violations.push({
+            ruleId: "AUTH-CITIZEN-ID-CASE",
+            file: fname,
+            reasonEn: `\`${fname}\` compares Citizen-ID / \`HM-*\` case-sensitively without case folding.`,
+            reasonFa: `فایل \`${fname}\` شناسه شهروندی (\`HM-*\`) را بدون نرمال‌سازی حروف کوچک/بزرگ مقایسه کرده است.`,
+          });
+        }
+      }
+    }
+    if (isAuthContext) {
+      AUTH_SILENT_CATCH_RE.lastIndex = 0;
+      let cm;
+      while ((cm = AUTH_SILENT_CATCH_RE.exec(addedBlock)) !== null) {
+        const stripped = cm[1].replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "").trim();
+        if (stripped === "") {
+          violations.push({
+            ruleId: "AUTH-SILENT-CATCH",
+            file: fname,
+            reasonEn: `\`${fname}\` has an empty/comment-only \`catch\` block swallowing auth/session failures.`,
+            reasonFa: `فایل \`${fname}\` دارای بلوک \`catch\` خالی/کامنتی است که خطای احراز هویت را بی‌صدا می‌بلعد.`,
+          });
+        }
+      }
+    }
+  }
+  return violations;
+}
 
 function extractAddedLines(patch = "") {
   return String(patch || "")
@@ -210,7 +339,7 @@ function comparePriorityTuples(a, b) {
   return 0;
 }
 
-function detectSupersededOverlap(myMeta, otherMeta, sharedFiles = []) {
+function detectSupersededOverlap(myMeta, otherMeta, sharedFiles = [], stageBranch = "staging") {
   const myNum = Number(myMeta.prNumber || 0);
   const otherNum = Number(otherMeta.prNumber || 0);
   const myUid = String(myMeta.taskUid || "").toUpperCase();
@@ -218,6 +347,18 @@ function detectSupersededOverlap(myMeta, otherMeta, sharedFiles = []) {
   const otherTitle = String(otherMeta.title || "");
   const myIsBot = Boolean(myMeta.isBot);
   const otherIsBot = Boolean(otherMeta.isBot);
+
+  // TH-04 Promotion Protection (GOV-STAGE-11): never auto-close official stage promotion PRs
+  if (
+    isOfficialStagePromotionPr({
+      baseRef: otherMeta.baseRef || otherMeta.base_ref || "",
+      headRef: otherMeta.headRef || otherMeta.head_ref || "",
+      labels: otherMeta.labels || [],
+      stageBranch,
+    })
+  ) {
+    return null;
+  }
 
   // 1. Exact same Task-UID: newer / human PR supersedes older duplicate PR
   if (myUid && otherUid && myUid === otherUid && !myUid.startsWith("MR-MAINT-DEPS-")) {
@@ -240,7 +381,7 @@ function detectSupersededOverlap(myMeta, otherMeta, sharedFiles = []) {
   return null;
 }
 
-export function resolveTh04PriorityLease(myPr = {}, concurrentOverlaps = []) {
+export function resolveTh04PriorityLease(myPr = {}, concurrentOverlaps = [], stageBranch = "staging") {
   const activeBlockers = [];
   const queuedFollowers = [];
   const supersededPrs = [];
@@ -254,6 +395,7 @@ export function resolveTh04PriorityLease(myPr = {}, concurrentOverlaps = []) {
     const otherNum = Number(ov.prNumber || ov.pr_number || 0);
     const otherAuthor = String(ov.author || ov.prAuthor || "");
     const otherHeadRef = String(ov.headRef || ov.head_ref || "");
+    const otherBaseRef = String(ov.baseRef || ov.base_ref || "");
     const otherIsDep = isDependabotPullRequest({
       author: otherAuthor,
       headRef: otherHeadRef,
@@ -265,6 +407,7 @@ export function resolveTh04PriorityLease(myPr = {}, concurrentOverlaps = []) {
       body: String(ov.body || ov.prBody || ""),
       author: otherAuthor,
       headRef: otherHeadRef,
+      baseRef: otherBaseRef,
       labels: Array.isArray(ov.labels) ? ov.labels : [],
       isBot:
         ov.isBot !== undefined || ov.is_bot !== undefined
@@ -281,13 +424,13 @@ export function resolveTh04PriorityLease(myPr = {}, concurrentOverlaps = []) {
       taskUid: String(ov.taskUid || ov.task_uid || extractTaskUid(ov.title || "", ov.body || "")).toUpperCase(),
     };
 
-    const supReason = detectSupersededOverlap(myPr, otherMeta, shared);
+    const supReason = detectSupersededOverlap(myPr, otherMeta, shared, stageBranch);
     if (supReason) {
       supersededPrs.push({ prNumber: otherNum, reason: supReason, files: shared, title: otherMeta.title });
       continue;
     }
 
-    const revSup = detectSupersededOverlap(otherMeta, myPr, shared);
+    const revSup = detectSupersededOverlap(otherMeta, myPr, shared, stageBranch);
     if (revSup) {
       activeBlockers.push({
         prNumber: otherNum,
@@ -474,7 +617,14 @@ export function evaluateFiveVaultArbitration(context = {}) {
   const prBody = String(context.prBody || "");
   const prAuthor = String(context.prAuthor || context.author || "").trim();
   const prHeadRef = String(context.prHeadRef || context.headRef || "").trim();
+  const prBaseRef = String(context.prBaseRef || context.baseRef || context.pr_base_ref || "").trim();
   const headSha = String(context.headSha || context.head_sha || "").trim();
+  const dokployStageEnabled = Boolean(context.dokployStageEnabled ?? context.dokploy_stage_enabled ?? false);
+  const stageBranch = String(context.stageBranch || context.stage_branch || "staging").trim() || "staging";
+  const stageHeadSha = String(context.stageHeadSha || context.stage_head_sha || "").trim();
+  const prComments = Array.isArray(context.prComments || context.pr_comments)
+    ? (context.prComments || context.pr_comments)
+    : [];
   const shortSha = headSha ? headSha.slice(0, 8) : "N/A";
   const evaluatedAt = String(context.evaluatedAt || new Date().toISOString());
   const evaluationKind = String(context.evaluationKind || DEFAULT_EVALUATION_KIND).trim();
@@ -499,6 +649,29 @@ export function evaluateFiveVaultArbitration(context = {}) {
   const baseDocRevs = context.baseDocRevs && typeof context.baseDocRevs === "object" ? context.baseDocRevs : {};
   const headDocRevs = context.headDocRevs && typeof context.headDocRevs === "object" ? context.headDocRevs : {};
 
+  const isOfficialPromotion = isOfficialStagePromotionPr({
+    baseRef: prBaseRef,
+    headRef: prHeadRef,
+    labels: prLabels,
+    stageBranch,
+  });
+  const isBugfixPr =
+    prLabels.has("bug") ||
+    BUGFIX_BRANCH_RE.test(prHeadRef) ||
+    BUGFIX_TITLE_RE.test(prTitle.trim());
+  const modifiedRuntimeFiles = files
+    .filter((f) => {
+      const fname = String(f.filename || "");
+      return String(f.status || "") !== "removed" && RUNTIME_CODE_RE.test(fname) && !TEST_FILE_RE.test(fname);
+    })
+    .map((f) => String(f.filename));
+  const modifiedRuntimeOutsideDocsCi = modifiedRuntimeFiles.filter(
+    (fn) => !fn.startsWith(".github/") && !fn.startsWith("docs/") && !fn.toLowerCase().endsWith(".md")
+  );
+  const touchedTestFiles = files
+    .filter((f) => String(f.status || "") !== "removed" && TEST_FILE_RE.test(String(f.filename || "")))
+    .map((f) => String(f.filename));
+
   let resolvedTaskUid = extractTaskUid(prTitle, prBody, context.taskUid || context.task_uid);
   let autoBoundMaintUid = "";
   if (!resolvedTaskUid && isDependabot) {
@@ -508,7 +681,7 @@ export function evaluateFiveVaultArbitration(context = {}) {
 
   const votes = [];
 
-  // 1. arbiter:task-hub — Task-UID scope (with Dependabot MR-MAINT-DEPS auto-bind), linkage, TH-04 Priority-Lease
+  // 1. arbiter:task-hub — Task-UID scope, linkage, TH-04 Priority-Lease & TH-05 Stage-First Routing
   const thFindings = [];
   if (!isBot && !isDependabot) {
     const uidLine = prBody.match(/\*?\*?Task-UIDs?:?\*?\*?:?\s*([^\n\r]+)/i);
@@ -544,6 +717,26 @@ export function evaluateFiveVaultArbitration(context = {}) {
         remediationFa: "عبارت `Refs WORLD-OF-METARANG/task-hub#<N>` یا `Closes WORLD-OF-METARANG/<repo>#<N>` را در بدنه PR درج کنید.",
       });
     }
+
+    // TH-05 (GOV-STAGE-11): Stage-First runtime bugfix routing on Dokploy stage-enabled repos
+    if (
+      dokployStageEnabled &&
+      isBugfixPr &&
+      prBaseRef.toLowerCase() === "main" &&
+      modifiedRuntimeOutsideDocsCi.length > 0 &&
+      !prLabels.has("hotfix:emergency-main") &&
+      !isOfficialPromotion
+    ) {
+      const sampleRt = modifiedRuntimeOutsideDocsCi.slice(0, 4).join(", ");
+      thFindings.push({
+        ruleCode: "TH-05",
+        evidence: `base=\`main\` (expected \`${stageBranch}\`): ${sampleRt}`,
+        reasonEn: `TH-05 (GOV-STAGE-11): Runtime bugfix PR on Dokploy stage-enabled repo \`${repo}\` targeted \`main\` directly (${sampleRt}). Retarget to \`${stageBranch}\` first or apply \`hotfix:emergency-main\`.`,
+        reasonFa: `قاعده TH-05 (GOV-STAGE-11): این PR رفع باگ اجرایی در مخزن Dokploy (\`${repo}\`) مستقیماً شاخه \`main\` را هدف گرفته است؛ ابتدا باید به شاخه \`${stageBranch}\` ارسال شود (یا برچسب اضطراری \`hotfix:emergency-main\` داشته باشد).`,
+        remediationEn: `Change the PR base branch from \`main\` to \`${stageBranch}\`, verify Dokploy Stage QA + k6 audit, then promote cleanly via \`${stageBranch} -> main\` or \`promote/<TASK-UID> -> main\`.`,
+        remediationFa: `شاخه مقصد PR را به \`${stageBranch}\` تغییر دهید، تست Dokploy Stage و k6 را پاس کنید و سپس از طریق PR رسمی ارتقا به \`main\` منتقل نمایید.`,
+      });
+    }
   }
 
   const th04Lease = resolveTh04PriorityLease(
@@ -553,12 +746,14 @@ export function evaluateFiveVaultArbitration(context = {}) {
       body: prBody,
       author: prAuthor,
       headRef: prHeadRef,
+      baseRef: prBaseRef,
       labels: [...prLabels],
       isBot,
       isDependabot,
       taskUid: resolvedTaskUid,
     },
-    concurrentOverlaps
+    concurrentOverlaps,
+    stageBranch
   );
 
   if (th04Lease.status === "QUEUED_BEHIND_LEASE_HOLDER") {
@@ -593,8 +788,8 @@ export function evaluateFiveVaultArbitration(context = {}) {
     thPassReasonsFa.push(`تأیید TH-04 [دارنده مجوز فعال ادغام / Active Lease Holder] — اولویت ادغام نسبت به PRهای صف (${fList}) تایید شد.`);
   }
   if (!thPassReasonsEn.length) {
-    thPassReasonsEn.push("Task-UID scope, Hub issue linkage, and concurrent-PR isolation verified.");
-    thPassReasonsFa.push("هم‌ترازی Task-UID، ارجاع ایشوی مرکزی و نبود تداخل هم‌زمان با سایر PRهای باز تأیید شد.");
+    thPassReasonsEn.push("Task-UID scope, Hub issue linkage, stage-first routing, and concurrent-PR isolation verified.");
+    thPassReasonsFa.push("هم‌ترازی Task-UID، ارجاع ایشوی مرکزی، مسیریابی Stage و نبود تداخل هم‌زمان تأیید شد.");
   }
 
   votes.push({
@@ -615,7 +810,7 @@ export function evaluateFiveVaultArbitration(context = {}) {
     findings: thFindings,
   });
 
-  // 2. arbiter:ci-actions — Workflow/action integrity, SHA pinning, secret hygiene & non-bypass
+  // 2. arbiter:ci-actions — Workflow/action integrity, SHA pinning, secret hygiene, non-bypass & CI-05 auth contracts
   const ciFindings = [];
   for (const f of files) {
     const fname = String(f.filename || "");
@@ -683,6 +878,17 @@ export function evaluateFiveVaultArbitration(context = {}) {
       }
     }
   }
+  const authContractViolations = scanPrFilesForAuthContracts(files);
+  for (const av of authContractViolations) {
+    ciFindings.push({
+      ruleCode: "CI-05",
+      evidence: `\`${av.file}\` (\`${av.ruleId}\`)`,
+      reasonEn: `CI-05 (${av.ruleId}): ${av.reasonEn}`,
+      reasonFa: `CI-05 (${av.ruleId}): ${av.reasonFa}`,
+      remediationEn: `Resolve \`${av.ruleId}\` in \`${av.file}\` and verify with \`ci-actions/scripts/auth_contract_gate.py\`.`,
+      remediationFa: `خطای قرارداد احراز هویت \`${av.ruleId}\` را در \`${av.file}\` اصلاح کنید و با \`auth_contract_gate.py\` تأیید نمایید.`,
+    });
+  }
   votes.push({
     arbiter: "arbiter:ci-actions",
     domain: ARBITER_DEFINITIONS[1].domain,
@@ -691,13 +897,13 @@ export function evaluateFiveVaultArbitration(context = {}) {
     ruleCodes: ciFindings.length ? [...new Set(ciFindings.map((f) => f.ruleCode))] : ["CI-PASS"],
     evidence: ciFindings.length
       ? ciFindings.map((f) => `\`${f.ruleCode}\`: ${f.evidence}`).join("; ")
-      : "`CI-PASS`: 0 workflow/SHA/Zero-Override violations",
+      : "`CI-PASS`: 0 workflow/SHA/Zero-Override/CI-05 violations",
     reasons: ciFindings.length
       ? ciFindings.map((f) => f.reasonEn)
-      : ["Workflow integrity, 40-char SHA pinning, and Zero-Override non-bypass verified."],
+      : ["Workflow integrity, 40-char SHA pinning, Zero-Override, and CI-05 auth contracts verified."],
     reasonsFa: ciFindings.length
       ? ciFindings.map((f) => f.reasonFa)
-      : ["سلامت ورک‌فلوها، پین ۴۰ کاراکتری اکشن‌ها و عدم دور زدن اسکنرهای Zero-Override تأیید شد."],
+      : ["سلامت ورک‌فلوها، پین ۴۰ کاراکتری، Zero-Override و قراردادهای احراز هویت CI-05 تأیید شد."],
     findings: ciFindings,
   });
 
@@ -776,7 +982,7 @@ export function evaluateFiveVaultArbitration(context = {}) {
     findings: topoFindings,
   });
 
-  // 4. arbiter:audit-engine — 10-layer stability regression, bugfix test guard & test/guard deletion check
+  // 4. arbiter:audit-engine — 10-layer stability regression, bugfix test guard & AUD-05 Stage k6 evidence
   const auditFindings = [];
   const removedTests = files
     .filter((f) => String(f.status || "") === "removed" && TEST_FILE_RE.test(String(f.filename || "")))
@@ -818,19 +1024,6 @@ export function evaluateFiveVaultArbitration(context = {}) {
       });
     }
   }
-  const isBugfixPr =
-    prLabels.has("bug") ||
-    BUGFIX_BRANCH_RE.test(prHeadRef) ||
-    BUGFIX_TITLE_RE.test(prTitle.trim());
-  const modifiedRuntimeFiles = files
-    .filter((f) => {
-      const fname = String(f.filename || "");
-      return String(f.status || "") !== "removed" && RUNTIME_CODE_RE.test(fname) && !TEST_FILE_RE.test(fname);
-    })
-    .map((f) => String(f.filename));
-  const touchedTestFiles = files
-    .filter((f) => String(f.status || "") !== "removed" && TEST_FILE_RE.test(String(f.filename || "")))
-    .map((f) => String(f.filename));
   if (!isBot && isBugfixPr && modifiedRuntimeFiles.length > 0 && touchedTestFiles.length === 0) {
     const sampleRuntime = modifiedRuntimeFiles.slice(0, 5).join(", ");
     auditFindings.push({
@@ -842,6 +1035,40 @@ export function evaluateFiveVaultArbitration(context = {}) {
       remediationFa: "یک فایل تست رگرسیون (`*test*`، `*spec*` یا درون پوشه `tests/` / `__tests__/`) برای پوشش باگ رفع‌شده اضافه کنید، تست‌های محلی را پاس کرده و کامیت جدید بفرستید.",
     });
   }
+
+  // AUD-05 (GOV-STAGE-11): Stage CI + Grafana k6 evidence required on official stage-to-main promotions
+  if (isOfficialPromotion && dokployStageEnabled) {
+    const k6Evidence = extractStageK6Evidence(prBody, prComments);
+    const hasExplicitStageCi = context.stageCiVerified !== undefined || context.stage_ci_verified !== undefined;
+    const stageCiOk = hasExplicitStageCi
+      ? Boolean(context.stageCiVerified ?? context.stage_ci_verified)
+      : Boolean(k6Evidence && k6Evidence.stage_ci_passed === true);
+    const aud05Reasons = [];
+    if (!stageCiOk) aud05Reasons.push(`Stage CI on \`${stageBranch}\` is not verified green`);
+    if (!k6Evidence) {
+      aud05Reasons.push("missing `<!-- METARANG-STAGE-K6-EVIDENCE {...} -->` payload");
+    } else {
+      if (k6Evidence.thresholds_passed !== true) aud05Reasons.push("`thresholds_passed` is not `true`");
+      if (k6Evidence.unexpected_403 !== 0) aud05Reasons.push(`\`unexpected_403\` must be \`0\` (got \`${k6Evidence.unexpected_403}\`)`);
+      if (k6Evidence.unexpected_5xx !== 0) aud05Reasons.push(`\`unexpected_5xx\` must be \`0\` (got \`${k6Evidence.unexpected_5xx}\`)`);
+      const expectedSha = stageHeadSha || headSha;
+      const evSha = String(k6Evidence.staging_sha || k6Evidence.head_sha || k6Evidence.sha || "");
+      if (expectedSha && !shasMatch(evSha, expectedSha)) {
+        aud05Reasons.push(`evidence SHA \`${evSha || "MISSING"}\` does not match staging SHA \`${expectedSha.slice(0, 12)}\``);
+      }
+    }
+    if (aud05Reasons.length > 0) {
+      auditFindings.push({
+        ruleCode: "AUD-05",
+        evidence: aud05Reasons.join("; "),
+        reasonEn: `AUD-05 (GOV-STAGE-11): Official stage-to-main promotion blocked — ${aud05Reasons.join("; ")}.`,
+        reasonFa: `قاعده AUD-05 (GOV-STAGE-11): ارتقای رسمی به \`main\` مسدود شد — شواهد معتبر Stage CI و \`METARANG-STAGE-K6-EVIDENCE\` کامل نیست.`,
+        remediationEn: "Run `audit-engine/.github/workflows/stage-k6-auth-audit.yml` against Dokploy staging for the matching commit SHA and ensure `thresholds_passed: true`, `unexpected_403: 0`, and `unexpected_5xx: 0`.",
+        remediationFa: "ورک‌فلو `stage-k6-auth-audit.yml` در `audit-engine` را روی محیط Staging برای همین Commit SHA اجرا کنید تا نشانگر `METARANG-STAGE-K6-EVIDENCE` بدون خطای 403/5xx ثبت شود.",
+      });
+    }
+  }
+
   votes.push({
     arbiter: "arbiter:audit-engine",
     domain: ARBITER_DEFINITIONS[3].domain,
@@ -853,10 +1080,10 @@ export function evaluateFiveVaultArbitration(context = {}) {
       : `\`AUD-PASS\`: ${touchedTestFiles.length} test file(s) touched · 0 regressions`,
     reasons: auditFindings.length
       ? auditFindings.map((f) => f.reasonEn)
-      : ["Zero stability regression, test/guard deletion, or binary artifact risk detected."],
+      : ["Zero stability regression, test/guard deletion, binary artifact, or Stage k6 risk detected."],
     reasonsFa: auditFindings.length
       ? auditFindings.map((f) => f.reasonFa)
-      : ["هیچ افت پایداری، حذف تست/گارد امنیتی یا بایت‌کد ممنوع شناسایی نشد."],
+      : ["هیچ افت پایداری، حذف تست/گارد امنیتی، بایت‌کد ممنوع یا نقص شواهد Stage k6 شناسایی نشد."],
     findings: auditFindings,
   });
 
@@ -1245,6 +1472,7 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
                   body: other.body || "",
                   author: otherLogin,
                   headRef: other.head?.ref || "",
+                  baseRef: other.base?.ref || "",
                   labels: (other.labels || []).map((l) => (typeof l === "string" ? l : l?.name)).filter(Boolean),
                   isBot: other.user?.type === "Bot" || otherLogin.endsWith("[bot]") || otherDep,
                   isDependabot: otherDep,
@@ -1282,7 +1510,69 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
     }
   }
 
-  // 4. Evaluate 5 Control-Plane Arbiters + Dynamic Downstream Consumer Arbiters + CG-ALGO-01
+  // 3c. Resolve Dokploy stage config & AUD-05 promotion evidence when applicable
+  const repoEntry = (Array.isArray(repoRegistry?.repositories) ? repoRegistry.repositories : []).find(
+    (r) => String(r.name || r.repo_slug || "").toLowerCase() === repoSlug.toLowerCase()
+  ) || null;
+  const dokployStageEnabled =
+    options.dokployStageEnabled !== undefined
+      ? Boolean(options.dokployStageEnabled)
+      : Boolean(repoEntry?.dokploy_stage_enabled);
+  const stageBranch = String(options.stageBranch || repoEntry?.stage_branch || "staging").trim() || "staging";
+  const prBaseRef = String(pr.base?.ref || "").trim();
+  const prHeadRef = String(pr.head?.ref || "").trim();
+  const prLabelNames = (pr.labels || []).map((l) => (typeof l === "string" ? l : l?.name)).filter(Boolean);
+  const isPromoCandidate =
+    dokployStageEnabled &&
+    isOfficialStagePromotionPr({
+      baseRef: prBaseRef,
+      headRef: prHeadRef,
+      labels: prLabelNames,
+      stageBranch,
+    });
+
+  let prComments = Array.isArray(options.prComments) ? options.prComments : [];
+  let stageHeadSha = String(options.stageHeadSha || "");
+  let stageCiVerified = options.stageCiVerified;
+  if (isPromoCandidate) {
+    if (!Array.isArray(options.prComments)) {
+      try {
+        const fetchedComments = await helpers.ghFetch(
+          env,
+          `/repos/${org}/${repoSlug}/issues/${prNumber}/comments?per_page=100`
+        );
+        if (Array.isArray(fetchedComments)) prComments = fetchedComments;
+      } catch {}
+    }
+    if (!stageHeadSha) {
+      try {
+        const refData = await helpers.ghFetch(env, `/repos/${org}/${repoSlug}/git/ref/heads/${stageBranch}`);
+        stageHeadSha = String(refData?.object?.sha || "");
+      } catch {}
+    }
+    if (stageCiVerified === undefined) {
+      const shaToCheck = prHeadRef === stageBranch ? stageHeadSha || headSha : headSha || stageHeadSha;
+      stageCiVerified = false;
+      if (shaToCheck) {
+        try {
+          const checksData = await helpers.ghFetch(
+            env,
+            `/repos/${org}/${repoSlug}/commits/${shaToCheck}/check-runs?per_page=100`
+          );
+          const runs = Array.isArray(checksData?.check_runs) ? checksData.check_runs : [];
+          const completed = runs.filter(
+            (r) => r.status === "completed" && r.name !== ARBITRATION_CHECK_NAME
+          );
+          const hasFailed = completed.some(
+            (r) => !["success", "skipped", "neutral"].includes(String(r.conclusion || ""))
+          );
+          stageCiVerified = completed.length > 0 && !hasFailed;
+        } catch {}
+      }
+    }
+  }
+
+  // 4. Evaluate 5 Control-Plane Arbiters + Dynamic Downstream Consumer Arbiters + CG-ALGO-01 + GOV-STAGE-11
   const algorithmRegistry =
     options.algorithmRegistry !== undefined
       ? options.algorithmRegistry
@@ -1293,11 +1583,17 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
     prTitle: pr.title || "",
     prBody: pr.body || "",
     prAuthor,
-    prHeadRef: pr.head?.ref || "",
+    prHeadRef,
+    prBaseRef,
     headSha,
+    dokployStageEnabled,
+    stageBranch,
+    stageHeadSha,
+    stageCiVerified,
+    prComments,
     evaluatedAt,
     evaluationKind,
-    prLabels: (pr.labels || []).map((l) => (typeof l === "string" ? l : l?.name)).filter(Boolean),
+    prLabels: prLabelNames,
     isBot: isBotAuthor,
     isDependabot,
     files,

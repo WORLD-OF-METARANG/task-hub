@@ -3,7 +3,7 @@
   "organization": "WORLD-OF-METARANG",
   "legacy_organization": "iranpsc",
   "domain": "metarang.com",
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-22",
   "total_repositories": 41,
   "default_license_policy": "AGPL-3.0",
   "repositories": [
@@ -42,7 +42,9 @@
       "contributors": 10,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "stage_branch": "staging",
+      "dokploy_stage_enabled": true
     },
     {
       "name": "app-reactjs",
@@ -75,7 +77,9 @@
       "contributors": 8,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "stage_branch": "staging",
+      "dokploy_stage_enabled": true
     },
     {
       "name": "sso-web",
@@ -107,7 +111,9 @@
       "contributors": 5,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "stage_branch": "staging",
+      "dokploy_stage_enabled": true
     },
     {
       "name": "shop-3d-web",
@@ -141,7 +147,9 @@
       "contributors": 3,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "stage_branch": "staging",
+      "dokploy_stage_enabled": true
     },
     {
       "name": "faqhub-web",
@@ -172,7 +180,9 @@
       "contributors": 4,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "stage_branch": "staging",
+      "dokploy_stage_enabled": true
     },
     {
       "name": "map-web",
@@ -203,7 +213,9 @@
       "contributors": 5,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "stage_branch": "staging",
+      "dokploy_stage_enabled": true
     },
     {
       "name": "core-microservices",
@@ -234,7 +246,9 @@
       "contributors": 4,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "stage_branch": "staging",
+      "dokploy_stage_enabled": true
     },
     {
       "name": "sso-core",
@@ -264,7 +278,9 @@
       "contributors": 5,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "stage_branch": "staging",
+      "dokploy_stage_enabled": true
     },
     {
       "name": "admin-panel",
@@ -299,7 +315,9 @@
       "contributors": 7,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "stage_branch": "staging",
+      "dokploy_stage_enabled": true
     },
     {
       "name": "shop-3d-api",
@@ -332,7 +350,9 @@
       "contributors": 5,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "stage_branch": "staging",
+      "dokploy_stage_enabled": true
     },
     {
       "name": "faqhub-api",
@@ -364,7 +384,9 @@
       "contributors": 4,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "stage_branch": "staging",
+      "dokploy_stage_enabled": true
     },
     {
       "name": "i18n-engine",
@@ -419,7 +441,9 @@
       "contributors": 5,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "stage_branch": "staging",
+      "dokploy_stage_enabled": true
     },
     {
       "name": "world-3d-client",
@@ -763,7 +787,9 @@
       "contributors": 1,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "stage_branch": "staging",
+      "dokploy_stage_enabled": true
     },
     {
       "name": "ai-npc-engine",
@@ -800,7 +826,9 @@
       "contributors": 4,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "stage_branch": "staging",
+      "dokploy_stage_enabled": true
     },
     {
       "name": "ui-ux",
