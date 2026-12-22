@@ -4,9 +4,9 @@
 
 | شاخه علمی | تعداد مخازن | تسک‌های صف | فایل مرجع |
 | :--- | :---: | :---: | :--- |
-| **معماری رابط کاربری، تجربه کاربری و دیزاین سیستم** (`UI/UX Architecture & Spatial Design Systems`) | 1 | 8 | [ui-ux-design-systems.md](./ui-ux-design-systems.md) |
+| **معماری رابط کاربری، تجربه کاربری و دیزاین سیستم** (`UI/UX Architecture & Spatial Design Systems`) | 1 | 9 | [ui-ux-design-systems.md](./ui-ux-design-systems.md) |
 | **مهندسی فرانت‌اند مدرن، وب‌اپلیکیشن و رندرینگ وب** (`Modern Frontend Engineering & Web Rendering`) | 6 | 49 | [frontend-engineering.md](./frontend-engineering.md) |
-| **سیستم‌های توزیع‌شده، میکروسرویس و مهندسی بک‌اند** (`Distributed Systems, Microservices & Backend Engineering`) | 7 | 58 | [backend-distributed.md](./backend-distributed.md) |
+| **سیستم‌های توزیع‌شده، میکروسرویس و مهندسی بک‌اند** (`Distributed Systems, Microservices & Backend Engineering`) | 7 | 59 | [backend-distributed.md](./backend-distributed.md) |
 | **موتور بازی‌سازی یونیتی ۶، دنیای سه‌بعدی و GIS** (`3D Spatial Worlds, Unity 6 & Geospatial Systems`) | 4 | 19 | [3d-spatial-unity.md](./3d-spatial-unity.md) |
 | **بلاک‌چین، قراردادهای هوشمند، توکنومیکس و حاکمیت دائو** (`Blockchain, Smart Contracts, Tokenomics & DAO Governance`) | 7 | 33 | [blockchain-cryptography.md](./blockchain-cryptography.md) |
 | **هوش مصنوعی، پروتکل MCP و عامل‌های نیمه‌هوشمند** (`Artificial Intelligence, MCP & Autonomous Agents`) | 3 | 14 | [ai-agents-mcp.md](./ai-agents-mcp.md) |

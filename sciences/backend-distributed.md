@@ -77,6 +77,7 @@
 | `MR-FIX-I18NEN-SEC-I18N-05` | `EP-ORG-AUDIT-00` | `i18n-engine` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
 | `MR-FIX-I18NEN-SEC-I18N-06` | `EP-ORG-AUDIT-00` | `i18n-engine` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
 | `MR-RCA-CORE-MICROSERVICES-183` | `EP-INFRA-00` | `core-microservices` | `L3-advanced` | **700** | `2.2.0` | `in-progress` |
+| `MR-RCA-I18N-ENGINE-36` | `EP-INFRA-00` | `i18n-engine` | `L3-advanced` | **625** | `2.2.0` | `in-progress` |
 
 ## برترین مجریان تأییدشده این شاخه
 

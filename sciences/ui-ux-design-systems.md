@@ -21,6 +21,7 @@
 | `MR-FIX-UIUX-SEC-UI-03` | `EP-ORG-AUDIT-00` | `ui-ux` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
 | `MR-FIX-UIUX-SEC-UI-05` | `EP-ORG-AUDIT-00` | `ui-ux` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
 | `MR-FIX-UIUX-SEC-UI-06` | `EP-ORG-AUDIT-00` | `ui-ux` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-RCA-UI-UX-24` | `EP-INFRA-00` | `ui-ux` | `L3-advanced` | **550** | `2.2.0` | `in-progress` |
 
 ## برترین مجریان تأییدشده این شاخه
 
