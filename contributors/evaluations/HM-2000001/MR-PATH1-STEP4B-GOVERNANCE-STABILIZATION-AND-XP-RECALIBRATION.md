@@ -1,10 +1,10 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION
 
-- **مخزن:** `WORLD-OF-METARANG/.github`
-- **شاخه علمی:** `governance-org-profile`
+- **مخزن:** `WORLD-OF-METARANG/i18n-engine`
+- **شاخه علمی:** `backend-distributed`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/.github/pull/11
-- **تاریخ مرج:** 2026-12-22T12:24:48Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/i18n-engine/pull/35
+- **تاریخ مرج:** 2026-12-22T12:24:54Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
@@ -18,7 +18,7 @@
 
 ---
 
-<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION","citizen_id":"HM-2000001","head_sha":"5091e637d41a4d80701a1dc2d627986c083fdba7","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":100,"override":false} -->
+<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION","citizen_id":"HM-2000001","head_sha":"3e681ede9d7b5376bad4f748f233f06d6cbc4126","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":100,"override":false} -->
 ### 🤖 گزارش گیت هوشمند انطباق تسک — Gemini AI Spec Gate (✅ PASS)
 
 | شاخص ارزیابی | نتیجه |
@@ -28,6 +28,6 @@
 | امتیاز مستندسازی و خوانایی | **100 / 100** |
 
 **تحلیل تخصصی (قابل ثبت در کارنامه مجری):**
-پوسته حفاظتی و ارتقای متادیتا برای metarang-core.yml به نسخه v2.5.0 با موفقیت انجام شد. حذف رویداد labeled و تنظیم دقیق مکانیزم concurrency و تفکیک سطح دسترسی least-privilege به طور کامل پیاده‌سازی شده و تمامی تست‌ها و استانداردهای حاکمیتی Task-Hub #158 با موفقیت پوشش داده شد.
+پوسته حفاظتی و پایدارسازی گردش‌کار متارنگ (.github/workflows/metarang-core.yml) با موفقیت به نسخه v2.5.0 ارتقا یافت. با حذف رویداد برچسب‌گذاری (labeled) از تریگر pull_request و افزودن مدیریت همزمانی (concurrency)، از ایجاد توفان‌های اجرایی ناشی از فعالیت ربات‌های حاکمیتی جلوگیری شد. تمامی الزامات امنیتی، حقوقی و انطباق با تسک هاب شماره ۱۵۸ رعایت شده است.
 
 **تمامی الزامات اصلی تسک پوشش داده شده‌اند.**
