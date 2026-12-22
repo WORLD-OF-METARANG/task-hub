@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-22T08:35:39Z",
+  "manifest_sha256": "0e12597cfa63762f4137765c2769a991eb772f2812ce95604b5171f6d403d8dc",
+  "tab_count": 10,
+  "tabs": {
+    "Discussions_Queue": {
+      "tab_order": 1,
+      "tab_id": "discussions_queue",
+      "sheet_id": 1003,
+      "gid": 1003,
+      "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1003#gid=1003"
+    },
+    "Repo_Registry": {
+      "tab_order": 2,
+      "tab_id": "repo_registry",
+      "sheet_id": 0,
+      "gid": 0,
+      "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=0#gid=0"
+    },
+    "Issues_Queue": {
+      "tab_order": 3,
+      "tab_id": "issues_queue",
+      "sheet_id": 1002,
+      "gid": 1002,
+      "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1002#gid=1002"
+    },
+    "Dashboard_Summary": {
+      "tab_order": 4,
+      "tab_id": "dashboard_summary",
+      "sheet_id": 1001,
+      "gid": 1001,
+      "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1001#gid=1001"
+    },
+    "Repo_Readmes_Master": {
+      "tab_order": 5,
+      "tab_id": "repo_readmes_master",
+      "sheet_id": 656180027,
+      "gid": 656180027,
+      "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=656180027#gid=656180027"
+    },
+    "Org_Audit_Snapshots": {
+      "tab_order": 6,
+      "tab_id": "org_audit_snapshots",
+      "sheet_id": 1005,
+      "gid": 1005,
+      "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1005#gid=1005"
+    },
+    "Contributors_Master": {
+      "tab_order": 7,
+      "tab_id": "contributors_master",
+      "sheet_id": 483767247,
+      "gid": 483767247,
+      "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=483767247#gid=483767247"
+    },
+    "Forensic_Bugs_Tracker": {
+      "tab_order": 8,
+      "tab_id": "forensic_bugs_tracker",
+      "sheet_id": 491700838,
+      "gid": 491700838,
+      "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=491700838#gid=491700838"
+    },
+    "Historical_Tasks_Catalog": {
+      "tab_order": 9,
+      "tab_id": "historical_tasks_catalog",
+      "sheet_id": 25717900,
+      "gid": 25717900,
+      "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=25717900#gid=25717900"
+    },
+    "Core_Algorithms_Registry": {
+      "tab_order": 10,
+      "tab_id": "core_algorithms_registry",
+      "sheet_id": 1804485187,
+      "gid": 1804485187,
+      "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1804485187#gid=1804485187"
+    }
+  }
+}
