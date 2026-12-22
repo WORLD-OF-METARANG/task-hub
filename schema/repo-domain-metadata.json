@@ -1,0 +1,906 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Declarative repository domain, topology, cluster, and governance metadata for task-hub scripts and worker (AE-HC-02 compliant).",
+  "repo_short_codes": {
+    "web-nextjs": "WN",
+    "app-reactjs": "AR",
+    "sso-web": "SSOW",
+    "shop-3d-web": "S3DW",
+    "faqhub-web": "FQW",
+    "map-web": "MAPW",
+    "core-microservices": "CMS",
+    "sso-core": "SSOC",
+    "admin-panel": "ADM",
+    "shop-3d-api": "S3DA",
+    "faqhub-api": "FQA",
+    "i18n-engine": "I18N",
+    "map-api": "MAPA",
+    "world-3d-client": "W3DC",
+    "world-3d-server": "W3DS",
+    "assets-3d-models": "A3DM",
+    "geo-maps": "GEO",
+    "token-psc": "PSC",
+    "token-psd": "PSD",
+    "contracts-citizen-levels": "CCL",
+    "contracts-sovereign-assets": "CSA",
+    "defi-uniswap-liquidity": "DEFI",
+    "blockchain-abi": "ABI",
+    "dao-governance": "DAO",
+    "ai-mcp-server": "MCP",
+    "ai-npc-engine": "NPC",
+    "ui-ux": "UIUX",
+    "security-http3-api": "H3",
+    ".github": "GH",
+    "ci-actions": "CI",
+    "task-hub": "TH",
+    "repo-topology": "RT",
+    "core-algorithms": "ALG",
+    "github-bale-router": "BR",
+    "metarang-media": "MED",
+    "code-graph": "CG",
+    "shared-contracts": "SC",
+    "shared-sdk": "SDK",
+    "executive-specs": "ES",
+    "audit-engine": "AE",
+    "multiverse-foundation": "MFL"
+  },
+  "forensic_parent_tracker_by_repo": {
+    "shop-3d-web": {
+      "number": 77,
+      "uid": "MR-AUDIT-REM-01",
+      "cluster": "3D Marketplace & Assets"
+    },
+    "shop-3d-api": {
+      "number": 77,
+      "uid": "MR-AUDIT-REM-01",
+      "cluster": "3D Marketplace & Assets"
+    },
+    "assets-3d-models": {
+      "number": 77,
+      "uid": "MR-AUDIT-REM-01",
+      "cluster": "3D Marketplace & Assets"
+    },
+    "sso-web": {
+      "number": 78,
+      "uid": "MR-AUDIT-REM-02",
+      "cluster": "Core Backend, SSO & API Security"
+    },
+    "core-microservices": {
+      "number": 78,
+      "uid": "MR-AUDIT-REM-02",
+      "cluster": "Core Backend, SSO & API Security"
+    },
+    "sso-core": {
+      "number": 78,
+      "uid": "MR-AUDIT-REM-02",
+      "cluster": "Core Backend, SSO & API Security"
+    },
+    "admin-panel": {
+      "number": 78,
+      "uid": "MR-AUDIT-REM-02",
+      "cluster": "Core Backend, SSO & API Security"
+    },
+    "security-http3-api": {
+      "number": 78,
+      "uid": "MR-AUDIT-REM-02",
+      "cluster": "Core Backend, SSO & API Security"
+    },
+    ".github": {
+      "number": 79,
+      "uid": "MR-AUDIT-REM-03",
+      "cluster": "DevSecOps & Git Governance"
+    },
+    "ci-actions": {
+      "number": 79,
+      "uid": "MR-AUDIT-REM-03",
+      "cluster": "DevSecOps & Git Governance"
+    },
+    "github-bale-router": {
+      "number": 79,
+      "uid": "MR-AUDIT-REM-03",
+      "cluster": "DevSecOps & Git Governance"
+    },
+    "faqhub-web": {
+      "number": 80,
+      "uid": "MR-AUDIT-REM-04",
+      "cluster": "Knowledge Base, AI & Media"
+    },
+    "faqhub-api": {
+      "number": 80,
+      "uid": "MR-AUDIT-REM-04",
+      "cluster": "Knowledge Base, AI & Media"
+    },
+    "ai-mcp-server": {
+      "number": 80,
+      "uid": "MR-AUDIT-REM-04",
+      "cluster": "Knowledge Base, AI & Media"
+    },
+    "ai-npc-engine": {
+      "number": 80,
+      "uid": "MR-AUDIT-REM-04",
+      "cluster": "Knowledge Base, AI & Media"
+    },
+    "metarang-media": {
+      "number": 80,
+      "uid": "MR-AUDIT-REM-04",
+      "cluster": "Knowledge Base, AI & Media"
+    },
+    "task-hub": {
+      "number": 81,
+      "uid": "MR-AUDIT-REM-05",
+      "cluster": "Task, Algorithms & Code Graph"
+    },
+    "repo-topology": {
+      "number": 81,
+      "uid": "MR-AUDIT-REM-05",
+      "cluster": "Task, Algorithms & Code Graph"
+    },
+    "core-algorithms": {
+      "number": 81,
+      "uid": "MR-AUDIT-REM-05",
+      "cluster": "Task, Algorithms & Code Graph"
+    },
+    "code-graph": {
+      "number": 81,
+      "uid": "MR-AUDIT-REM-05",
+      "cluster": "Task, Algorithms & Code Graph"
+    },
+    "shared-contracts": {
+      "number": 81,
+      "uid": "MR-AUDIT-REM-05",
+      "cluster": "Task, Algorithms & Code Graph"
+    },
+    "shared-sdk": {
+      "number": 81,
+      "uid": "MR-AUDIT-REM-05",
+      "cluster": "Task, Algorithms & Code Graph"
+    },
+    "executive-specs": {
+      "number": 81,
+      "uid": "MR-AUDIT-REM-05",
+      "cluster": "Task, Algorithms & Code Graph"
+    },
+    "web-nextjs": {
+      "number": 82,
+      "uid": "MR-AUDIT-REM-06",
+      "cluster": "UI/UX, Frontend & i18n"
+    },
+    "app-reactjs": {
+      "number": 82,
+      "uid": "MR-AUDIT-REM-06",
+      "cluster": "UI/UX, Frontend & i18n"
+    },
+    "i18n-engine": {
+      "number": 82,
+      "uid": "MR-AUDIT-REM-06",
+      "cluster": "UI/UX, Frontend & i18n"
+    },
+    "ui-ux": {
+      "number": 82,
+      "uid": "MR-AUDIT-REM-06",
+      "cluster": "UI/UX, Frontend & i18n"
+    },
+    "map-web": {
+      "number": 83,
+      "uid": "MR-AUDIT-REM-07",
+      "cluster": "Unity 3D World & National GIS Map"
+    },
+    "map-api": {
+      "number": 83,
+      "uid": "MR-AUDIT-REM-07",
+      "cluster": "Unity 3D World & National GIS Map"
+    },
+    "world-3d-client": {
+      "number": 83,
+      "uid": "MR-AUDIT-REM-07",
+      "cluster": "Unity 3D World & National GIS Map"
+    },
+    "world-3d-server": {
+      "number": 83,
+      "uid": "MR-AUDIT-REM-07",
+      "cluster": "Unity 3D World & National GIS Map"
+    },
+    "geo-maps": {
+      "number": 83,
+      "uid": "MR-AUDIT-REM-07",
+      "cluster": "Unity 3D World & National GIS Map"
+    },
+    "token-psc": {
+      "number": 84,
+      "uid": "MR-AUDIT-REM-08",
+      "cluster": "Web3, Blockchain & DeFi"
+    },
+    "token-psd": {
+      "number": 84,
+      "uid": "MR-AUDIT-REM-08",
+      "cluster": "Web3, Blockchain & DeFi"
+    },
+    "contracts-citizen-levels": {
+      "number": 84,
+      "uid": "MR-AUDIT-REM-08",
+      "cluster": "Web3, Blockchain & DeFi"
+    },
+    "contracts-sovereign-assets": {
+      "number": 84,
+      "uid": "MR-AUDIT-REM-08",
+      "cluster": "Web3, Blockchain & DeFi"
+    },
+    "defi-uniswap-liquidity": {
+      "number": 84,
+      "uid": "MR-AUDIT-REM-08",
+      "cluster": "Web3, Blockchain & DeFi"
+    },
+    "blockchain-abi": {
+      "number": 84,
+      "uid": "MR-AUDIT-REM-08",
+      "cluster": "Web3, Blockchain & DeFi"
+    },
+    "dao-governance": {
+      "number": 84,
+      "uid": "MR-AUDIT-REM-08",
+      "cluster": "Web3, Blockchain & DeFi"
+    },
+    "audit-engine": {
+      "number": 131,
+      "uid": "MR-AUDIT-REM-09",
+      "cluster": "Autonomous Audit Engine & Compliance Vault"
+    }
+  },
+  "forensic_domain_by_repo": {
+    "core-microservices": "golang",
+    "sso-core": "golang",
+    "world-3d-server": "golang",
+    "admin-panel": "laravel",
+    "faqhub-api": "laravel",
+    "map-api": "laravel",
+    "shop-3d-api": "laravel",
+    "web-nextjs": "nextjs",
+    "faqhub-web": "nextjs",
+    "map-web": "nextjs",
+    "shop-3d-web": "nextjs",
+    "sso-web": "nextjs",
+    "app-reactjs": "react",
+    "ui-ux": "ui-ux",
+    "i18n-engine": "ui-ux",
+    "world-3d-client": "unity",
+    "assets-3d-models": "3d-assets",
+    "geo-maps": "gis",
+    "token-psc": "blockchain",
+    "token-psd": "blockchain",
+    "contracts-citizen-levels": "blockchain",
+    "contracts-sovereign-assets": "blockchain",
+    "defi-uniswap-liquidity": "blockchain",
+    "blockchain-abi": "blockchain",
+    "dao-governance": "blockchain",
+    "ai-mcp-server": "ai-mcp",
+    "ai-npc-engine": "ai-mcp",
+    "code-graph": "ai-mcp",
+    "metarang-media": "ai-mcp",
+    "multiverse-foundation": "ai-mcp",
+    ".github": "devops",
+    "ci-actions": "devops",
+    "github-bale-router": "devops",
+    "security-http3-api": "devops",
+    "audit-engine": "devops",
+    "task-hub": "devops",
+    "repo-topology": "devops",
+    "core-algorithms": "devops",
+    "shared-contracts": "devops",
+    "shared-sdk": "devops",
+    "executive-specs": "devops"
+  },
+  "control_plane_weights": {
+    "task-hub": 22.0,
+    "ci-actions": 14.0,
+    "audit-engine": 12.0,
+    "executive-specs": 10.0,
+    "repo-topology": 10.0,
+    "github-bale-router": 10.0,
+    "code-graph": 7.0,
+    "ai-mcp-server": 6.0,
+    "metarang-media": 5.0,
+    ".github": 4.0
+  },
+  "device_tier_map": {
+    "tier1_iot_mcu": {
+      "label": "Tier 1 — Ultra-Constrained IoT / MCU / Low-Bandwidth Telemetry",
+      "enabling_repos": [
+        "core-algorithms",
+        "geo-maps",
+        "github-bale-router",
+        "map-api",
+        "multiverse-foundation",
+        "security-http3-api",
+        "shared-contracts"
+      ],
+      "weight": 0.2
+    },
+    "tier2_edge_workers": {
+      "label": "Tier 2 — Edge Workers & Serverless Compute (Cloudflare / MCP)",
+      "enabling_repos": [
+        "ai-mcp-server",
+        "audit-engine",
+        "ci-actions",
+        "code-graph",
+        "dao-governance",
+        "github-bale-router",
+        "multiverse-foundation",
+        "task-hub"
+      ],
+      "weight": 0.25
+    },
+    "tier3_web_mobile_portal": {
+      "label": "Tier 3 — Standard Web / Mobile / Desktop Portals (Next.js / React / 7-Lang)",
+      "enabling_repos": [
+        "admin-panel",
+        "app-reactjs",
+        "faqhub-web",
+        "i18n-engine",
+        "map-web",
+        "multiverse-foundation",
+        "shared-sdk",
+        "shop-3d-web",
+        "sso-web",
+        "ui-ux",
+        "web-nextjs"
+      ],
+      "weight": 0.3
+    },
+    "tier4_spatial_3d_xr": {
+      "label": "Tier 4 — Spatial 3D / Unity 6 / WebGL / XR Clients",
+      "enabling_repos": [
+        "assets-3d-models",
+        "geo-maps",
+        "multiverse-foundation",
+        "shop-3d-api",
+        "shop-3d-web",
+        "world-3d-client",
+        "world-3d-server"
+      ],
+      "weight": 0.25
+    }
+  },
+  "open_wave_pr_overlay": {
+    "ai-npc-engine": [
+      "stage3-ai-mcp",
+      "7/7 STAGED (PR #117)"
+    ],
+    "ui-ux": [
+      "stage4-ui-i18n",
+      "7/7 STAGED (PR #23)"
+    ],
+    "web-nextjs": [
+      "stage5a-frontend-core",
+      "7/7 STAGED (PR #246)"
+    ],
+    "app-reactjs": [
+      "stage5a-frontend-core",
+      "7/7 STAGED (PR #214)"
+    ],
+    "sso-web": [
+      "stage5a-frontend-core",
+      "7/7 STAGED (PR #27)"
+    ],
+    "shop-3d-web": [
+      "stage5b-portals",
+      "7/7 STAGED (PR #22)"
+    ],
+    "faqhub-web": [
+      "stage5b-portals",
+      "7/7 STAGED (PR #24)"
+    ],
+    "admin-panel": [
+      "stage5b-portals",
+      "7/7 STAGED (PR #124)"
+    ],
+    "map-web": [
+      "stage5b-portals",
+      "7/7 STAGED (PR #16)"
+    ],
+    "core-microservices": [
+      "stage6-backend",
+      "7/7 STAGED (PR #248)"
+    ],
+    "shop-3d-api": [
+      "stage6-backend",
+      "7/7 STAGED (PR #48)"
+    ],
+    "faqhub-api": [
+      "stage6-backend",
+      "7/7 STAGED (PR #43)"
+    ],
+    "map-api": [
+      "stage6-backend",
+      "7/7 STAGED (PR #33)"
+    ],
+    "world-3d-client": [
+      "stage7-spatial-gis",
+      "7/7 STAGED (PR #37)"
+    ],
+    "world-3d-server": [
+      "stage7-spatial-gis",
+      "7/7 STAGED (PR #17)"
+    ],
+    "token-psc": [
+      "stage8a-web3",
+      "7/7 STAGED (PR #29)"
+    ],
+    "token-psd": [
+      "stage8a-web3",
+      "7/7 STAGED (PR #11)"
+    ],
+    "contracts-citizen-levels": [
+      "stage8b-web3",
+      "7/7 STAGED (PR #49)"
+    ],
+    "contracts-sovereign-assets": [
+      "stage8b-web3",
+      "7/7 STAGED (PR #58)"
+    ],
+    "dao-governance": [
+      "stage8b-web3",
+      "7/7 STAGED (PR #6)"
+    ]
+  },
+  "taxonomy_domain_overrides": {
+    "ui-ux": "ui-ux",
+    "app-reactjs": "react",
+    "admin-panel": "laravel",
+    "shop-3d-api": "laravel",
+    "faqhub-api": "laravel",
+    "map-api": "gis",
+    "geo-maps": "gis",
+    "assets-3d-models": "3d-assets",
+    "world-3d-client": "unity",
+    "world-3d-server": "unity"
+  },
+  "hub_exempt_repos": [
+    ".github",
+    "task-hub"
+  ],
+  "preflight_vault_repos": {
+    "constitution": "executive-specs",
+    "topology": "repo-topology",
+    "audit": "audit-engine",
+    "algorithms": "core-algorithms",
+    "ci_actions": "ci-actions",
+    "code_graph": "code-graph",
+    "hub": "task-hub",
+    "org_profile": ".github"
+  },
+  "mfl_pool_buckets": {
+    "edge_ai_security": [
+      "github-bale-router",
+      "ai-mcp-server",
+      "ai-npc-engine",
+      "code-graph",
+      "security-http3-api"
+    ],
+    "constitutional_governance": [
+      "task-hub",
+      "ci-actions",
+      "audit-engine",
+      ".github",
+      "repo-topology",
+      "executive-specs",
+      "core-algorithms",
+      "metarang-media",
+      "shared-contracts",
+      "multiverse-foundation"
+    ],
+    "blockchain_extra": [
+      "dao-governance",
+      "blockchain-abi"
+    ],
+    "spatial_3d_extra": [
+      "world-3d-client",
+      "world-3d-server",
+      "assets-3d-models",
+      "geo-maps",
+      "map-api",
+      "map-web"
+    ],
+    "backend_extra": [
+      "admin-panel",
+      "sso-core",
+      "core-microservices",
+      "shop-3d-api",
+      "faqhub-api"
+    ],
+    "audit_repo": "audit-engine",
+    "default_pilot_repo": "web-nextjs"
+  },
+  "org_repo_manager_overrides": {
+    "desc_overrides": {
+      "faqhub-web": "Modern RTL-friendly Next.js 15 & React 19 Q&A frontend for MetaRang FaqHub with OAuth login and level-based moderation.",
+      "faqhub-api": "Laravel 13 & PHP 8.4 backend API for MetaRang FaqHub featuring Q&A management, tagging, voting, moderation, and citizen-level verification.",
+      "assets-3d-models": "Official open-source 3D assets repository for MetaRang (GLB/KTX2 with automated validation) under CC BY-NC-SA 4.0 Dual-License policy."
+    }
+  },
+  "rca_correlator": {
+    "topology_repo": "repo-topology",
+    "code_graph_repo": "code-graph",
+    "primary_backend_repo": "core-microservices",
+    "excluded_runtime_upstreams": [
+      "ci-actions",
+      "multiverse-foundation",
+      ".github",
+      "audit-engine"
+    ]
+  },
+  "cross_repo_consumer_arbiter": {
+    "default_consumer_graph": {
+      "core-microservices": [
+        "web-nextjs",
+        "app-reactjs",
+        "admin-panel",
+        "world-3d-client",
+        "world-3d-server",
+        "shop-3d-web",
+        "faqhub-web",
+        "map-web"
+      ],
+      "sso-core": [
+        "sso-web",
+        "web-nextjs",
+        "app-reactjs",
+        "admin-panel",
+        "shop-3d-web",
+        "faqhub-web",
+        "map-web",
+        "ai-mcp-server"
+      ],
+      "shop-3d-api": [
+        "shop-3d-web",
+        "world-3d-client",
+        "admin-panel"
+      ],
+      "faqhub-api": [
+        "faqhub-web",
+        "web-nextjs"
+      ],
+      "map-api": [
+        "map-web",
+        "world-3d-client"
+      ],
+      "shared-contracts": [
+        "shared-sdk",
+        "core-microservices",
+        "sso-core",
+        "web-nextjs",
+        "app-reactjs",
+        "world-3d-client",
+        "ai-mcp-server"
+      ],
+      "shared-sdk": [
+        "web-nextjs",
+        "app-reactjs",
+        "sso-web",
+        "shop-3d-web",
+        "faqhub-web",
+        "map-web",
+        "admin-panel"
+      ],
+      "blockchain-abi": [
+        "shared-contracts",
+        "shared-sdk",
+        "web-nextjs",
+        "app-reactjs",
+        "world-3d-client"
+      ],
+      "i18n-engine": [
+        "shared-contracts",
+        "shared-sdk",
+        "web-nextjs",
+        "app-reactjs",
+        "sso-web",
+        "shop-3d-web",
+        "faqhub-web",
+        "admin-panel",
+        "ui-ux"
+      ]
+    },
+    "client_consumer_repos": [
+      "web-nextjs",
+      "app-reactjs",
+      "shop-3d-web",
+      "faqhub-web",
+      "sso-web",
+      "map-web",
+      "admin-panel",
+      "world-3d-client",
+      "world-3d-server",
+      "shared-sdk",
+      "shared-contracts",
+      "core-microservices",
+      "sso-core",
+      "ai-mcp-server",
+      "ui-ux"
+    ],
+    "consumer_priority_order": [
+      "web-nextjs",
+      "app-reactjs",
+      "world-3d-client",
+      "sso-web",
+      "shop-3d-web",
+      "faqhub-web",
+      "map-web",
+      "admin-panel",
+      "shared-sdk"
+    ]
+  },
+  "historical_event_milestones": [
+    {
+      "canonicalId": "NEWS:ORG-LAUNCH-V23",
+      "categorySlug": "news",
+      "badgePrefix": "ECOSYSTEM NEWS",
+      "uid": "ORG-METARANG-V2.3",
+      "targetRepo": "metarang-media",
+      "titleEn": "Official Launch of WORLD-OF-METARANG Active Multi-Repository Open-Source Ecosystem & Governance v2.3",
+      "titleFa": "راه‌اندازی رسمی اکوسیستم متن‌باز چندمخزنی پویا WORLD-OF-METARANG و زیرساخت حاکمیتی نسخه ۲.۳",
+      "summaryEn": "WORLD-OF-METARANG unifies active open-source repositories (governed dynamically via repo-registry.json) across Web3 (Arbitrum One), Golang microservices, Unity 6 3D clients, PostGIS spatial maps, 7-language localization, and Edge AI MCP gateways under a transparent specialist credit ledger.",
+      "summaryFa": "سازمان بین‌المللی WORLD-OF-METARANG با یکپارچه‌سازی تمامی مخازن فعال متن‌باز در حوزه‌های بلاک‌چین، میکروسرویس‌های Go، دنیای سه‌بعدی Unity 6، نقشه مکانی، موتور ۷ زبانه و هوش مصنوعی لبه، زیرساخت حاکمیتی و کارنامه شفاف متخصصان نسخه ۲.۳ را عملیاتی کرد.",
+      "sourceUrl": "https://github.com/WORLD-OF-METARANG"
+    },
+    {
+      "canonicalId": "EXEC:CHARTER-V23",
+      "categorySlug": "executive-docs",
+      "badgePrefix": "EXECUTIVE CHARTER",
+      "uid": "GOV-CHARTER-V2.3",
+      "targetRepo": "task-hub",
+      "titleEn": "Constitutional Issue-First Governance, 4 Zero-Override Hard Gates & Bidirectional Media Back-Links",
+      "titleFa": "منشور حاکمیتی ثبت تسک، دروازه‌های چهارگانه Zero-Override و لینک‌سازی بازگشتی رسانه",
+      "summaryEn": "Establishes task-hub as the single point of task intake, enforces 4 blocking CI/Security/AI gates via ci-actions@v2, automates specialist XP & resume attribution, and links every engineering milestone bidirectionally with Organization Discussions.",
+      "summaryFa": "تثبیت مخزن task-hub به‌عنوان درگاه واحد تعریف تسک، اعمال ۴ دروازه مسدودکننده تست، امنیت و تطبیق مشخصات هوش مصنوعی، ثبت خودکار امتیاز در رزومه بین‌الملل و لینک‌سازی دوطرفه با دیسکاشن‌های سازمان.",
+      "sourceUrl": "https://github.com/WORLD-OF-METARANG/task-hub"
+    },
+    {
+      "canonicalId": "EXEC:INFRA-READINESS-SIGNOFF",
+      "categorySlug": "executive-docs",
+      "badgePrefix": "AUDIT SIGN-OFF",
+      "uid": "AUDIT-v2026.12.18-READINESS",
+      "targetRepo": "ci-actions",
+      "titleEn": "End-to-End Infrastructure Readiness Sign-Off Certificate (EP-INFRA-00 Completed)",
+      "titleFa": "گواهی رسمی آماده‌باش کامل زیرساخت‌های سازمان و تکمیل اپیک EP-INFRA-00",
+      "summaryEn": "Formal verification across task-hub, ci-actions@v2, code-graph, ai-mcp-server, shared-contracts, shared-sdk, blockchain-abi, i18n-engine, github-bale-router, metarang-media, and security-http3-api unlocking product execution waves.",
+      "summaryFa": "تأییدیه رسمی ممیزی سرتاسری زیرساخت‌های ۱۱گانه سازمان و بازگشایی رسمی موج‌های اجرایی اپیک‌های ورود به ملک، تقویم، اتحاد و تست بار ایجنتی.",
+      "sourceUrl": "https://github.com/WORLD-OF-METARANG/task-hub/issues/41"
+    },
+    {
+      "canonicalId": "EXEC:ALLIANCE-ARCH-V2",
+      "categorySlug": "executive-docs",
+      "badgePrefix": "ARCHITECTURE RFC",
+      "uid": "EP-ALN-00-SPEC",
+      "targetRepo": "executive-specs",
+      "titleEn": "Contract-First Alliance Ecosystem, Dual Collaborative Land Gate & 1300-Level Citizenship Spec",
+      "titleFa": "مشخصات کلان سامانه اتحاد، شرط دو زمین مشارکتی و اتصال به الگوریتم ۱۳۰۰ سطح شهروندی",
+      "summaryEn": "Defines the 4-wave cross-repository architecture for MetaRang Alliances including 2-parcel escrow gating, Uniswap V3 PSC/PSD treasury, 3D marketplace booths, and Zero-Leak STEALTH_HIDDEN privacy.",
+      "summaryFa": "تعریف معماری ۴ موجی سامانه اتحاد شامل قفل حداقل ۲ زمین مشارکتی، خزانه PSC/PSD متصل به استخر نقدینگی، غرفه مارکت‌پلیس سه‌بعدی و حفاظت کامل از اتحادهای مخفی.",
+      "sourceUrl": "https://github.com/WORLD-OF-METARANG/task-hub/issues/24"
+    },
+    {
+      "canonicalId": "EXEC:PROPERTY-ENTRY-SPEC",
+      "categorySlug": "executive-docs",
+      "badgePrefix": "ARCHITECTURE RFC",
+      "uid": "EP-ENTRY-00-SPEC",
+      "targetRepo": "shared-contracts",
+      "titleEn": "Authoritative 3D Property-Entry & Cross-Platform Calendar Synchronization Specification",
+      "titleFa": "سند معماری ورود معتبر به ملک سه‌بعدی و همگام‌سازی تقویم میان‌مخزنی",
+      "summaryEn": "Specifies gRPC/Protobuf & WebSocket contracts connecting core-microservices, world-3d-server, app-reactjs, and i18n-engine for real-time citizen property entry and event scheduling.",
+      "summaryFa": "تعیین قراردادهای gRPC/Protobuf و WebSocket میان میکروسرویس‌های هسته، سرور سه‌بعدی یونیتی و کلاینت ری‌اکت جهت ورود امن شهروندان به املاک و مدیریت تقویم رویدادها.",
+      "sourceUrl": "https://github.com/WORLD-OF-METARANG/shared-contracts"
+    },
+    {
+      "canonicalId": "ALGO:MULTI-REPO-EQUITY-XP",
+      "categorySlug": "algorithms",
+      "badgePrefix": "ALGORITHM SPEC",
+      "uid": "ALGO-XP-EQUITY-V2.3",
+      "targetRepo": "task-hub",
+      "titleEn": "Effort-Preserving Multi-Repo XP Equity Pool (gamma) & 5-KPI Execution Quality Scoring",
+      "titleFa": "فرمول ریاضی استخر هم‌افزایی امتیاز چندمخزنی و ارزیابی ۵ شاخص کیفیت اجرا",
+      "summaryEn": "Prevents multi-PR score inflation while protecting specialist engineering rights across N repositories via Pool(N) = S_task * min(2.0, 1 + 0.25*(N-1)) combined with 5 weighted KPI multipliers.",
+      "summaryFa": "جلوگیری از تورم کاذب امتیاز در تسک‌های چندمخزنی هم‌زمان با حفظ کامل حقوق مهندسی متخصصان از طریق ضریب سربار مخازن مستقل و ۵ شاخص کیفی ارزیابی کد.",
+      "sourceUrl": "https://github.com/WORLD-OF-METARANG/task-hub"
+    },
+    {
+      "canonicalId": "ALGO:USL-1M-CCU-SSU",
+      "categorySlug": "algorithms",
+      "badgePrefix": "SCALABILITY MATH",
+      "uid": "ALGO-USL-SSU-1M",
+      "targetRepo": "core-algorithms",
+      "titleEn": "Universal Scalability Law (1M CCU), 3x Pioneer Bonus, 36-Day Reverse Timer & 100% Stability Share Pool",
+      "titleFa": "مدل ریاضی ظرفیت ۱ میلیون کاربر هم‌زمان (USL)، پاداش ۳ برابری پیشگام، تایمر ۳۶ روزه و واحد سهم پایداری",
+      "summaryEn": "Models contention (sigma) and coherency locks (kappa) up to 1,000,000 concurrent users, awards 3.0x on a specialist's first bottleneck fix, decays velocity bonus smoothly over 864h with zero penalty floor, and normalizes 100% Organization Stability Share.",
+      "summaryFa": "مدل‌سازی ریاضی گلوگاه‌ها تا سقف ۱ میلیون کاربر هم‌زمان همراه با پاداش ۳ برابری اولین حل گلوگاه، تایمر معکوس ترکیبی ۳۶ روزه بدون جریمه منفی و توزیع ۱۰۰٪ سهم پایداری سازمان.",
+      "sourceUrl": "https://github.com/WORLD-OF-METARANG/core-algorithms"
+    },
+    {
+      "canonicalId": "ALGO:CITIZEN-1300-ALLIANCE",
+      "categorySlug": "algorithms",
+      "badgePrefix": "GOVERNANCE MATH",
+      "uid": "MR-ALN-01-ALGO",
+      "targetRepo": "core-algorithms",
+      "titleEn": "1300-Level Exponential Alliance Capacity, Equity Dilution & Sybil-Resistant Weighted Voting",
+      "titleFa": "الگوریتم ظرفیت تصاعدی ۱۳۰۰ سطح شهروندی، رقیق‌شدگی سهام و رأی‌گیری مقاوم در برابر سیبیل",
+      "summaryEn": "Overflow-safe mathematical formulation linking Founding_Level_Threshold and Exponential_Member_Capacity to citizen progression levels and territory power ranking.",
+      "summaryFa": "فرموله‌سازی ریاضی بدون سرریز برای سطح مجاز تأسیس اتحاد، رشد تصاعدی سقف اعضا بر پایه ۱۳۰۰ سطح شهروندی و وزن‌دهی رأی.",
+      "sourceUrl": "https://github.com/WORLD-OF-METARANG/task-hub/issues/25"
+    },
+    {
+      "canonicalId": "ANNOUNCE:ZERO-OVERRIDE-SHA-PIN",
+      "categorySlug": "service-announcements",
+      "badgePrefix": "GOVERNANCE POLICY",
+      "uid": "SEC-POLICY-2026-12",
+      "targetRepo": "ci-actions",
+      "titleEn": "Mandatory 40-Char GitHub Action SHA Pinning, GOTOOLCHAIN=auto & Child-Repo Bug-Only Lock",
+      "titleFa": "الزام پین کردن هش ۴۰ کاراکتری اکشن‌ها، ارتقای امنیتی Go 1.26 و قفل Bug-Only مخازن فرعی",
+      "summaryEn": "All third-party workflow actions across all active repositories require immutable 40-char commit SHAs; child repositories accept bug reports only while all scored tasks route through task-hub.",
+      "summaryFa": "تمامی اکشن‌های خارجی در ورک‌فلوهای تمامی مخازن فعال ملزم به استفاده از هش ۴۰ کاراکتری کامیت هستند و ثبت تسک‌های امتیازدار منحصراً از مسیر task-hub انجام می‌شود.",
+      "sourceUrl": "https://github.com/WORLD-OF-METARANG/ci-actions"
+    },
+    {
+      "canonicalId": "ANNOUNCE:ZERO-SPAM-MEDIA-BRIEF",
+      "categorySlug": "service-announcements",
+      "badgePrefix": "OPS UPDATE",
+      "uid": "BALE-MEDIA-V2.3",
+      "targetRepo": "github-bale-router",
+      "titleEn": "Zero-Spam Workgroup Bot Filtering & Automated Bilingual Media Brief Dispatch Activated",
+      "titleFa": "فعال‌سازی فیلتر حذف اسپم کامیت‌های ربات در گروه‌های کاری و ارسال خودکار بسته خبری رسانه",
+      "summaryEn": "Automated 30-minute archive/ledger bot commits are now muted in team chatrooms; workgroups receive clean engineering events and actionable bilingual Media Briefs upon official Discussion publication.",
+      "summaryFa": "پیام‌های تکراری کامیت‌های خودکار آرشیو ربات در گروه‌های کاری متوقف شد و گروه رسانه صرفاً بسته‌های خبری آماده بازنشر برای شبکه‌های اجتماعی را دریافت می‌کند.",
+      "sourceUrl": "https://github.com/WORLD-OF-METARANG/github-bale-router/pull/4"
+    },
+    {
+      "canonicalId": "GUIDE:CONTRIBUTOR-XP-RESUME",
+      "categorySlug": "tutorials-guides",
+      "badgePrefix": "DEVELOPER GUIDE",
+      "uid": "GUIDE-TASK-HUB-XP",
+      "targetRepo": "task-hub",
+      "titleEn": "How to Contribute to WORLD-OF-METARANG, Pass the 4 Hard Gates & Build Your Verified International Resume",
+      "titleFa": "راهنمای جامع مشارکت در متارنگ، عبور از ۴ گیت کنترل کیفیت و ثبت رزومه بین‌المللی متن‌باز",
+      "summaryEn": "Step-by-step workflow for claiming unblocked tasks in task-hub, signing DCO commits (-s), linking Citizen-ID, passing local tests & security scans, and earning verified XP.",
+      "summaryFa": "آموزش گام‌به‌گام انتخاب تسک‌های باز در task-hub، ثبت امضای حقوقی DCO، درج شناسه شهروندی، پاس کردن گیت‌های چهارگانه و دریافت امتیاز در کارنامه بین‌المللی.",
+      "sourceUrl": "https://github.com/WORLD-OF-METARANG/task-hub"
+    },
+    {
+      "canonicalId": "GUIDE:GEMINI-CLI-MCP-DEV",
+      "categorySlug": "tutorials-guides",
+      "badgePrefix": "AI WORKFLOW GUIDE",
+      "uid": "GUIDE-GEMINI-CLI-MCP",
+      "targetRepo": "ai-mcp-server",
+      "titleEn": "Autonomous Multi-Repo Engineering with Gemini CLI, GEMINI.md & /mcp/dev CodeGraphRPC",
+      "titleFa": "راهنمای توسعه هوشمند میان‌مخزنی با Gemini CLI، فایل‌های GEMINI.md و سرور /mcp/dev",
+      "summaryEn": "Configure .gemini/settings.json via metarang://cli/gemini-config to inspect task specs, 11 Arbitrum ABIs, 7-language manifests, and AST blast radius across all active repositories.",
+      "summaryFa": "نحوه پیکربندی Gemini CLI و استفاده از ابزارهای تحلیل تسک، قراردادهای مرجع و شعاع اثر گراف کد در سراسر تمامی مخازن فعال سازمان.",
+      "sourceUrl": "https://github.com/WORLD-OF-METARANG/ai-mcp-server/pull/12"
+    },
+    {
+      "canonicalId": "FEAT:ABI-I18N-7LANG-PIPELINE",
+      "categorySlug": "features",
+      "badgePrefix": "PLATFORM FEATURE",
+      "uid": "FEAT-ABI-I18N-V1.1",
+      "targetRepo": "shared-sdk",
+      "titleEn": "Deterministic 11-Contract Arbitrum One ABI Pipeline & 7-Language (1,819 Keys) Parity Engine",
+      "titleFa": "بهره‌برداری از پایپ‌لاین ۱۱ قرارداد هوشمند Arbitrum و موتور هم‌تراز ۷ زبان رسمی (۱,۸۱۹ کلید)",
+      "summaryEn": "Delivers SHA-256 verified ABI bundles and full key parity across Persian, English, Arabic, Russian, Chinese, Turkish, and Japanese in blockchain-abi, i18n-engine, shared-contracts, and shared-sdk.",
+      "summaryFa": "انتشار خودکار ۱۱ قرارداد هوشمند با هش SHA-256 و هم‌ترازسازی کامل ۱,۸۱۹ کلید ترجمه در ۷ زبان رسمی متارنگ همراه با ماژول تایپ‌شده در SDK مشترک.",
+      "sourceUrl": "https://github.com/WORLD-OF-METARANG/shared-sdk/pull/3"
+    },
+    {
+      "canonicalId": "FEAT:NEXTJS-JSONLD-SEO-GATE",
+      "categorySlug": "features",
+      "badgePrefix": "FRONTEND FEATURE",
+      "uid": "FEAT-NEXTJS-SEO-V2",
+      "targetRepo": "web-nextjs",
+      "titleEn": "Canonical 32-Route Schema.org JSON-LD Registry, Multilingual Playwright Crawler & Lighthouse CI Gate",
+      "titleFa": "راه‌اندازی رجیستری ۳۲ مسیره JSON-LD، خزشگر چندزبانه Playwright و گیت کیفیت Lighthouse در web-nextjs",
+      "summaryEn": "Provides isolated MSW mock API testing, 32-route structured data schemas, automated SEO character length validation, and WCAG axe-core accessibility verification.",
+      "summaryFa": "پیاده‌سازی محیط تست ایزوله MSW، اسکیماهای ساختاریافته سئو در ۳۲ مسیر، ممیزی خودکار کاراکترهای متا، دسترس‌پذیری axe-core و ارزیابی Lighthouse CI.",
+      "sourceUrl": "https://github.com/WORLD-OF-METARANG/web-nextjs/pull/227"
+    },
+    {
+      "canonicalId": "FEAT:EDGE-MCP-FEDERATION",
+      "categorySlug": "features",
+      "badgePrefix": "AI INFRA FEATURE",
+      "uid": "FEAT-MCP-EDGE-V2",
+      "targetRepo": "ai-mcp-server",
+      "titleEn": "Zero-Dependency Cloudflare Edge MCP Gateway (/mcp Public Citizens & /mcp/dev Engineering Plane)",
+      "titleFa": "راه‌اندازی درگاه لبه کلودفلر MCP با دو سطح عمومی شهروندان و فدراسیون مهندسی",
+      "summaryEn": "Serves edge-cached tokenomics, spatial GIS, and 3D catalog tools publicly on /mcp while isolating AST blast-radius and contract analysis tools behind bearer auth on /mcp/dev.",
+      "summaryFa": "ارائه ابزارهای عمومی توکنومیکس، نقشه مکانی و کاتالوگ سه‌بعدی روی لبه کلودفلر و جداسازی کامل ابزارهای مهندسی گراف کد و تحلیل تسک در مسیر امن /mcp/dev.",
+      "sourceUrl": "https://github.com/WORLD-OF-METARANG/ai-mcp-server/pull/12"
+    },
+    {
+      "canonicalId": "FEAT:SEO-GEO-16CAT-MEDIA-HUB",
+      "categorySlug": "features",
+      "badgePrefix": "MEDIA & SEO FEATURE",
+      "uid": "FEAT-MEDIA-GEO-V2.3",
+      "targetRepo": "metarang-media",
+      "titleEn": "16-Category Organization Discussions Hub, llms.txt AI Crawler Index & Bidirectional Repo Back-Links",
+      "titleFa": "راه‌اندازی هاب ۱۶ دسته‌ای دیسکاشن سازمان، شاخص هوش مصنوعی llms.txt و لینک بازگشتی مخازن",
+      "summaryEn": "Connects Organization Discussions to metarang-media with bilingual EN/FA TechArticle JSON-LD, HTML5 Microdata, sitemap-discussions.xml, and automatic issue/PR back-linking.",
+      "summaryFa": "اتصال تب دیسکاشن صفحه اصلی سازمان به مخزن رسانه همراه با استاندارد دوزبانه خزشگرهای جستجو و هوش مصنوعی و ثبت خودکار لینک بازگشتی در مخازن کد.",
+      "sourceUrl": "https://github.com/WORLD-OF-METARANG/metarang-media/pull/22"
+    },
+    {
+      "canonicalId": "STAB:SUPPLY-CHAIN-ZERO-CVE",
+      "categorySlug": "stability-bottlenecks",
+      "badgePrefix": "SECURITY & STABILITY",
+      "uid": "STAB-ZERO-CVE-2026-12",
+      "targetRepo": "ci-actions",
+      "titleEn": "Supply-Chain & Static Analysis Hardening Across Core SDK, OpenAPI, Go AST Indexer & Semgrep Registry",
+      "titleFa": "پایدارسازی زنجیره تأمین و رفع گلوگاه‌های امنیتی در SDK مشترک، OpenAPI، ایندکسر Go و قوانین Semgrep",
+      "summaryEn": "Remediated 25 transitive Web3 dependencies (ws, uuid, zod, decode-uri-component), upgraded OpenAPI auth to Bearer JWT, hardened Go AST indexer to SHA-256 & 0600 permissions, and verified Semgrep registry rulesets.",
+      "summaryFa": "رفع ۲۵ آسیب‌پذیری وابستگی‌های غیرمستقیم Web3، ارتقای احراز هویت OpenAPI به Bearer JWT، ایمن‌سازی هش SHA-256 در ایندکسر Go و پایدارسازی کامل اسکنر Semgrep.",
+      "sourceUrl": "https://github.com/WORLD-OF-METARANG/ci-actions/pull/13"
+    },
+    {
+      "canonicalId": "STAB:K6-1M-CCU-ARCHITECTURE",
+      "categorySlug": "stability-bottlenecks",
+      "badgePrefix": "CAPACITY ARCHITECTURE",
+      "uid": "EP-PERF-K6-00-PREVIEW",
+      "targetRepo": "task-hub",
+      "titleEn": "Agentic Grafana k6 1,000,000 CCU Load Intelligence, Quarantined SSO Realm & 90% Zabbix Circuit Breaker",
+      "titleFa": "معماری سامانه ایجنتی تست بار ۱ میلیون کاربر هم‌زمان (k6)، قرنطینه تونل زمان و کلید قطع ۹۰٪ Zabbix",
+      "summaryEn": "Staged post-audit architecture for continuous 80%-utilization adaptive load testing on quarantined synthetic-k6-* SSO realms with White-Box Zabbix/Grafana root-cause correlation.",
+      "summaryFa": "طراحی سامانه تست بار تطبیقی بدون زمان‌بندی ایستا روی محیط قرنطینه تونل زمان با دسترسی کامل White-Box به Zabbix/Grafana و توقف خودکار در مرز ۹۰٪ منابع.",
+      "sourceUrl": "https://github.com/WORLD-OF-METARANG/task-hub"
+    },
+    {
+      "canonicalId": "BUGS:LEGACY-VS-TASK-ISOLATION",
+      "categorySlug": "bugs",
+      "badgePrefix": "BUG GOVERNANCE",
+      "uid": "BUG-TRIAGE-WEB-243-244",
+      "targetRepo": "web-nextjs",
+      "titleEn": "Verified Bug-Isolation Protocol: Separating Pre-Existing Technical Debt (#243) from Active Task Scope (#244)",
+      "titleFa": "پروتکل تفکیک بدهی فنی قدیمی از باگ‌های تسک جاری در ممیزی مخزن web-nextjs",
+      "summaryEn": "Establishes non-blocking tracking of pre-existing repository warnings (#243) versus task-scoped defect verification (#244) so contributors are evaluated fairly on their own diff.",
+      "summaryFa": "ایجاد رویه شفاف ثبت جداگانه هشدارهای قدیمی مخزن از خطاهای مربوط به تسک جاری جهت حفظ دقت ممیزی و عدالت در امتیازدهی متخصصان.",
+      "sourceUrl": "https://github.com/WORLD-OF-METARANG/web-nextjs/issues/243",
+      "issueNumber": 243
+    }
+  ],
+  "canonical_dossier_category_by_repo": {
+    ".github": "devops-cybersecurity",
+    "admin-panel": "frontend-engineering",
+    "ai-mcp-server": "ai-mcp-graph",
+    "ai-npc-engine": "ai-mcp-graph",
+    "app-reactjs": "frontend-engineering",
+    "assets-3d-models": "3d-spatial-unity",
+    "audit-engine": "devops-cybersecurity",
+    "blockchain-abi": "blockchain-cryptography",
+    "ci-actions": "devops-cybersecurity",
+    "code-graph": "ai-mcp-graph",
+    "contracts-citizen-levels": "blockchain-cryptography",
+    "contracts-sovereign-assets": "blockchain-cryptography",
+    "core-algorithms": "architecture-topology",
+    "core-microservices": "backend-distributed",
+    "dao-governance": "blockchain-cryptography",
+    "defi-uniswap-liquidity": "blockchain-cryptography",
+    "executive-specs": "architecture-topology",
+    "faqhub-api": "backend-distributed",
+    "faqhub-web": "frontend-engineering",
+    "geo-maps": "3d-spatial-unity",
+    "github-bale-router": "devops-cybersecurity",
+    "i18n-engine": "ui-ux-design-systems",
+    "map-api": "3d-spatial-unity",
+    "map-web": "3d-spatial-unity",
+    "metarang-media": "ai-mcp-graph",
+    "multiverse-foundation": "ai-mcp-graph",
+    "repo-topology": "architecture-topology",
+    "security-http3-api": "devops-cybersecurity",
+    "shared-contracts": "architecture-topology",
+    "shared-sdk": "frontend-engineering",
+    "shop-3d-api": "backend-distributed",
+    "shop-3d-web": "frontend-engineering",
+    "sso-core": "backend-distributed",
+    "sso-web": "frontend-engineering",
+    "task-hub": "architecture-topology",
+    "token-psc": "blockchain-cryptography",
+    "token-psd": "blockchain-cryptography",
+    "ui-ux": "ui-ux-design-systems",
+    "web-nextjs": "frontend-engineering",
+    "world-3d-client": "3d-spatial-unity",
+    "world-3d-server": "3d-spatial-unity"
+  }
+}

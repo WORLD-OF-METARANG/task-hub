@@ -35,17 +35,14 @@ BOILERPLATE_MARKERS = (
     "Architecture, Implementation & CI Gate Verification in ",
 )
 
+def _load_sheets_domain_meta() -> dict[str, Any]:
+    fp = ROOT / "schema" / "repo-domain-metadata.json"
+    return json.loads(fp.read_text(encoding="utf-8")) if fp.is_file() else {}
+
+
+_SHEETS_META = _load_sheets_domain_meta()
 CONTROL_PLANE_WEIGHTS: dict[str, float] = {
-    "task-hub": 22.0,
-    "ci-actions": 14.0,
-    "audit-engine": 12.0,
-    "executive-specs": 10.0,
-    "repo-topology": 10.0,
-    "github-bale-router": 10.0,
-    "code-graph": 7.0,
-    "ai-mcp-server": 6.0,
-    "metarang-media": 5.0,
-    ".github": 4.0,
+    str(k): float(v) for k, v in (_SHEETS_META.get("control_plane_weights") or {}).items()
 }
 
 STACK_TTFG_MINUTES: dict[str, float] = {
@@ -61,50 +58,19 @@ STACK_TTFG_MINUTES: dict[str, float] = {
 }
 
 DEVICE_TIER_MAP: dict[str, dict[str, Any]] = {
-    "tier1_iot_mcu": {
-        "label": "Tier 1 — Ultra-Constrained IoT / MCU / Low-Bandwidth Telemetry",
-        "enabling_repos": {"security-http3-api", "shared-contracts", "core-algorithms", "map-api", "geo-maps", "github-bale-router", "multiverse-foundation"},
-        "weight": 0.20,
-    },
-    "tier2_edge_workers": {
-        "label": "Tier 2 — Edge Workers & Serverless Compute (Cloudflare / MCP)",
-        "enabling_repos": {"task-hub", "github-bale-router", "ai-mcp-server", "code-graph", "dao-governance", "ci-actions", "audit-engine", "multiverse-foundation"},
-        "weight": 0.25,
-    },
-    "tier3_web_mobile_portal": {
-        "label": "Tier 3 — Standard Web / Mobile / Desktop Portals (Next.js / React / 7-Lang)",
-        "enabling_repos": {"web-nextjs", "app-reactjs", "sso-web", "shop-3d-web", "faqhub-web", "admin-panel", "map-web", "i18n-engine", "shared-sdk", "ui-ux", "multiverse-foundation"},
-        "weight": 0.30,
-    },
-    "tier4_spatial_3d_xr": {
-        "label": "Tier 4 — Spatial 3D / Unity 6 / WebGL / XR Clients",
-        "enabling_repos": {"world-3d-client", "world-3d-server", "assets-3d-models", "geo-maps", "shop-3d-web", "shop-3d-api", "multiverse-foundation"},
-        "weight": 0.25,
-    },
+    k: {
+        "label": str(v.get("label", k)),
+        "enabling_repos": set(v.get("enabling_repos") or []),
+        "weight": float(v.get("weight", 0.0)),
+    }
+    for k, v in (_SHEETS_META.get("device_tier_map") or {}).items()
 }
 
 # Dynamic PR metadata overlay for staged Wave PRs (non-exhaustive; new repos 41..500+ resolve dynamically)
 OPEN_WAVE_PR_OVERLAY: dict[str, tuple[str, str]] = {
-    "ai-npc-engine": ("stage3-ai-mcp", "7/7 STAGED (PR #117)"),
-    "ui-ux": ("stage4-ui-i18n", "7/7 STAGED (PR #23)"),
-    "web-nextjs": ("stage5a-frontend-core", "7/7 STAGED (PR #246)"),
-    "app-reactjs": ("stage5a-frontend-core", "7/7 STAGED (PR #214)"),
-    "sso-web": ("stage5a-frontend-core", "7/7 STAGED (PR #27)"),
-    "shop-3d-web": ("stage5b-portals", "7/7 STAGED (PR #22)"),
-    "faqhub-web": ("stage5b-portals", "7/7 STAGED (PR #24)"),
-    "admin-panel": ("stage5b-portals", "7/7 STAGED (PR #124)"),
-    "map-web": ("stage5b-portals", "7/7 STAGED (PR #16)"),
-    "core-microservices": ("stage6-backend", "7/7 STAGED (PR #248)"),
-    "shop-3d-api": ("stage6-backend", "7/7 STAGED (PR #48)"),
-    "faqhub-api": ("stage6-backend", "7/7 STAGED (PR #43)"),
-    "map-api": ("stage6-backend", "7/7 STAGED (PR #33)"),
-    "world-3d-client": ("stage7-spatial-gis", "7/7 STAGED (PR #37)"),
-    "world-3d-server": ("stage7-spatial-gis", "7/7 STAGED (PR #17)"),
-    "token-psc": ("stage8a-web3", "7/7 STAGED (PR #29)"),
-    "token-psd": ("stage8a-web3", "7/7 STAGED (PR #11)"),
-    "contracts-citizen-levels": ("stage8b-web3", "7/7 STAGED (PR #49)"),
-    "contracts-sovereign-assets": ("stage8b-web3", "7/7 STAGED (PR #58)"),
-    "dao-governance": ("stage8b-web3", "7/7 STAGED (PR #6)"),
+    str(k): (str(v[0]), str(v[1]))
+    for k, v in (_SHEETS_META.get("open_wave_pr_overlay") or {}).items()
+    if isinstance(v, list) and len(v) >= 2
 }
 
 

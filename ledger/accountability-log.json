@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "protocol_id": "GOV-PROTO-2026-001",
   "protocol_reference": "WORLD-OF-METARANG/executive-specs/governance/ACCOUNTABILITY_AND_SURGICAL_PURGE_PROTOCOL.md",
-  "updated_at": "2026-12-21T12:27:23Z",
+  "updated_at": "2026-12-22T20:42:00Z",
   "penalty_policy": {
     "severity_base_xp": {
       "CRITICAL": -800,
@@ -596,7 +596,7 @@
       "base_xp_penalty": -150.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -150.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "responsible_author": {
@@ -641,7 +641,12 @@
       ],
       "audit_report_ref": "WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
       "resume_sync_status": "ACTIVE_PILOT_WEB_NEXTJS",
-      "redaction_verified": true
+      "redaction_verified": true,
+      "original_effective_xp_penalty": -150.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-WN-010",
@@ -1271,7 +1276,7 @@
       "base_xp_penalty": -150.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -150.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "README.md:1-30; The Aryana Island/lib/ & The Middle Tower/lib/; The Earth NFT/; .github/workflows/metarang-core.yml:34",
@@ -1300,7 +1305,12 @@
           "subject": "Create README.md",
           "location": "README.md:1-30; The Aryana Island/lib/ & The Middle Tower/lib/; The Earth NFT/; .github/workflows/metarang-core.yml:34"
         }
-      ]
+      ],
+      "original_effective_xp_penalty": -150.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-COREMI-011",
@@ -1314,7 +1324,7 @@
       "base_xp_penalty": -400.0,
       "occurrence_in_category": 5,
       "repeat_escalation_multiplier": 3.5,
-      "effective_xp_penalty": -1400.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "shared/pkg/grpc/tls.go:15-32,45-75; services/financial-service/internal/service/order_payment.go:159-182; services/financial-service/internal/sadad/client.go:358-364; services/auth-service/internal/service/auth_service.go:392-395; services/websocket-gateway/internal/hub/hub.go:173-176",
@@ -1343,7 +1353,12 @@
           "subject": "Merge pull request #62 from iranpsc/cursor/verify-kubeconfig-7af5",
           "location": "shared/pkg/grpc/tls.go:15-32,45-75; services/financial-service/internal/service/order_payment.go:159-182; services/financial-service/internal/sadad/client.go:358-364; services/auth-service/internal/service/auth_service.go:392-395; services/websocket-gateway/internal/hub/hub.go:173-176"
         }
-      ]
+      ],
+      "original_effective_xp_penalty": -1400.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-FAQHUB-012",
@@ -1400,7 +1415,7 @@
       "base_xp_penalty": -150.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -150.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "package.json; wrangler.toml:4,21-22; docs/DELEGATION_CHARTER.md:51-86; .github/workflows/metarang-core.yml:34",
@@ -1429,7 +1444,12 @@
           "subject": "Add initial configuration for metarang public decision DAO",
           "location": "package.json; wrangler.toml:4,21-22; docs/DELEGATION_CHARTER.md:51-86; .github/workflows/metarang-core.yml:34"
         }
-      ]
+      ],
+      "original_effective_xp_penalty": -150.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-DAOGOV-014",
@@ -1443,7 +1463,7 @@
       "base_xp_penalty": -800.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -800.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "workers/index.ts:15,243-292,362-418,632-703",
@@ -1472,7 +1492,12 @@
           "subject": "Add core functionality for MetaRang DAO",
           "location": "workers/index.ts:15,243-292,362-418,632-703"
         }
-      ]
+      ],
+      "original_effective_xp_penalty": -800.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-MAPAPI-015",
@@ -1701,7 +1726,7 @@
       "base_xp_penalty": -400.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -400.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": true,
       "location": ".github/workflows/metarang-core.yml:16-20,37, .github/CODEOWNERS:11, README.md, CONTRIBUTING.md",
@@ -1740,7 +1765,12 @@
       "remediated_pr_url": "https://github.com/WORLD-OF-METARANG/ui-ux/pull/31",
       "remediated_at": "2026-12-21T12:03:45Z",
       "regression_test_verified": true,
-      "ci_passed_verified": true
+      "ci_passed_verified": true,
+      "original_effective_xp_penalty": -400.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-ASSETS-021",
@@ -2012,7 +2042,7 @@
       "base_xp_penalty": -800.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -800.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "src/middleware/auth.ts:19-51",
@@ -2041,7 +2071,12 @@
           "subject": "chore: bootstrap Metaverse-Rang-MCP repository, workflows, and issue templates",
           "location": "src/middleware/auth.ts:19-51"
         }
-      ]
+      ],
+      "original_effective_xp_penalty": -800.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-GITHUB-028",
@@ -2055,7 +2090,7 @@
       "base_xp_penalty": -800.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -800.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": true,
       "location": "templates/metarang-core.yml:20-45",
@@ -2094,7 +2129,12 @@
       "remediated_pr_url": "https://github.com/WORLD-OF-METARANG/.github/pull/9",
       "remediated_at": "2026-12-21T11:31:09Z",
       "regression_test_verified": true,
-      "ci_passed_verified": true
+      "ci_passed_verified": true,
+      "original_effective_xp_penalty": -800.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-TASKHU-029",
@@ -2108,7 +2148,7 @@
       "base_xp_penalty": -800.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -800.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "worker/src/index.js:205-206",
@@ -2137,7 +2177,12 @@
           "subject": "feat(hub): bootstrap WORLD-OF-METARANG/task-hub v2.1.0",
           "location": "worker/src/index.js:205-206"
         }
-      ]
+      ],
+      "original_effective_xp_penalty": -800.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-CIACTI-030",
@@ -2151,7 +2196,7 @@
       "base_xp_penalty": -400.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -400.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "actions/scan-secrets/action.yml:13-17",
@@ -2180,7 +2225,12 @@
           "subject": "feat(security): migrate security-gate into ci-actions v2.2.0 & pin all 3rd-party SHAs",
           "location": "actions/scan-secrets/action.yml:13-17"
         }
-      ]
+      ],
+      "original_effective_xp_penalty": -400.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-GITHUB-031",
@@ -2194,7 +2244,7 @@
       "base_xp_penalty": -800.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -800.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "worker.js:193-195,1472-1519",
@@ -2223,7 +2273,12 @@
           "subject": "feat(router): initialize unified github-bale-router v2.1.0 with org CI",
           "location": "worker.js:193-195,1472-1519"
         }
-      ]
+      ],
+      "original_effective_xp_penalty": -800.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-REPOTO-032",
@@ -2237,7 +2292,7 @@
       "base_xp_penalty": -400.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -400.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "scripts/init_repo_list.py:32,52; scripts/scan_repo_batch.py:90; scripts/analyze_snapshots.py:147,183",
@@ -2266,7 +2321,12 @@
           "subject": "feat(topology): initialize repo-topology specification, schemas, and incremental discovery state",
           "location": "scripts/init_repo_list.py:32,52; scripts/scan_repo_batch.py:90; scripts/analyze_snapshots.py:147,183"
         }
-      ]
+      ],
+      "original_effective_xp_penalty": -400.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-REPOTO-033",
@@ -2280,7 +2340,7 @@
       "base_xp_penalty": -150.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -150.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "scripts/scan_repo_batch.py:72, scripts/distribute_dna_wave.py:10,30 & metarang.dna.json",
@@ -2309,7 +2369,12 @@
           "subject": "chore(topology): snapshot first 5 repos (.github to app-reactjs)",
           "location": "scripts/scan_repo_batch.py:72, scripts/distribute_dna_wave.py:10,30 & metarang.dna.json"
         }
-      ]
+      ],
+      "original_effective_xp_penalty": -150.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-REPOTO-034",
@@ -2323,7 +2388,7 @@
       "base_xp_penalty": -400.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -400.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "scripts/analyze_snapshots.py:9-17, 93, 117",
@@ -2352,7 +2417,12 @@
           "subject": "feat(topology): analyze first 5 repos and upsert initial graph edges",
           "location": "scripts/analyze_snapshots.py:9-17, 93, 117"
         }
-      ]
+      ],
+      "original_effective_xp_penalty": -400.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-SHARED-035",
@@ -2366,7 +2436,7 @@
       "base_xp_penalty": -400.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -400.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "abis/index.json, scripts/validate_contracts.py:72, shared-sdk/src/contracts/abis.ts & blockchain-abi/scripts/build-abi-registry.mjs:46",
@@ -2395,7 +2465,12 @@
           "subject": "feat(contracts): unify Protobufs, OpenAPI registry, normalized ABIs and breaking-change CI gate (#1)",
           "location": "abis/index.json, scripts/validate_contracts.py:72, shared-sdk/src/contracts/abis.ts & blockchain-abi/scripts/build-abi-registry.mjs:46"
         }
-      ]
+      ],
+      "original_effective_xp_penalty": -400.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-SHARED-036",
@@ -2409,7 +2484,7 @@
       "base_xp_penalty": -400.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -400.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "src/sso/timeTunnelClient.ts:110-112",
@@ -2438,7 +2513,12 @@
           "subject": "feat(sdk): implement typed shared-contracts bindings, viem+wagmi v2 browser Web3 core and Time-Tunnel OAuth 2.1 PKCE client (#1)",
           "location": "src/sso/timeTunnelClient.ts:110-112"
         }
-      ]
+      ],
+      "original_effective_xp_penalty": -400.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-CODEGR-037",
@@ -2452,7 +2532,7 @@
       "base_xp_penalty": -800.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -800.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "gateway/src/middleware/rateLimiter.ts:9-24",
@@ -2481,7 +2561,12 @@
           "subject": "feat(graph): deploy Go AST concurrent indexer, Cloudflare D1 FTS5 CodeGraphRPC and in-memory PR blast-radius gate (#1)",
           "location": "gateway/src/middleware/rateLimiter.ts:9-24"
         }
-      ]
+      ],
+      "original_effective_xp_penalty": -800.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-AIMCPS-038",
@@ -2495,7 +2580,7 @@
       "base_xp_penalty": -800.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -800.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "wrangler.toml:22, src/tools/index.ts:336-388,545-556",
@@ -2524,7 +2609,12 @@
           "subject": "feat(mcp): migrate ai-mcp-server to Cloudflare Workers with dual /mcp (100M+ edge-cached) and /mcp/dev (CodeGraphRPC) endpoints (#9)",
           "location": "wrangler.toml:22, src/tools/index.ts:336-388,545-556"
         }
-      ]
+      ],
+      "original_effective_xp_penalty": -800.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-SECURI-039",
@@ -2538,7 +2628,7 @@
       "base_xp_penalty": -400.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -400.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "scripts/validate_http3_security.py:7-34",
@@ -2567,7 +2657,12 @@
           "subject": "feat(security): deploy HTTP/3 + dual-hop mTLS Zero-Override auditor & CI suite [MR-INFRA-03-CI] (#2)",
           "location": "scripts/validate_http3_security.py:7-34"
         }
-      ]
+      ],
+      "original_effective_xp_penalty": -400.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-BLOCKC-040",
@@ -2581,7 +2676,7 @@
       "base_xp_penalty": -400.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -400.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "scripts/build-abi-registry.mjs:46-47,76-78; dist/index.json:6 vs shared-contracts/abis/index.json:6",
@@ -2610,7 +2705,12 @@
           "subject": "feat(abi): add canonical 11-contract SHA-256 ABI build pipeline & test suite (MR-INFRA-07-CONTRACTS) (#13)",
           "location": "scripts/build-abi-registry.mjs:46-47,76-78; dist/index.json:6 vs shared-contracts/abis/index.json:6"
         }
-      ]
+      ],
+      "original_effective_xp_penalty": -400.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-I18NEN-041",
@@ -2624,7 +2724,7 @@
       "base_xp_penalty": -400.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -400.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "scripts/sync-i18n-keys.mjs:9,101-113 & dist/index.mjs:101-112",
@@ -2653,7 +2753,12 @@
           "subject": "feat(i18n): add 7-language registry, key parity synchronizer & SHA-256 manifest (MR-INFRA-07-CONTRACTS) (#21)",
           "location": "scripts/sync-i18n-keys.mjs:9,101-113 & dist/index.mjs:101-112"
         }
-      ]
+      ],
+      "original_effective_xp_penalty": -400.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-SHARED-042",
@@ -2667,7 +2772,7 @@
       "base_xp_penalty": -150.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -150.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "Root governance manifests & tests/test_contracts_gate.py",
@@ -2696,7 +2801,12 @@
           "subject": "feat(contracts): sync 11 ABI SHA-256 digests & 7-locale contract manifest gate (MR-INFRA-07-CONTRACTS) (#5)",
           "location": "Root governance manifests & tests/test_contracts_gate.py"
         }
-      ]
+      ],
+      "original_effective_xp_penalty": -150.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-METARA-043",
@@ -2710,7 +2820,7 @@
       "base_xp_penalty": -400.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -400.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "scripts/build-seo-geo-index.mjs:44-97",
@@ -2739,7 +2849,12 @@
           "subject": "feat(seo-geo): sync 16 discussion categories, llms.txt & Schema.org JSON-LD/Microdata engine (MR-INFRA-10-MEDIA-BALE) (#22)",
           "location": "scripts/build-seo-geo-index.mjs:44-97"
         }
-      ]
+      ],
+      "original_effective_xp_penalty": -400.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-AUDITE-044",
@@ -2753,7 +2868,7 @@
       "base_xp_penalty": -150.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -150.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "engine/operational_flow_probes.py:37-49",
@@ -2782,7 +2897,12 @@
           "subject": "feat(audit-engine): launch Two-Plane 408-signal auditor, Bilingual Title Gate & AUDIT-v2026.12.19-R2 (MR-AUDIT-02-REPO-BOOTSTRAP) (#2)",
           "location": "engine/operational_flow_probes.py:37-49"
         }
-      ]
+      ],
+      "original_effective_xp_penalty": -150.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     },
     {
       "incident_id": "INC-2026-AUDITE-045",
@@ -2796,7 +2916,7 @@
       "base_xp_penalty": -150.0,
       "occurrence_in_category": 1,
       "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -150.0,
+      "effective_xp_penalty": 0.0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "engine/cloud_gemini_7lang_worker.py:384-396",
@@ -2825,7 +2945,12 @@
           "subject": "feat(intel-catalog): archive 8-branch 40-repo technical catalog & evidence pack loader (MR-README-00-INTEL-MESH) (#6)",
           "location": "engine/cloud_gemini_7lang_worker.py:384-396"
         }
-      ]
+      ],
+      "original_effective_xp_penalty": -150.0,
+      "calibrated_author_penalty_xp": 0.0,
+      "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+      "calibration_applied_at": "2026-12-22T20:42:00Z",
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
     }
   ],
   "total_repositories_audited": 40,

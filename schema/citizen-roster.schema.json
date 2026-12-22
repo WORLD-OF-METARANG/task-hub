@@ -56,7 +56,7 @@
         ],
         "properties": {
           "citizen_id": {
-            "type": "string",
+            "type": ["string", "null"],
             "pattern": "^HM-[0-9]{4,10}$"
           },
           "github_login": {
@@ -65,7 +65,11 @@
           },
           "claim_status": {
             "type": "string",
-            "enum": ["claimed", "verified_pending_self_claim"]
+            "enum": ["claimed", "verified_pending_self_claim", "VERIFIED_INTERNAL_PENDING_HM"]
+          },
+          "status": {
+            "type": "string",
+            "enum": ["CLAIMED", "ROSTER_VERIFIED", "VERIFIED_INTERNAL_PENDING_HM"]
           },
           "role": {
             "type": "string",

@@ -51,7 +51,15 @@ class TestGovRca12CommentToMilestoneEngine(unittest.TestCase):
         self.assertIsNone(re.search(r"\+?98\d{9,10}|09\d{9}", raw_text), "Phone numbers strictly forbidden")
 
         roster = load_citizen_roster()
-        self.assertEqual(len(roster), 12)
+        self.assertGreaterEqual(len(roster), 18)
+
+        m6hdix = resolve_reporter_profile("m6hdix", roster)
+        self.assertEqual(m6hdix["citizen_id"], "HM-2000008")
+        self.assertEqual(m6hdix["claim_status"], "verified_pending_self_claim")
+
+        parsa = resolve_reporter_profile("ParsaAbolhasani", roster)
+        self.assertIsNone(parsa["citizen_id"])
+        self.assertEqual(parsa["claim_status"], "VERIFIED_INTERNAL_PENDING_HM")
 
         inspector = resolve_reporter_profile("alizadeh1999", roster)
         self.assertEqual(inspector["citizen_id"], "HM-2000003")

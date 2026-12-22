@@ -83,10 +83,10 @@
 
 | رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | 🆔 Roster Verified · Pending Claim | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+163,339.7\ XP}}$ | [مشاهده رزومه](../contributors/profiles/abbasajorlou1371.md) |
+| 1 | 🆔 Roster Verified · Pending Claim | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+164,739.7\ XP}}$ | [مشاهده رزومه](../contributors/profiles/abbasajorlou1371.md) |
 | 2 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+31,261.5\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
-| 3 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+19,001.2\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
-| 4 | 🆔 Open-Source Contributor | @mraura-dev | $\color{#16a34a}{\textbf{+9,508.5\ XP}}$ | [مشاهده رزومه](../contributors/profiles/mraura-dev.md) |
+| 3 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+19,401.2\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 4 | 🆔 Internal Team · Pending HM | @mraura-dev | $\color{#16a34a}{\textbf{+9,508.5\ XP}}$ | [مشاهده رزومه](../contributors/profiles/mraura-dev.md) |
 | 5 | 🆔 Open-Source Contributor | @loveumom | $\color{#16a34a}{\textbf{+3,000.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/loveumom.md) |
 | 6 | 🆔 Open-Source Contributor | @git-abbas-ajorloo | $\color{#16a34a}{\textbf{+2,650.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/git-abbas-ajorloo.md) |
 | 7 | 🆔 Roster Verified · Pending Claim | @AmirHosseinAminiDev | $\color{#16a34a}{\textbf{+1,450.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/AmirHosseinAminiDev.md) |

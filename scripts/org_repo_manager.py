@@ -43,27 +43,26 @@ HEADERS = {
 }
 
 # لینک Homepage رسمی هر مخزن (پیش‌فرض: https://metarang.com)
-HOMEPAGE_MAP = {
-    "task-hub": "https://metarang.com",
-    "web-nextjs": "https://metarang.com",
-    "app-reactjs": "https://metarang.com",
-    "sso-core": "https://accounts.irpsc.com",
-    "sso-web": "https://accounts.irpsc.com",
-    "shop-3d-api": "https://model3d.ir",
-    "shop-3d-web": "https://model3d.ir",
-    "faqhub-api": "https://faqhub.ir",
-    "faqhub-web": "https://faqhub.ir",
-    "map-api": "https://map.irpsc.com",
-    "map-web": "https://map.irpsc.com",
-    "ai-mcp-server": "https://mcp.metarang.com/mcp",
-}
+def _load_homepage_and_desc_maps():
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    reg_fp = root / "schema" / "repo-registry.json"
+    meta_fp = root / "schema" / "repo-domain-metadata.json"
+    homepages = {}
+    if reg_fp.is_file():
+        reg = json.loads(reg_fp.read_text(encoding="utf-8"))
+        for r in reg.get("repositories", []):
+            if isinstance(r, dict) and r.get("name") and r.get("homepage_url"):
+                homepages[r["name"]] = r["homepage_url"]
+    desc_ov = {}
+    if meta_fp.is_file():
+        desc_ov = dict((json.loads(meta_fp.read_text(encoding="utf-8")).get("org_repo_manager_overrides") or {}).get("desc_overrides", {}))
+    return homepages, desc_ov
 
-# اصلاح توضیحات مخازنی که در نسخه قدیمی مغایرت یا کاراکتر newline داشتند
-DESC_OVERRIDES = {
-    "faqhub-web": "Modern RTL-friendly Next.js 15 & React 19 Q&A frontend for MetaRang FaqHub with OAuth login and level-based moderation.",
-    "faqhub-api": "Laravel 13 & PHP 8.4 backend API for MetaRang FaqHub featuring Q&A management, tagging, voting, moderation, and citizen-level verification.",
-    "assets-3d-models": "Official open-source 3D assets repository for MetaRang (GLB/KTX2 with automated validation) under CC BY-NC-SA 4.0 Dual-License policy.",
-}
+
+HOMEPAGE_MAP, DESC_OVERRIDES = _load_homepage_and_desc_maps()
+
+
 
 LAYER_TOPICS = {
     "frontend": ["metarang", "metaverse", "open-source", "frontend", "react", "nextjs", "typescript"],

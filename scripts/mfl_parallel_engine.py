@@ -31,6 +31,14 @@ ROOT = Path(__file__).resolve().parents[1]
 ORG_BASE = ROOT.parent
 ORG = "WORLD-OF-METARANG"
 
+
+def _load_mfl_pool_buckets() -> dict[str, Any]:
+    fp = ROOT / "schema" / "repo-domain-metadata.json"
+    return dict(json.loads(fp.read_text(encoding="utf-8")).get("mfl_pool_buckets", {})) if fp.is_file() else {}
+
+
+_MFL_BUCKETS = _load_mfl_pool_buckets()
+
 BOT_LOGINS = {
     "actions-user",
     "cursoragent",
@@ -89,15 +97,15 @@ def classify_tech_cluster(repo: dict[str, Any]) -> str:
     branch = str(repo.get("science_branch") or "").lower()
     layer = str(repo.get("layer") or "").lower()
 
-    if slug in {"github-bale-router", "ai-mcp-server", "ai-npc-engine", "code-graph", "security-http3-api"}:
+    if slug in set(_MFL_BUCKETS.get("edge_ai_security", [])):
         return "edge-workers-ai-mcp"
-    if slug in {"task-hub", "ci-actions", "audit-engine", ".github", "repo-topology", "executive-specs", "core-algorithms", "shared-contracts", "metarang-media"}:
+    if slug in set(_MFL_BUCKETS.get("constitutional_governance", [])):
         return "governance-ci-specs"
-    if branch == "blockchain-cryptography" or "solidity" in ci_prof or "foundry" in ci_prof or slug in {"dao-governance", "blockchain-abi"}:
+    if branch == "blockchain-cryptography" or "solidity" in ci_prof or "foundry" in ci_prof or slug in set(_MFL_BUCKETS.get("blockchain_extra", [])):
         return "web3-solidity-defi"
-    if branch == "3d-spatial-unity" or slug in {"world-3d-client", "world-3d-server", "assets-3d-models", "geo-maps", "map-api", "map-web"}:
+    if branch == "3d-spatial-unity" or slug in set(_MFL_BUCKETS.get("spatial_3d_extra", [])):
         return "spatial-3d-unity-gis"
-    if branch == "backend-distributed" or "go" in ci_prof or "php" in ci_prof or "laravel" in ci_prof or slug in {"admin-panel"}:
+    if branch == "backend-distributed" or "go" in ci_prof or "php" in ci_prof or "laravel" in ci_prof or slug in set(_MFL_BUCKETS.get("backend_extra", [])):
         return "backend-go-php"
     if branch in {"frontend-engineering", "shared-client-runtime-sdk", "ui-ux-design-systems"} or "node" in ci_prof or "next" in ci_prof:
         return "frontend-node-ts"
@@ -160,6 +168,35 @@ SINGLE_WAVE_BOOTSTRAP_SUBJECT_RE = re.compile(
 )
 
 
+EXCLUDED_MIGRATION_BOOTSTRAP_MERGE_RE = re.compile(
+    r"(?:"
+    r"^Merge\s+pull\s+request\s+#\d+\b|"
+    r"^Merge\s+(?:branch|remote-tracking\s+branch)\b|"
+    r"^(?:Create|Add|Revise)\s+README\.md\b|"
+    r"\bMR-AUDIT-02-REPO-BOOTSTRAP\b|"
+    r"\bMR-README-00-INTEL-MESH\b|"
+    r"\bMR-INFRA-(?:03-CI|07-CONTRACTS|10-MEDIA-BALE)\b|"
+    r"\b(?:bootstrap|initialize|migrate)\b|"
+    r"\barchive\s+8-branch\b|"
+    r"^Add\s+(?:initial\s+configuration|core\s+functionality)\b|"
+    r"^ci\((?:governance|core)\):\s*(?:install|sync)\b|"
+    r"^(?:chore|feat)\(topology\):\s*(?:snapshot|analyze)\s+first\s+\d+\s+repos\b|"
+    r"^feat\((?:contracts|sdk|graph)\):.*\(#1\)\s*$"
+    r")",
+    re.IGNORECASE,
+)
+
+
+def is_excluded_migration_bootstrap_or_merge_commit(subject: str) -> bool:
+    """GAP-GOV-013: Exclude pure org-migration, initial repo-bootstrap/archive,
+    merge commits, and initial README creation commits from personal author blame penalties.
+    """
+    sub = str(subject or "").strip()
+    if not sub:
+        return False
+    return EXCLUDED_MIGRATION_BOOTSTRAP_MERGE_RE.search(sub) is not None
+
+
 def is_pre_migration_or_bulk_import_commit(subject: str, loc: str = "") -> bool:
     """Detect wholesale legacy repo migration / initial monorepo import commits.
 
@@ -170,7 +207,10 @@ def is_pre_migration_or_bulk_import_commit(subject: str, loc: str = "") -> bool:
     sub = str(subject or "").strip()
     if not sub:
         return False
-    return PRE_MIGRATION_IMPORT_SUBJECT_RE.search(sub) is not None
+    return (
+        PRE_MIGRATION_IMPORT_SUBJECT_RE.search(sub) is not None
+        or is_excluded_migration_bootstrap_or_merge_commit(sub)
+    )
 
 
 def is_single_wave_template_or_bootstrap(
@@ -251,11 +291,11 @@ def gh_api_paged(endpoint: str, max_pages: int = 5) -> list[dict[str, Any]]:
 
 
 def find_repo_technical_analysis(slug: str) -> tuple[dict[str, Any] | None, str]:
-    cat_root = ORG_BASE / "audit-engine" / "catalog"
+    cat_root = ORG_BASE / _MFL_BUCKETS.get("audit_repo", "") / "catalog"
     for fp in cat_root.rglob("technical-analysis.json"):
         if fp.parent.name == slug:
             try:
-                rel_dossier = str((fp.parent / "FORENSIC_DOSSIER.md").relative_to(ORG_BASE / "audit-engine"))
+                rel_dossier = str((fp.parent / "FORENSIC_DOSSIER.md").relative_to(ORG_BASE / _MFL_BUCKETS.get("audit_repo", "")))
                 return json.loads(fp.read_text(encoding="utf-8")), f"WORLD-OF-METARANG/audit-engine/{rel_dossier}"
             except Exception:
                 return None, ""
@@ -266,7 +306,7 @@ def extract_single_repo(
     repo_entry: dict[str, Any],
     live_pr_keys: set[tuple[str, int]],
     login_to_cid: dict[str, str],
-    preserve_pilot_repo: str = "web-nextjs",
+    preserve_pilot_repo: str = _MFL_BUCKETS.get("default_pilot_repo", ""),
     offline: bool = False,
 ) -> dict[str, Any]:
     """Worker routine extracting historical deliveries & forensic findings for a single repository."""
@@ -630,7 +670,7 @@ def run_parallel_extraction(max_workers: int = 12, offline: bool = False) -> dic
 
     # Preserve verified pilot records for web-nextjs & sso-core verbatim
     existing_hist = json.loads((ROOT / "ledger" / "historical-deliveries.json").read_text(encoding="utf-8"))
-    preserved_wn_deliveries = [d for d in existing_hist.get("deliveries", []) if str(d.get("target_repo") or "").lower() == "web-nextjs"]
+    preserved_wn_deliveries = [d for d in existing_hist.get("deliveries", []) if str(d.get("target_repo") or "").lower() == _MFL_BUCKETS.get("default_pilot_repo", "")]
 
     existing_acc = json.loads((ROOT / "ledger" / "accountability-log.json").read_text(encoding="utf-8"))
     preserved_acc_records = [
@@ -650,7 +690,7 @@ def run_parallel_extraction(max_workers: int = 12, offline: bool = False) -> dic
     repo_results: list[dict[str, Any]] = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
         future_map = {
-            pool.submit(extract_single_repo, r, live_pr_keys, login_to_cid, "web-nextjs", offline): r["name"]
+            pool.submit(extract_single_repo, r, live_pr_keys, login_to_cid, _MFL_BUCKETS.get("default_pilot_repo", ""), offline): r["name"]
             for r in repos
         }
         for fut in concurrent.futures.as_completed(future_map):
@@ -772,7 +812,7 @@ def run_parallel_extraction(max_workers: int = 12, offline: bool = False) -> dic
         manifest_author_label = f"@{author_login} ({author_cid})" if author_login else "Org-Level Architecture Debt"
 
         # Skip duplicating web-nextjs pilot accountability records & issues
-        if slug == "web-nextjs" and (slug, fid) in covered_finding_keys:
+        if slug == _MFL_BUCKETS.get("default_pilot_repo", "") and (slug, fid) in covered_finding_keys:
             continue
 
         # Rule A: Exclude wholesale legacy org-migration / initial monorepo import commits

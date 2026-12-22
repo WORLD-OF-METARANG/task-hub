@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-WORLD-OF-METARANG GCP Service Account Live 10-Tab Master Sheet Sync Engine (<= 220 LOC).
+WORLD-OF-METARANG GCP Service Account Live 10-Tab Master Sheet Sync Engine (<= 300 LOC).
 Resolves target spreadsheet from MASTER_SHEET_PUBLIC_URL & authenticates via GCP_SHEETS_SA_KEY_JSON.
-Preserves P2:U social links, =... formulas, [merged] cells, gracefully handles HTTP 403 legacy
-owner-only protections per-tab, and writes public #gid deep-links to ledger/sheets/public-tab-links.json.
+Supports manifest SHA-256 skip check (unless --force), SOCIAL_6COL_EXCEPTION unprotectedRanges (P2:U),
+expand_validation_cols dynamic ONE_OF_LIST dropdowns from repo-registry.json, formula/merge preservation,
+and public #gid deep-link persistence to ledger/sheets/public-tab-links.json.
 """
 from __future__ import annotations
 
@@ -12,6 +13,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import sys
 import time
 import urllib.parse
@@ -25,20 +27,28 @@ if str(HUB_ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(HUB_ROOT / "scripts"))
 
 from sheets_compiler.gcp_auth import (  # noqa: E402
+    build_protection_request,
     build_public_tab_url,
+    build_validation_expansion_requests,
     extract_spreadsheet_id,
     mint_service_account_token,
+    parse_a1_unprotected_range,
     sheets_api_request,
 )
 from sheets_compiler.matrix_merger import compute_tab_matrix  # noqa: E402
 
 
-def _col_letter(n: int) -> str:
-    res = ""
-    while n > 0:
-        n, rem = divmod(n - 1, 26)
-        res = chr(65 + rem) + res
-    return res
+def load_active_repo_slugs(contract: dict[str, Any]) -> list[str]:
+    reg_path = HUB_ROOT / str(contract.get("dynamic_repo_source") or "schema/repo-registry.json")
+    if not reg_path.is_file():
+        return []
+    reg = json.loads(reg_path.read_text(encoding="utf-8"))
+    return sorted({
+        str(r.get("name") or r.get("repo_slug") or "").strip()
+        for r in (reg.get("repositories") or [])
+        if isinstance(r, dict) and str(r.get("name") or r.get("repo_slug") or "").strip()
+    })
+
 
 
 def _post_health_alert(summary: dict[str, Any]) -> None:
@@ -55,7 +65,7 @@ def _post_health_alert(summary: dict[str, Any]) -> None:
             "Content-Type": "application/json",
             "X-MetaRang-Timestamp": ts,
             "X-MetaRang-Signature-256": f"sha256={sig}",
-            "User-Agent": "MetaRang-GCP-Sheets-Sync/1.0",
+            "User-Agent": "MetaRang-GCP-Sheets-Sync/1.1",
         },
     )
     try:
@@ -64,19 +74,36 @@ def _post_health_alert(summary: dict[str, Any]) -> None:
         pass
 
 
-def run_live_gcp_sync(dry_run: bool = False) -> dict[str, Any]:
+def _should_skip_unchanged(manifest_sha: str, live_sheets: dict[str, Any], contract: dict[str, Any], links_path: Path, force: bool) -> bool:
+    if force or not manifest_sha or not links_path.is_file():
+        return False
+    expected_titles = {t["sheet_name"] for t in contract.get("tabs") or []}
+    if not expected_titles.issubset(set(live_sheets.keys())):
+        return False
+    try:
+        prev = json.loads(links_path.read_text(encoding="utf-8"))
+    except Exception:
+        return False
+    return str(prev.get("manifest_sha256") or "") == manifest_sha and int(prev.get("tab_count") or 0) == len(expected_titles)
+
+
+def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, Any]:
     contract = json.loads((HUB_ROOT / "schema" / "master-sheet-contract.json").read_text(encoding="utf-8"))
     manifest = json.loads((HUB_ROOT / contract["manifest_path"]).read_text(encoding="utf-8"))
+    manifest_sha = str(manifest.get("manifest_sha256") or "")
     public_url = os.environ.get("MASTER_SHEET_PUBLIC_URL", "").strip()
     sa_raw = os.environ.get("GCP_SHEETS_SA_KEY_JSON", "").strip()
     owner_email = os.environ.get("SHEETS_OWNER_EMAIL") or contract["security_policy"]["default_owner_email"]
+    active_slugs = load_active_repo_slugs(contract)
 
     if dry_run:
         return {
             "ok": True,
             "dry_run": True,
+            "force": force,
             "tab_count": len(contract["tabs"]),
-            "manifest_sha256": manifest.get("manifest_sha256"),
+            "active_repo_slugs": len(active_slugs),
+            "manifest_sha256": manifest_sha,
         }
     if not public_url or not sa_raw:
         raise RuntimeError("MASTER_SHEET_PUBLIC_URL and GCP_SHEETS_SA_KEY_JSON must be configured.")
@@ -90,9 +117,21 @@ def run_live_gcp_sync(dry_run: bool = False) -> dict[str, Any]:
     if st != 200:
         raise RuntimeError(f"Failed inspecting spreadsheet metadata: HTTP {st} {meta}")
 
-    live_sheets: dict[str, dict[str, Any]] = {
-        s["properties"]["title"]: s for s in (meta.get("sheets") or [])
-    }
+    live_sheets: dict[str, dict[str, Any]] = {s["properties"]["title"]: s for s in (meta.get("sheets") or [])}
+    links_path = HUB_ROOT / contract["public_links_path"]
+
+    if _should_skip_unchanged(manifest_sha, live_sheets, contract, links_path, force=force):
+        return {
+            "ok": True,
+            "status": "SKIPPED_UNCHANGED",
+            "skipped": True,
+            "source": "gcp-service-account-sync",
+            "manifest_sha": manifest_sha,
+            "total_tabs": len(contract["tabs"]),
+            "ok_tabs": len(contract["tabs"]),
+            "failed_tabs": [],
+            "public_tab_links_path": contract["public_links_path"],
+        }
 
     tab_statuses: list[dict[str, Any]] = []
     failed_tabs: list[dict[str, Any]] = []
@@ -117,12 +156,7 @@ def run_live_gcp_sync(dry_run: bool = False) -> dict[str, Any]:
             new_props = cbody["replies"][0]["addSheet"]["properties"]
             live_sheets[title] = {"properties": new_props, "merges": []}
             created = True
-            prot_req = {"requests": [{"addProtectedRange": {"protectedRange": {
-                "range": {"sheetId": new_props["sheetId"]},
-                "description": f"WORLD-OF-METARANG Dual-Whitelist Lock [{title}]",
-                "warningOnly": False,
-                "editors": {"users": [e for e in (owner_email, sa_email) if e]},
-            }}}]}
+            prot_req = {"requests": [build_protection_request(tab_spec, int(new_props["sheetId"]), [owner_email, sa_email])]}
             sheets_api_request("POST", spreadsheet_id, ":batchUpdate", token, prot_req)
 
         sheet_meta = live_sheets[title]
@@ -143,11 +177,15 @@ def run_live_gcp_sync(dry_run: bool = False) -> dict[str, Any]:
         gp = sheet_meta["properties"].get("gridProperties") or {}
         need_rows = max(len(matrix) + 5, int(gp.get("rowCount", 0)))
         need_cols = max((max((len(r) for r in matrix), default=1)), int(gp.get("columnCount", 0)))
+        batch_reqs: list[dict[str, Any]] = []
         if need_rows > int(gp.get("rowCount", 0)) or need_cols > int(gp.get("columnCount", 0)):
-            sheets_api_request("POST", spreadsheet_id, ":batchUpdate", token, {"requests": [{"updateSheetProperties": {
+            batch_reqs.append({"updateSheetProperties": {
                 "properties": {"sheetId": sheet_id, "gridProperties": {"rowCount": need_rows, "columnCount": need_cols}},
                 "fields": "gridProperties(rowCount,columnCount)",
-            }}]})
+            }})
+        batch_reqs.extend(build_validation_expansion_requests(tab_spec, sheet_id, payload.get("headers") or [], len(matrix), active_slugs))
+        if batch_reqs:
+            sheets_api_request("POST", spreadsheet_id, ":batchUpdate", token, {"requests": batch_reqs})
 
         end_col = _col_letter(max((len(r) for r in matrix), default=1))
         write_rng = urllib.parse.quote(f"'{title}'!A1:{end_col}{len(matrix)}")
@@ -170,11 +208,10 @@ def run_live_gcp_sync(dry_run: bool = False) -> dict[str, Any]:
     links_doc = {
         "schema_version": "1.0.0",
         "generated_at_utc": now_iso,
-        "manifest_sha256": manifest.get("manifest_sha256"),
+        "manifest_sha256": manifest_sha,
         "tab_count": len(public_links),
         "tabs": public_links,
     }
-    links_path = HUB_ROOT / contract["public_links_path"]
     links_path.parent.mkdir(parents=True, exist_ok=True)
     links_path.write_text(json.dumps(links_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
@@ -182,7 +219,7 @@ def run_live_gcp_sync(dry_run: bool = False) -> dict[str, Any]:
         "ok": len(failed_tabs) == 0,
         "status": "OK" if not failed_tabs else "DEGRADED",
         "source": "gcp-service-account-sync",
-        "manifest_sha": manifest.get("manifest_sha256"),
+        "manifest_sha": manifest_sha,
         "total_tabs": len(contract["tabs"]),
         "ok_tabs": sum(1 for t in tab_statuses if t["status"] == "SYNCED"),
         "failed_tabs": failed_tabs,
@@ -197,8 +234,9 @@ def run_live_gcp_sync(dry_run: bool = False) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Push compiled 10-tab Master Sheet manifest via GCP Service Account.")
     parser.add_argument("--dry-run", action="store_true", help="Validate contract & manifest without contacting Google API")
+    parser.add_argument("--force", action="store_true", help="Force full-tab rewrite even when manifest SHA-256 is unchanged")
     args = parser.parse_args()
-    summary = run_live_gcp_sync(dry_run=args.dry_run)
+    summary = run_live_gcp_sync(dry_run=args.dry_run, force=args.force)
     print(json.dumps(summary, indent=2, ensure_ascii=False))
     return 0
 

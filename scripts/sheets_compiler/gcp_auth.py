@@ -119,3 +119,76 @@ def sheets_api_request(
         except json.JSONDecodeError:
             parsed = {"error": {"message": raw[:400]}}
         return err.code, parsed
+
+
+_A1_RANGE_RE = re.compile(r"^([A-Z]+)(\d+):([A-Z]+)(\d*)$", re.IGNORECASE)
+
+
+def _col_index(letters: str) -> int:
+    idx = 0
+    for ch in letters.upper():
+        idx = idx * 26 + (ord(ch) - ord("A") + 1)
+    return idx - 1
+
+
+def parse_a1_unprotected_range(a1: str, sheet_id: int, max_rows: int = 10000) -> dict[str, int] | None:
+    m = _A1_RANGE_RE.match((a1 or "").strip())
+    if not m:
+        return None
+    return {
+        "sheetId": int(sheet_id),
+        "startRowIndex": max(0, int(m.group(2)) - 1),
+        "endRowIndex": int(m.group(4)) if m.group(4) else max_rows,
+        "startColumnIndex": _col_index(m.group(1)),
+        "endColumnIndex": _col_index(m.group(3)) + 1,
+    }
+
+
+def build_protection_request(tab_spec: dict[str, Any], sheet_id: int, editors: list[str], max_rows: int = 10000) -> dict[str, Any]:
+    protected: dict[str, Any] = {
+        "range": {"sheetId": int(sheet_id)},
+        "description": f"WORLD-OF-METARANG Dual-Whitelist Lock [{tab_spec['sheet_name']}]",
+        "warningOnly": False,
+        "editors": {"users": [e for e in editors if e]},
+    }
+    if tab_spec.get("protection_mode") == "SOCIAL_6COL_EXCEPTION" and tab_spec.get("unprotected_a1"):
+        unprot = parse_a1_unprotected_range(str(tab_spec["unprotected_a1"]), sheet_id, max_rows=max_rows)
+        if unprot:
+            protected["unprotectedRanges"] = [unprot]
+    return {"addProtectedRange": {"protectedRange": protected}}
+
+
+def build_validation_expansion_requests(
+    tab_spec: dict[str, Any],
+    sheet_id: int,
+    headers: list[str],
+    row_count: int,
+    active_repo_slugs: list[str],
+) -> list[dict[str, Any]]:
+    expand_cols = tab_spec.get("expand_validation_cols") or []
+    if not expand_cols or not active_repo_slugs:
+        return []
+    reqs: list[dict[str, Any]] = []
+    values = [{"userEnteredValue": slug} for slug in active_repo_slugs]
+    end_row = max(row_count + 50, 500)
+    for col_name in expand_cols:
+        if col_name not in headers:
+            continue
+        col_idx = headers.index(col_name)
+        reqs.append({
+            "setDataValidation": {
+                "range": {
+                    "sheetId": int(sheet_id),
+                    "startRowIndex": 1,
+                    "endRowIndex": end_row,
+                    "startColumnIndex": col_idx,
+                    "endColumnIndex": col_idx + 1,
+                },
+                "rule": {
+                    "condition": {"type": "ONE_OF_LIST", "values": values},
+                    "strict": False,
+                    "showCustomUi": True,
+                },
+            }
+        })
+    return reqs
