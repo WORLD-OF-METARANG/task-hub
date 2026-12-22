@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: task-hub-ledger-rebuild
+  group: task-hub-build-science-resume
   cancel-in-progress: false
 
 jobs:
@@ -45,6 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
     steps:
       - name: Mint Short-Lived Governance App Token
         id: app-token
@@ -58,16 +59,19 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - name: Rebuild, Commit & Push Updated Hub Artifacts (3-Attempt Conflict-Safe Retry)
+      - name: Rebuild, Commit & Push Updated Hub Artifacts (3-Attempt Conflict-Safe Retry + GH006 PR Fallback)
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           set -euo pipefail
           git config user.name "world-of-metarang-governance-app[bot]"
           git config user.email "6097802+world-of-metarang-governance-app[bot]@users.noreply.github.com"
 
           run_rebuild() {
-            python scripts/sync_templates_from_schema.py
-            python scripts/rebuild_ledgers.py
-            python scripts/sync_master_sheets_ledgers.py --offline
+            python3 -B scripts/sync_templates_from_schema.py
+            python3 -B scripts/rebuild_ledgers.py
+            python3 -B scripts/sync_master_sheets_ledgers.py --offline
+            python3 -B scripts/compile_sheets_manifest.py
           }
 
           STAGE_PATHS=(
@@ -82,13 +86,52 @@ jobs:
             ledger/org-39-repo-audit-report.json
             ledger/discussions-publication-queue.json
             ledger/tasks-index.json
+            ledger/verified-completions.json
             ledger/contributors-xp.json
             ledger/contributors-master-sheet.json
             ledger/historical-deliveries.json
             ledger/historical-tasks-catalog.json
             ledger/supervisor-reviews.json
             ledger/accountability-log.json
+            ledger/sheets
           )
+
+          open_or_update_fallback_pr() {
+            local branch="chore/auto-rebuild-science-resume"
+            echo "::notice::Direct push to main rejected by branch protection (GH006); publishing to ${branch} and opening/updating governance PR."
+            git push --force origin "HEAD:refs/heads/${branch}"
+            local existing_num
+            existing_num=$(gh pr list --repo "${GITHUB_REPOSITORY}" --head "${branch}" --base main --state open --json number --jq '.[0].number // empty')
+            local pr_title="chore(hub): auto-sync templates, science index and verified resumes"
+            local pr_body
+            pr_body=$(cat <<'EOF'
+          - **Task-UID:** `MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE`
+          - **Citizen-ID:** `HM-2000001`
+          - Refs WORLD-OF-METARANG/task-hub#160
+
+          Automated `build-science-resume.yml` ledger/template/resume rebuild fallback PR triggered because direct push to `main` was declined by `GH006` branch protection. Zero generated artifacts were dropped.
+
+          - [x] **DCO Sign-Off:** I certify under the Developer Certificate of Origin (DCO 1.1) that these automated ledger artifacts are derived deterministically from repository state.
+          - [x] **License Agreement:** Contributions are licensed under `AGPL-3.0-only`.
+          EOF
+            )
+            if [ -n "${existing_num}" ]; then
+              echo "Updated existing automated rebuild PR #${existing_num} on branch ${branch}."
+            else
+              gh pr create \
+                --repo "${GITHUB_REPOSITORY}" \
+                --base main \
+                --head "${branch}" \
+                --title "${pr_title}" \
+                --body "${pr_body}" \
+                --label "automation:auto-merge" || gh pr create \
+                --repo "${GITHUB_REPOSITORY}" \
+                --base main \
+                --head "${branch}" \
+                --title "${pr_title}" \
+                --body "${pr_body}"
+            fi
+          }
 
           PUSHED=0
           for attempt in 1 2 3; do
@@ -107,7 +150,14 @@ jobs:
                 EXISTING_PATHS+=("$p")
               fi
             done
-            git add "${EXISTING_PATHS[@]}"
+            git add -- "${EXISTING_PATHS[@]}"
+
+            UNSTAGED=$(git diff --name-only)
+            if [ -n "${UNSTAGED}" ]; then
+              echo "::error::Unstaged tracked changes remain after staging STAGE_PATHS: ${UNSTAGED}"
+              git status --short
+              exit 1
+            fi
 
             if git diff --cached --quiet; then
               echo "No ledger/template drift detected after rebuild; nothing to push."
@@ -116,13 +166,33 @@ jobs:
             fi
 
             git commit -s -m "chore(hub): auto-sync templates, science index and verified resumes"
-            if git pull --rebase origin main && git push origin HEAD:main; then
+
+            if ! git fetch origin main || ! git rebase origin/main; then
+              echo "::warning::Rebase race detected on attempt ${attempt}/3; aborting rebase and retrying cleanly on latest origin/main..."
+              git rebase --abort 2>/dev/null || true
+              sleep 3
+              continue
+            fi
+
+            set +e
+            PUSH_OUT=$(git push origin HEAD:main 2>&1)
+            PUSH_RC=$?
+            set -e
+            echo "${PUSH_OUT}"
+
+            if [ "${PUSH_RC}" -eq 0 ]; then
               echo "Successfully pushed hub rebuild on attempt ${attempt}/3."
               PUSHED=1
               break
             fi
 
-            echo "::warning::Push or rebase race detected on attempt ${attempt}/3; aborting rebase and retrying cleanly on latest origin/main..."
+            if echo "${PUSH_OUT}" | grep -qiE "GH006|protected branch|required status checks"; then
+              open_or_update_fallback_pr
+              PUSHED=1
+              break
+            fi
+
+            echo "::warning::Push race detected on attempt ${attempt}/3 (rc=${PUSH_RC}); retrying cleanly on latest origin/main..."
             git rebase --abort 2>/dev/null || true
             sleep 3
           done
@@ -135,4 +205,4 @@ jobs:
         env:
           BALE_ROUTER_XP_WEBHOOK_URL: ${{ vars.BALE_ROUTER_XP_WEBHOOK_URL || secrets.BALE_ROUTER_XP_WEBHOOK_URL }}
           XP_AWARD_HMAC_SECRET: ${{ secrets.XP_AWARD_HMAC_SECRET }}
-        run: python scripts/rebuild_ledgers.py --notify-only
+        run: python3 -B scripts/rebuild_ledgers.py --notify-only

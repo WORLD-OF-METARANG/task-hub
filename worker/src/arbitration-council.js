@@ -461,6 +461,56 @@ function comparePriorityTuples(a, b) {
   return 0;
 }
 
+const DEPENDABOT_LEASE_TTL_MS = 7 * 24 * 3600 * 1000;
+const FAILING_CI_CONCLUSIONS = new Set(["failure", "timed_out", "cancelled", "action_required"]);
+
+function extractDependabotPackageScope(meta = {}) {
+  const headRef = String(meta.headRef || meta.head_ref || "").trim().toLowerCase();
+  if (headRef.startsWith("dependabot/")) {
+    const parts = headRef.split("/").filter(Boolean);
+    if (parts.length >= 3) {
+      return parts.slice(1).join("/");
+    }
+  }
+  const title = String(meta.title || meta.prTitle || "").trim().toLowerCase();
+  const m = title.match(/\bbump\s+([a-z0-9@._/-]+)\s+from\b/i);
+  return m ? m[1] : "";
+}
+
+export function isDependabotLeaseStaleOrFailing(meta = {}, nowMs = Date.now()) {
+  const isDep = isDependabotPullRequest({
+    author: meta.author || meta.prAuthor || "",
+    headRef: meta.headRef || meta.head_ref || "",
+    isDependabot: Boolean(meta.isDependabot || meta.is_dependabot),
+  });
+  if (!isDep) return false;
+
+  if (Boolean(meta.ciFailing || meta.ci_failing)) return true;
+  if (Boolean(meta.isStale || meta.is_stale)) return true;
+  if (Boolean(meta.draft)) return true;
+
+  const conclusion = String(meta.ciConclusion || meta.ci_conclusion || "").trim().toLowerCase();
+  if (FAILING_CI_CONCLUSIONS.has(conclusion)) return true;
+
+  const mergeableState = String(meta.mergeableState || meta.mergeable_state || "").trim().toLowerCase();
+  if (mergeableState === "dirty" || mergeableState === "behind") return true;
+
+  const labels = Array.isArray(meta.labels) ? meta.labels : [];
+  for (const l of labels) {
+    const name = String(typeof l === "string" ? l : l?.name || "").trim().toLowerCase();
+    if (name === "arbitration:veto" || name === "stale") return true;
+  }
+
+  const updatedRaw = String(meta.updatedAt || meta.updated_at || "").trim();
+  if (updatedRaw) {
+    const updatedMs = Date.parse(updatedRaw);
+    if (!Number.isNaN(updatedMs) && nowMs - updatedMs > DEPENDABOT_LEASE_TTL_MS) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function detectSupersededOverlap(myMeta, otherMeta, sharedFiles = [], stageBranch = "staging") {
   const myNum = Number(myMeta.prNumber || 0);
   const otherNum = Number(otherMeta.prNumber || 0);
@@ -469,6 +519,16 @@ function detectSupersededOverlap(myMeta, otherMeta, sharedFiles = [], stageBranc
   const otherTitle = String(otherMeta.title || "");
   const myIsBot = Boolean(myMeta.isBot);
   const otherIsBot = Boolean(otherMeta.isBot);
+  const myIsDep = isDependabotPullRequest({
+    author: myMeta.author || "",
+    headRef: myMeta.headRef || "",
+    isDependabot: Boolean(myMeta.isDependabot),
+  });
+  const otherIsDep = isDependabotPullRequest({
+    author: otherMeta.author || "",
+    headRef: otherMeta.headRef || "",
+    isDependabot: Boolean(otherMeta.isDependabot),
+  });
 
   // TH-04 Promotion Protection (GOV-STAGE-11): never auto-close official stage promotion PRs
   if (
@@ -500,13 +560,23 @@ function detectSupersededOverlap(myMeta, otherMeta, sharedFiles = [], stageBranc
     }
   }
 
+  // 3. Newer Dependabot PR targeting the same dependency scope supersedes older Dependabot PR
+  if (myIsDep && otherIsDep && myNum > otherNum) {
+    const myScope = extractDependabotPackageScope(myMeta);
+    const otherScope = extractDependabotPackageScope(otherMeta);
+    if (myScope && otherScope && myScope === otherScope) {
+      return "SUPERSEDED_DEPENDABOT_PR";
+    }
+  }
+
   return null;
 }
 
-export function resolveTh04PriorityLease(myPr = {}, concurrentOverlaps = [], stageBranch = "staging") {
+export function resolveTh04PriorityLease(myPr = {}, concurrentOverlaps = [], stageBranch = "staging", nowMs = Date.now()) {
   const activeBlockers = [];
   const queuedFollowers = [];
   const supersededPrs = [];
+  const releasedDependabotLeases = [];
 
   const myKey = computePriorityTuple(myPr);
 
@@ -531,6 +601,12 @@ export function resolveTh04PriorityLease(myPr = {}, concurrentOverlaps = [], sta
       headRef: otherHeadRef,
       baseRef: otherBaseRef,
       labels: Array.isArray(ov.labels) ? ov.labels : [],
+      updatedAt: String(ov.updatedAt || ov.updated_at || ""),
+      draft: Boolean(ov.draft),
+      ciFailing: Boolean(ov.ciFailing || ov.ci_failing),
+      ciConclusion: String(ov.ciConclusion || ov.ci_conclusion || ""),
+      mergeableState: String(ov.mergeableState || ov.mergeable_state || ""),
+      isStale: Boolean(ov.isStale || ov.is_stale),
       isBot:
         ov.isBot !== undefined || ov.is_bot !== undefined
           ? Boolean(ov.isBot || ov.is_bot)
@@ -549,6 +625,17 @@ export function resolveTh04PriorityLease(myPr = {}, concurrentOverlaps = [], sta
     const supReason = detectSupersededOverlap(myPr, otherMeta, shared, stageBranch);
     if (supReason) {
       supersededPrs.push({ prNumber: otherNum, reason: supReason, files: shared, title: otherMeta.title });
+      continue;
+    }
+
+    // Stale, failing, draft, or vetoed dependabot[bot] PRs MUST NOT hold indefinite active file leases blocking newer PRs
+    if (otherMeta.isDependabot && isDependabotLeaseStaleOrFailing(otherMeta, nowMs)) {
+      releasedDependabotLeases.push({
+        prNumber: otherNum,
+        reason: "STALE_OR_FAILING_DEPENDABOT_LEASE",
+        files: shared,
+        title: otherMeta.title,
+      });
       continue;
     }
 
@@ -591,6 +678,7 @@ export function resolveTh04PriorityLease(myPr = {}, concurrentOverlaps = [], sta
       activeBlockers: [],
       queuedFollowers,
       supersededPrs,
+      releasedDependabotLeases,
     };
   }
 
@@ -600,6 +688,7 @@ export function resolveTh04PriorityLease(myPr = {}, concurrentOverlaps = [], sta
     activeBlockers,
     queuedFollowers,
     supersededPrs,
+    releasedDependabotLeases,
   };
 }
 
@@ -1597,6 +1686,24 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
               if (shared.length > 0) {
                 const otherLogin = String(other.user?.login || "");
                 const otherDep = isDependabotPullRequest({ author: otherLogin, headRef: other.head?.ref || "" });
+                let otherCiFailing = false;
+                if (otherDep && other.head?.sha) {
+                  try {
+                    const otherChecks = await helpers.ghFetch(
+                      env,
+                      `/repos/${org}/${repoSlug}/commits/${other.head.sha}/check-runs?per_page=50`
+                    );
+                    const otherRuns = Array.isArray(otherChecks?.check_runs) ? otherChecks.check_runs : [];
+                    otherCiFailing = otherRuns.some(
+                      (r) =>
+                        r.status === "completed" &&
+                        r.name !== ARBITRATION_CHECK_NAME &&
+                        FAILING_CI_CONCLUSIONS.has(String(r.conclusion || "").toLowerCase())
+                    );
+                  } catch (checkErr) {
+                    console.warn(`Dependabot check-run lookup warning for ${repoSlug}#${other.number}: ${checkErr?.message || checkErr}`);
+                  }
+                }
                 concurrentOverlaps.push({
                   prNumber: other.number,
                   title: other.title || "",
@@ -1605,6 +1712,9 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
                   headRef: other.head?.ref || "",
                   baseRef: other.base?.ref || "",
                   labels: (other.labels || []).map((l) => (typeof l === "string" ? l : l?.name)).filter(Boolean),
+                  updatedAt: other.updated_at || "",
+                  draft: Boolean(other.draft),
+                  ciFailing: otherCiFailing,
                   isBot: other.user?.type === "Bot" || otherLogin.endsWith("[bot]") || otherDep,
                   isDependabot: otherDep,
                   files: shared,
