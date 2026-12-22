@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-22T18:30:54Z",
+  "updated_at": "2026-12-22T18:40:36.580Z",
   "total_events": 270,
   "items": [
     {
@@ -7692,10 +7692,10 @@
     },
     {
       "canonicalId": "TASK:MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE",
-      "discussionNumber": null,
+      "discussionNumber": 282,
       "sheetRow": 243,
-      "status": "QUEUED",
-      "bale_notified": false,
+      "status": "PUBLISHED",
+      "bale_notified": true,
       "titleEn": "[COMPLETED] MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE: chore(ci): propagate canonical metarang-core.yml v2.5.0 (concurrency, no labeled trigger) — Verified +0 XP (shop-3d-api (24 repos)) (+3793.8 XP",
       "titleFa": "[تکمیل‌شده] [MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE] Control-Plane Closure: task-hub Rebuild Unstaged Diff Fix, ci-actions GH006 PR Fallback, Dependabot Governance, Bale Storm Coalescing & 41-Rep",
       "categorySlug": "tasks",
@@ -7772,7 +7772,10 @@
         "https://github.com/WORLD-OF-METARANG/sso-core/pull/68",
         "https://github.com/WORLD-OF-METARANG/shop-3d-api/pull/61"
       ],
-      "totalProseWords": 1695
+      "totalProseWords": 1695,
+      "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/282",
+      "publishedAt": "2026-12-22T18:40:36.580Z",
+      "bale_notified_at": "2026-12-22T18:40:36.580Z"
     },
     {
       "canonicalId": "DELIVERY:task-hub:MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE:PR-161",
