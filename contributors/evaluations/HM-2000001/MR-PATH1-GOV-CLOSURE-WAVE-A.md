@@ -1,10 +1,10 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-PATH1-GOV-CLOSURE-WAVE-A
 
-- **مخزن:** `WORLD-OF-METARANG/github-bale-router`
-- **شاخه علمی:** `notification-routing`
+- **مخزن:** `WORLD-OF-METARANG/ci-actions`
+- **شاخه علمی:** `devsecops-automation`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/github-bale-router/pull/44
-- **تاریخ مرج:** 2026-12-22T18:43:56Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/ci-actions/pull/48
+- **تاریخ مرج:** 2026-12-22T19:38:13Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
@@ -18,7 +18,7 @@
 
 ---
 
-<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-GOV-CLOSURE-WAVE-A","citizen_id":"HM-2000001","head_sha":"276e928b9dc75c529bd0f3238493530404c2b240","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":95,"override":false} -->
+<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-GOV-CLOSURE-WAVE-A","citizen_id":"HM-2000001","head_sha":"af735d48693b0dc805a412767b8ca5142564a277","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":95,"override":false,"audit_mode":"LLM:gemini-3.8-flash"} -->
 ### 🤖 گزارش گیت هوشمند انطباق تسک — Gemini AI Spec Gate (✅ PASS)
 
 | شاخص ارزیابی | نتیجه |
@@ -28,6 +28,6 @@
 | امتیاز مستندسازی و خوانایی | **95 / 100** |
 
 **تحلیل تخصصی (قابل ثبت در کارنامه مجری):**
-تغییرات با دقت و کیفیت فنی بالا پیاده‌سازی شده‌اند. اعتبارسنجی مقادیر عددی منفی مجاز شمرده شده و فیلدهای تسک‌های یکتا، پول‌ریکوئست‌ها و شاخص KPI با حفظ کامل سازگاری رو به عقب (Backward Compatibility) در خروجی کارت پیام ثبت و آزمون‌های واحد مربوطه با موفقیت پاس شدند.
+این پول‌ریکوئست با موفقیت مکانیزم چرخش سریع کلیدها و مدل‌های هوش مصنوعی را در ورک‌فلو `reusable-ai-spec-gate.yml` بهینه‌سازی کرده است. مدل در دسترس `gemini-3.5-flash-lite` به زنجیره Fallback افزوده شده و خطای ۴۰۴ مدل‌ها مستقیماً به رد شدن سریع به مدل بعدی هدایت می‌شود. همچنین با کاهش تعداد تلاش‌های تکراری در حالت وجود استخر کلید (Key Pool)، از اتلاف وقت و تاخیر در خط لوله CI جلوگیری به عمل آمده و کلیه تست‌های پایپ‌لاین با موفقیت پاس شدند.
 
 **تمامی الزامات اصلی تسک پوشش داده شده‌اند.**
