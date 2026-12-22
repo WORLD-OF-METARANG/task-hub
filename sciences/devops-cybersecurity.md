@@ -24,5 +24,5 @@
 
 | رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+2,750.3\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+2,689.7\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
 | 2 | 🆔 Open-Source Contributor | @MrAmirR3zaie | $\color{#16a34a}{\textbf{+600.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/MrAmirR3zaie.md) |
