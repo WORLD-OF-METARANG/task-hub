@@ -4,23 +4,37 @@
  * human media editors restricted to P2:U on Discussions_Queue and public links Commenter-only.
  */
 
+function cleanPropEmail_(raw) {
+  return String(raw || "").trim().replace(/^["']+|["']+$/g, "").trim().toLowerCase();
+}
+
 function getDualWhitelistEmails_(contract) {
   const sec = (contract && contract.security_policy) || {};
   const props = PropertiesService.getScriptProperties();
   const ownerKey = sec.owner_property_key || "OWNER_EMAIL";
   const saKey = sec.service_account_property_key || "SERVICE_ACCOUNT_EMAIL";
-  const ownerEmail = String(props.getProperty(ownerKey) || sec.default_owner_email || "").trim().toLowerCase();
-  const saEmail = String(props.getProperty(saKey) || "").trim().toLowerCase();
+  const ownerEmail = cleanPropEmail_(props.getProperty(ownerKey) || sec.default_owner_email || "");
+  const saEmail = cleanPropEmail_(props.getProperty(saKey) || "");
   const list = [];
   if (ownerEmail) list.push(ownerEmail);
   if (saEmail && list.indexOf(saEmail) < 0) list.push(saEmail);
   return { ownerEmail: ownerEmail, serviceAccountEmail: saEmail, editors: list };
 }
 
+function assertDualWhitelistConfigured_(wl, actionName) {
+  if (!wl || !wl.ownerEmail || !wl.serviceAccountEmail) {
+    throw new Error(
+      "Dual-Whitelist misconfigured for " + String(actionName || "sheets-op") +
+      ": both OWNER_EMAIL and SERVICE_ACCOUNT_EMAIL are required in ScriptProperties."
+    );
+  }
+}
+
 function assertAuthorizedGovernanceActor_(contract, actionName) {
   const wl = getDualWhitelistEmails_(contract);
-  const active = String(Session.getActiveUser().getEmail() || "").trim().toLowerCase();
-  const effective = String(Session.getEffectiveUser().getEmail() || "").trim().toLowerCase();
+  assertDualWhitelistConfigured_(wl, actionName);
+  const active = cleanPropEmail_(Session.getActiveUser().getEmail());
+  const effective = cleanPropEmail_(Session.getEffectiveUser().getEmail());
   const actor = active || effective;
   const ok = Boolean(
     actor && (wl.editors.indexOf(actor) >= 0 || (effective && wl.editors.indexOf(effective) >= 0))
@@ -36,9 +50,16 @@ function assertAuthorizedGovernanceActor_(contract, actionName) {
 
 function applyTabDualWhitelistProtection_(sheet, tabSpec, contract) {
   const wl = getDualWhitelistEmails_(contract);
-  const existing = sheet.getProtections(SpreadsheetApp.ProtectionType.SHEET) || [];
-  for (let i = 0; i < existing.length; i++) {
-    if (existing[i].canEdit()) existing[i].remove();
+  assertDualWhitelistConfigured_(wl, "applyTabDualWhitelistProtection");
+  const protTypes = [SpreadsheetApp.ProtectionType.SHEET];
+  if (SpreadsheetApp.ProtectionType && SpreadsheetApp.ProtectionType.RANGE) {
+    protTypes.push(SpreadsheetApp.ProtectionType.RANGE);
+  }
+  for (let t = 0; t < protTypes.length; t++) {
+    const existing = sheet.getProtections(protTypes[t]) || [];
+    for (let i = 0; i < existing.length; i++) {
+      if (existing[i].canEdit()) existing[i].remove();
+    }
   }
   const desc = "WORLD-OF-METARANG Dual-Whitelist Lock [" + tabSpec.sheet_name + "]";
   const prot = sheet.protect().setDescription(desc);
@@ -51,7 +72,7 @@ function applyTabDualWhitelistProtection_(sheet, tabSpec, contract) {
 
   const currentEditors = prot.getEditors() || [];
   const removable = currentEditors.filter(function (u) {
-    const em = String(u.getEmail() || "").trim().toLowerCase();
+    const em = cleanPropEmail_(u.getEmail());
     return wl.editors.indexOf(em) < 0;
   });
   if (removable.length > 0) prot.removeEditors(removable);

@@ -63,7 +63,7 @@ class TestPath1Step3SheetsAndAbout(unittest.TestCase):
 
         self.assertFalse((HUB_ROOT / "scripts" / "google-sheets-oneway-discussions-sync.gs").exists())
         gs_files = sorted((HUB_ROOT / "scripts" / "sheets-modules").glob("*.gs"))
-        self.assertEqual(len(gs_files), 5)
+        self.assertEqual(len(gs_files), 7)
         for fp in gs_files:
             loc = len(fp.read_text(encoding="utf-8").splitlines())
             self.assertLessEqual(loc, 140, f"{fp.name} exceeds 140 LOC ({loc})")

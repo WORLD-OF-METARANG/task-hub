@@ -147,8 +147,8 @@
       "data_path": "ledger/sheets/core_algorithms_registry.json",
       "row_count": 65,
       "col_count": 12,
-      "sha256": "abbc01ee6fd5a008331106d76c8155a971a9ca146ff7dae1269fc59a6a5ebfae"
+      "sha256": "cced787f3cdfb54f1146acf786abbc658093f83e9179a3606b943f1417984dfb"
     }
   ],
-  "manifest_sha256": "d97826b86f4d4453687f4a4ba7082c81c9c7ad8b43952f77bde00a2d1bfb70dd"
+  "manifest_sha256": "411c2f3870a75f52ad1b987695cf87899d5f45af938d1d577e2ef6696f038247"
 }

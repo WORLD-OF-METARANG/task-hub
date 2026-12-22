@@ -15,6 +15,8 @@ const MODULE_FILES = [
   "02_ValidationAndFormulas.gs",
   "03_DeclarativeTabExecutor.gs",
   "04_OrchestratorAndHealth.gs",
+  "05_ControlMenuAndPublish.gs",
+  "06_DispatchAndWebhookBridge.gs",
 ];
 
 function createFakeSpreadsheetEnv({
@@ -27,6 +29,8 @@ function createFakeSpreadsheetEnv({
   const sheets = new Map();
   const triggers = [];
   const healthPosts = [];
+  const menuItems = [];
+  const workerPosts = [];
   let flushCount = 0;
 
   function makeValidationRule(type, values, allowInvalid = false, helpText = "") {
@@ -48,7 +52,18 @@ function createFakeSpreadsheetEnv({
       getNumRows: () => m.numRows,
       getNumColumns: () => m.numCols,
     }));
-    const protections = [];
+    const protections = (spec.rangeProtections || []).map((desc) => {
+      const rp = {
+        type: "RANGE",
+        description: desc,
+        canEdit: () => true,
+        remove() {
+          const idx = protections.indexOf(rp);
+          if (idx >= 0) protections.splice(idx, 1);
+        },
+      };
+      return rp;
+    });
     let maxRows = Math.max(grid.length, spec.maxRows || 20);
     let maxCols = Math.max(grid.reduce((a, r) => Math.max(a, r.length), 0), spec.maxCols || 10);
 
@@ -76,9 +91,11 @@ function createFakeSpreadsheetEnv({
       getMaxColumns: () => maxCols,
       insertRowsAfter: (_after, count) => { maxRows += count; },
       insertColumnsAfter: (_after, count) => { maxCols += count; },
-      getProtections: () => protections.slice(),
+      getProtections: (ptype) => protections.filter((p) => !ptype || (p.type || "SHEET") === ptype),
+      getDataRange: () => sheetObj.getRange(1, 1, Math.max(grid.length, 1), Math.max(sheetObj.getLastColumn(), 1)),
       protect: () => {
         const p = {
+          type: "SHEET",
           description: "",
           unprotectedRanges: [],
           editors: [{ getEmail: () => "stale-human@example.com" }],
@@ -159,6 +176,10 @@ function createFakeSpreadsheetEnv({
               }
             }
           },
+          setValue: (val) => {
+            ensureCell(r1 - 1, c1 - 1);
+            grid[r1 - 1][c1 - 1] = val;
+          },
           setValues: (vals2d) => {
             if (failOnSheet && name === failOnSheet) {
               throw new Error(`HTTP 403 simulated protected range on ${name}`);
@@ -189,9 +210,21 @@ function createFakeSpreadsheetEnv({
   for (const [k, v] of Object.entries(initialSheets)) makeSheet(k, v);
 
   const SpreadsheetApp = {
-    ProtectionType: { SHEET: "SHEET" },
+    ProtectionType: { SHEET: "SHEET", RANGE: "RANGE" },
     DataValidationCriteria: { VALUE_IN_LIST: "VALUE_IN_LIST", VALUE_IN_RANGE: "VALUE_IN_RANGE" },
     flush: () => { flushCount += 1; },
+    getUi: () => ({
+      createMenu: (title) => {
+        const menu = {
+          title,
+          addItem(label, fn) { menuItems.push({ label, fn }); return menu; },
+          addSeparator() { return menu; },
+          addToUi() { return menu; },
+        };
+        return menu;
+      },
+      alert: () => {},
+    }),
     getActiveSpreadsheet: () => ({
       getSheetByName: (n) => sheets.get(n) || null,
       insertSheet: (n) => makeSheet(n),
@@ -219,6 +252,18 @@ function createFakeSpreadsheetEnv({
         healthPosts.push({ url: u, headers: opts.headers, payload: JSON.parse(opts.payload) });
         return { getResponseCode: () => 200, getContentText: () => JSON.stringify({ ok: true }) };
       }
+      if (u.includes("/api/publish-hub-issue")) {
+        workerPosts.push({ url: u, payload: JSON.parse(opts.payload) });
+        return { getResponseCode: () => 200, getContentText: () => JSON.stringify({ hub_issue_url: "https://github.com/WORLD-OF-METARANG/task-hub/issues/999" }) };
+      }
+      if (u.includes("/api/dispatch-task")) {
+        workerPosts.push({ url: u, payload: JSON.parse(opts.payload) });
+        return { getResponseCode: () => 200, getContentText: () => JSON.stringify({ target_issue_url: "https://github.com/WORLD-OF-METARANG/web-nextjs/issues/10" }) };
+      }
+      if (u.includes("/api/sync-templates")) {
+        workerPosts.push({ url: u, payload: JSON.parse(opts.payload) });
+        return { getResponseCode: () => 200, getContentText: () => JSON.stringify({ ok: true }) };
+      }
       if (u.includes("/commits/main")) {
         return { getResponseCode: () => 200, getContentText: () => JSON.stringify({ sha: "a".repeat(40) }) };
       }
@@ -233,9 +278,20 @@ function createFakeSpreadsheetEnv({
     },
   };
 
+  const ContentService = {
+    MimeType: { JSON: "application/json" },
+    createTextOutput: (txt) => ({
+      text: txt,
+      setMimeType() { return this; },
+      getContent: () => txt,
+    }),
+  };
+
   const sandbox = {
     SpreadsheetApp,
     UrlFetchApp,
+    ContentService,
+    Utilities: { sleep: () => {} },
     PropertiesService: {
       getScriptProperties: () => ({
         getProperty: (k) => (scriptProps.has(k) ? scriptProps.get(k) : null),
@@ -279,7 +335,7 @@ function createFakeSpreadsheetEnv({
     const code = fs.readFileSync(path.join(MODULES_DIR, mf), "utf8");
     vm.runInContext(code, ctx, { filename: mf });
   }
-  return { ctx, sheets, scriptProps, triggers, healthPosts, getFlushCount: () => flushCount, makeValidationRule };
+  return { ctx, sheets, scriptProps, triggers, healthPosts, menuItems, workerPosts, getFlushCount: () => flushCount, makeValidationRule };
 }
 
 describe("Declarative 10-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp Simulator)", () => {
@@ -422,5 +478,97 @@ describe("Declarative 10-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     const trig = env.ctx.installTenMinuteMasterSheetTrigger();
     assert.equal(trig.ok, true);
     assert.equal(trig.handler, "syncAllMasterTabsDeclarative");
+  });
+
+  it("verifies Phase 1 Step 4 refinements: quoted Dual-Whitelist + RANGE lock cleanup, non-repo enum/range coercion, A..C metric scan, placeholder upgrade, and modules 05/06", () => {
+    const envMissingSa = createFakeSpreadsheetEnv({
+      scriptPropsInit: { OWNER_EMAIL: "qzparadise.ir@gmail.com" },
+    });
+    assert.throws(
+      () => envMissingSa.ctx.authorizeServiceAccountAndLockAllTabs(),
+      /both OWNER_EMAIL and SERVICE_ACCOUNT_EMAIL/i
+    );
+
+    const discPayload = JSON.parse(fs.readFileSync(path.join(HUB_ROOT, "ledger/sheets/discussions_queue.json"), "utf8"));
+    const contract = JSON.parse(fs.readFileSync(path.join(HUB_ROOT, "schema/master-sheet-contract.json"), "utf8"));
+    const firstCid = discPayload.rows[0][0];
+
+    const enumRule = {
+      getCriteriaType: () => "VALUE_IN_LIST",
+      getCriteriaValues: () => [["READY_FOR_HUB", "IN_HUB", "COMPLETED"], true],
+      getAllowInvalid: () => false,
+      getHelpText: () => "Hub status enum",
+    };
+
+    const env = createFakeSpreadsheetEnv({
+      scriptPropsInit: {
+        OWNER_EMAIL: ' "QZPARADISE.IR@GMAIL.COM" ',
+        SERVICE_ACCOUNT_EMAIL: " 'metarang-sheets-sa@metarang.iam.gserviceaccount.com' ",
+        WORKER_BASE_URL: "https://worker.metarang.com/",
+        WORKER_API_KEY: "secret-key-123",
+      },
+      initialSheets: {
+        Discussions_Queue: {
+          values: [
+            contract.tabs[0].headers,
+            [firstCid, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "AWAITING_10MIN_GITHUB_PUBLISH", "https://medium.com/keep", "", "", "", "", ""],
+          ],
+          rangeProtections: ["Legacy stale range lock"],
+          maxCols: 22,
+        },
+        Dashboard_Summary: {
+          values: [
+            ["section", "metric_key", "metric_value", "notes"],
+            ["ORG", "total_repositories", 0, "old"],
+          ],
+          maxCols: 4,
+        },
+        Issues_Queue: {
+          values: [
+            ["task_uid", "target_repo", "hub_status", "dispatch_status", "depends_on", "hub_issue_url", "target_issue_url", "error_log"],
+            ["MR-T1", "web-nextjs", "READY_FOR_HUB", "APPROVED_TO_PUBLISH", "NONE", "", "", ""],
+            ["MR-T2", "web-nextjs", "BLOCKED", "HOLD", "MR-T1", "", "", ""],
+          ],
+          maxCols: 8,
+        },
+        Enum_Ref: {
+          values: [["Alpha"], ["Beta"]],
+          maxCols: 1,
+        },
+      },
+    });
+
+    // 1. Dual-Whitelist strips quotes/whitespace and removes stale RANGE protections
+    const lockRes = env.ctx.authorizeServiceAccountAndLockAllTabs();
+    assert.equal(lockRes.ok, true);
+    const dq = env.sheets.get("Discussions_Queue");
+    assert.equal(dq.protections.filter((p) => p.type === "RANGE").length, 0);
+    assert.equal(dq.protections.filter((p) => p.type === "SHEET").length, 1);
+
+    // 2. Non-repo VALUE_IN_LIST coercion works even when activeRepos is empty, and VALUE_IN_RANGE reads srcRange.getValues()
+    const iq = env.sheets.get("Issues_Queue");
+    assert.equal(env.ctx.coerceCellWithValidation_(iq, 2, 3, "in_hub", "", enumRule, [], null), "IN_HUB");
+    const rangeRule = env.makeValidationRule("VALUE_IN_RANGE", [env.sheets.get("Enum_Ref").getRange(1, 1, 2, 1), true], false);
+    assert.equal(env.ctx.coerceCellWithValidation_(iq, 2, 3, "beta", "", rangeRule, [], null), "Beta");
+
+    // 3. AWAITING_10MIN_GITHUB_PUBLISH upgrades while real URL is preserved; Dashboard scans col B -> writes col C
+    const syncRes = env.ctx.syncAllMasterTabsDeclarative(true);
+    assert.equal(syncRes.ok, true);
+    assert.notEqual(dq.grid[1][15], "AWAITING_10MIN_GITHUB_PUBLISH");
+    assert.equal(dq.grid[1][16], "https://medium.com/keep");
+    assert.equal(env.sheets.get("Dashboard_Summary").grid[1][2], 41);
+
+    // 4. Modules 05 & 06: onOpen menu, publishReadyTasks, dispatchDueTasks, and doPost cascade unlock
+    env.ctx.onOpen();
+    assert.ok(env.menuItems.length >= 6);
+    const pub = env.ctx.publishReadyTasks();
+    assert.equal(pub.published, 1);
+    const disp = env.ctx.dispatchDueTasks();
+    assert.equal(disp.dispatched, 1);
+    const postOut = JSON.parse(
+      env.ctx.doPost({ postData: { contents: JSON.stringify({ api_key: "secret-key-123", task_uid: "MR-T1", hub_status: "COMPLETED" }) } }).getContent()
+    );
+    assert.equal(postOut.ok, true);
+    assert.deepEqual(postOut.unlocked_downstream, ["MR-T2"]);
   });
 });

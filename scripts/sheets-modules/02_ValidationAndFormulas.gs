@@ -48,12 +48,14 @@ function buildMergedCellLookup_(sheet, numRows, numCols) {
 }
 
 function expandDynamicRepoValidation_(sheet, row1, col1, dv, activeRepos) {
-  if (!dv || !activeRepos || activeRepos.length === 0) return null;
+  if (!dv) return null;
   const critType = dv.getCriteriaType();
   const vals = dv.getCriteriaValues() || [];
+  const hasRepos = Boolean(activeRepos && activeRepos.length > 0);
 
   if (critType === SpreadsheetApp.DataValidationCriteria.VALUE_IN_LIST && Array.isArray(vals[0])) {
     const current = vals[0].map(function (x) { return String(x); });
+    if (!hasRepos) return current;
     const usesPrefix = current.some(function (x) { return x.indexOf("WORLD-OF-METARANG/") === 0; });
     const additions = [];
     for (let i = 0; i < activeRepos.length; i++) {
@@ -75,20 +77,35 @@ function expandDynamicRepoValidation_(sheet, row1, col1, dv, activeRepos) {
   }
 
   if (critType === SpreadsheetApp.DataValidationCriteria.VALUE_IN_RANGE && vals[0]) {
-    const srcRange = vals[0];
-    const srcSheet = srcRange.getSheet();
-    const neededRows = Math.max(srcRange.getNumRows(), activeRepos.length);
-    if (srcSheet && neededRows > srcRange.getNumRows()) {
-      const widened = srcSheet.getRange(srcRange.getRow(), srcRange.getColumn(), neededRows, srcRange.getNumColumns());
+    let srcRange = vals[0];
+    const srcSheet = typeof srcRange.getSheet === "function" ? srcRange.getSheet() : null;
+    if (hasRepos && srcSheet && activeRepos.length > srcRange.getNumRows()) {
+      srcRange = srcSheet.getRange(srcRange.getRow(), srcRange.getColumn(), activeRepos.length, srcRange.getNumColumns());
       const rule = SpreadsheetApp.newDataValidation()
-        .requireValueInRange(widened, vals[1] !== false)
+        .requireValueInRange(srcRange, vals[1] !== false)
         .setAllowInvalid(dv.getAllowInvalid())
         .setHelpText(dv.getHelpText() || "")
         .build();
       const applyRows = Math.max(sheet.getLastRow() - 1, row1 - 1, 1);
       sheet.getRange(2, col1, applyRows, 1).setDataValidation(rule);
     }
-    return activeRepos.slice();
+    const allowed = [];
+    if (typeof srcRange.getValues === "function") {
+      const mat = srcRange.getValues() || [];
+      for (let r = 0; r < mat.length; r++) {
+        for (let c = 0; c < mat[r].length; c++) {
+          const item = String(mat[r][c] || "").trim();
+          if (item && allowed.indexOf(item) < 0) allowed.push(item);
+        }
+      }
+    }
+    if (hasRepos) {
+      for (let i = 0; i < activeRepos.length; i++) {
+        const ar = String(activeRepos[i] || "").trim();
+        if (ar && allowed.indexOf(ar) < 0) allowed.push(ar);
+      }
+    }
+    return allowed.length > 0 ? allowed : (hasRepos ? activeRepos.slice() : null);
   }
   return null;
 }
