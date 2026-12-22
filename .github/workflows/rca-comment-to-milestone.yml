@@ -1,0 +1,99 @@
+name: Autonomous RCA Comment-to-Milestone Engine (GOV-RCA-12)
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Plan escalations without creating GitHub issues, milestones, or comments"
+        required: false
+        type: boolean
+        default: true
+      max_escalations:
+        description: "Maximum escalations per run (hard-capped at 3 by RCA-INV-05)"
+        required: false
+        type: string
+        default: "3"
+      target_issue:
+        description: "Optional single issue filter (e.g. web-nextjs#224)"
+        required: false
+        type: string
+        default: ""
+
+concurrency:
+  group: task-hub-rca-comment-to-milestone
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  security-events: read
+
+jobs:
+  rca-triage-cycle:
+    name: "Run Zero-KV Comment-to-Milestone RCA Engine"
+    runs-on: ubuntu-latest
+    env:
+      MAX_ESCALATIONS_PER_RUN: "3"
+    steps:
+      - name: Mint Short-Lived Governance App Token
+        id: app-token
+        continue-on-error: true
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ secrets.GOVERNANCE_APP_ID }}
+          private-key: ${{ secrets.GOVERNANCE_APP_PRIVATE_KEY }}
+          owner: WORLD-OF-METARANG
+
+      - name: Checkout task-hub
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          token: ${{ steps.app-token.outputs.token || github.token }}
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Execute GOV-RCA-12 Comment-to-Milestone Engine (Zero-KV)
+        id: rca
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_MAX_ESCALATIONS: ${{ inputs.max_escalations || '3' }}
+          INPUT_TARGET_ISSUE: ${{ inputs.target_issue || '' }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          ARGS=(--max-escalations "${INPUT_MAX_ESCALATIONS:-3}" --output-json /tmp/rca-summary.json)
+          if [ "${EVENT_NAME}" = "workflow_dispatch" ] && [ "${INPUT_DRY_RUN}" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          if [ -n "${INPUT_TARGET_ISSUE}" ]; then
+            ARGS+=(--target-issue "${INPUT_TARGET_ISSUE}")
+          fi
+          PYTHONPATH=scripts python3 -B -m rca_engine "${ARGS[@]}"
+
+      - name: Persist Zero-KV Git Triage Ledger & Cursor
+        if: "!(github.event_name == 'workflow_dispatch' && inputs.dry_run == true)"
+        run: |
+          set -euo pipefail
+          git config user.name "world-of-metarang-governance-app[bot]"
+          git config user.email "6097802+world-of-metarang-governance-app[bot]@users.noreply.github.com"
+          git add ledger/rca-triage-ledger.json ledger/rca-triage-cursor.json
+          if git diff --cached --quiet; then
+            echo "No RCA ledger or cursor changes to commit."
+            exit 0
+          fi
+          git commit -s -m "chore(rca): persist GOV-RCA-12 triage ledger & cursor [skip ci]"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "Pushed RCA ledger on attempt ${attempt}/3."
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep 3
+          done
+          echo "::error::Failed pushing RCA ledger after 3 attempts."
+          exit 1

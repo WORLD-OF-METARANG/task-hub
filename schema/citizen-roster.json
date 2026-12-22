@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0.0",
+  "roster_release": "1405-Anniversary-Verification-Roster",
+  "organization": "WORLD-OF-METARANG",
+  "privacy_policy": "ZERO_PII_NO_WALLET_NO_PHONE_NO_EMAIL_NO_FINANCIAL_DATA",
+  "unclaimed_profile_policy": "DO_NOT_RENAME_UNCLAIMED_PROFILE_FILES_UNTIL_SELF_CLAIMED_VIA_PR",
+  "updated_at": "2026-12-22T06:45:00Z",
+  "citizens": [
+    {
+      "citizen_id": "HM-2000001",
+      "github_login": "hosseinqadiri",
+      "claim_status": "claimed",
+      "role": "Chief Architect",
+      "reporter_priority": "chief-architect",
+      "anti_spoof_locked": true,
+      "profile_file_policy": "claimed_citizen_id_file"
+    },
+    {
+      "citizen_id": "HM-2000007",
+      "github_login": "theAwmin",
+      "claim_status": "claimed",
+      "role": "Frontend & Org Standards Lead",
+      "reporter_priority": "org-lead",
+      "anti_spoof_locked": true,
+      "profile_file_policy": "claimed_citizen_id_file"
+    },
+    {
+      "citizen_id": "HM-2000003",
+      "github_login": "alizadeh1999",
+      "claim_status": "verified_pending_self_claim",
+      "role": "Logical Inspection & Media QA",
+      "reporter_priority": "verified-inspector",
+      "anti_spoof_locked": true,
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+    },
+    {
+      "citizen_id": "HM-2000005",
+      "github_login": "abbasajorlou1371",
+      "claim_status": "verified_pending_self_claim",
+      "role": "Backend Golang Lead",
+      "reporter_priority": "org-lead",
+      "anti_spoof_locked": true,
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+    },
+    {
+      "citizen_id": "HM-2000010",
+      "github_login": "AmirHosseinAminiDev",
+      "claim_status": "verified_pending_self_claim",
+      "role": "SSO Core Go",
+      "reporter_priority": "core-specialist",
+      "anti_spoof_locked": true,
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+    },
+    {
+      "citizen_id": "HM-2000011",
+      "github_login": "benyamindeveloper",
+      "claim_status": "verified_pending_self_claim",
+      "role": "3D Worlds & Spatial Audio",
+      "reporter_priority": "core-specialist",
+      "anti_spoof_locked": true,
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+    },
+    {
+      "citizen_id": "HM-2000241",
+      "github_login": "parhamaminloo",
+      "claim_status": "verified_pending_self_claim",
+      "role": "Frontend Portals",
+      "reporter_priority": "core-specialist",
+      "anti_spoof_locked": true,
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+    },
+    {
+      "citizen_id": "HM-2000491",
+      "github_login": "parsabr80",
+      "claim_status": "verified_pending_self_claim",
+      "role": "Internal Index React Lead",
+      "reporter_priority": "org-lead",
+      "anti_spoof_locked": true,
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+    },
+    {
+      "citizen_id": "HM-2000692",
+      "github_login": "SiyamakSaadatpour",
+      "claim_status": "verified_pending_self_claim",
+      "role": "Unity Server & Audio",
+      "reporter_priority": "core-specialist",
+      "anti_spoof_locked": true,
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+    },
+    {
+      "citizen_id": "HM-2000709",
+      "github_login": "Ali0011k",
+      "claim_status": "verified_pending_self_claim",
+      "role": "Network & DevOps",
+      "reporter_priority": "core-specialist",
+      "anti_spoof_locked": true,
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+    },
+    {
+      "citizen_id": "HM-2000748",
+      "github_login": "alinasirlou2020",
+      "claim_status": "verified_pending_self_claim",
+      "role": "Engineering",
+      "reporter_priority": "core-specialist",
+      "anti_spoof_locked": true,
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+    },
+    {
+      "citizen_id": "HM-2000749",
+      "github_login": "git-abolfalzvedeaian",
+      "claim_status": "verified_pending_self_claim",
+      "role": "Engineering",
+      "reporter_priority": "core-specialist",
+      "anti_spoof_locked": true,
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+    }
+  ]
+}

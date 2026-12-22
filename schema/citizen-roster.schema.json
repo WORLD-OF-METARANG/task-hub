@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/WORLD-OF-METARANG/task-hub/main/schema/citizen-roster.schema.json",
+  "title": "WORLD-OF-METARANG Privacy-Safe Citizen-ID Verification Roster",
+  "description": "Zero-PII Citizen-ID and organizational role verification roster for RCA reporter prioritization and anti-spoof PR claim validation. Strictly prohibits wallet addresses, phone numbers, email addresses, and financial data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "roster_release",
+    "organization",
+    "privacy_policy",
+    "unclaimed_profile_policy",
+    "updated_at",
+    "citizens"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "roster_release": {
+      "type": "string",
+      "minLength": 5
+    },
+    "organization": {
+      "type": "string",
+      "const": "WORLD-OF-METARANG"
+    },
+    "privacy_policy": {
+      "type": "string",
+      "const": "ZERO_PII_NO_WALLET_NO_PHONE_NO_EMAIL_NO_FINANCIAL_DATA"
+    },
+    "unclaimed_profile_policy": {
+      "type": "string",
+      "const": "DO_NOT_RENAME_UNCLAIMED_PROFILE_FILES_UNTIL_SELF_CLAIMED_VIA_PR"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "citizens": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "citizen_id",
+          "github_login",
+          "claim_status",
+          "role",
+          "reporter_priority",
+          "anti_spoof_locked",
+          "profile_file_policy"
+        ],
+        "properties": {
+          "citizen_id": {
+            "type": "string",
+            "pattern": "^HM-[0-9]{4,10}$"
+          },
+          "github_login": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$"
+          },
+          "claim_status": {
+            "type": "string",
+            "enum": ["claimed", "verified_pending_self_claim"]
+          },
+          "role": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 120
+          },
+          "reporter_priority": {
+            "type": "string",
+            "enum": ["chief-architect", "verified-inspector", "org-lead", "core-specialist"]
+          },
+          "anti_spoof_locked": {
+            "type": "boolean"
+          },
+          "profile_file_policy": {
+            "type": "string",
+            "enum": [
+              "claimed_citizen_id_file",
+              "preserve_unclaimed_username_file_until_pr_claim"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
