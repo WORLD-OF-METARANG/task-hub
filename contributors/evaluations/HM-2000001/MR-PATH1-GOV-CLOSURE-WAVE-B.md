@@ -1,10 +1,10 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-PATH1-GOV-CLOSURE-WAVE-B
 
-- **مخزن:** `WORLD-OF-METARANG/ci-actions`
-- **شاخه علمی:** `devsecops-automation`
+- **مخزن:** `WORLD-OF-METARANG/github-bale-router`
+- **شاخه علمی:** `notification-routing`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/ci-actions/pull/50
-- **تاریخ مرج:** 2026-12-22T20:25:58Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/github-bale-router/pull/46
+- **تاریخ مرج:** 2026-12-22T20:35:01Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
@@ -18,7 +18,7 @@
 
 ---
 
-<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-GOV-CLOSURE-WAVE-B","citizen_id":"HM-2000001","head_sha":"3f51f8cd2c9a251e8b6edf6a196105e126c5e880","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":100,"override":false,"audit_mode":"LLM:gemini-3.5-flash-lite"} -->
+<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-GOV-CLOSURE-WAVE-B","citizen_id":"HM-2000001","head_sha":"5c7ec8373b4f2e1d1dd26ff2a35aea67ac1dc5fa","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":100,"override":false,"audit_mode":"LLM:gemini-3.5-flash-lite"} -->
 ### 🤖 گزارش گیت هوشمند انطباق تسک — Gemini AI Spec Gate (✅ PASS)
 
 | شاخص ارزیابی | نتیجه |
@@ -28,6 +28,6 @@
 | امتیاز مستندسازی و خوانایی | **100 / 100** |
 
 **تحلیل تخصصی (قابل ثبت در کارنامه مجری):**
-این درخواست پول (PR) با موفقیت مرجع استاتیک ۴۰ مخزن را در تمام فایل‌های GEMINI.md و ۷ نسخه زبانی README به مدیریت پویای ثبت مخازن (۴۱ مخزن فعال از طریق repo-registry.json) ارتقا داد. تمامی تست‌ها و بررسی‌های برابری چندزبانه با موفقیت عبور کرده و استانداردهای حاکمیتی به‌طور کامل رعایت شده‌اند.
+این درخواست ادغام (PR) با موفقیت نقشه‌های ایستا و هاردکد شده مخازن را در فایل‌های dynamic-bot-ui.js و forensic-links.js حذف کرده و آن‌ها را به یک فایل متاشارس و اعلان‌محور (declarative) در مسیر schema/repo-routing-metadata.json منتقل نموده است. این تغییرات بدون کوچک‌ترین دستکاری در فایل kv-seed.json و با رعایت کامل استاندارد AE-HC-02، تعداد ۳۹ آزمون را با موفقیت پشت سر گذاشته و مستندات ۷ زبانه را همگام‌سازی کرده است.
 
 **تمامی الزامات اصلی تسک پوشش داده شده‌اند.**
