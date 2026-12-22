@@ -621,7 +621,7 @@ def run_parallel_extraction(max_workers: int = 12, offline: bool = False) -> dic
     for c in vc_doc.get("completions", []):
         cid = str(c.get("citizen_id") or "").strip().upper()
         gh = str(c.get("github") or "").strip().lstrip("@")
-        if gh and VALID_CID_RE.fullmatch(cid) and cid != "HM-0000000":
+        if gh and VALID_CID_RE.fullmatch(cid) and cid.upper() != "HM-0000000":
             login_to_cid[gh.lower()] = cid
         m = re.search(r"/pull/(\d+)", str(c.get("pr_url") or ""), flags=re.IGNORECASE)
         if m:

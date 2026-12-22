@@ -125,7 +125,7 @@ def write_md(path, text):
 
 def is_valid_citizen_id(citizen_id):
     cid = str(citizen_id or "").strip().upper()
-    return bool(VALID_CITIZEN_ID_RE.fullmatch(cid)) and cid != "HM-0000000"
+    return bool(VALID_CITIZEN_ID_RE.fullmatch(cid)) and cid.upper() != "HM-0000000"
 
 
 def normalize_github_login(login):

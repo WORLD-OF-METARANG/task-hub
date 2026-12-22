@@ -252,7 +252,7 @@ export function resolveRepoScienceBranch(repoSlug, repoRegistry = null, fallback
 
 export function isValidCitizenId(citizenId) {
   const cid = String(citizenId || "").trim().toUpperCase();
-  return /^HM-\d{4,10}$/.test(cid) && cid !== "HM-0000000";
+  return /^HM-\d{4,10}$/.test(cid) && cid.toUpperCase() !== "HM-0000000";
 }
 
 export function buildResumeUrl(citizenId, orgName = "WORLD-OF-METARANG", hubRepo = "task-hub") {
