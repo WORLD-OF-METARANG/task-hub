@@ -1,4 +1,4 @@
-import REPO_DOMAIN_META from "../../schema/repo-domain-metadata.json" with { type: "json" };
+import REPO_DOMAIN_META from "../../schema/repo-domain-metadata.json";
 
 /**
  * Deterministic Taxonomy Label Inference & Org Label Provisioner (`MR-GOV-OPS-HARDEN-01`).

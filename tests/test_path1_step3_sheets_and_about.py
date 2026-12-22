@@ -108,6 +108,9 @@ class TestPath1Step3SheetsAndAbout(unittest.TestCase):
     def test_gcp_sync_protection_unprotected_ranges_validation_and_code_gs_stub(self):
         code_gs = HUB_ROOT / "apps-script" / "Code.gs"
         self.assertTrue(code_gs.is_file())
+        self.assertEqual(pmsg._col_letter(1), "A")
+        self.assertEqual(pmsg._col_letter(22), "V")
+        self.assertEqual(pmsg._col_letter(27), "AA")
 
         contract = json.loads((HUB_ROOT / "schema" / "master-sheet-contract.json").read_text(encoding="utf-8"))
         disc_spec = next(t for t in contract["tabs"] if t["sheet_name"] == "Discussions_Queue")

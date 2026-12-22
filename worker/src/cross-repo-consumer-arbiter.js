@@ -16,7 +16,7 @@
  *     `APPROVE (LOCKSTEP_READY)` enabling zero-breakage coordinated parallel merge.
  */
 
-import REPO_DOMAIN_META from "../../schema/repo-domain-metadata.json" with { type: "json" };
+import REPO_DOMAIN_META from "../../schema/repo-domain-metadata.json";
 
 const _ARBITER_META = REPO_DOMAIN_META?.cross_repo_consumer_arbiter || {};
 

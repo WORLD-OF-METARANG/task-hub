@@ -27,6 +27,7 @@ if str(HUB_ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(HUB_ROOT / "scripts"))
 
 from sheets_compiler.gcp_auth import (  # noqa: E402
+    _col_letter,
     build_protection_request,
     build_public_tab_url,
     build_validation_expansion_requests,
