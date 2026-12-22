@@ -587,5 +587,11 @@ describe("Declarative 10-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
       );
       assert.ok(Number(cm.grid[r][10]) >= 35.0, `Row ${r} KPI must never be 0.0, got ${cm.grid[r][10]}`);
     }
+
+    // 6. Wave B (AE-MOD-01 / GAP-GOV-014): Legacy apps-script/Code.gs is a <= 30 LOC delegation stub
+    const legacyStubPath = path.resolve(HUB_ROOT, "apps-script", "Code.gs");
+    const legacyStubSrc = fs.readFileSync(legacyStubPath, "utf8");
+    const legacyLoc = legacyStubSrc.split(/\r?\n/).length;
+    assert.ok(legacyLoc <= 30, `apps-script/Code.gs must be <= 30 LOC stub (got ${legacyLoc})`);
   });
 });
