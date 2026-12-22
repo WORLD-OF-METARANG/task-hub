@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "task_uid": "MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION",
-  "updated_at": "2026-12-22T14:00:56Z",
+  "updated_at": "2026-12-22T14:10:52Z",
   "formula": "Net XP = Live Task-Hub XP (Option A Multi-Repo Cap) + Historical-Verified Task XP + Supervisor/Arbiter Review XP (20%) - Active Accountability Penalties",
   "total_contributors": 26,
   "claimed_count": 2,
