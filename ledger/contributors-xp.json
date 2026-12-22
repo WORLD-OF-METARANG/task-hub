@@ -1,12 +1,12 @@
 {
   "schema_version": "2.1.0",
   "task_uid": "MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION",
-  "updated_at": "2026-12-22T21:40:41Z",
+  "updated_at": "2026-12-22T21:42:19Z",
   "formula": "Net XP = Live Task-Hub XP (Option A Multi-Repo Cap) + Historical-Verified Task XP + Supervisor/Arbiter Review XP (20%) - Active Accountability Penalties",
   "total_contributors": 26,
   "claimed_count": 2,
   "unclaimed_count": 24,
-  "total_net_xp": 676686.6,
+  "total_net_xp": 676777.7,
   "contributors": [
     {
       "rank": 1,
@@ -63,20 +63,20 @@
         "world-3d-server"
       ],
       "live_tasks_count": 91,
-      "live_prs_count": 301,
+      "live_prs_count": 302,
       "historical_tasks_count": 339,
       "historical_deliveries_count": 339,
       "supervisor_reviews_awarded_count": 34,
       "kpi_type": "AI-KPI",
       "kpi_score_100": 98.3,
-      "live_xp": 135267.1,
+      "live_xp": 135358.2,
       "historical_verified_xp": 49863.6,
       "supervisor_arbiter_xp": 3405.0,
       "active_penalties_xp": -664.0,
       "author_penalty_xp": -400.0,
       "preview_miss_xp": -264.0,
       "appeal_status": "NO_APPEAL_FILED (PENALTIES_ACTIVE)",
-      "net_total_xp": 187871.7,
+      "net_total_xp": 187962.8,
       "profile_rel_path": "contributors/profiles/HM-2000001.md",
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/HM-2000001.md"
     },
