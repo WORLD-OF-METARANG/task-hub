@@ -1,33 +1,33 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-PATH1-GOV-CLOSURE-WAVE-B
 
-- **مخزن:** `WORLD-OF-METARANG/github-bale-router`
-- **شاخه علمی:** `notification-routing`
+- **مخزن:** `WORLD-OF-METARANG/code-graph`
+- **شاخه علمی:** `ai-codebase-intelligence`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/github-bale-router/pull/46
-- **تاریخ مرج:** 2026-12-22T20:35:01Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/code-graph/pull/24
+- **تاریخ مرج:** 2026-12-22T20:36:31Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
 | :--- | :---: | :---: |
 | عبور از گیت امنیتی و استاندارد حاکمیتی | 25% | 100 |
-| پوشش تست و کیفیت مهندسی (Gemini AI) | 25% | 98 |
+| پوشش تست و کیفیت مهندسی (Gemini AI) | 25% | 100 |
 | بهره‌وری بازبینی کد (0 دور اصلاح) | 20% | 100 |
 | تحویل به‌موقع (SLA) | 15% | 100 |
 | مستندسازی و Conventional Commits | 15% | 100 |
-| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **99.5 / 1.25 / 1875 XP** |
+| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **100.0 / 1.25 / 1875 XP** |
 
 ---
 
-<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-GOV-CLOSURE-WAVE-B","citizen_id":"HM-2000001","head_sha":"5c7ec8373b4f2e1d1dd26ff2a35aea67ac1dc5fa","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":100,"override":false,"audit_mode":"LLM:gemini-3.5-flash-lite"} -->
+<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-GOV-CLOSURE-WAVE-B","citizen_id":"HM-2000001","head_sha":"5817bead89626645f596371f30b5d56d0cd577d5","passed":true,"quality_score_0_100":100,"kpi_docs_0_100":100,"override":false,"audit_mode":"LLM:gemini-3.8-flash"} -->
 ### 🤖 گزارش گیت هوشمند انطباق تسک — Gemini AI Spec Gate (✅ PASS)
 
 | شاخص ارزیابی | نتیجه |
 | :--- | :---: |
 | انطباق با فیلدهای الزامی تسک | **✅ PASS** |
-| امتیاز کیفیت مهندسی | **98 / 100** |
+| امتیاز کیفیت مهندسی | **100 / 100** |
 | امتیاز مستندسازی و خوانایی | **100 / 100** |
 
 **تحلیل تخصصی (قابل ثبت در کارنامه مجری):**
-این درخواست ادغام (PR) با موفقیت نقشه‌های ایستا و هاردکد شده مخازن را در فایل‌های dynamic-bot-ui.js و forensic-links.js حذف کرده و آن‌ها را به یک فایل متاشارس و اعلان‌محور (declarative) در مسیر schema/repo-routing-metadata.json منتقل نموده است. این تغییرات بدون کوچک‌ترین دستکاری در فایل kv-seed.json و با رعایت کامل استاندارد AE-HC-02، تعداد ۳۹ آزمون را با موفقیت پشت سر گذاشته و مستندات ۷ زبانه را همگام‌سازی کرده است.
+درخواست تغییرات مربوط به وظیفه MR-PATH1-GOV-CLOSURE-WAVE-B با دقت و انطباق کامل با نیازمندی‌های حکمرانی اعمال شد. بلاک‌های concurrency برای پایپ‌لاین‌های deploy-worker و pr-blast-radius-gate با مقادیر مشخص شده تنظیم گردید، پارامتر فرسوده app-id در incremental-index به client-id ارتقا یافت و تطابق مستندات ۷ زبانه در اشاره به تعداد مخازن فعال به طور یکپارچه به‌روزرسانی شد.
 
 **تمامی الزامات اصلی تسک پوشش داده شده‌اند.**
