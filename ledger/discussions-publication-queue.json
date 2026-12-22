@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-22T23:00:54Z",
+  "updated_at": "2026-12-22T23:10:34.705Z",
   "total_events": 289,
   "items": [
     {
@@ -8654,10 +8654,10 @@
     },
     {
       "canonicalId": "TASK:MR-PATH1-GOV-CLOSURE-WAVE-A",
-      "discussionNumber": null,
+      "discussionNumber": 313,
       "sheetRow": 269,
-      "status": "QUEUED",
-      "bale_notified": false,
+      "status": "PUBLISHED",
+      "bale_notified": true,
       "titleEn": "[COMPLETED] MR-PATH1-GOV-CLOSURE-WAVE-A: fix(governance): sync v2.5.0 template and dynamic 41-repo main+staging branch protection — Verified +93 XP (.github (6 repos))",
       "titleFa": "[تکمیل‌شده] [MR-PATH1-GOV-CLOSURE-WAVE-A] Atomic Governance Control-Plane Remediation Wave A (GAP-GOV-001..022, AI-429-CASCADE & 41-Repo Branch Protection) (+93 XP در .github)",
       "categorySlug": "tasks",
@@ -8693,7 +8693,10 @@
         "https://github.com/WORLD-OF-METARANG/task-hub/pull/167",
         "https://github.com/WORLD-OF-METARANG/.github/pull/13"
       ],
-      "totalProseWords": 847
+      "totalProseWords": 847,
+      "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/313",
+      "publishedAt": "2026-12-22T23:10:34.705Z",
+      "bale_notified_at": "2026-12-22T23:10:34.705Z"
     },
     {
       "canonicalId": "TASK:MR-RCA-CORE-MICROSERVICES-183",
