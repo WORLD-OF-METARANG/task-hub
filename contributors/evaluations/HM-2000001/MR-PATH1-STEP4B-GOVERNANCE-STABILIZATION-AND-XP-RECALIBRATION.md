@@ -1,10 +1,10 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION
 
-- **مخزن:** `WORLD-OF-METARANG/ci-actions`
-- **شاخه علمی:** `devsecops-automation`
+- **مخزن:** `WORLD-OF-METARANG/github-bale-router`
+- **شاخه علمی:** `notification-routing`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/ci-actions/pull/41
-- **تاریخ مرج:** 2026-12-22T11:48:40Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/github-bale-router/pull/41
+- **تاریخ مرج:** 2026-12-22T11:56:35Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
@@ -18,7 +18,7 @@
 
 ---
 
-<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION","citizen_id":"HM-2000001","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":100,"override":false} -->
+<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION","citizen_id":"HM-2000001","head_sha":"1dbcfb5e4c3bf3be83fe12ea19ccf5ef89b29dd3","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":100,"override":false} -->
 ### 🤖 گزارش گیت هوشمند انطباق تسک — Gemini AI Spec Gate (✅ PASS)
 
 | شاخص ارزیابی | نتیجه |
@@ -28,6 +28,6 @@
 | امتیاز مستندسازی و خوانایی | **100 / 100** |
 
 **تحلیل تخصصی (قابل ثبت در کارنامه مجری):**
-این درخواست ادغام (PR) ماموریت حیاتی پایدارسازی ساختار حاکمیتی و CI متن‌باز MetaRang را با بالاترین کیفیت به انجام رسانده است. گیت مستندات به رویداد push تعمیم یافته، حلقه بی‌نهایت post-merge-doc-sync برطرف گردیده، بازتلاش نمایی روی فراخوانی‌های جمنای پیاده‌سازی شده و قاعده امنیتی CI-05 با دقت بالا اصلاح شده است. تمام تست‌های واحد با موفقیت (۳۷ از ۳۷) پاس شده‌اند.
+این درخواست پول ریکوئست (PR) با موفقیت باگ کارت‌های وتوی دوگانه و متناقض (`4/5` در برابر `0/5`) را از طریق انحصار رویداد وتو روی `check_run` مرجع حل کرد. همچنین رینگ‌بافر فشرده KV با سقف ۲۵۰ کلید برای جلوگیری از تکرار هشدارها پیاده‌سازی شد، ۴ گروه کاری جدید بله در `kv-seed.json` متصل گشتند و نسخه `v2.5.0` کانفیگ مرکزی `metarang-core.yml` با موفقیت مستقر شد. تمام تست‌ها با موفقیت (36/36) پاس شدند و تمامی الزامات این مرحله از حاکمیت متارنگ کاملاً برآورده شده است.
 
 **تمامی الزامات اصلی تسک پوشش داده شده‌اند.**
