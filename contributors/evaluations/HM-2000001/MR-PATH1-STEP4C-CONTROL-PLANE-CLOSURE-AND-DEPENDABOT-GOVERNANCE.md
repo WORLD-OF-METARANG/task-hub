@@ -1,10 +1,10 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE
 
-- **مخزن:** `WORLD-OF-METARANG/assets-3d-models`
-- **شاخه علمی:** `3d-spatial-unity`
+- **مخزن:** `WORLD-OF-METARANG/token-psc`
+- **شاخه علمی:** `blockchain-cryptography`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/assets-3d-models/pull/36
-- **تاریخ مرج:** 2026-12-22T13:39:32Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/token-psc/pull/35
+- **تاریخ مرج:** 2026-12-22T13:39:39Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
