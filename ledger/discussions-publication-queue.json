@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-22T09:38:20Z",
+  "updated_at": "2026-12-22T09:40:33.941Z",
   "total_events": 191,
   "items": [
     {
@@ -5807,10 +5807,10 @@
     },
     {
       "canonicalId": "TASK:MR-PATH1-STEP4-41REPO-7LANG-README-GEMINI-AND-ABOUT-SYNC",
-      "discussionNumber": null,
+      "discussionNumber": 222,
       "sheetRow": 192,
-      "status": "QUEUED",
-      "bale_notified": false,
+      "status": "PUBLISHED",
+      "bale_notified": true,
       "titleEn": "[COMPLETED] MR-PATH1-STEP4-41REPO-7LANG-README-GEMINI-AND-ABOUT-SYNC: fix(ci): serialize auto-sync queue, migrate client-id, add PR fallback & resync anchors — Verified +1845 XP (core-algorithms)",
       "titleFa": "[تکمیل‌شده] [MR-PATH1-STEP4-41REPO-7LANG-README-GEMINI-AND-ABOUT-SYNC] Operational Log Fixes, Docs-Only Scoped CI Gate, Dynamic GitHub About Sync & 7-Language README/GEMINI Governance Graph Rollout (+1845 XP در core-algo",
       "categorySlug": "tasks",
@@ -5836,7 +5836,10 @@
       "prUrls": [
         "https://github.com/WORLD-OF-METARANG/core-algorithms/pull/18"
       ],
-      "totalProseWords": 882
+      "totalProseWords": 882,
+      "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/222",
+      "publishedAt": "2026-12-22T09:40:33.941Z",
+      "bale_notified_at": "2026-12-22T09:40:33.941Z"
     }
   ]
 }
