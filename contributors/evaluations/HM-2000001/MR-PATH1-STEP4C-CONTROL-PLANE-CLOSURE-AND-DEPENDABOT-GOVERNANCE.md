@@ -1,10 +1,10 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE
 
-- **مخزن:** `WORLD-OF-METARANG/dao-governance`
-- **شاخه علمی:** `blockchain-cryptography`
+- **مخزن:** `WORLD-OF-METARANG/security-http3-api`
+- **شاخه علمی:** `devops-cybersecurity`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/dao-governance/pull/12
-- **تاریخ مرج:** 2026-12-22T13:41:57Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/security-http3-api/pull/14
+- **تاریخ مرج:** 2026-12-22T13:42:03Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
