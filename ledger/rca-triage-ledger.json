@@ -3,7 +3,7 @@
   "law_id": "GOV-RCA-12",
   "storage_plane": "git-only-zero-kv",
   "kv_writes_count": 0,
-  "updated_at": "2026-12-22T07:05:06Z",
+  "updated_at": "2026-12-22T15:10:31Z",
   "records": {
     "ebe94d3001522a3f": {
       "rca_id": "ebe94d3001522a3f",
@@ -160,6 +160,136 @@
         "WORLD-OF-METARANG/blockchain-abi#10"
       ],
       "triaged_at": "2026-12-22T07:03:16Z"
+    },
+    "51f47c8fb7ad5246": {
+      "rca_id": "51f47c8fb7ad5246",
+      "task_uid": "MR-RCA-CORE-MICROSERVICES-183",
+      "source_issue": "WORLD-OF-METARANG/core-microservices#183",
+      "source_url": "https://github.com/WORLD-OF-METARANG/core-microservices/issues/183",
+      "severity": "P0",
+      "sla_due_on": "2026-12-22T00:00:00Z",
+      "master_issue_number": 164,
+      "master_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/164",
+      "hub_milestone": {
+        "repo": "task-hub",
+        "number": 4,
+        "title": "GOV-RCA-12 P0 Remediation (24h SLA)",
+        "due_on": "2026-12-22T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/task-hub/milestone/4",
+        "reused": true
+      },
+      "repo_milestone": {
+        "repo": "core-microservices",
+        "number": 1,
+        "title": "GOV-RCA-12 P0 Remediation (24h SLA)",
+        "due_on": "2026-12-22T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/core-microservices/milestone/1",
+        "reused": true
+      },
+      "sub_issues": [
+        {
+          "repo": "admin-panel",
+          "number": 135,
+          "url": "https://github.com/WORLD-OF-METARANG/admin-panel/issues/135",
+          "milestone": {
+            "repo": "admin-panel",
+            "number": 1,
+            "title": "GOV-RCA-12 P0 Remediation (24h SLA)",
+            "due_on": "2026-12-23T00:00:00Z",
+            "url": "https://github.com/WORLD-OF-METARANG/admin-panel/milestone/1",
+            "reused": false
+          }
+        }
+      ],
+      "ack_comment_url": "https://github.com/WORLD-OF-METARANG/core-microservices/issues/183#issuecomment-7956133457",
+      "supersedes": [
+        "WORLD-OF-METARANG/admin-panel#61",
+        "WORLD-OF-METARANG/ai-mcp-server#1",
+        "WORLD-OF-METARANG/ai-mcp-server#7",
+        "WORLD-OF-METARANG/ai-npc-engine#101",
+        "WORLD-OF-METARANG/code-graph#2"
+      ],
+      "triaged_at": "2026-12-22T15:10:12Z"
+    },
+    "2e58f7d20f341e42": {
+      "rca_id": "2e58f7d20f341e42",
+      "task_uid": "MR-RCA-CORE-ALGORITHMS-4",
+      "source_issue": "WORLD-OF-METARANG/core-algorithms#4",
+      "source_url": "https://github.com/WORLD-OF-METARANG/core-algorithms/issues/4",
+      "severity": "P0",
+      "sla_due_on": "2026-12-22T00:00:00Z",
+      "master_issue_number": 165,
+      "master_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/165",
+      "hub_milestone": {
+        "repo": "task-hub",
+        "number": 4,
+        "title": "GOV-RCA-12 P0 Remediation (24h SLA)",
+        "due_on": "2026-12-22T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/task-hub/milestone/4",
+        "reused": true
+      },
+      "repo_milestone": {
+        "repo": "core-algorithms",
+        "number": 1,
+        "title": "GOV-RCA-12 P0 Remediation (24h SLA)",
+        "due_on": "2026-12-23T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/core-algorithms/milestone/1",
+        "reused": false
+      },
+      "sub_issues": [
+        {
+          "repo": "admin-panel",
+          "number": 136,
+          "url": "https://github.com/WORLD-OF-METARANG/admin-panel/issues/136",
+          "milestone": {
+            "repo": "admin-panel",
+            "number": 1,
+            "title": "GOV-RCA-12 P0 Remediation (24h SLA)",
+            "due_on": "2026-12-23T00:00:00Z",
+            "url": "https://github.com/WORLD-OF-METARANG/admin-panel/milestone/1",
+            "reused": true
+          }
+        }
+      ],
+      "ack_comment_url": "https://github.com/WORLD-OF-METARANG/core-algorithms/issues/4#issuecomment-7956140130",
+      "supersedes": [
+        "WORLD-OF-METARANG/admin-panel#61",
+        "WORLD-OF-METARANG/ai-mcp-server#1",
+        "WORLD-OF-METARANG/ai-mcp-server#7",
+        "WORLD-OF-METARANG/contracts-citizen-levels#4",
+        "WORLD-OF-METARANG/contracts-sovereign-assets#23"
+      ],
+      "triaged_at": "2026-12-22T15:10:23Z"
+    },
+    "c82cd8049c2434be": {
+      "rca_id": "c82cd8049c2434be",
+      "task_uid": "MR-RCA-CORE-ALGORITHMS-5",
+      "source_issue": "WORLD-OF-METARANG/core-algorithms#5",
+      "source_url": "https://github.com/WORLD-OF-METARANG/core-algorithms/issues/5",
+      "severity": "P1",
+      "sla_due_on": "2026-12-24T00:00:00Z",
+      "master_issue_number": 166,
+      "master_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/166",
+      "hub_milestone": {
+        "repo": "task-hub",
+        "number": 5,
+        "title": "GOV-RCA-12 P1 Remediation (72h SLA)",
+        "due_on": "2026-12-24T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/task-hub/milestone/5",
+        "reused": true
+      },
+      "repo_milestone": {
+        "repo": "core-algorithms",
+        "number": 2,
+        "title": "GOV-RCA-12 P1 Remediation (72h SLA)",
+        "due_on": "2026-12-25T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/core-algorithms/milestone/2",
+        "reused": false
+      },
+      "sub_issues": [],
+      "ack_comment_url": "https://github.com/WORLD-OF-METARANG/core-algorithms/issues/5#issuecomment-7956144679",
+      "supersedes": [],
+      "triaged_at": "2026-12-22T15:10:31Z"
     }
   }
 }
