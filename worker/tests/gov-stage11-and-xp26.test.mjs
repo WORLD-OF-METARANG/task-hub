@@ -132,7 +132,7 @@ describe("GOV-STAGE-11 & 26-Contributor XP Broadcast Card Fix", () => {
     assert.equal(aud05Blocked.verdict, "VETO");
     assert.ok(aud05Blocked.votes.find((v) => v.arbiter === "arbiter:audit-engine").ruleCodes.includes("AUD-05"));
 
-    const ev = JSON.stringify({ thresholds_passed: true, unexpected_403: 0, unexpected_5xx: 0, staging_sha: sha });
+    const ev = JSON.stringify({ thresholds_passed: true, unexpected_403: 0, unexpected_5xx: 0, staging_sha: sha, workflow_run_id: 510900001 });
     const aud05Ok = evaluateFiveVaultArbitration({
       repo: "sso-core",
       prNumber: 906,
@@ -144,7 +144,7 @@ describe("GOV-STAGE-11 & 26-Contributor XP Broadcast Card Fix", () => {
       headSha: sha,
       stageHeadSha: sha,
       stageCiVerified: true,
-      prComments: [{ body: `<!-- METARANG-STAGE-K6-EVIDENCE ${ev} -->` }],
+      prComments: [{ author: "github-actions[bot]", body: `<!-- METARANG-STAGE-K6-EVIDENCE ${ev} -->` }],
       dokployStageEnabled: true,
       stageBranch: "staging",
       files: [{ filename: "internal/application/auth.go", status: "modified", additions: 2, deletions: 1, patch: "+// stage verified" }],

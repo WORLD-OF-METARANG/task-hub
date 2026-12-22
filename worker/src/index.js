@@ -25,7 +25,11 @@ import {
   applyAutoClaimToLedgers,
 } from "./xp-notify.js";
 import { ensureAndApplyIssueTaxonomyLabels } from "./taxonomy-labels.js";
-import { runPullRequestArbitration, handlePullRequestClosedUnblockQueue } from "./arbitration-council.js";
+import {
+  runPullRequestArbitration,
+  handlePullRequestClosedUnblockQueue,
+  isOfficialStagePromotionPr,
+} from "./arbitration-council.js";
 import {
   dispatchPostMergeAlgorithmSync,
   dispatchConstitutionRefreshIfNeeded,
@@ -1975,15 +1979,100 @@ async function handleGithubWebhook(request, env, ctx) {
 
     // Process 1 or multiple Hub-tracked sub-issues delivered in a single PR
     const uidLineMatch = body.match(/\*?\*?Task-UIDs?:?\*?\*?:?\s*([^\n\r]+)/i);
-    const taskUids = uidLineMatch
+    let taskUids = uidLineMatch
       ? [...new Set((uidLineMatch[1].match(/\b(?:EP|MR)-[A-Z0-9-]+\b/gi) || []).map((u) => u.toUpperCase()))]
       : [];
     const cidMatch = body.match(/\*?\*?Citizen-ID:?\*?\*?:?\s*`?(HM-\d{4,10})`?/i);
-    if (!taskUids.length || !cidMatch || cidMatch[1].toUpperCase() === "HM-0000000") {
-      return jsonResp(ciSyncResults ? { status: "ci_synced", ...ciSyncResults } : { status: "ignored", reason: "not_hub_tracked_pr" });
+    let citizenId = cidMatch ? cidMatch[1].toUpperCase() : "";
+
+    const mergedBaseRefEarly = String(pr.base?.ref || "").trim();
+    const mergedHeadRefEarly = String(pr.head?.ref || "").trim();
+    const mergedLabelsEarly = (pr.labels || []).map((l) => (typeof l === "string" ? l : l?.name)).filter(Boolean);
+    const isMainPromotionCandidate = isOfficialStagePromotionPr({
+      baseRef: mergedBaseRefEarly,
+      headRef: mergedHeadRefEarly,
+      labels: mergedLabelsEarly,
+      stageBranch: "staging",
+    });
+
+    // GAP-GOV-011: When an official promotion PR (`staging -> main` or `promote/<TASK-UID> -> main`)
+    // merges into `main`, automatically discover promoted Task-UIDs from branch/commits/open `stage:staging-qa` issues.
+    const promotedQaIssues = [];
+    if (isMainPromotionCandidate) {
+      const uidSet = new Set(taskUids);
+      const extractUidsFromText = (txt) => {
+        for (const m of String(txt || "").match(/\b(?:EP|MR)-[A-Z0-9-]+\b/gi) || []) {
+          uidSet.add(m.toUpperCase());
+        }
+      };
+      extractUidsFromText(pr.title || "");
+      extractUidsFromText(mergedHeadRefEarly);
+      extractUidsFromText(body);
+
+      try {
+        const commitsResp = await ghFetch(env, `/repos/${orgSlug}/${repoName}/pulls/${pr.number}/commits?per_page=100`);
+        if (Array.isArray(commitsResp)) {
+          for (const c of commitsResp) {
+            extractUidsFromText(c?.commit?.message || "");
+          }
+        }
+      } catch (commitErr) {
+        console.warn(`Stage-11 promotion commits lookup warning for ${repoName}#${pr.number}:`, commitErr?.message || commitErr);
+      }
+
+      const seenIssueKey = new Set();
+      const addQaIssue = (repoSlugItem, issueObj) => {
+        const num = Number(issueObj?.number || 0);
+        if (!num || issueObj?.pull_request) return;
+        const key = `${repoSlugItem.toLowerCase()}#${num}`;
+        if (seenIssueKey.has(key)) return;
+        seenIssueKey.add(key);
+        const issueUids = [...new Set(`${issueObj.title || ""}\n${issueObj.body || ""}`.match(/\b(?:EP|MR)-[A-Z0-9-]+\b/gi) || [])].map((u) => u.toUpperCase());
+        for (const u of issueUids) uidSet.add(u);
+        if (!citizenId) {
+          const issCid = String(issueObj.body || "").match(/\*?\*?Citizen-ID:?\*?\*?:?\s*`?(HM-\d{4,10})`?/i);
+          if (issCid && issCid[1].toUpperCase() !== "HM-0000000") citizenId = issCid[1].toUpperCase();
+        }
+        promotedQaIssues.push({ repo: repoSlugItem, number: num, task_uids: issueUids });
+      };
+
+      const linkRe = /(?:Closes|Fixes|Resolves|Refs)\s+\[?(?:(?:WORLD-OF-METARANG\/)?([a-z0-9._-]+))?#(\d+)\]?/gi;
+      let lm;
+      while ((lm = linkRe.exec(body)) !== null) {
+        const refRepo = (lm[1] || repoName).trim();
+        const refNum = Number(lm[2]);
+        if (refNum) {
+          try {
+            const iss = await ghFetch(env, `/repos/${orgSlug}/${refRepo}/issues/${refNum}`);
+            if (iss && !iss.pull_request) addQaIssue(refRepo, iss);
+          } catch (issErr) {
+            console.warn(`Stage-11 linked issue lookup warning for ${refRepo}#${refNum}:`, issErr?.message || issErr);
+          }
+        }
+      }
+
+      for (const qPath of [
+        { repo: repoName, path: `/repos/${orgSlug}/${repoName}/issues?state=open&labels=stage%3Astaging-qa&per_page=50` },
+        { repo: env.HUB_REPO || "task-hub", path: `/repos/${orgSlug}/${env.HUB_REPO || "task-hub"}/issues?state=open&labels=stage%3Astaging-qa,target%3A${encodeURIComponent(repoName)}&per_page=50` },
+      ]) {
+        try {
+          const qaList = await ghFetch(env, qPath.path);
+          if (Array.isArray(qaList)) {
+            for (const iss of qaList) {
+              if (iss && !iss.pull_request) addQaIssue(qPath.repo, iss);
+            }
+          }
+        } catch (qaErr) {
+          console.warn(`Stage-11 staging-qa issue list warning for ${qPath.repo}:`, qaErr?.message || qaErr);
+        }
+      }
+
+      taskUids = [...uidSet];
     }
 
-    const citizenId = cidMatch[1].toUpperCase();
+    if (!taskUids.length || !citizenId || citizenId.toUpperCase() === "HM-0000000") {
+      return jsonResp(ciSyncResults ? { status: "ci_synced", ...ciSyncResults } : { status: "ignored", reason: "not_hub_tracked_pr" });
+    }
 
     // Fetch PR reviews to count CHANGES_REQUESTED rounds
     const reviews = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repoName}/pulls/${pr.number}/reviews`);
@@ -1994,7 +2083,9 @@ async function handleGithubWebhook(request, env, ctx) {
     try {
       const filesResp = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repoName}/pulls/${pr.number}/files?per_page=100`);
       if (Array.isArray(filesResp)) prChangedFiles = filesResp;
-    } catch {}
+    } catch (filesErr) {
+      console.warn(`PR files lookup warning for ${repoName}#${pr.number}:`, filesErr?.message || filesErr);
+    }
     const hasRegressionTest = hasRegressionTestFile(prChangedFiles);
 
     let ciPassed = true;
@@ -2004,7 +2095,9 @@ async function handleGithubWebhook(request, env, ctx) {
         if (Array.isArray(checksResp?.check_runs)) {
           ciPassed = didCiCheckRunsPass(checksResp.check_runs);
         }
-      } catch {}
+      } catch (chkErr) {
+        console.warn(`PR check-runs lookup warning for ${repoName}@${pr.head.sha}:`, chkErr?.message || chkErr);
+      }
     }
 
     // Fetch PR comments to extract Gemini AI Spec Gate evaluation JSON & summary
@@ -2016,7 +2109,9 @@ async function handleGithubWebhook(request, env, ctx) {
     if (aiJsonMatch) {
       try {
         aiMeta = { ...aiMeta, ...JSON.parse(aiJsonMatch[1]) };
-      } catch {}
+      } catch (aiParseErr) {
+        console.warn("Invalid METARANG-AI-REVIEW JSON:", aiParseErr?.message || aiParseErr);
+      }
     }
 
     const [tasksFile, regFile, xpDocFile] = await Promise.all([
@@ -2029,7 +2124,9 @@ async function handleGithubWebhook(request, env, ctx) {
     let contributorsXpDoc = null;
     try {
       if (xpDocFile?.text) contributorsXpDoc = JSON.parse(xpDocFile.text);
-    } catch {}
+    } catch (xpParseErr) {
+      console.warn("Invalid contributors-xp.json:", xpParseErr?.message || xpParseErr);
+    }
 
     // GOV-STAGE-11: Merges into `stage_branch` on `dokploy_stage_enabled: true` repos
     // keep linked bug issues OPEN with `stage:staging-qa`, post bilingual Dokploy + k6 QA checklist,
@@ -2039,6 +2136,14 @@ async function handleGithubWebhook(request, env, ctx) {
     ) || null;
     const repoStageBranch = String(mergedRepoEntry?.stage_branch || "staging").trim();
     const mergedBaseRef = String(pr.base?.ref || "").trim();
+    const isStage11MainPromotion =
+      mergedRepoEntry?.dokploy_stage_enabled === true &&
+      isOfficialStagePromotionPr({
+        baseRef: mergedBaseRef,
+        headRef: mergedHeadRefEarly,
+        labels: mergedLabelsEarly,
+        stageBranch: repoStageBranch,
+      });
     if (
       mergedRepoEntry?.dokploy_stage_enabled === true &&
       repoStageBranch &&
@@ -2418,6 +2523,57 @@ async function handleGithubWebhook(request, env, ctx) {
       error: err?.message || String(err),
     }));
 
+    // GAP-GOV-011: Complete Stage-11 main promotion lifecycle — remove `stage:staging-qa` label
+    // and post bilingual M3 verification completion notice on promoted issues & PR.
+    let stage11Promotion = null;
+    if (isStage11MainPromotion) {
+      const cleanedIssues = [];
+      const mergeShaShort = String(pr.merge_commit_sha || pr.head?.sha || "").slice(0, 12);
+      const promotedUidList = newlyAdded.map((x) => x.task_uid);
+      const m3NoticeBody = [
+        `### ✅ ارتقای مرحله M3 به \`main\` تکمیل شد | Stage-11 Production Promotion & M3 Verification Complete`,
+        "",
+        `- **فارسی:** ارتقای رسمی شاخه \`${mergedHeadRefEarly}\` به \`main\` در مخزن \`${orgSlug}/${repoName}\` (PR #${pr.number} · کامیت \`${mergeShaShort || "N/A"}\`) با موفقیت انجام شد. برچسب \`stage:staging-qa\` حذف گردید و تسویه امتیاز XP معوق برای \`${promotedUidList.join(", ")}\` ثبت شد (+${totalXp} XP).`,
+        `- **English:** Official Stage-11 promotion (\`${mergedHeadRefEarly} -> main\`, PR #${pr.number}, commit \`${mergeShaShort || "N/A"}\`) completed on \`${orgSlug}/${repoName}\`. Removed \`stage:staging-qa\`, settled deferred XP once per promoted \`Task-UID\` (\`${promotedUidList.join(", ")}\`, +${totalXp} XP), and finalized M3 production verification.`,
+        `<!-- METARANG-STAGE11-M3-COMPLETE {"repo":"${repoName}","pr":${pr.number},"sha":"${mergeShaShort}","task_uids":${JSON.stringify(promotedUidList)}} -->`,
+      ].join("\n");
+
+      await ghFetch(
+        env,
+        `/repos/${orgSlug}/${repoName}/issues/${pr.number}/labels/stage%3Astaging-qa`,
+        { method: "DELETE" }
+      ).catch(() => {});
+      await ghFetch(env, `/repos/${orgSlug}/${repoName}/issues/${pr.number}/comments`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ body: m3NoticeBody }),
+      }).catch((m3PrErr) => {
+        console.warn(`Stage-11 M3 PR comment warning for ${repoName}#${pr.number}:`, m3PrErr?.message || m3PrErr);
+      });
+
+      for (const qaIss of promotedQaIssues) {
+        await ghFetch(
+          env,
+          `/repos/${orgSlug}/${qaIss.repo}/issues/${qaIss.number}/labels/stage%3Astaging-qa`,
+          { method: "DELETE" }
+        ).catch(() => {});
+        await ghFetch(env, `/repos/${orgSlug}/${qaIss.repo}/issues/${qaIss.number}/comments`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ body: m3NoticeBody }),
+        }).catch((m3IssErr) => {
+          console.warn(`Stage-11 M3 issue comment warning for ${qaIss.repo}#${qaIss.number}:`, m3IssErr?.message || m3IssErr);
+        });
+        cleanedIssues.push(`${qaIss.repo}#${qaIss.number}`);
+      }
+
+      stage11Promotion = {
+        promoted_task_uids: promotedUidList,
+        cleaned_stage_qa_issues: cleanedIssues,
+        m3_notified: true,
+      };
+    }
+
     return jsonResp({
       status: "completion_recorded",
       task_uids: newlyAdded.map((x) => x.task_uid),
@@ -2431,6 +2587,7 @@ async function handleGithubWebhook(request, env, ctx) {
       xp_notifications: xpNotifications,
       auto_claim: autoClaim,
       accountability_remediation: accountabilityRemediation,
+      stage11_promotion: stage11Promotion,
     });
   }
 

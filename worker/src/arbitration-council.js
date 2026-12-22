@@ -97,16 +97,41 @@ const ARBITRATION_LABEL_STYLES = Object.freeze({
   "arbitration:veto": { color: "DC2626", description: "Blocked by Control-Plane or Consumer Arbiter VETO" },
 });
 
+const TRUSTED_K6_EVIDENCE_AUTHORS = new Set([
+  "github-actions[bot]",
+  "world-of-metarang-governance-app[bot]",
+]);
+const TRUSTED_AUTOMERGE_ACTORS = new Set([
+  "world-of-metarang-governance-app[bot]",
+  "github-actions[bot]",
+]);
+const DEPENDABOT_USER_ID = 49699333;
+const DEPENDABOT_ALLOWED_FILE_RE =
+  /^(?:.+\/)?(?:package\.json|package-lock\.json|yarn\.lock|pnpm-lock\.yaml|npm-shrinkwrap\.json|go\.mod|go\.sum|composer\.json|composer\.lock|requirements(?:[-_.a-zA-Z0-9]+)?\.txt|pyproject\.toml|poetry\.lock|Pipfile(?:\.lock)?|uv\.lock|Cargo\.toml|Cargo\.lock|Gemfile(?:\.lock)?|foundry\.toml|remappings\.txt|\.gitmodules|Dockerfile(?:[-_.a-zA-Z0-9]+)?|docker-compose(?:[-_.a-zA-Z0-9]+)?\.ya?ml)$|^\.github\/workflows\/[A-Za-z0-9._-]+\.ya?ml$/;
+
 const AUTH_CONTEXT_PATH_RE = /(?:auth|login|logout|oauth|sso|session|token|cookie|redirect|rbac|citizen|permission|guard|middleware)/i;
-const AUTH_REDIRECT_EXACT_RE = /\b(?:destination|dest|redirect_?to|redirectTo|back_?url|backURL|backUrl)\b\s*(?:===?|!==?)\s*\b(?:configured|frontEndURL|frontendURL|frontendUrl|allowedOrigin|baseURL|appURL|publicURL)\b/i;
-const AUTH_REDIRECT_SAFE_RE = /(?:url\.Parse|new\s+URL|\.Hostname\(|\.origin\b|EqualFold|allowedOrigins)/i;
-const AUTH_COOKIE_SET_RE = /\b(?:setCookie|Cookies\.set)\s*\(\s*["'](?:auth|token|access_token|refresh_token|session|sso|jwt|metarang_auth|hm_session)["']\s*,([^;\n]+)\)/i;
-const AUTH_DOC_COOKIE_RE = /document\.cookie\s*=\s*([^\n]+(?:auth|token|session|sso|jwt)\s*=[^\n]+)/i;
+const AUTH_CONTEXT_CONTENT_RE = /(?:auth|login|oauth|sso|session|Bearer|setCookie|redirect_to|back_url|OAuthFrontendURL|citizen_?id|HM-\d{4,10})/i;
+const REDIRECT_VAR_PART = "(?:destination|dest|redirect_?to|redirectTo|redirectUri|redirect_uri|back_?url|backURL|backUrl|return_?url|returnUrl|callback_?url|callbackUrl)";
+const CONFIGURED_ORIGIN_PART = "(?:configured|frontEndURL|frontendURL|frontendUrl|allowedOrigin|allowed_origin|baseURL|baseUrl|appURL|appUrl|publicURL|publicUrl|expectedOrigin|origin)";
+const AUTH_REDIRECT_EXACT_PATTERNS = [
+  new RegExp(`\\b${REDIRECT_VAR_PART}\\b\\s*(?:===?|!==?)\\s*\\b${CONFIGURED_ORIGIN_PART}\\b`, "i"),
+  new RegExp(`\\b${CONFIGURED_ORIGIN_PART}\\b\\s*(?:===?|!==?)\\s*\\b${REDIRECT_VAR_PART}\\b`, "i"),
+];
+const AUTH_REDIRECT_SAFE_RE = /(?:url\.Parse\s*\(\s*(?:destination|dest|redirect|back)|new\s+URL\s*\(|\.Hostname\s*\(\s*\)|\.Host\b|\.origin\b|strings\.EqualFold|allowedOrigins|allowlist)/i;
+const AUTH_COOKIE_NAME_PART = "(?:auth|token|access_token|refresh_token|session|sso|jwt|metarang_auth|hm_session)";
+const AUTH_COOKIE_SET_RE = new RegExp(`\\b(?:setCookie|Cookies\\.set)\\s*\\(\\s*["']${AUTH_COOKIE_NAME_PART}["']\\s*,([^;\\n]+)\\)`, "i");
+const AUTH_DOC_COOKIE_RE = new RegExp(`document\\.cookie\\s*=\\s*([\`"'a-zA-Z0-9_$.+{}:=;/&%\\-\\s]+?${AUTH_COOKIE_NAME_PART}\\s*=[^;\\n]+)`, "i");
+const GO_HTTP_COOKIE_RE = new RegExp(`http\\.Cookie\\s*\\{([^}]*Name\\s*:\\s*["']${AUTH_COOKIE_NAME_PART}["'][^}]*)\\}`, "gi");
+const PHP_SETCOOKIE_RE = new RegExp(`\\bsetcookie\\s*\\(\\s*["']${AUTH_COOKIE_NAME_PART}["']\\s*,([^;\\n]+)\\)`, "i");
 const AUTH_SILENT_CATCH_RE = /\bcatch\s*(?:\([^)]*\))?\s*\{([^{}]*)\}/g;
-const AUTH_HM_CASE_RE = /(?:["']HM-\d{4,10}["']\s*(?:===?|!==?)\s*[^\n;)]+|[^\n;(]+\s*(?:===?|!==?)\s*["']HM-\d{4,10}["'])/i;
-const AUTH_CITIZEN_VAR_CASE_RE = /\b(?:citizen_?id|citizenId|citizenCode|hm_?code|hmCode)\b[^\n;()]*\s*(?:===?|!==?)\s*[^\n;()]+/i;
-const AUTH_CASE_FOLD_RE = /(?:toLowerCase|toUpperCase|EqualFold|ToLower|ToUpper|strtolower|strtoupper|strcasecmp|\.lower\(|\.upper\()/i;
-const AUTH_EMPTY_CMP_RE = /(?:===?|!==?)\s*(?:""|''|null|undefined|nil|None|false|true|0)\b/i;
+const AUTH_TRY_OP_RE = /(?:\/api\/auth\b|\/oauth\b|\/sso\b|\blogin\b|\blogout\b|\bsignIn\b|\bsignOut\b|\bsetCookie\b|document\.cookie\b|Cookies\.set\b|Cookies\.remove\b|\bAuthorization\b|\bBearer\b|\brefreshToken\b|\baccessToken\b|\bauthToken\b|\bverifyJwt\b|\bverifyToken\b|\bintrospect\b|\bauthenticate\b|\bauthorize\b|\bgetSession\b|\bsessionToken\b|\boauthCallback\b|\bredirect_to\b|\bback_url\b)/i;
+const INFRA_CACHE_TRY_RE = /(?:caches\.default|\bedgeCache\b|\bephemeralCache(?:Get|Put|Delete)\b|\bbuildEphemeralCacheRequest\b|\bREPO_REGISTRY_KV\b|\bkv\.(?:get|put|delete)\b|\bcache\.(?:match|put|delete)\b|\bbale_recent_receipts\b|\bbale_disc_delivered\b)/i;
+const AUTH_HM_CASE_RE = /(?:["']HM-(?!0{4,10}["'])\d{4,10}["']\s*(?:===?|!==?)\s*[^\n;)]+|[^\n;(]+\s*(?:===?|!==?)\s*["']HM-(?!0{4,10}["'])\d{4,10}["'])/i;
+const CITIZEN_ID_VAR_PART = "(?:citizen_?id|citizenId|citizenCode|citizen_code|hm_?code|hmCode|hm_?id|hmId)";
+const AUTH_CITIZEN_VAR_CASE_RE = new RegExp(`(?:^|[^\\w.])([^\\n;()]*\\b${CITIZEN_ID_VAR_PART}\\b[^\\n;()]*\\s*(?:===?|!==?)\\s*[^\\n;()]+)`, "i");
+const AUTH_CITIZEN_LIST_INCLUDES_RE = new RegExp(`\\.(?:includes|indexOf)\\s*\\(\\s*[^)]*\\b${CITIZEN_ID_VAR_PART}\\b[^)]*\\)`, "i");
+const AUTH_CASE_FOLD_RE = /(?:toLowerCase|toUpperCase|EqualFold|strings\.ToLower|strings\.ToUpper|strtolower|strtoupper|strcasecmp|\.lower\s*\(|\.upper\s*\(|\.casefold\s*\(|normalizeCitizenId|canonicalCitizenId|regexp\.|re\.IGNORECASE|\/i\b)/i;
+const AUTH_EMPTY_CMP_RE = /(?:===?|!==?)\s*(?:""|''|null|undefined|nil|None|false|true|0)\b|\b(?:""|''|null|undefined|nil|None)\s*(?:===?|!==?)/i;
 
 const GS_MAX_LOC = 140;
 const NEW_OPERATIONAL_SCRIPT_MAX_LOC = 300;
@@ -121,6 +146,7 @@ const AE_MOD_EXEMPT_NAMES = new Set([
   "arbitration-council.js",
   "modular_anti_hardcode_auditor.py",
   "cross_repo_contract_arbiter.py",
+  "deterministic_spec_auditor.py",
 ]);
 
 export function evaluateAeModRules(files = [], { isBot = false, sheetsSimulatorPassed = undefined } = {}) {
@@ -215,14 +241,14 @@ export function evaluateAeModRules(files = [], { isBot = false, sheetsSimulatorP
   }
 
   if (touchesGsOrContract && !isBot) {
-    if (sheetsSimulatorPassed === false || (sheetsSimulatorPassed === undefined && !touchesSimTest)) {
+    if (sheetsSimulatorPassed !== true) {
       findings.push({
         ruleCode: "AE-SIM-04",
-        evidence: "missing Node vm SpreadsheetApp simulator test pass",
-        reasonEn: "AE-SIM-04: PR modifies `.gs` or `master-sheet-contract.json` without a verified Node `vm` `SpreadsheetApp` simulator test pass.",
-        reasonFa: "قاعده AE-SIM-04: تغییر فایل `.gs` یا قرارداد شیت بدون پاس شدن تست شبیه‌ساز `SpreadsheetApp` در Node `vm` مجاز نیست.",
-        remediationEn: "Update and run `worker/test/sheets-modules-simulator.test.mjs` inside Node `vm` and include passing coverage in this PR.",
-        remediationFa: "تست شبیه‌ساز `worker/test/sheets-modules-simulator.test.mjs` را اجرا و در همین PR به‌روزرسانی کنید.",
+        evidence: "missing verified Node vm SpreadsheetApp simulator execution pass",
+        reasonEn: "AE-SIM-04: PR modifies `.gs` or `master-sheet-contract.json` without a verified Node `vm` `SpreadsheetApp` simulator test execution pass (`sheets_simulator_passed: true`).",
+        reasonFa: "قاعده AE-SIM-04: تغییر فایل `.gs` یا قرارداد شیت بدون اجرای تأییدشده تست شبیه‌ساز `SpreadsheetApp` در Node `vm` مجاز نیست.",
+        remediationEn: "Update and pass `node --test worker/test/sheets-modules-simulator.test.mjs` in CI/local checks.",
+        remediationFa: "تست شبیه‌ساز `worker/test/sheets-modules-simulator.test.mjs` را در CI/محلی اجرا و سبز کنید.",
       });
     }
   }
@@ -247,21 +273,31 @@ export function isOfficialStagePromotionPr({ baseRef = "", headRef = "", labels 
   );
 }
 
+export function isValidWorkflowRunId(val) {
+  if (typeof val === "boolean" || val === null || val === undefined) return false;
+  if (typeof val === "number") return Number.isInteger(val) && val > 0;
+  const s = String(val).trim();
+  return /^\d+$/.test(s) && Number(s) > 0;
+}
+
 export function extractStageK6Evidence(prBody = "", prComments = []) {
-  const texts = [];
-  if (prBody) texts.push(String(prBody));
-  for (const c of Array.isArray(prComments) ? prComments : []) {
-    texts.push(typeof c === "string" ? c : String(c?.body || ""));
-  }
+  // GAP-GOV-003: NEVER accept METARANG-STAGE-K6-EVIDENCE from prBody; ONLY trusted bot comments
+  void prBody;
   let latest = null;
-  for (const text of texts) {
+  for (const c of Array.isArray(prComments) ? prComments : []) {
+    if (!c || typeof c !== "object") continue;
+    const commentAuthor = String(c.author || c.user?.login || "").trim().toLowerCase();
+    if (!TRUSTED_K6_EVIDENCE_AUTHORS.has(commentAuthor)) continue;
+    const text = String(c.body || "");
     STAGE_K6_EVIDENCE_RE.lastIndex = 0;
     let m;
     while ((m = STAGE_K6_EVIDENCE_RE.exec(text)) !== null) {
       try {
         const parsed = JSON.parse(m[1]);
         if (parsed && typeof parsed === "object") latest = parsed;
-      } catch {}
+      } catch (parseErr) {
+        console.warn("Invalid METARANG-STAGE-K6-EVIDENCE JSON:", parseErr?.message || parseErr);
+      }
     }
   }
   return latest;
@@ -274,6 +310,38 @@ function shasMatch(actual = "", expected = "") {
   return a === b || a.startsWith(b) || b.startsWith(a);
 }
 
+function extractPrecedingTryBody(text = "", catchStart = 0) {
+  let idx = catchStart - 1;
+  while (idx >= 0 && /\s/.test(text[idx])) idx -= 1;
+  if (idx < 0 || text[idx] !== "}") return "";
+  let depth = 0;
+  let openPos = -1;
+  for (let pos = idx; pos >= 0; pos -= 1) {
+    const ch = text[pos];
+    if (ch === "}") depth += 1;
+    else if (ch === "{") {
+      depth -= 1;
+      if (depth === 0) {
+        openPos = pos;
+        break;
+      }
+    }
+  }
+  if (openPos < 0) return "";
+  const prefix = text.slice(Math.max(0, openPos - 32), openPos);
+  if (!/\btry\s*$/.test(prefix)) return "";
+  return text.slice(openPos + 1, idx);
+}
+
+function extractReconstructedPatchCode(patch = "") {
+  const out = [];
+  for (const line of String(patch || "").split(/\r?\n/)) {
+    if (line.startsWith("+++") || line.startsWith("---") || line.startsWith("@@")) continue;
+    if (line.startsWith("+") || line.startsWith(" ")) out.push(line.slice(1));
+  }
+  return out.join("\n");
+}
+
 export function scanPrFilesForAuthContracts(files = []) {
   const violations = [];
   for (const f of Array.isArray(files) ? files : []) {
@@ -283,14 +351,35 @@ export function scanPrFilesForAuthContracts(files = []) {
     if (fname.endsWith("arbitration-council.js") || fname.endsWith("auth_contract_gate.py")) continue;
     const patch = String(f?.patch || "");
     const added = extractAddedLines(patch);
-    if (!added.length) continue;
-    const addedBlock = added.join("\n");
-    const isAuthContext = AUTH_CONTEXT_PATH_RE.test(fname) || /(?:auth|login|oauth|sso|session|setCookie|redirect_to|back_url|HM-\d{4,10})/i.test(addedBlock);
+    const content = typeof f?.content === "string" && f.content ? f.content : "";
+    const scanText = content || extractReconstructedPatchCode(patch);
+    if (!scanText) continue;
+    const addedSet = new Set(added.map((l) => l.trim()).filter(Boolean));
+    const matchesAdded = (snippet) => {
+      if (content && !patch) return true;
+      for (const rawLn of String(snippet || "").split(/\r?\n/)) {
+        const s = rawLn.trim();
+        if (!s) continue;
+        for (const a of addedSet) {
+          if (s.includes(a) || a.includes(s)) return true;
+        }
+      }
+      return false;
+    };
 
-    for (const ln of added) {
-      const trimmed = ln.trim();
-      if (!trimmed || /^(?:\/\/|#|\/\*|\*)/.test(trimmed)) continue;
-      if (isAuthContext && AUTH_REDIRECT_EXACT_RE.test(trimmed) && !AUTH_REDIRECT_SAFE_RE.test(addedBlock)) {
+    const isAuthFile = AUTH_CONTEXT_PATH_RE.test(fname);
+    const hasAuthContent = AUTH_CONTEXT_CONTENT_RE.test(scanText);
+    const lines = scanText.split(/\r?\n/);
+
+    // 1. AUTH-REDIRECT-EXACT (forward & reversed equality)
+    if (isAuthFile || hasAuthContent) {
+      for (let i = 0; i < lines.length; i += 1) {
+        const trimmed = lines[i].trim();
+        if (!trimmed || /^(?:\/\/|#|\/\*|\*)/.test(trimmed)) continue;
+        if (!AUTH_REDIRECT_EXACT_PATTERNS.some((re) => re.test(trimmed))) continue;
+        const windowTxt = lines.slice(Math.max(0, i - 3), Math.min(lines.length, i + 4)).join("\n");
+        if (AUTH_REDIRECT_SAFE_RE.test(windowTxt)) continue;
+        if (!matchesAdded(trimmed)) continue;
         violations.push({
           ruleId: "AUTH-REDIRECT-EXACT",
           file: fname,
@@ -298,8 +387,14 @@ export function scanPrFilesForAuthContracts(files = []) {
           reasonFa: `فایل \`${fname}\` از مقایسه دقیق رشته‌ای برای \`redirect_to\`/\`back_url\` استفاده کرده است؛ مبدا (Origin) را با allowlist بررسی کنید.`,
         });
       }
+    }
+
+    // 2. AUTH-COOKIE-PATH (JS setCookie/Cookies.set, document.cookie, Go http.Cookie, PHP setcookie)
+    for (const rawLn of lines) {
+      const trimmed = rawLn.trim();
+      if (!trimmed || /^(?:\/\/|#|\/\*|\*)/.test(trimmed)) continue;
       const cookieMatch = trimmed.match(AUTH_COOKIE_SET_RE);
-      if (cookieMatch && !/\bpath\s*:\s*["']\/["']/i.test(cookieMatch[1])) {
+      if (cookieMatch && !/\bpath\s*:\s*["']\/["']/i.test(cookieMatch[1]) && matchesAdded(cookieMatch[0])) {
         violations.push({
           ruleId: "AUTH-COOKIE-PATH",
           file: fname,
@@ -308,7 +403,7 @@ export function scanPrFilesForAuthContracts(files = []) {
         });
       }
       const docCookieMatch = trimmed.match(AUTH_DOC_COOKIE_RE);
-      if (docCookieMatch && !/\bpath\s*=\s*\//i.test(docCookieMatch[1])) {
+      if (docCookieMatch && !/\bpath\s*=\s*\/(?:\s|;|["'`]|$)/i.test(docCookieMatch[1]) && matchesAdded(docCookieMatch[0])) {
         violations.push({
           ruleId: "AUTH-COOKIE-PATH",
           file: fname,
@@ -316,30 +411,82 @@ export function scanPrFilesForAuthContracts(files = []) {
           reasonFa: `فایل \`${fname}\` کوکی احراز هویت را بدون \`path=/\` در \`document.cookie\` نوشته است.`,
         });
       }
-      if (!AUTH_CASE_FOLD_RE.test(trimmed)) {
-        if (AUTH_HM_CASE_RE.test(trimmed) || (AUTH_CITIZEN_VAR_CASE_RE.test(trimmed) && !AUTH_EMPTY_CMP_RE.test(trimmed))) {
-          violations.push({
-            ruleId: "AUTH-CITIZEN-ID-CASE",
-            file: fname,
-            reasonEn: `\`${fname}\` compares Citizen-ID / \`HM-*\` case-sensitively without case folding.`,
-            reasonFa: `فایل \`${fname}\` شناسه شهروندی (\`HM-*\`) را بدون نرمال‌سازی حروف کوچک/بزرگ مقایسه کرده است.`,
-          });
-        }
+      const phpCookieMatch = trimmed.match(PHP_SETCOOKIE_RE);
+      if (phpCookieMatch && !/["']\/["']/.test(phpCookieMatch[1]) && matchesAdded(phpCookieMatch[0])) {
+        violations.push({
+          ruleId: "AUTH-COOKIE-PATH",
+          file: fname,
+          reasonEn: `\`${fname}\` PHP \`setcookie\` auth cookie call is missing explicit root path \`"/"\`.`,
+          reasonFa: `فایل \`${fname}\` در فراخوانی \`setcookie\` PHP مسیر ریشه \`"/"\` را تنظیم نکرده است.`,
+        });
       }
     }
-    if (isAuthContext) {
+    GO_HTTP_COOKIE_RE.lastIndex = 0;
+    let goMatch;
+    while ((goMatch = GO_HTTP_COOKIE_RE.exec(scanText)) !== null) {
+      if (!/\bPath\s*:\s*["']\/["']/.test(goMatch[1]) && matchesAdded(goMatch[0])) {
+        violations.push({
+          ruleId: "AUTH-COOKIE-PATH",
+          file: fname,
+          reasonEn: `\`${fname}\` Go \`http.Cookie\` auth cookie struct is missing explicit root \`Path: "/"\`.`,
+          reasonFa: `فایل \`${fname}\` در ساختار \`http.Cookie\` زبان Go مسیر ریشه \`Path: "/"\` را تنظیم نکرده است.`,
+        });
+      }
+    }
+
+    // 3. AUTH-SILENT-CATCH (scoped via AUTH_TRY_OP_RE and excluding INFRA_CACHE_TRY_RE)
+    if (isAuthFile || hasAuthContent) {
       AUTH_SILENT_CATCH_RE.lastIndex = 0;
       let cm;
-      while ((cm = AUTH_SILENT_CATCH_RE.exec(addedBlock)) !== null) {
+      while ((cm = AUTH_SILENT_CATCH_RE.exec(scanText)) !== null) {
         const stripped = cm[1].replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "").trim();
-        if (stripped === "") {
-          violations.push({
-            ruleId: "AUTH-SILENT-CATCH",
-            file: fname,
-            reasonEn: `\`${fname}\` has an empty/comment-only \`catch\` block swallowing auth/session failures.`,
-            reasonFa: `فایل \`${fname}\` دارای بلوک \`catch\` خالی/کامنتی است که خطای احراز هویت را بی‌صدا می‌بلعد.`,
-          });
-        }
+        if (stripped !== "") continue;
+        const tryBody = extractPrecedingTryBody(scanText, cm.index);
+        const tryHasAuthOp = AUTH_TRY_OP_RE.test(tryBody);
+        const tryIsPureInfraCache = Boolean(tryBody && INFRA_CACHE_TRY_RE.test(tryBody) && !tryHasAuthOp);
+        if (tryIsPureInfraCache) continue;
+        if (!isAuthFile && !tryHasAuthOp) continue;
+        if (!matchesAdded(cm[0])) continue;
+        violations.push({
+          ruleId: "AUTH-SILENT-CATCH",
+          file: fname,
+          reasonEn: `\`${fname}\` has an empty/comment-only \`catch\` block swallowing auth/session failures.`,
+          reasonFa: `فایل \`${fname}\` دارای بلوک \`catch\` خالی/کامنتی است که خطای احراز هویت را بی‌صدا می‌بلعد.`,
+        });
+      }
+    }
+
+    // 4. AUTH-CITIZEN-ID-CASE (excluding HM-0000000 and including .includes()/.indexOf())
+    for (const rawLn of lines) {
+      const trimmed = rawLn.trim();
+      if (!trimmed || /^(?:\/\/|#|\/\*|\*)/.test(trimmed)) continue;
+      if (AUTH_CASE_FOLD_RE.test(trimmed)) continue;
+      if (!matchesAdded(trimmed)) continue;
+      if (AUTH_HM_CASE_RE.test(trimmed)) {
+        violations.push({
+          ruleId: "AUTH-CITIZEN-ID-CASE",
+          file: fname,
+          reasonEn: `\`${fname}\` compares \`HM-*\` Citizen-ID literal case-sensitively without case folding.`,
+          reasonFa: `فایل \`${fname}\` شناسه شهروندی (\`HM-*\`) را بدون نرمال‌سازی حروف کوچک/بزرگ مقایسه کرده است.`,
+        });
+        continue;
+      }
+      if (AUTH_CITIZEN_LIST_INCLUDES_RE.test(trimmed)) {
+        violations.push({
+          ruleId: "AUTH-CITIZEN-ID-CASE",
+          file: fname,
+          reasonEn: `\`${fname}\` uses case-sensitive \`.includes()\`/\`.indexOf()\` on Citizen-ID without case folding.`,
+          reasonFa: `فایل \`${fname}\` از \`.includes()\`/\`.indexOf()\` حساس به حروف بزرگ/کوچک روی شناسه شهروندی استفاده کرده است.`,
+        });
+        continue;
+      }
+      if (AUTH_CITIZEN_VAR_CASE_RE.test(trimmed) && !AUTH_EMPTY_CMP_RE.test(trimmed) && /(?:===?|!==?)/.test(trimmed)) {
+        violations.push({
+          ruleId: "AUTH-CITIZEN-ID-CASE",
+          file: fname,
+          reasonEn: `\`${fname}\` compares Citizen-ID / \`HM-*\` case-sensitively without case folding.`,
+          reasonFa: `فایل \`${fname}\` شناسه شهروندی (\`HM-*\`) را بدون نرمال‌سازی حروف کوچک/بزرگ مقایسه کرده است.`,
+        });
       }
     }
   }
@@ -379,13 +526,35 @@ function extractTaskUid(prTitle = "", prBody = "", explicitTaskUid = "") {
   return "";
 }
 
-export function isDependabotPullRequest({ author = "", headRef = "", isDependabot = false } = {}) {
-  if (isDependabot) return true;
+export function isDependabotManifestScopeAllowed(changedFiles = []) {
+  const normalized = (Array.isArray(changedFiles) ? changedFiles : [])
+    .map((f) => String(typeof f === "string" ? f : f?.filename || "").trim().replace(/\\/g, "/"))
+    .filter(Boolean);
+  if (normalized.length === 0) return false;
+  return normalized.every((p) => !p.split("/").includes("..") && DEPENDABOT_ALLOWED_FILE_RE.test(p));
+}
+
+export function isDependabotPullRequest({
+  author = "",
+  headRef = "",
+  isDependabot = false,
+  authorId = null,
+  authorType = "",
+  changedFiles = null,
+} = {}) {
+  // GAP-GOV-004: NEVER trust headRef.startsWith("dependabot/") or unverified flags/labels
+  void headRef;
   const login = String(author || "").trim().toLowerCase();
-  if (login === "dependabot[bot]" || login === "dependabot" || login === "app/dependabot") {
-    return true;
+  if (login !== "dependabot[bot]") return false;
+  const hasExplicitIdentity = authorId !== null && authorId !== undefined && authorId !== "" || Boolean(String(authorType || "").trim());
+  const actorVerified = hasExplicitIdentity
+    ? Number(authorId) === DEPENDABOT_USER_ID || String(authorType || "").trim().toLowerCase() === "bot"
+    : Boolean(isDependabot) || login === "dependabot[bot]";
+  if (!actorVerified) return false;
+  if (Array.isArray(changedFiles) && changedFiles.length > 0 && !isDependabotManifestScopeAllowed(changedFiles)) {
+    return false;
   }
-  return String(headRef || "").trim().toLowerCase().startsWith("dependabot/");
+  return true;
 }
 
 export function buildDependabotMaintTaskUid(repoSlug = "") {
@@ -849,13 +1018,25 @@ export function evaluateFiveVaultArbitration(context = {}) {
       .map((l) => String(typeof l === "string" ? l : l?.name || "").trim().toLowerCase())
       .filter(Boolean)
   );
+  const files = Array.isArray(context.files) ? context.files : [];
+  const prAuthorId = context.prAuthorId ?? context.pr_author_id ?? context.authorId ?? context.author_id ?? null;
+  const prAuthorType = String(context.prAuthorType || context.pr_author_type || context.authorType || context.author_type || "").trim();
   const isDependabot = isDependabotPullRequest({
     author: prAuthor,
     headRef: prHeadRef,
+    authorId: prAuthorId,
+    authorType: prAuthorType,
+    changedFiles: files,
     isDependabot: Boolean(context.isDependabot || context.is_dependabot),
   });
-  const isBot = Boolean(context.isBot || isDependabot);
-  const files = Array.isArray(context.files) ? context.files : [];
+  const isTrustedAutoMerge = prLabels.has("automation:auto-merge") && TRUSTED_AUTOMERGE_ACTORS.has(prAuthor.toLowerCase());
+  const isBot = Boolean(
+    isDependabot ||
+    isTrustedAutoMerge ||
+    prAuthorType.toLowerCase() === "bot" ||
+    TRUSTED_AUTOMERGE_ACTORS.has(prAuthor.toLowerCase()) ||
+    (Boolean(context.isBot) && !prAuthorType && (!prAuthor || prAuthor.toLowerCase().endsWith("[bot]")))
+  );
   const concurrentOverlaps = Array.isArray(context.concurrentOverlaps) ? context.concurrentOverlaps : [];
   const baseDocRevs = context.baseDocRevs && typeof context.baseDocRevs === "object" ? context.baseDocRevs : {};
   const headDocRevs = context.headDocRevs && typeof context.headDocRevs === "object" ? context.headDocRevs : {};
@@ -1262,10 +1443,15 @@ export function evaluateFiveVaultArbitration(context = {}) {
       if (k6Evidence.thresholds_passed !== true) aud05Reasons.push("`thresholds_passed` is not `true`");
       if (k6Evidence.unexpected_403 !== 0) aud05Reasons.push(`\`unexpected_403\` must be \`0\` (got \`${k6Evidence.unexpected_403}\`)`);
       if (k6Evidence.unexpected_5xx !== 0) aud05Reasons.push(`\`unexpected_5xx\` must be \`0\` (got \`${k6Evidence.unexpected_5xx}\`)`);
-      const expectedSha = stageHeadSha || headSha;
+      if (!isValidWorkflowRunId(k6Evidence.workflow_run_id)) {
+        aud05Reasons.push("missing valid `workflow_run_id` in trusted bot k6 evidence");
+      }
+      const expectedSha = prHeadRef.toLowerCase() === stageBranch.toLowerCase()
+        ? (stageHeadSha || headSha)
+        : headSha;
       const evSha = String(k6Evidence.staging_sha || k6Evidence.head_sha || k6Evidence.sha || "");
       if (expectedSha && !shasMatch(evSha, expectedSha)) {
-        aud05Reasons.push(`evidence SHA \`${evSha || "MISSING"}\` does not match staging SHA \`${expectedSha.slice(0, 12)}\``);
+        aud05Reasons.push(`evidence SHA \`${evSha || "MISSING"}\` does not match expected promotion SHA \`${expectedSha.slice(0, 12)}\``);
       }
     }
     if (aud05Reasons.length > 0) {
@@ -1588,15 +1774,23 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
   const evaluationKind = String(options.evaluationKind || DEFAULT_EVALUATION_KIND).trim();
   const evaluatedAt = String(options.evaluatedAt || new Date().toISOString());
   const prAuthor = String(pr.user?.login || "").trim();
-  const isDependabot = isDependabotPullRequest({
+  const prAuthorId = pr.user?.id ?? null;
+  const prAuthorType = String(pr.user?.type || "").trim();
+  const prLabelsRaw = (pr.labels || []).map((l) => String(typeof l === "string" ? l : l?.name || "").trim().toLowerCase());
+  const isDependabotInitial = isDependabotPullRequest({
     author: prAuthor,
     headRef: pr.head?.ref || "",
+    authorId: prAuthorId,
+    authorType: prAuthorType,
   });
+  const isTrustedAutoMerge =
+    prLabelsRaw.includes("automation:auto-merge") &&
+    TRUSTED_AUTOMERGE_ACTORS.has(prAuthor.toLowerCase());
   const isBotAuthor =
-    pr.user?.type === "Bot" ||
-    prAuthor.endsWith("[bot]") ||
-    isDependabot ||
-    (pr.labels || []).some((l) => (typeof l === "string" ? l : l?.name) === "automation:auto-merge");
+    prAuthorType === "Bot" ||
+    isDependabotInitial ||
+    isTrustedAutoMerge ||
+    TRUSTED_AUTOMERGE_ACTORS.has(prAuthor.toLowerCase());
 
   // 1. Load repo registry & live topology edges (optional, falls back gracefully)
   let repoRegistry = options.repoRegistry || null;
@@ -1685,7 +1879,13 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
                 .filter((fn) => myFiles.has(fn));
               if (shared.length > 0) {
                 const otherLogin = String(other.user?.login || "");
-                const otherDep = isDependabotPullRequest({ author: otherLogin, headRef: other.head?.ref || "" });
+                const otherDep = isDependabotPullRequest({
+                  author: otherLogin,
+                  headRef: other.head?.ref || "",
+                  authorId: other.user?.id ?? null,
+                  authorType: String(other.user?.type || ""),
+                  changedFiles: shared,
+                });
                 let otherCiFailing = false;
                 if (otherDep && other.head?.sha) {
                   try {
@@ -1709,21 +1909,27 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
                   title: other.title || "",
                   body: other.body || "",
                   author: otherLogin,
+                  authorId: other.user?.id ?? null,
+                  authorType: String(other.user?.type || ""),
                   headRef: other.head?.ref || "",
                   baseRef: other.base?.ref || "",
                   labels: (other.labels || []).map((l) => (typeof l === "string" ? l : l?.name)).filter(Boolean),
                   updatedAt: other.updated_at || "",
                   draft: Boolean(other.draft),
                   ciFailing: otherCiFailing,
-                  isBot: other.user?.type === "Bot" || otherLogin.endsWith("[bot]") || otherDep,
+                  isBot: other.user?.type === "Bot" || otherDep || TRUSTED_AUTOMERGE_ACTORS.has(otherLogin.toLowerCase()),
                   isDependabot: otherDep,
                   files: shared,
                 });
               }
-            } catch {}
+            } catch (ovErr) {
+              console.warn(`Overlap inspection skipped for ${repoSlug}#${other.number}:`, ovErr?.message || ovErr);
+            }
           }
         }
-      } catch {}
+      } catch (listErr) {
+        console.warn(`Open PR overlap list skipped for ${repoSlug}:`, listErr?.message || listErr);
+      }
     }
   }
 
@@ -1783,16 +1989,22 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
           `/repos/${org}/${repoSlug}/issues/${prNumber}/comments?per_page=100`
         );
         if (Array.isArray(fetchedComments)) prComments = fetchedComments;
-      } catch {}
+      } catch (cmtErr) {
+        console.warn(`AUD-05 comments fetch warning for ${repoSlug}#${prNumber}:`, cmtErr?.message || cmtErr);
+      }
     }
     if (!stageHeadSha) {
       try {
         const refData = await helpers.ghFetch(env, `/repos/${org}/${repoSlug}/git/ref/heads/${stageBranch}`);
         stageHeadSha = String(refData?.object?.sha || "");
-      } catch {}
+      } catch (refErr) {
+        console.warn(`Stage ref lookup warning for ${repoSlug}/${stageBranch}:`, refErr?.message || refErr);
+      }
     }
     if (stageCiVerified === undefined) {
-      const shaToCheck = prHeadRef === stageBranch ? stageHeadSha || headSha : headSha || stageHeadSha;
+      const shaToCheck = prHeadRef.toLowerCase() === stageBranch.toLowerCase()
+        ? (stageHeadSha || headSha)
+        : headSha;
       stageCiVerified = false;
       if (shaToCheck) {
         try {
@@ -1808,10 +2020,45 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
             (r) => !["success", "skipped", "neutral"].includes(String(r.conclusion || ""))
           );
           stageCiVerified = completed.length > 0 && !hasFailed;
-        } catch {}
+        } catch (chkErr) {
+          console.warn(`Stage check-runs lookup warning for ${repoSlug}@${shaToCheck}:`, chkErr?.message || chkErr);
+        }
       }
     }
   }
+
+  // 3d. GAP-GOV-006: Live check-run inspection for AE-SIM-04 when PR touches .gs or master-sheet-contract.json
+  let sheetsSimulatorPassed = options.sheetsSimulatorPassed ?? options.sheets_simulator_passed;
+  const touchesGsOrContract = files.some((f) => {
+    const fn = String(f?.filename || "").toLowerCase();
+    return String(f?.status || "") !== "removed" && (fn.endsWith(".gs") || fn.endsWith("master-sheet-contract.json"));
+  });
+  if (touchesGsOrContract && sheetsSimulatorPassed === undefined && headSha) {
+    try {
+      const simChecksData = await helpers.ghFetch(
+        env,
+        `/repos/${org}/${repoSlug}/commits/${headSha}/check-runs?per_page=100`
+      );
+      const simRuns = Array.isArray(simChecksData?.check_runs) ? simChecksData.check_runs : [];
+      sheetsSimulatorPassed = simRuns.some(
+        (r) =>
+          r.status === "completed" &&
+          String(r.conclusion || "").toLowerCase() === "success" &&
+          /(?:ci-node|ci-summary-gate|sheets.*sim|arbitration-gate\s*\/\s*governance-arbitration-quorum)/i.test(String(r.name || ""))
+      );
+    } catch (simErr) {
+      console.warn(`AE-SIM-04 live check-run lookup warning for ${repoSlug}@${headSha}:`, simErr?.message || simErr);
+      sheetsSimulatorPassed = false;
+    }
+  }
+
+  const isDependabot = isDependabotPullRequest({
+    author: prAuthor,
+    headRef: prHeadRef,
+    authorId: prAuthorId,
+    authorType: prAuthorType,
+    changedFiles: files,
+  });
 
   // 4. Evaluate 5 Control-Plane Arbiters + Dynamic Downstream Consumer Arbiters + CG-ALGO-01 + GOV-STAGE-11
   const algorithmRegistry =
@@ -1824,6 +2071,8 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
     prTitle: pr.title || "",
     prBody: pr.body || "",
     prAuthor,
+    prAuthorId,
+    prAuthorType,
     prHeadRef,
     prBaseRef,
     headSha,
@@ -1831,11 +2080,12 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
     stageBranch,
     stageHeadSha,
     stageCiVerified,
+    sheetsSimulatorPassed,
     prComments,
     evaluatedAt,
     evaluationKind,
     prLabels: prLabelNames,
-    isBot: isBotAuthor,
+    isBot: isBotAuthor || isDependabot,
     isDependabot,
     files,
     concurrentOverlaps,
@@ -2129,7 +2379,12 @@ export async function handlePullRequestClosedUnblockQueue(env, payload, helpers,
     if (!queuedAgainstClosed) continue;
 
     const candAuthor = String(candidate.user?.login || "");
-    const candIsDep = isDependabotPullRequest({ author: candAuthor, headRef: candidate.head?.ref || "" });
+    const candIsDep = isDependabotPullRequest({
+      author: candAuthor,
+      headRef: candidate.head?.ref || "",
+      authorId: candidate.user?.id ?? null,
+      authorType: String(candidate.user?.type || ""),
+    });
     let branchAction = "none";
 
     if (wasMerged) {

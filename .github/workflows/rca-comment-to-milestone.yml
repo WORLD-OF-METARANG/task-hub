@@ -28,6 +28,7 @@ concurrency:
 permissions:
   contents: write
   issues: write
+  pull-requests: write
   security-events: read
 
 jobs:
@@ -75,8 +76,10 @@ jobs:
           fi
           PYTHONPATH=scripts python3 -B -m rca_engine "${ARGS[@]}"
 
-      - name: Persist Zero-KV Git Triage Ledger & Cursor
+      - name: Persist Zero-KV Git Triage Ledger & Cursor (with GH006 Fallback PR)
         if: "!(github.event_name == 'workflow_dispatch' && inputs.dry_run == true)"
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
         run: |
           set -euo pipefail
           git config user.name "world-of-metarang-governance-app[bot]"
@@ -88,9 +91,30 @@ jobs:
           fi
           git commit -s -m "chore(rca): persist GOV-RCA-12 triage ledger & cursor [skip ci]"
           for attempt in 1 2 3; do
-            if git pull --rebase origin main && git push origin HEAD:main; then
-              echo "Pushed RCA ledger on attempt ${attempt}/3."
-              exit 0
+            if git pull --rebase origin main; then
+              set +e
+              PUSH_OUT=$(git push origin HEAD:main 2>&1)
+              PUSH_RC=$?
+              set -e
+              echo "${PUSH_OUT}"
+              if [ "${PUSH_RC}" -eq 0 ]; then
+                echo "Pushed RCA ledger on attempt ${attempt}/3."
+                exit 0
+              fi
+              if echo "${PUSH_OUT}" | grep -qiE "GH006|protected branch|required status checks"; then
+                BRANCH="chore/auto-rca-triage-ledger"
+                git push --force origin "HEAD:refs/heads/${BRANCH}"
+                EXISTING=$(gh pr list --repo "${GITHUB_REPOSITORY}" --head "${BRANCH}" --base main --state open --json number --jq '.[0].number // empty')
+                if [ -z "${EXISTING}" ]; then
+                  gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
+                    --title "chore(rca): persist GOV-RCA-12 triage ledger & cursor" \
+                    --body "- **Task-UID:** \`MR-PATH1-GOV-CLOSURE-WAVE-A\`\n- **Citizen-ID:** \`HM-2000001\`\n- Refs WORLD-OF-METARANG/task-hub#163\n\n- [x] **DCO Sign-Off:** Automated GOV-RCA-12 triage ledger update.\n- [x] **License Agreement:** AGPL-3.0-only." \
+                    --label "automation:auto-merge" || gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
+                    --title "chore(rca): persist GOV-RCA-12 triage ledger & cursor" \
+                    --body "- **Task-UID:** \`MR-PATH1-GOV-CLOSURE-WAVE-A\`\n- **Citizen-ID:** \`HM-2000001\`\n- Refs WORLD-OF-METARANG/task-hub#163\n\n- [x] **DCO Sign-Off:** Automated GOV-RCA-12 triage ledger update.\n- [x] **License Agreement:** AGPL-3.0-only."
+                fi
+                exit 0
+              fi
             fi
             git rebase --abort 2>/dev/null || true
             sleep 3
