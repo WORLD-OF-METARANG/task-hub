@@ -1,10 +1,10 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION
 
-- **مخزن:** `WORLD-OF-METARANG/i18n-engine`
-- **شاخه علمی:** `backend-distributed`
+- **مخزن:** `WORLD-OF-METARANG/ui-ux`
+- **شاخه علمی:** `ui-ux-design-systems`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/i18n-engine/pull/35
-- **تاریخ مرج:** 2026-12-22T12:24:54Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/ui-ux/pull/33
+- **تاریخ مرج:** 2026-12-22T12:24:58Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
@@ -13,21 +13,21 @@
 | پوشش تست و کیفیت مهندسی (Gemini AI) | 25% | 98 |
 | بهره‌وری بازبینی کد (0 دور اصلاح) | 20% | 100 |
 | تحویل به‌موقع (SLA) | 15% | 100 |
-| مستندسازی و Conventional Commits | 15% | 100 |
-| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **99.5 / 1.25 / 1875 XP** |
+| مستندسازی و Conventional Commits | 15% | 95 |
+| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **98.8 / 1.24 / 1860 XP** |
 
 ---
 
-<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION","citizen_id":"HM-2000001","head_sha":"3e681ede9d7b5376bad4f748f233f06d6cbc4126","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":100,"override":false} -->
+<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION","citizen_id":"HM-2000001","head_sha":"188facc0a7be563ede8c307ce837c2abb2f8a997","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":95,"override":false} -->
 ### 🤖 گزارش گیت هوشمند انطباق تسک — Gemini AI Spec Gate (✅ PASS)
 
 | شاخص ارزیابی | نتیجه |
 | :--- | :---: |
 | انطباق با فیلدهای الزامی تسک | **✅ PASS** |
 | امتیاز کیفیت مهندسی | **98 / 100** |
-| امتیاز مستندسازی و خوانایی | **100 / 100** |
+| امتیاز مستندسازی و خوانایی | **95 / 100** |
 
 **تحلیل تخصصی (قابل ثبت در کارنامه مجری):**
-پوسته حفاظتی و پایدارسازی گردش‌کار متارنگ (.github/workflows/metarang-core.yml) با موفقیت به نسخه v2.5.0 ارتقا یافت. با حذف رویداد برچسب‌گذاری (labeled) از تریگر pull_request و افزودن مدیریت همزمانی (concurrency)، از ایجاد توفان‌های اجرایی ناشی از فعالیت ربات‌های حاکمیتی جلوگیری شد. تمامی الزامات امنیتی، حقوقی و انطباق با تسک هاب شماره ۱۵۸ رعایت شده است.
+پوسته و جریان کاری core نسخه v2.5.0 با موفقیت مستقر شد و با حذف تریگر برچسب‌گذاری (labeled) و افزودن concurrency گروهی، طوفان اجرای ربات‌ها به طور کامل مهار گردید. تمامی الزامات معماری و امنیتی گام چهارم‌ب (Step 4B) رعایت شده است.
 
 **تمامی الزامات اصلی تسک پوشش داده شده‌اند.**
