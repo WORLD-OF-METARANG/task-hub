@@ -1,10 +1,10 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE
 
-- **مخزن:** `WORLD-OF-METARANG/ci-actions`
-- **شاخه علمی:** `devsecops-automation`
+- **مخزن:** `WORLD-OF-METARANG/task-hub`
+- **شاخه علمی:** `governance-task-ledger`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/ci-actions/pull/43
-- **تاریخ مرج:** 2026-12-22T13:02:01Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/task-hub/pull/161
+- **تاریخ مرج:** 2026-12-22T13:03:04Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
@@ -13,21 +13,21 @@
 | پوشش تست و کیفیت مهندسی (Gemini AI) | 25% | 98 |
 | بهره‌وری بازبینی کد (0 دور اصلاح) | 20% | 100 |
 | تحویل به‌موقع (SLA) | 15% | 100 |
-| مستندسازی و Conventional Commits | 15% | 99 |
-| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **99.3 / 1.25 / 1875 XP** |
+| مستندسازی و Conventional Commits | 15% | 100 |
+| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **99.5 / 1.25 / 1875 XP** |
 
 ---
 
-<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE","citizen_id":"HM-2000001","head_sha":"611484a9af3221657bc9f357c3bd2a32d2ec6e6e","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":99,"override":false} -->
+<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE","citizen_id":"HM-2000001","head_sha":"1fc92faeccf878bb8ee41f9d76c2a6928d933023","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":100,"override":false} -->
 ### 🤖 گزارش گیت هوشمند انطباق تسک — Gemini AI Spec Gate (✅ PASS)
 
 | شاخص ارزیابی | نتیجه |
 | :--- | :---: |
 | انطباق با فیلدهای الزامی تسک | **✅ PASS** |
 | امتیاز کیفیت مهندسی | **98 / 100** |
-| امتیاز مستندسازی و خوانایی | **99 / 100** |
+| امتیاز مستندسازی و خوانایی | **100 / 100** |
 
 **تحلیل تخصصی (قابل ثبت در کارنامه مجری):**
-تایید معماری کنترل‌پلین در گام ۴ج (Step 4C): رفع قطعی خطای GH006 با مکانیزم Fallback خودکار PR، پیاده‌سازی حکمرانی درجه‌یک برای dependabot[bot] با اعتبارسنجی دقیق مانیفست‌ها، اعتبارسنجی هش رمزنگاری‌شده SHA-256 برای همگام‌سازی متمرکز metarang-core.yml، و پاکسازی لیزهای متوقف‌شده TH-04 با آزمون‌های کامل واحد تایید شد.
+این پول ریکوئست با موفقیت گام ۴ج کنترل پلین را در مخزن task-hub و اکوسیستم متاڕنگ پیاده‌سازی کرد. با رفع ریشه مشکل عدم استیج شدن verified-completions.json، افزودن مکانیزم بازگشتی GH006 به همراه بازوی ایجاد خودکار PR و همچنین پیاده‌سازی حاکمیت پیشرفته Dependabot و مدیریت انقضای لیسانس‌های TH-04، پایداری اتوماسیون به‌طور کامل تضمین شد. تست‌های واحد پایتون و Worker با موفقیت کامل پاس شدند.
 
 **تمامی الزامات اصلی تسک پوشش داده شده‌اند.**
