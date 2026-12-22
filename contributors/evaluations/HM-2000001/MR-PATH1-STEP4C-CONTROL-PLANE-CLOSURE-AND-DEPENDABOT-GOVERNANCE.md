@@ -1,10 +1,10 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE
 
-- **مخزن:** `WORLD-OF-METARANG/github-bale-router`
-- **شاخه علمی:** `notification-routing`
+- **مخزن:** `WORLD-OF-METARANG/ci-actions`
+- **شاخه علمی:** `devsecops-automation`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/github-bale-router/pull/42
-- **تاریخ مرج:** 2026-12-22T13:05:39Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/ci-actions/pull/44
+- **تاریخ مرج:** 2026-12-22T13:07:19Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
@@ -13,21 +13,21 @@
 | پوشش تست و کیفیت مهندسی (Gemini AI) | 25% | 98 |
 | بهره‌وری بازبینی کد (0 دور اصلاح) | 20% | 100 |
 | تحویل به‌موقع (SLA) | 15% | 100 |
-| مستندسازی و Conventional Commits | 15% | 99 |
-| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **99.3 / 1.25 / 1875 XP** |
+| مستندسازی و Conventional Commits | 15% | 100 |
+| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **99.5 / 1.25 / 1875 XP** |
 
 ---
 
-<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE","citizen_id":"HM-2000001","head_sha":"dacaacd0e6e1735eca21aa183bbb08d4498e8666","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":99,"override":false} -->
+<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE","citizen_id":"HM-2000001","head_sha":"02eee9080bc59a011de92b0be9b4ebb10da83fdf","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":100,"override":false} -->
 ### 🤖 گزارش گیت هوشمند انطباق تسک — Gemini AI Spec Gate (✅ PASS)
 
 | شاخص ارزیابی | نتیجه |
 | :--- | :---: |
 | انطباق با فیلدهای الزامی تسک | **✅ PASS** |
 | امتیاز کیفیت مهندسی | **98 / 100** |
-| امتیاز مستندسازی و خوانایی | **99 / 100** |
+| امتیاز مستندسازی و خوانایی | **100 / 100** |
 
 **تحلیل تخصصی (قابل ثبت در کارنامه مجری):**
-در این پول ریکوئست، ماژول مدیریت رویدادها و هشدارها در repository «github-bale-router» برای فاز ۱ گام ۴ج (کنترل پلن) با موفقیت به‌روزرسانی شد. قابلیت ادغام هوشمند طوفان‌های شکست workflow_run برای شاخه‌های ربات خودکار (مانند dependabot و renovate) و فیلتر کردن هشدارهای غیرضروری TH-04-QUEUED مربوط به قفل‌فایل‌های dependabot پیاده‌سازی و تست‌های جامع مربوطه با موفقیت گذرانده شد.
+این درخواست پول (PR) خطای حیاتی گیت‌هاب اکشنز مربوط به استفاده از `secrets.*` در شرط‌های `if:` را با موفقیت برطرف کرد. با اضافه کردن بررسی امن اعتبارت از طریق متغیر محیطی و خروجی مرحله (`check_app_secrets`) و همچنین افزودن تست رگرسیون استاتیک در تست‌های پایتون، پایداری کنترل‌پلین در گام ۴ج تضمین شد. کیفیت کد و مستندسازی عالی ارزیابی می‌شود.
 
 **تمامی الزامات اصلی تسک پوشش داده شده‌اند.**
