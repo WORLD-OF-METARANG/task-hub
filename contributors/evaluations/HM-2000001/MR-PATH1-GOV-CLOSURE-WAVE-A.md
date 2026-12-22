@@ -1,10 +1,10 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-PATH1-GOV-CLOSURE-WAVE-A
 
-- **مخزن:** `WORLD-OF-METARANG/audit-engine`
-- **شاخه علمی:** `devsecops-automation`
+- **مخزن:** `WORLD-OF-METARANG/github-bale-router`
+- **شاخه علمی:** `notification-routing`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/audit-engine/pull/27
-- **تاریخ مرج:** 2026-12-22T18:43:49Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/github-bale-router/pull/44
+- **تاریخ مرج:** 2026-12-22T18:43:56Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
@@ -18,7 +18,7 @@
 
 ---
 
-<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-GOV-CLOSURE-WAVE-A","citizen_id":"HM-2000001","head_sha":"a45b1ccd327545fd80c40b3effd519dc4c6eb624","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":95,"override":false} -->
+<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-GOV-CLOSURE-WAVE-A","citizen_id":"HM-2000001","head_sha":"276e928b9dc75c529bd0f3238493530404c2b240","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":95,"override":false} -->
 ### 🤖 گزارش گیت هوشمند انطباق تسک — Gemini AI Spec Gate (✅ PASS)
 
 | شاخص ارزیابی | نتیجه |
@@ -28,6 +28,6 @@
 | امتیاز مستندسازی و خوانایی | **95 / 100** |
 
 **تحلیل تخصصی (قابل ثبت در کارنامه مجری):**
-این پول‌ریکوئست الزامات بسته اصلاحی MR-PATH1-GOV-CLOSURE-WAVE-A را به صورت بی‌نقص پیاده‌سازی کرده است. گواهی آزمون k6 با ارزیابی زنده Check-Runs استیجینگ و درج متادیتای ران همراه با رفع دسترسی کانتینر ایمن‌سازی شد، وابستگی PyYAML در چرخه ارزیابی تثبیت گردید و گردش‌کار همگام‌سازی چندزبانه با استفاده از client-id و بررسی صریح diff مجهز شد.
+تغییرات با دقت و کیفیت فنی بالا پیاده‌سازی شده‌اند. اعتبارسنجی مقادیر عددی منفی مجاز شمرده شده و فیلدهای تسک‌های یکتا، پول‌ریکوئست‌ها و شاخص KPI با حفظ کامل سازگاری رو به عقب (Backward Compatibility) در خروجی کارت پیام ثبت و آزمون‌های واحد مربوطه با موفقیت پاس شدند.
 
 **تمامی الزامات اصلی تسک پوشش داده شده‌اند.**
