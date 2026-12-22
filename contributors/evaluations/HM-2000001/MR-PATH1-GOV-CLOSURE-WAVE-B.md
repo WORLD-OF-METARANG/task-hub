@@ -1,24 +1,24 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-PATH1-GOV-CLOSURE-WAVE-B
 
-- **مخزن:** `WORLD-OF-METARANG/code-graph`
-- **شاخه علمی:** `ai-codebase-intelligence`
+- **مخزن:** `WORLD-OF-METARANG/audit-engine`
+- **شاخه علمی:** `devsecops-automation`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/code-graph/pull/24
-- **تاریخ مرج:** 2026-12-22T20:36:31Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/audit-engine/pull/29
+- **تاریخ مرج:** 2026-12-22T20:38:05Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
 | :--- | :---: | :---: |
 | عبور از گیت امنیتی و استاندارد حاکمیتی | 25% | 100 |
 | پوشش تست و کیفیت مهندسی (Gemini AI) | 25% | 100 |
-| بهره‌وری بازبینی کد (0 دور اصلاح) | 20% | 100 |
+| بهره‌وری بازبینی کد (1 دور اصلاح) | 20% | 88 |
 | تحویل به‌موقع (SLA) | 15% | 100 |
 | مستندسازی و Conventional Commits | 15% | 100 |
-| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **100.0 / 1.25 / 1875 XP** |
+| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **97.6 / 1.24 / 1860 XP** |
 
 ---
 
-<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-GOV-CLOSURE-WAVE-B","citizen_id":"HM-2000001","head_sha":"5817bead89626645f596371f30b5d56d0cd577d5","passed":true,"quality_score_0_100":100,"kpi_docs_0_100":100,"override":false,"audit_mode":"LLM:gemini-3.8-flash"} -->
+<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-GOV-CLOSURE-WAVE-B","citizen_id":"HM-2000001","head_sha":"bbbff91260f4203d0e1d5a8df9dddef772554e57","passed":true,"quality_score_0_100":100,"kpi_docs_0_100":100,"override":false,"audit_mode":"LLM:gemini-3.5-flash-lite"} -->
 ### 🤖 گزارش گیت هوشمند انطباق تسک — Gemini AI Spec Gate (✅ PASS)
 
 | شاخص ارزیابی | نتیجه |
@@ -28,6 +28,6 @@
 | امتیاز مستندسازی و خوانایی | **100 / 100** |
 
 **تحلیل تخصصی (قابل ثبت در کارنامه مجری):**
-درخواست تغییرات مربوط به وظیفه MR-PATH1-GOV-CLOSURE-WAVE-B با دقت و انطباق کامل با نیازمندی‌های حکمرانی اعمال شد. بلاک‌های concurrency برای پایپ‌لاین‌های deploy-worker و pr-blast-radius-gate با مقادیر مشخص شده تنظیم گردید، پارامتر فرسوده app-id در incremental-index به client-id ارتقا یافت و تطابق مستندات ۷ زبانه در اشاره به تعداد مخازن فعال به طور یکپارچه به‌روزرسانی شد.
+این درخواست ادغام (PR) با موفقیت تمام آرایه‌های استاتیک نام مخازن (AE-HC-02) را از ماژول‌های موتور ممیزی حذف کرده و آن‌ها را به فایل پیکربندی ساختاریافته `schema/auditor-profiles.json` منتقل نمود. همچنین مستندات ۷ زبانه و شمارش مخازن در کل پروژه به روزرسانی شد و آزمون‌های واحد با موفقیت کامل و بدون هیچ خطای ضدکدگذاری هاردکد (صفر خطا) تأیید شدند.
 
 **تمامی الزامات اصلی تسک پوشش داده شده‌اند.**
