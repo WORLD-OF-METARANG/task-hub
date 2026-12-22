@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-22T13:14:59Z",
+  "updated_at": "2026-12-22T13:36:37.300Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -5351,7 +5351,7 @@
       "base_score": 1500,
       "gamma_multiplier": 1.2,
       "q_exec": 1.25,
-      "final_score": 450.0,
+      "final_score": 450,
       "reliability_100": 99.4,
       "review_rounds": 0,
       "has_regression_test": true,
@@ -5360,7 +5360,7 @@
       "raw_base_score": 1500,
       "multi_repo_count": 5,
       "multi_repo_multiplier": 1.2,
-      "task_total_xp": 2250.0
+      "task_total_xp": 2250
     },
     {
       "task_uid": "MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE",
@@ -5373,7 +5373,7 @@
       "base_score": 1500,
       "gamma_multiplier": 1.2,
       "q_exec": 1.25,
-      "final_score": 450.0,
+      "final_score": 450,
       "reliability_100": 99.5,
       "review_rounds": 0,
       "has_regression_test": true,
@@ -5382,7 +5382,7 @@
       "raw_base_score": 1500,
       "multi_repo_count": 5,
       "multi_repo_multiplier": 1.2,
-      "task_total_xp": 2250.0
+      "task_total_xp": 2250
     },
     {
       "task_uid": "MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE",
@@ -5395,7 +5395,7 @@
       "base_score": 1500,
       "gamma_multiplier": 1.2,
       "q_exec": 1.25,
-      "final_score": 450.0,
+      "final_score": 450,
       "reliability_100": 99.4,
       "review_rounds": 0,
       "has_regression_test": true,
@@ -5404,7 +5404,7 @@
       "raw_base_score": 1500,
       "multi_repo_count": 5,
       "multi_repo_multiplier": 1.2,
-      "task_total_xp": 2250.0
+      "task_total_xp": 2250
     },
     {
       "task_uid": "MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE",
@@ -5417,7 +5417,7 @@
       "base_score": 1500,
       "gamma_multiplier": 1.2,
       "q_exec": 1.25,
-      "final_score": 450.0,
+      "final_score": 450,
       "reliability_100": 99.5,
       "review_rounds": 0,
       "has_regression_test": true,
@@ -5426,7 +5426,7 @@
       "raw_base_score": 1500,
       "multi_repo_count": 5,
       "multi_repo_multiplier": 1.2,
-      "task_total_xp": 2250.0
+      "task_total_xp": 2250
     },
     {
       "task_uid": "MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE",
@@ -5439,7 +5439,7 @@
       "base_score": 1500,
       "gamma_multiplier": 1.2,
       "q_exec": 1.25,
-      "final_score": 450.0,
+      "final_score": 450,
       "reliability_100": 99.5,
       "review_rounds": 0,
       "has_regression_test": false,
@@ -5448,7 +5448,29 @@
       "raw_base_score": 1500,
       "multi_repo_count": 5,
       "multi_repo_multiplier": 1.2,
-      "task_total_xp": 2250.0
+      "task_total_xp": 2250
+    },
+    {
+      "task_uid": "MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE",
+      "target_repo": "ci-actions",
+      "science_branch": "devsecops-automation",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/ci-actions/pull/45",
+      "merged_at": "2026-12-22T13:36:31Z",
+      "base_score": 1500,
+      "gamma_multiplier": 1.25,
+      "q_exec": 1.18,
+      "final_score": 71.9,
+      "reliability_100": 86.8,
+      "review_rounds": 0,
+      "has_regression_test": false,
+      "ci_passed": false,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE.md",
+      "raw_base_score": 1500,
+      "multi_repo_count": 6,
+      "multi_repo_multiplier": 1.25,
+      "task_total_xp": 2321.9
     }
   ]
 }
