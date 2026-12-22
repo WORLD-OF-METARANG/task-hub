@@ -3,6 +3,163 @@
   "law_id": "GOV-RCA-12",
   "storage_plane": "git-only-zero-kv",
   "kv_writes_count": 0,
-  "updated_at": null,
-  "records": {}
+  "updated_at": "2026-12-22T07:03:16Z",
+  "records": {
+    "ebe94d3001522a3f": {
+      "rca_id": "ebe94d3001522a3f",
+      "task_uid": "MR-RCA-WEB-NEXTJS-224",
+      "source_issue": "WORLD-OF-METARANG/web-nextjs#224",
+      "source_url": "https://github.com/WORLD-OF-METARANG/web-nextjs/issues/224",
+      "severity": "P0",
+      "sla_due_on": "2026-12-22T00:00:00Z",
+      "master_issue_number": 149,
+      "master_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/149",
+      "hub_milestone": {
+        "repo": "task-hub",
+        "number": 4,
+        "title": "GOV-RCA-12 P0 Remediation (24h SLA)",
+        "due_on": "2026-12-22T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/task-hub/milestone/4",
+        "reused": false
+      },
+      "repo_milestone": {
+        "repo": "web-nextjs",
+        "number": 1,
+        "title": "GOV-RCA-12 P0 Remediation (24h SLA)",
+        "due_on": "2026-12-22T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/web-nextjs/milestone/1",
+        "reused": false
+      },
+      "sub_issues": [
+        {
+          "repo": "core-microservices",
+          "number": 261,
+          "url": "https://github.com/WORLD-OF-METARANG/core-microservices/issues/261",
+          "milestone": {
+            "repo": "core-microservices",
+            "number": 1,
+            "title": "GOV-RCA-12 P0 Remediation (24h SLA)",
+            "due_on": "2026-12-22T00:00:00Z",
+            "url": "https://github.com/WORLD-OF-METARANG/core-microservices/milestone/1",
+            "reused": false
+          }
+        },
+        {
+          "repo": "sso-core",
+          "number": 64,
+          "url": "https://github.com/WORLD-OF-METARANG/sso-core/issues/64",
+          "milestone": {
+            "repo": "sso-core",
+            "number": 1,
+            "title": "GOV-RCA-12 P0 Remediation (24h SLA)",
+            "due_on": "2026-12-22T00:00:00Z",
+            "url": "https://github.com/WORLD-OF-METARANG/sso-core/milestone/1",
+            "reused": false
+          }
+        }
+      ],
+      "ack_comment_url": "https://github.com/WORLD-OF-METARANG/web-nextjs/issues/224#issuecomment-7940612757",
+      "supersedes": [
+        "WORLD-OF-METARANG/sso-core#49",
+        "WORLD-OF-METARANG/faqhub-api#40",
+        "WORLD-OF-METARANG/shop-3d-api#43",
+        "WORLD-OF-METARANG/world-3d-server#4"
+      ],
+      "triaged_at": "2026-12-22T07:02:58Z"
+    },
+    "59b52ba848dfd1fe": {
+      "rca_id": "59b52ba848dfd1fe",
+      "task_uid": "MR-RCA-WEB-NEXTJS-223",
+      "source_issue": "WORLD-OF-METARANG/web-nextjs#223",
+      "source_url": "https://github.com/WORLD-OF-METARANG/web-nextjs/issues/223",
+      "severity": "P1",
+      "sla_due_on": "2026-12-24T00:00:00Z",
+      "master_issue_number": 150,
+      "master_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/150",
+      "hub_milestone": {
+        "repo": "task-hub",
+        "number": 5,
+        "title": "GOV-RCA-12 P1 Remediation (72h SLA)",
+        "due_on": "2026-12-24T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/task-hub/milestone/5",
+        "reused": false
+      },
+      "repo_milestone": {
+        "repo": "web-nextjs",
+        "number": 2,
+        "title": "GOV-RCA-12 P1 Remediation (72h SLA)",
+        "due_on": "2026-12-24T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/web-nextjs/milestone/2",
+        "reused": false
+      },
+      "sub_issues": [
+        {
+          "repo": "core-microservices",
+          "number": 262,
+          "url": "https://github.com/WORLD-OF-METARANG/core-microservices/issues/262",
+          "milestone": {
+            "repo": "core-microservices",
+            "number": 2,
+            "title": "GOV-RCA-12 P1 Remediation (72h SLA)",
+            "due_on": "2026-12-24T00:00:00Z",
+            "url": "https://github.com/WORLD-OF-METARANG/core-microservices/milestone/2",
+            "reused": false
+          }
+        }
+      ],
+      "ack_comment_url": "https://github.com/WORLD-OF-METARANG/web-nextjs/issues/223#issuecomment-7940616325",
+      "supersedes": [],
+      "triaged_at": "2026-12-22T07:03:07Z"
+    },
+    "7f322040d0d3c721": {
+      "rca_id": "7f322040d0d3c721",
+      "task_uid": "MR-RCA-SHOP-3D-WEB-19",
+      "source_issue": "WORLD-OF-METARANG/shop-3d-web#19",
+      "source_url": "https://github.com/WORLD-OF-METARANG/shop-3d-web/issues/19",
+      "severity": "P0",
+      "sla_due_on": "2026-12-22T00:00:00Z",
+      "master_issue_number": 151,
+      "master_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/151",
+      "hub_milestone": {
+        "repo": "task-hub",
+        "number": 4,
+        "title": "GOV-RCA-12 P0 Remediation (24h SLA)",
+        "due_on": "2026-12-22T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/task-hub/milestone/4",
+        "reused": true
+      },
+      "repo_milestone": {
+        "repo": "shop-3d-web",
+        "number": 1,
+        "title": "GOV-RCA-12 P0 Remediation (24h SLA)",
+        "due_on": "2026-12-22T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/shop-3d-web/milestone/1",
+        "reused": false
+      },
+      "sub_issues": [
+        {
+          "repo": "shop-3d-api",
+          "number": 57,
+          "url": "https://github.com/WORLD-OF-METARANG/shop-3d-api/issues/57",
+          "milestone": {
+            "repo": "shop-3d-api",
+            "number": 2,
+            "title": "GOV-RCA-12 P0 Remediation (24h SLA)",
+            "due_on": "2026-12-22T00:00:00Z",
+            "url": "https://github.com/WORLD-OF-METARANG/shop-3d-api/milestone/2",
+            "reused": false
+          }
+        }
+      ],
+      "ack_comment_url": "https://github.com/WORLD-OF-METARANG/shop-3d-web/issues/19#issuecomment-7940620025",
+      "supersedes": [
+        "WORLD-OF-METARANG/shop-3d-web#17",
+        "WORLD-OF-METARANG/admin-panel#61",
+        "WORLD-OF-METARANG/ai-npc-engine#101",
+        "WORLD-OF-METARANG/assets-3d-models#1",
+        "WORLD-OF-METARANG/blockchain-abi#10"
+      ],
+      "triaged_at": "2026-12-22T07:03:16Z"
+    }
+  }
 }
