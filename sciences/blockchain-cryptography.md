@@ -57,7 +57,7 @@
 
 | رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+35,559.3\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+37,434.3\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
 | 2 | `Unclaimed (@ParsaAbolhasani)` | @ParsaAbolhasani | $\color{#16a34a}{\textbf{+27,775.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/ParsaAbolhasani.md) |
 | 3 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+8,900.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
 | 4 | `Unclaimed (@alinasirlou2020)` | @alinasirlou2020 | $\color{#16a34a}{\textbf{+1,525.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/alinasirlou2020.md) |

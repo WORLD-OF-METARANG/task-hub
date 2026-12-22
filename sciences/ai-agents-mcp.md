@@ -34,7 +34,7 @@
 
 | رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+18,179.3\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+20,054.3\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
 | 2 | `Unclaimed (@HoseinNasiriShahraki)` | @HoseinNasiriShahraki | $\color{#16a34a}{\textbf{+5,125.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HoseinNasiriShahraki.md) |
 | 3 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+1,810.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
 | 4 | `Unclaimed (@abbasajorlou1371)` | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+75.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/abbasajorlou1371.md) |
