@@ -3,7 +3,7 @@
   "law_id": "GOV-RCA-12",
   "storage_plane": "git-only-zero-kv",
   "kv_writes_count": 0,
-  "updated_at": "2026-12-22T15:10:31Z",
+  "updated_at": "2026-12-22T20:55:29Z",
   "records": {
     "ebe94d3001522a3f": {
       "rca_id": "ebe94d3001522a3f",
@@ -290,6 +290,98 @@
       "ack_comment_url": "https://github.com/WORLD-OF-METARANG/core-algorithms/issues/5#issuecomment-7956144679",
       "supersedes": [],
       "triaged_at": "2026-12-22T15:10:31Z"
+    },
+    "c4a5125a1bd55c58": {
+      "rca_id": "c4a5125a1bd55c58",
+      "task_uid": "MR-RCA-I18N-ENGINE-36",
+      "source_issue": "WORLD-OF-METARANG/i18n-engine#36",
+      "source_url": "https://github.com/WORLD-OF-METARANG/i18n-engine/issues/36",
+      "severity": "P0",
+      "sla_due_on": "2026-12-22T00:00:00Z",
+      "master_issue_number": 170,
+      "master_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/170",
+      "hub_milestone": {
+        "repo": "task-hub",
+        "number": 4,
+        "title": "GOV-RCA-12 P0 Remediation (24h SLA)",
+        "due_on": "2026-12-22T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/task-hub/milestone/4",
+        "reused": true
+      },
+      "repo_milestone": {
+        "repo": "i18n-engine",
+        "number": 1,
+        "title": "GOV-RCA-12 P0 Remediation (24h SLA)",
+        "due_on": "2026-12-23T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/i18n-engine/milestone/1",
+        "reused": false
+      },
+      "sub_issues": [],
+      "ack_comment_url": "https://github.com/WORLD-OF-METARANG/i18n-engine/issues/36#issuecomment-7967345940",
+      "supersedes": [
+        "WORLD-OF-METARANG/i18n-engine#14"
+      ],
+      "triaged_at": "2026-12-22T20:55:18Z"
+    },
+    "1bff4c842ee0cd42": {
+      "rca_id": "1bff4c842ee0cd42",
+      "task_uid": "MR-RCA-METARANG-MEDIA-5",
+      "source_issue": "WORLD-OF-METARANG/metarang-media#5",
+      "source_url": "https://github.com/WORLD-OF-METARANG/metarang-media/issues/5",
+      "severity": "P1",
+      "sla_due_on": "2026-12-24T00:00:00Z",
+      "master_issue_number": 171,
+      "master_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/171",
+      "hub_milestone": {
+        "repo": "task-hub",
+        "number": 5,
+        "title": "GOV-RCA-12 P1 Remediation (72h SLA)",
+        "due_on": "2026-12-24T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/task-hub/milestone/5",
+        "reused": true
+      },
+      "repo_milestone": {
+        "repo": "metarang-media",
+        "number": 1,
+        "title": "GOV-RCA-12 P1 Remediation (72h SLA)",
+        "due_on": "2026-12-25T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/metarang-media/milestone/1",
+        "reused": false
+      },
+      "sub_issues": [],
+      "ack_comment_url": "https://github.com/WORLD-OF-METARANG/metarang-media/issues/5#issuecomment-7967348550",
+      "supersedes": [],
+      "triaged_at": "2026-12-22T20:55:24Z"
+    },
+    "f1f37a736514a400": {
+      "rca_id": "f1f37a736514a400",
+      "task_uid": "MR-RCA-UI-UX-24",
+      "source_issue": "WORLD-OF-METARANG/ui-ux#24",
+      "source_url": "https://github.com/WORLD-OF-METARANG/ui-ux/issues/24",
+      "severity": "P2",
+      "sla_due_on": "2026-12-29T00:00:00Z",
+      "master_issue_number": 172,
+      "master_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/172",
+      "hub_milestone": {
+        "repo": "task-hub",
+        "number": 6,
+        "title": "GOV-RCA-12 P2 Remediation (168h SLA)",
+        "due_on": "2026-12-29T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/task-hub/milestone/6",
+        "reused": false
+      },
+      "repo_milestone": {
+        "repo": "ui-ux",
+        "number": 1,
+        "title": "GOV-RCA-12 P2 Remediation (168h SLA)",
+        "due_on": "2026-12-29T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/ui-ux/milestone/1",
+        "reused": false
+      },
+      "sub_issues": [],
+      "ack_comment_url": "https://github.com/WORLD-OF-METARANG/ui-ux/issues/24#issuecomment-7967351492",
+      "supersedes": [],
+      "triaged_at": "2026-12-22T20:55:29Z"
     }
   }
 }
