@@ -40,7 +40,7 @@
 
 | رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+9,390.9\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+9,327.9\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
 | 2 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+6,895.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
 | 3 | 🆔 Roster Verified · Pending Claim | @alizadeh1999 | $\color{#16a34a}{\textbf{+2,400.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/alizadeh1999.md) |
 | 4 | 🆔 Open-Source Contributor | @DreamFaver | $\color{#16a34a}{\textbf{+2,296.4\ XP}}$ | [مشاهده رزومه](../contributors/profiles/DreamFaver.md) |
