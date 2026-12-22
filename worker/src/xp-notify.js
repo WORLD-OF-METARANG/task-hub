@@ -126,46 +126,98 @@ export async function verifyHmacSha256(payload, signatureHeader, secret) {
 }
 
 /**
- * Matches scripts/rebuild_ledgers.py::resolve_tier_badge thresholds exactly:
- *   L1_Pioneer: < 1200
- *   L2_Senior: >= 1200
- *   L3_Principal: >= 4000
- *   L4_Grand_Architect: >= 10000
+ * Matches scripts/rebuild_ledgers.py::resolve_tier_badge & resolve_level_progress exactly:
+ *   Remediation_Required: < 0
+ *   L1_Pioneer: < 1,200
+ *   L2_Senior: >= 1,200
+ *   L3_Principal: >= 4,000
+ *   L4_Grand_Architect: >= 10,000
+ *   L5_Distinguished_Architect: >= 30,000
+ *   L6_Principal_Fellow: >= 75,000
+ *   L7_Sovereign_Multiverse_Architect: >= 150,000
  */
 export function resolveDeveloperLevel(totalXp) {
-  const xp = Math.max(0, Number(totalXp) || 0);
-  if (xp >= 10000) {
+  const rawXp = Number(totalXp) || 0;
+  const xp = Math.max(0, rawXp);
+  if (rawXp < 0) {
     return {
-      developer_level: "🏛️ Grand Architect / معمار ارشد",
-      tier_slug: "L4_Grand_Architect",
-      prev_threshold: 10000,
-      next_threshold: 10000,
-      next_level_label: "بالاترین سطح سازمانی (Grand Architect)",
+      developer_level: "⚠️ Remediation Required / نیازمند جبران",
+      tier_slug: "Remediation_Required",
+      prev_threshold: 0,
+      next_threshold: 1200,
+      next_level_label: "🛡️ Senior Builder / توسعه‌دهنده ارشد",
+      xp_to_next_level: Math.round((1200 - rawXp) * 10) / 10,
+      progress_ratio: 0,
+    };
+  }
+  if (rawXp >= 150000) {
+    return {
+      developer_level: "🔱 Sovereign Multiverse Architect / معمار حاکم متاورس",
+      tier_slug: "L7_Sovereign_Multiverse_Architect",
+      prev_threshold: 150000,
+      next_threshold: 150000,
+      next_level_label: "Uncapped Apex Tier (Sovereign Multiverse Architect · 150,000+ XP)",
       xp_to_next_level: 0,
       progress_ratio: 1,
     };
   }
-  if (xp >= 4000) {
-    const ratio = (xp - 4000) / (10000 - 4000);
+  if (rawXp >= 75000) {
+    const ratio = (rawXp - 75000) / (150000 - 75000);
+    return {
+      developer_level: "👑 Principal Ecosystem Fellow / هموند ارشد اکوسیستم",
+      tier_slug: "L6_Principal_Fellow",
+      prev_threshold: 75000,
+      next_threshold: 150000,
+      next_level_label: "🔱 Sovereign Multiverse Architect / معمار حاکم متاورس",
+      xp_to_next_level: Math.round((150000 - rawXp) * 10) / 10,
+      progress_ratio: Math.min(1, Math.max(0, ratio)),
+    };
+  }
+  if (rawXp >= 30000) {
+    const ratio = (rawXp - 30000) / (75000 - 30000);
+    return {
+      developer_level: "🌌 Distinguished Systems Architect / معمار ممتاز سیستم‌ها",
+      tier_slug: "L5_Distinguished_Architect",
+      prev_threshold: 30000,
+      next_threshold: 75000,
+      next_level_label: "👑 Principal Ecosystem Fellow / هموند ارشد اکوسیستم",
+      xp_to_next_level: Math.round((75000 - rawXp) * 10) / 10,
+      progress_ratio: Math.min(1, Math.max(0, ratio)),
+    };
+  }
+  if (rawXp >= 10000) {
+    const ratio = (rawXp - 10000) / (30000 - 10000);
+    return {
+      developer_level: "🏛️ Grand Architect / معمار ارشد",
+      tier_slug: "L4_Grand_Architect",
+      prev_threshold: 10000,
+      next_threshold: 30000,
+      next_level_label: "🌌 Distinguished Systems Architect / معمار ممتاز سیستم‌ها",
+      xp_to_next_level: Math.round((30000 - rawXp) * 10) / 10,
+      progress_ratio: Math.min(1, Math.max(0, ratio)),
+    };
+  }
+  if (rawXp >= 4000) {
+    const ratio = (rawXp - 4000) / (10000 - 4000);
     return {
       developer_level: "⚡ Principal Engineer / مهندس راهبر",
       tier_slug: "L3_Principal",
       prev_threshold: 4000,
       next_threshold: 10000,
       next_level_label: "🏛️ Grand Architect / معمار ارشد",
-      xp_to_next_level: Math.round((10000 - xp) * 10) / 10,
+      xp_to_next_level: Math.round((10000 - rawXp) * 10) / 10,
       progress_ratio: Math.min(1, Math.max(0, ratio)),
     };
   }
-  if (xp >= 1200) {
-    const ratio = (xp - 1200) / (4000 - 1200);
+  if (rawXp >= 1200) {
+    const ratio = (rawXp - 1200) / (4000 - 1200);
     return {
       developer_level: "🛡️ Senior Builder / توسعه‌دهنده ارشد",
       tier_slug: "L2_Senior",
       prev_threshold: 1200,
       next_threshold: 4000,
       next_level_label: "⚡ Principal Engineer / مهندس راهبر",
-      xp_to_next_level: Math.round((4000 - xp) * 10) / 10,
+      xp_to_next_level: Math.round((4000 - rawXp) * 10) / 10,
       progress_ratio: Math.min(1, Math.max(0, ratio)),
     };
   }
@@ -176,7 +228,7 @@ export function resolveDeveloperLevel(totalXp) {
     prev_threshold: 0,
     next_threshold: 1200,
     next_level_label: "🛡️ Senior Builder / توسعه‌دهنده ارشد",
-    xp_to_next_level: Math.round((1200 - xp) * 10) / 10,
+    xp_to_next_level: Math.round((1200 - rawXp) * 10) / 10,
     progress_ratio: Math.min(1, Math.max(0, ratio)),
   };
 }
@@ -239,8 +291,16 @@ export function computeMultiRepoBaseScore({ taskBaseScore, matchedTask = null })
   };
 }
 
-export function computeContributorStats(completions = [], citizenId, scienceBranch = "devops-cybersecurity") {
+export function computeContributorStats(
+  completions = [],
+  citizenId,
+  scienceBranch = "devops-cybersecurity",
+  options = {}
+) {
   const targetCid = String(citizenId || "").trim().toUpperCase();
+  const targetLogin = String(options?.githubLogin || "").replace(/^@/, "").trim().toLowerCase();
+  const contributorsXpDoc = options?.contributorsXpDoc || null;
+  const awardedDeltaXp = Number(options?.awardedDeltaXp || 0);
   const byCitizen = new Map();
 
   for (const c of Array.isArray(completions) ? completions : []) {
@@ -255,6 +315,87 @@ export function computeContributorStats(completions = [], citizenId, scienceBran
     st.count += 1;
     const br = String(c.science_branch || "backend-distributed").trim();
     st.branches.set(br, (st.branches.get(br) || 0) + score);
+  }
+
+  // Unified 26-contributor Net XP resolution from ledger/contributors-xp.json when available
+  const unifiedRows = Array.isArray(contributorsXpDoc?.contributors) ? contributorsXpDoc.contributors : [];
+  if (unifiedRows.length > 0) {
+    const targetBranch = String(scienceBranch || "").trim();
+    const liveBranchXp = Math.round(((byCitizen.get(targetCid)?.branches?.get(targetBranch)) || 0) * 10) / 10;
+
+    let matchedTarget = false;
+    const roster = unifiedRows.map((entry) => {
+      const entryCid = String(entry.citizen_id || "").trim().toUpperCase();
+      const entryProfile = String(entry.profile_id || "").trim().toUpperCase();
+      const entryLogin = String(entry.github_login || "").replace(/^@/, "").trim().toLowerCase();
+      const isTarget =
+        (targetCid && isValidCitizenId(targetCid) && (entryCid === targetCid || entryProfile === targetCid)) ||
+        (targetLogin && entryLogin && entryLogin === targetLogin);
+
+      const baseNetXp = Number(entry.net_total_xp ?? entry.total_xp ?? 0);
+      const baseLiveXp = Number(entry.live_xp ?? 0);
+      const liveFromCompletions = isTarget && byCitizen.has(targetCid) ? byCitizen.get(targetCid).total_xp : null;
+      // Avoid double-counting if completions already exceed stored live_xp; otherwise add awardedDeltaXp
+      let deltaXp = 0;
+      let deltaTasks = 0;
+      if (isTarget) {
+        matchedTarget = true;
+        if (liveFromCompletions !== null && liveFromCompletions > baseLiveXp + 0.01) {
+          deltaXp = liveFromCompletions - baseLiveXp;
+          const storedLiveTasks = Number(entry.live_tasks_count ?? 0);
+          deltaTasks = Math.max(0, (byCitizen.get(targetCid)?.count || 0) - storedLiveTasks);
+        } else if (awardedDeltaXp > 0) {
+          deltaXp = awardedDeltaXp;
+          deltaTasks = 1;
+        }
+      }
+      const effectiveNetXp = Math.round((baseNetXp + deltaXp) * 10) / 10;
+      const deliveredCount =
+        Math.trunc(Number(entry.live_tasks_count || 0)) +
+        Math.trunc(Number(entry.historical_tasks_count || entry.historical_deliveries_count || 0)) +
+        deltaTasks;
+
+      return {
+        key: entryProfile || entryLogin || entryCid,
+        isTarget,
+        net_xp: effectiveNetXp,
+        delivered_count: deliveredCount,
+      };
+    });
+
+    if (!matchedTarget && (targetCid || targetLogin)) {
+      const fallbackMine = byCitizen.get(targetCid) || { total_xp: Math.max(0, awardedDeltaXp), count: awardedDeltaXp > 0 ? 1 : 0 };
+      roster.push({
+        key: targetCid || targetLogin,
+        isTarget: true,
+        net_xp: Math.round(fallbackMine.total_xp * 10) / 10,
+        delivered_count: Math.trunc(fallbackMine.count),
+      });
+    }
+
+    roster.sort((a, b) => {
+      if (b.net_xp !== a.net_xp) return b.net_xp - a.net_xp;
+      return String(a.key).localeCompare(String(b.key));
+    });
+
+    const idx = roster.findIndex((r) => r.isTarget);
+    const mine = idx >= 0 ? roster[idx] : { net_xp: 0, delivered_count: 0 };
+    const totalXp = Math.round(mine.net_xp * 10) / 10;
+    const tier = resolveDeveloperLevel(totalXp);
+
+    return {
+      total_xp: totalXp,
+      branch_xp: liveBranchXp,
+      delivered_tasks_count: mine.delivered_count,
+      leaderboard_rank: idx >= 0 ? idx + 1 : roster.length,
+      total_contributors: roster.length,
+      developer_level: tier.developer_level,
+      tier_slug: tier.tier_slug,
+      next_level_label: tier.next_level_label,
+      next_level_xp_threshold: tier.next_threshold,
+      xp_to_next_level: tier.xp_to_next_level,
+      progress_ratio: tier.progress_ratio,
+    };
   }
 
   if (targetCid && !byCitizen.has(targetCid)) {
@@ -312,6 +453,7 @@ export function buildXpAwardPayload({
   eventNumber = 0,
   eventSource = "pull_request.closed",
   completions = [],
+  contributorsXpDoc = null,
   orgName = "WORLD-OF-METARANG",
   hubRepo = "task-hub",
 }) {
@@ -319,7 +461,11 @@ export function buildXpAwardPayload({
   const cid = String(citizenId || "HM-PENDING").trim().toUpperCase();
   const uid = String(taskUid || "").trim().toUpperCase();
   const branchMeta = resolveScienceBranchMeta(scienceBranch);
-  const stats = computeContributorStats(completions, cid, branchMeta.id);
+  const stats = computeContributorStats(completions, cid, branchMeta.id, {
+    contributorsXpDoc,
+    githubLogin,
+    awardedDeltaXp: Number(xpAwarded || 0),
+  });
 
   return {
     schema_version: "1.1.0",

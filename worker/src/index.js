@@ -58,7 +58,7 @@ import {
 const GH_API = "https://api.github.com";
 
 const ZERO_TOUCH_CALLER_YML = `# ==============================================================================
-# WORLD-OF-METARANG — Unified Zero-Touch Repository Caller (v2.3.0)
+# WORLD-OF-METARANG — Unified Zero-Touch Repository Caller (v2.4.0)
 # Auto-provisioned by WORLD-OF-METARANG Governance App
 # ==============================================================================
 name: MetaRang Unified Governance & CI
@@ -72,34 +72,61 @@ on:
   issues:
     types: [opened, reopened]
 
-permissions:
-  contents: write
-  pull-requests: write
-  issues: write
-  security-events: write
+concurrency:
+  group: metarang-core-\${{ github.workflow }}-\${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: \${{ github.event_name == 'pull_request' }}
+
+# Least-privilege permissions are scoped explicitly per job below.
 
 jobs:
   governance:
     if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: write
     uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-pr-governance.yml@v2
 
   auto-ci:
     if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
     uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-auto-ci.yml@v2
 
   domain-pr-gates:
     if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: write
     uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-domain-pr-gates.yml@v2
 
   security-gate:
     if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+      security-events: write
     uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-security-gate.yml@v2
     secrets:
       GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
 
+  arbitration-gate:
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: write
+    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-arbitration-gate.yml@v2
+
   ai-spec-gate:
     if: github.event_name == 'pull_request'
     needs: [governance, security-gate]
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: read
     uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-ai-spec-gate.yml@v2
     with:
       is_hub_tracked: \${{ needs.governance.outputs.is_hub_tracked }}
@@ -112,10 +139,16 @@ jobs:
 
   semantic-release:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
     uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-semantic-release.yml@v2
 
   issue-guard:
     if: github.event_name == 'issues'
+    permissions:
+      issues: write
     uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-issue-guard.yml@v2
 `;
 
@@ -1645,6 +1678,12 @@ async function handleVerifiedIssueClosedXp(env, payload) {
     }
   }
 
+  let contributorsXpDoc = null;
+  try {
+    const xpDocFile = await getRepoFile(env, env.HUB_REPO, "ledger/contributors-xp.json", env.HUB_BRANCH);
+    if (xpDocFile?.text) contributorsXpDoc = JSON.parse(xpDocFile.text);
+  } catch {}
+
   const xpPayload = buildXpAwardPayload({
     repoSlug: repoName,
     taskUid,
@@ -1662,6 +1701,7 @@ async function handleVerifiedIssueClosedXp(env, payload) {
     eventNumber: issue.number,
     eventSource: "issues.closed",
     completions: finalCompData?.completions || [ledgerRecord],
+    contributorsXpDoc,
     orgName: env.GITHUB_ORG || "WORLD-OF-METARANG",
     hubRepo: env.HUB_REPO || "task-hub",
   });
@@ -1956,12 +1996,120 @@ async function handleGithubWebhook(request, env, ctx) {
       } catch {}
     }
 
-    const [tasksFile, regFile] = await Promise.all([
+    const [tasksFile, regFile, xpDocFile] = await Promise.all([
       getRepoFile(env, env.HUB_REPO, "ledger/tasks-index.json", env.HUB_BRANCH),
       getRepoFile(env, env.HUB_REPO, "schema/repo-registry.json", env.HUB_BRANCH).catch(() => ({ text: '{"repositories":[]}' })),
+      getRepoFile(env, env.HUB_REPO, "ledger/contributors-xp.json", env.HUB_BRANCH).catch(() => null),
     ]);
     const tasksIdx = JSON.parse(tasksFile.text);
     const repoRegistry = JSON.parse(regFile.text);
+    let contributorsXpDoc = null;
+    try {
+      if (xpDocFile?.text) contributorsXpDoc = JSON.parse(xpDocFile.text);
+    } catch {}
+
+    // GOV-STAGE-11: Merges into `stage_branch` on `dokploy_stage_enabled: true` repos
+    // keep linked bug issues OPEN with `stage:staging-qa`, post bilingual Dokploy + k6 QA checklist,
+    // and defer XP settlement until stage-verified `main` promotion.
+    const mergedRepoEntry = (repoRegistry?.repositories || []).find(
+      (r) => String(r.name || r.repo_slug || "").toLowerCase() === String(repoName || "").toLowerCase()
+    ) || null;
+    const repoStageBranch = String(mergedRepoEntry?.stage_branch || "staging").trim();
+    const mergedBaseRef = String(pr.base?.ref || "").trim();
+    if (
+      mergedRepoEntry?.dokploy_stage_enabled === true &&
+      repoStageBranch &&
+      mergedBaseRef.toLowerCase() === repoStageBranch.toLowerCase()
+    ) {
+      const stageQaLabel = "stage:staging-qa";
+      const linkedIssues = [];
+      const linkRe = /(?:Closes|Fixes|Resolves|Refs)\s+\[?(?:(?:WORLD-OF-METARANG\/)?([a-z0-9._-]+))?#(\d+)\]?/gi;
+      let lm;
+      while ((lm = linkRe.exec(body)) !== null) {
+        const refRepo = (lm[1] || repoName).trim();
+        const refNum = Number(lm[2]);
+        if (refNum && !linkedIssues.some((x) => x.repo.toLowerCase() === refRepo.toLowerCase() && x.number === refNum)) {
+          linkedIssues.push({ repo: refRepo, number: refNum });
+        }
+      }
+
+      try {
+        await ghFetch(env, `/repos/${orgSlug}/${repoName}/labels`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: stageQaLabel,
+            color: "F59E0B",
+            description: "ادغام‌شده در شاخه staging و در انتظار تست Dokploy و k6",
+          }),
+        });
+      } catch {}
+      await ghFetch(env, `/repos/${orgSlug}/${repoName}/issues/${pr.number}/labels`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ labels: [stageQaLabel] }),
+      }).catch(() => {});
+
+      const labeledIssues = [];
+      for (const li of linkedIssues) {
+        try {
+          await ghFetch(env, `/repos/${orgSlug}/${li.repo}/labels`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: stageQaLabel,
+              color: "F59E0B",
+              description: "ادغام‌شده در شاخه staging و در انتظار تست Dokploy و k6",
+            }),
+          }).catch(() => {});
+          await ghFetch(env, `/repos/${orgSlug}/${li.repo}/issues/${li.number}/labels`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ labels: [stageQaLabel] }),
+          });
+          // Keep linked bug/sub-issues OPEN until main promotion
+          const issueObj = await ghFetch(env, `/repos/${orgSlug}/${li.repo}/issues/${li.number}`).catch(() => null);
+          if (issueObj && issueObj.state === "closed" && !issueObj.pull_request) {
+            await ghFetch(env, `/repos/${orgSlug}/${li.repo}/issues/${li.number}`, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ state: "open" }),
+            }).catch(() => {});
+          }
+          labeledIssues.push(`${li.repo}#${li.number}`);
+        } catch {}
+      }
+
+      const stageSha = String(pr.merge_commit_sha || pr.head?.sha || "").slice(0, 12);
+      const qaChecklist = [
+        `### 🧪 ادغام در شاخه \`${repoStageBranch}\` انجام شد — چک‌لیست QA دکپلوی و \`k6\` (\`GOV-STAGE-11\`)`,
+        "",
+        `- **وضعیت XP:** تسویه امتیاز XP و بستن نهایی ایشو تا ادغام PR ارتقای تأییدشده به \`main\` به تعویق افتاد.`,
+        `- **برچسب مرحله:** \`stage:staging-qa\` روی PR و ایشوهای مرتبط (${labeledIssues.join(", ") || "N/A"}) اعمال شد.`,
+        `- **Staging SHA:** \`${stageSha || "N/A"}\` · **Task-UID:** \`${taskUids.join(", ")}\``,
+        "",
+        "#### ✅ Dokploy Stage + Grafana `k6` Promotion Checklist (`AUD-05`)",
+        `- [ ] Confirm Dokploy \`${repoStageBranch}\` deployment is healthy with \`0\` container crashloops.`,
+        `- [ ] Run \`WORLD-OF-METARANG/audit-engine/.github/workflows/stage-k6-auth-audit.yml\` against staging (\`staging_sha=${stageSha}\`).`,
+        `- [ ] Open official promotion PR (\`${repoStageBranch} -> main\` or \`promote/${taskUids[0] || "TASK"} -> main\`) carrying \`<!-- METARANG-STAGE-K6-EVIDENCE {...} -->\` (\`thresholds_passed: true\`, \`unexpected_403: 0\`, \`unexpected_5xx: 0\`).`,
+      ].join("\n");
+
+      await ghFetch(env, `/repos/${orgSlug}/${repoName}/issues/${pr.number}/comments`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ body: qaChecklist }),
+      }).catch(() => {});
+
+      return jsonResp({
+        status: "staging_qa_deferred",
+        repo: repoName,
+        base_branch: mergedBaseRef,
+        stage_branch: repoStageBranch,
+        xp_deferred: true,
+        task_uids: taskUids,
+        labeled_issues: labeledIssues,
+      });
+    }
 
     const kpiSecurity = 100;
     const kpiTestsQuality = Number(aiMeta.quality_score_0_100 || 85);
@@ -2130,6 +2278,7 @@ async function handleGithubWebhook(request, env, ctx) {
         eventNumber: pr.number,
         eventSource: "pull_request.closed",
         completions: finalCompData?.completions || [],
+        contributorsXpDoc,
         orgName: env.GITHUB_ORG || "WORLD-OF-METARANG",
         hubRepo: env.HUB_REPO || "task-hub",
       });

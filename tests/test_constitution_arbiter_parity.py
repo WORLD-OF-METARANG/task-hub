@@ -58,14 +58,18 @@ class TestConstitutionArbiterParityAndPreflight(unittest.TestCase):
             allow_network=True,
         )
         self.assertEqual(brief["active_repository_count"], expected_n)
-        self.assertEqual(len(brief["active_laws"]), 10)
+        self.assertGreaterEqual(len(brief["active_laws"]), 11)
         self.assertEqual(len(brief["repositories"]), 2)
         self.assertIn("CG-ALGO-01", brief["registered_arbiter_rule_codes"])
+        self.assertIn("TH-05", brief["registered_arbiter_rule_codes"])
+        self.assertIn("AUD-05", brief["registered_arbiter_rule_codes"])
+        self.assertIn("CI-05", brief["registered_arbiter_rule_codes"])
 
         md = pf.render_markdown_brief(brief)
         self.assertIn("WORLD-OF-METARANG/core-microservices", md)
         self.assertIn("WORLD-OF-METARANG/web-nextjs", md)
         self.assertIn("GOV-ALGO-10", md)
+        self.assertIn("GOV-STAGE-11", md)
 
     def test_bootloaders_present_and_no_hardcoded_repo_count_in_preflight(self):
         pf_text = (HUB_ROOT / "scripts" / "metarang_preflight.py").read_text(encoding="utf-8")
