@@ -25,3 +25,17 @@ Before designing, editing, or opening Pull Requests in any `WORLD-OF-METARANG` r
 ## 4. Autonomous Gemini CLI & Edge MCP Integration (`/mcp/dev`)
 - Configure `.gemini/settings.json` using MCP resource `metarang://cli/gemini-config` on `WORLD-OF-METARANG/ai-mcp-server`.
 - Invoke `dev_analyze_task_spec`, `dev_inspect_shared_contract`, and `dev_get_repo_topology_impact` (`CodeGraphRPC`) before modifying cross-repository interfaces.
+
+---
+
+<!-- METARANG-GOV-GRAPH:START -->
+## Live Governance Graph & Agent Preflight (`v2.3.0`)
+- **Preflight CLI:** `python3 ../task-hub/scripts/metarang_preflight.py --repos task-hub --format markdown --live-leases`
+- **Edge MCP Tool:** `metarang_get_live_governance_context({ "repos": ["task-hub"] })`
+- **Living Constitution:** [`governance-constitution.json`](https://github.com/WORLD-OF-METARANG/executive-specs/blob/main/constitution/governance-constitution.json) (`v2.3.0` · `AE-MOD-01`, `AE-HC-02`, `GOV-STAGE-11`, `GOV-RCA-12`)
+- **GOV-STAGE-11 Branch Rule:** Non-Dokploy repository (`dokploy_stage_enabled: false`): open DCO-signed PRs directly against `main` with `ci-actions@v2` gates.
+- **Upstream Providers:** `ci-actions`, `code-graph`, `repo-topology`, `ui-ux` · **Downstream `LOCKSTEP` Consumers:** `.github`, `ai-mcp-server`, `ci-actions`, `code-graph`, `core-algorithms`, `executive-specs`, `multiverse-foundation`
+- **Cataloged `ALG-*` Guards (`CG-ALGO-01`):** `ALG-DAO-04`, `ALG-DAO-05`, `ALG-XP-01`, `ALG-XP-02`, `ALG-XP-03`, `ALG-XP-04`, `ALG-MFL-05`, `ALG-MFL-06`, `ALG-SEC-06` ([registry](https://github.com/WORLD-OF-METARANG/core-algorithms/blob/main/catalog/algorithms-registry.json))
+- **Local Verification Commands:** `npm --prefix worker test` && `pytest -v tests/`
+- **Master Google Sheet (10 Live Commenter Tabs):** [Discussions_Queue](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1003#gid=1003) · [Repo_Registry](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=0#gid=0) · [Issues_Queue](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1002#gid=1002) · [Dashboard_Summary](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1001#gid=1001) · [Repo_Readmes_Master](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=656180027#gid=656180027) · [Org_Audit_Snapshots](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1005#gid=1005) · [Contributors_Master](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=483767247#gid=483767247) · [Forensic_Bugs_Tracker](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=491700838#gid=491700838) · [Historical_Tasks_Catalog](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=25717900#gid=25717900) · [Core_Algorithms_Registry](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1804485187#gid=1804485187)
+<!-- METARANG-GOV-GRAPH:END -->
