@@ -1,10 +1,10 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE
 
-- **مخزن:** `WORLD-OF-METARANG/defi-uniswap-liquidity`
+- **مخزن:** `WORLD-OF-METARANG/dao-governance`
 - **شاخه علمی:** `blockchain-cryptography`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/defi-uniswap-liquidity/pull/16
-- **تاریخ مرج:** 2026-12-22T13:41:51Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/dao-governance/pull/12
+- **تاریخ مرج:** 2026-12-22T13:41:57Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
