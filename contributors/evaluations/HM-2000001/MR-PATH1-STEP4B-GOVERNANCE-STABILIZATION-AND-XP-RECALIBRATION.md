@@ -1,10 +1,10 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION
 
-- **مخزن:** `WORLD-OF-METARANG/code-graph`
-- **شاخه علمی:** `ai-codebase-intelligence`
+- **مخزن:** `WORLD-OF-METARANG/shared-contracts`
+- **شاخه علمی:** `contract-bridge-specs`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/code-graph/pull/22
-- **تاریخ مرج:** 2026-12-22T12:24:39Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/shared-contracts/pull/15
+- **تاریخ مرج:** 2026-12-22T12:24:42Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
@@ -18,7 +18,7 @@
 
 ---
 
-<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION","citizen_id":"HM-2000001","head_sha":"4c3ee5e8676110af501e57c184151dd09af16863","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":100,"override":false} -->
+<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION","citizen_id":"HM-2000001","head_sha":"8966c4f91c87efffdbf9594b8871d3d8be5ed90f","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":100,"override":false} -->
 ### 🤖 گزارش گیت هوشمند انطباق تسک — Gemini AI Spec Gate (✅ PASS)
 
 | شاخص ارزیابی | نتیجه |
@@ -28,6 +28,6 @@
 | امتیاز مستندسازی و خوانایی | **100 / 100** |
 
 **تحلیل تخصصی (قابل ثبت در کارنامه مجری):**
-پوسته متمرکز و یکپارچه گردش کار metarang-core.yml با موفقیت به نسخه v2.5.0 ارتقا یافت. حذف تریگر labeled از رخداد pull_request به طور کامل طوفان‌های اجرای ربات را مهار کرده و تعیین مجوزهای حداقلی تفکیک‌شده برای هر جاب به همراه مکانیزم concurrency، امنیت و بهینه‌سازی منابع CI را تضمین می‌کند. کلیه الزامات حاکمیتی و ساختاری مخزن با موفقیت پاس شد.
+پوسته جامع متارنگ نسخه v2.5.0 با موفقیت پیاده‌سازی و پیکربندی شد. با حذف رویداد برچسب‌گذاری (labeled) از تریگرها، طوفان‌های اجرایی ربات‌ها به طور کامل مهار شده و قابلیت concurrency با قابلیت لغو خودکار درخواست‌های قدیمی‌تر برای بهینه‌سازی مصرف منابع و پایداری CI فعال گردید. تمامی استانداردهای امنیتی، امضای DCO و ارجاعات شماره پیگیری با دقت رعایت شده است.
 
 **تمامی الزامات اصلی تسک پوشش داده شده‌اند.**
