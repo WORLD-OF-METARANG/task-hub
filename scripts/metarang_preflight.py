@@ -159,6 +159,12 @@ def build_preflight_brief(
         f"https://raw.githubusercontent.com/{ORG_NAME}/executive-specs/main/constitution/governance-constitution.json",
         allow_network=allow_network,
     )
+    ratified_params_doc = _load_json_local_or_raw(
+        root / "executive-specs" / "constitution" / "ratified-domain-parameters.json",
+        f"https://raw.githubusercontent.com/{ORG_NAME}/executive-specs/main/constitution/ratified-domain-parameters.json",
+        allow_network=allow_network,
+    )
+    ratified_params = ratified_params_doc.get("parameters") or []
     repo_registry = _load_json_local_or_raw(
         HUB_ROOT / "schema" / "repo-registry.json",
         f"https://raw.githubusercontent.com/{ORG_NAME}/task-hub/main/schema/repo-registry.json",
@@ -325,11 +331,23 @@ def build_preflight_brief(
         "registered_arbiter_rule_codes": [
             r.get("rule_code") for r in (constitution.get("arbiter_rule_registry") or []) if r.get("rule_code")
         ],
+        "ratified_domain_parameters": [
+            {
+                "param_id": p.get("param_id"),
+                "domain": p.get("domain"),
+                "target_repos": p.get("target_repos") or [],
+                "title_en": p.get("title_en"),
+                "values": p.get("values") or {},
+            }
+            for p in ratified_params
+            if isinstance(p, dict) and p.get("param_id")
+        ],
         "repositories": repo_briefs,
     }
 
 
 def render_markdown_brief(brief: dict[str, Any]) -> str:
+    ratified_ids = ", ".join(p["param_id"] for p in (brief.get("ratified_domain_parameters") or []))
     lines: list[str] = [
         f"# WORLD-OF-METARANG — Autonomous Governance Preflight Brief (Constitution `v{brief['constitution_version']}`)",
         "",
@@ -337,6 +355,7 @@ def render_markdown_brief(brief: dict[str, Any]) -> str:
         f"- **Living Constitution:** {brief['constitution_url']}",
         f"- **Active Laws:** `{len(brief['active_laws'])}` (`{', '.join(l['law_id'] for l in brief['active_laws'])}`)",
         f"- **Enforced Arbiter Rule Codes:** `{len(brief['registered_arbiter_rule_codes'])}`",
+        f"- **Ratified Domain Parameters:** `{len(brief.get('ratified_domain_parameters') or [])}` (`{ratified_ids or 'None'}`)",
         "",
     ]
     for r in brief["repositories"]:

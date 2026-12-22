@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.2.0",
+  "schema_version": "2.3.0",
   "organization": "WORLD-OF-METARANG",
   "legacy_organization": "iranpsc",
   "domain": "metarang.com",
@@ -44,7 +44,19 @@
       "governance_mode": "single-point-of-entry",
       "issue_guard": "bug-only-locked",
       "stage_branch": "staging",
-      "dokploy_stage_enabled": true
+      "dokploy_stage_enabled": true,
+      "about_description": "Next.js 16 & React 19 main citizen portal with Three.js 3D, MapLibre GIS & Web3 | پورتال اصلی شهروندی متارنگ با Next.js 16، نقشه سه‌بعدی و وب۳",
+      "homepage_url": "https://metarang.com",
+      "topics": [
+        "metarang",
+        "nextjs",
+        "react",
+        "typescript",
+        "threejs",
+        "maplibre",
+        "web3",
+        "metaverse"
+      ]
     },
     {
       "name": "app-reactjs",
@@ -79,7 +91,18 @@
       "governance_mode": "single-point-of-entry",
       "issue_guard": "bug-only-locked",
       "stage_branch": "staging",
-      "dokploy_stage_enabled": true
+      "dokploy_stage_enabled": true,
+      "about_description": "React 19 & Vite citizen SPA with Three.js 3D, MapLibre maps & i18n | وب‌اپلیکیشن شهروندی متارنگ با React 19، Vite و نقشه تعاملی",
+      "homepage_url": "https://world.metarang.com",
+      "topics": [
+        "metarang",
+        "react",
+        "vite",
+        "threejs",
+        "maplibre",
+        "i18n",
+        "metaverse"
+      ]
     },
     {
       "name": "sso-web",
@@ -113,7 +136,18 @@
       "governance_mode": "single-point-of-entry",
       "issue_guard": "bug-only-locked",
       "stage_branch": "staging",
-      "dokploy_stage_enabled": true
+      "dokploy_stage_enabled": true,
+      "about_description": "Next.js 16 Time-Tunnel SSO identity portal with Arbitrum SIWE & RTL UI | درگاه احراز هویت یکپارچه تونل زمان متارنگ با Next.js و SIWE",
+      "homepage_url": "https://sso.metarang.com",
+      "topics": [
+        "metarang",
+        "sso",
+        "oauth2",
+        "nextjs",
+        "siwe",
+        "arbitrum",
+        "identity"
+      ]
     },
     {
       "name": "shop-3d-web",
@@ -149,7 +183,18 @@
       "governance_mode": "single-point-of-entry",
       "issue_guard": "bug-only-locked",
       "stage_branch": "staging",
-      "dokploy_stage_enabled": true
+      "dokploy_stage_enabled": true,
+      "about_description": "Next.js 16 & Three.js 3D digital marketplace for models, avatars & textures | فروشگاه آنلاین مدل‌ها و دارایی‌های سه‌بعدی متارنگ با Next.js و Three.js",
+      "homepage_url": "https://shop.metarang.com",
+      "topics": [
+        "metarang",
+        "nextjs",
+        "threejs",
+        "3d-marketplace",
+        "glb",
+        "ecommerce",
+        "metaverse"
+      ]
     },
     {
       "name": "faqhub-web",
@@ -182,7 +227,17 @@
       "governance_mode": "single-point-of-entry",
       "issue_guard": "bug-only-locked",
       "stage_branch": "staging",
-      "dokploy_stage_enabled": true
+      "dokploy_stage_enabled": true,
+      "about_description": "Next.js 16 multilingual citizen knowledge base & Q&A portal | پایگاه دانش و پرسش‌وپاسخ چندزبانه شهروندان متارنگ با Next.js",
+      "homepage_url": "https://faq.metarang.com",
+      "topics": [
+        "metarang",
+        "nextjs",
+        "faq",
+        "knowledge-base",
+        "typescript",
+        "i18n"
+      ]
     },
     {
       "name": "map-web",
@@ -215,7 +270,18 @@
       "governance_mode": "single-point-of-entry",
       "issue_guard": "bug-only-locked",
       "stage_branch": "staging",
-      "dokploy_stage_enabled": true
+      "dokploy_stage_enabled": true,
+      "about_description": "Vite & MapLibre GL interactive geospatial map client for virtual land parcels | کلاینت نقشه تعاملی اراضی و پلاک‌های متارنگ با Vite و MapLibre",
+      "homepage_url": "https://map.metarang.com",
+      "topics": [
+        "metarang",
+        "gis",
+        "maplibre",
+        "vite",
+        "geojson",
+        "vector-tiles",
+        "maps"
+      ]
     },
     {
       "name": "core-microservices",
@@ -248,7 +314,17 @@
       "governance_mode": "single-point-of-entry",
       "issue_guard": "bug-only-locked",
       "stage_branch": "staging",
-      "dokploy_stage_enabled": true
+      "dokploy_stage_enabled": true,
+      "about_description": "Go & gRPC hyperscale core backend microservices for citizen economy & land | میکروسرویس‌های هسته Go و gRPC برای اقتصاد، اراضی و سرویس‌های متارنگ",
+      "homepage_url": "https://metarang.com",
+      "topics": [
+        "metarang",
+        "golang",
+        "grpc",
+        "microservices",
+        "distributed-systems",
+        "backend"
+      ]
     },
     {
       "name": "sso-core",
@@ -280,7 +356,18 @@
       "governance_mode": "single-point-of-entry",
       "issue_guard": "bug-only-locked",
       "stage_branch": "staging",
-      "dokploy_stage_enabled": true
+      "dokploy_stage_enabled": true,
+      "about_description": "Go OAuth2/OIDC & Arbitrum SIWE identity provider core service | سرویس هسته احراز هویت یکپارچه OAuth2/OIDC و SIWE متارنگ با Go",
+      "homepage_url": "https://sso.metarang.com",
+      "topics": [
+        "metarang",
+        "golang",
+        "sso",
+        "oauth2",
+        "oidc",
+        "siwe",
+        "security"
+      ]
     },
     {
       "name": "admin-panel",
@@ -317,7 +404,17 @@
       "governance_mode": "single-point-of-entry",
       "issue_guard": "bug-only-locked",
       "stage_branch": "staging",
-      "dokploy_stage_enabled": true
+      "dokploy_stage_enabled": true,
+      "about_description": "Laravel governance operations & back-office administration suite | پنل مدیریت عملیات، نظارت و راهبری سازمانی متارنگ با Laravel",
+      "homepage_url": "https://metarang.com",
+      "topics": [
+        "metarang",
+        "laravel",
+        "php",
+        "admin-panel",
+        "backoffice",
+        "governance"
+      ]
     },
     {
       "name": "shop-3d-api",
@@ -352,7 +449,17 @@
       "governance_mode": "single-point-of-entry",
       "issue_guard": "bug-only-locked",
       "stage_branch": "staging",
-      "dokploy_stage_enabled": true
+      "dokploy_stage_enabled": true,
+      "about_description": "Laravel REST API for 3D marketplace catalog, licensing & asset orders | سرویس API فروشگاه دارایی‌ها و مدل‌های سه‌بعدی متارنگ با Laravel",
+      "homepage_url": "https://shop.metarang.com",
+      "topics": [
+        "metarang",
+        "laravel",
+        "php",
+        "rest-api",
+        "3d-assets",
+        "marketplace"
+      ]
     },
     {
       "name": "faqhub-api",
@@ -386,7 +493,17 @@
       "governance_mode": "single-point-of-entry",
       "issue_guard": "bug-only-locked",
       "stage_branch": "staging",
-      "dokploy_stage_enabled": true
+      "dokploy_stage_enabled": true,
+      "about_description": "Laravel REST API for multilingual citizen knowledge base & Q&A workflows | سرویس API پایگاه دانش و پرسش‌وپاسخ شهروندان متارنگ با Laravel",
+      "homepage_url": "https://faq.metarang.com",
+      "topics": [
+        "metarang",
+        "laravel",
+        "php",
+        "faq",
+        "knowledge-base",
+        "rest-api"
+      ]
     },
     {
       "name": "i18n-engine",
@@ -412,7 +529,17 @@
       "contributors": 3,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "7-locale canonical localization dictionary & SHA-256 integrity bundle engine | موتور ترجمه ۷زبانه و بسته یکپارچگی SHA-256 واژگان متارنگ",
+      "homepage_url": "https://metarang.com",
+      "topics": [
+        "metarang",
+        "i18n",
+        "localization",
+        "rtl",
+        "persian",
+        "multilingual"
+      ]
     },
     {
       "name": "map-api",
@@ -443,7 +570,18 @@
       "governance_mode": "single-point-of-entry",
       "issue_guard": "bug-only-locked",
       "stage_branch": "staging",
-      "dokploy_stage_enabled": true
+      "dokploy_stage_enabled": true,
+      "about_description": "Node.js geospatial API & EPSG:3857 vector tile service for virtual parcels | سرویس API مکانی و تایل برداری اراضی متارنگ با Node.js و GIS",
+      "homepage_url": "https://map.metarang.com",
+      "topics": [
+        "metarang",
+        "nodejs",
+        "gis",
+        "geojson",
+        "vector-tiles",
+        "epsg-3857",
+        "api"
+      ]
     },
     {
       "name": "world-3d-client",
@@ -471,7 +609,18 @@
       "contributors": 5,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "Unity 6 dual-plane VME2 spatial 3D metaverse client with Meta XR Audio | کلاینت سه‌بعدی متاورس متارنگ بر پایه Unity 6، VME2 و صوت فضایی XR",
+      "homepage_url": "https://world.metarang.com",
+      "topics": [
+        "metarang",
+        "unity",
+        "csharp",
+        "3d",
+        "xr",
+        "metaverse",
+        "webgl"
+      ]
     },
     {
       "name": "world-3d-server",
@@ -500,7 +649,17 @@
       "contributors": 2,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "Authoritative multiplayer spatial state & presence server for Unity 6 worlds | سرور همگام‌سازی فضایی و حضور چندنفره دنیای سه‌بعدی متارنگ",
+      "homepage_url": "https://world.metarang.com",
+      "topics": [
+        "metarang",
+        "unity",
+        "game-server",
+        "multiplayer",
+        "spatial",
+        "metaverse"
+      ]
     },
     {
       "name": "assets-3d-models",
@@ -530,7 +689,18 @@
       "contributors": 3,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "Canonical GLB & 7-tier KTX2/BasisU 3D models, avatars & environment assets | مخزن رسمی مدل‌های سه‌بعدی GLB و بافت‌های ۷سطحی KTX2 متارنگ",
+      "homepage_url": "https://shop.metarang.com",
+      "topics": [
+        "metarang",
+        "3d-models",
+        "glb",
+        "gltf",
+        "ktx2",
+        "basisu",
+        "metaverse"
+      ]
     },
     {
       "name": "geo-maps",
@@ -556,7 +726,17 @@
       "contributors": 3,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "WGS84 (EPSG:4326) GeoJSON land parcels & offline vector map datasets | داده‌های مکانی WGS84 GeoJSON پلاک‌ها و نقشه‌های برداری آفلاین متارنگ",
+      "homepage_url": "https://map.metarang.com",
+      "topics": [
+        "metarang",
+        "geojson",
+        "wgs84",
+        "gis",
+        "maps",
+        "spatial-data"
+      ]
     },
     {
       "name": "token-psc",
@@ -584,7 +764,18 @@
       "contributors": 5,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "Arbitrum Solidity ERC-20 PSCToken (200M cap, 10% decay) & vesting contracts | قرارداد هوشمند توکن PSC روی آربیتروم با سقف ۲۰۰ میلیون و میرایی ۱۰٪",
+      "homepage_url": "https://metarang.com",
+      "topics": [
+        "metarang",
+        "solidity",
+        "foundry",
+        "arbitrum",
+        "erc20",
+        "tokenomics",
+        "web3"
+      ]
     },
     {
       "name": "token-psd",
@@ -612,7 +803,17 @@
       "contributors": 4,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "Arbitrum Solidity ERC-20 PSDToken (2B max supply) sovereign utility token | قرارداد هوشمند توکن PSD روی آربیتروم با سقف عرضه ۲ میلیارد",
+      "homepage_url": "https://metarang.com",
+      "topics": [
+        "metarang",
+        "solidity",
+        "foundry",
+        "arbitrum",
+        "erc20",
+        "web3"
+      ]
     },
     {
       "name": "contracts-citizen-levels",
@@ -642,7 +843,18 @@
       "contributors": 4,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "Arbitrum Solidity citizen level progression, Had-e-Tasar & reward NFT contracts | قراردادهای هوشمند سطوح شهروندی، حد تأثیر و پاداش NFT متارنگ",
+      "homepage_url": "https://metarang.com",
+      "topics": [
+        "metarang",
+        "solidity",
+        "foundry",
+        "arbitrum",
+        "erc1155",
+        "nft",
+        "citizen-levels"
+      ]
     },
     {
       "name": "contracts-sovereign-assets",
@@ -670,7 +882,17 @@
       "contributors": 5,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "Arbitrum Solidity AryanaIsland & MiddleTower sovereign asset & rental contracts | قراردادهای دارایی حاکمیتی و اجاره جزیره آریانا و برج میانی",
+      "homepage_url": "https://metarang.com",
+      "topics": [
+        "metarang",
+        "solidity",
+        "foundry",
+        "arbitrum",
+        "real-world-assets",
+        "nft"
+      ]
     },
     {
       "name": "defi-uniswap-liquidity",
@@ -699,7 +921,17 @@
       "contributors": 3,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "Arbitrum Uniswap V3 PSC/ETH liquidity management & bounded slippage contracts | قراردادها و مدیریت نقدینگی یونی‌سواپ V3 جفت PSC/ETH روی آربیتروم",
+      "homepage_url": "https://metarang.com",
+      "topics": [
+        "metarang",
+        "defi",
+        "uniswap-v3",
+        "solidity",
+        "arbitrum",
+        "liquidity"
+      ]
     },
     {
       "name": "blockchain-abi",
@@ -725,7 +957,17 @@
       "contributors": 4,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "Canonical Arbitrum contract JSON ABIs (PSCToken, PSCVesting & sovereign assets) | مرجع رسمی فایل‌های ABI قراردادهای هوشمند آربیتروم متارنگ",
+      "homepage_url": "https://metarang.com",
+      "topics": [
+        "metarang",
+        "abi",
+        "ethereum",
+        "arbitrum",
+        "smart-contracts",
+        "web3"
+      ]
     },
     {
       "name": "dao-governance",
@@ -755,7 +997,17 @@
       "contributors": 1,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "Public-Decision-DAO Had-e-Tasar weighted ERC20Votes governance & edge worker | سامانه حکمرانی غیرمتمرکز DAO و موتور رأی‌گیری وزن‌دار حد تأثیر متارنگ",
+      "homepage_url": "https://metarang.com",
+      "topics": [
+        "metarang",
+        "dao",
+        "governance",
+        "erc20votes",
+        "cloudflare-workers",
+        "web3"
+      ]
     },
     {
       "name": "ai-mcp-server",
@@ -789,7 +1041,17 @@
       "governance_mode": "single-point-of-entry",
       "issue_guard": "bug-only-locked",
       "stage_branch": "staging",
-      "dokploy_stage_enabled": true
+      "dokploy_stage_enabled": true,
+      "about_description": "Cloudflare Edge Model Context Protocol (MCP) developer & citizen AI gateway | سرور لبه MCP هوش مصنوعی متارنگ روی Cloudflare Workers",
+      "homepage_url": "https://mcp.metarang.com",
+      "topics": [
+        "metarang",
+        "mcp",
+        "ai-agents",
+        "cloudflare-workers",
+        "typescript",
+        "llm"
+      ]
     },
     {
       "name": "ai-npc-engine",
@@ -828,7 +1090,17 @@
       "governance_mode": "single-point-of-entry",
       "issue_guard": "bug-only-locked",
       "stage_branch": "staging",
-      "dokploy_stage_enabled": true
+      "dokploy_stage_enabled": true,
+      "about_description": "Python autonomous AI NPC dialogue, memory & spatial behavior engine | موتور هوش مصنوعی تعامل، حافظه و رفتار شهروندان هوشمند (NPC) متارنگ",
+      "homepage_url": "https://world.metarang.com",
+      "topics": [
+        "metarang",
+        "ai",
+        "npc",
+        "python",
+        "llm",
+        "metaverse"
+      ]
     },
     {
       "name": "ui-ux",
@@ -854,7 +1126,18 @@
       "contributors": 5,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "Dark-Mode & fa-IR RTL WCAG 2.1 AA design tokens, Figma specs & component kits | سامانه طراحی، توکن‌های رنگ WCAG 2.1 AA و رابط کاربری تاریک/RTL متارنگ",
+      "homepage_url": "https://metarang.com",
+      "topics": [
+        "metarang",
+        "design-system",
+        "ui-ux",
+        "wcag",
+        "rtl",
+        "dark-mode",
+        "tokens"
+      ]
     },
     {
       "name": "security-http3-api",
@@ -880,7 +1163,18 @@
       "contributors": 0,
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "HTTP/3 QUIC-only TLS 1.3 & dual-hop mTLS zero-trust edge gateway policy | درگاه امنیتی HTTP/3 QUIC، TLS 1.3 و mTLS دوسطحی بدون اعتماد متارنگ",
+      "homepage_url": "https://metarang.com",
+      "topics": [
+        "metarang",
+        "http3",
+        "quic",
+        "mtls",
+        "tls13",
+        "security",
+        "zero-trust"
+      ]
     },
     {
       "name": ".github",
@@ -894,7 +1188,16 @@
       ],
       "migration_status": "active",
       "governance_mode": "org-governance-profile",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "Organization profile, community health files & GitHub org governance bootstrap | پروفایل سازمانی، اسناد حاکمیتی و اسکریپت‌های استانداردسازی گیت‌هاب متارنگ",
+      "homepage_url": "https://github.com/WORLD-OF-METARANG/task-hub",
+      "topics": [
+        "metarang",
+        "github-org",
+        "governance",
+        "open-source",
+        "community-health"
+      ]
     },
     {
       "name": "ci-actions",
@@ -908,7 +1211,17 @@
       ],
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "Reusable Zero-Override DevSecOps CI/CD gates, SHA-pinned actions & quorum arbiter | موتور مرکزی CI/CD امنیتی، گیت‌های Zero-Override و شورای داوری متارنگ",
+      "homepage_url": "https://github.com/WORLD-OF-METARANG/task-hub",
+      "topics": [
+        "metarang",
+        "github-actions",
+        "devsecops",
+        "ci-cd",
+        "security-gate",
+        "governance"
+      ]
     },
     {
       "name": "task-hub",
@@ -922,7 +1235,17 @@
       ],
       "migration_status": "active",
       "governance_mode": "master-hub-entry",
-      "issue_guard": "open-structured-templates"
+      "issue_guard": "open-structured-templates",
+      "about_description": "Single-point-of-entry governance ledger, meritocracy XP, RCA & master sheet hub | مرکز واحد مدیریت تسک، دفترکل شایسته‌سالاری، RCA و گوگل‌شیت متارنگ",
+      "homepage_url": "https://github.com/WORLD-OF-METARANG/task-hub",
+      "topics": [
+        "metarang",
+        "governance",
+        "task-hub",
+        "meritocracy",
+        "cloudflare-workers",
+        "automation"
+      ]
     },
     {
       "name": "repo-topology",
@@ -936,7 +1259,17 @@
       ],
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "Machine-readable polyrepo dependency graph, DNA descriptors & blast-radius maps | گراف وابستگی مخازن، شناسنامه DNA و نقشه شعاع انفجار متارنگ",
+      "homepage_url": "https://github.com/WORLD-OF-METARANG/task-hub",
+      "topics": [
+        "metarang",
+        "polyrepo",
+        "topology",
+        "dependency-graph",
+        "architecture",
+        "governance"
+      ]
     },
     {
       "name": "core-algorithms",
@@ -950,7 +1283,17 @@
       ],
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "AST-fingerprinted core domain algorithms registry with BigInt WAD/PPM specs | رجیستری الگوریتم‌های هسته با اثرانگشت AST و مشخصات ممیز ثابت متارنگ",
+      "homepage_url": "https://github.com/WORLD-OF-METARANG/task-hub",
+      "topics": [
+        "metarang",
+        "algorithms",
+        "bigint",
+        "formal-specs",
+        "ast",
+        "architecture"
+      ]
     },
     {
       "name": "github-bale-router",
@@ -964,7 +1307,17 @@
       ],
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "Zero-KV Cloudflare Worker GitHub-to-Bale bilingual router & 3-bot failover | مسیریاب دوزبانه گیت‌هاب به بله با صفر نوشتن KV و افزونگی سه‌رباتی متارنگ",
+      "homepage_url": "https://github.com/WORLD-OF-METARANG/task-hub",
+      "topics": [
+        "metarang",
+        "cloudflare-workers",
+        "bale-bot",
+        "webhooks",
+        "devops",
+        "notifications"
+      ]
     },
     {
       "name": "metarang-media",
@@ -978,7 +1331,17 @@
       ],
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "Bilingual GitHub Discussions GEO/SEO publisher, llms.txt & social media ledger | سامانه انتشار دوزبانه رسانه، سئو/GEO و دفترکل محتوای متارنگ",
+      "homepage_url": "https://metarang.com",
+      "topics": [
+        "metarang",
+        "media",
+        "seo",
+        "geo",
+        "llms-txt",
+        "github-discussions"
+      ]
     },
     {
       "name": "code-graph",
@@ -992,7 +1355,18 @@
       ],
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "Go AST symbol indexer & Cloudflare D1 FTS5 polyrepo code intelligence gateway | نمایه‌ساز AST با Go و درگاه هوش کدنویسی D1/FTS5 در کل مخازن متارنگ",
+      "homepage_url": "https://mcp.metarang.com",
+      "topics": [
+        "metarang",
+        "code-graph",
+        "golang",
+        "ast",
+        "cloudflare-d1",
+        "fts5",
+        "mcp"
+      ]
     },
     {
       "name": "shared-contracts",
@@ -1006,7 +1380,17 @@
       ],
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "Cross-repo Protobuf, OpenAPI 3.1, Arbitrum ABIs & i18n manifest source of truth | مرجع واحد قراردادهای Protobuf، OpenAPI 3.1، ABI و مانیفست زبان متارنگ",
+      "homepage_url": "https://github.com/WORLD-OF-METARANG/task-hub",
+      "topics": [
+        "metarang",
+        "protobuf",
+        "openapi",
+        "contracts",
+        "abi",
+        "schema"
+      ]
     },
     {
       "name": "shared-sdk",
@@ -1020,7 +1404,18 @@
       ],
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "Strict ESM TypeScript & viem/wagmi client SDK for SSO, Web3, contracts & i18n | کیت توسعه TypeScript و viem/wagmi برای SSO، وب۳، قراردادها و زبان متارنگ",
+      "homepage_url": "https://github.com/WORLD-OF-METARANG/task-hub",
+      "topics": [
+        "metarang",
+        "typescript",
+        "sdk",
+        "viem",
+        "wagmi",
+        "web3",
+        "sso"
+      ]
     },
     {
       "name": "executive-specs",
@@ -1034,7 +1429,17 @@
       ],
       "migration_status": "active",
       "governance_mode": "single-point-of-entry",
-      "issue_guard": "bug-only-locked"
+      "issue_guard": "bug-only-locked",
+      "about_description": "Living Governance Constitution, ratified domain parameters (B2-01..12) & ADRs | قانون اساسی زنده حاکمیتی، پارامترهای مصوب معماری و ADRهای متارنگ",
+      "homepage_url": "https://github.com/WORLD-OF-METARANG/task-hub",
+      "topics": [
+        "metarang",
+        "constitution",
+        "architecture",
+        "adr",
+        "rfc",
+        "governance"
+      ]
     },
     {
       "name": "audit-engine",
@@ -1058,7 +1463,18 @@
       "ci_actions_version": "ci-actions@v2",
       "issue_guard_status": "Bug-Only-Locked",
       "status": "ACTIVE",
-      "schema_version": "schema:v2.3"
+      "schema_version": "schema:v2.3",
+      "about_description": "10-layer polyrepo forensic auditor, k6 stage perf suite & AE-MOD anti-hardcode | موتور بازرسی ۱۰لایه، آزمون عملکرد k6 و ممیزی ماژولاریت متارنگ",
+      "homepage_url": "https://github.com/WORLD-OF-METARANG/task-hub",
+      "topics": [
+        "metarang",
+        "audit",
+        "security",
+        "k6",
+        "forensics",
+        "devsecops",
+        "python"
+      ]
     },
     {
       "name": "multiverse-foundation",
@@ -1083,7 +1499,18 @@
       "ci_actions_version": "ci-actions@v2",
       "issue_guard_status": "Bug-Only-Locked",
       "status": "ACTIVE",
-      "schema_version": "schema:v2.3"
+      "schema_version": "schema:v2.3",
+      "about_description": "Declarative MFL compiler (<1000 LOC) & 4-tier IoT/MCU/Unity/MCP synthesizer | کامپایلر اعلانی MFL و سنتزگر ۴سطحی دستگاه‌های اینترنت اشیا و متاورس",
+      "homepage_url": "https://world.metarang.com",
+      "topics": [
+        "metarang",
+        "mfl",
+        "compiler",
+        "iot",
+        "embedded-c",
+        "wasm",
+        "multiverse"
+      ]
     }
   ]
 }

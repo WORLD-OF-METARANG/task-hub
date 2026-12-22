@@ -108,6 +108,128 @@ const AUTH_CITIZEN_VAR_CASE_RE = /\b(?:citizen_?id|citizenId|citizenCode|hm_?cod
 const AUTH_CASE_FOLD_RE = /(?:toLowerCase|toUpperCase|EqualFold|ToLower|ToUpper|strtolower|strtoupper|strcasecmp|\.lower\(|\.upper\()/i;
 const AUTH_EMPTY_CMP_RE = /(?:===?|!==?)\s*(?:""|''|null|undefined|nil|None|false|true|0)\b/i;
 
+const GS_MAX_LOC = 140;
+const NEW_OPERATIONAL_SCRIPT_MAX_LOC = 300;
+const OPERATIONAL_SCRIPT_RE = /^scripts\/.*\.(?:py|js|mjs|cjs|sh|gs)$/i;
+const HARDCODED_REPO_COUNT_RE = /(?:\b(?:39|40|41)\s+repositor(?:y|ies)\b|\b(?:TOTAL_REPOS|REPO_COUNT|ACTIVE_REPOS)\s*=\s*(?:39|40|41)\b)/i;
+const HARDCODED_SHEET_HEADERS_RE = /\b(?:const|let|var)\s+[A-Z0-9_]*HEADERS\s*=\s*\[/;
+const GS_TAB_SYNC_FN_RE = /^\s*function\s+sync[A-Z][A-Za-z0-9_]*\s*\(/gm;
+const SHEETS_SIMULATOR_TEST_RE = /(?:sheets[-_]?modules[-_]?simulator|spreadsheetapp[-_]?sim).*\.(?:test\.)?m?js$/i;
+const STATIC_REPO_SLUG_ARRAY_RE = /\[\s*(?:["'](?:WORLD-OF-METARANG\/)?(?:web-nextjs|app-reactjs|sso-web|sso-core|core-microservices|task-hub|ci-actions|audit-engine|executive-specs|github-bale-router|multiverse-foundation|shared-sdk|shared-contracts)["']\s*,\s*){5,}/i;
+const AE_MOD_EXEMPT_NAMES = new Set([
+  "arbitration_quorum_gate.py",
+  "arbitration-council.js",
+  "modular_anti_hardcode_auditor.py",
+  "cross_repo_contract_arbiter.py",
+]);
+
+export function evaluateAeModRules(files = [], { isBot = false, sheetsSimulatorPassed = undefined } = {}) {
+  const findings = [];
+  const list = Array.isArray(files) ? files : [];
+  const activePaths = list.filter((f) => String(f?.status || "") !== "removed").map((f) => String(f?.filename || ""));
+  const touchesGsOrContract = activePaths.some(
+    (p) => p.toLowerCase().endsWith(".gs") || p.toLowerCase().endsWith("master-sheet-contract.json")
+  );
+  const touchesSimTest = activePaths.some((p) => SHEETS_SIMULATOR_TEST_RE.test(p));
+
+  for (const f of list) {
+    const fname = String(f?.filename || "");
+    const status = String(f?.status || "");
+    if (!fname || status === "removed") continue;
+    const low = fname.toLowerCase();
+    const base = fname.split("/").pop() || fname;
+    const isNonCode =
+      /\.(?:md|txt|json|yml|yaml|toml|lock)$/i.test(low) ||
+      /^(?:schema|ledger|docs|catalog|audits)\//i.test(low) ||
+      TEST_FILE_RE.test(fname) ||
+      AE_MOD_EXEMPT_NAMES.has(base);
+    const addedLines = extractAddedLines(f?.patch || "");
+    const scanText = f?.content !== undefined ? String(f.content) : addedLines.join("\n");
+    const loc =
+      f?.content !== undefined
+        ? String(f.content).split(/\r?\n/).length
+        : f?.line_count !== undefined
+          ? Number(f.line_count)
+          : Number(f?.additions || addedLines.length);
+
+    if (low.endsWith(".gs") && loc > GS_MAX_LOC) {
+      findings.push({
+        ruleCode: "AE-MOD-01",
+        evidence: `\`${fname}\` (${loc} LOC > ${GS_MAX_LOC})`,
+        reasonEn: `AE-MOD-01: Apps Script module \`${fname}\` has ${loc} LOC (exceeds \`<= ${GS_MAX_LOC}\` LOC ceiling).`,
+        reasonFa: `قاعده AE-MOD-01: ماژول Apps Script \`${fname}\` دارای ${loc} خط است (سقف مجاز حداکثر ${GS_MAX_LOC} خط).`,
+        remediationEn: `Split \`${fname}\` into single-responsibility micro-modules under \`scripts/sheets-modules/\` with \`<= ${GS_MAX_LOC}\` LOC each.`,
+        remediationFa: `فایل \`${fname}\` را به زیرماژول‌های تک‌مسئولیتی با حداکثر ${GS_MAX_LOC} خط تفکیک کنید.`,
+      });
+    } else if (
+      status === "added" &&
+      OPERATIONAL_SCRIPT_RE.test(fname) &&
+      !isNonCode &&
+      !low.endsWith(".gs") &&
+      loc > NEW_OPERATIONAL_SCRIPT_MAX_LOC
+    ) {
+      findings.push({
+        ruleCode: "AE-MOD-01",
+        evidence: `\`${fname}\` (${loc} LOC > ${NEW_OPERATIONAL_SCRIPT_MAX_LOC})`,
+        reasonEn: `AE-MOD-01: New operational script \`${fname}\` has ${loc} LOC (exceeds \`<= ${NEW_OPERATIONAL_SCRIPT_MAX_LOC}\` LOC ceiling).`,
+        reasonFa: `قاعده AE-MOD-01: اسکریپت عملیاتی جدید \`${fname}\` دارای ${loc} خط است (سقف مجاز حداکثر ${NEW_OPERATIONAL_SCRIPT_MAX_LOC} خط).`,
+        remediationEn: `Decompose \`${fname}\` into clean helper modules each \`<= ${NEW_OPERATIONAL_SCRIPT_MAX_LOC}\` LOC.`,
+        remediationFa: `اسکریپت \`${fname}\` را به ماژول‌های کمکی تک‌مسئولیتی با حداکثر ${NEW_OPERATIONAL_SCRIPT_MAX_LOC} خط تفکیک کنید.`,
+      });
+    }
+
+    if (isNonCode) continue;
+
+    const hcHits = [];
+    if (HARDCODED_REPO_COUNT_RE.test(scanText)) hcHits.push("hardcoded org repository count (39/40/41)");
+    if (STATIC_REPO_SLUG_ARRAY_RE.test(scanText)) hcHits.push("static repo-slug array outside schema/");
+    if (low.endsWith(".gs") && HARDCODED_SHEET_HEADERS_RE.test(scanText)) hcHits.push("hardcoded sheet column headers inside .gs");
+    if (hcHits.length > 0) {
+      findings.push({
+        ruleCode: "AE-HC-02",
+        evidence: `\`${fname}\` (${hcHits.join(", ")})`,
+        reasonEn: `AE-HC-02: \`${fname}\` violates anti-hardcode invariant (${hcHits.join("; ")}).`,
+        reasonFa: `قاعده AE-HC-02: فایل \`${fname}\` ناقض قانون ضدهاردکد است (${hcHits.join("؛ ")}).`,
+        remediationEn: "Resolve repositories dynamically from `schema/repo-registry.json` and sheet column maps from `schema/master-sheet-contract.json`.",
+        remediationFa: "فهرست مخازن را از `schema/repo-registry.json` و نگاشت ستون‌های شیت را از `schema/master-sheet-contract.json` بخوانید.",
+      });
+    }
+
+    if (low.endsWith(".gs")) {
+      const syncFns = scanText.match(GS_TAB_SYNC_FN_RE) || [];
+      const mixesPlanes =
+        scanText.includes("UrlFetchApp.fetch(") &&
+        scanText.includes("ScriptApp.newTrigger(") &&
+        scanText.includes(".setValues(");
+      if (syncFns.length >= 3 || mixesPlanes) {
+        findings.push({
+          ruleCode: "AE-ISO-03",
+          evidence: `\`${fname}\` (${syncFns.length} sync routines)`,
+          reasonEn: `AE-ISO-03: \`${fname}\` violates single-responsibility blast-radius isolation.`,
+          reasonFa: `قاعده AE-ISO-03: فایل \`${fname}\` اصل ایزوله‌سازی شعاع انفجار و تک‌مسئولیتی را نقض کرده است.`,
+          remediationEn: "Isolate contract loading, locks, validation, tab execution, and health orchestration into separate micro-modules.",
+          remediationFa: "بارگذاری قرارداد، قفل‌ها، اعتبارسنجی، اجرای تب و ارکستراسیون را در ماژول‌های مجزا ایزوله کنید.",
+        });
+      }
+    }
+  }
+
+  if (touchesGsOrContract && !isBot) {
+    if (sheetsSimulatorPassed === false || (sheetsSimulatorPassed === undefined && !touchesSimTest)) {
+      findings.push({
+        ruleCode: "AE-SIM-04",
+        evidence: "missing Node vm SpreadsheetApp simulator test pass",
+        reasonEn: "AE-SIM-04: PR modifies `.gs` or `master-sheet-contract.json` without a verified Node `vm` `SpreadsheetApp` simulator test pass.",
+        reasonFa: "قاعده AE-SIM-04: تغییر فایل `.gs` یا قرارداد شیت بدون پاس شدن تست شبیه‌ساز `SpreadsheetApp` در Node `vm` مجاز نیست.",
+        remediationEn: "Update and run `worker/test/sheets-modules-simulator.test.mjs` inside Node `vm` and include passing coverage in this PR.",
+        remediationFa: "تست شبیه‌ساز `worker/test/sheets-modules-simulator.test.mjs` را اجرا و در همین PR به‌روزرسانی کنید.",
+      });
+    }
+  }
+
+  return findings;
+}
+
 export function isOfficialStagePromotionPr({ baseRef = "", headRef = "", labels = [], stageBranch = "staging" } = {}) {
   const base = String(baseRef || "").trim().toLowerCase();
   const head = String(headRef || "").trim();
@@ -1067,6 +1189,15 @@ export function evaluateFiveVaultArbitration(context = {}) {
         remediationFa: "ورک‌فلو `stage-k6-auth-audit.yml` در `audit-engine` را روی محیط Staging برای همین Commit SHA اجرا کنید تا نشانگر `METARANG-STAGE-K6-EVIDENCE` بدون خطای 403/5xx ثبت شود.",
       });
     }
+  }
+
+  // AE-MOD-01..04 (GOV-MODULAR-07): Modular LOC ceilings, anti-hardcode, isolation & Sheets vm simulator
+  const aeModFindings = evaluateAeModRules(files, {
+    isBot,
+    sheetsSimulatorPassed: context.sheetsSimulatorPassed ?? context.sheets_simulator_passed,
+  });
+  for (const finding of aeModFindings) {
+    auditFindings.push(finding);
   }
 
   votes.push({
