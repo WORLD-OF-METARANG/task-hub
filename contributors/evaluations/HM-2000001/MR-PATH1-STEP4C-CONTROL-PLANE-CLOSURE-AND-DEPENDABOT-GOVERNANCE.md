@@ -1,10 +1,10 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE
 
-- **مخزن:** `WORLD-OF-METARANG/map-web`
-- **شاخه علمی:** `frontend-engineering`
+- **مخزن:** `WORLD-OF-METARANG/admin-panel`
+- **شاخه علمی:** `backend-distributed`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/map-web/pull/25
-- **تاریخ مرج:** 2026-12-22T13:46:25Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/admin-panel/pull/134
+- **تاریخ مرج:** 2026-12-22T13:46:33Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
