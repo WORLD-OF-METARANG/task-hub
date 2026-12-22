@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-22T19:44:06.796Z",
+  "updated_at": "2026-12-22T19:44:20Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -5987,18 +5987,18 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/executive-specs/pull/24",
       "merged_at": "2026-12-22T18:43:42Z",
       "base_score": 1500,
-      "gamma_multiplier": 1.15,
+      "gamma_multiplier": 1.25,
       "q_exec": 1.25,
-      "final_score": 535.8,
+      "final_score": 387.5,
       "reliability_100": 100,
       "review_rounds": 0,
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-PATH1-GOV-CLOSURE-WAVE-A.md",
       "raw_base_score": 1500,
-      "multi_repo_count": 4,
-      "multi_repo_multiplier": 1.15,
-      "task_total_xp": 2143.3
+      "multi_repo_count": 6,
+      "multi_repo_multiplier": 1.25,
+      "task_total_xp": 2325.0
     },
     {
       "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-A",
@@ -6009,18 +6009,18 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/audit-engine/pull/27",
       "merged_at": "2026-12-22T18:43:49Z",
       "base_score": 1500,
-      "gamma_multiplier": 1.15,
+      "gamma_multiplier": 1.25,
       "q_exec": 1.24,
-      "final_score": 535.8,
+      "final_score": 387.5,
       "reliability_100": 98.8,
       "review_rounds": 0,
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-PATH1-GOV-CLOSURE-WAVE-A.md",
       "raw_base_score": 1500,
-      "multi_repo_count": 4,
-      "multi_repo_multiplier": 1.15,
-      "task_total_xp": 2143.3
+      "multi_repo_count": 6,
+      "multi_repo_multiplier": 1.25,
+      "task_total_xp": 2325.0
     },
     {
       "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-A",
@@ -6031,18 +6031,18 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/github-bale-router/pull/44",
       "merged_at": "2026-12-22T18:43:56Z",
       "base_score": 1500,
-      "gamma_multiplier": 1.15,
+      "gamma_multiplier": 1.25,
       "q_exec": 1.24,
-      "final_score": 535.8,
+      "final_score": 387.5,
       "reliability_100": 98.8,
       "review_rounds": 0,
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-PATH1-GOV-CLOSURE-WAVE-A.md",
       "raw_base_score": 1500,
-      "multi_repo_count": 4,
-      "multi_repo_multiplier": 1.15,
-      "task_total_xp": 2143.3
+      "multi_repo_count": 6,
+      "multi_repo_multiplier": 1.25,
+      "task_total_xp": 2325.0
     },
     {
       "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-A",
@@ -6053,18 +6053,18 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/ci-actions/pull/48",
       "merged_at": "2026-12-22T19:38:13Z",
       "base_score": 1500,
-      "gamma_multiplier": 1.15,
+      "gamma_multiplier": 1.25,
       "q_exec": 1.24,
-      "final_score": 535.9,
+      "final_score": 387.5,
       "reliability_100": 98.8,
       "review_rounds": 0,
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-PATH1-GOV-CLOSURE-WAVE-A.md",
       "raw_base_score": 1500,
-      "multi_repo_count": 4,
-      "multi_repo_multiplier": 1.15,
-      "task_total_xp": 2143.3
+      "multi_repo_count": 6,
+      "multi_repo_multiplier": 1.25,
+      "task_total_xp": 2325.0
     },
     {
       "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-A",
@@ -6075,18 +6075,18 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/167",
       "merged_at": "2026-12-22T19:43:51Z",
       "base_score": 1500,
-      "gamma_multiplier": 1.2,
+      "gamma_multiplier": 1.25,
       "q_exec": 1.23,
-      "final_score": 88.7,
+      "final_score": 387.5,
       "reliability_100": 97.1,
       "review_rounds": 1,
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-PATH1-GOV-CLOSURE-WAVE-A.md",
       "raw_base_score": 1500,
-      "multi_repo_count": 5,
-      "multi_repo_multiplier": 1.2,
-      "task_total_xp": 2232
+      "multi_repo_count": 6,
+      "multi_repo_multiplier": 1.25,
+      "task_total_xp": 2325.0
     },
     {
       "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-A",
@@ -6099,7 +6099,7 @@
       "base_score": 1500,
       "gamma_multiplier": 1.25,
       "q_exec": 1.24,
-      "final_score": 93,
+      "final_score": 387.5,
       "reliability_100": 98.8,
       "review_rounds": 0,
       "has_regression_test": true,
@@ -6108,7 +6108,7 @@
       "raw_base_score": 1500,
       "multi_repo_count": 6,
       "multi_repo_multiplier": 1.25,
-      "task_total_xp": 2325
+      "task_total_xp": 2325.0
     }
   ]
 }
