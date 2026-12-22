@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-22T18:44:02.362Z",
+  "updated_at": "2026-12-22T18:44:13Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -5987,18 +5987,18 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/executive-specs/pull/24",
       "merged_at": "2026-12-22T18:43:42Z",
       "base_score": 1500,
-      "gamma_multiplier": 1,
+      "gamma_multiplier": 1.1,
       "q_exec": 1.25,
-      "final_score": 1875,
+      "final_score": 683.8,
       "reliability_100": 100,
       "review_rounds": 0,
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-PATH1-GOV-CLOSURE-WAVE-A.md",
       "raw_base_score": 1500,
-      "multi_repo_count": 1,
-      "multi_repo_multiplier": 1,
-      "task_total_xp": 1875
+      "multi_repo_count": 3,
+      "multi_repo_multiplier": 1.1,
+      "task_total_xp": 2051.5
     },
     {
       "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-A",
@@ -6009,18 +6009,18 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/audit-engine/pull/27",
       "merged_at": "2026-12-22T18:43:49Z",
       "base_score": 1500,
-      "gamma_multiplier": 1.05,
+      "gamma_multiplier": 1.1,
       "q_exec": 1.24,
-      "final_score": 85.9,
+      "final_score": 683.8,
       "reliability_100": 98.8,
       "review_rounds": 0,
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-PATH1-GOV-CLOSURE-WAVE-A.md",
       "raw_base_score": 1500,
-      "multi_repo_count": 2,
-      "multi_repo_multiplier": 1.05,
-      "task_total_xp": 1960.9
+      "multi_repo_count": 3,
+      "multi_repo_multiplier": 1.1,
+      "task_total_xp": 2051.5
     },
     {
       "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-A",
@@ -6033,7 +6033,7 @@
       "base_score": 1500,
       "gamma_multiplier": 1.1,
       "q_exec": 1.24,
-      "final_score": 90.6,
+      "final_score": 683.9,
       "reliability_100": 98.8,
       "review_rounds": 0,
       "has_regression_test": true,
