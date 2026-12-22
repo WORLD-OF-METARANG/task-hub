@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-22T21:40:41Z",
+  "updated_at": "2026-12-22T21:42:01.140Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -6130,7 +6130,7 @@
       "raw_base_score": 1500,
       "multi_repo_count": 11,
       "multi_repo_multiplier": 1.5,
-      "task_total_xp": 2788.0
+      "task_total_xp": 2788
     },
     {
       "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B",
@@ -6152,7 +6152,7 @@
       "raw_base_score": 1500,
       "multi_repo_count": 11,
       "multi_repo_multiplier": 1.5,
-      "task_total_xp": 2788.0
+      "task_total_xp": 2788
     },
     {
       "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B",
@@ -6174,7 +6174,7 @@
       "raw_base_score": 1500,
       "multi_repo_count": 11,
       "multi_repo_multiplier": 1.5,
-      "task_total_xp": 2788.0
+      "task_total_xp": 2788
     },
     {
       "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B",
@@ -6196,7 +6196,7 @@
       "raw_base_score": 1500,
       "multi_repo_count": 11,
       "multi_repo_multiplier": 1.5,
-      "task_total_xp": 2788.0
+      "task_total_xp": 2788
     },
     {
       "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B",
@@ -6218,7 +6218,7 @@
       "raw_base_score": 1500,
       "multi_repo_count": 11,
       "multi_repo_multiplier": 1.5,
-      "task_total_xp": 2788.0
+      "task_total_xp": 2788
     },
     {
       "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B",
@@ -6240,7 +6240,7 @@
       "raw_base_score": 1500,
       "multi_repo_count": 11,
       "multi_repo_multiplier": 1.5,
-      "task_total_xp": 2788.0
+      "task_total_xp": 2788
     },
     {
       "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B",
@@ -6262,7 +6262,7 @@
       "raw_base_score": 1500,
       "multi_repo_count": 11,
       "multi_repo_multiplier": 1.5,
-      "task_total_xp": 2788.0
+      "task_total_xp": 2788
     },
     {
       "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B",
@@ -6284,7 +6284,7 @@
       "raw_base_score": 1500,
       "multi_repo_count": 11,
       "multi_repo_multiplier": 1.5,
-      "task_total_xp": 2788.0
+      "task_total_xp": 2788
     },
     {
       "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B",
@@ -6306,7 +6306,7 @@
       "raw_base_score": 1500,
       "multi_repo_count": 11,
       "multi_repo_multiplier": 1.5,
-      "task_total_xp": 2788.0
+      "task_total_xp": 2788
     },
     {
       "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B",
@@ -6328,7 +6328,7 @@
       "raw_base_score": 1500,
       "multi_repo_count": 11,
       "multi_repo_multiplier": 1.5,
-      "task_total_xp": 2788.0
+      "task_total_xp": 2788
     },
     {
       "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B",
@@ -6341,7 +6341,7 @@
       "base_score": 1500,
       "gamma_multiplier": 1.5,
       "q_exec": 1.22,
-      "final_score": 253.0,
+      "final_score": 253,
       "reliability_100": 94,
       "review_rounds": 0,
       "has_regression_test": false,
@@ -6350,7 +6350,29 @@
       "raw_base_score": 1500,
       "multi_repo_count": 11,
       "multi_repo_multiplier": 1.5,
-      "task_total_xp": 2788.0
+      "task_total_xp": 2788
+    },
+    {
+      "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B",
+      "target_repo": ".github",
+      "science_branch": "governance-org-profile",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/.github/pull/15",
+      "merged_at": "2026-12-22T21:41:56Z",
+      "base_score": 1500,
+      "gamma_multiplier": 1.55,
+      "q_exec": 1.23,
+      "final_score": 91.1,
+      "reliability_100": 97.1,
+      "review_rounds": 1,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-PATH1-GOV-CLOSURE-WAVE-B.md",
+      "raw_base_score": 1500,
+      "multi_repo_count": 12,
+      "multi_repo_multiplier": 1.55,
+      "task_total_xp": 2879.1
     }
   ]
 }
