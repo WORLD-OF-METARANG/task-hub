@@ -1,10 +1,10 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE
 
-- **مخزن:** `WORLD-OF-METARANG/ci-actions`
-- **شاخه علمی:** `devsecops-automation`
+- **مخزن:** `WORLD-OF-METARANG/world-3d-server`
+- **شاخه علمی:** `3d-spatial-unity`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/ci-actions/pull/44
-- **تاریخ مرج:** 2026-12-22T13:07:19Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/world-3d-server/pull/24
+- **تاریخ مرج:** 2026-12-22T13:14:37Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
@@ -18,7 +18,7 @@
 
 ---
 
-<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE","citizen_id":"HM-2000001","head_sha":"02eee9080bc59a011de92b0be9b4ebb10da83fdf","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":100,"override":false} -->
+<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE","citizen_id":"HM-2000001","head_sha":"c50899bc287cc07d8ee4f37371acdd951953295c","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":100,"override":false} -->
 ### 🤖 گزارش گیت هوشمند انطباق تسک — Gemini AI Spec Gate (✅ PASS)
 
 | شاخص ارزیابی | نتیجه |
@@ -28,6 +28,6 @@
 | امتیاز مستندسازی و خوانایی | **100 / 100** |
 
 **تحلیل تخصصی (قابل ثبت در کارنامه مجری):**
-این درخواست پول (PR) خطای حیاتی گیت‌هاب اکشنز مربوط به استفاده از `secrets.*` در شرط‌های `if:` را با موفقیت برطرف کرد. با اضافه کردن بررسی امن اعتبارت از طریق متغیر محیطی و خروجی مرحله (`check_app_secrets`) و همچنین افزودن تست رگرسیون استاتیک در تست‌های پایتون، پایداری کنترل‌پلین در گام ۴ج تضمین شد. کیفیت کد و مستندسازی عالی ارزیابی می‌شود.
+این درخواست ادغام (PR) با موفقیت فایل `.github/workflows/metarang-core.yml` را به نسخه‌ی استاندارد و کاننیکال v2.5.0 ارتقا داده است. با اعمال مکانیزم concurrency جهت جلوگیری از هدررفت منابع، حذف تریگر labeled برای کاهش طوفان‌های ربات، و تنظیم دقیق دسترسی‌های امنیتیLeast-Privilege، تمام معیارهای پذیرش صددرصدی فاز ۴ج (`MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE`) برآورده شده‌اند. کیفیت کد و مستندات این تغییرات در بالاترین سطح ارزیابی می‌شود.
 
 **تمامی الزامات اصلی تسک پوشش داده شده‌اند.**
