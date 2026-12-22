@@ -2,7 +2,7 @@
   "schema_version": "1.1.0",
   "sheet_tab_name": "Contributors_Master",
   "task_uid": "MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION",
-  "updated_at_utc": "2026-12-22T23:20:51Z",
+  "updated_at_utc": "2026-12-22T23:30:53Z",
   "columns": [
     "rank",
     "profile_id_or_login",
@@ -45,7 +45,7 @@
       "appeal_status": "NO_APPEAL_FILED (PENALTIES_ACTIVE)",
       "net_total_xp": 187962.8,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/HM-2000001.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 2,
@@ -66,7 +66,7 @@
       "appeal_status": "NO_APPEAL_FILED (PENALTIES_ACTIVE)",
       "net_total_xp": 184115.2,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/abbasajorlou1371.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 3,
@@ -87,7 +87,7 @@
       "appeal_status": "NO_APPEAL_FILED (PENALTIES_ACTIVE)",
       "net_total_xp": 115940.3,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/HM-2000007.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 4,
@@ -108,7 +108,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 49030.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/m6hdix.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 5,
@@ -129,7 +129,7 @@
       "appeal_status": "NO_APPEAL_FILED (PENALTIES_ACTIVE)",
       "net_total_xp": 34493.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/parsabr80.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 6,
@@ -150,7 +150,7 @@
       "appeal_status": "NO_APPEAL_FILED (PENALTIES_ACTIVE)",
       "net_total_xp": 27925.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/ParsaAbolhasani.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 7,
@@ -171,7 +171,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 20150.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/ehsanmarkazi.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 8,
@@ -192,7 +192,7 @@
       "appeal_status": "NO_APPEAL_FILED (PENALTIES_ACTIVE)",
       "net_total_xp": 20097.1,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/warchief98.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 9,
@@ -213,7 +213,7 @@
       "appeal_status": "NO_APPEAL_FILED (PENALTIES_ACTIVE)",
       "net_total_xp": 12508.5,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/mraura-dev.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 10,
@@ -234,7 +234,7 @@
       "appeal_status": "NO_APPEAL_FILED (PENALTIES_ACTIVE)",
       "net_total_xp": 5125.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/HoseinNasiriShahraki.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 11,
@@ -255,7 +255,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 3000.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/loveumom.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 12,
@@ -276,7 +276,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 2650.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/git-abbas-ajorloo.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 13,
@@ -297,7 +297,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 2400.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/alizadeh1999.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 14,
@@ -318,7 +318,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 2296.4,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/DreamFaver.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 15,
@@ -339,7 +339,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 1825.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/AtoosaBeigi.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 16,
@@ -360,7 +360,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 1525.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/alinasirlou2020.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 17,
@@ -381,7 +381,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 1450.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/AmirHosseinAminiDev.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 18,
@@ -402,7 +402,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 1200.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/git-abolfalzvedeaian.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 19,
@@ -423,7 +423,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 1100.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/parhamaminloo.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 20,
@@ -444,7 +444,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 675.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/itosoftco.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 21,
@@ -465,7 +465,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 600.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/MrAmirR3zaie.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 22,
@@ -486,7 +486,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 350.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/git-root.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 23,
@@ -507,7 +507,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 141.3,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/warchief99.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 24,
@@ -528,7 +528,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 103.6,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/SiyamakSaadatpour.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 25,
@@ -549,7 +549,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 79.5,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/Ali0011k.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     },
     {
       "rank": 26,
@@ -570,7 +570,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 35.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/ablfzlw.md",
-      "updated_at_utc": "2026-12-22T23:20:51Z"
+      "updated_at_utc": "2026-12-22T23:30:53Z"
     }
   ]
 }
