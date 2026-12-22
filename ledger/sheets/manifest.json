@@ -46,7 +46,7 @@
     "WORLD-OF-METARANG/audit-engine",
     "WORLD-OF-METARANG/multiverse-foundation"
   ],
-  "compiled_at_utc": "2026-12-22T13:03:25Z",
+  "compiled_at_utc": "2026-12-22T13:06:03Z",
   "tab_count": 10,
   "tabs": [
     {
@@ -55,9 +55,9 @@
       "sheet_name": "Discussions_Queue",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/discussions_queue.json",
-      "row_count": 243,
+      "row_count": 244,
       "col_count": 22,
-      "sha256": "3b796305dc3a0fa1f60fb9d31d891081d98e0d4cd870bf013b79393a1146d8ac"
+      "sha256": "2ae096cda33c9f37f7ec839acf52b6ec7be61a9cafe62a0ae60027c93daac02b"
     },
     {
       "tab_order": 2,
@@ -87,7 +87,7 @@
       "data_path": "ledger/sheets/dashboard_summary.json",
       "row_count": 9,
       "col_count": 3,
-      "sha256": "e7c436c91eeb74e6304c4e05a18fcdf0163f91da1d2fb280bfa0267d1a4215e5"
+      "sha256": "d20006d1da3a4d189ce6dc4399ad7ab5d56d6b50e15a3b013bd3df96f9424506"
     },
     {
       "tab_order": 5,
@@ -97,7 +97,7 @@
       "data_path": "ledger/sheets/repo_readmes_master.json",
       "row_count": 41,
       "col_count": 14,
-      "sha256": "00f8c432ef6a60fed1f767f63edf5a5fee11c11ada635864bee9f78cbd45f544"
+      "sha256": "0a19222d2309779e858fe11ae296dcd721cd41e64196f3eec02d219ada0916cb"
     },
     {
       "tab_order": 6,
@@ -107,7 +107,7 @@
       "data_path": "ledger/sheets/org_audit_snapshots.json",
       "row_count": 1,
       "col_count": 12,
-      "sha256": "91763b3bf9c9f66d83cc9dea12bd94b93a935684d96c721b2dd1bce7f6bb3bf9"
+      "sha256": "95d939c92b487d8a764fe594b43bdb095881785c7904007666ffa6ea7d612732"
     },
     {
       "tab_order": 7,
@@ -117,7 +117,7 @@
       "data_path": "ledger/sheets/contributors_master.json",
       "row_count": 26,
       "col_count": 19,
-      "sha256": "c5dfae933cd7eb8184f9b0f259837cb220f9086445272f19d5bb5517ccaf2a11"
+      "sha256": "0983da451300a160a2eadc935ea69fef024ea2986f88db4d1cfdcc1453803004"
     },
     {
       "tab_order": 8,
@@ -150,5 +150,5 @@
       "sha256": "cced787f3cdfb54f1146acf786abbc658093f83e9179a3606b943f1417984dfb"
     }
   ],
-  "manifest_sha256": "7d92cd654cc77cdd3a4174ec2f52668fe0cd1ff8725d2a5b7dd88abf9f1900fc"
+  "manifest_sha256": "4be88e6b105faaa59a5d917568e62ab9011460b890fa978f5054d5bdde973fe6"
 }
