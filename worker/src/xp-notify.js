@@ -267,6 +267,8 @@ export function buildResumeUrl(citizenId, orgName = "WORLD-OF-METARANG", hubRepo
  * Effort-Preserving Multi-Repo Equity Formula (SEC-TH-04 hardened):
  * Excludes sentinel tokens including BOTH "all-39-repos" and "all-40-repos".
  */
+const ALL_REPOS_SENTINEL_RE = /^all[-_]\d+[-_]repos$/i;
+
 export function computeMultiRepoBaseScore({ taskBaseScore, matchedTask = null }) {
   const numericBase = Number(taskBaseScore || 250);
   const repoSet = new Set();
@@ -274,10 +276,10 @@ export function computeMultiRepoBaseScore({ taskBaseScore, matchedTask = null })
     const m = String(u).match(/github\.com\/[^/]+\/([^/]+)\/issues/i);
     if (m && m[1]) repoSet.add(m[1].toLowerCase());
   }
-  const ignoredSentinels = new Set(["", "none", "n/a", "-", "all-39-repos", "all-40-repos", "all_39_repos", "all_40_repos"]);
+  const ignoredSentinels = new Set(["", "none", "n/a", "-"]);
   for (const raw of [matchedTask?.target_repo || "", ...String(matchedTask?.shared_repos || "").split(/[,;]+/)]) {
     const slug = String(raw).trim().replace(/^`|`$/g, "").split("/").pop().toLowerCase();
-    if (slug && !ignoredSentinels.has(slug)) repoSet.add(slug);
+    if (slug && !ignoredSentinels.has(slug) && !ALL_REPOS_SENTINEL_RE.test(slug)) repoSet.add(slug);
   }
   const mirroredRepos = [...repoSet];
   const repoCount = matchedTask?.fanout_mode === "SPLIT_PER_REPO" && mirroredRepos.length > 1 ? mirroredRepos.length : 1;
@@ -343,12 +345,16 @@ export function computeContributorStats(
     const cid = String(c.citizen_id || "").trim().toUpperCase();
     if (!cid) continue;
     if (!byCitizen.has(cid)) {
-      byCitizen.set(cid, { citizen_id: cid, total_xp: 0, count: 0, uniqueTaskUids: new Set(), branches: new Map() });
+      byCitizen.set(cid, { citizen_id: cid, total_xp: 0, count: 0, uniqueTaskUids: new Set(), branches: new Map(), qSum: 0, qCount: 0 });
     }
     const st = byCitizen.get(cid);
     const score = Number(c.final_score || 0);
     st.total_xp += score;
     st.count += 1;
+    if (Number.isFinite(Number(c.q_exec))) {
+      st.qSum += Number(c.q_exec);
+      st.qCount += 1;
+    }
     const uid = String(c.task_uid || "").trim().toUpperCase();
     if (uid) st.uniqueTaskUids.add(uid);
     const br = String(c.science_branch || "backend-distributed").trim();
@@ -374,44 +380,63 @@ export function computeContributorStats(
       const baseLiveXp = Number(entry.live_xp ?? 0);
       const liveFromCompletions = isTarget && byCitizen.has(targetCid) ? byCitizen.get(targetCid).total_xp : null;
       const uniqueLiveFromCompletions = isTarget && byCitizen.has(targetCid) ? byCitizen.get(targetCid).uniqueTaskUids.size : null;
-      // Avoid double-counting if completions already exceed stored live_xp; otherwise add awardedDeltaXp
+      const totalPrsFromCompletions = isTarget && byCitizen.has(targetCid) ? byCitizen.get(targetCid).count : 0;
       let deltaXp = 0;
       let deltaTasks = 0;
+      let deltaPrs = 0;
       if (isTarget) {
         matchedTarget = true;
         if (liveFromCompletions !== null && liveFromCompletions > baseLiveXp + 0.01) {
           deltaXp = liveFromCompletions - baseLiveXp;
           const storedLiveTasks = Number(entry.live_tasks_count ?? 0);
           deltaTasks = Math.max(0, (uniqueLiveFromCompletions || 0) - storedLiveTasks);
+          const storedLivePrs = Number(entry.live_prs_count ?? entry.live_deliveries_count ?? storedLiveTasks);
+          deltaPrs = Math.max(0, totalPrsFromCompletions - storedLivePrs);
         } else if (awardedDeltaXp > 0) {
           deltaXp = awardedDeltaXp;
           const storedLiveTasks = Number(entry.live_tasks_count ?? 0);
           deltaTasks = uniqueLiveFromCompletions !== null
             ? Math.max(0, uniqueLiveFromCompletions - storedLiveTasks)
             : 1;
+          deltaPrs = 1;
         }
       }
       const effectiveNetXp = Math.round((baseNetXp + deltaXp) * 10) / 10;
-      const deliveredCount =
-        Math.trunc(Number(entry.live_tasks_count || 0)) +
-        Math.trunc(Number(entry.historical_tasks_count || entry.historical_deliveries_count || 0)) +
-        deltaTasks;
+      const liveTasksCount = Math.trunc(Number(entry.live_tasks_count || 0)) + deltaTasks;
+      const histTasksCount = Math.trunc(Number(entry.historical_tasks_count || entry.historical_deliveries_count || 0));
+      const deliveredCount = liveTasksCount + histTasksCount;
+      const basePrs = Math.trunc(Number(entry.total_prs_count || entry.merged_prs_count || (Number(entry.live_prs_count || entry.live_tasks_count || 0) + histTasksCount)));
+      const totalPrsCount = Math.max(deliveredCount, basePrs + deltaPrs);
+      const kpiType = String(entry.kpi_type || (liveTasksCount === 0 && histTasksCount > 0 ? "Hist-KPI" : "Live-KPI"));
+      const rawKpi = entry.kpi_score_100 ?? entry.hist_kpi_100 ?? entry.live_kpi_100 ?? entry.reliability_100;
+      const kpiScore100 = Number.isFinite(Number(rawKpi)) ? Math.round(Number(rawKpi) * 10) / 10 : null;
 
       return {
         key: entryProfile || entryLogin || entryCid,
         isTarget,
         net_xp: effectiveNetXp,
         delivered_count: deliveredCount,
+        unique_tasks_count: deliveredCount,
+        total_prs_count: totalPrsCount,
+        kpi_type: kpiType,
+        kpi_score_100: kpiScore100,
       };
     });
 
     if (!matchedTarget && (targetCid || targetLogin)) {
-      const fallbackMine = byCitizen.get(targetCid) || { total_xp: Math.max(0, awardedDeltaXp), uniqueTaskUids: new Set(), count: awardedDeltaXp > 0 ? 1 : 0 };
+      const fallbackMine = byCitizen.get(targetCid) || { total_xp: Math.max(0, awardedDeltaXp), uniqueTaskUids: new Set(), count: awardedDeltaXp > 0 ? 1 : 0, qSum: 0, qCount: 0 };
+      const uniqueCount = Math.trunc(fallbackMine.uniqueTaskUids?.size || fallbackMine.count);
+      const prsCount = Math.max(uniqueCount, Math.trunc(fallbackMine.count || 0));
+      const avgQ100 = fallbackMine.qCount > 0 ? Math.min(100, Math.round((fallbackMine.qSum / fallbackMine.qCount) * 80 * 10) / 10) : null;
       roster.push({
         key: targetCid || targetLogin,
         isTarget: true,
         net_xp: Math.round(fallbackMine.total_xp * 10) / 10,
-        delivered_count: Math.trunc(fallbackMine.uniqueTaskUids?.size || fallbackMine.count),
+        delivered_count: uniqueCount,
+        unique_tasks_count: uniqueCount,
+        total_prs_count: prsCount,
+        kpi_type: "Live-KPI",
+        kpi_score_100: avgQ100,
       });
     }
 
@@ -421,7 +446,7 @@ export function computeContributorStats(
     });
 
     const idx = roster.findIndex((r) => r.isTarget);
-    const mine = idx >= 0 ? roster[idx] : { net_xp: 0, delivered_count: 0 };
+    const mine = idx >= 0 ? roster[idx] : { net_xp: 0, delivered_count: 0, unique_tasks_count: 0, total_prs_count: 0, kpi_type: "Live-KPI", kpi_score_100: null };
     const totalXp = Math.round(mine.net_xp * 10) / 10;
     const tier = resolveDeveloperLevel(totalXp);
 
@@ -429,6 +454,10 @@ export function computeContributorStats(
       total_xp: totalXp,
       branch_xp: liveBranchXp,
       delivered_tasks_count: mine.delivered_count,
+      unique_tasks_count: mine.unique_tasks_count,
+      total_prs_count: mine.total_prs_count,
+      kpi_type: mine.kpi_type,
+      kpi_score_100: mine.kpi_score_100,
       leaderboard_rank: idx >= 0 ? idx + 1 : roster.length,
       total_contributors: roster.length,
       developer_level: tier.developer_level,
@@ -441,7 +470,7 @@ export function computeContributorStats(
   }
 
   if (targetCid && !byCitizen.has(targetCid)) {
-    byCitizen.set(targetCid, { citizen_id: targetCid, total_xp: 0, count: 0, branches: new Map() });
+    byCitizen.set(targetCid, { citizen_id: targetCid, total_xp: 0, count: 0, uniqueTaskUids: new Set(), branches: new Map(), qSum: 0, qCount: 0 });
   }
 
   const ranked = [...byCitizen.values()].sort((a, b) => {
@@ -450,15 +479,24 @@ export function computeContributorStats(
   });
 
   const idx = ranked.findIndex((r) => String(r.citizen_id || "").toUpperCase() === targetCid);
-  const mine = idx >= 0 ? ranked[idx] : { total_xp: 0, count: 0, branches: new Map() };
+  const mine = idx >= 0 ? ranked[idx] : { total_xp: 0, count: 0, uniqueTaskUids: new Set(), branches: new Map(), qSum: 0, qCount: 0 };
   const totalXp = Math.round(mine.total_xp * 10) / 10;
   const branchXp = Math.round((mine.branches.get(String(scienceBranch || "").trim()) || 0) * 10) / 10;
+  const uniqueTasksCount = Math.trunc(
+    mine.uniqueTaskUids && mine.uniqueTaskUids.size > 0 ? mine.uniqueTaskUids.size : mine.count
+  );
+  const totalPrsCount = Math.max(uniqueTasksCount, Math.trunc(mine.count || 0));
+  const avgKpi100 = mine.qCount > 0 ? Math.min(100, Math.round((mine.qSum / mine.qCount) * 80 * 10) / 10) : null;
   const tier = resolveDeveloperLevel(totalXp);
 
   return {
     total_xp: totalXp,
     branch_xp: branchXp,
-    delivered_tasks_count: Math.trunc(mine.count),
+    delivered_tasks_count: uniqueTasksCount,
+    unique_tasks_count: uniqueTasksCount,
+    total_prs_count: totalPrsCount,
+    kpi_type: "Live-KPI",
+    kpi_score_100: avgKpi100,
     leaderboard_rank: idx >= 0 ? idx + 1 : ranked.length,
     total_contributors: ranked.length,
     developer_level: tier.developer_level,
@@ -496,6 +534,8 @@ export function buildXpAwardPayload({
   eventSource = "pull_request.closed",
   completions = [],
   contributorsXpDoc = null,
+  kpiType = "",
+  kpiScore100 = null,
   orgName = "WORLD-OF-METARANG",
   hubRepo = "task-hub",
 }) {
@@ -508,6 +548,12 @@ export function buildXpAwardPayload({
     githubLogin,
     awardedDeltaXp: Number(xpAwarded || 0),
   });
+  const resolvedKpiType = String(kpiType || stats.kpi_type || "Live-KPI").trim();
+  const resolvedKpiScore100 = Number.isFinite(Number(kpiScore100)) && kpiScore100 !== null
+    ? Math.round(Number(kpiScore100) * 10) / 10
+    : (stats.kpi_score_100 !== null && stats.kpi_score_100 !== undefined
+      ? stats.kpi_score_100
+      : Math.min(100, Math.round((Number(qExec) || 1) * 80 * 10) / 10));
 
   return {
     schema_version: "1.1.0",
@@ -533,6 +579,10 @@ export function buildXpAwardPayload({
     xp_to_next_level: stats.xp_to_next_level,
     progress_ratio: stats.progress_ratio,
     delivered_tasks_count: stats.delivered_tasks_count,
+    unique_tasks_count: stats.unique_tasks_count,
+    total_prs_count: stats.total_prs_count,
+    kpi_type: resolvedKpiType,
+    kpi_score_100: resolvedKpiScore100,
     science_branch: branchMeta.id,
     science_branch_fa: branchMeta.fa,
     science_branch_en: branchMeta.en,

@@ -75,17 +75,32 @@ export async function runThrottledCascadeWave({
   }
 
   if (kv && typeof kv.get === "function") {
-    const existing = await kv.get(lockKey);
-    if (existing) {
-      return {
-        status: "SKIPPED_IDEMPOTENT_LOCK",
-        autoSpawnEnabled: true,
-        lockKey,
-        plannedCount: cappedTasks.length,
-        spawnedCount: 0,
-        convergence,
-        reason: "24h wave idempotency lock already active",
-      };
+    try {
+      const existing = await kv.get(lockKey);
+      if (existing) {
+        return {
+          status: "SKIPPED_IDEMPOTENT_LOCK",
+          autoSpawnEnabled: true,
+          lockKey,
+          plannedCount: cappedTasks.length,
+          spawnedCount: 0,
+          convergence,
+          reason: "24h wave idempotency lock already active",
+        };
+      }
+    } catch (kvErr) {
+      console.warn(
+        JSON.stringify({
+          level: "warn",
+          component: "mfl_cascade",
+          op: "kv_get_fail_open",
+          lockKey,
+          repoSlug,
+          epicUid,
+          waveNumber,
+          error: String(kvErr?.message || kvErr),
+        })
+      );
     }
   }
 
@@ -104,17 +119,32 @@ export async function runThrottledCascadeWave({
   }
 
   if (kv && typeof kv.put === "function") {
-    await kv.put(
-      lockKey,
-      JSON.stringify({
-        repoSlug,
-        epicUid,
-        waveNumber,
-        spawnedCount: spawned.length,
-        recordedAt: new Date().toISOString(),
-      }),
-      { expirationTtl: WAVE_LOCK_TTL_SECONDS }
-    );
+    try {
+      await kv.put(
+        lockKey,
+        JSON.stringify({
+          repoSlug,
+          epicUid,
+          waveNumber,
+          spawnedCount: spawned.length,
+          recordedAt: new Date().toISOString(),
+        }),
+        { expirationTtl: WAVE_LOCK_TTL_SECONDS }
+      );
+    } catch (kvErr) {
+      console.warn(
+        JSON.stringify({
+          level: "warn",
+          component: "mfl_cascade",
+          op: "kv_put_fail_open",
+          lockKey,
+          repoSlug,
+          epicUid,
+          waveNumber,
+          error: String(kvErr?.message || kvErr),
+        })
+      );
+    }
   }
 
   return {

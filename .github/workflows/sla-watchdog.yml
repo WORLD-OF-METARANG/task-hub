@@ -5,9 +5,14 @@ on:
     - cron: '15 */6 * * *'
   workflow_dispatch:
 
+concurrency:
+  group: task-hub-sla-watchdog
+  cancel-in-progress: false
+
 permissions:
   contents: write
   issues: write
+  pull-requests: write
 
 jobs:
   sla-watchdog:
@@ -30,17 +35,43 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Sweep Active Assignments for 24h SLA Warnings & Expired Locks
+      - name: Sweep Active Assignments for 24h SLA Warnings & Expired Locks (with GH006 Fallback PR)
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
           GITHUB_ORG: WORLD-OF-METARANG
           HUB_REPO: task-hub
         run: |
-          python scripts/task_lifecycle_orchestrator.py --mode sla-sweep
+          set -euo pipefail
+          python3 scripts/task_lifecycle_orchestrator.py --mode sla-sweep
           git config user.name "world-of-metarang-governance-app[bot]"
           git config user.email "6097802+world-of-metarang-governance-app[bot]@users.noreply.github.com"
           git add ledger/applicants-log.json
-          if ! git diff --cached --quiet; then
-            git commit -s -m "chore(sla): auto-update active assignments after SLA watchdog sweep"
-            git push
+          if git diff --cached --quiet; then
+            echo "No SLA assignment changes to commit."
+            exit 0
           fi
+          git commit -s -m "chore(sla): auto-update active assignments after SLA watchdog sweep [skip ci]"
+          set +e
+          PUSH_OUT=$(git push origin HEAD:main 2>&1)
+          PUSH_RC=$?
+          set -e
+          echo "${PUSH_OUT}"
+          if [ "${PUSH_RC}" -eq 0 ]; then
+            exit 0
+          fi
+          if echo "${PUSH_OUT}" | grep -qiE "GH006|protected branch|required status checks"; then
+            BRANCH="chore/auto-sla-watchdog"
+            git push --force origin "HEAD:refs/heads/${BRANCH}"
+            EXISTING=$(gh pr list --repo "${GITHUB_REPOSITORY}" --head "${BRANCH}" --base main --state open --json number --jq '.[0].number // empty')
+            if [ -z "${EXISTING}" ]; then
+              gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
+                --title "chore(sla): auto-update active assignments after SLA watchdog sweep" \
+                --body "- **Task-UID:** \`MR-PATH1-GOV-CLOSURE-WAVE-A\`\n- **Citizen-ID:** \`HM-2000001\`\n- Refs WORLD-OF-METARANG/task-hub#163\n\n- [x] **DCO Sign-Off:** Automated SLA watchdog sweep update.\n- [x] **License Agreement:** AGPL-3.0-only." \
+                --label "automation:auto-merge" || gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
+                --title "chore(sla): auto-update active assignments after SLA watchdog sweep" \
+                --body "- **Task-UID:** \`MR-PATH1-GOV-CLOSURE-WAVE-A\`\n- **Citizen-ID:** \`HM-2000001\`\n- Refs WORLD-OF-METARANG/task-hub#163\n\n- [x] **DCO Sign-Off:** Automated SLA watchdog sweep update.\n- [x] **License Agreement:** AGPL-3.0-only."
+            fi
+            exit 0
+          fi
+          exit "${PUSH_RC}"

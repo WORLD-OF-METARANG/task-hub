@@ -26,6 +26,7 @@ concurrency:
 
 permissions:
   contents: write
+  pull-requests: write
   security-events: read
 
 jobs:
@@ -77,8 +78,10 @@ jobs:
           python3 -B scripts/push_master_sheet_gcp.py "${ARGS[@]}" | tee /tmp/gcp-sheets-sync-summary.json
           cat /tmp/gcp-sheets-sync-summary.json >> "${GITHUB_STEP_SUMMARY}"
 
-      - name: Persist Public #gid Tab Deep-Link Map & Refreshed Manifest
+      - name: Persist Public #gid Tab Deep-Link Map & Refreshed Manifest (with GH006 Fallback PR)
         if: "!(github.event_name == 'workflow_dispatch' && inputs.dry_run == true)"
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
         run: |
           set -euo pipefail
           git config user.name "world-of-metarang-governance-app[bot]"
@@ -90,9 +93,30 @@ jobs:
           fi
           git commit -s -m "chore(sheets): persist 10-tab manifest & public #gid deep-links [skip ci]"
           for attempt in 1 2 3; do
-            if git pull --rebase origin main && git push origin HEAD:main; then
-              echo "Pushed sheet links on attempt ${attempt}/3."
-              exit 0
+            if git pull --rebase origin main; then
+              set +e
+              PUSH_OUT=$(git push origin HEAD:main 2>&1)
+              PUSH_RC=$?
+              set -e
+              echo "${PUSH_OUT}"
+              if [ "${PUSH_RC}" -eq 0 ]; then
+                echo "Pushed sheet links on attempt ${attempt}/3."
+                exit 0
+              fi
+              if echo "${PUSH_OUT}" | grep -qiE "GH006|protected branch|required status checks"; then
+                BRANCH="chore/auto-sync-master-google-sheet"
+                git push --force origin "HEAD:refs/heads/${BRANCH}"
+                EXISTING=$(gh pr list --repo "${GITHUB_REPOSITORY}" --head "${BRANCH}" --base main --state open --json number --jq '.[0].number // empty')
+                if [ -z "${EXISTING}" ]; then
+                  gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
+                    --title "chore(sheets): persist 10-tab manifest & public #gid deep-links" \
+                    --body "- **Task-UID:** \`MR-PATH1-GOV-CLOSURE-WAVE-A\`\n- **Citizen-ID:** \`HM-2000001\`\n- Refs WORLD-OF-METARANG/task-hub#163\n\n- [x] **DCO Sign-Off:** Automated deterministic sheet manifest sync.\n- [x] **License Agreement:** AGPL-3.0-only." \
+                    --label "automation:auto-merge" || gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
+                    --title "chore(sheets): persist 10-tab manifest & public #gid deep-links" \
+                    --body "- **Task-UID:** \`MR-PATH1-GOV-CLOSURE-WAVE-A\`\n- **Citizen-ID:** \`HM-2000001\`\n- Refs WORLD-OF-METARANG/task-hub#163\n\n- [x] **DCO Sign-Off:** Automated deterministic sheet manifest sync.\n- [x] **License Agreement:** AGPL-3.0-only."
+                fi
+                exit 0
+              fi
             fi
             git rebase --abort 2>/dev/null || true
             sleep 3
