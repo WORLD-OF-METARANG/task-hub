@@ -65,6 +65,8 @@
 | `MR-FIX-FAQHUB-SEC-FHW-05` | `EP-ORG-AUDIT-00` | `faqhub-web` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
 | `MR-FIX-MAPWEB-SEC-MW-01` | `EP-ORG-AUDIT-00` | `map-web` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
 | `MR-FIX-MAPWEB-SEC-MW-04` | `EP-ORG-AUDIT-00` | `map-web` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
+| `MR-RCA-WEB-NEXTJS-224` | `EP-INFRA-00` | `web-nextjs` | `L3-advanced` | **700** | `2.2.0` | `in-progress` |
+| `MR-RCA-WEB-NEXTJS-223` | `EP-INFRA-00` | `web-nextjs` | `L3-advanced` | **625** | `2.2.0` | `in-progress` |
 
 ## برترین مجریان تأییدشده این شاخه
 
