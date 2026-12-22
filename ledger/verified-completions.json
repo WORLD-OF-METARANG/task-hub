@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-22T12:24:32.156Z",
+  "updated_at": "2026-12-22T12:24:44.603Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -5159,6 +5159,28 @@
       "multi_repo_count": 5,
       "multi_repo_multiplier": 1.2,
       "task_total_xp": 2242.8
+    },
+    {
+      "task_uid": "MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION",
+      "target_repo": "code-graph",
+      "science_branch": "ai-codebase-intelligence",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/code-graph/pull/22",
+      "merged_at": "2026-12-22T12:24:39Z",
+      "base_score": 1500,
+      "gamma_multiplier": 1.25,
+      "q_exec": 1.25,
+      "final_score": 0,
+      "reliability_100": 99.5,
+      "review_rounds": 0,
+      "has_regression_test": false,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION.md",
+      "raw_base_score": 1500,
+      "multi_repo_count": 6,
+      "multi_repo_multiplier": 1.25,
+      "task_total_xp": 2337.5
     }
   ]
 }
