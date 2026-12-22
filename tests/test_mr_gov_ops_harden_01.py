@@ -122,7 +122,7 @@ class TestMrGovOpsHarden01(unittest.TestCase):
             "Org_Audit_Snapshots",
         ):
             self.assertIn(f'"{tab_name}"', contract_text)
-        self.assertEqual(len(list((ROOT / "scripts/sheets-modules").glob("*.gs"))), 5)
+        self.assertEqual(len(list((ROOT / "scripts/sheets-modules").glob("*.gs"))), 7)
 
         # Verify dynamic N-repo canonical report + backward-compatible org-40-repo alias
         reg = json.loads((ROOT / "schema/repo-registry.json").read_text(encoding="utf-8"))

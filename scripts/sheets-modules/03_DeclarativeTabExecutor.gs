@@ -28,7 +28,7 @@ function execMirror_(sheet, tabSpec, payload) {
       const k = String(r[kIdx] || "").trim();
       if (!k) return;
       saved[k] = {};
-      pCols.forEach((ci) => { const v = String(r[ci] || "").trim(); if (v && !/^\d{4}-\d{2}-\d{2}T\d{2}:/.test(v)) saved[k][ci] = r[ci]; });
+      pCols.forEach((ci) => { const v = String(r[ci] || "").trim(); if (v && !/^\d{4}-\d{2}-\d{2}T\d{2}:/.test(v) && v.toUpperCase() !== "AWAITING_10MIN_GITHUB_PUBLISH") saved[k][ci] = r[ci]; });
     });
   }
   const out = [headers].concat((payload.rows || []).map((r) => {
@@ -118,16 +118,20 @@ function execMetricLookup_(sheet, tabSpec, payload) {
   }
   const cols = Math.max(sheet.getLastColumn(), sc), rng = sheet.getRange(1, 1, lastRow, cols);
   const vals = rng.getValues(), fms = rng.getFormulas(), merged = tabSpec.skip_merged ? buildMergedCellLookup_(sheet, lastRow, cols) : {};
-  const map = Object.create(null);
+  const map = Object.create(null), scanLim = Math.min(sc, cols - 1);
   (payload.rows || []).forEach((r) => { if (r[0]) map[String(r[0]).trim().toLowerCase()] = r; });
+  const mKeys = Object.keys(map);
   let updated = 0;
   vals.forEach((row, r) => {
-    const ck = String(row[0] || "").trim().toLowerCase();
-    if (!ck || merged[r + ":1"] || String(fms[r][1] || "").indexOf("=") === 0) return;
-    const hitKey = Object.keys(map).find((mk) => ck === mk || ck.indexOf(mk) >= 0);
-    if (!hitKey) return;
-    row[1] = map[hitKey][1];
-    if (cols >= 3 && !merged[r + ":2"] && String(fms[r][2] || "").indexOf("=") !== 0 && map[hitKey][2]) row[2] = map[hitKey][2];
+    let kc = -1, hitKey = null;
+    for (let c = 0; c < scanLim && !hitKey; c++) {
+      const ck = String(row[c] || "").trim().toLowerCase();
+      if (ck) { const fk = mKeys.find((mk) => ck === mk || ck.indexOf(mk) >= 0); if (fk) { kc = c; hitKey = fk; } }
+    }
+    const vc = kc + 1, nc = kc + 2;
+    if (!hitKey || vc >= cols || merged[r + ":" + vc] || String(fms[r][vc] || "").indexOf("=") === 0) return;
+    row[vc] = map[hitKey][1];
+    if (nc < cols && !merged[r + ":" + nc] && String(fms[r][nc] || "").indexOf("=") !== 0 && map[hitKey][2]) row[nc] = map[hitKey][2];
     updated += 1;
   });
   rng.setValues(preserveFormulasInMatrix_(vals, fms));
