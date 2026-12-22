@@ -1,18 +1,18 @@
 # رزومه بین‌المللی متن‌باز — @abbasajorlou1371 (🆔 Roster Verified · Pending Claim)
 
-![Net XP Balance](https://img.shields.io/badge/Net_XP-%2B182%2C715.2%20XP-16a34a?style=for-the-badge) ![Unclaimed Profile](https://img.shields.io/badge/Status-Roster%20Verified%20%C2%B7%20Pending%20Claim-f59e0b?style=flat-square)
+![Net XP Balance](https://img.shields.io/badge/Net_XP-%2B184%2C115.2%20XP-16a34a?style=for-the-badge) ![Unclaimed Profile](https://img.shields.io/badge/Status-Roster%20Verified%20%C2%B7%20Pending%20Claim-f59e0b?style=flat-square)
 
 **Verified International Open-Source Engineering Portfolio — `WORLD-OF-METARANG`**
 
 - **ارگانیزیشن مرجع (Organization):** [`WORLD-OF-METARANG`](https://github.com/WORLD-OF-METARANG)
 - **شناسه شهروندی (Citizen-ID):** `🆔 Roster Verified · Pending Claim`
 - **نشان سطح تخصصی (Engineering Tier):** 🔱 Sovereign Multiverse Architect / معمار حاکم متاورس
-- **تراز خالص کل XP (Net XP Balance):** $\color{#16a34a}{\textbf{+182,715.2\ XP}}$
+- **تراز خالص کل XP (Net XP Balance):** $\color{#16a34a}{\textbf{+184,115.2\ XP}}$
   - امتیاز زنده `task-hub` (Live Verified XP): $\color{#64748b}{\textbf{0.0\ XP}}$
   - امتیاز تاریخی تاییدشده (Historical-Verified Task XP): $\color{#16a34a}{\textbf{+191,315.2\ XP}}$
   - امتیاز بازبینی، ضمانت کد و داوری نهایی سرپرست — ۲۰٪ (Supervisor/Arbiter Review XP): $\color{#64748b}{\textbf{0.0\ XP}}$
-  - جرائم پاسخگویی فعال (Active Accountability Penalties): $\color{#dc2626}{\textbf{-8,600.0\ XP}}$ (Author: $\color{#dc2626}{\textbf{-8,600.0\ XP}}$ · Preview Miss 33%: $\color{#64748b}{\textbf{0.0\ XP}}$)
-- **شاخص کیفیت مهندسی (Hist-KPI):** `Hist-KPI: 75.0/100`
+  - جرائم پاسخگویی فعال (Active Accountability Penalties): $\color{#dc2626}{\textbf{-7,200.0\ XP}}$ (Author: $\color{#dc2626}{\textbf{-7,200.0\ XP}}$ · Preview Miss 33%: $\color{#64748b}{\textbf{0.0\ XP}}$)
+- **شاخص کیفیت مهندسی (Hist-KPI):** `Hist-KPI: 75.3/100`
 - **دامنه مشارکت (Activity Footprint):** `✅ 0 Tasks (0 PRs)` · `📜 562 HT-*` · `0` بازبینی داوری سرپرست (+20%) · `11` خطای منتسب · `0` Preview Miss در `23` مخزن (`admin-panel, ai-npc-engine, app-reactjs, assets-3d-models, blockchain-abi, ci-actions, contracts-citizen-levels, contracts-sovereign-assets, core-microservices, faqhub-api, faqhub-web, i18n-engine, map-api, map-web, shop-3d-api, shop-3d-web, sso-core, sso-web, token-psc, token-psd, ui-ux, web-nextjs, world-3d-client`)
 
 > 🪪 **پروفایل Unclaimed (در انتظار اتصال شناسه شهروندی):** با مرج اولین Pull Request شامل `Citizen-ID: HM-XXXXXXX` در هر یک از مخازن `WORLD-OF-METARANG`، تمام تسک‌های تاریخی (`HT-*`)، امتیاز داوری سرپرست و کارنامه پاسخگویی این صفحه به‌صورت خودکار به رزومه رسمی `contributors/profiles/HM-XXXXXXX.md` منتقل شده و فایل `contributors/profiles/abbasajorlou1371.md` حذف می‌گردد.
@@ -605,7 +605,7 @@
 | `INC-2026-FAQHUB-005` | `SEC-FHA-06` | `faqhub-api` | Author | **HIGH** | `2.25x` (Occ #3) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-900.0\ XP}}$ | `app/Policies/CommentPolicy.php:77-96; app/Http/Controllers/Api/QuestionController.php:414-437; app/Http/Controllers/Api/AuthorController.php:36-42, 114-120; app/Http/Controllers/Api/DashboardController.php:47,110,189,255,291` |
 | `INC-2026-FAQHUB-006` | `SEC-FHA-04` | `faqhub-api` | Author | **HIGH** | `3.5x` (Occ #4) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-1,400.0\ XP}}$ | `app/Http/Middleware/OptionalAuthSanctum.php:26-52; app/Http/Controllers/AuthController.php:138-140; config/sanctum.php:55` |
 | `INC-2026-FAQHUB-009` | `SEC-FHA-02` | `faqhub-api` | Author | **CRITICAL** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-800.0\ XP}}$ | `app/Http/Controllers/Api/{QuestionController:92,196; AnswerController:83; CommentController:62}; app/Services/HtmlSanitizer.php:202-207, 226-237, 247-249, 323-336` |
-| `INC-2026-COREMI-011` | `SEC-CORE-06` | `core-microservices` | Author | **HIGH** | `3.5x` (Occ #5) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-1,400.0\ XP}}$ | `shared/pkg/grpc/tls.go:15-32,45-75; services/financial-service/internal/service/order_payment.go:159-182; services/financial-service/internal/sadad/client.go:358-364; services/auth-service/internal/service/auth_service.go:392-395; services/websocket-gateway/internal/hub/hub.go:173-176` |
+| `INC-2026-COREMI-011` | `SEC-CORE-06` | `core-microservices` | Author | **HIGH** | `3.5x` (Occ #5) | ⏳ Open (75% forgiveness eligible) | $\color{#64748b}{\textbf{0.0\ XP}}$ | `shared/pkg/grpc/tls.go:15-32,45-75; services/financial-service/internal/service/order_payment.go:159-182; services/financial-service/internal/sadad/client.go:358-364; services/auth-service/internal/service/auth_service.go:392-395; services/websocket-gateway/internal/hub/hub.go:173-176` |
 | `INC-2026-FAQHUB-012` | `SEC-FHA-07` | `faqhub-api` | Author | **MEDIUM** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-150.0\ XP}}$ | `docker-compose.yml:33,47-48,81,112-144; config/reverb.php:85; routes/web.php:8-10; bootstrap/app.php:20; .github/workflows/metarang-core.yml:37; composer.json:3-7,20` |
 | `INC-2026-ASSETS-021` | `SEC-A3D-04` | `assets-3d-models` | Author | **MEDIUM** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-150.0\ XP}}$ | `requirements.txt:1; .github/workflows/metarang-core.yml:16-36; scripts/generate_catalog.py` |
 | `INC-2026-ASSETS-022` | `SEC-A3D-02` | `assets-3d-models` | Author | **HIGH** | `1.5x` (Occ #2) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-600.0\ XP}}$ | `scripts/analyze_3d_model.py:340-356` |

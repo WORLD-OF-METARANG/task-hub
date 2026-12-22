@@ -16,97 +16,19 @@
  *     `APPROVE (LOCKSTEP_READY)` enabling zero-breakage coordinated parallel merge.
  */
 
-export const DEFAULT_CONSUMER_GRAPH = Object.freeze({
-  "core-microservices": [
-    "web-nextjs",
-    "app-reactjs",
-    "admin-panel",
-    "world-3d-client",
-    "world-3d-server",
-    "shop-3d-web",
-    "faqhub-web",
-    "map-web",
-  ],
-  "sso-core": [
-    "sso-web",
-    "web-nextjs",
-    "app-reactjs",
-    "admin-panel",
-    "shop-3d-web",
-    "faqhub-web",
-    "map-web",
-    "ai-mcp-server",
-  ],
-  "shop-3d-api": ["shop-3d-web", "world-3d-client", "admin-panel"],
-  "faqhub-api": ["faqhub-web", "web-nextjs"],
-  "map-api": ["map-web", "world-3d-client"],
-  "shared-contracts": [
-    "shared-sdk",
-    "core-microservices",
-    "sso-core",
-    "web-nextjs",
-    "app-reactjs",
-    "world-3d-client",
-    "ai-mcp-server",
-  ],
-  "shared-sdk": [
-    "web-nextjs",
-    "app-reactjs",
-    "sso-web",
-    "shop-3d-web",
-    "faqhub-web",
-    "map-web",
-    "admin-panel",
-  ],
-  "blockchain-abi": [
-    "shared-contracts",
-    "shared-sdk",
-    "web-nextjs",
-    "app-reactjs",
-    "world-3d-client",
-  ],
-  "i18n-engine": [
-    "shared-contracts",
-    "shared-sdk",
-    "web-nextjs",
-    "app-reactjs",
-    "sso-web",
-    "shop-3d-web",
-    "faqhub-web",
-    "admin-panel",
-    "ui-ux",
-  ],
-});
+import REPO_DOMAIN_META from "../../schema/repo-domain-metadata.json" with { type: "json" };
 
-const CLIENT_CONSUMER_REPOS = new Set([
-  "web-nextjs",
-  "app-reactjs",
-  "shop-3d-web",
-  "faqhub-web",
-  "sso-web",
-  "map-web",
-  "admin-panel",
-  "world-3d-client",
-  "world-3d-server",
-  "shared-sdk",
-  "shared-contracts",
-  "core-microservices",
-  "sso-core",
-  "ai-mcp-server",
-  "ui-ux",
-]);
+const _ARBITER_META = REPO_DOMAIN_META?.cross_repo_consumer_arbiter || {};
 
-const CONSUMER_PRIORITY_ORDER = [
-  "web-nextjs",
-  "app-reactjs",
-  "world-3d-client",
-  "sso-web",
-  "shop-3d-web",
-  "faqhub-web",
-  "map-web",
-  "admin-panel",
-  "shared-sdk",
-];
+export const DEFAULT_CONSUMER_GRAPH = Object.freeze(
+  Object.fromEntries(
+    Object.entries(_ARBITER_META.default_consumer_graph || {}).map(([k, v]) => [k, Object.freeze([...v])])
+  )
+);
+
+const CLIENT_CONSUMER_REPOS = new Set(_ARBITER_META.client_consumer_repos || []);
+
+const CONSUMER_PRIORITY_ORDER = Object.freeze([...(_ARBITER_META.consumer_priority_order || [])]);
 
 const ROUTE_PATTERNS = [
   /\.(GET|POST|PUT|PATCH|DELETE|Handle|HandleFunc)\s*\(\s*["'](\/[^"']*)["']/i,

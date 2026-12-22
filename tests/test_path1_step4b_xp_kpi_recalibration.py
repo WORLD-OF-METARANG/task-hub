@@ -81,6 +81,14 @@ class TestPath1Step4bXpKpiRecalibration(unittest.TestCase):
         )
         self.assertEqual(
             rl.resolve_unclaimed_identity_label("m6hdix", roster),
+            "🆔 Roster Verified · Pending Claim",
+        )
+        self.assertEqual(
+            rl.resolve_unclaimed_identity_label("ParsaAbolhasani", roster),
+            "🆔 Internal Team · Pending HM",
+        )
+        self.assertEqual(
+            rl.resolve_unclaimed_identity_label("loveumom", roster),
             "🆔 Open-Source Contributor",
         )
         readme = (ROOT / "README.md").read_text(encoding="utf-8")

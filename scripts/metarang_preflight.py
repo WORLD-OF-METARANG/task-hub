@@ -153,14 +153,16 @@ def build_preflight_brief(
     allow_network: bool = True,
 ) -> dict[str, Any]:
     root = org_root or HUB_ROOT.parent
+    _dm = json.loads((HUB_ROOT / "schema" / "repo-domain-metadata.json").read_text(encoding="utf-8"))
+    _vr = _dm.get("preflight_vault_repos") or {}
 
     constitution = _load_json_local_or_raw(
-        root / "executive-specs" / "constitution" / "governance-constitution.json",
+        root / _vr["constitution"] / "constitution" / "governance-constitution.json",
         f"https://raw.githubusercontent.com/{ORG_NAME}/executive-specs/main/constitution/governance-constitution.json",
         allow_network=allow_network,
     )
     ratified_params_doc = _load_json_local_or_raw(
-        root / "executive-specs" / "constitution" / "ratified-domain-parameters.json",
+        root / _vr["constitution"] / "constitution" / "ratified-domain-parameters.json",
         f"https://raw.githubusercontent.com/{ORG_NAME}/executive-specs/main/constitution/ratified-domain-parameters.json",
         allow_network=allow_network,
     )
@@ -171,17 +173,17 @@ def build_preflight_brief(
         allow_network=allow_network,
     )
     edges_doc = _load_json_local_or_raw(
-        root / "repo-topology" / "topology" / "edges.json",
+        root / _vr["topology"] / "topology" / "edges.json",
         f"https://raw.githubusercontent.com/{ORG_NAME}/repo-topology/main/topology/edges.json",
         allow_network=allow_network,
     )
     dossier_index = _load_json_local_or_raw(
-        root / "audit-engine" / "catalog" / "dossier-url-index.json",
+        root / _vr["audit"] / "catalog" / "dossier-url-index.json",
         f"https://raw.githubusercontent.com/{ORG_NAME}/audit-engine/main/catalog/dossier-url-index.json",
         allow_network=allow_network,
     )
     algo_registry = _load_json_local_or_raw(
-        root / "core-algorithms" / "catalog" / "algorithms-registry.json",
+        root / _vr["algorithms"] / "catalog" / "algorithms-registry.json",
         f"https://raw.githubusercontent.com/{ORG_NAME}/core-algorithms/main/catalog/algorithms-registry.json",
         allow_network=allow_network,
     )
@@ -193,7 +195,7 @@ def build_preflight_brief(
 
     # Also pull consumer graph from ci-actions if available locally
     default_consumer_map: dict[str, list[str]] = {}
-    ca_arbiter = root / "ci-actions" / "scripts" / "cross_repo_contract_arbiter.py"
+    ca_arbiter = root / _vr["ci_actions"] / "scripts" / "cross_repo_contract_arbiter.py"
     if ca_arbiter.is_file():
         try:
             import importlib.util
@@ -229,7 +231,7 @@ def build_preflight_brief(
 
         dna_local = repo_dir / "metarang.dna.json"
         if not dna_local.is_file():
-            dna_local = root / "repo-topology" / "topology" / "dna" / f"{slug}.dna.json"
+            dna_local = root / _vr["topology"] / "topology" / "dna" / f"{slug}.dna.json"
         dna = _load_json_local_or_raw(
             dna_local,
             f"https://raw.githubusercontent.com/{ORG_NAME}/{slug}/main/metarang.dna.json",
@@ -237,7 +239,7 @@ def build_preflight_brief(
         )
 
         sym_snap = _load_json_local_or_raw(
-            root / "code-graph" / "snapshots" / "repos" / f"{slug}.symbols.json",
+            root / _vr["code_graph"] / "snapshots" / "repos" / f"{slug}.symbols.json",
             f"https://raw.githubusercontent.com/{ORG_NAME}/code-graph/main/snapshots/repos/{slug}.symbols.json",
             allow_network=False,
         )

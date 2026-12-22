@@ -109,7 +109,18 @@ def generate_all(write_local_siblings: bool = False) -> dict:
             raise ValueError(f"Secret leak blocked in GEMINI.md blueprint for {repo['slug']}")
         (out_dir / f"{repo['slug']}.GEMINI.md").write_text(content, encoding="utf-8", newline="\n")
         if repo["slug"] == "task-hub":
-            (ROOT / "GEMINI.md").write_text(content, encoding="utf-8", newline="\n")
+            gemini_fp = ROOT / "GEMINI.md"
+            merged = content
+            if gemini_fp.is_file():
+                existing = gemini_fp.read_text(encoding="utf-8")
+                m = re.search(
+                    r"(?:^---\s*\n+)?<!-- METARANG-GOV-GRAPH:START -->[\s\S]*?<!-- METARANG-GOV-GRAPH:END -->\s*$",
+                    existing,
+                    flags=re.MULTILINE,
+                )
+                if m:
+                    merged = content.rstrip() + "\n\n---\n\n" + m.group(0).lstrip("-\n").rstrip() + "\n"
+            gemini_fp.write_text(merged, encoding="utf-8", newline="\n")
         if write_local_siblings:
             sib = ROOT.parent / repo["slug"]
             if sib.is_dir() and (sib / ".git").exists() and repo["slug"] != "task-hub":

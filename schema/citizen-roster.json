@@ -4,7 +4,7 @@
   "organization": "WORLD-OF-METARANG",
   "privacy_policy": "ZERO_PII_NO_WALLET_NO_PHONE_NO_EMAIL_NO_FINANCIAL_DATA",
   "unclaimed_profile_policy": "DO_NOT_RENAME_UNCLAIMED_PROFILE_FILES_UNTIL_SELF_CLAIMED_VIA_PR",
-  "updated_at": "2026-12-22T06:45:00Z",
+  "updated_at": "2026-12-22T20:42:00Z",
   "citizens": [
     {
       "citizen_id": "HM-2000001",
@@ -13,7 +13,8 @@
       "role": "Chief Architect",
       "reporter_priority": "chief-architect",
       "anti_spoof_locked": true,
-      "profile_file_policy": "claimed_citizen_id_file"
+      "profile_file_policy": "claimed_citizen_id_file",
+      "status": "CLAIMED"
     },
     {
       "citizen_id": "HM-2000007",
@@ -22,7 +23,8 @@
       "role": "Frontend & Org Standards Lead",
       "reporter_priority": "org-lead",
       "anti_spoof_locked": true,
-      "profile_file_policy": "claimed_citizen_id_file"
+      "profile_file_policy": "claimed_citizen_id_file",
+      "status": "CLAIMED"
     },
     {
       "citizen_id": "HM-2000003",
@@ -31,7 +33,8 @@
       "role": "Logical Inspection & Media QA",
       "reporter_priority": "verified-inspector",
       "anti_spoof_locked": true,
-      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim",
+      "status": "ROSTER_VERIFIED"
     },
     {
       "citizen_id": "HM-2000005",
@@ -40,7 +43,8 @@
       "role": "Backend Golang Lead",
       "reporter_priority": "org-lead",
       "anti_spoof_locked": true,
-      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim",
+      "status": "ROSTER_VERIFIED"
     },
     {
       "citizen_id": "HM-2000010",
@@ -49,7 +53,8 @@
       "role": "SSO Core Go",
       "reporter_priority": "core-specialist",
       "anti_spoof_locked": true,
-      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim",
+      "status": "ROSTER_VERIFIED"
     },
     {
       "citizen_id": "HM-2000011",
@@ -58,7 +63,8 @@
       "role": "3D Worlds & Spatial Audio",
       "reporter_priority": "core-specialist",
       "anti_spoof_locked": true,
-      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim",
+      "status": "ROSTER_VERIFIED"
     },
     {
       "citizen_id": "HM-2000241",
@@ -67,7 +73,8 @@
       "role": "Frontend Portals",
       "reporter_priority": "core-specialist",
       "anti_spoof_locked": true,
-      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim",
+      "status": "ROSTER_VERIFIED"
     },
     {
       "citizen_id": "HM-2000491",
@@ -76,7 +83,8 @@
       "role": "Internal Index React Lead",
       "reporter_priority": "org-lead",
       "anti_spoof_locked": true,
-      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim",
+      "status": "ROSTER_VERIFIED"
     },
     {
       "citizen_id": "HM-2000692",
@@ -85,7 +93,8 @@
       "role": "Unity Server & Audio",
       "reporter_priority": "core-specialist",
       "anti_spoof_locked": true,
-      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim",
+      "status": "ROSTER_VERIFIED"
     },
     {
       "citizen_id": "HM-2000709",
@@ -94,7 +103,8 @@
       "role": "Network & DevOps",
       "reporter_priority": "core-specialist",
       "anti_spoof_locked": true,
-      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim",
+      "status": "ROSTER_VERIFIED"
     },
     {
       "citizen_id": "HM-2000748",
@@ -103,7 +113,8 @@
       "role": "Engineering",
       "reporter_priority": "core-specialist",
       "anti_spoof_locked": true,
-      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim",
+      "status": "ROSTER_VERIFIED"
     },
     {
       "citizen_id": "HM-2000749",
@@ -112,6 +123,67 @@
       "role": "Engineering",
       "reporter_priority": "core-specialist",
       "anti_spoof_locked": true,
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim",
+      "status": "ROSTER_VERIFIED"
+    },
+    {
+      "citizen_id": "HM-2000008",
+      "github_login": "m6hdix",
+      "claim_status": "verified_pending_self_claim",
+      "status": "ROSTER_VERIFIED",
+      "role": "Distinguished Systems & Core Infrastructure Engineer",
+      "reporter_priority": "org-lead",
+      "anti_spoof_locked": true,
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+    },
+    {
+      "citizen_id": null,
+      "github_login": "ParsaAbolhasani",
+      "claim_status": "VERIFIED_INTERNAL_PENDING_HM",
+      "status": "VERIFIED_INTERNAL_PENDING_HM",
+      "role": "Lead Blockchain Engineer",
+      "reporter_priority": "org-lead",
+      "anti_spoof_locked": false,
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+    },
+    {
+      "citizen_id": null,
+      "github_login": "ehsanmarkazi",
+      "claim_status": "VERIFIED_INTERNAL_PENDING_HM",
+      "status": "VERIFIED_INTERNAL_PENDING_HM",
+      "role": "Senior Core & Unity Engineer",
+      "reporter_priority": "core-specialist",
+      "anti_spoof_locked": false,
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+    },
+    {
+      "citizen_id": null,
+      "github_login": "warchief98",
+      "claim_status": "VERIFIED_INTERNAL_PENDING_HM",
+      "status": "VERIFIED_INTERNAL_PENDING_HM",
+      "role": "Senior Frontend & 3D Web Engineer",
+      "reporter_priority": "core-specialist",
+      "anti_spoof_locked": false,
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+    },
+    {
+      "citizen_id": null,
+      "github_login": "mraura-dev",
+      "claim_status": "VERIFIED_INTERNAL_PENDING_HM",
+      "status": "VERIFIED_INTERNAL_PENDING_HM",
+      "role": "SSO & Backend Engineer",
+      "reporter_priority": "core-specialist",
+      "anti_spoof_locked": false,
+      "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
+    },
+    {
+      "citizen_id": null,
+      "github_login": "HoseinNasiriShahraki",
+      "claim_status": "VERIFIED_INTERNAL_PENDING_HM",
+      "status": "VERIFIED_INTERNAL_PENDING_HM",
+      "role": "AI & NPC Systems Engineer",
+      "reporter_priority": "core-specialist",
+      "anti_spoof_locked": false,
       "profile_file_policy": "preserve_unclaimed_username_file_until_pr_claim"
     }
   ]

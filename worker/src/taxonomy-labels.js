@@ -1,3 +1,5 @@
+import REPO_DOMAIN_META from "../../schema/repo-domain-metadata.json" with { type: "json" };
+
 /**
  * Deterministic Taxonomy Label Inference & Org Label Provisioner (`MR-GOV-OPS-HARDEN-01`).
  * Ensures every WORLD-OF-METARANG/task-hub issue carries full canonical labels:
@@ -40,27 +42,26 @@ export const CANONICAL_LABEL_COLORS = Object.freeze({
   "epic:cross-repo": { color: "7C3AED", description: "تسک مشترک میان‌مخزنی (Master Epic)" },
 });
 
+const TAXONOMY_DOMAIN_OVERRIDES = Object.freeze({
+  ...(REPO_DOMAIN_META?.taxonomy_domain_overrides || {}),
+});
+const HUB_EXEMPT_REPOS = new Set(REPO_DOMAIN_META?.hub_exempt_repos || []);
+const SENTINEL_ALL_REPOS_RE = /^all[-_]\d+[-_]repos$/i;
+
 const VALID_DOMAINS = new Set([
   "ui-ux", "react", "nextjs", "golang", "laravel",
   "unity", "3d-assets", "blockchain", "ai-mcp", "gis", "devops",
 ]);
 
-const SENTINEL_ALL_REPOS = new Set([
-  "all-39-repos", "all-40-repos", "all_39_repos", "all_40_repos",
-]);
-
 const IGNORED_REPO_TOKENS = new Set([
-  "", "none", "n/a", "-", "null", "undefined", ...SENTINEL_ALL_REPOS,
+  "", "none", "n/a", "-", "null", "undefined",
 ]);
+function isAllReposSentinel(t) { return SENTINEL_ALL_REPOS_RE.test(String(t || "").trim()); }
+function isIgnoredRepoToken(t) { const l = String(t || "").trim().toLowerCase(); return IGNORED_REPO_TOKENS.has(l) || isAllReposSentinel(l); }
 
 export function mapRepoToDomain(repoSlug, repoEntry = null) {
   const clean = String(repoSlug || "").replace(/^WORLD-OF-METARANG\//i, "").trim().toLowerCase();
-  if (clean === "ui-ux") return "ui-ux";
-  if (clean === "app-reactjs") return "react";
-  if (clean === "admin-panel" || clean === "shop-3d-api" || clean === "faqhub-api") return "laravel";
-  if (clean === "map-api" || clean === "geo-maps") return "gis";
-  if (clean === "assets-3d-models") return "3d-assets";
-  if (clean === "world-3d-client" || clean === "world-3d-server") return "unity";
+  if (TAXONOMY_DOMAIN_OVERRIDES[clean]) return TAXONOMY_DOMAIN_OVERRIDES[clean];
 
   const br = String(repoEntry?.science_branch || "").trim().toLowerCase();
   if (br === "ui-ux-design-systems") return "ui-ux";
@@ -110,30 +111,30 @@ export function inferIssueTaxonomyLabels(issue, repoRegistry = null, existingMet
       .trim();
 
   let targetRepo = cleanSlug(existingMeta?.target_repo || "");
-  if (!targetRepo || IGNORED_REPO_TOKENS.has(targetRepo.toLowerCase())) {
+  if (!targetRepo || isIgnoredRepoToken(targetRepo)) {
     const existingTarget = existingLabels.find((l) => l.startsWith("target:"));
     if (existingTarget) {
       targetRepo = existingTarget.slice("target:".length).trim();
     }
   }
-  if (!targetRepo || IGNORED_REPO_TOKENS.has(targetRepo.toLowerCase())) {
+  if (!targetRepo || isIgnoredRepoToken(targetRepo)) {
     const orgMentions = [...`${title}\n${body}`.matchAll(/WORLD-OF-METARANG\/([a-zA-Z0-9._-]+)/g)]
       .map((m) => m[1])
       .filter((s) => repoByLower.has(s.toLowerCase()));
     const nonHub = orgMentions.find((s) => s.toLowerCase() !== hubRepo.toLowerCase());
     targetRepo = nonHub || orgMentions[0] || "";
   }
-  if (!targetRepo || IGNORED_REPO_TOKENS.has(targetRepo.toLowerCase())) {
+  if (!targetRepo || isIgnoredRepoToken(targetRepo)) {
     // Match known repo slugs inside backticks or word boundaries
     for (const [lowerSlug, entry] of repoByLower.entries()) {
-      if (lowerSlug === ".github" || lowerSlug === hubRepo.toLowerCase()) continue;
+      if (HUB_EXEMPT_REPOS.has(lowerSlug) || lowerSlug === hubRepo.toLowerCase()) continue;
       if (`${title}\n${body}`.toLowerCase().includes(lowerSlug)) {
         targetRepo = entry.name || lowerSlug;
         break;
       }
     }
   }
-  if (!targetRepo || IGNORED_REPO_TOKENS.has(targetRepo.toLowerCase())) {
+  if (!targetRepo || isIgnoredRepoToken(targetRepo)) {
     targetRepo = hubRepo;
   }
   // Normalize casing from registry if known
@@ -147,12 +148,12 @@ export function inferIssueTaxonomyLabels(issue, repoRegistry = null, existingMet
     .map((s) => cleanSlug(s))
     .filter(Boolean);
   const mentionsAllRepos =
-    sharedTokens.some((t) => SENTINEL_ALL_REPOS.has(t.toLowerCase())) ||
+    sharedTokens.some((t) => isAllReposSentinel(t)) ||
     /\b(all[-_](39|40)[-_]repos)\b|39 مخزن|40 مخزن|۳۹ مخزن|۴۰ مخزن|12 مخزن|۱۲ مخزن|موج\s*[1-3۱-۳]/i.test(title);
 
   const involvedRepos = new Set([targetRepo.toLowerCase()]);
   for (const tok of sharedTokens) {
-    if (!IGNORED_REPO_TOKENS.has(tok.toLowerCase())) involvedRepos.add(tok.toLowerCase());
+    if (!isIgnoredRepoToken(tok)) involvedRepos.add(tok.toLowerCase());
   }
   const repoCountHintMatch = title.match(/\((\d+)\s*مخزن/);
   const hintedRepoCount = repoCountHintMatch ? Number(repoCountHintMatch[1]) : 0;

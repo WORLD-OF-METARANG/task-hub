@@ -222,8 +222,13 @@ def compute_effective_incident_penalties(record):
 
     forgiveness_pct = float(record.get("self_remediation_forgiveness_pct", 75) or 75)
     remed_status = str(record.get("remediation_status") or "").strip().upper()
+    calibration_reason = str(record.get("calibration_reason") or "").strip().upper()
+    is_calibrated_excluded = calibration_reason == "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT"
     is_self_remediated = remed_status == "SELF_REMEDIATED" or bool(record.get("self_remediated"))
-    if is_self_remediated:
+    if is_calibrated_excluded:
+        active_author_xp = 0.0
+        forgiven_xp = 0.0
+    elif is_self_remediated:
         active_author_xp = round(base_escalated * (1.0 - forgiveness_pct / 100.0), 1)
         forgiven_xp = round(abs(base_escalated - active_author_xp), 1)
     else:
@@ -248,10 +253,11 @@ def compute_effective_incident_penalties(record):
         "base_xp_penalty": round(base, 1),
         "repeat_escalation_multiplier": mult,
         "base_escalated_penalty_xp": base_escalated,
-        "effective_xp_penalty": base_escalated,
+        "effective_xp_penalty": 0.0 if is_calibrated_excluded else base_escalated,
         "effective_penalty_xp": active_author_xp,
         "forgiven_xp": forgiven_xp,
         "active_author_xp": active_author_xp,
+        "calibrated_excluded": is_calibrated_excluded,
         "preview_miss_applicable": pm_applicable,
         "preview_miss_xp": pm_xp,
     }
@@ -669,6 +675,10 @@ def resolve_unclaimed_identity_label(github_login, roster_map=None):
     """Returns clean unclaimed identity label without repeating @handle (never renames profile files)."""
     gh_lower = normalize_github_login(github_login).lower()
     if roster_map and gh_lower in roster_map:
+        entry = roster_map[gh_lower] or {}
+        status = str(entry.get("status") or entry.get("claim_status") or "").strip().upper()
+        if status == "VERIFIED_INTERNAL_PENDING_HM" or not entry.get("citizen_id"):
+            return "🆔 Internal Team · Pending HM"
         return "🆔 Roster Verified · Pending Claim"
     return "🆔 Open-Source Contributor"
 
@@ -703,6 +713,8 @@ def compute_contributor_kpi(st):
     sev_weights = {"CRITICAL": 3.0, "HIGH": 1.5, "MEDIUM": 0.75}
     weighted_faults = 0.0
     for inc in st.get("accountability_incidents") or []:
+        if str(inc.get("calibration_reason") or "").strip().upper() == "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT":
+            continue
         sev = str(inc.get("severity") or "MEDIUM").upper()
         w = sev_weights.get(sev, 0.75)
         remed_u = str(inc.get("remediation_status") or "").strip().upper()
@@ -1479,7 +1491,7 @@ def render_contributor_profile_markdown(st, roster_map=None):
 
 README_I18N_LABELS = {
     "en": {
-        "heading": "### 🏆 Unified All-Contributor Hall of Fame & Net XP Leaderboard (41 Repositories) | تالار افتخارات و رتبه‌بندی جامع ۴۱ مخزن",
+        "heading": "### 🏆 Unified All-Contributor Hall of Fame & Net XP Leaderboard | تالار افتخارات و رتبه‌بندی جامع مشارکت‌کنندگان",
         "subtitle": "Transparent multi-ledger ranking across all 41 `WORLD-OF-METARANG` repositories: `Net XP = Live Task-Hub XP + Historical-Verified Task XP + Supervisor/Arbiter Review XP (20%) - Active Accountability Penalties` (strictly no zero floor).",
         "cols": ("Rank", "Developer", "Profile ID / Status", "Career Tier", "Live XP", "Historical XP", "Supervisor (+20%)", "Penalties", "Net Total XP", "HT-* Tasks", "Portfolio"),
         "resume_lbl": "📘 Resume",

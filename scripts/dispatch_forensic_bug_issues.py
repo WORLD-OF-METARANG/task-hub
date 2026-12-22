@@ -53,57 +53,13 @@ REQUIRED_ISSUE_FIELDS = (
 )
 
 # Parent domain remediation trackers in WORLD-OF-METARANG/task-hub (#77..#84 + #131 for audit-engine)
-PARENT_TRACKER_MAP = {
-    # #77 MR-AUDIT-REM-01: 3D Marketplace & Assets
-    "shop-3d-web": {"number": 77, "uid": "MR-AUDIT-REM-01", "cluster": "3D Marketplace & Assets"},
-    "shop-3d-api": {"number": 77, "uid": "MR-AUDIT-REM-01", "cluster": "3D Marketplace & Assets"},
-    "assets-3d-models": {"number": 77, "uid": "MR-AUDIT-REM-01", "cluster": "3D Marketplace & Assets"},
-    # #78 MR-AUDIT-REM-02: Core Backend, SSO & API Security
-    "sso-web": {"number": 78, "uid": "MR-AUDIT-REM-02", "cluster": "Core Backend, SSO & API Security"},
-    "core-microservices": {"number": 78, "uid": "MR-AUDIT-REM-02", "cluster": "Core Backend, SSO & API Security"},
-    "sso-core": {"number": 78, "uid": "MR-AUDIT-REM-02", "cluster": "Core Backend, SSO & API Security"},
-    "admin-panel": {"number": 78, "uid": "MR-AUDIT-REM-02", "cluster": "Core Backend, SSO & API Security"},
-    "security-http3-api": {"number": 78, "uid": "MR-AUDIT-REM-02", "cluster": "Core Backend, SSO & API Security"},
-    # #79 MR-AUDIT-REM-03: DevSecOps & Git Governance
-    ".github": {"number": 79, "uid": "MR-AUDIT-REM-03", "cluster": "DevSecOps & Git Governance"},
-    "ci-actions": {"number": 79, "uid": "MR-AUDIT-REM-03", "cluster": "DevSecOps & Git Governance"},
-    "github-bale-router": {"number": 79, "uid": "MR-AUDIT-REM-03", "cluster": "DevSecOps & Git Governance"},
-    # #80 MR-AUDIT-REM-04: Knowledge Base, AI & Media
-    "faqhub-web": {"number": 80, "uid": "MR-AUDIT-REM-04", "cluster": "Knowledge Base, AI & Media"},
-    "faqhub-api": {"number": 80, "uid": "MR-AUDIT-REM-04", "cluster": "Knowledge Base, AI & Media"},
-    "ai-mcp-server": {"number": 80, "uid": "MR-AUDIT-REM-04", "cluster": "Knowledge Base, AI & Media"},
-    "ai-npc-engine": {"number": 80, "uid": "MR-AUDIT-REM-04", "cluster": "Knowledge Base, AI & Media"},
-    "metarang-media": {"number": 80, "uid": "MR-AUDIT-REM-04", "cluster": "Knowledge Base, AI & Media"},
-    # #81 MR-AUDIT-REM-05: Task, Algorithms & Code Graph
-    "task-hub": {"number": 81, "uid": "MR-AUDIT-REM-05", "cluster": "Task, Algorithms & Code Graph"},
-    "repo-topology": {"number": 81, "uid": "MR-AUDIT-REM-05", "cluster": "Task, Algorithms & Code Graph"},
-    "core-algorithms": {"number": 81, "uid": "MR-AUDIT-REM-05", "cluster": "Task, Algorithms & Code Graph"},
-    "code-graph": {"number": 81, "uid": "MR-AUDIT-REM-05", "cluster": "Task, Algorithms & Code Graph"},
-    "shared-contracts": {"number": 81, "uid": "MR-AUDIT-REM-05", "cluster": "Task, Algorithms & Code Graph"},
-    "shared-sdk": {"number": 81, "uid": "MR-AUDIT-REM-05", "cluster": "Task, Algorithms & Code Graph"},
-    "executive-specs": {"number": 81, "uid": "MR-AUDIT-REM-05", "cluster": "Task, Algorithms & Code Graph"},
-    # #82 MR-AUDIT-REM-06: UI/UX, Frontend & i18n
-    "web-nextjs": {"number": 82, "uid": "MR-AUDIT-REM-06", "cluster": "UI/UX, Frontend & i18n"},
-    "app-reactjs": {"number": 82, "uid": "MR-AUDIT-REM-06", "cluster": "UI/UX, Frontend & i18n"},
-    "i18n-engine": {"number": 82, "uid": "MR-AUDIT-REM-06", "cluster": "UI/UX, Frontend & i18n"},
-    "ui-ux": {"number": 82, "uid": "MR-AUDIT-REM-06", "cluster": "UI/UX, Frontend & i18n"},
-    # #83 MR-AUDIT-REM-07: Unity 3D World & National GIS Map
-    "map-web": {"number": 83, "uid": "MR-AUDIT-REM-07", "cluster": "Unity 3D World & National GIS Map"},
-    "map-api": {"number": 83, "uid": "MR-AUDIT-REM-07", "cluster": "Unity 3D World & National GIS Map"},
-    "world-3d-client": {"number": 83, "uid": "MR-AUDIT-REM-07", "cluster": "Unity 3D World & National GIS Map"},
-    "world-3d-server": {"number": 83, "uid": "MR-AUDIT-REM-07", "cluster": "Unity 3D World & National GIS Map"},
-    "geo-maps": {"number": 83, "uid": "MR-AUDIT-REM-07", "cluster": "Unity 3D World & National GIS Map"},
-    # #84 MR-AUDIT-REM-08: Web3, Blockchain & DeFi
-    "token-psc": {"number": 84, "uid": "MR-AUDIT-REM-08", "cluster": "Web3, Blockchain & DeFi"},
-    "token-psd": {"number": 84, "uid": "MR-AUDIT-REM-08", "cluster": "Web3, Blockchain & DeFi"},
-    "contracts-citizen-levels": {"number": 84, "uid": "MR-AUDIT-REM-08", "cluster": "Web3, Blockchain & DeFi"},
-    "contracts-sovereign-assets": {"number": 84, "uid": "MR-AUDIT-REM-08", "cluster": "Web3, Blockchain & DeFi"},
-    "defi-uniswap-liquidity": {"number": 84, "uid": "MR-AUDIT-REM-08", "cluster": "Web3, Blockchain & DeFi"},
-    "blockchain-abi": {"number": 84, "uid": "MR-AUDIT-REM-08", "cluster": "Web3, Blockchain & DeFi"},
-    "dao-governance": {"number": 84, "uid": "MR-AUDIT-REM-08", "cluster": "Web3, Blockchain & DeFi"},
-    # #131 MR-AUDIT-REM-09: Autonomous Audit Engine & Compliance Vault
-    "audit-engine": {"number": 131, "uid": "MR-AUDIT-REM-09", "cluster": "Autonomous Audit Engine & Compliance Vault"},
-}
+def _load_domain_meta() -> dict:
+    fp = HUB_ROOT / "schema" / "repo-domain-metadata.json"
+    return json.loads(fp.read_text(encoding="utf-8")) if fp.is_file() else {}
+
+
+_DOMAIN_META = _load_domain_meta()
+PARENT_TRACKER_MAP = dict(_DOMAIN_META.get("forensic_parent_tracker_by_repo", {}))
 
 # Verified already-closed findings on main (pre-checked against live repos & tests)
 ALREADY_CLOSED_FINDINGS = {
@@ -149,49 +105,7 @@ ALREADY_CLOSED_FINDINGS = {
     },
 }
 
-REPO_DOMAIN_LABEL_MAP = {
-    "core-microservices": "golang",
-    "sso-core": "golang",
-    "world-3d-server": "golang",
-    "admin-panel": "laravel",
-    "faqhub-api": "laravel",
-    "map-api": "laravel",
-    "shop-3d-api": "laravel",
-    "web-nextjs": "nextjs",
-    "faqhub-web": "nextjs",
-    "map-web": "nextjs",
-    "shop-3d-web": "nextjs",
-    "sso-web": "nextjs",
-    "app-reactjs": "react",
-    "ui-ux": "ui-ux",
-    "i18n-engine": "ui-ux",
-    "world-3d-client": "unity",
-    "assets-3d-models": "3d-assets",
-    "geo-maps": "gis",
-    "token-psc": "blockchain",
-    "token-psd": "blockchain",
-    "contracts-citizen-levels": "blockchain",
-    "contracts-sovereign-assets": "blockchain",
-    "defi-uniswap-liquidity": "blockchain",
-    "blockchain-abi": "blockchain",
-    "dao-governance": "blockchain",
-    "ai-mcp-server": "ai-mcp",
-    "ai-npc-engine": "ai-mcp",
-    "code-graph": "ai-mcp",
-    "metarang-media": "ai-mcp",
-    "multiverse-foundation": "ai-mcp",
-    ".github": "devops",
-    "ci-actions": "devops",
-    "github-bale-router": "devops",
-    "security-http3-api": "devops",
-    "audit-engine": "devops",
-    "task-hub": "devops",
-    "repo-topology": "devops",
-    "core-algorithms": "devops",
-    "shared-contracts": "devops",
-    "shared-sdk": "devops",
-    "executive-specs": "devops",
-}
+REPO_DOMAIN_LABEL_MAP = dict(_DOMAIN_META.get("forensic_domain_by_repo", {}))
 
 SEVERITY_FA_LABEL = {
     "CRITICAL": "بحرانی (CRITICAL)",
@@ -379,49 +293,7 @@ def extract_dossier_finding_detail(item):
     return summary_en, verification_cmd
 
 
-CANONICAL_DOSSIER_CATEGORY_BY_REPO = {
-    ".github": "devops-cybersecurity",
-    "admin-panel": "frontend-engineering",
-    "ai-mcp-server": "ai-mcp-graph",
-    "ai-npc-engine": "ai-mcp-graph",
-    "app-reactjs": "frontend-engineering",
-    "assets-3d-models": "3d-spatial-unity",
-    "audit-engine": "devops-cybersecurity",
-    "blockchain-abi": "blockchain-cryptography",
-    "ci-actions": "devops-cybersecurity",
-    "code-graph": "ai-mcp-graph",
-    "contracts-citizen-levels": "blockchain-cryptography",
-    "contracts-sovereign-assets": "blockchain-cryptography",
-    "core-algorithms": "architecture-topology",
-    "core-microservices": "backend-distributed",
-    "dao-governance": "blockchain-cryptography",
-    "defi-uniswap-liquidity": "blockchain-cryptography",
-    "executive-specs": "architecture-topology",
-    "faqhub-api": "backend-distributed",
-    "faqhub-web": "frontend-engineering",
-    "geo-maps": "3d-spatial-unity",
-    "github-bale-router": "devops-cybersecurity",
-    "i18n-engine": "ui-ux-design-systems",
-    "map-api": "3d-spatial-unity",
-    "map-web": "3d-spatial-unity",
-    "metarang-media": "ai-mcp-graph",
-    "multiverse-foundation": "ai-mcp-graph",
-    "repo-topology": "architecture-topology",
-    "security-http3-api": "devops-cybersecurity",
-    "shared-contracts": "architecture-topology",
-    "shared-sdk": "frontend-engineering",
-    "shop-3d-api": "backend-distributed",
-    "shop-3d-web": "frontend-engineering",
-    "sso-core": "backend-distributed",
-    "sso-web": "frontend-engineering",
-    "task-hub": "architecture-topology",
-    "token-psc": "blockchain-cryptography",
-    "token-psd": "blockchain-cryptography",
-    "ui-ux": "ui-ux-design-systems",
-    "web-nextjs": "frontend-engineering",
-    "world-3d-client": "3d-spatial-unity",
-    "world-3d-server": "3d-spatial-unity",
-}
+CANONICAL_DOSSIER_CATEGORY_BY_REPO = dict(_DOMAIN_META.get("canonical_dossier_category_by_repo", {}))
 
 AUDIT_ENGINE_BLOB_BASE = "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main"
 DOSSIER_URL_INDEX_PATH = ORG_ROOT / "audit-engine" / "catalog" / "dossier-url-index.json"

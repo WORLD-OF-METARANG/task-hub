@@ -59,3 +59,25 @@ def test_granular_category_classification():
     assert mfl.normalize_finding_category({"title": "KV write quota exhaustion", "location": "rateLimiter.ts"}) == "dos-or-resource-exhaustion"
     assert mfl.normalize_finding_category({"title": "Unescaped microdata XSS", "location": "build-seo.mjs"}) == "xss-or-html-injection"
     assert mfl.normalize_finding_category({"title": "Missing security-gate in metarang-core.yml", "location": ".github/workflows/metarang-core.yml"}) == "ci-workflow-governance-defect"
+
+
+def test_gap_gov_013_migration_bootstrap_merge_and_readme_exclusion():
+    for subj in (
+        "Merge pull request #62 from iranpsc/cursor/verify-kubeconfig-7af5",
+        "Create README.md",
+        "feat(audit-engine): launch Two-Plane 408-signal auditor (MR-AUDIT-02-REPO-BOOTSTRAP) (#2)",
+        "feat(intel-catalog): archive 8-branch 40-repo technical catalog (MR-README-00-INTEL-MESH) (#6)",
+        "feat(security): migrate security-gate into ci-actions v2.2.0",
+    ):
+        assert mfl.is_excluded_migration_bootstrap_or_merge_commit(subj) is True
+    assert mfl.is_excluded_migration_bootstrap_or_merge_commit("fix(api): prevent SQL injection (#88)") is False
+
+    import rebuild_ledgers as rl
+    cal = rl.compute_effective_incident_penalties({
+        "severity": "HIGH",
+        "base_xp_penalty": -400.0,
+        "effective_xp_penalty": -1400.0,
+        "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
+    })
+    assert cal["active_author_xp"] == 0.0
+    assert cal["calibrated_excluded"] is True

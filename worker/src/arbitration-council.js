@@ -913,6 +913,7 @@ export function extractArbitrationBoxMarkers(markdown = "") {
 export function hasMatchingSameShaArbitrationBox(entries = [], target = {}) {
   const expectedKey = buildArbitrationDedupKey(target);
   if (!expectedKey || !target.headSha) return false;
+  const expectedVerdict = target.verdict ? String(target.verdict).trim().toUpperCase() : "";
   for (const entry of Array.isArray(entries) ? entries : []) {
     const body = typeof entry === "string" ? entry : String(entry?.body || "");
     if (!body || !body.includes(ARBITRATION_BOX_MARKER_PREFIX)) continue;
@@ -925,6 +926,9 @@ export function hasMatchingSameShaArbitrationBox(entries = [], target = {}) {
         evaluationKind: m.kind,
       });
       if (candidateKey === expectedKey) {
+        if (expectedVerdict && String(m.verdict || "").trim().toUpperCase() !== expectedVerdict) {
+          continue;
+        }
         return true;
       }
     }
@@ -1725,20 +1729,21 @@ async function ensureRepoLabelExists(env, helpers, repoSlug, labelName) {
   }
 }
 
-async function detectSameShaAlreadyPosted(env, helpers, { org, repoSlug, prNumber, headSha, evaluationKind, dedupKey }) {
+async function detectSameShaAlreadyPosted(env, helpers, { org, repoSlug, prNumber, headSha, evaluationKind, dedupKey, verdict = "" }) {
   if (!headSha) return false;
-  if (SEEN_ARBITRATION_DELIVERIES.has(dedupKey)) {
+  const scopedKey = verdict ? `${dedupKey}:${String(verdict).trim().toUpperCase()}` : dedupKey;
+  if (SEEN_ARBITRATION_DELIVERIES.has(scopedKey)) {
     return true;
   }
 
-  const target = { repo: repoSlug, prNumber, headSha, evaluationKind };
+  const target = { repo: repoSlug, prNumber, headSha, evaluationKind, verdict };
   try {
     const existingReviews = await helpers.ghFetch(
       env,
       `/repos/${org}/${repoSlug}/pulls/${prNumber}/reviews?per_page=100`
     );
     if (Array.isArray(existingReviews) && hasMatchingSameShaArbitrationBox(existingReviews, target)) {
-      recordSeenArbitrationKey(dedupKey);
+      recordSeenArbitrationKey(scopedKey);
       return true;
     }
   } catch {
@@ -1751,7 +1756,7 @@ async function detectSameShaAlreadyPosted(env, helpers, { org, repoSlug, prNumbe
       `/repos/${org}/${repoSlug}/issues/${prNumber}/comments?per_page=100`
     );
     if (Array.isArray(existingComments) && hasMatchingSameShaArbitrationBox(existingComments, target)) {
-      recordSeenArbitrationKey(dedupKey);
+      recordSeenArbitrationKey(scopedKey);
       return true;
     }
   } catch {
@@ -2142,8 +2147,9 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
     });
   }
 
-  // 5. Same-SHA Retry Guard ONLY — deduplicate strictly on (repo, pr_number, head_sha, evaluation_kind).
-  //    Every new commit SHA appends a fresh chronological box; earlier comments are NEVER PATCHed.
+  // 5. Same-SHA Retry Guard ONLY — deduplicate strictly on (repo, pr_number, head_sha, evaluation_kind, verdict).
+  //    Every new commit SHA (or post-CI VETO -> APPROVE upgrade) appends a fresh chronological box; earlier comments are NEVER PATCHed.
+  const verdictDedupKey = `${evaluation.dedupKey}:${evaluation.verdict}`;
   const duplicateRetrySkipped = await detectSameShaAlreadyPosted(env, helpers, {
     org,
     repoSlug,
@@ -2151,6 +2157,7 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
     headSha,
     evaluationKind,
     dedupKey: evaluation.dedupKey,
+    verdict: evaluation.verdict,
   });
 
   // 6. Publish deterministic GitHub Check Run (`governance-arbitration-quorum`)
@@ -2226,7 +2233,7 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
         event: reviewEvent,
         head_sha: headSha,
       };
-      recordSeenArbitrationKey(evaluation.dedupKey);
+      recordSeenArbitrationKey(verdictDedupKey);
     } catch (err) {
       reviewSubmitted = { error: err?.message || String(err), event: reviewEvent };
       try {
@@ -2243,7 +2250,7 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
           head_sha: headSha,
           fallback_from: reviewEvent,
         };
-        recordSeenArbitrationKey(evaluation.dedupKey);
+        recordSeenArbitrationKey(verdictDedupKey);
       } catch (commentErr) {
         timelinePost = {
           channel: "failed",
@@ -2265,7 +2272,7 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
         id: cm?.id || null,
         head_sha: headSha,
       };
-      recordSeenArbitrationKey(evaluation.dedupKey);
+      recordSeenArbitrationKey(verdictDedupKey);
     } catch (commentErr) {
       timelinePost = {
         channel: "failed",

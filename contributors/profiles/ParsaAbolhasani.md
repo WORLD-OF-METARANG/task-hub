@@ -1,18 +1,18 @@
-# رزومه بین‌المللی متن‌باز — @ParsaAbolhasani (🆔 Open-Source Contributor)
+# رزومه بین‌المللی متن‌باز — @ParsaAbolhasani (🆔 Internal Team · Pending HM)
 
-![Net XP Balance](https://img.shields.io/badge/Net_XP-%2B27%2C775.0%20XP-16a34a?style=for-the-badge) ![Unclaimed Profile](https://img.shields.io/badge/Status-Open--Source%20Contributor-f59e0b?style=flat-square)
+![Net XP Balance](https://img.shields.io/badge/Net_XP-%2B27%2C925.0%20XP-16a34a?style=for-the-badge) ![Unclaimed Profile](https://img.shields.io/badge/Status-Roster%20Verified%20%C2%B7%20Pending%20Claim-f59e0b?style=flat-square)
 
 **Verified International Open-Source Engineering Portfolio — `WORLD-OF-METARANG`**
 
 - **ارگانیزیشن مرجع (Organization):** [`WORLD-OF-METARANG`](https://github.com/WORLD-OF-METARANG)
-- **شناسه شهروندی (Citizen-ID):** `🆔 Open-Source Contributor`
+- **شناسه شهروندی (Citizen-ID):** `🆔 Internal Team · Pending HM`
 - **نشان سطح تخصصی (Engineering Tier):** 🏛️ Grand Architect / معمار ارشد
-- **تراز خالص کل XP (Net XP Balance):** $\color{#16a34a}{\textbf{+27,775.0\ XP}}$
+- **تراز خالص کل XP (Net XP Balance):** $\color{#16a34a}{\textbf{+27,925.0\ XP}}$
   - امتیاز زنده `task-hub` (Live Verified XP): $\color{#64748b}{\textbf{0.0\ XP}}$
   - امتیاز تاریخی تاییدشده (Historical-Verified Task XP): $\color{#16a34a}{\textbf{+28,875.0\ XP}}$
   - امتیاز بازبینی، ضمانت کد و داوری نهایی سرپرست — ۲۰٪ (Supervisor/Arbiter Review XP): $\color{#64748b}{\textbf{0.0\ XP}}$
-  - جرائم پاسخگویی فعال (Active Accountability Penalties): $\color{#dc2626}{\textbf{-1,100.0\ XP}}$ (Author: $\color{#dc2626}{\textbf{-1,100.0\ XP}}$ · Preview Miss 33%: $\color{#64748b}{\textbf{0.0\ XP}}$)
-- **شاخص کیفیت مهندسی (Hist-KPI):** `Hist-KPI: 79.7/100`
+  - جرائم پاسخگویی فعال (Active Accountability Penalties): $\color{#dc2626}{\textbf{-950.0\ XP}}$ (Author: $\color{#dc2626}{\textbf{-950.0\ XP}}$ · Preview Miss 33%: $\color{#64748b}{\textbf{0.0\ XP}}$)
+- **شاخص کیفیت مهندسی (Hist-KPI):** `Hist-KPI: 80.7/100`
 - **دامنه مشارکت (Activity Footprint):** `✅ 0 Tasks (0 PRs)` · `📜 75 HT-*` · `0` بازبینی داوری سرپرست (+20%) · `4` خطای منتسب · `0` Preview Miss در `6` مخزن (`blockchain-abi, contracts-citizen-levels, contracts-sovereign-assets, defi-uniswap-liquidity, token-psc, token-psd`)
 
 > 🪪 **پروفایل Unclaimed (در انتظار اتصال شناسه شهروندی):** با مرج اولین Pull Request شامل `Citizen-ID: HM-XXXXXXX` در هر یک از مخازن `WORLD-OF-METARANG`، تمام تسک‌های تاریخی (`HT-*`)، امتیاز داوری سرپرست و کارنامه پاسخگویی این صفحه به‌صورت خودکار به رزومه رسمی `contributors/profiles/HM-XXXXXXX.md` منتقل شده و فایل `contributors/profiles/ParsaAbolhasani.md` حذف می‌گردد.
@@ -111,7 +111,7 @@
 
 | شناسه حادثه | یافته | مخزن | نقش | شدت | ضریب تکرار | وضعیت خوداصلاحی / اعتراض | کسر امتیاز | موقعیت کد |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| `INC-2026-CONTRA-010` | `SEC-SOV-04` | `contracts-sovereign-assets` | Author | **MEDIUM** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-150.0\ XP}}$ | `README.md:1-30; The Aryana Island/lib/ & The Middle Tower/lib/; The Earth NFT/; .github/workflows/metarang-core.yml:34` |
+| `INC-2026-CONTRA-010` | `SEC-SOV-04` | `contracts-sovereign-assets` | Author | **MEDIUM** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#64748b}{\textbf{0.0\ XP}}$ | `README.md:1-30; The Aryana Island/lib/ & The Middle Tower/lib/; The Earth NFT/; .github/workflows/metarang-core.yml:34` |
 | `INC-2026-CONTRA-024` | `SEC-CLV-03` | `contracts-citizen-levels` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `tokens/PSDToken.sol:18 vs token-psd/PSD.sol:15; blockchain-abi/dist/index.json; shared-sdk/src/contracts/abis.ts` |
 | `INC-2026-DEFIUN-025` | `SEC-DEFI-02` | `defi-uniswap-liquidity` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `scripts/uniswap-config.js:49-50; scripts/deploy-uniswap-pool.js:94-104,170-182,211-215` |
 | `INC-2026-DEFIUN-026` | `SEC-DEFI-04` | `defi-uniswap-liquidity` | Author | **MEDIUM** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-150.0\ XP}}$ | `scripts/deploy-uniswap-pool.js:123-128,166-167,198-205; .github/workflows/metarang-core.yml:34` |

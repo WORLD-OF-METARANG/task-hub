@@ -105,6 +105,35 @@ class TestPath1Step3SheetsAndAbout(unittest.TestCase):
         self.assertEqual(res[1][1], "=1+1")
         self.assertEqual(res[1][2], "https://linkedin.com/custom")
 
+    def test_gcp_sync_protection_unprotected_ranges_validation_and_code_gs_stub(self):
+        code_gs = HUB_ROOT / "apps-script" / "Code.gs"
+        self.assertTrue(code_gs.is_file())
+
+        contract = json.loads((HUB_ROOT / "schema" / "master-sheet-contract.json").read_text(encoding="utf-8"))
+        disc_spec = next(t for t in contract["tabs"] if t["sheet_name"] == "Discussions_Queue")
+        prot = pmsg.build_protection_request(disc_spec, 1003, ["owner@example.com", "sa@example.iam.gserviceaccount.com"])
+        unprot = prot["addProtectedRange"]["protectedRange"].get("unprotectedRanges")
+        self.assertEqual(len(unprot), 1)
+        self.assertEqual(unprot[0]["startRowIndex"], 1)
+        self.assertEqual(unprot[0]["startColumnIndex"], 15)
+        self.assertEqual(unprot[0]["endColumnIndex"], 21)
+
+        issues_spec = next(t for t in contract["tabs"] if t["sheet_name"] == "Issues_Queue")
+        slugs = pmsg.load_active_repo_slugs(contract)
+        self.assertGreaterEqual(len(slugs), 41)
+        val_reqs = pmsg.build_validation_expansion_requests(issues_spec, 1002, issues_spec["headers"], 50, slugs)
+        self.assertEqual(len(val_reqs), 1)
+        cond = val_reqs[0]["setDataValidation"]["rule"]["condition"]
+        self.assertEqual(cond["type"], "ONE_OF_LIST")
+        self.assertEqual(len(cond["values"]), len(slugs))
+
+        links_path = HUB_ROOT / contract["public_links_path"]
+        live_sheets = {t["sheet_name"]: {"properties": {"sheetId": idx}} for idx, t in enumerate(contract["tabs"], 1)}
+        committed_links = json.loads(links_path.read_text(encoding="utf-8"))
+        self.assertTrue(pmsg._should_skip_unchanged(committed_links["manifest_sha256"], live_sheets, contract, links_path, force=False))
+        self.assertFalse(pmsg._should_skip_unchanged(committed_links["manifest_sha256"], live_sheets, contract, links_path, force=True))
+        self.assertFalse(pmsg._should_skip_unchanged("different_sha", live_sheets, contract, links_path, force=False))
+
 
 if __name__ == "__main__":
     unittest.main()

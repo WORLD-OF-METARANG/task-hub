@@ -1,11 +1,11 @@
-# رزومه بین‌المللی متن‌باز — @m6hdix (🆔 Open-Source Contributor)
+# رزومه بین‌المللی متن‌باز — @m6hdix (🆔 Roster Verified · Pending Claim)
 
-![Net XP Balance](https://img.shields.io/badge/Net_XP-%2B49%2C030.0%20XP-16a34a?style=for-the-badge) ![Unclaimed Profile](https://img.shields.io/badge/Status-Open--Source%20Contributor-f59e0b?style=flat-square)
+![Net XP Balance](https://img.shields.io/badge/Net_XP-%2B49%2C030.0%20XP-16a34a?style=for-the-badge) ![Unclaimed Profile](https://img.shields.io/badge/Status-Roster%20Verified%20%C2%B7%20Pending%20Claim-f59e0b?style=flat-square)
 
 **Verified International Open-Source Engineering Portfolio — `WORLD-OF-METARANG`**
 
 - **ارگانیزیشن مرجع (Organization):** [`WORLD-OF-METARANG`](https://github.com/WORLD-OF-METARANG)
-- **شناسه شهروندی (Citizen-ID):** `🆔 Open-Source Contributor`
+- **شناسه شهروندی (Citizen-ID):** `🆔 Roster Verified · Pending Claim`
 - **نشان سطح تخصصی (Engineering Tier):** 🌌 Distinguished Systems Architect / معمار ممتاز سیستم‌ها
 - **تراز خالص کل XP (Net XP Balance):** $\color{#16a34a}{\textbf{+49,030.0\ XP}}$
   - امتیاز زنده `task-hub` (Live Verified XP): $\color{#64748b}{\textbf{0.0\ XP}}$

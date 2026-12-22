@@ -12,9 +12,17 @@ from . import HUB_ROOT, ORG_NAME, ORG_ROOT
 from .github_client import gh_request
 from .signal_collector import load_active_repo_registry
 
-EDGES_LOCAL_PATH = ORG_ROOT / "repo-topology" / "topology" / "edges.json"
-CODE_GRAPH_LOCAL_DIR = ORG_ROOT / "code-graph" / "snapshots" / "repos"
-EXCLUDED_RUNTIME_UPSTREAMS = frozenset({"ci-actions", "multiverse-foundation", ".github", "audit-engine"})
+_RCA_META = (
+    json.loads((HUB_ROOT / "schema" / "repo-domain-metadata.json").read_text(encoding="utf-8")).get("rca_correlator") or {}
+    if (HUB_ROOT / "schema" / "repo-domain-metadata.json").is_file()
+    else {}
+)
+_TOPO_REPO = str(_RCA_META.get("topology_repo") or "")
+_CG_REPO = str(_RCA_META.get("code_graph_repo") or "")
+_PRIMARY_BACKEND_REPO = str(_RCA_META.get("primary_backend_repo") or "")
+EDGES_LOCAL_PATH = ORG_ROOT / _TOPO_REPO / "topology" / "edges.json"
+CODE_GRAPH_LOCAL_DIR = ORG_ROOT / _CG_REPO / "snapshots" / "repos"
+EXCLUDED_RUNTIME_UPSTREAMS = frozenset(_RCA_META.get("excluded_runtime_upstreams") or [])
 
 
 def load_topology_edges(edges_path: Path = EDGES_LOCAL_PATH, allow_network: bool = True) -> list[dict[str, Any]]:
@@ -90,7 +98,7 @@ def classify_code_scanning_alert(alert: dict[str, Any], repo: str) -> dict[str, 
     path, line = str(loc.get("path") or ""), int(loc.get("start_line") or 0)
     msg = str(((inst.get("message") or {}).get("text")) or rule.get("description") or "")
     verdict, note = "GENUINE_SECURITY_OR_CONTRACT_FINDING", "Verified open Code Scanning alert."
-    if repo == "core-microservices":
+    if repo == _PRIMARY_BACKEND_REPO:
         if "oauth_redirect.go" in path or "auth-redirect-exact" in rule_id.lower() or num == 108:
             verdict = "GENUINE_ROOT_CAUSE_AUTH_REDIRECT_EXACT"
             note = "Blocks deep-link OAuth subpaths (e.g. /fa/news/admin) via strict single-origin string equality instead of origin allowlist."
@@ -124,7 +132,7 @@ def inspect_code_scanning_alerts(
             for alert in payload:
                 num = int(alert.get("number") or 0)
                 rule_id = str(((alert.get("rule") or {}).get("id")) or "")
-                if (repo == "core-microservices" and num in {107, 108, 109, 110}) or "metarang-auth" in rule_id.lower():
+                if (repo == _PRIMARY_BACKEND_REPO and num in {107, 108, 109, 110}) or "metarang-auth" in rule_id.lower():
                     alerts_out.append(classify_code_scanning_alert(alert, repo))
         elif status in {403, 404}:
             api_status = f"api_http_{status}_fallback"
@@ -165,11 +173,11 @@ def correlate_rca_blueprint(
 
     def _rank_upstream(slug: str) -> tuple[int, str]:
         if "auth_login_tunnel" in clusters:
-            if "core-microservices" in slug:
+            if _PRIMARY_BACKEND_REPO in slug:
                 return (0, slug)
             if "sso" in slug:
                 return (1, slug)
-        if "calendar_event_media" in clusters and "core-microservices" in slug:
+        if "calendar_event_media" in clusters and _PRIMARY_BACKEND_REPO in slug:
             return (0, slug)
         if "shop_3d_category" in clusters and reported_repo.endswith("-web") and slug == f"{reported_repo[:-4]}-api":
             return (0, slug)
@@ -188,7 +196,7 @@ def correlate_rca_blueprint(
     code_scanning = [
         inspect_code_scanning_alerts(s, gh_token, allow_network=allow_network)
         for s in implicated_repos
-        if s == "core-microservices" or "auth_login_tunnel" in clusters
+        if s == _PRIMARY_BACKEND_REPO or "auth_login_tunnel" in clusters
     ]
 
     dokploy_repos = [s for s in implicated_repos if bool((reg_by_name.get(s) or {}).get("dokploy_stage_enabled"))]

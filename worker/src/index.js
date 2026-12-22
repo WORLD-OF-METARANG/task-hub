@@ -1880,22 +1880,38 @@ async function handleGithubWebhook(request, env, ctx) {
     const wfPrs = Array.isArray(payload.workflow_run?.pull_requests) ? payload.workflow_run.pull_requests : [];
     const repoSlug = payload.repository?.name || "";
     const headSha = payload.workflow_run?.head_sha || "";
+    const orgSlug = env.GITHUB_ORG || "WORLD-OF-METARANG";
     for (const pItem of wfPrs) {
       if (pItem?.number && repoSlug && env.WORKER_API_KEY) {
         const approveKey = `${repoSlug}#${pItem.number}:${headSha}`;
         if (recordRingBuffer(isolateState.autoApproveRing, approveKey, 10 * 60 * 1000)) {
           continue;
         }
-        const synthReq = new Request("https://internal/api/auto-approve-pr", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.WORKER_API_KEY}` },
-          body: JSON.stringify({ repo: repoSlug, pr_number: pItem.number }),
-        });
-        const approveTask = handleAutoApproveGreenPr(synthReq, env).catch((err) => {
+        const postCiTask = (async () => {
+          try {
+            const fullPr = await ghFetch(env, `/repos/${orgSlug}/${repoSlug}/pulls/${pItem.number}`);
+            const hasArbVetoLabel = Array.isArray(fullPr?.labels) && fullPr.labels.some((l) => String(l?.name || "") === "arbitration:veto");
+            if (fullPr?.state === "open" && fullPr?.head?.sha === headSha && hasArbVetoLabel) {
+              await runPullRequestArbitration(
+                env,
+                { action: "synchronize", repository: payload.repository, pull_request: fullPr },
+                { ...MEDIA_HELPERS, notifyBale }
+              );
+            }
+          } catch (reArbErr) {
+            console.error(JSON.stringify({ level: "error", component: "post_ci_rearbitration", error: reArbErr?.message || String(reArbErr) }));
+          }
+          const synthReq = new Request("https://internal/api/auto-approve-pr", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.WORKER_API_KEY}` },
+            body: JSON.stringify({ repo: repoSlug, pr_number: pItem.number }),
+          });
+          await handleAutoApproveGreenPr(synthReq, env);
+        })().catch((err) => {
           console.error(JSON.stringify({ level: "error", component: "auto_approve_pr", error: err?.message || String(err) }));
         });
         if (ctx && typeof ctx.waitUntil === "function") {
-          ctx.waitUntil(approveTask);
+          ctx.waitUntil(postCiTask);
         }
       }
     }

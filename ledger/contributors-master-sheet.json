@@ -2,7 +2,7 @@
   "schema_version": "1.1.0",
   "sheet_tab_name": "Contributors_Master",
   "task_uid": "MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION",
-  "updated_at_utc": "2026-12-22T21:20:50Z",
+  "updated_at_utc": "2026-12-22T21:21:37Z",
   "columns": [
     "rank",
     "profile_id_or_login",
@@ -28,27 +28,6 @@
   "rows": [
     {
       "rank": 1,
-      "profile_id_or_login": "abbasajorlou1371",
-      "citizen_id_status": "Roster Verified · Pending Claim",
-      "github_login": "abbasajorlou1371",
-      "career_tier": "🔱 Sovereign Multiverse Architect / معمار حاکم متاورس",
-      "repos_contributed_count": 23,
-      "live_tasks_count": 0,
-      "live_prs_count": 0,
-      "historical_tasks_count": 562,
-      "kpi_type": "Hist-KPI",
-      "kpi_score_100": 75.0,
-      "live_xp": 0.0,
-      "historical_verified_xp": 191315.2,
-      "supervisor_arbiter_xp": 0.0,
-      "active_penalties_xp": -8600.0,
-      "appeal_status": "NO_APPEAL_FILED (PENALTIES_ACTIVE)",
-      "net_total_xp": 182715.2,
-      "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/abbasajorlou1371.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
-    },
-    {
-      "rank": 2,
       "profile_id_or_login": "HM-2000001",
       "citizen_id_status": "CLAIMED (HM-2000001)",
       "github_login": "hosseinqadiri",
@@ -62,11 +41,32 @@
       "live_xp": 134819.7,
       "historical_verified_xp": 49863.6,
       "supervisor_arbiter_xp": 3405.0,
-      "active_penalties_xp": -10264.0,
+      "active_penalties_xp": -664.0,
       "appeal_status": "NO_APPEAL_FILED (PENALTIES_ACTIVE)",
-      "net_total_xp": 177824.3,
+      "net_total_xp": 187424.3,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/HM-2000001.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
+    },
+    {
+      "rank": 2,
+      "profile_id_or_login": "abbasajorlou1371",
+      "citizen_id_status": "Roster Verified · Pending Claim",
+      "github_login": "abbasajorlou1371",
+      "career_tier": "🔱 Sovereign Multiverse Architect / معمار حاکم متاورس",
+      "repos_contributed_count": 23,
+      "live_tasks_count": 0,
+      "live_prs_count": 0,
+      "historical_tasks_count": 562,
+      "kpi_type": "Hist-KPI",
+      "kpi_score_100": 75.3,
+      "live_xp": 0.0,
+      "historical_verified_xp": 191315.2,
+      "supervisor_arbiter_xp": 0.0,
+      "active_penalties_xp": -7200.0,
+      "appeal_status": "NO_APPEAL_FILED (PENALTIES_ACTIVE)",
+      "net_total_xp": 184115.2,
+      "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/abbasajorlou1371.md",
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 3,
@@ -87,12 +87,12 @@
       "appeal_status": "NO_APPEAL_FILED (PENALTIES_ACTIVE)",
       "net_total_xp": 115940.3,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/HM-2000007.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 4,
       "profile_id_or_login": "m6hdix",
-      "citizen_id_status": "Open-Source Contributor",
+      "citizen_id_status": "Roster Verified · Pending Claim",
       "github_login": "m6hdix",
       "career_tier": "🌌 Distinguished Systems Architect / معمار ممتاز سیستم‌ها",
       "repos_contributed_count": 2,
@@ -108,7 +108,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 49030.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/m6hdix.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 5,
@@ -129,12 +129,12 @@
       "appeal_status": "NO_APPEAL_FILED (PENALTIES_ACTIVE)",
       "net_total_xp": 34493.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/parsabr80.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 6,
       "profile_id_or_login": "ParsaAbolhasani",
-      "citizen_id_status": "Open-Source Contributor",
+      "citizen_id_status": "Internal Team · Pending HM",
       "github_login": "ParsaAbolhasani",
       "career_tier": "🏛️ Grand Architect / معمار ارشد",
       "repos_contributed_count": 6,
@@ -142,20 +142,20 @@
       "live_prs_count": 0,
       "historical_tasks_count": 75,
       "kpi_type": "Hist-KPI",
-      "kpi_score_100": 79.7,
+      "kpi_score_100": 80.7,
       "live_xp": 0.0,
       "historical_verified_xp": 28875.0,
       "supervisor_arbiter_xp": 0.0,
-      "active_penalties_xp": -1100.0,
+      "active_penalties_xp": -950.0,
       "appeal_status": "NO_APPEAL_FILED (PENALTIES_ACTIVE)",
-      "net_total_xp": 27775.0,
+      "net_total_xp": 27925.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/ParsaAbolhasani.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 7,
       "profile_id_or_login": "ehsanmarkazi",
-      "citizen_id_status": "Open-Source Contributor",
+      "citizen_id_status": "Internal Team · Pending HM",
       "github_login": "ehsanmarkazi",
       "career_tier": "🏛️ Grand Architect / معمار ارشد",
       "repos_contributed_count": 1,
@@ -171,12 +171,12 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 20150.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/ehsanmarkazi.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 8,
       "profile_id_or_login": "warchief98",
-      "citizen_id_status": "Open-Source Contributor",
+      "citizen_id_status": "Internal Team · Pending HM",
       "github_login": "warchief98",
       "career_tier": "🏛️ Grand Architect / معمار ارشد",
       "repos_contributed_count": 1,
@@ -192,12 +192,12 @@
       "appeal_status": "NO_APPEAL_FILED (PENALTIES_ACTIVE)",
       "net_total_xp": 20097.1,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/warchief98.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 9,
       "profile_id_or_login": "mraura-dev",
-      "citizen_id_status": "Open-Source Contributor",
+      "citizen_id_status": "Internal Team · Pending HM",
       "github_login": "mraura-dev",
       "career_tier": "🏛️ Grand Architect / معمار ارشد",
       "repos_contributed_count": 2,
@@ -213,12 +213,12 @@
       "appeal_status": "NO_APPEAL_FILED (PENALTIES_ACTIVE)",
       "net_total_xp": 12508.5,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/mraura-dev.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 10,
       "profile_id_or_login": "HoseinNasiriShahraki",
-      "citizen_id_status": "Open-Source Contributor",
+      "citizen_id_status": "Internal Team · Pending HM",
       "github_login": "HoseinNasiriShahraki",
       "career_tier": "⚡ Principal Engineer / مهندس راهبر",
       "repos_contributed_count": 1,
@@ -234,7 +234,7 @@
       "appeal_status": "NO_APPEAL_FILED (PENALTIES_ACTIVE)",
       "net_total_xp": 5125.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/HoseinNasiriShahraki.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 11,
@@ -255,7 +255,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 3000.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/loveumom.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 12,
@@ -276,7 +276,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 2650.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/git-abbas-ajorloo.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 13,
@@ -297,7 +297,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 2400.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/alizadeh1999.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 14,
@@ -318,7 +318,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 2296.4,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/DreamFaver.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 15,
@@ -339,7 +339,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 1825.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/AtoosaBeigi.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 16,
@@ -360,7 +360,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 1525.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/alinasirlou2020.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 17,
@@ -381,7 +381,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 1450.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/AmirHosseinAminiDev.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 18,
@@ -402,7 +402,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 1200.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/git-abolfalzvedeaian.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 19,
@@ -423,7 +423,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 1100.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/parhamaminloo.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 20,
@@ -444,7 +444,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 675.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/itosoftco.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 21,
@@ -465,7 +465,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 600.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/MrAmirR3zaie.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 22,
@@ -486,7 +486,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 350.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/git-root.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 23,
@@ -507,7 +507,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 141.3,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/warchief99.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 24,
@@ -528,7 +528,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 103.6,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/SiyamakSaadatpour.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 25,
@@ -549,7 +549,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 79.5,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/Ali0011k.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     },
     {
       "rank": 26,
@@ -570,7 +570,7 @@
       "appeal_status": "CLEAN_RECORD",
       "net_total_xp": 35.0,
       "profile_github_url": "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/ablfzlw.md",
-      "updated_at_utc": "2026-12-22T21:20:50Z"
+      "updated_at_utc": "2026-12-22T21:21:37Z"
     }
   ]
 }

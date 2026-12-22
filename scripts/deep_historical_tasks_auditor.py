@@ -59,49 +59,12 @@ TIERS_BASE_XP: dict[str, float] = {
 }
 SUPERVISOR_BONUS_RATE = 0.20
 
-REPO_CODES: dict[str, str] = {
-    "web-nextjs": "WN",
-    "app-reactjs": "AR",
-    "sso-web": "SSOW",
-    "shop-3d-web": "S3DW",
-    "faqhub-web": "FQW",
-    "map-web": "MAPW",
-    "core-microservices": "CMS",
-    "sso-core": "SSOC",
-    "admin-panel": "ADM",
-    "shop-3d-api": "S3DA",
-    "faqhub-api": "FQA",
-    "i18n-engine": "I18N",
-    "map-api": "MAPA",
-    "world-3d-client": "W3DC",
-    "world-3d-server": "W3DS",
-    "assets-3d-models": "A3DM",
-    "geo-maps": "GEO",
-    "token-psc": "PSC",
-    "token-psd": "PSD",
-    "contracts-citizen-levels": "CCL",
-    "contracts-sovereign-assets": "CSA",
-    "defi-uniswap-liquidity": "DEFI",
-    "blockchain-abi": "ABI",
-    "dao-governance": "DAO",
-    "ai-mcp-server": "MCP",
-    "ai-npc-engine": "NPC",
-    "ui-ux": "UIUX",
-    "security-http3-api": "H3",
-    ".github": "GH",
-    "ci-actions": "CI",
-    "task-hub": "TH",
-    "repo-topology": "RT",
-    "core-algorithms": "ALG",
-    "github-bale-router": "BR",
-    "metarang-media": "MED",
-    "code-graph": "CG",
-    "shared-contracts": "SC",
-    "shared-sdk": "SDK",
-    "executive-specs": "ES",
-    "audit-engine": "AE",
-    "multiverse-foundation": "MFL",
-}
+def _load_repo_codes() -> dict[str, str]:
+    fp = ROOT / "schema" / "repo-domain-metadata.json"
+    return dict(json.loads(fp.read_text(encoding="utf-8")).get("repo_short_codes", {})) if fp.is_file() else {}
+
+
+REPO_CODES: dict[str, str] = _load_repo_codes()
 
 BOT_LOGINS_EXACT: set[str] = {
     "actions-user",

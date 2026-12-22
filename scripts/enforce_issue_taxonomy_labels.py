@@ -4,7 +4,7 @@ MR-GOV-OPS-HARDEN-01 — Deterministic Taxonomy Label Inference & Backfill Engin
 for WORLD-OF-METARANG/task-hub.
 
 Parses [TASK-UID] / [EP-...], METARANG-HUB-META, target/shared repository references,
-tier hints, and repo-registry.json across all 40 repositories to infer and enforce
+tier hints, and repo-registry.json across all active repositories in repo-registry.json to infer and enforce
 the full canonical taxonomy label set:
   domain:*, target:<repo>, tier:L1..L4, track:open-source, tech:aligned,
   stage:*, and cross:dual-repo / cross:multi-repo / epic:cross-repo.
@@ -63,8 +63,27 @@ VALID_DOMAINS = {
     "unity", "3d-assets", "blockchain", "ai-mcp", "gis", "devops",
 }
 
-SENTINEL_ALL_REPOS = {"all-39-repos", "all-40-repos", "all_39_repos", "all_40_repos"}
-IGNORED_REPO_TOKENS = {"", "none", "n/a", "-", "null", "undefined", *SENTINEL_ALL_REPOS}
+SENTINEL_ALL_REPOS_RE = re.compile(r"^all[-_]\d+[-_]repos$", re.IGNORECASE)
+IGNORED_REPO_TOKENS = {"", "none", "n/a", "-", "null", "undefined"}
+
+
+def _load_domain_meta() -> dict[str, Any]:
+    fp = ROOT / "schema" / "repo-domain-metadata.json"
+    return json.loads(fp.read_text(encoding="utf-8")) if fp.is_file() else {}
+
+
+_DOMAIN_META = _load_domain_meta()
+TAXONOMY_DOMAIN_OVERRIDES: dict[str, str] = dict(_DOMAIN_META.get("taxonomy_domain_overrides", {}))
+HUB_EXEMPT_REPOS: set[str] = set(_DOMAIN_META.get("hub_exempt_repos", []))
+
+
+def _is_all_repos_sentinel(tok: str) -> bool:
+    return bool(SENTINEL_ALL_REPOS_RE.match(str(tok or "").strip()))
+
+
+def _is_ignored_repo_token(tok: str) -> bool:
+    low = str(tok or "").strip().lower()
+    return low in IGNORED_REPO_TOKENS or _is_all_repos_sentinel(low)
 
 
 def load_repo_registry(path: Path | None = None) -> dict[str, Any]:
@@ -93,18 +112,8 @@ def clean_repo_slug(val: Any) -> str:
 
 def map_repo_to_domain(repo_slug: str, repo_entry: dict[str, Any] | None = None) -> str:
     clean = clean_repo_slug(repo_slug).lower()
-    if clean == "ui-ux":
-        return "ui-ux"
-    if clean == "app-reactjs":
-        return "react"
-    if clean in {"admin-panel", "shop-3d-api", "faqhub-api"}:
-        return "laravel"
-    if clean in {"map-api", "geo-maps"}:
-        return "gis"
-    if clean == "assets-3d-models":
-        return "3d-assets"
-    if clean in {"world-3d-client", "world-3d-server"}:
-        return "unity"
+    if clean in TAXONOMY_DOMAIN_OVERRIDES:
+        return TAXONOMY_DOMAIN_OVERRIDES[clean]
 
     br = str((repo_entry or {}).get("science_branch") or "").strip().lower()
     if br == "ui-ux-design-systems":
@@ -158,13 +167,13 @@ def infer_issue_taxonomy_labels(
     is_epic = task_uid.startswith("EP-") or bool(re.search(r"اپیک|\bepic\b", title, flags=re.IGNORECASE))
 
     target_repo = clean_repo_slug(existing_meta.get("target_repo") or "")
-    if not target_repo or target_repo.lower() in IGNORED_REPO_TOKENS:
+    if not target_repo or _is_ignored_repo_token(target_repo):
         existing_target = next((l for l in existing_labels if l.startswith("target:")), "")
         if existing_target:
             target_repo = existing_target[len("target:"):].strip()
 
     combined = f"{title}\n{body}"
-    if not target_repo or target_repo.lower() in IGNORED_REPO_TOKENS:
+    if not target_repo or _is_ignored_repo_token(target_repo):
         mentions = [
             m.group(1)
             for m in re.finditer(r"WORLD-OF-METARANG/([a-zA-Z0-9._-]+)", combined)
@@ -173,16 +182,16 @@ def infer_issue_taxonomy_labels(
         non_hub = next((s for s in mentions if s.lower() != hub_repo.lower()), "")
         target_repo = non_hub or (mentions[0] if mentions else "")
 
-    if not target_repo or target_repo.lower() in IGNORED_REPO_TOKENS:
+    if not target_repo or _is_ignored_repo_token(target_repo):
         lower_combined = combined.lower()
         for lower_slug, entry in repo_by_lower.items():
-            if lower_slug in {".github", hub_repo.lower()}:
+            if lower_slug in HUB_EXEMPT_REPOS or lower_slug == hub_repo.lower():
                 continue
             if lower_slug in lower_combined:
                 target_repo = str(entry.get("name") or lower_slug)
                 break
 
-    if not target_repo or target_repo.lower() in IGNORED_REPO_TOKENS:
+    if not target_repo or _is_ignored_repo_token(target_repo):
         target_repo = hub_repo
 
     target_entry = repo_by_lower.get(target_repo.lower())
@@ -191,12 +200,12 @@ def infer_issue_taxonomy_labels(
 
     raw_shared = str(existing_meta.get("shared_repos") or "")
     shared_tokens = [clean_repo_slug(tok) for tok in re.split(r"[,;]+", raw_shared) if clean_repo_slug(tok)]
-    mentions_all_repos = any(t.lower() in SENTINEL_ALL_REPOS for t in shared_tokens) or bool(
+    mentions_all_repos = _is_all_repos_sentinel(any(t) for t in shared_tokens) or bool(
         re.search(r"\b(all[-_](39|40)[-_]repos)\b|39 مخزن|40 مخزن|۳۹ مخزن|۴۰ مخزن|12 مخزن|۱۲ مخزن|موج\s*[1-3۱-۳]", title, flags=re.IGNORECASE)
     )
     involved_repos = {target_repo.lower()}
     for tok in shared_tokens:
-        if tok.lower() not in IGNORED_REPO_TOKENS:
+        if not _is_ignored_repo_token(tok):
             involved_repos.add(tok.lower())
 
     hint_m = re.search(r"\((\d+)\s*مخزن", title)
