@@ -58,7 +58,7 @@
 | رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
 | 1 | 🆔 Open-Source Contributor | @ParsaAbolhasani | $\color{#16a34a}{\textbf{+27,775.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/ParsaAbolhasani.md) |
-| 2 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+12,018.9\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 2 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+12,538.7\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
 | 3 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+8,900.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
 | 4 | 🆔 Roster Verified · Pending Claim | @alinasirlou2020 | $\color{#16a34a}{\textbf{+1,525.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/alinasirlou2020.md) |
 | 5 | 🆔 Roster Verified · Pending Claim | @git-abolfalzvedeaian | $\color{#16a34a}{\textbf{+1,200.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/git-abolfalzvedeaian.md) |
