@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-22T20:50:53Z",
+  "updated_at": "2026-12-22T20:55:22.827Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -5892,6 +5892,21 @@
       "depends_on": [],
       "issue_number": 168,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/168",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-RCA-I18N-ENGINE-36",
+      "epic_uid": "EP-INFRA-00",
+      "target_repo": "i18n-engine",
+      "science_branch": "backend-distributed",
+      "tier": "L3-advanced",
+      "base_score": 625,
+      "template_version": "2.2.0",
+      "stage": "in-progress",
+      "sla_due": "2026-12-22T00:00:00Z",
+      "depends_on": [],
+      "issue_number": 170,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/170",
       "source": "google-sheets"
     }
   ]
