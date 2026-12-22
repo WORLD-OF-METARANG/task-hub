@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-22T20:35:06.826Z",
+  "updated_at": "2026-12-22T20:35:27Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -6119,18 +6119,18 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/executive-specs/pull/26",
       "merged_at": "2026-12-22T20:25:51Z",
       "base_score": 1500,
-      "gamma_multiplier": 1.05,
+      "gamma_multiplier": 1.1,
       "q_exec": 1.25,
-      "final_score": 984.4,
+      "final_score": 687.5,
       "reliability_100": 100,
       "review_rounds": 0,
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-PATH1-GOV-CLOSURE-WAVE-B.md",
       "raw_base_score": 1500,
-      "multi_repo_count": 2,
-      "multi_repo_multiplier": 1.05,
-      "task_total_xp": 1968.8
+      "multi_repo_count": 3,
+      "multi_repo_multiplier": 1.1,
+      "task_total_xp": 2062.5
     },
     {
       "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B",
@@ -6141,18 +6141,18 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/ci-actions/pull/50",
       "merged_at": "2026-12-22T20:25:58Z",
       "base_score": 1500,
-      "gamma_multiplier": 1.05,
+      "gamma_multiplier": 1.1,
       "q_exec": 1.25,
-      "final_score": 984.4,
+      "final_score": 687.5,
       "reliability_100": 99.5,
       "review_rounds": 0,
       "has_regression_test": false,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-PATH1-GOV-CLOSURE-WAVE-B.md",
       "raw_base_score": 1500,
-      "multi_repo_count": 2,
-      "multi_repo_multiplier": 1.05,
-      "task_total_xp": 1968.8
+      "multi_repo_count": 3,
+      "multi_repo_multiplier": 1.1,
+      "task_total_xp": 2062.5
     },
     {
       "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B",
@@ -6165,7 +6165,7 @@
       "base_score": 1500,
       "gamma_multiplier": 1.1,
       "q_exec": 1.25,
-      "final_score": 93.7,
+      "final_score": 687.5,
       "reliability_100": 99.5,
       "review_rounds": 0,
       "has_regression_test": false,
