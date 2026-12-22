@@ -12,7 +12,7 @@
 **Resmî Diller (7/7):** [English](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.ja.md)
 > **Mimari Rol (`architecture-topology` · `REPO-001`):** Metarang Açık Kaynak Metaverse için Tek Giriş Noktası, 40 Depolu Otonom Yönetişim Orkestratörü, Cloudflare Governance Worker (v2.4.0) ve XP Katkı Defteri ve Uluslararası Özgeçmiş.
 <!-- METARANG-7LANG-HEADER-END -->
-<!-- METARANG-DOC-REV: 2026-12-22T11:30:50Z | MR-DEEP-HISTORICAL-TASKS-AND-PROFILES-41REPOS -->
+<!-- METARANG-DOC-REV: 2026-12-22T11:40:51Z | MR-DEEP-HISTORICAL-TASKS-AND-PROFILES-41REPOS -->
 
 # Metarang Açık Kaynak Metaverse / `task-hub` (`REPO-001`)
 
