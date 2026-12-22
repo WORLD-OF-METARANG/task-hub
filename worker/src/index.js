@@ -2070,7 +2070,7 @@ async function handleGithubWebhook(request, env, ctx) {
       taskUids = [...uidSet];
     }
 
-    if (!taskUids.length || !citizenId || citizenId === "HM-0000000") {
+    if (!taskUids.length || !citizenId || citizenId.toUpperCase() === "HM-0000000") {
       return jsonResp(ciSyncResults ? { status: "ci_synced", ...ciSyncResults } : { status: "ignored", reason: "not_hub_tracked_pr" });
     }
 
