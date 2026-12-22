@@ -171,10 +171,12 @@ describe("GOV-STAGE-11 & 26-Contributor XP Broadcast Card Fix", () => {
       contributorsXpDoc,
     });
     assert.equal(payload.total_contributors, 26);
-    assert.equal(payload.leaderboard_rank, 1);
+    const expectedEntry = contributorsXpDoc.contributors.find((c) => c.citizen_id === "HM-2000001");
+    assert.ok(expectedEntry, "HM-2000001 must exist in contributors-xp.json");
+    assert.equal(payload.leaderboard_rank, expectedEntry.rank);
     assert.equal(payload.tier_slug, "L7_Sovereign_Multiverse_Architect");
     assert.equal(payload.developer_level, "🔱 Sovereign Multiverse Architect / معمار حاکم متاورس");
-    assert.ok(payload.total_xp >= 326000, `Expected full unified Net XP >= 326000, got ${payload.total_xp}`);
+    assert.ok(payload.total_xp >= 150000, `Expected Option A recalibrated unified Net XP >= 150000, got ${payload.total_xp}`);
     assert.equal(payload.xp_to_next_level, 0);
     assert.equal(payload.progress_ratio, 1);
 

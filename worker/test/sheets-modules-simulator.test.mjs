@@ -570,5 +570,22 @@ describe("Declarative 10-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     );
     assert.equal(postOut.ok, true);
     assert.deepEqual(postOut.unlocked_downstream, ["MR-T2"]);
+
+    // 5. Step 4B: Contributors_Master 19-column Option A/B schema syncs cleanly inside Node vm SpreadsheetApp
+    const cm = env.sheets.get("Contributors_Master");
+    assert.ok(cm, "Contributors_Master sheet must be synced by declarative orchestrator");
+    assert.equal(cm.grid[0].length, 19);
+    assert.equal(cm.grid[0][6], "live_tasks_count");
+    assert.equal(cm.grid[0][7], "live_prs_count");
+    assert.equal(cm.grid[0][9], "kpi_type");
+    assert.equal(cm.grid[0][10], "kpi_score_100");
+    assert.ok(cm.grid.length >= 27, "Expected header + 26 contributor rows");
+    for (let r = 1; r < cm.grid.length; r++) {
+      assert.ok(
+        cm.grid[r][9] === "AI-KPI" || cm.grid[r][9] === "Hist-KPI",
+        `Row ${r} must use AI-KPI or Hist-KPI, got ${cm.grid[r][9]}`
+      );
+      assert.ok(Number(cm.grid[r][10]) >= 35.0, `Row ${r} KPI must never be 0.0, got ${cm.grid[r][10]}`);
+    }
   });
 });

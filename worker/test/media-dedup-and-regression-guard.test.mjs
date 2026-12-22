@@ -188,6 +188,8 @@ describe("MR-MEDIA-DEDUP-AND-REGRESSION-GUARD-01: Single Media Dispatch, Clean P
         },
       ],
     };
+    // 1. Default sub-PR merge on already-PUBLISHED COMPLETED parent coalesces deliveredRepos with 0 updateDiscussion calls & 0 redundant DELIVERY rows
+    let graphqlCalls = 0;
     const helpers = {
       bypassRepoCountCache: true,
       async getRepoFile(_env, _repo, p) {
@@ -201,9 +203,29 @@ describe("MR-MEDIA-DEDUP-AND-REGRESSION-GUARD-01: Single Media Dispatch, Clean P
         return { ok: true };
       },
       async ghGraphQL() {
+        graphqlCalls += 1;
         return { repository: { discussion: { id: "D_145" } }, updateDiscussion: { discussion: { id: "D_145", number: 145 } } };
       },
     };
+    const throttledRes = await syncCompletedTaskToDiscussionsQueue(
+      { GITHUB_ORG: "WORLD-OF-METARANG", HUB_REPO: "task-hub", HUB_BRANCH: "main" },
+      helpers,
+      {
+        taskUid: "MR-MEDIA-DEDUP-AND-REGRESSION-GUARD-01",
+        repoSlug: "ci-actions",
+        prNumber: 99,
+        activityTitle: "fix(media): deduplicate broadcast",
+        finalXp: 120,
+        prUrl: "https://github.com/WORLD-OF-METARANG/ci-actions/pull/99",
+      }
+    );
+    assert.equal(throttledRes.throttled, true);
+    assert.equal(throttledRes.discussionUpdated, false);
+    assert.equal(graphqlCalls, 0, "Already-published COMPLETED multi-repo Discussion MUST NOT be re-edited on sub-PR merges");
+    assert.equal(queueDoc.items.length, 1, "Sub-PR merge on already-published COMPLETED parent MUST NOT enqueue redundant DELIVERY row");
+    assert.ok(queueDoc.items[0].deliveredRepos.includes("ci-actions"));
+
+    // 2. Explicit forcePerRepoDelivery still emits clean (PR-123) delivery title
     await syncCompletedTaskToDiscussionsQueue(
       { GITHUB_ORG: "WORLD-OF-METARANG", HUB_REPO: "task-hub", HUB_BRANCH: "main" },
       helpers,
@@ -214,6 +236,7 @@ describe("MR-MEDIA-DEDUP-AND-REGRESSION-GUARD-01: Single Media Dispatch, Clean P
         activityTitle: "fix(media): deduplicate broadcast",
         finalXp: 625,
         prUrl: "https://github.com/WORLD-OF-METARANG/task-hub/pull/123",
+        forcePerRepoDelivery: true,
       }
     );
     const deliv = queueDoc.items.find((x) => x.canonicalId === "DELIVERY:task-hub:MR-MEDIA-DEDUP-AND-REGRESSION-GUARD-01:PR-123");
@@ -222,6 +245,25 @@ describe("MR-MEDIA-DEDUP-AND-REGRESSION-GUARD-01: Single Media Dispatch, Clean P
     assert.ok(!deliv.titleEn.includes("task-hub#123"));
     assert.ok(deliv.titleFa.includes("task-hub (PR-123)"));
     assert.ok(!deliv.titleFa.includes("(#123)"));
+  });
+
+  it("enforces Option A Task-UID capped multi-repo XP formula across N=1..41 deliveries", async () => {
+    const { computeOptionACappedMultiRepoXp } = await import("../src/xp-notify.js");
+    const existing = [];
+    for (let i = 1; i <= 41; i++) {
+      const res = computeOptionACappedMultiRepoXp({
+        baseScore: 1500,
+        existingCompletions: existing,
+        newQExec: 1.25,
+        gammaSla: 1.0,
+      });
+      existing.push({ q_exec: 1.25, final_score: res.incrementalXp });
+    }
+    const cumulative = Math.round(existing.reduce((a, b) => a + b.final_score, 0) * 10) / 10;
+    assert.equal(cumulative, 3750, "41-repo sweep with BaseScore=1500, Q_exec=1.25 MUST cap strictly at 1500 * 1.25 * 2.0 = 3750.0 XP");
+    // 22nd..41st deliveries should yield 0 incremental XP once 2.0x cap is reached at N=21
+    assert.equal(existing[20].final_score > 0, true);
+    assert.equal(existing[40].final_score, 0);
   });
 
   it("renders dynamic Persian repo counts for N=40, N=41, and N=500 with zero residual چهل مخزنی", async () => {

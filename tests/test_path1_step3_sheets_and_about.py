@@ -53,7 +53,7 @@ class TestPath1Step3SheetsAndAbout(unittest.TestCase):
         self.assertEqual(by_name["Issues_Queue"]["col_count"], 17)
         self.assertEqual(by_name["Repo_Readmes_Master"]["col_count"], 14)
         self.assertEqual(by_name["Org_Audit_Snapshots"]["col_count"], 12)
-        self.assertEqual(by_name["Contributors_Master"]["col_count"], 15)
+        self.assertEqual(by_name["Contributors_Master"]["col_count"], 19)
         self.assertEqual(by_name["Forensic_Bugs_Tracker"]["col_count"], 14)
         self.assertGreaterEqual(by_name["Forensic_Bugs_Tracker"]["row_count"], 205)
         self.assertEqual(by_name["Historical_Tasks_Catalog"]["col_count"], 13)

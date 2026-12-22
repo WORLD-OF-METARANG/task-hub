@@ -291,6 +291,42 @@ export function computeMultiRepoBaseScore({ taskBaseScore, matchedTask = null })
   };
 }
 
+/**
+ * Option A — Task-UID Capped Multi-Repo XP Formula (`MR-PATH1-STEP4B`):
+ * Total cumulative XP for a single Task-UID across N delivered repos:
+ *   TotalTaskXP = BaseScore * avg(Q_exec) * gamma_SLA * min(2.0, 1.0 + 0.05 * (N - 1))
+ * Returns both the capped total and the incremental delta XP for the N-th delivery
+ * so subsequent sub-PR merges never multiply full BaseScore N times.
+ */
+export function computeOptionACappedMultiRepoXp({
+  baseScore,
+  existingCompletions = [],
+  newQExec = 1.0,
+  gammaSla = 1.0,
+}) {
+  const existing = Array.isArray(existingCompletions) ? existingCompletions : [];
+  const canonicalBase = Number(baseScore || 250);
+  const n = existing.length + 1;
+  const qSum = existing.reduce((acc, c) => acc + Number(c?.q_exec || 1.0), 0) + Number(newQExec || 1.0);
+  const avgQExec = qSum / n;
+  const safeGammaSla = Number(gammaSla || 1.0) > 0 ? Number(gammaSla || 1.0) : 1.0;
+  const multiRepoMultiplier = Math.min(2.0, 1.0 + 0.05 * (n - 1));
+  const totalTaskXp = Math.round(canonicalBase * avgQExec * safeGammaSla * multiRepoMultiplier * 10) / 10;
+  const previousTotalXp = Math.round(
+    existing.reduce((acc, c) => acc + Number(c?.final_score || 0), 0) * 10
+  ) / 10;
+  const incrementalXp = Math.max(0, Math.round((totalTaskXp - previousTotalXp) * 10) / 10);
+  return {
+    deliveredCount: n,
+    avgQExec: Math.round(avgQExec * 1000) / 1000,
+    gammaSla: Math.round(safeGammaSla * 100) / 100,
+    multiRepoMultiplier: Math.round(multiRepoMultiplier * 10000) / 10000,
+    totalTaskXp,
+    previousTotalXp,
+    incrementalXp,
+  };
+}
+
 export function computeContributorStats(
   completions = [],
   citizenId,
@@ -307,17 +343,19 @@ export function computeContributorStats(
     const cid = String(c.citizen_id || "").trim().toUpperCase();
     if (!cid) continue;
     if (!byCitizen.has(cid)) {
-      byCitizen.set(cid, { citizen_id: cid, total_xp: 0, count: 0, branches: new Map() });
+      byCitizen.set(cid, { citizen_id: cid, total_xp: 0, count: 0, uniqueTaskUids: new Set(), branches: new Map() });
     }
     const st = byCitizen.get(cid);
     const score = Number(c.final_score || 0);
     st.total_xp += score;
     st.count += 1;
+    const uid = String(c.task_uid || "").trim().toUpperCase();
+    if (uid) st.uniqueTaskUids.add(uid);
     const br = String(c.science_branch || "backend-distributed").trim();
     st.branches.set(br, (st.branches.get(br) || 0) + score);
   }
 
-  // Unified 26-contributor Net XP resolution from ledger/contributors-xp.json when available
+  // Unified all-contributor Net XP resolution from ledger/contributors-xp.json when available
   const unifiedRows = Array.isArray(contributorsXpDoc?.contributors) ? contributorsXpDoc.contributors : [];
   if (unifiedRows.length > 0) {
     const targetBranch = String(scienceBranch || "").trim();
@@ -335,6 +373,7 @@ export function computeContributorStats(
       const baseNetXp = Number(entry.net_total_xp ?? entry.total_xp ?? 0);
       const baseLiveXp = Number(entry.live_xp ?? 0);
       const liveFromCompletions = isTarget && byCitizen.has(targetCid) ? byCitizen.get(targetCid).total_xp : null;
+      const uniqueLiveFromCompletions = isTarget && byCitizen.has(targetCid) ? byCitizen.get(targetCid).uniqueTaskUids.size : null;
       // Avoid double-counting if completions already exceed stored live_xp; otherwise add awardedDeltaXp
       let deltaXp = 0;
       let deltaTasks = 0;
@@ -343,10 +382,13 @@ export function computeContributorStats(
         if (liveFromCompletions !== null && liveFromCompletions > baseLiveXp + 0.01) {
           deltaXp = liveFromCompletions - baseLiveXp;
           const storedLiveTasks = Number(entry.live_tasks_count ?? 0);
-          deltaTasks = Math.max(0, (byCitizen.get(targetCid)?.count || 0) - storedLiveTasks);
+          deltaTasks = Math.max(0, (uniqueLiveFromCompletions || 0) - storedLiveTasks);
         } else if (awardedDeltaXp > 0) {
           deltaXp = awardedDeltaXp;
-          deltaTasks = 1;
+          const storedLiveTasks = Number(entry.live_tasks_count ?? 0);
+          deltaTasks = uniqueLiveFromCompletions !== null
+            ? Math.max(0, uniqueLiveFromCompletions - storedLiveTasks)
+            : 1;
         }
       }
       const effectiveNetXp = Math.round((baseNetXp + deltaXp) * 10) / 10;
@@ -364,12 +406,12 @@ export function computeContributorStats(
     });
 
     if (!matchedTarget && (targetCid || targetLogin)) {
-      const fallbackMine = byCitizen.get(targetCid) || { total_xp: Math.max(0, awardedDeltaXp), count: awardedDeltaXp > 0 ? 1 : 0 };
+      const fallbackMine = byCitizen.get(targetCid) || { total_xp: Math.max(0, awardedDeltaXp), uniqueTaskUids: new Set(), count: awardedDeltaXp > 0 ? 1 : 0 };
       roster.push({
         key: targetCid || targetLogin,
         isTarget: true,
         net_xp: Math.round(fallbackMine.total_xp * 10) / 10,
-        delivered_count: Math.trunc(fallbackMine.count),
+        delivered_count: Math.trunc(fallbackMine.uniqueTaskUids?.size || fallbackMine.count),
       });
     }
 
@@ -407,7 +449,7 @@ export function computeContributorStats(
     return a.citizen_id.localeCompare(b.citizen_id);
   });
 
-  const idx = ranked.findIndex((r) => r.citizen_id === targetCid);
+  const idx = ranked.findIndex((r) => String(r.citizen_id || "").toUpperCase() === targetCid);
   const mine = idx >= 0 ? ranked[idx] : { total_xp: 0, count: 0, branches: new Map() };
   const totalXp = Math.round(mine.total_xp * 10) / 10;
   const branchXp = Math.round((mine.branches.get(String(scienceBranch || "").trim()) || 0) * 10) / 10;

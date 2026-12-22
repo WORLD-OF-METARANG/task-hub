@@ -1,19 +1,19 @@
-# رزومه بین‌المللی متن‌باز — Unclaimed (@git-abolfalzvedeaian)
+# رزومه بین‌المللی متن‌باز — @git-abolfalzvedeaian (🆔 Roster Verified · Pending Claim)
 
-![Net XP Balance](https://img.shields.io/badge/Net_XP-%2B1%2C200.0%20XP-16a34a?style=for-the-badge) ![Unclaimed Profile](https://img.shields.io/badge/Status-Unclaimed%20%28%40git--abolfalzvedeaian%29-f59e0b?style=flat-square)
+![Net XP Balance](https://img.shields.io/badge/Net_XP-%2B1%2C200.0%20XP-16a34a?style=for-the-badge) ![Unclaimed Profile](https://img.shields.io/badge/Status-Roster%20Verified%20%C2%B7%20Pending%20Claim-f59e0b?style=flat-square)
 
 **Verified International Open-Source Engineering Portfolio — `WORLD-OF-METARANG`**
 
 - **ارگانیزیشن مرجع (Organization):** [`WORLD-OF-METARANG`](https://github.com/WORLD-OF-METARANG)
-- **شناسه شهروندی (Citizen-ID):** `PENDING_CITIZEN_ID (Unclaimed Profile)`
+- **شناسه شهروندی (Citizen-ID):** `🆔 Roster Verified · Pending Claim`
 - **نشان سطح تخصصی (Engineering Tier):** 🛡️ Senior Builder / توسعه‌دهنده ارشد
 - **تراز خالص کل XP (Net XP Balance):** $\color{#16a34a}{\textbf{+1,200.0\ XP}}$
   - امتیاز زنده `task-hub` (Live Verified XP): $\color{#64748b}{\textbf{0.0\ XP}}$
   - امتیاز تاریخی تاییدشده (Historical-Verified Task XP): $\color{#16a34a}{\textbf{+1,200.0\ XP}}$
   - امتیاز بازبینی، ضمانت کد و داوری نهایی سرپرست — ۲۰٪ (Supervisor/Arbiter Review XP): $\color{#64748b}{\textbf{0.0\ XP}}$
   - جرائم پاسخگویی فعال (Active Accountability Penalties): $\color{#64748b}{\textbf{0.0\ XP}}$ (Author: $\color{#64748b}{\textbf{0.0\ XP}}$ · Preview Miss 33%: $\color{#64748b}{\textbf{0.0\ XP}}$)
-- **شاخص اعتبار اجرایی (Live Reliability Score):** `Historical Baseline (Awaiting Live PR)`
-- **دامنه مشارکت (Activity Footprint):** `0` تسک زنده · `1` تسک تاریخی (`HT-*`) · `0` بازبینی داوری سرپرست (+20%) · `0` خطای منتسب · `0` Preview Miss در `1` مخزن (`contracts-sovereign-assets`)
+- **شاخص کیفیت مهندسی (Hist-KPI):** `Hist-KPI: 94.0/100`
+- **دامنه مشارکت (Activity Footprint):** `✅ 0 Tasks (0 PRs)` · `📜 1 HT-*` · `0` بازبینی داوری سرپرست (+20%) · `0` خطای منتسب · `0` Preview Miss در `1` مخزن (`contracts-sovereign-assets`)
 
 > 🪪 **پروفایل Unclaimed (در انتظار اتصال شناسه شهروندی):** با مرج اولین Pull Request شامل `Citizen-ID: HM-XXXXXXX` در هر یک از مخازن `WORLD-OF-METARANG`، تمام تسک‌های تاریخی (`HT-*`)، امتیاز داوری سرپرست و کارنامه پاسخگویی این صفحه به‌صورت خودکار به رزومه رسمی `contributors/profiles/HM-XXXXXXX.md` منتقل شده و فایل `contributors/profiles/git-abolfalzvedeaian.md` حذف می‌گردد.
 

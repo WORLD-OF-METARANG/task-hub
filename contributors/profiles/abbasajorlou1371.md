@@ -1,19 +1,19 @@
-# رزومه بین‌المللی متن‌باز — Unclaimed (@abbasajorlou1371)
+# رزومه بین‌المللی متن‌باز — @abbasajorlou1371 (🆔 Roster Verified · Pending Claim)
 
-![Net XP Balance](https://img.shields.io/badge/Net_XP-%2B182%2C715.2%20XP-16a34a?style=for-the-badge) ![Unclaimed Profile](https://img.shields.io/badge/Status-Unclaimed%20%28%40abbasajorlou1371%29-f59e0b?style=flat-square)
+![Net XP Balance](https://img.shields.io/badge/Net_XP-%2B182%2C715.2%20XP-16a34a?style=for-the-badge) ![Unclaimed Profile](https://img.shields.io/badge/Status-Roster%20Verified%20%C2%B7%20Pending%20Claim-f59e0b?style=flat-square)
 
 **Verified International Open-Source Engineering Portfolio — `WORLD-OF-METARANG`**
 
 - **ارگانیزیشن مرجع (Organization):** [`WORLD-OF-METARANG`](https://github.com/WORLD-OF-METARANG)
-- **شناسه شهروندی (Citizen-ID):** `PENDING_CITIZEN_ID (Unclaimed Profile)`
+- **شناسه شهروندی (Citizen-ID):** `🆔 Roster Verified · Pending Claim`
 - **نشان سطح تخصصی (Engineering Tier):** 🔱 Sovereign Multiverse Architect / معمار حاکم متاورس
 - **تراز خالص کل XP (Net XP Balance):** $\color{#16a34a}{\textbf{+182,715.2\ XP}}$
   - امتیاز زنده `task-hub` (Live Verified XP): $\color{#64748b}{\textbf{0.0\ XP}}$
   - امتیاز تاریخی تاییدشده (Historical-Verified Task XP): $\color{#16a34a}{\textbf{+191,315.2\ XP}}$
   - امتیاز بازبینی، ضمانت کد و داوری نهایی سرپرست — ۲۰٪ (Supervisor/Arbiter Review XP): $\color{#64748b}{\textbf{0.0\ XP}}$
   - جرائم پاسخگویی فعال (Active Accountability Penalties): $\color{#dc2626}{\textbf{-8,600.0\ XP}}$ (Author: $\color{#dc2626}{\textbf{-8,600.0\ XP}}$ · Preview Miss 33%: $\color{#64748b}{\textbf{0.0\ XP}}$)
-- **شاخص اعتبار اجرایی (Live Reliability Score):** `Historical Baseline (Awaiting Live PR)`
-- **دامنه مشارکت (Activity Footprint):** `0` تسک زنده · `562` تسک تاریخی (`HT-*`) · `0` بازبینی داوری سرپرست (+20%) · `11` خطای منتسب · `0` Preview Miss در `23` مخزن (`admin-panel, ai-npc-engine, app-reactjs, assets-3d-models, blockchain-abi, ci-actions, contracts-citizen-levels, contracts-sovereign-assets, core-microservices, faqhub-api, faqhub-web, i18n-engine, map-api, map-web, shop-3d-api, shop-3d-web, sso-core, sso-web, token-psc, token-psd, ui-ux, web-nextjs, world-3d-client`)
+- **شاخص کیفیت مهندسی (Hist-KPI):** `Hist-KPI: 75.0/100`
+- **دامنه مشارکت (Activity Footprint):** `✅ 0 Tasks (0 PRs)` · `📜 562 HT-*` · `0` بازبینی داوری سرپرست (+20%) · `11` خطای منتسب · `0` Preview Miss در `23` مخزن (`admin-panel, ai-npc-engine, app-reactjs, assets-3d-models, blockchain-abi, ci-actions, contracts-citizen-levels, contracts-sovereign-assets, core-microservices, faqhub-api, faqhub-web, i18n-engine, map-api, map-web, shop-3d-api, shop-3d-web, sso-core, sso-web, token-psc, token-psd, ui-ux, web-nextjs, world-3d-client`)
 
 > 🪪 **پروفایل Unclaimed (در انتظار اتصال شناسه شهروندی):** با مرج اولین Pull Request شامل `Citizen-ID: HM-XXXXXXX` در هر یک از مخازن `WORLD-OF-METARANG`، تمام تسک‌های تاریخی (`HT-*`)، امتیاز داوری سرپرست و کارنامه پاسخگویی این صفحه به‌صورت خودکار به رزومه رسمی `contributors/profiles/HM-XXXXXXX.md` منتقل شده و فایل `contributors/profiles/abbasajorlou1371.md` حذف می‌گردد.
 

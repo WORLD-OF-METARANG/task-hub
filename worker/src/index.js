@@ -18,6 +18,7 @@ import {
   verifyHmacSha256,
   resolveRepoScienceBranch,
   computeMultiRepoBaseScore,
+  computeOptionACappedMultiRepoXp,
   buildXpAwardPayload,
   dispatchXpAwardNotification,
   isValidCitizenId,
@@ -58,7 +59,7 @@ import {
 const GH_API = "https://api.github.com";
 
 const ZERO_TOUCH_CALLER_YML = `# ==============================================================================
-# WORLD-OF-METARANG — Unified Zero-Touch Repository Caller (v2.4.0)
+# WORLD-OF-METARANG — Unified Zero-Touch Repository Caller (v2.5.0)
 # Auto-provisioned by WORLD-OF-METARANG Governance App
 # ==============================================================================
 name: MetaRang Unified Governance & CI
@@ -66,7 +67,7 @@ name: MetaRang Unified Governance & CI
 on:
   pull_request:
     branches: [main, staging]
-    types: [opened, edited, synchronize, reopened, labeled]
+    types: [opened, edited, synchronize, reopened]
   push:
     branches: [main]
   issues:
@@ -1558,7 +1559,9 @@ async function handleVerifiedIssueClosedXp(env, payload) {
           }
         }
       }
-    } catch {}
+    } catch (err) {
+      console.warn(`[task-hub] issue comments Citizen-ID lookup failed for ${repoName}#${issue.number}: ${err?.message || err}`);
+    }
   }
 
   if (!citizenId) {
@@ -1573,7 +1576,9 @@ async function handleVerifiedIssueClosedXp(env, payload) {
         citizenId = String(matchEntry.citizen_id).toUpperCase();
         if (!githubLogin && matchEntry.github) githubLogin = matchEntry.github;
       }
-    } catch {}
+    } catch (err) {
+      console.warn(`[task-hub] applicants-log Citizen-ID lookup failed for ${taskUid}: ${err?.message || err}`);
+    }
   }
 
   if (!isValidCitizenId(citizenId)) {
@@ -1658,6 +1663,24 @@ async function handleVerifiedIssueClosedXp(env, payload) {
       });
     }
 
+    const existingSameTask = compData.completions.filter(
+      (c) =>
+        String(c.task_uid || "").toUpperCase() === taskUid &&
+        String(c.citizen_id || "").toUpperCase() === citizenId
+    );
+    const capped = computeOptionACappedMultiRepoXp({
+      baseScore: taskBaseScore,
+      existingCompletions: existingSameTask,
+      newQExec: qExec,
+      gammaSla: 1.0,
+    });
+    ledgerRecord.raw_base_score = taskBaseScore;
+    ledgerRecord.multi_repo_count = capped.deliveredCount;
+    ledgerRecord.multi_repo_multiplier = capped.multiRepoMultiplier;
+    ledgerRecord.task_total_xp = capped.totalTaskXp;
+    ledgerRecord.final_score = capped.incrementalXp;
+    ledgerRecord.gamma_multiplier = capped.multiRepoMultiplier;
+
     compData.completions.push(ledgerRecord);
     compData.updated_at = new Date().toISOString();
 
@@ -1667,7 +1690,7 @@ async function handleVerifiedIssueClosedXp(env, payload) {
         env.HUB_REPO,
         "ledger/verified-completions.json",
         JSON.stringify(compData, null, 2) + "\n",
-        `chore(ledger): verified issue completion ${taskUid} for ${citizenId} (+${finalScore} XP)`,
+        `chore(ledger): verified issue completion ${taskUid} for ${citizenId} (+${ledgerRecord.final_score} XP)`,
         env.HUB_BRANCH,
         compFile.sha
       );
@@ -2220,6 +2243,28 @@ async function handleGithubWebhook(request, env, ctx) {
       }
 
       for (const item of newlyAdded) {
+        const existingSameTask = compData.completions.filter(
+          (c) =>
+            String(c.task_uid || "").toUpperCase() === item.task_uid &&
+            String(c.citizen_id || "").toUpperCase() === citizenId
+        );
+        const matchedForCap = (tasksIdx.tasks || []).find(
+          (t) => (t.task_uid || "").toUpperCase() === item.task_uid
+        );
+        const canonicalTaskBase = Number(matchedForCap?.base_score || item.base_score || 250);
+        const capped = computeOptionACappedMultiRepoXp({
+          baseScore: canonicalTaskBase,
+          existingCompletions: existingSameTask,
+          newQExec: item.q_exec,
+          gammaSla: 1.0,
+        });
+        item.raw_base_score = canonicalTaskBase;
+        item.multi_repo_count = capped.deliveredCount;
+        item.multi_repo_multiplier = capped.multiRepoMultiplier;
+        item.gamma_multiplier = capped.multiRepoMultiplier;
+        item.task_total_xp = capped.totalTaskXp;
+        item.final_score = capped.incrementalXp;
+
         let existingEvalSha = undefined;
         try {
           const existingEval = await getRepoFile(env, env.HUB_REPO, item.evaluation_path, env.HUB_BRANCH);

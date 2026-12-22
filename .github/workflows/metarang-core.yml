@@ -1,5 +1,5 @@
 # ==============================================================================
-# WORLD-OF-METARANG — Unified Zero-Touch Repository Caller (v2.3.0)
+# WORLD-OF-METARANG — Unified Zero-Touch Repository Caller (v2.5.0)
 # Auto-provisioned by WORLD-OF-METARANG Governance App
 # ==============================================================================
 name: MetaRang Unified Governance & CI
@@ -7,43 +7,65 @@ name: MetaRang Unified Governance & CI
 on:
   pull_request:
     branches: [main, staging]
-    types: [opened, edited, synchronize, reopened, labeled]
+    types: [opened, edited, synchronize, reopened]
   push:
     branches: [main]
 
-permissions:
-  contents: write
-  pull-requests: write
-  issues: write
-  checks: write
-  security-events: write
+concurrency:
+  group: metarang-core-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Least-privilege permissions are scoped explicitly per job below.
 
 jobs:
   governance:
     if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: write
     uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-pr-governance.yml@v2
 
   auto-ci:
     if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
     uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-auto-ci.yml@v2
 
   domain-pr-gates:
     if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: write
     uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-domain-pr-gates.yml@v2
 
   security-gate:
     if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+      security-events: write
     uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-security-gate.yml@v2
     secrets:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
   arbitration-gate:
     if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: write
     uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-arbitration-gate.yml@v2
 
   ai-spec-gate:
     if: github.event_name == 'pull_request'
     needs: [governance, security-gate]
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: read
     uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-ai-spec-gate.yml@v2
     with:
       is_hub_tracked: ${{ needs.governance.outputs.is_hub_tracked }}
@@ -56,4 +78,8 @@ jobs:
 
   semantic-release:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
     uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-semantic-release.yml@v2
