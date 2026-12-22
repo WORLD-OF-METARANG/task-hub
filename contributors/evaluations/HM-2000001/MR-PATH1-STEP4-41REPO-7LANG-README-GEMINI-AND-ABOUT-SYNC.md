@@ -1,10 +1,10 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-PATH1-STEP4-41REPO-7LANG-README-GEMINI-AND-ABOUT-SYNC
 
-- **مخزن:** `WORLD-OF-METARANG/core-algorithms`
-- **شاخه علمی:** `algorithmic-specifications`
+- **مخزن:** `WORLD-OF-METARANG/github-bale-router`
+- **شاخه علمی:** `notification-routing`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/core-algorithms/pull/18
-- **تاریخ مرج:** 2026-12-22T09:37:57Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/github-bale-router/pull/39
+- **تاریخ مرج:** 2026-12-22T09:44:54Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
@@ -13,21 +13,21 @@
 | پوشش تست و کیفیت مهندسی (Gemini AI) | 25% | 98 |
 | بهره‌وری بازبینی کد (1 دور اصلاح) | 20% | 88 |
 | تحویل به‌موقع (SLA) | 15% | 100 |
-| مستندسازی و Conventional Commits | 15% | 95 |
-| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **96.3 / 1.23 / 1845 XP** |
+| مستندسازی و Conventional Commits | 15% | 100 |
+| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **97.1 / 1.23 / 1845 XP** |
 
 ---
 
-<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-STEP4-41REPO-7LANG-README-GEMINI-AND-ABOUT-SYNC","citizen_id":"HM-2000001","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":95,"override":false} -->
+<!-- METARANG-AI-REVIEW {"task_uid":"MR-PATH1-STEP4-41REPO-7LANG-README-GEMINI-AND-ABOUT-SYNC","citizen_id":"HM-2000001","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":100,"override":false} -->
 ### 🤖 گزارش گیت هوشمند انطباق تسک — Gemini AI Spec Gate (✅ PASS)
 
 | شاخص ارزیابی | نتیجه |
 | :--- | :---: |
 | انطباق با فیلدهای الزامی تسک | **✅ PASS** |
 | امتیاز کیفیت مهندسی | **98 / 100** |
-| امتیاز مستندسازی و خوانایی | **95 / 100** |
+| امتیاز مستندسازی و خوانایی | **100 / 100** |
 
 **تحلیل تخصصی (قابل ثبت در کارنامه مجری):**
-این درخواست ادغام (PR) با موفقیت تنظیمات صف همگام‌سازی خودکار را ایزوله کرده، ورودی منسوخ app-id را به client-id ارتقا داده و مکانیزم جایگزین (Fallback) محکمی برای ایجاد درخواست‌های ادغام فراهم نموده است. کیفیت مستندات و تست‌های رگرسیون در سطح بسیار مطلوبی است.
+این پول ریکوئست با موفقیت مکانیسم قفل انحصاری درون‌پرواز (In-flight Promise Lock) را برای رفع تکرار مخابره دیسکاشن شماره ۲۱۹ پیاده‌سازی کرده و با تنظیم هدرهای استاندارد `Cache-Control` روی دامنه معتبر عمومی، تعداد تراکنش‌های KV را به صفر رسانده است. همچنین مشکل تکرار عنوان‌های انگلیسی و فارسی رفع شده و تست‌های واحد جامع با موفقیت عبور کرده‌اند.
 
 **تمامی الزامات اصلی تسک پوشش داده شده‌اند.**
