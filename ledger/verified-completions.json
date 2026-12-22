@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-22T11:48:51.367Z",
+  "updated_at": "2026-12-22T11:56:40.378Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -4053,6 +4053,24 @@
       "github": "hosseinqadiri",
       "pr_url": "https://github.com/WORLD-OF-METARANG/ci-actions/pull/41",
       "merged_at": "2026-12-22T11:48:40Z",
+      "base_score": 1500,
+      "gamma_multiplier": 1,
+      "q_exec": 1.25,
+      "final_score": 1875,
+      "reliability_100": 99.5,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION.md"
+    },
+    {
+      "task_uid": "MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION",
+      "target_repo": "github-bale-router",
+      "science_branch": "notification-routing",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/github-bale-router/pull/41",
+      "merged_at": "2026-12-22T11:56:35Z",
       "base_score": 1500,
       "gamma_multiplier": 1,
       "q_exec": 1.25,
