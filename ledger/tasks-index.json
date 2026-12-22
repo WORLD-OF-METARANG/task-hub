@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-22T20:55:22.827Z",
+  "updated_at": "2026-12-22T20:55:25.787Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -5907,6 +5907,21 @@
       "depends_on": [],
       "issue_number": 170,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/170",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-RCA-METARANG-MEDIA-5",
+      "epic_uid": "EP-INFRA-00",
+      "target_repo": "metarang-media",
+      "science_branch": "automated-media-intelligence",
+      "tier": "L3-advanced",
+      "base_score": 625,
+      "template_version": "2.2.0",
+      "stage": "in-progress",
+      "sla_due": "2026-12-24T00:00:00Z",
+      "depends_on": [],
+      "issue_number": 171,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/171",
       "source": "google-sheets"
     }
   ]
