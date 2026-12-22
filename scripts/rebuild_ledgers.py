@@ -789,23 +789,28 @@ def recalibrate_multi_repo_completions(completions_doc, tasks_doc=None):
 
         per_entry = round(total_task_xp / n, 1)
         group_changed = False
+        computed_shares = []
         for idx, item in enumerate(items):
             share_xp = round(total_task_xp - per_entry * (n - 1), 1) if idx == n - 1 else per_entry
+            computed_shares.append(share_xp)
             if (
                 round(float(item.get("final_score", 0.0)), 1) != share_xp
-                or item.get("multi_repo_count") != n
+                or int(item.get("multi_repo_count") or 0) != n
                 or round(float(item.get("multi_repo_multiplier", 0.0)), 4) != mult
                 or round(float(item.get("task_total_xp", 0.0)), 1) != total_task_xp
+                or round(float(item.get("raw_base_score") or 0.0), 1) != round(canonical_base, 1)
             ):
                 group_changed = True
-            item["raw_base_score"] = round(canonical_base, 1)
-            item["base_score"] = round(canonical_base, 1)
-            item["gamma_multiplier"] = mult
-            item["multi_repo_count"] = n
-            item["multi_repo_multiplier"] = mult
-            item["task_total_xp"] = total_task_xp
-            item["final_score"] = share_xp
         if group_changed:
+            norm_base = int(canonical_base) if float(canonical_base).is_integer() else round(canonical_base, 1)
+            for idx, item in enumerate(items):
+                item["raw_base_score"] = norm_base
+                item["base_score"] = norm_base
+                item["gamma_multiplier"] = mult
+                item["multi_repo_count"] = n
+                item["multi_repo_multiplier"] = mult
+                item["task_total_xp"] = total_task_xp
+                item["final_score"] = computed_shares[idx]
             changed = True
             groups_recalibrated += 1
 

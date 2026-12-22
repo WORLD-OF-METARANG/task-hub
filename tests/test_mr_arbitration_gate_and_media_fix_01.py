@@ -8,10 +8,11 @@ class TestMrArbitrationGateAndMediaFix01(unittest.TestCase):
     def test_build_science_resume_concurrency_and_retry_loop(self):
         wf_path = ROOT / ".github" / "workflows" / "build-science-resume.yml"
         text = wf_path.read_text(encoding="utf-8")
-        self.assertIn("group: task-hub-ledger-rebuild", text)
+        self.assertIn("group: task-hub-build-science-resume", text)
         self.assertIn("cancel-in-progress: false", text)
         self.assertIn("for attempt in 1 2 3; do", text)
-        self.assertIn("git pull --rebase origin main", text)
+        self.assertIn("git fetch origin main", text)
+        self.assertIn("git rebase origin/main", text)
         self.assertIn("git rebase --abort", text)
         self.assertIn('if [ "$PUSHED" -ne 1 ]; then', text)
 

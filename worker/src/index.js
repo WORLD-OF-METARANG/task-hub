@@ -2242,6 +2242,7 @@ async function handleGithubWebhook(request, env, ctx) {
         return jsonResp({ status: "duplicate_ignored", task_uids: taskUids, pr_url: pr.html_url });
       }
 
+      const itemsToCommit = [];
       for (const item of newlyAdded) {
         const existingSameTask = compData.completions.filter(
           (c) =>
@@ -2258,6 +2259,27 @@ async function handleGithubWebhook(request, env, ctx) {
           newQExec: item.q_exec,
           gammaSla: 1.0,
         });
+        const isMultiRepoTask =
+          item.repo_count > 1 ||
+          String(matchedForCap?.fanout_mode || "").toUpperCase() === "MULTI_REPO" ||
+          existingSameTask.length > 0;
+        const alreadyRecordedRepo = existingSameTask.some(
+          (c) => String(c.target_repo || "").toLowerCase() === String(item.target_repo || "").toLowerCase()
+        );
+        if (isMultiRepoTask && alreadyRecordedRepo && capped.incrementalXp <= 0) {
+          console.info(
+            JSON.stringify({
+              level: "info",
+              component: "verified_completions_ledger",
+              action: "skip_redundant_capped_zero_xp_commit",
+              task_uid: item.task_uid,
+              target_repo: item.target_repo,
+              pr_url: pr.html_url,
+              delivered_count: capped.deliveredCount,
+            })
+          );
+          continue;
+        }
         item.raw_base_score = canonicalTaskBase;
         item.multi_repo_count = capped.deliveredCount;
         item.multi_repo_multiplier = capped.multiRepoMultiplier;
@@ -2269,7 +2291,11 @@ async function handleGithubWebhook(request, env, ctx) {
         try {
           const existingEval = await getRepoFile(env, env.HUB_REPO, item.evaluation_path, env.HUB_BRANCH);
           existingEvalSha = existingEval.sha;
-        } catch {}
+        } catch (evalErr) {
+          if (!String(evalErr?.message || "").includes("404")) {
+            console.warn(`Eval lookup warning for ${item.evaluation_path}: ${evalErr?.message || evalErr}`);
+          }
+        }
         await putRepoFile(
           env,
           env.HUB_REPO,
@@ -2281,7 +2307,18 @@ async function handleGithubWebhook(request, env, ctx) {
         );
         const { eval_doc, weighted100, repo_count, ...ledgerRecord } = item;
         compData.completions.push(ledgerRecord);
+        itemsToCommit.push(item);
       }
+
+      if (!itemsToCommit.length) {
+        return jsonResp({
+          status: "capped_repo_already_recorded",
+          reason: "multi_repo_cap_reached_and_repo_already_delivered",
+          task_uids: taskUids,
+          pr_url: pr.html_url,
+        });
+      }
+      newlyAdded = itemsToCommit;
 
       compData.updated_at = new Date().toISOString();
       const totalAwardedXp = Math.round(newlyAdded.reduce((acc, x) => acc + x.final_score, 0) * 10) / 10;
