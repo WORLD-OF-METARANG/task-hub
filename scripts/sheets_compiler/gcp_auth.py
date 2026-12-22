@@ -192,3 +192,13 @@ def build_validation_expansion_requests(
             }
         })
     return reqs
+
+
+def _col_letter(col_index_1based: int) -> str:
+    n = max(1, int(col_index_1based))
+    out: list[str] = []
+    while n > 0:
+        n, rem = divmod(n - 1, 26)
+        out.append(chr(ord("A") + rem))
+    return "".join(reversed(out))
+
