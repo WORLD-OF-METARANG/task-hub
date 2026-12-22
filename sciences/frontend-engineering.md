@@ -78,7 +78,7 @@
 | 4 | 🆔 Open-Source Contributor | @ehsanmarkazi | $\color{#16a34a}{\textbf{+20,150.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/ehsanmarkazi.md) |
 | 5 | 🆔 Open-Source Contributor | @warchief98 | $\color{#16a34a}{\textbf{+20,097.1\ XP}}$ | [مشاهده رزومه](../contributors/profiles/warchief98.md) |
 | 6 | 🆔 Roster Verified · Pending Claim | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+17,603.2\ XP}}$ | [مشاهده رزومه](../contributors/profiles/abbasajorlou1371.md) |
-| 7 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+13,679.4\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 7 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+13,630.9\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
 | 8 | 🆔 Open-Source Contributor | @mraura-dev | $\color{#16a34a}{\textbf{+3,000.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/mraura-dev.md) |
 | 9 | 🆔 Open-Source Contributor | @itosoftco | $\color{#16a34a}{\textbf{+675.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/itosoftco.md) |
 | 10 | 🆔 Open-Source Contributor | @warchief99 | $\color{#16a34a}{\textbf{+141.3\ XP}}$ | [مشاهده رزومه](../contributors/profiles/warchief99.md) |
