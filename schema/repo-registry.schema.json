@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/WORLD-OF-METARANG/task-hub/main/schema/repo-registry.schema.json",
+  "title": "WORLD-OF-METARANG Dynamic Active Repository & Bilingual About Registry",
+  "description": "Single source of truth for active organization repositories, CI/stage metadata, and canonical bilingual GitHub About metadata.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "organization",
+    "domain",
+    "updated_at",
+    "total_repositories",
+    "default_license_policy",
+    "repositories"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "organization": {
+      "type": "string",
+      "const": "WORLD-OF-METARANG"
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 3
+    },
+    "updated_at": {
+      "type": "string",
+      "minLength": 10
+    },
+    "total_repositories": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "default_license_policy": {
+      "type": "string",
+      "minLength": 3
+    },
+    "repositories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "url",
+          "layer",
+          "science_branch",
+          "ci_profile",
+          "migration_status",
+          "governance_mode",
+          "about_description",
+          "homepage_url",
+          "topics"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^\\.?[a-z0-9][a-z0-9-]*$"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://github\\.com/WORLD-OF-METARANG/"
+          },
+          "layer": { "type": "string", "minLength": 2 },
+          "science_branch": { "type": "string", "minLength": 2 },
+          "ci_profile": { "type": "string", "minLength": 2 },
+          "migration_status": {
+            "type": "string",
+            "enum": ["active", "archived", "retired"]
+          },
+          "governance_mode": { "type": "string", "minLength": 3 },
+          "dokploy_stage_enabled": { "type": "boolean" },
+          "stage_branch": { "type": "string" },
+          "about_description": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 230,
+            "pattern": "^[^|]+\\s\\|\\s[^|]+$"
+          },
+          "homepage_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "topics": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 10,
+            "uniqueItems": true,
+            "contains": { "const": "metarang" },
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,49}$"
+            }
+          }
+        }
+      }
+    }
+  }
+}

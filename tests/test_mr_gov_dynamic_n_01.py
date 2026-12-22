@@ -46,9 +46,10 @@ class TestMrGovDynamicN01(unittest.TestCase):
             self.assertIn(key, gm)
             self.assertGreater(float(gm[key]["value"]), 0.0)
 
-        gs_text = (ROOT / "scripts" / "google-sheets-oneway-discussions-sync.gs").read_text(encoding="utf-8")
-        self.assertIn("ledger/org-repo-audit-report.json", gs_text)
-        self.assertIn("governance_metrics_flat", gs_text)
+        compiler_txt = (ROOT / "scripts" / "compile_sheets_manifest.py").read_text(encoding="utf-8")
+        core_tabs_txt = (ROOT / "scripts" / "sheets_compiler" / "core_tabs.py").read_text(encoding="utf-8")
+        self.assertIn("org-repo-audit-report.json", compiler_txt)
+        self.assertIn("governance_metrics_flat", core_tabs_txt)
 
     def test_uncapped_senior_xp_tiers_above_10k(self):
         self.assertEqual(rebuild_ledgers.resolve_tier_badge(15000)[1], "L4_Grand_Architect")

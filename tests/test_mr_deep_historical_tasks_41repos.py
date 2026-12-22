@@ -299,12 +299,13 @@ class TestMrDeepHistoricalTasks41Repos(unittest.TestCase):
             )
             self.assertAlmostEqual(row["net_total_xp"], expected_net, places=1)
 
-        gs_txt = (ROOT / "scripts" / "google-sheets-oneway-discussions-sync.gs").read_text(encoding="utf-8")
-        self.assertIn("const CONTRIBUTORS_MASTER_HEADERS = [", gs_txt)
-        self.assertIn("function syncContributorsMasterTab()", gs_txt)
-        self.assertIn('assertGovernanceOwnerOnly_("syncContributorsMasterTab")', gs_txt)
-        self.assertIn('fetchHubJson_("ledger/contributors-master-sheet.json")', gs_txt)
-        self.assertIn("syncContributorsMasterTab();", gs_txt)
+        contract = json.loads((ROOT / "schema" / "master-sheet-contract.json").read_text(encoding="utf-8"))
+        contrib_tab = next(t for t in contract["tabs"] if t["sheet_name"] == "Contributors_Master")
+        self.assertEqual(contrib_tab["headers"], expected_cols)
+        self.assertEqual(contrib_tab["data_path"], "ledger/sheets/contributors_master.json")
+        orch_txt = (ROOT / "scripts" / "sheets-modules" / "04_OrchestratorAndHealth.gs").read_text(encoding="utf-8")
+        self.assertIn("syncAllMasterTabsDeclarative", orch_txt)
+        self.assertIn("assertAuthorizedGovernanceActor_", orch_txt)
 
 
 if __name__ == "__main__":

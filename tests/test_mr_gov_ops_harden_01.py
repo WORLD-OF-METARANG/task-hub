@@ -98,9 +98,10 @@ class TestMrGovOpsHarden01(unittest.TestCase):
         self.assertIn("cross:dual-repo", closed_plan["desired_labels"])
 
     def test_fix4_sheets_22col_lock_social_preservation_and_dynamic_repo_parity(self):
-        gs_text = (ROOT / "scripts/google-sheets-oneway-discussions-sync.gs").read_text(encoding="utf-8")
+        contract_text = (ROOT / "schema/master-sheet-contract.json").read_text(encoding="utf-8")
         # Exact 22-column lock & SHEET_PUBLISH_LOCKED + columns P..U preservation
-        self.assertIn("SHEET_PUBLISH_LOCKED", gs_text)
+        self.assertIn("SHEET_PUBLISH_LOCKED", contract_text)
+        self.assertIn("SOCIAL_6COL_EXCEPTION", contract_text)
         for col_name in (
             "canonical_id",
             "linkedin_status_url",
@@ -111,7 +112,7 @@ class TestMrGovOpsHarden01(unittest.TestCase):
             "metaverse_university_url",
             "synced_at_utc",
         ):
-            self.assertIn(f'"{col_name}"', gs_text)
+            self.assertIn(f'"{col_name}"', contract_text)
         for tab_name in (
             "Discussions_Queue",
             "Repo_Registry",
@@ -120,7 +121,8 @@ class TestMrGovOpsHarden01(unittest.TestCase):
             "Repo_Readmes_Master",
             "Org_Audit_Snapshots",
         ):
-            self.assertIn(f'"{tab_name}"', gs_text)
+            self.assertIn(f'"{tab_name}"', contract_text)
+        self.assertEqual(len(list((ROOT / "scripts/sheets-modules").glob("*.gs"))), 5)
 
         # Verify dynamic N-repo canonical report + backward-compatible org-40-repo alias
         reg = json.loads((ROOT / "schema/repo-registry.json").read_text(encoding="utf-8"))

@@ -11,7 +11,7 @@ sys.path.insert(0, str(HUB_ROOT / "scripts"))
 import metarang_preflight as pf  # noqa: E402
 
 RULE_CODE_LITERAL_RE = re.compile(
-    r"""["']((?:TH|CI|TOPO|AUD|DOC|CONS)-(?:[0-9]{2}(?:-[A-Z]+)?|PASS|LEASE|QUEUED)|CG-ALGO-01|LOCKSTEP_READY)["']"""
+    r"""["']((?:TH|CI|TOPO|AUD|DOC|CONS)-(?:[0-9]{2}(?:-[A-Z]+)?|PASS|LEASE|QUEUED)|CG-ALGO-01|LOCKSTEP_READY|AE-(?:MOD-01|HC-02|ISO-03|SIM-04))["']"""
 )
 
 
@@ -44,6 +44,8 @@ class TestConstitutionArbiterParityAndPreflight(unittest.TestCase):
         self.assertIn("CG-ALGO-01", enforced)
         self.assertIn("TH-04-QUEUED", enforced)
         self.assertIn("CONS-01", enforced)
+        for ae_code in ("AE-MOD-01", "AE-HC-02", "AE-ISO-03", "AE-SIM-04"):
+            self.assertIn(ae_code, enforced)
         missing = enforced - registered
         self.assertEqual(missing, set(), f"Unregistered Worker arbiter rule code(s): {sorted(missing)}")
 
@@ -64,12 +66,15 @@ class TestConstitutionArbiterParityAndPreflight(unittest.TestCase):
         self.assertIn("TH-05", brief["registered_arbiter_rule_codes"])
         self.assertIn("AUD-05", brief["registered_arbiter_rule_codes"])
         self.assertIn("CI-05", brief["registered_arbiter_rule_codes"])
+        self.assertIn("AE-MOD-01", brief["registered_arbiter_rule_codes"])
+        self.assertEqual(len(brief.get("ratified_domain_parameters", [])), 12)
 
         md = pf.render_markdown_brief(brief)
         self.assertIn("WORLD-OF-METARANG/core-microservices", md)
         self.assertIn("WORLD-OF-METARANG/web-nextjs", md)
         self.assertIn("GOV-ALGO-10", md)
         self.assertIn("GOV-STAGE-11", md)
+        self.assertIn("B2-01", md)
 
     def test_bootloaders_present_and_no_hardcoded_repo_count_in_preflight(self):
         pf_text = (HUB_ROOT / "scripts" / "metarang_preflight.py").read_text(encoding="utf-8")

@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0.0",
+  "contract_id": "METARANG-MASTER-SHEET-10TAB-CONTRACT",
+  "organization": "WORLD-OF-METARANG",
+  "task_uid": "MR-PATH1-STEP3-ZERO-HARDCODE-10TAB-SHEETS-AND-ABOUT-SCHEMA",
+  "dynamic_repo_source": "schema/repo-registry.json",
+  "manifest_path": "ledger/sheets/manifest.json",
+  "public_links_path": "ledger/sheets/public-tab-links.json",
+  "security_policy": {
+    "public_link_role": "COMMENTER_ONLY",
+    "owner_property_key": "OWNER_EMAIL",
+    "service_account_property_key": "SERVICE_ACCOUNT_EMAIL",
+    "health_webhook_property_key": "BALE_SHEETS_HEALTH_URL",
+    "health_token_property_key": "BALE_SHEETS_HEALTH_TOKEN",
+    "default_owner_email": "qzparadise.ir@gmail.com"
+  },
+  "allowed_issue_domains": [
+    "ui-ux",
+    "nextjs",
+    "react",
+    "golang",
+    "laravel",
+    "unity",
+    "3d-assets",
+    "blockchain",
+    "ai-mcp",
+    "gis",
+    "devops"
+  ],
+  "tabs": [
+    {
+      "tab_order": 1,
+      "tab_id": "discussions_queue",
+      "sheet_name": "Discussions_Queue",
+      "strategy": "MIRROR_PRESERVE_COLS",
+      "key_column": "canonical_id",
+      "data_path": "ledger/sheets/discussions_queue.json",
+      "protection_mode": "SOCIAL_6COL_EXCEPTION",
+      "unprotected_a1": "P2:U",
+      "publish_lock": "SHEET_PUBLISH_LOCKED",
+      "preserve_cols": [15, 16, 17, 18, 19, 20],
+      "preserve_formulas": true,
+      "headers": [
+        "canonical_id", "discussion_number", "category_slug", "target_repo",
+        "publish_pipeline_mode", "github_publish_status", "discussion_url",
+        "specialist_citizen_id", "verified_xp_and_sla", "words_en_fa_read_time",
+        "title_en", "title_fa", "full_prose_en", "full_prose_fa",
+        "source_pr_or_issue_url", "linkedin_status_url", "medium_substack_url",
+        "instagram_status_url", "portal_news_url", "youtube_status_url",
+        "metaverse_university_url", "synced_at_utc"
+      ]
+    },
+    {
+      "tab_order": 2,
+      "tab_id": "repo_registry",
+      "sheet_name": "Repo_Registry",
+      "strategy": "UPSERT_BY_KEY",
+      "key_column": "repo_slug",
+      "data_path": "ledger/sheets/repo_registry.json",
+      "protection_mode": "DUAL_WHITELIST_LOCK",
+      "preserve_formulas": true,
+      "headers": [
+        "repo_id", "org_name", "repo_slug", "full_name", "domain_category",
+        "primary_stack", "governance_mode", "ci_actions_version",
+        "issue_guard_status", "status", "schema_version"
+      ]
+    },
+    {
+      "tab_order": 3,
+      "tab_id": "issues_queue",
+      "sheet_name": "Issues_Queue",
+      "strategy": "UPSERT_BY_KEY",
+      "key_column": "task_uid",
+      "data_path": "ledger/sheets/issues_queue.json",
+      "protection_mode": "DUAL_WHITELIST_LOCK",
+      "preserve_formulas": true,
+      "skip_when_col_equals": { "dispatch_status": "DRAFT" },
+      "strip_prefixes": { "domain": "domain:" },
+      "expand_validation_cols": ["target_repo"],
+      "headers": [
+        "task_uid", "epic_uid", "target_repo", "science_branch", "tier",
+        "base_score", "hub_status", "dispatch_status", "assignee_github",
+        "domain", "citizen_id", "hub_issue_url", "title", "sla_due",
+        "template_version", "depends_on", "source"
+      ]
+    },
+    {
+      "tab_order": 4,
+      "tab_id": "dashboard_summary",
+      "sheet_name": "Dashboard_Summary",
+      "strategy": "METRIC_KEY_LOOKUP",
+      "key_column": "metric_key",
+      "data_path": "ledger/sheets/dashboard_summary.json",
+      "protection_mode": "DUAL_WHITELIST_LOCK",
+      "scan_cols": 3,
+      "preserve_formulas": true,
+      "skip_merged": true,
+      "headers": ["metric_key", "metric_value", "notes"]
+    },
+    {
+      "tab_order": 5,
+      "tab_id": "repo_readmes_master",
+      "sheet_name": "Repo_Readmes_Master",
+      "strategy": "UPSERT_BY_KEY",
+      "key_column": "repo_slug",
+      "data_path": "ledger/sheets/repo_readmes_master.json",
+      "protection_mode": "DUAL_WHITELIST_LOCK",
+      "preserve_formulas": true,
+      "headers": [
+        "repo_id", "repo_slug", "full_name", "science_branch", "ci_profile",
+        "audit_version", "stability_score_pct", "forensic_stage", "dossier_status",
+        "readme_pr_status", "locales_synced", "microdata_schema", "readme_url",
+        "synced_at_utc"
+      ]
+    },
+    {
+      "tab_order": 6,
+      "tab_id": "org_audit_snapshots",
+      "sheet_name": "Org_Audit_Snapshots",
+      "strategy": "APPEND_ONLY_BY_KEY",
+      "key_column": "audit_version",
+      "sequence_col": "snapshot_id",
+      "sequence_prefix": "SNAP-",
+      "data_path": "ledger/sheets/org_audit_snapshots.json",
+      "protection_mode": "DUAL_WHITELIST_LOCK",
+      "preserve_formulas": true,
+      "headers": [
+        "snapshot_id", "audit_version", "executed_at_utc", "total_repositories",
+        "total_layer_checks", "org_mean_readiness_pct", "operational_flows_health_pct",
+        "composite_org_health_pct", "forensic_dossiers_staged", "readme_7lang_progress",
+        "k6_perf_module_status", "notes"
+      ]
+    },
+    {
+      "tab_order": 7,
+      "tab_id": "contributors_master",
+      "sheet_name": "Contributors_Master",
+      "strategy": "MIRROR_PRESERVE_COLS",
+      "key_column": "profile_id_or_login",
+      "data_path": "ledger/sheets/contributors_master.json",
+      "protection_mode": "DUAL_WHITELIST_LOCK",
+      "preserve_cols": [],
+      "preserve_formulas": true,
+      "headers": [
+        "rank", "profile_id_or_login", "citizen_id_status", "github_login",
+        "career_tier", "repos_contributed_count", "historical_tasks_count",
+        "live_xp", "historical_verified_xp", "supervisor_arbiter_xp",
+        "active_penalties_xp", "appeal_status", "net_total_xp",
+        "profile_github_url", "updated_at_utc"
+      ]
+    },
+    {
+      "tab_order": 8,
+      "tab_id": "forensic_bugs_tracker",
+      "sheet_name": "Forensic_Bugs_Tracker",
+      "strategy": "UPSERT_BY_KEY",
+      "key_column": "finding_id",
+      "data_path": "ledger/sheets/forensic_bugs_tracker.json",
+      "protection_mode": "DUAL_WHITELIST_LOCK",
+      "preserve_formulas": true,
+      "headers": [
+        "finding_id", "task_uid", "severity", "priority", "target_repo",
+        "domain", "tier", "status", "self_remediation_state",
+        "attributed_author", "xp_penalty_label", "rca_escalation_link",
+        "forensic_dossier_url", "location"
+      ]
+    },
+    {
+      "tab_order": 9,
+      "tab_id": "historical_tasks_catalog",
+      "sheet_name": "Historical_Tasks_Catalog",
+      "strategy": "MIRROR_PRESERVE_COLS",
+      "key_column": "historical_task_uid",
+      "data_path": "ledger/sheets/historical_tasks_catalog.json",
+      "protection_mode": "DUAL_WHITELIST_LOCK",
+      "preserve_cols": [],
+      "preserve_formulas": true,
+      "headers": [
+        "historical_task_uid", "repo_slug", "science_branch", "capability_domain",
+        "feature_module", "tier", "delivery_type", "title_en", "title_fa",
+        "proportional_authors", "effective_pool_xp", "evolves_from_anchor",
+        "completed_at_utc"
+      ]
+    },
+    {
+      "tab_order": 10,
+      "tab_id": "core_algorithms_registry",
+      "sheet_name": "Core_Algorithms_Registry",
+      "strategy": "MIRROR_PRESERVE_COLS",
+      "key_column": "algo_id",
+      "data_path": "ledger/sheets/core_algorithms_registry.json",
+      "protection_mode": "DUAL_WHITELIST_LOCK",
+      "preserve_cols": [],
+      "preserve_formulas": true,
+      "headers": [
+        "algo_id", "category", "source_repo", "title_en", "symbol_name",
+        "invariant_locked", "time_complexity", "space_complexity",
+        "test_coverage_status", "permalink", "sha256_ast_fingerprint",
+        "verified_at_utc"
+      ]
+    }
+  ]
+}

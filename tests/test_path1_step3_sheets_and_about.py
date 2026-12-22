@@ -1,0 +1,110 @@
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+HUB_ROOT = Path(__file__).resolve().parents[1]
+if str(HUB_ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(HUB_ROOT / "scripts"))
+
+import compile_sheets_manifest as csm  # noqa: E402
+import push_master_sheet_gcp as pmsg  # noqa: E402
+from sheets_compiler.gcp_auth import build_public_tab_url, extract_spreadsheet_id  # noqa: E402
+from sheets_compiler.matrix_merger import compute_tab_matrix  # noqa: E402
+
+
+class TestPath1Step3SheetsAndAbout(unittest.TestCase):
+    def test_repo_registry_bilingual_about_metadata_and_schema(self):
+        schema = json.loads((HUB_ROOT / "schema" / "repo-registry.schema.json").read_text(encoding="utf-8"))
+        reg = json.loads((HUB_ROOT / "schema" / "repo-registry.json").read_text(encoding="utf-8"))
+        self.assertEqual(reg["organization"], "WORLD-OF-METARANG")
+        self.assertEqual(reg["total_repositories"], len(reg["repositories"]))
+        for k in schema["required"]:
+            self.assertIn(k, reg)
+
+        topic_re = re.compile(r"^[a-z0-9][a-z0-9-]{0,49}$")
+        legacy_re = re.compile(r"\b(iranpsc|behesht|35\s+repos|39\s+repos|40\s+repos|41\s+repos)\b", re.IGNORECASE)
+        for repo in reg["repositories"]:
+            about = repo.get("about_description", "")
+            self.assertIn(" | ", about, f"Missing bilingual separator on {repo['name']}")
+            self.assertLessEqual(len(about), 230, f"about_description > 230 chars on {repo['name']}")
+            self.assertIsNone(legacy_re.search(about), f"Legacy wording on {repo['name']}: {about}")
+            self.assertTrue(str(repo.get("homepage_url", "")).startswith("https://"))
+            topics = repo.get("topics") or []
+            self.assertGreaterEqual(len(topics), 5)
+            self.assertLessEqual(len(topics), 10)
+            self.assertIn("metarang", topics)
+            self.assertEqual(len(set(topics)), len(topics))
+            for t in topics:
+                self.assertRegex(t, topic_re)
+
+    def test_10tab_contract_compiled_manifest_and_all_gs_under_140_loc(self):
+        contract = json.loads((HUB_ROOT / "schema" / "master-sheet-contract.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(contract["tabs"]), 10)
+        manifest = csm.compile_sheets_manifest(HUB_ROOT.parent, allow_network=False, check_only=True)
+        committed = json.loads((HUB_ROOT / "ledger" / "sheets" / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["manifest_sha256"], committed["manifest_sha256"])
+        self.assertEqual(committed["tab_count"], 10)
+
+        by_name = {t["sheet_name"]: t for t in committed["tabs"]}
+        self.assertEqual(by_name["Discussions_Queue"]["col_count"], 22)
+        self.assertEqual(by_name["Repo_Registry"]["col_count"], 11)
+        self.assertEqual(by_name["Issues_Queue"]["col_count"], 17)
+        self.assertEqual(by_name["Repo_Readmes_Master"]["col_count"], 14)
+        self.assertEqual(by_name["Org_Audit_Snapshots"]["col_count"], 12)
+        self.assertEqual(by_name["Contributors_Master"]["col_count"], 15)
+        self.assertEqual(by_name["Forensic_Bugs_Tracker"]["col_count"], 14)
+        self.assertGreaterEqual(by_name["Forensic_Bugs_Tracker"]["row_count"], 205)
+        self.assertEqual(by_name["Historical_Tasks_Catalog"]["col_count"], 13)
+        self.assertGreaterEqual(by_name["Historical_Tasks_Catalog"]["row_count"], 1676)
+        self.assertEqual(by_name["Core_Algorithms_Registry"]["col_count"], 12)
+        self.assertEqual(by_name["Core_Algorithms_Registry"]["row_count"], 65)
+
+        self.assertFalse((HUB_ROOT / "scripts" / "google-sheets-oneway-discussions-sync.gs").exists())
+        gs_files = sorted((HUB_ROOT / "scripts" / "sheets-modules").glob("*.gs"))
+        self.assertEqual(len(gs_files), 5)
+        for fp in gs_files:
+            loc = len(fp.read_text(encoding="utf-8").splitlines())
+            self.assertLessEqual(loc, 140, f"{fp.name} exceeds 140 LOC ({loc})")
+
+        for py_fp in [
+            HUB_ROOT / "scripts" / "compile_sheets_manifest.py",
+            HUB_ROOT / "scripts" / "push_master_sheet_gcp.py",
+            HUB_ROOT / "scripts" / "sheets_compiler" / "core_tabs.py",
+            HUB_ROOT / "scripts" / "sheets_compiler" / "extended_tabs.py",
+            HUB_ROOT / "scripts" / "sheets_compiler" / "gcp_auth.py",
+            HUB_ROOT / "scripts" / "sheets_compiler" / "matrix_merger.py",
+        ]:
+            loc = len(py_fp.read_text(encoding="utf-8").splitlines())
+            self.assertLessEqual(loc, 300, f"{py_fp.name} exceeds 300 LOC ({loc})")
+
+    def test_gcp_sync_helpers_dry_run_and_matrix_preservation(self):
+        sid = extract_spreadsheet_id("https://docs.google.com/spreadsheets/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/edit?usp=sharing")
+        self.assertEqual(sid, "1AbCdEfGhIjKlMnOpQrStUvWxYz")
+        tab_url = build_public_tab_url("https://docs.google.com/spreadsheets/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/edit?usp=sharing", 4242)
+        self.assertIn("gid=4242", tab_url)
+
+        dry = pmsg.run_live_gcp_sync(dry_run=True)
+        self.assertTrue(dry["ok"])
+        self.assertEqual(dry["tab_count"], 10)
+
+        # Verify P2:U preservation and formula preservation in compute_tab_matrix
+        spec = {
+            "strategy": "MIRROR_PRESERVE_COLS",
+            "key_column": "id",
+            "preserve_cols": [2],
+            "headers": ["id", "val", "social"],
+        }
+        res = compute_tab_matrix(
+            spec,
+            {"headers": ["id", "val", "social"], "rows": [["k1", "new", "DEFAULT"]]},
+            [["id", "val", "social"], ["k1", "=1+1", "https://linkedin.com/custom"]],
+            [],
+        )
+        self.assertEqual(res[1][1], "=1+1")
+        self.assertEqual(res[1][2], "https://linkedin.com/custom")
+
+
+if __name__ == "__main__":
+    unittest.main()

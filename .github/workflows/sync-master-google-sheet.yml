@@ -1,0 +1,101 @@
+name: Sync 10-Tab Master Google Sheet (GCP Service Account)
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Compile manifest and validate without writing to Google Sheets"
+        required: false
+        type: boolean
+        default: false
+  schedule:
+    - cron: '15 */4 * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - 'schema/master-sheet-contract.json'
+      - 'schema/repo-registry.json'
+      - 'ledger/sheets/**'
+      - 'scripts/compile_sheets_manifest.py'
+      - 'scripts/push_master_sheet_gcp.py'
+
+concurrency:
+  group: task-hub-sync-master-google-sheet
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  security-events: read
+
+jobs:
+  sync-master-google-sheet:
+    name: "Compile 10-Tab Manifest & Sync Master Google Sheet"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mint Short-Lived Governance App Token
+        id: app-token
+        continue-on-error: true
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ secrets.GOVERNANCE_APP_ID }}
+          private-key: ${{ secrets.GOVERNANCE_APP_PRIVATE_KEY }}
+          owner: WORLD-OF-METARANG
+
+      - name: Checkout task-hub
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          token: ${{ steps.app-token.outputs.token || github.token }}
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile 10-Tab Master Sheet Manifest
+        run: |
+          set -euo pipefail
+          python3 -B scripts/compile_sheets_manifest.py
+
+      - name: Push 10-Tab Manifest via GCP Service Account
+        id: gcp-sync
+        env:
+          GCP_SHEETS_SA_KEY_JSON: ${{ secrets.GCP_SHEETS_SA_KEY_JSON }}
+          MASTER_SHEET_PUBLIC_URL: ${{ vars.MASTER_SHEET_PUBLIC_URL || secrets.MASTER_SHEET_PUBLIC_URL }}
+          XP_AWARD_HMAC_SECRET: ${{ secrets.XP_AWARD_HMAC_SECRET }}
+          BALE_ROUTER_XP_URL: ${{ vars.BALE_ROUTER_XP_WEBHOOK_URL }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [ -n "${BALE_ROUTER_XP_URL:-}" ]; then
+            export BALE_SHEETS_HEALTH_URL="${BALE_ROUTER_XP_URL%/api/xp-award}/api/sheets-health"
+          fi
+          ARGS=()
+          if [ "${INPUT_DRY_RUN:-false}" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          python3 -B scripts/push_master_sheet_gcp.py "${ARGS[@]}" | tee /tmp/gcp-sheets-sync-summary.json
+          cat /tmp/gcp-sheets-sync-summary.json >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Persist Public #gid Tab Deep-Link Map & Refreshed Manifest
+        if: "!(github.event_name == 'workflow_dispatch' && inputs.dry_run == true)"
+        run: |
+          set -euo pipefail
+          git config user.name "world-of-metarang-governance-app[bot]"
+          git config user.email "6097802+world-of-metarang-governance-app[bot]@users.noreply.github.com"
+          git add ledger/sheets/
+          if git diff --cached --quiet; then
+            echo "No sheet manifest or public tab link changes to commit."
+            exit 0
+          fi
+          git commit -s -m "chore(sheets): persist 10-tab manifest & public #gid deep-links [skip ci]"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "Pushed sheet links on attempt ${attempt}/3."
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep 3
+          done
+          echo "::error::Failed pushing sheet links after 3 attempts."
+          exit 1
