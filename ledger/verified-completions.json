@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-22T12:31:24.676Z",
+  "updated_at": "2026-12-22T12:37:03.488Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -5313,6 +5313,28 @@
       "multi_repo_count": 12,
       "multi_repo_multiplier": 1.55,
       "task_total_xp": 2896.6
+    },
+    {
+      "task_uid": "MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION",
+      "target_repo": "multiverse-foundation",
+      "science_branch": "ai-agents-mcp",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/multiverse-foundation/pull/5",
+      "merged_at": "2026-12-22T12:36:58Z",
+      "base_score": 1500,
+      "gamma_multiplier": 1.6,
+      "q_exec": 1.25,
+      "final_score": 0,
+      "reliability_100": 99.5,
+      "review_rounds": 0,
+      "has_regression_test": false,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION.md",
+      "raw_base_score": 1500,
+      "multi_repo_count": 13,
+      "multi_repo_multiplier": 1.6,
+      "task_total_xp": 2990.8
     }
   ]
 }
