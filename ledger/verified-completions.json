@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-22T13:14:42.413Z",
+  "updated_at": "2026-12-22T13:14:59Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -5349,18 +5349,18 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/ci-actions/pull/43",
       "merged_at": "2026-12-22T13:02:01Z",
       "base_score": 1500,
-      "gamma_multiplier": 1.15,
+      "gamma_multiplier": 1.2,
       "q_exec": 1.25,
-      "final_score": 539,
+      "final_score": 450.0,
       "reliability_100": 99.4,
       "review_rounds": 0,
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE.md",
       "raw_base_score": 1500,
-      "multi_repo_count": 4,
-      "multi_repo_multiplier": 1.15,
-      "task_total_xp": 2156.2
+      "multi_repo_count": 5,
+      "multi_repo_multiplier": 1.2,
+      "task_total_xp": 2250.0
     },
     {
       "task_uid": "MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE",
@@ -5371,18 +5371,18 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/161",
       "merged_at": "2026-12-22T13:03:04Z",
       "base_score": 1500,
-      "gamma_multiplier": 1.15,
+      "gamma_multiplier": 1.2,
       "q_exec": 1.25,
-      "final_score": 539,
+      "final_score": 450.0,
       "reliability_100": 99.5,
       "review_rounds": 0,
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE.md",
       "raw_base_score": 1500,
-      "multi_repo_count": 4,
-      "multi_repo_multiplier": 1.15,
-      "task_total_xp": 2156.2
+      "multi_repo_count": 5,
+      "multi_repo_multiplier": 1.2,
+      "task_total_xp": 2250.0
     },
     {
       "task_uid": "MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE",
@@ -5393,18 +5393,18 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/github-bale-router/pull/42",
       "merged_at": "2026-12-22T13:05:39Z",
       "base_score": 1500,
-      "gamma_multiplier": 1.15,
+      "gamma_multiplier": 1.2,
       "q_exec": 1.25,
-      "final_score": 539,
+      "final_score": 450.0,
       "reliability_100": 99.4,
       "review_rounds": 0,
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE.md",
       "raw_base_score": 1500,
-      "multi_repo_count": 4,
-      "multi_repo_multiplier": 1.15,
-      "task_total_xp": 2156.2
+      "multi_repo_count": 5,
+      "multi_repo_multiplier": 1.2,
+      "task_total_xp": 2250.0
     },
     {
       "task_uid": "MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE",
@@ -5415,18 +5415,18 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/ci-actions/pull/44",
       "merged_at": "2026-12-22T13:07:19Z",
       "base_score": 1500,
-      "gamma_multiplier": 1.15,
+      "gamma_multiplier": 1.2,
       "q_exec": 1.25,
-      "final_score": 539.2,
+      "final_score": 450.0,
       "reliability_100": 99.5,
       "review_rounds": 0,
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE.md",
       "raw_base_score": 1500,
-      "multi_repo_count": 4,
-      "multi_repo_multiplier": 1.15,
-      "task_total_xp": 2156.2
+      "multi_repo_count": 5,
+      "multi_repo_multiplier": 1.2,
+      "task_total_xp": 2250.0
     },
     {
       "task_uid": "MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE",
@@ -5439,7 +5439,7 @@
       "base_score": 1500,
       "gamma_multiplier": 1.2,
       "q_exec": 1.25,
-      "final_score": 93.8,
+      "final_score": 450.0,
       "reliability_100": 99.5,
       "review_rounds": 0,
       "has_regression_test": false,
@@ -5448,7 +5448,7 @@
       "raw_base_score": 1500,
       "multi_repo_count": 5,
       "multi_repo_multiplier": 1.2,
-      "task_total_xp": 2250
+      "task_total_xp": 2250.0
     }
   ]
 }
