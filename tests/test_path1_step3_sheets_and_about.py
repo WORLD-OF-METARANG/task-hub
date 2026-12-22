@@ -108,6 +108,7 @@ class TestPath1Step3SheetsAndAbout(unittest.TestCase):
     def test_gcp_sync_protection_unprotected_ranges_validation_and_code_gs_stub(self):
         code_gs = HUB_ROOT / "apps-script" / "Code.gs"
         self.assertTrue(code_gs.is_file())
+        self.assertLessEqual(len(code_gs.read_text(encoding="utf-8").splitlines()), 30)
         self.assertEqual(pmsg._col_letter(1), "A")
         self.assertEqual(pmsg._col_letter(22), "V")
         self.assertEqual(pmsg._col_letter(27), "AA")
