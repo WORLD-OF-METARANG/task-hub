@@ -26,7 +26,7 @@
 
 | رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+6,745.5\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
-| 2 | `Unclaimed (@AtoosaBeigi)` | @AtoosaBeigi | $\color{#16a34a}{\textbf{+1,825.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/AtoosaBeigi.md) |
-| 3 | `Unclaimed (@abbasajorlou1371)` | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+600.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/abbasajorlou1371.md) |
+| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+3,321.4\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 2 | 🆔 Open-Source Contributor | @AtoosaBeigi | $\color{#16a34a}{\textbf{+1,825.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/AtoosaBeigi.md) |
+| 3 | 🆔 Roster Verified · Pending Claim | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+600.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/abbasajorlou1371.md) |
 | 4 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+560.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |

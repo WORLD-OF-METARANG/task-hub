@@ -73,13 +73,13 @@
 | رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
 | 1 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+66,513.8\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
-| 2 | `Unclaimed (@m6hdix)` | @m6hdix | $\color{#16a34a}{\textbf{+49,030.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/m6hdix.md) |
-| 3 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+35,285.1\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
-| 4 | `Unclaimed (@parsabr80)` | @parsabr80 | $\color{#16a34a}{\textbf{+33,543.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/parsabr80.md) |
-| 5 | `Unclaimed (@ehsanmarkazi)` | @ehsanmarkazi | $\color{#16a34a}{\textbf{+20,150.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/ehsanmarkazi.md) |
-| 6 | `Unclaimed (@warchief98)` | @warchief98 | $\color{#16a34a}{\textbf{+20,097.1\ XP}}$ | [مشاهده رزومه](../contributors/profiles/warchief98.md) |
-| 7 | `Unclaimed (@abbasajorlou1371)` | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+17,603.2\ XP}}$ | [مشاهده رزومه](../contributors/profiles/abbasajorlou1371.md) |
-| 8 | `Unclaimed (@mraura-dev)` | @mraura-dev | $\color{#16a34a}{\textbf{+3,000.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/mraura-dev.md) |
-| 9 | `Unclaimed (@itosoftco)` | @itosoftco | $\color{#16a34a}{\textbf{+675.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/itosoftco.md) |
-| 10 | `Unclaimed (@warchief99)` | @warchief99 | $\color{#16a34a}{\textbf{+141.3\ XP}}$ | [مشاهده رزومه](../contributors/profiles/warchief99.md) |
-| 11 | `Unclaimed (@Ali0011k)` | @Ali0011k | $\color{#16a34a}{\textbf{+4.5\ XP}}$ | [مشاهده رزومه](../contributors/profiles/Ali0011k.md) |
+| 2 | 🆔 Open-Source Contributor | @m6hdix | $\color{#16a34a}{\textbf{+49,030.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/m6hdix.md) |
+| 3 | 🆔 Roster Verified · Pending Claim | @parsabr80 | $\color{#16a34a}{\textbf{+33,543.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/parsabr80.md) |
+| 4 | 🆔 Open-Source Contributor | @ehsanmarkazi | $\color{#16a34a}{\textbf{+20,150.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/ehsanmarkazi.md) |
+| 5 | 🆔 Open-Source Contributor | @warchief98 | $\color{#16a34a}{\textbf{+20,097.1\ XP}}$ | [مشاهده رزومه](../contributors/profiles/warchief98.md) |
+| 6 | 🆔 Roster Verified · Pending Claim | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+17,603.2\ XP}}$ | [مشاهده رزومه](../contributors/profiles/abbasajorlou1371.md) |
+| 7 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+12,976.9\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 8 | 🆔 Open-Source Contributor | @mraura-dev | $\color{#16a34a}{\textbf{+3,000.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/mraura-dev.md) |
+| 9 | 🆔 Open-Source Contributor | @itosoftco | $\color{#16a34a}{\textbf{+675.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/itosoftco.md) |
+| 10 | 🆔 Open-Source Contributor | @warchief99 | $\color{#16a34a}{\textbf{+141.3\ XP}}$ | [مشاهده رزومه](../contributors/profiles/warchief99.md) |
+| 11 | 🆔 Roster Verified · Pending Claim | @Ali0011k | $\color{#16a34a}{\textbf{+4.5\ XP}}$ | [مشاهده رزومه](../contributors/profiles/Ali0011k.md) |

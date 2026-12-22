@@ -382,7 +382,7 @@ describe("MR-XP-BALE-NOTIFY-01: Task Hub 11-Field XP Computation, Security & Fal
       assert.equal(rpcPayloads[0].repo_slug, "github-bale-router");
       assert.equal(rpcPayloads[0].delivery_id, "github-bale-router:pr-16:MR-XP-BALE-NOTIFY-01");
       assert.equal(rpcPayloads[0].delivered_tasks_count, 2);
-      assert.equal(rpcPayloads[0].gamma_multiplier, 1.25);
+      assert.equal(rpcPayloads[0].gamma_multiplier, 1);
       assert.equal(
         rpcPayloads[0].resume_url,
         "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/HM-2000001.md"

@@ -297,6 +297,8 @@ describe("MR-ARBITRATION-GATE-AND-MEDIA-FIX-01: 5-Vault Arbitration Council, Vet
         finalXp: 620,
         prUrl: "https://github.com/WORLD-OF-METARANG/security-http3-api/pull/7",
         scienceBranch: "devops-cybersecurity",
+        forcePerRepoDelivery: true,
+        forceDiscussionEdit: true,
       }
     );
 

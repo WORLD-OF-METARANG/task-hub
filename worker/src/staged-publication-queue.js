@@ -924,6 +924,7 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
 
   let updatedItem = null;
   let enqueuedDeliveryItem = null;
+  let isAlreadyPublishedCompleted = false;
   for (let attempt = 1; attempt <= 3; attempt++) {
     let qFile;
     try {
@@ -937,10 +938,14 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
 
     const existingPrUrls = Array.isArray(item?.prUrls) ? item.prUrls : (item?.sourceUrl && /\/pull\/\d+/.test(item.sourceUrl) ? [item.sourceUrl] : []);
     const wasAlreadyCompleted = Boolean(item && String(item.badgePrefix || "").toUpperCase() === "COMPLETED");
+    isAlreadyPublishedCompleted = Boolean(
+      wasAlreadyCompleted &&
+      (Number(item?.discussionNumber || 0) > 0 || String(item?.status || "").toUpperCase() === "PUBLISHED")
+    );
     const isAdditionalMultiRepoPr = Boolean(
       deliveryCanonicalId &&
       item &&
-      (wasAlreadyCompleted || (existingPrUrls.length > 0 && prUrl && !existingPrUrls.includes(prUrl)) || Boolean(completion.forcePerRepoDelivery))
+      (Boolean(completion.forcePerRepoDelivery) || (!isAlreadyPublishedCompleted && existingPrUrls.length > 0 && prUrl && !existingPrUrls.includes(prUrl)))
     );
 
     const norm = normalizeDiscussionTitleParts(
@@ -952,8 +957,65 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
     const cleanActivity = norm.cleanEn.replace(/\s+—\s+Verified\s+\+[\d.]+\s+XP\s*\([^)]*\)\s*$/i, "").trim();
     const cleanFaBody = norm.cleanFa.replace(/\s*\(\+[\d.]+\s+XP(?:\s+در\s+[^)]+)?\)\s*$/i, "").trim();
 
+    const prevDeliveredRepos = Array.isArray(item?.deliveredRepos)
+      ? item.deliveredRepos
+      : (item?.targetRepo && wasAlreadyCompleted ? [item.targetRepo] : []);
     const prUrls = [...new Set([...existingPrUrls, ...(prUrl ? [prUrl] : [])])];
-    const deliveredRepos = [...new Set([...(Array.isArray(item?.deliveredRepos) ? item.deliveredRepos : (item?.targetRepo && wasAlreadyCompleted ? [item.targetRepo] : [])), repoSlug])];
+    const deliveredRepos = [...new Set([...prevDeliveredRepos, repoSlug])];
+
+    // If parent TASK:<UID> is already PUBLISHED+COMPLETED and no explicit force flags are set,
+    // coalesce deliveredRepos & prUrls quietly without re-editing the Discussion or spawning repeated media broadcasts.
+    if (isAlreadyPublishedCompleted && !completion.forcePerRepoDelivery && !completion.forceDiscussionEdit) {
+      const hasNewRepo = !prevDeliveredRepos.includes(repoSlug);
+      const hasNewPr = Boolean(prUrl && !existingPrUrls.includes(prUrl));
+      item.deliveredRepos = deliveredRepos;
+      if (prUrls.length) item.prUrls = prUrls;
+      updatedItem = item;
+      if (!hasNewRepo && !hasNewPr) {
+        return {
+          ok: true,
+          canonicalId,
+          sheetRow: item.sheetRow || null,
+          discussionNumber: item.discussionNumber || null,
+          discussionUpdated: false,
+          throttled: true,
+          deliveredRepos,
+          deliveryCanonicalId: null,
+          deliverySheetRow: null,
+          finalXp,
+        };
+      }
+      queueDoc.total_events = items.length;
+      queueDoc.updated_at = mergedAt;
+      queueDoc.items = items;
+      try {
+        await helpers.putRepoFile(
+          env,
+          hubRepo,
+          "ledger/discussions-publication-queue.json",
+          JSON.stringify(queueDoc, null, 2) + "\n",
+          `chore(media-queue): coalesce ${repoSlug} into already-published ${canonicalId} (${deliveredRepos.length} repos, throttled)`,
+          branch,
+          qFile.sha
+        );
+        invalidateQueueIdleCache();
+      } catch (err) {
+        if (attempt === 3 || !String(err?.message || "").includes("409")) throw err;
+        continue;
+      }
+      return {
+        ok: true,
+        canonicalId,
+        sheetRow: item.sheetRow || null,
+        discussionNumber: item.discussionNumber || null,
+        discussionUpdated: false,
+        throttled: true,
+        deliveredRepos,
+        deliveryCanonicalId: null,
+        deliverySheetRow: null,
+        finalXp,
+      };
+    }
 
     const repoScopeSuffixEn = deliveredRepos.length > 1
       ? `${repoSlug} (${deliveredRepos.length} repos)`
@@ -1045,7 +1107,7 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
     }
 
     // Emit distinct per-repo delivery package (`DELIVERY:<repo_slug>:<task_uid>:PR-<pr_number>`)
-    // when multiple PRs merge under the same multi-repo Task-UID so Row 126+ flows cleanly.
+    // only when explicitly requested or parent has not yet been published as COMPLETED.
     enqueuedDeliveryItem = null;
     if (isAdditionalMultiRepoPr && deliveryCanonicalId && !items.some((x) => x.canonicalId === deliveryCanonicalId)) {
       const deliveryRow = items.length + 2;
@@ -1110,9 +1172,15 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
     }
   }
 
-  // Also update live GitHub Discussion in metarang-media if already published
+  // Update live GitHub Discussion in metarang-media ONLY on first OPEN_TASK -> COMPLETED transition
+  // (or explicit forceDiscussionEdit), preventing redundant discussion.edited Bale storms on sub-PR sweeps.
   let discussionUpdated = false;
-  if (updatedItem?.discussionNumber && typeof helpers.ghGraphQL === "function") {
+  const shouldUpdateLiveDiscussion = Boolean(
+    updatedItem?.discussionNumber &&
+    typeof helpers.ghGraphQL === "function" &&
+    (!isAlreadyPublishedCompleted || completion.forceDiscussionEdit)
+  );
+  if (shouldUpdateLiveDiscussion) {
     try {
       const org = env.GITHUB_ORG || "WORLD-OF-METARANG";
       const lookupQ = `
@@ -1156,6 +1224,7 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
     sheetRow: updatedItem?.sheetRow || null,
     discussionNumber: updatedItem?.discussionNumber || null,
     discussionUpdated,
+    throttled: false,
     deliveryCanonicalId: enqueuedDeliveryItem?.canonicalId || null,
     deliverySheetRow: enqueuedDeliveryItem?.sheetRow || null,
     finalXp,

@@ -81,14 +81,14 @@
 
 | رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | `Unclaimed (@abbasajorlou1371)` | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+163,339.7\ XP}}$ | [مشاهده رزومه](../contributors/profiles/abbasajorlou1371.md) |
-| 2 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+45,097.1\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
-| 3 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+31,261.5\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
-| 4 | `Unclaimed (@mraura-dev)` | @mraura-dev | $\color{#16a34a}{\textbf{+9,508.5\ XP}}$ | [مشاهده رزومه](../contributors/profiles/mraura-dev.md) |
-| 5 | `Unclaimed (@loveumom)` | @loveumom | $\color{#16a34a}{\textbf{+3,000.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/loveumom.md) |
-| 6 | `Unclaimed (@git-abbas-ajorloo)` | @git-abbas-ajorloo | $\color{#16a34a}{\textbf{+2,650.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/git-abbas-ajorloo.md) |
-| 7 | `Unclaimed (@AmirHosseinAminiDev)` | @AmirHosseinAminiDev | $\color{#16a34a}{\textbf{+1,450.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/AmirHosseinAminiDev.md) |
-| 8 | `Unclaimed (@parhamaminloo)` | @parhamaminloo | $\color{#16a34a}{\textbf{+1,100.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/parhamaminloo.md) |
-| 9 | `Unclaimed (@parsabr80)` | @parsabr80 | $\color{#16a34a}{\textbf{+950.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/parsabr80.md) |
-| 10 | `Unclaimed (@git-root)` | @git-root | $\color{#16a34a}{\textbf{+350.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/git-root.md) |
-| 11 | `Unclaimed (@Ali0011k)` | @Ali0011k | $\color{#16a34a}{\textbf{+75.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/Ali0011k.md) |
+| 1 | 🆔 Roster Verified · Pending Claim | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+163,339.7\ XP}}$ | [مشاهده رزومه](../contributors/profiles/abbasajorlou1371.md) |
+| 2 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+31,261.5\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
+| 3 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+17,985.7\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 4 | 🆔 Open-Source Contributor | @mraura-dev | $\color{#16a34a}{\textbf{+9,508.5\ XP}}$ | [مشاهده رزومه](../contributors/profiles/mraura-dev.md) |
+| 5 | 🆔 Open-Source Contributor | @loveumom | $\color{#16a34a}{\textbf{+3,000.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/loveumom.md) |
+| 6 | 🆔 Open-Source Contributor | @git-abbas-ajorloo | $\color{#16a34a}{\textbf{+2,650.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/git-abbas-ajorloo.md) |
+| 7 | 🆔 Roster Verified · Pending Claim | @AmirHosseinAminiDev | $\color{#16a34a}{\textbf{+1,450.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/AmirHosseinAminiDev.md) |
+| 8 | 🆔 Roster Verified · Pending Claim | @parhamaminloo | $\color{#16a34a}{\textbf{+1,100.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/parhamaminloo.md) |
+| 9 | 🆔 Roster Verified · Pending Claim | @parsabr80 | $\color{#16a34a}{\textbf{+950.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/parsabr80.md) |
+| 10 | 🆔 Open-Source Contributor | @git-root | $\color{#16a34a}{\textbf{+350.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/git-root.md) |
+| 11 | 🆔 Roster Verified · Pending Claim | @Ali0011k | $\color{#16a34a}{\textbf{+75.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/Ali0011k.md) |

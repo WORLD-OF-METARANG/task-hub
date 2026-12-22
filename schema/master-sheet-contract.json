@@ -143,7 +143,8 @@
       "preserve_formulas": true,
       "headers": [
         "rank", "profile_id_or_login", "citizen_id_status", "github_login",
-        "career_tier", "repos_contributed_count", "historical_tasks_count",
+        "career_tier", "repos_contributed_count", "live_tasks_count",
+        "live_prs_count", "historical_tasks_count", "kpi_type", "kpi_score_100",
         "live_xp", "historical_verified_xp", "supervisor_arbiter_xp",
         "active_penalties_xp", "appeal_status", "net_total_xp",
         "profile_github_url", "updated_at_utc"
