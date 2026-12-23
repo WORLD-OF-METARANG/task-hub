@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-23T09:22:51.708Z",
+  "updated_at": "2026-12-23T09:23:10Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -6515,18 +6515,18 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/executive-specs/pull/30",
       "merged_at": "2026-12-23T09:19:09Z",
       "base_score": 1500,
-      "gamma_multiplier": 1,
+      "gamma_multiplier": 1.05,
       "q_exec": 1.25,
-      "final_score": 1875,
+      "final_score": 984.4,
       "reliability_100": 100,
       "review_rounds": 0,
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-AUTON-W2-GOV-DATA-14-AND-SECURITY-HARDENING.md",
       "raw_base_score": 1500,
-      "multi_repo_count": 1,
-      "multi_repo_multiplier": 1,
-      "task_total_xp": 1875
+      "multi_repo_count": 2,
+      "multi_repo_multiplier": 1.05,
+      "task_total_xp": 1968.8
     },
     {
       "task_uid": "MR-AUTON-W2-GOV-DATA-14-AND-SECURITY-HARDENING",
@@ -6539,7 +6539,7 @@
       "base_score": 1500,
       "gamma_multiplier": 1.05,
       "q_exec": 1.25,
-      "final_score": 93.8,
+      "final_score": 984.4,
       "reliability_100": 99.5,
       "review_rounds": 0,
       "has_regression_test": true,
