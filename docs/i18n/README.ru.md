@@ -12,7 +12,7 @@
 **Официальные языки (7/7):** [English](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.ja.md)
 > **Архитектурная роль (`architecture-topology` · `REPO-001`):** Единая точка входа, автономный оркестратор управления всеми активными репозиториями (41 в `schema/repo-registry.json`), Cloudflare Worker управления (v2.4.0) и Реестр опыта XP и международного резюме Метавселенной Метаранг.
 <!-- METARANG-7LANG-HEADER-END -->
-<!-- METARANG-DOC-REV: 2026-12-23T09:52:40Z | MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION -->
+<!-- METARANG-DOC-REV: 2026-12-23T09:53:04Z | MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION -->
 
 # Метавселенная Метаранг / `task-hub` (`REPO-001`)
 
