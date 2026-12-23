@@ -3,7 +3,7 @@
   "law_id": "GOV-RCA-12",
   "storage_plane": "git-only-zero-kv",
   "kv_writes_count": 0,
-  "updated_at": "2026-12-23T00:52:37Z",
+  "updated_at": "2026-12-23T06:44:15Z",
   "records": {
     "ebe94d3001522a3f": {
       "rca_id": "ebe94d3001522a3f",
