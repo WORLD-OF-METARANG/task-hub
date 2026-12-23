@@ -68,6 +68,7 @@
 | `MR-RCA-WEB-NEXTJS-224` | `EP-INFRA-00` | `web-nextjs` | `L3-advanced` | **700** | `2.2.0` | `in-progress` |
 | `MR-RCA-WEB-NEXTJS-223` | `EP-INFRA-00` | `web-nextjs` | `L3-advanced` | **625** | `2.2.0` | `in-progress` |
 | `MR-RCA-WEB-NEXTJS-226` | `EP-INFRA-00` | `web-nextjs` | `L3-advanced` | **700** | `2.2.0` | `in-progress` |
+| `RCA-SEO` | `` | `web-nextjs` | `L3-advanced` | **550** | `2.2.0` | `scheduled` |
 
 ## برترین مجریان تأییدشده این شاخه
 
