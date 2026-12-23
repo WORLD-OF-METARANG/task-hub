@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-23T12:45:20Z",
+  "updated_at": "2026-12-23T13:08:21.523Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -6681,6 +6681,28 @@
       "multi_repo_count": 2,
       "multi_repo_multiplier": 1.05,
       "task_total_xp": 325.5
+    },
+    {
+      "task_uid": "MR-AUTON-W3A-BOT1001-CONTROL-PLANE-AND-PR265-INSPECT",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/188",
+      "merged_at": "2026-12-23T13:08:14Z",
+      "base_score": 250,
+      "gamma_multiplier": 1.1,
+      "q_exec": 1.24,
+      "final_score": 15.5,
+      "reliability_100": 98.8,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-AUTON-W3A-BOT1001-CONTROL-PLANE-AND-PR265-INSPECT.md",
+      "raw_base_score": 250,
+      "multi_repo_count": 3,
+      "multi_repo_multiplier": 1.1,
+      "task_total_xp": 341
     }
   ]
 }
