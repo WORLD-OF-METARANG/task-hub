@@ -1928,6 +1928,37 @@ async function handleGithubWebhook(request, env, ctx) {
     return jsonResp({ status: "arbitration_evaluated", ...arbRes });
   }
 
+  // C0a. GOV-DATA-14 (DATA-03): Immediate re-evaluation on personal Architect APPROVED review
+  if (event === "pull_request_review" && prActionLower === "submitted" && payload.pull_request && payload.review) {
+    const revAuthor = String(payload.review.user?.login || "").trim().toLowerCase();
+    const revIsBot = String(payload.review.user?.type || "").toLowerCase() === "bot";
+    const revState = String(payload.review.state || "").trim().toLowerCase();
+    const revBody = String(payload.review.body || "");
+    const revCommit = String(payload.review.commit_id || "").trim();
+    const prHead = String(payload.pull_request.head?.sha || "").trim();
+    if (!revIsBot && revAuthor === "hosseinqadiri" && revState === "approved" && revCommit && revCommit === prHead && revBody.includes("[ARCHITECT-DATA-APPROVED: HM-2000001]")) {
+      const arbRes = await runPullRequestArbitration(env, {
+        action: "synchronize",
+        repository: payload.repository,
+        pull_request: payload.pull_request,
+      }, { ...MEDIA_HELPERS, notifyBale });
+      const repoName = payload.repository?.name;
+      const headSha = payload.pull_request?.head?.sha;
+      if (repoName && headSha) {
+        try {
+          const runsResp = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repoName}/actions/runs?head_sha=${encodeURIComponent(headSha)}&per_page=20`);
+          for (const run of runsResp?.workflow_runs || []) {
+            if (run.conclusion === "failure") {
+              await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repoName}/actions/runs/${run.id}/rerun-failed-jobs`, { method: "POST" }).catch(() => {});
+            }
+          }
+        } catch {}
+      }
+      return jsonResp({ status: "architect_data_review_evaluated", ...arbRes });
+    }
+    return jsonResp({ status: "ignored", reason: "non_architect_data_review" });
+  }
+
   // C0b. Post-Close / Post-Merge Automatic TH-04 Queue Unblock & Branch Update
   if (event === "pull_request" && payload.action === "closed" && payload.pull_request && !payload.pull_request.merged) {
     const unblockRes = await handlePullRequestClosedUnblockQueue(env, payload, { ...MEDIA_HELPERS, notifyBale });

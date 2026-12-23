@@ -6,7 +6,7 @@
 
 export const ARB_DIGEST_RE = /<!--\s*METARANG-ARB-DIGEST:\s*([a-f0-9]{64})\s*-->/i;
 const LEGACY_BOX_RE = /<!--\s*METARANG-ARBITRATION-BOX\s*(\{.*?\})\s*-->/i;
-const RULE_CODE_IN_BODY_RE = /\b(?:TH-0[1-5]|TH-04-QUEUED|CI-0[1-5]|TOPO-0[12]|CG-ALGO-01|AUD-0[1-5]|DOC-0[1-3]|CONS-01|AE-(?:MOD-01|HC-02|ISO-03|SIM-04)|PRIV-0[1-4])\b/g;
+const RULE_CODE_IN_BODY_RE = /\b(?:TH-0[1-5]|TH-04-QUEUED|CI-0[1-5]|TOPO-0[12]|CG-ALGO-01|AUD-0[1-5]|DOC-0[1-3]|CONS-01|AE-(?:MOD-01|HC-02|ISO-03|SIM-04)|PRIV-0[1-4]|DATA-0[1-4])\b/g;
 
 export function buildArbitrationDigestPayload({
   headSha = "",
@@ -15,8 +15,9 @@ export function buildArbitrationDigestPayload({
   failedRules = [],
   blockingLeases = [],
   taskUid = "",
+  dataImpactDigest = "",
 } = {}) {
-  return {
+  const payload = {
     head_sha: String(headSha || "").trim(),
     base_ref: String(baseRef || "").trim(),
     verdict: String(verdict || "").trim().toUpperCase(),
@@ -24,6 +25,8 @@ export function buildArbitrationDigestPayload({
     sorted_blocking_leases: [...new Set((blockingLeases || []).map((b) => String(b || "").trim()).filter(Boolean))].sort(),
     task_uid: String(taskUid || "").trim().toUpperCase(),
   };
+  if (dataImpactDigest) payload.data_impact_digest = String(dataImpactDigest).trim().toLowerCase();
+  return payload;
 }
 
 export async function computeArbitrationDigest(params) {
