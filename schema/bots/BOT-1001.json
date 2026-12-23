@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "agent_id": "BOT-1001",
+  "entity_type": "AUTONOMOUS_AGENT",
+  "specialist_profile": "RCA_AND_BUG_REMEDIATION",
+  "github_login": "metarang-bot-1001[bot]",
+  "app_id": 6357994,
+  "client_id": "Iv23liDkRfy79bjML4cF",
+  "bot_user_id": 372631589,
+  "bot_node_id": "BOT_kgDOFjXoJQ",
+  "installation_id": null,
+  "autonomy_tier": "A1_AUTO_STAGE_HUMAN_MAIN",
+  "constitution_law": "GOV-AUTONOMY-15",
+  "xp_split": {
+    "bot_pct": 64,
+    "human_supervisor_pct": 36,
+    "duplicate_supervisor_bonus_pct": 0
+  },
+  "quarantine_policy": {
+    "domain_quarantine_minutes": 60,
+    "max_faults_in_7d_before_halt": 2,
+    "halt_status": "HALTED_ARCHITECT_REVIEW",
+    "bale_alert_channels": ["5598386950", "task-hub", "target_repo_group"]
+  },
+  "status": "ACTIVE_A1_STAGE",
+  "quarantined_domains": {},
+  "fault_history_7d": [],
+  "updated_at": "2026-12-23T12:45:00Z"
+}

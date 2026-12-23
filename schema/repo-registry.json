@@ -3,7 +3,7 @@
   "organization": "WORLD-OF-METARANG",
   "legacy_organization": "iranpsc",
   "domain": "metarang.com",
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-23T12:45:00Z",
   "total_repositories": 41,
   "default_license_policy": "AGPL-3.0",
   "repositories": [
@@ -56,7 +56,8 @@
         "maplibre",
         "web3",
         "metaverse"
-      ]
+      ],
+      "stage_url": "https://dev-nextjs.metarang.com"
     },
     {
       "name": "app-reactjs",
@@ -324,7 +325,8 @@
         "microservices",
         "distributed-systems",
         "backend"
-      ]
+      ],
+      "stage_url": "https://dev-api.metarang.com"
     },
     {
       "name": "sso-core",
@@ -711,7 +713,7 @@
       "layer": "gis",
       "science_branch": "3d-spatial-unity",
       "ci_profile": "gis-geojson",
-      "has_staging_branch": false,
+      "has_staging_branch": true,
       "target_license": "AGPL-3.0",
       "owning_teams": [
         "smart-city-development",
@@ -736,7 +738,8 @@
         "gis",
         "maps",
         "spatial-data"
-      ]
+      ],
+      "dokploy_stage_enabled": false
     },
     {
       "name": "token-psc",
@@ -1051,7 +1054,8 @@
         "cloudflare-workers",
         "typescript",
         "llm"
-      ]
+      ],
+      "auto_stage_a1_allowed": false
     },
     {
       "name": "ai-npc-engine",

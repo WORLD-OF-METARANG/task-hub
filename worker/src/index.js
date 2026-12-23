@@ -41,6 +41,10 @@ import {
   dispatchConstitutionRefreshIfNeeded,
 } from "./algorithm-drift-monitor.js";
 import {
+  isInfraLockedIssue,
+  enforceInfraCutoverLockOnClose,
+} from "./infra-cutover-lock.js";
+import {
   isAccountabilityAppealIssue,
   isAppealSlashCommand,
   handleAccountabilityAppealEvent,
@@ -1814,8 +1818,34 @@ async function handleGithubWebhook(request, env, ctx) {
     return jsonResp({ ...syncRes, project_sync: projectRes, media_sync: mediaRes });
   }
 
-  // A3. Verified Task Completion via issues.closed (deduplicated against merged PRs)
+  // A3. AUTON-06 Infra-Cutover-Lock Guard + Verified Task Completion via issues.closed
   if (event === "issues" && payload.action === "closed") {
+    const closedIssue = payload.issue || null;
+    const closedRepo = payload.repository?.name || env.HUB_REPO;
+    if (closedIssue && isInfraLockedIssue(closedIssue)) {
+      let issueComments = [];
+      try {
+        const cData = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${closedRepo}/issues/${closedIssue.number}/comments?per_page=100`);
+        if (Array.isArray(cData)) issueComments = cData;
+      } catch (_) {
+        issueComments = [];
+      }
+      const lockRes = await enforceInfraCutoverLockOnClose({
+        org: env.GITHUB_ORG,
+        repo: closedRepo,
+        issue: closedIssue,
+        comments: issueComments,
+        ghFetch: (path, init) => ghFetch(env, path, init),
+        notifyBale: async ({ repo: rName, text }) => {
+          if (env.BALE_ROUTER && typeof env.BALE_ROUTER.notifyRepo === "function") {
+            await env.BALE_ROUTER.notifyRepo({ repo: rName, text });
+          }
+        },
+      });
+      if (lockRes.reopened) {
+        return jsonResp({ ok: true, action: "infra_lock_reopened", repo: closedRepo, issue: closedIssue.number, lock: lockRes });
+      }
+    }
     const issueXpResp = await handleVerifiedIssueClosedXp(env, payload);
     if (issueXpResp) return issueXpResp;
   }
