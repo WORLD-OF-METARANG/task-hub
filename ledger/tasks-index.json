@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-23T00:50:53Z",
+  "updated_at": "2026-12-23T00:52:29.629Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -5937,6 +5937,21 @@
       "depends_on": [],
       "issue_number": 172,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/172",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-RCA-UI-UX-21",
+      "epic_uid": "EP-INFRA-00",
+      "target_repo": "ui-ux",
+      "science_branch": "ui-ux-design-systems",
+      "tier": "L3-advanced",
+      "base_score": 550,
+      "template_version": "2.2.0",
+      "stage": "in-progress",
+      "sla_due": "2026-12-24T00:00:00Z",
+      "depends_on": [],
+      "issue_number": 176,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/176",
       "source": "google-sheets"
     }
   ]
