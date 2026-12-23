@@ -1,10 +1,10 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE
 
-- **مخزن:** `WORLD-OF-METARANG/github-bale-router`
-- **شاخه علمی:** `notification-routing`
+- **مخزن:** `WORLD-OF-METARANG/.github`
+- **شاخه علمی:** `governance-org-profile`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/github-bale-router/pull/48
-- **تاریخ مرج:** 2026-12-23T06:59:08Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/.github/pull/17
+- **تاریخ مرج:** 2026-12-23T07:10:38Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
@@ -18,7 +18,7 @@
 
 ---
 
-<!-- METARANG-AI-REVIEW {"task_uid":"MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE","citizen_id":"HM-2000001","head_sha":"886fd5dbc340933c2f9be7236041bfe338ed696b","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":100,"override":false,"audit_mode":"LLM:gemini-3.5-flash-lite"} -->
+<!-- METARANG-AI-REVIEW {"task_uid":"MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE","citizen_id":"HM-2000001","head_sha":"378cf6f65b9c1efac1f2abb6e9054705f8807c34","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":100,"override":false,"audit_mode":"LLM:gemini-3.5-flash-lite"} -->
 ### 🤖 گزارش گیت هوشمند انطباق تسک — Gemini AI Spec Gate (✅ PASS)
 
 | شاخص ارزیابی | نتیجه |
@@ -28,6 +28,6 @@
 | امتیاز مستندسازی و خوانایی | **100 / 100** |
 
 **تحلیل تخصصی (قابل ثبت در کارنامه مجری):**
-این پول ریکوئست (PR) با موفقیت مکانیزم‌های حفاظتی موج اول Cloudflare (Cloudflare Burn Arrest) شامل لیست سفید رویدادهای زودهنگام، سقف اندازه محموله ۵۱۲ کیلوبایتی و بهینه‌سازی ترجمه Gemini (مدل‌های فعال ۲.۵ و کشینگ هوشمند) را پیاده‌سازی کرده است. تمامی تست‌های واحد با موفقیت پاس شده و هیچ‌گونه تغییر ناخواسته‌ای در کلیدهای KV ایجاد نشده است.
+این پول ریکوئست مانیفست استاندارد Webhookهای سازمانی و قوانین WAF ابری Cloudflare را با موفقیت و مطابق با استانداردهای سخت‌گیرانه پروژه پیاده‌سازی کرده است. تست‌های پایتون افزوده شده تمامی سناریوهای اعتبارسنچی رویدادهای پرحجم را پوشش می‌دهند و هیچ‌گونه نقص یا مغایرتی در معیارهای پذیرش مشاهده نشد.
 
 **تمامی الزامات اصلی تسک پوشش داده شده‌اند.**
