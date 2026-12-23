@@ -100,14 +100,18 @@ export async function dispatchBot1001PrResponder(env, payload, event, deps = {})
         for (const m of Array.isArray(members) ? members : []) if (m?.login) memberSet.add(String(m.login).toLowerCase());
       }
       domainTeamLogins = [...memberSet];
-    } catch { /* fail closed to architect + explicitly resolved sets */ }
+    } catch (err) {
+      console.warn("[bot-review-dispatcher] CODEOWNERS/team lookup failed; failing closed:", err?.message || String(err));
+    }
   }
   const decision = evaluateOptionBTrigger({
     event, payload, rosterVerifiedLogins: deps.rosterVerifiedLogins || [], codeownersLogins, domainTeamLogins, recentReplyMs, nowMs,
   });
   if (!decision.allowed) return { dispatched: false, reason: decision.reason };
   if (ghFetchFn && info.reactionPath) {
-    await ghFetchFn(env, info.reactionPath, { method: "POST", body: JSON.stringify({ content: "eyes" }) }).catch(() => {});
+    await ghFetchFn(env, info.reactionPath, { method: "POST", body: JSON.stringify({ content: "eyes" }) }).catch((err) => {
+      console.warn("[bot-review-dispatcher] eyes reaction failed:", err?.message || String(err));
+    });
   }
   if (ghFetchFn) {
     await ghFetchFn(env, `/repos/${org}/${hubRepo}/actions/workflows/bot-1001-pr-responder.yml/dispatches`, {
