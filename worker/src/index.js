@@ -5,6 +5,12 @@ import {
   invalidateQueueIdleCache,
   formatHubIssueRef,
 } from "./staged-publication-queue.js";
+import {
+  shouldFastPruneTaskHubEvent,
+  isTooLargeContentsError,
+  resolveBlobViaGitTree,
+  updateJsonRepoFileWithRetry,
+} from "./github-ledger-io.js";
 import { handleProjectWebhookEvent } from "./projects-sync.js";
 import { normalizeRepoSlug, resolveFanoutTargets, computeProgressRatio, buildMirroredSubIssueBody } from "./fanout-utils.js";
 import {
@@ -372,12 +378,20 @@ function isRoutineIgnoredWebhook(event, payload) {
 }
 
 async function getRepoFile(env, repo, path, branch = "main") {
-  const data = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/contents/${path}?ref=${branch}`);
-  let rawB64 = data.content || "";
-  // GitHub /contents/ omits inline base64 for files > 1 MB (encoding: "none", content: "") -> fetch via Git Blobs API (up to 100 MB)
-  if ((!rawB64 || data.encoding === "none") && data.sha) {
-    const blob = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/git/blobs/${data.sha}`);
-    rawB64 = blob.content || "";
+  let data;
+  try {
+    data = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/contents/${path}?ref=${branch}`);
+  } catch (err) {
+    if (!isTooLargeContentsError(err)) throw err;
+    const blob = await resolveBlobViaGitTree(env, ghFetch, repo, path, branch);
+    return { sha: blob.sha, text: decodeBase64Utf8(blob.content), fetchedVia: "git_blob_fallback" };
+  }
+  let rawB64 = data?.content || "";
+  // GitHub /contents/ omits inline base64 for files > 1 MB (encoding: "none", content: "") or exposes git_url blob pointers -> fetch via Git Blobs API
+  if ((!rawB64 || data?.encoding === "none") && (data?.sha || data?.git_url)) {
+    const blobSha = data.sha || String(data.git_url).split("/").pop();
+    const blob = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/git/blobs/${blobSha}`);
+    rawB64 = blob?.content || "";
   }
   return { sha: data.sha, text: decodeBase64Utf8(rawB64) };
 }
@@ -398,6 +412,16 @@ async function getRepoFileIfChanged(env, repo, path, branch = "main", cachedEtag
     return { notModified: true, etag: cachedEtag };
   }
   const text = await res.text();
+  if (res.status === 403 && isTooLargeContentsError(res.status, text)) {
+    const blob = await resolveBlobViaGitTree(env, ghFetch, repo, path, branch);
+    return {
+      notModified: false,
+      etag: res.headers.get("ETag") || "",
+      sha: blob.sha,
+      text: decodeBase64Utf8(blob.content),
+      fetchedVia: "git_blob_fallback",
+    };
+  }
   let data = null;
   try {
     data = text ? JSON.parse(text) : null;
@@ -407,10 +431,11 @@ async function getRepoFileIfChanged(env, repo, path, branch = "main", cachedEtag
   if (!res.ok) {
     throw new Error(`GitHub API ${res.status} on ${path}: ${JSON.stringify(data).slice(0, 350)}`);
   }
-  let rawB64 = data.content || "";
-  if ((!rawB64 || data.encoding === "none") && data.sha) {
-    const blob = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/git/blobs/${data.sha}`);
-    rawB64 = blob.content || "";
+  let rawB64 = data?.content || "";
+  if ((!rawB64 || data?.encoding === "none") && (data?.sha || data?.git_url)) {
+    const blobSha = data.sha || String(data.git_url).split("/").pop();
+    const blob = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/git/blobs/${blobSha}`);
+    rawB64 = blob?.content || "";
   }
   return {
     notModified: false,
@@ -507,16 +532,18 @@ async function claimUnclaimedProfileOnMerge(env, githubLogin, citizenId) {
   }
 
   if (migration.supervisorReviewsUpdated > 0 && supFile) {
-    supDoc.updated_at = new Date().toISOString();
-    await putRepoFile(
-      env,
-      env.HUB_REPO,
-      "ledger/supervisor-reviews.json",
-      JSON.stringify(supDoc, null, 2) + "\n",
-      `chore(claim): bind supervisor reviews for @${cleanLogin} to ${cleanCid}`,
-      env.HUB_BRANCH,
-      supFile.sha
-    );
+    await updateJsonRepoFileWithRetry(env, { getRepoFile, putRepoFile }, {
+      repo: env.HUB_REPO,
+      path: "ledger/supervisor-reviews.json",
+      branch: env.HUB_BRANCH,
+      commitMessage: `chore(claim): bind supervisor reviews for @${cleanLogin} to ${cleanCid}`,
+      mutate(doc) {
+        const res = applyAutoClaimToLedgers(cleanLogin, cleanCid, null, null, doc);
+        if (!res.supervisorReviewsUpdated) return { skip: true };
+        doc.updated_at = new Date().toISOString();
+        return { doc };
+      },
+    });
   }
 
   let removedUnclaimedProfile = false;
@@ -708,63 +735,6 @@ async function syncPrTemplatesFromCiActions(env) {
     updated.push(targetRepo);
   }
   return { status: "pr_templates_synced", updated, unchanged };
-}
-
-// --- Self-Healing Caller Sync across all active Org Repos (1 GraphQL query + direct main update) ---
-async function syncCoreCallerAcrossOrg(env) {
-  const ciRepo = "ci-actions";
-  const callerPath = ".github/workflows/metarang-core.yml";
-  const sourceFile = await getRepoFile(env, ciRepo, callerPath, "main");
-  const sourceNorm = sourceFile.text.replace(/\r\n/g, "\n").trim();
-
-  const gql = await ghGraphQL(
-    env,
-    `query($org: String!) {
-      organization(login: $org) {
-        repositories(first: 100, isArchived: false) {
-          nodes {
-            name
-            defaultBranchRef { name }
-            caller: object(expression: "HEAD:.github/workflows/metarang-core.yml") {
-              ... on Blob { text oid }
-            }
-          }
-        }
-      }
-    }`,
-    { org: env.GITHUB_ORG }
-  );
-
-  const nodes = gql?.data?.organization?.repositories?.nodes || [];
-  const skip = new Set([".github", ciRepo]);
-  const updated = [];
-  const unchanged = [];
-  const failed = [];
-
-  for (const repo of nodes) {
-    if (!repo?.name || skip.has(repo.name) || !repo.defaultBranchRef?.name) continue;
-    const branch = repo.defaultBranchRef.name;
-    const currentNorm = (repo.caller?.text || "").replace(/\r\n/g, "\n").trim();
-    if (currentNorm === sourceNorm) {
-      unchanged.push(repo.name);
-      continue;
-    }
-    try {
-      await putRepoFile(
-        env,
-        repo.name,
-        callerPath,
-        sourceNorm + "\n",
-        "ci(governance): self-healing sync unified metarang-core.yml from ci-actions",
-        branch,
-        repo.caller?.oid || undefined
-      );
-      updated.push(repo.name);
-    } catch (e) {
-      failed.push({ repo: repo.name, error: e?.message || String(e) });
-    }
-  }
-  return { status: "core_caller_synced", updated, unchanged, failed };
 }
 
 // --- Dual-Channel Task Parser & Scoring Matrix Calculator (Google Sheets + Direct GitHub Issues) ---
@@ -981,19 +951,20 @@ async function handleHubIssueSync(env, issue, action, sender) {
 
   const changed = !prevEntry || JSON.stringify(prevEntry) !== JSON.stringify(newEntry);
   if (changed) {
-    if (prevIdx >= 0) tasksIdx.tasks[prevIdx] = newEntry;
-    else tasksIdx.tasks.push(newEntry);
-    tasksIdx.updated_at = new Date().toISOString();
-
-    await putRepoFile(
-      env,
-      env.HUB_REPO,
-      "ledger/tasks-index.json",
-      JSON.stringify(tasksIdx, null, 2) + "\n",
-      `chore(ledger): register/update task ${taskUid} (${baseScore} XP, ${targetRepo})`,
-      env.HUB_BRANCH,
-      tasksFile.sha
-    );
+    await updateJsonRepoFileWithRetry(env, { getRepoFile, putRepoFile }, {
+      repo: env.HUB_REPO,
+      path: "ledger/tasks-index.json",
+      branch: env.HUB_BRANCH,
+      commitMessage: `chore(ledger): register/update task ${taskUid} (${baseScore} XP, ${targetRepo})`,
+      mutate(doc) {
+        doc.tasks = Array.isArray(doc.tasks) ? doc.tasks : [];
+        const curIdx = doc.tasks.findIndex((t) => (t.task_uid || "").toUpperCase() === taskUid);
+        if (curIdx >= 0) doc.tasks[curIdx] = newEntry;
+        else doc.tasks.push(newEntry);
+        doc.updated_at = new Date().toISOString();
+        return { doc };
+      },
+    });
   }
 
   // 6. For direct GitHub Issues without METARANG-HUB-META, inject metadata & post scoring breakdown
@@ -1381,24 +1352,23 @@ async function handleDispatchTask(request, env) {
   const totalRepoUnits = Math.max(1, mirrored.length + (includesHubAsTarget ? 1 : 0));
   const initialProgressRatio = computeProgressRatio(0, totalRepoUnits);
 
-  // Persist stage, mirrored_issues & progress_ratio into ledger/tasks-index.json
-  const idxPos = (tasksIdx.tasks || []).findIndex((t) => (t.task_uid || "").toUpperCase() === taskUid);
-  if (idxPos >= 0) {
-    tasksIdx.tasks[idxPos].stage = "dispatched";
-    tasksIdx.tasks[idxPos].fanout_mode = fanout_mode || parentMeta.fanout_mode || "SINGLE_REPO";
-    tasksIdx.tasks[idxPos].mirrored_issues = mirrored;
-    tasksIdx.tasks[idxPos].progress_ratio = initialProgressRatio;
-    tasksIdx.updated_at = new Date().toISOString();
-    await putRepoFile(
-      env,
-      env.HUB_REPO,
-      "ledger/tasks-index.json",
-      JSON.stringify(tasksIdx, null, 2) + "\n",
-      `chore(ledger): record sub-issue fan-out for ${taskUid} (${initialProgressRatio})`,
-      env.HUB_BRANCH,
-      tasksFile.sha
-    ).catch(() => {});
-  }
+  // Persist stage, mirrored_issues & progress_ratio into ledger/tasks-index.json (with bounded 409 retry)
+  await updateJsonRepoFileWithRetry(env, { getRepoFile, putRepoFile }, {
+    repo: env.HUB_REPO,
+    path: "ledger/tasks-index.json",
+    branch: env.HUB_BRANCH,
+    commitMessage: `chore(ledger): record sub-issue fan-out for ${taskUid} (${initialProgressRatio})`,
+    mutate(doc) {
+      const idxPos = (doc.tasks || []).findIndex((t) => (t.task_uid || "").toUpperCase() === taskUid);
+      if (idxPos < 0) return { skip: true };
+      doc.tasks[idxPos].stage = "dispatched";
+      doc.tasks[idxPos].fanout_mode = fanout_mode || parentMeta.fanout_mode || "SINGLE_REPO";
+      doc.tasks[idxPos].mirrored_issues = mirrored;
+      doc.tasks[idxPos].progress_ratio = initialProgressRatio;
+      doc.updated_at = new Date().toISOString();
+      return { doc };
+    },
+  });
 
   // Mark master issue as approved & dispatched
   await ghFetch(env, `/repos/${env.GITHUB_ORG}/${env.HUB_REPO}/issues/${hubIssue.number}/labels`, {
@@ -1767,13 +1737,33 @@ async function handleVerifiedIssueClosedXp(env, payload) {
 }
 
 async function handleGithubWebhook(request, env, ctx) {
+  const event = request.headers.get("X-GitHub-Event") || "";
+  const deliveryId = request.headers.get("X-GitHub-Delivery") || "";
+
+  // Wave 1 Early X-GitHub-Event Allowlist Fast-Exit (202 Accepted, 0 KV/API calls before body parse)
+  if (shouldFastPruneTaskHubEvent(event)) {
+    const isolateStateEarly = getTaskHubIsolateState();
+    const ringKey = deliveryId || `${event}:${Date.now()}`;
+    const alreadySeen = recordRingBuffer(isolateStateEarly.webhookRing, ringKey);
+    return jsonResp(
+      {
+        ignored: true,
+        reason: "event_pruned",
+        status: "ignored_zero_kv",
+        event,
+        deduplicated: alreadySeen,
+        kv_writes: 0,
+        kv_lists: 0,
+      },
+      202
+    );
+  }
+
   const raw = await request.text();
   if (!(await verifyGithubSignature(request, env, raw))) {
     return jsonResp({ error: "Invalid webhook signature" }, 401);
   }
 
-  const event = request.headers.get("X-GitHub-Event");
-  const deliveryId = request.headers.get("X-GitHub-Delivery") || "";
   const payload = JSON.parse(raw);
 
   // Zero-KV / Zero-API Shield: short-circuit routine non-merging webhooks in isolate memory
@@ -1781,14 +1771,19 @@ async function handleGithubWebhook(request, env, ctx) {
   if (isRoutineIgnoredWebhook(event, payload)) {
     const ringKey = deliveryId || `${event}:${payload.action || ""}:${payload.repository?.name || ""}:${Date.now()}`;
     const alreadySeen = recordRingBuffer(isolateState.webhookRing, ringKey);
-    return jsonResp({
-      status: "ignored_zero_kv",
-      event,
-      action: payload.action || null,
-      deduplicated: alreadySeen,
-      kv_writes: 0,
-      kv_lists: 0,
-    });
+    return jsonResp(
+      {
+        ignored: true,
+        reason: "routine_action_pruned",
+        status: "ignored_zero_kv",
+        event,
+        action: payload.action || null,
+        deduplicated: alreadySeen,
+        kv_writes: 0,
+        kv_lists: 0,
+      },
+      202
+    );
   }
   if (deliveryId && recordRingBuffer(isolateState.webhookRing, `deliv:${deliveryId}`)) {
     return jsonResp({ status: "duplicate_delivery_ignored", delivery_id: deliveryId, kv_writes: 0, kv_lists: 0 });
@@ -1838,39 +1833,37 @@ async function handleGithubWebhook(request, env, ctx) {
     const assignMatch = comment.match(/^\/assign\s+@?([A-Za-z0-9-]+)(?:\s+(HM-\d+))?/i);
 
     if (applyMatch || assignMatch) {
-      const file = await getRepoFile(env, env.HUB_REPO, "ledger/applicants-log.json", env.HUB_BRANCH);
-      const log = JSON.parse(file.text);
-      log.updated_at = new Date().toISOString();
-
-      if (applyMatch) {
-        log.applications.push({
-          task_uid: taskUid,
-          target_repo: repoName,
-          github: applyMatch[1],
-          citizen_id: applyMatch[2].toUpperCase(),
-          applied_at: new Date().toISOString(),
-        });
-      } else if (assignMatch) {
-        log.active_assignments.push({
-          task_uid: taskUid,
-          target_repo: repoName,
-          github: assignMatch[1],
-          citizen_id: (assignMatch[2] || "HM-PENDING").toUpperCase(),
-          issue_number: payload.issue?.number,
-          assigned_at: new Date().toISOString().slice(0, 10),
-          sla_due: new Date(Date.now() + 7 * 86400000).toISOString(),
-        });
-      }
-
-      await putRepoFile(
-        env,
-        env.HUB_REPO,
-        "ledger/applicants-log.json",
-        JSON.stringify(log, null, 2),
-        `chore(roster): update ${taskUid} via webhook`,
-        env.HUB_BRANCH,
-        file.sha
-      );
+      await updateJsonRepoFileWithRetry(env, { getRepoFile, putRepoFile }, {
+        repo: env.HUB_REPO,
+        path: "ledger/applicants-log.json",
+        branch: env.HUB_BRANCH,
+        commitMessage: `chore(roster): update ${taskUid} via webhook`,
+        mutate(log) {
+          log.updated_at = new Date().toISOString();
+          log.applications = Array.isArray(log.applications) ? log.applications : [];
+          log.active_assignments = Array.isArray(log.active_assignments) ? log.active_assignments : [];
+          if (applyMatch) {
+            log.applications.push({
+              task_uid: taskUid,
+              target_repo: repoName,
+              github: applyMatch[1],
+              citizen_id: applyMatch[2].toUpperCase(),
+              applied_at: new Date().toISOString(),
+            });
+          } else if (assignMatch) {
+            log.active_assignments.push({
+              task_uid: taskUid,
+              target_repo: repoName,
+              github: assignMatch[1],
+              citizen_id: (assignMatch[2] || "HM-PENDING").toUpperCase(),
+              issue_number: payload.issue?.number,
+              assigned_at: new Date().toISOString().slice(0, 10),
+              sla_due: new Date(Date.now() + 7 * 86400000).toISOString(),
+            });
+          }
+          return { doc: log };
+        },
+      });
       return jsonResp({ status: "roster_updated", task_uid: taskUid });
     }
   }
@@ -1982,9 +1975,6 @@ async function handleGithubWebhook(request, env, ctx) {
           ciSyncResults = {};
           if (names.some((n) => n.startsWith("templates/pr/"))) {
             ciSyncResults.pr_templates = await syncPrTemplatesFromCiActions(env);
-          }
-          if (names.includes(".github/workflows/metarang-core.yml")) {
-            ciSyncResults.core_caller = await syncCoreCallerAcrossOrg(env);
           }
           if (!Object.keys(ciSyncResults).length) ciSyncResults = null;
         }
@@ -2627,6 +2617,7 @@ const MEDIA_HELPERS = {
   getRepoFile,
   getRepoFileIfChanged,
   putRepoFile,
+  updateJsonRepoFileWithRetry,
   verifyApiKey,
   jsonResp,
   notifyBale,
@@ -2698,10 +2689,6 @@ export default {
         if (!verifyApiKey(request, env)) return jsonResp({ error: "Unauthorized" }, 401);
         return jsonResp(await syncPrTemplatesFromCiActions(env));
       }
-      if (request.method === "POST" && url.pathname === "/api/sync-core-caller") {
-        if (!verifyApiKey(request, env)) return jsonResp({ error: "Unauthorized" }, 401);
-        return jsonResp(await syncCoreCallerAcrossOrg(env));
-      }
       if (request.method === "POST" && url.pathname === "/api/dispatch-task") {
         return await handleDispatchTask(request, env);
       }
@@ -2728,12 +2715,11 @@ export default {
       const res = await processNextQueuedDiscussionTick(env, MEDIA_HELPERS).catch((e) => ({ ok: false, error: String(e?.message || e) }));
       if (new Date().getUTCMinutes() % 30 < 10) await runMediaCronTick(env, MEDIA_HELPERS);
       console.log("Media Cron completed:", JSON.stringify(res));
-      // Daily Self-Healing Sync (03:00-03:29 UTC): reconcile metarang-core.yml & PR templates
+      // Daily Self-Healing Sync (strictly ONCE at 03:00-03:09 UTC): reconcile PR templates
       const now = new Date();
-      if (now.getUTCHours() === 3 && now.getUTCMinutes() < 30) {
-        const callerRes = await syncCoreCallerAcrossOrg(env);
+      if (now.getUTCHours() === 3 && now.getUTCMinutes() < 10) {
         const tplRes = await syncPrTemplatesFromCiActions(env);
-        console.log("Daily Self-Healing Sync:", JSON.stringify({ callerRes, tplRes }));
+        console.log("Daily Self-Healing Sync:", JSON.stringify({ tplRes }));
       }
     } catch (err) {
       console.error("Media Cron error:", err.message);
@@ -2858,4 +2844,8 @@ export {
   formatHubIssueRef,
   runPullRequestArbitration,
   handlePullRequestClosedUnblockQueue,
+  getRepoFile,
+  getRepoFileIfChanged,
+  updateJsonRepoFileWithRetry,
+  shouldFastPruneTaskHubEvent,
 };

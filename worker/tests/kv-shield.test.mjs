@@ -60,8 +60,9 @@ describe("MR-KV-SHIELD-01: Zero-KV Routine Webhook & Cron Idle Shield", () => {
           body: raw,
         });
         const res = await handleGithubWebhook(req, env, { waitUntil() {} });
-        assert.equal(res.status, 200);
+        assert.equal(res.status, 202);
         const data = await res.json();
+        assert.equal(data.ignored, true);
         assert.equal(data.status, "ignored_zero_kv");
         assert.equal(data.kv_writes, 0);
         assert.equal(data.kv_lists, 0);

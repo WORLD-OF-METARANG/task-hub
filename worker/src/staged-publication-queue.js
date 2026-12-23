@@ -1,6 +1,12 @@
 // MR-INFRA-12-DEEP-DISC: Uncapped (>350 Words/Lang) Evidence-Driven Gemini Synthesis Engine, 10-Min Queue & Back-Links
+import {
+  appendSkipCi,
+  isConflict409Error,
+  slimQueueDocForOperationalWrite,
+} from "./github-ledger-io.js";
 
 export const MIN_PROSE_WORDS_PER_LANG = 351;
+const PUBLISHING_CLAIM_TTL_MS = 15 * 60 * 1000;
 
 export const METARANG_LOCKED_GLOSSARY = Object.freeze({
   "WORLD-OF-METARANG": "WORLD-OF-METARANG",
@@ -492,8 +498,51 @@ export async function dispatchMediaCardToBale(item, env, helpers, options = {}) 
   }
 }
 
+async function findExistingOrgDiscussion(env, helpers, { canonicalId = "", title = "" } = {}) {
+  if (!helpers || typeof helpers.ghGraphQL !== "function") return null;
+  const org = env.GITHUB_ORG || "WORLD-OF-METARANG";
+  const query = `
+    query($owner: String!, $repo: String!) {
+      repository(owner: $owner, name: $repo) {
+        discussions(first: 25, orderBy: { field: CREATED_AT, direction: DESC }) {
+          nodes { id number url title body }
+        }
+      }
+    }
+  `;
+  try {
+    const res = await helpers.ghGraphQL(env, query, { owner: org, repo: "metarang-media" });
+    const nodes =
+      res?.repository?.discussions?.nodes ||
+      res?.data?.repository?.discussions?.nodes ||
+      [];
+    if (!Array.isArray(nodes) || nodes.length === 0) return null;
+    const normTitle = String(title || "").trim().toLowerCase();
+    const normCid = String(canonicalId || "").trim();
+    const match = nodes.find((d) => {
+      if (!d?.url) return false;
+      const dTitle = String(d.title || "").trim().toLowerCase();
+      const dBody = String(d.body || "");
+      return (normTitle && dTitle === normTitle) || (normCid && dBody.includes(normCid));
+    });
+    return match ? { id: match.id, number: match.number, url: match.url, title: match.title } : null;
+  } catch (err) {
+    console.warn(JSON.stringify({ component: "discussion_idempotency_lookup", canonicalId, error: err?.message || String(err) }));
+    return null;
+  }
+}
+
+function isStalePublishingClaim(item, nowMs = Date.now()) {
+  if (!item || item.status !== "PUBLISHING") return false;
+  const startedMs = Date.parse(item.publishingStartedAt || "");
+  return !Number.isFinite(startedMs) || nowMs - startedMs > PUBLISHING_CLAIM_TTL_MS;
+}
+
 export async function processNextQueuedDiscussionTick(env, helpers, options = {}) {
   const forceRefresh = Boolean(options?.forceRefresh);
+  const hubRepo = env.HUB_REPO || "task-hub";
+  const hubBranch = env.HUB_BRANCH || "main";
+  const queuePath = "ledger/discussions-publication-queue.json";
   if (forceRefresh) {
     invalidateQueueIdleCache();
   }
@@ -503,9 +552,9 @@ export async function processNextQueuedDiscussionTick(env, helpers, options = {}
     if (typeof helpers.getRepoFileIfChanged === "function") {
       const probe = await helpers.getRepoFileIfChanged(
         env,
-        env.HUB_REPO || "task-hub",
-        "ledger/discussions-publication-queue.json",
-        env.HUB_BRANCH || "main",
+        hubRepo,
+        queuePath,
+        hubBranch,
         !forceRefresh && idleCache.empty ? idleCache.etag : ""
       );
       if (!forceRefresh && probe.notModified && idleCache.empty) {
@@ -515,14 +564,10 @@ export async function processNextQueuedDiscussionTick(env, helpers, options = {}
       qFile = probe;
       if (probe.etag) idleCache.etag = probe.etag;
     } else {
-      qFile = await helpers.getRepoFile(
-        env,
-        env.HUB_REPO || "task-hub",
-        "ledger/discussions-publication-queue.json",
-        env.HUB_BRANCH || "main"
-      );
+      qFile = await helpers.getRepoFile(env, hubRepo, queuePath, hubBranch);
     }
-  } catch {
+  } catch (readErr) {
+    console.warn(JSON.stringify({ component: "queue_tick_read", error: readErr?.message || String(readErr) }));
     return { ok: false, reason: "QUEUE_FILE_NOT_FOUND" };
   }
 
@@ -550,19 +595,34 @@ export async function processNextQueuedDiscussionTick(env, helpers, options = {}
     const retryRes = await dispatchMediaCardToBale(pendingBaleRetry, env, helpers, { forceRetry: true });
     const nowIso = new Date().toISOString();
     if (retryRes.ok) {
-      pendingBaleRetry.bale_notified = true;
-      pendingBaleRetry.bale_notified_at = nowIso;
-      delete pendingBaleRetry.bale_last_error;
-      qDoc.updated_at = nowIso;
-      await helpers.putRepoFile(
-        env,
-        env.HUB_REPO,
-        "ledger/discussions-publication-queue.json",
-        JSON.stringify(qDoc, null, 2) + "\n",
-        `chore(media-queue): mark bale_notified=true after recovery retry for ${pendingBaleRetry.canonicalId}`,
-        env.HUB_BRANCH || "main",
-        qFile.sha
-      );
+      let curFile = qFile;
+      let curDoc = qDoc;
+      for (let attempt = 1; attempt <= 4; attempt += 1) {
+        if (attempt > 1) {
+          curFile = await helpers.getRepoFile(env, hubRepo, queuePath, hubBranch);
+          curDoc = JSON.parse(curFile.text);
+        }
+        const curItems = Array.isArray(curDoc.items) ? curDoc.items : [];
+        const target = curItems.find((x) => x.canonicalId === pendingBaleRetry.canonicalId) || pendingBaleRetry;
+        target.bale_notified = true;
+        target.bale_notified_at = nowIso;
+        delete target.bale_last_error;
+        curDoc.updated_at = nowIso;
+        try {
+          await helpers.putRepoFile(
+            env,
+            hubRepo,
+            queuePath,
+            slimQueueDocForOperationalWrite(curDoc),
+            appendSkipCi(`chore(media-queue): mark bale_notified=true after recovery retry for ${pendingBaleRetry.canonicalId}`),
+            hubBranch,
+            curFile.sha
+          );
+          break;
+        } catch (err) {
+          if (attempt === 4 || !isConflict409Error(err)) throw err;
+        }
+      }
       invalidateQueueIdleCache();
       return {
         ok: true,
@@ -588,9 +648,9 @@ export async function processNextQueuedDiscussionTick(env, helpers, options = {}
     };
   }
 
-  // 2. Publish next QUEUED item to GitHub Discussions + dispatch Bale Media Card
-  const nextItem = items.find((x) => x.status === "QUEUED");
-  if (!nextItem) {
+  // 2. Claim & Lock next QUEUED (or stale PUBLISHING) item with bounded 409 retry BEFORE calling createDiscussion
+  const initialCandidate = items.find((x) => x.status === "QUEUED" || isStalePublishingClaim(x));
+  if (!initialCandidate) {
     idleCache.sha = qFile?.sha || "";
     idleCache.empty = true;
     idleCache.checkedAt = Date.now();
@@ -599,87 +659,189 @@ export async function processNextQueuedDiscussionTick(env, helpers, options = {}
   idleCache.empty = false;
   idleCache.sha = qFile?.sha || "";
 
-  await enrichWithGeminiEvidenceEngine(nextItem, env, helpers);
-  const rendered = renderBilingualDiscussionPayload({ ...nextItem, enforceDepthGate: true });
+  const targetCid = initialCandidate.canonicalId;
+  const wasStaleClaim = isStalePublishingClaim(initialCandidate);
+  const claimToken = `claim-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  let claimedItem = null;
+  let claimedDoc = null;
+  let claimedSha = qFile.sha;
+  let curFile = qFile;
+  let curDoc = qDoc;
+
+  for (let attempt = 1; attempt <= 4; attempt += 1) {
+    if (attempt > 1) {
+      curFile = await helpers.getRepoFile(env, hubRepo, queuePath, hubBranch);
+      curDoc = JSON.parse(curFile.text);
+    }
+    const curItems = Array.isArray(curDoc.items) ? curDoc.items : [];
+    const candidate = curItems.find((x) => x.canonicalId === targetCid);
+    if (!candidate || candidate.status === "PUBLISHED") {
+      return { ok: true, status: "ALREADY_PUBLISHED", canonicalId: targetCid, duplicate_discussion_created: false };
+    }
+    if (candidate.status === "PUBLISHING" && !isStalePublishingClaim(candidate)) {
+      return { ok: true, status: "ALREADY_CLAIMED_PUBLISHING", canonicalId: targetCid, duplicate_discussion_created: false };
+    }
+    const claimIso = new Date().toISOString();
+    candidate.status = "PUBLISHING";
+    candidate.publishingStartedAt = claimIso;
+    candidate.publishClaimToken = claimToken;
+    curDoc.updated_at = claimIso;
+    try {
+      const putRes = await helpers.putRepoFile(
+        env,
+        hubRepo,
+        queuePath,
+        slimQueueDocForOperationalWrite(curDoc),
+        appendSkipCi(`chore(media-queue): claim lock for ${targetCid} before discussion publish`),
+        hubBranch,
+        curFile.sha
+      );
+      claimedItem = candidate;
+      claimedDoc = curDoc;
+      claimedSha = putRes?.content?.sha || curFile.sha;
+      break;
+    } catch (err) {
+      if (attempt === 4 || !isConflict409Error(err)) throw err;
+      console.warn(JSON.stringify({ component: "queue_claim_retry", canonicalId: targetCid, attempt, error: err?.message || String(err) }));
+    }
+  }
+
+  if (!claimedItem) {
+    return { ok: false, reason: "CLAIM_LOCK_FAILED", canonicalId: targetCid, duplicate_discussion_created: false };
+  }
+
+  await enrichWithGeminiEvidenceEngine(claimedItem, env, helpers);
+  const rendered = renderBilingualDiscussionPayload({ ...claimedItem, enforceDepthGate: true });
 
   const catFile = await helpers.getRepoFile(env, "metarang-media", "config/discussion-categories.json", "main");
   const catCfg = JSON.parse(catFile.text);
   const repoId = catCfg.repository_id;
-  const catId = catCfg.categories[nextItem.categorySlug] || catCfg.categories.news;
+  const catId = catCfg.categories[claimedItem.categorySlug] || catCfg.categories.news;
 
-  const mutation = `
-    mutation($repoId: ID!, $catId: ID!, $title: String!, $body: String!) {
-      createDiscussion(input: { repositoryId: $repoId, categoryId: $catId, title: $title, body: $body }) {
-        discussion { id number url title body category { slug name } }
+  // On stale claim recovery (or explicit check), verify org Discussions to prevent duplicates across crashed ticks
+  let disc =
+    wasStaleClaim || options?.checkExistingDiscussions
+      ? await findExistingOrgDiscussion(env, helpers, {
+          canonicalId: claimedItem.canonicalId,
+          title: rendered.title,
+        })
+      : null;
+  let reusedExistingDiscussion = Boolean(disc);
+
+  if (!disc) {
+    const mutation = `
+      mutation($repoId: ID!, $catId: ID!, $title: String!, $body: String!) {
+        createDiscussion(input: { repositoryId: $repoId, categoryId: $catId, title: $title, body: $body }) {
+          discussion { id number url title body category { slug name } }
+        }
       }
-    }
-  `;
-  const res = await helpers.ghGraphQL(env, mutation, {
-    repoId,
-    catId,
-    title: rendered.title,
-    body: rendered.body,
-  });
-  const disc = res?.createDiscussion?.discussion || res?.data?.createDiscussion?.discussion;
+    `;
+    const res = await helpers.ghGraphQL(env, mutation, {
+      repoId,
+      catId,
+      title: rendered.title,
+      body: rendered.body,
+    });
+    disc = res?.createDiscussion?.discussion || res?.data?.createDiscussion?.discussion;
+  }
+
   if (!disc?.url) {
     return { ok: false, reason: "CREATE_DISCUSSION_FAILED" };
   }
 
   const nowIso = new Date().toISOString();
-  nextItem.status = "PUBLISHED";
-  nextItem.discussionNumber = disc.number;
-  nextItem.discussionUrl = disc.url;
-  nextItem.publishedAt = nowIso;
+  claimedItem.status = "PUBLISHED";
+  claimedItem.discussionNumber = disc.number;
+  claimedItem.discussionUrl = disc.url;
+  claimedItem.publishedAt = nowIso;
+  delete claimedItem.publishingStartedAt;
+  delete claimedItem.publishClaimToken;
 
   // Dispatch Bale media card & track `bale_notified` independently of `status: "PUBLISHED"`
   if (canDispatchBale) {
-    const baleRes = await dispatchMediaCardToBale(nextItem, env, helpers, { forceRetry: false, rendered });
+    const baleRes = await dispatchMediaCardToBale(claimedItem, env, helpers, { forceRetry: false, rendered });
     if (baleRes.ok) {
-      nextItem.bale_notified = true;
-      nextItem.bale_notified_at = nowIso;
-      delete nextItem.bale_last_error;
+      claimedItem.bale_notified = true;
+      claimedItem.bale_notified_at = nowIso;
+      delete claimedItem.bale_last_error;
     } else {
-      nextItem.bale_notified = false;
-      nextItem.bale_last_error = baleRes.error || "BALE_DISPATCH_FAILED";
+      claimedItem.bale_notified = false;
+      claimedItem.bale_last_error = baleRes.error || "BALE_DISPATCH_FAILED";
     }
   } else {
-    nextItem.bale_notified = false;
+    claimedItem.bale_notified = false;
   }
 
-  qDoc.updated_at = nowIso;
-
-  await helpers.putRepoFile(
-    env,
-    env.HUB_REPO,
-    "ledger/discussions-publication-queue.json",
-    JSON.stringify(qDoc, null, 2) + "\n",
-    `chore(media-queue): record published long-form discussion #${disc.number} for ${nextItem.canonicalId}`,
-    env.HUB_BRANCH || "main",
-    qFile.sha
-  );
+  // Persist PUBLISHED state with bounded 409 refetch-and-retry
+  for (let attempt = 1; attempt <= 4; attempt += 1) {
+    let writeDoc = claimedDoc;
+    let writeSha = claimedSha;
+    if (attempt > 1) {
+      const freshFile = await helpers.getRepoFile(env, hubRepo, queuePath, hubBranch);
+      writeDoc = JSON.parse(freshFile.text);
+      writeSha = freshFile.sha;
+      const freshItems = Array.isArray(writeDoc.items) ? writeDoc.items : [];
+      const freshTarget = freshItems.find((x) => x.canonicalId === targetCid);
+      if (freshTarget) {
+        Object.assign(freshTarget, {
+          status: "PUBLISHED",
+          discussionNumber: disc.number,
+          discussionUrl: disc.url,
+          publishedAt: nowIso,
+          bale_notified: claimedItem.bale_notified,
+          ...(claimedItem.bale_notified_at ? { bale_notified_at: claimedItem.bale_notified_at } : {}),
+          ...(claimedItem.bale_last_error ? { bale_last_error: claimedItem.bale_last_error } : {}),
+        });
+        delete freshTarget.publishingStartedAt;
+        delete freshTarget.publishClaimToken;
+      }
+    }
+    writeDoc.updated_at = nowIso;
+    try {
+      await helpers.putRepoFile(
+        env,
+        hubRepo,
+        queuePath,
+        slimQueueDocForOperationalWrite(writeDoc),
+        appendSkipCi(`chore(media-queue): record published long-form discussion #${disc.number} for ${claimedItem.canonicalId}`),
+        hubBranch,
+        writeSha
+      );
+      break;
+    } catch (err) {
+      if (attempt === 4 || !isConflict409Error(err)) throw err;
+      console.warn(JSON.stringify({ component: "queue_publish_commit_retry", canonicalId: targetCid, attempt, error: err?.message || String(err) }));
+    }
+  }
   invalidateQueueIdleCache();
 
-  const card = renderBacklinkMarkdownCard(disc.url, disc.number, nextItem.uid, nextItem.targetRepo);
-  if (nextItem.hubIssueNumber) {
-    await helpers.ghFetch(env, `/repos/${env.GITHUB_ORG}/${env.HUB_REPO}/issues/${nextItem.hubIssueNumber}/comments`, {
+  const card = renderBacklinkMarkdownCard(disc.url, disc.number, claimedItem.uid, claimedItem.targetRepo);
+  if (claimedItem.hubIssueNumber) {
+    await helpers.ghFetch(env, `/repos/${env.GITHUB_ORG}/${hubRepo}/issues/${claimedItem.hubIssueNumber}/comments`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ body: card }),
-    }).catch(() => {});
+    }).catch((err) => {
+      console.warn(JSON.stringify({ component: "discussion_backlink_hub", issue: claimedItem.hubIssueNumber, error: err?.message || String(err) }));
+    });
   }
-  const prMatch = String(nextItem.sourceUrl || "").match(/github\.com\/[^/]+\/([^/]+)\/pull\/(\d+)/);
+  const prMatch = String(claimedItem.sourceUrl || "").match(/github\.com\/[^/]+\/([^/]+)\/pull\/(\d+)/);
   if (prMatch) {
     await helpers.ghFetch(env, `/repos/${env.GITHUB_ORG}/${prMatch[1]}/issues/${prMatch[2]}/comments`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ body: card }),
-    }).catch(() => {});
+    }).catch((err) => {
+      console.warn(JSON.stringify({ component: "discussion_backlink_pr", repo: prMatch[1], pr: prMatch[2], error: err?.message || String(err) }));
+    });
   }
 
   return {
     ok: true,
-    published: nextItem.canonicalId,
-    bale_notified: nextItem.bale_notified,
+    published: claimedItem.canonicalId,
+    bale_notified: claimedItem.bale_notified,
+    reused_existing_discussion: reusedExistingDiscussion,
+    duplicate_discussion_created: false,
     words: rendered.totalProseWords,
     discussion: disc,
   };
@@ -831,14 +993,8 @@ export async function enqueueStagedMediaDiscussionItem(env, helpers, itemSeed) {
   if (!itemSeed || !itemSeed.canonicalId) return { ok: false, reason: "MISSING_CANONICAL_ID" };
   const hubRepo = env.HUB_REPO || "task-hub";
   const branch = env.HUB_BRANCH || "main";
-  const qFile = await helpers.getRepoFile(env, hubRepo, "ledger/discussions-publication-queue.json", branch);
-  const queueDoc = JSON.parse(qFile.text);
-  const items = queueDoc.items || [];
-  if (items.some((x) => x.canonicalId === itemSeed.canonicalId)) {
-    return { ok: true, skipped: true, reason: "ALREADY_ENQUEUED", canonicalId: itemSeed.canonicalId };
-  }
+  const queuePath = "ledger/discussions-publication-queue.json";
   const activeRepoCount = Number(itemSeed.activeRepoCount) || await resolveActiveRepoCount(env, helpers);
-  const nextSheetRow = items.length + 2;
   const uid = String(itemSeed.uid || itemSeed.canonicalId.split(":").pop() || "").toUpperCase();
   const badgePrefix = itemSeed.badgePrefix || "OPEN TASK";
   const norm = normalizeDiscussionTitleParts(itemSeed.titleEn, itemSeed.titleFa, badgePrefix, uid);
@@ -853,45 +1009,61 @@ export async function enqueueStagedMediaDiscussionItem(env, helpers, itemSeed) {
   const proseFa = (itemSeed.summaryFa && countPureProseWords(itemSeed.summaryFa) >= MIN_PROSE_WORDS_PER_LANG) ? itemSeed.summaryFa : built.proseFa;
   const wordsEn = countPureProseWords(proseEn);
   const wordsFa = countPureProseWords(proseFa);
-  const newItem = {
-    canonicalId: itemSeed.canonicalId,
-    discussionNumber: null,
-    sheetRow: nextSheetRow,
-    status: "QUEUED",
-    bale_notified: false,
-    titleEn: `[${badgePrefix}] ${uid}: ${norm.cleanEn}`.slice(0, 220),
-    titleFa: norm.displayFa.slice(0, 220),
-    categorySlug: itemSeed.categorySlug || "tasks",
-    eventKind: itemSeed.eventKind || "TASK_REGISTERED",
-    badgePrefix,
-    uid,
-    targetRepo: String(itemSeed.targetRepo || "task-hub").replace(/^WORLD-OF-METARANG\//i, ""),
-    specialistGithub: itemSeed.specialistGithub || "",
-    citizenId: itemSeed.citizenId || "",
-    baseScore: itemSeed.baseScore || 950,
-    finalXp: itemSeed.finalXp || null,
-    sourceUrl: itemSeed.sourceUrl || "",
-    proseWordsEn: wordsEn,
-    proseWordsFa: wordsFa,
-    estimatedReadMinutes: Math.max(4, Math.round((wordsEn + wordsFa) / 190)),
-    summaryEn: proseEn,
-    summaryFa: proseFa,
-  };
-  items.push(newItem);
-  queueDoc.total_events = items.length;
-  queueDoc.updated_at = new Date().toISOString();
-  queueDoc.items = items;
-  await helpers.putRepoFile(
-    env,
-    hubRepo,
-    "ledger/discussions-publication-queue.json",
-    JSON.stringify(queueDoc, null, 2) + "\n",
-    `chore(media-queue): auto-enqueue ${newItem.canonicalId} at Sheet Row ${nextSheetRow}`,
-    branch,
-    qFile.sha
-  );
-  invalidateQueueIdleCache();
-  return { ok: true, enqueued: newItem.canonicalId, sheetRow: nextSheetRow };
+
+  for (let attempt = 1; attempt <= 4; attempt += 1) {
+    const qFile = await helpers.getRepoFile(env, hubRepo, queuePath, branch);
+    const queueDoc = JSON.parse(qFile.text);
+    const items = queueDoc.items || [];
+    if (items.some((x) => x.canonicalId === itemSeed.canonicalId)) {
+      return { ok: true, skipped: true, reason: "ALREADY_ENQUEUED", canonicalId: itemSeed.canonicalId };
+    }
+    const nextSheetRow = items.length + 2;
+    const newItem = {
+      canonicalId: itemSeed.canonicalId,
+      discussionNumber: null,
+      sheetRow: nextSheetRow,
+      status: "QUEUED",
+      bale_notified: false,
+      titleEn: `[${badgePrefix}] ${uid}: ${norm.cleanEn}`.slice(0, 220),
+      titleFa: norm.displayFa.slice(0, 220),
+      categorySlug: itemSeed.categorySlug || "tasks",
+      eventKind: itemSeed.eventKind || "TASK_REGISTERED",
+      badgePrefix,
+      uid,
+      targetRepo: String(itemSeed.targetRepo || "task-hub").replace(/^WORLD-OF-METARANG\//i, ""),
+      specialistGithub: itemSeed.specialistGithub || "",
+      citizenId: itemSeed.citizenId || "",
+      baseScore: itemSeed.baseScore || 950,
+      finalXp: itemSeed.finalXp || null,
+      sourceUrl: itemSeed.sourceUrl || "",
+      proseWordsEn: wordsEn,
+      proseWordsFa: wordsFa,
+      estimatedReadMinutes: Math.max(4, Math.round((wordsEn + wordsFa) / 190)),
+      summaryEn: proseEn,
+      summaryFa: proseFa,
+    };
+    items.push(newItem);
+    queueDoc.total_events = items.length;
+    queueDoc.updated_at = new Date().toISOString();
+    queueDoc.items = items;
+    try {
+      await helpers.putRepoFile(
+        env,
+        hubRepo,
+        queuePath,
+        slimQueueDocForOperationalWrite(queueDoc),
+        appendSkipCi(`chore(media-queue): auto-enqueue ${newItem.canonicalId} at Sheet Row ${nextSheetRow}`),
+        branch,
+        qFile.sha
+      );
+      invalidateQueueIdleCache();
+      return { ok: true, enqueued: newItem.canonicalId, sheetRow: nextSheetRow };
+    } catch (err) {
+      if (attempt === 4 || !isConflict409Error(err)) throw err;
+      console.warn(JSON.stringify({ component: "queue_enqueue_retry", canonicalId: itemSeed.canonicalId, attempt, error: err?.message || String(err) }));
+    }
+  }
+  return { ok: false, reason: "ENQUEUE_CONFLICT_EXHAUSTED", canonicalId: itemSeed.canonicalId };
 }
 
 /**
@@ -993,14 +1165,14 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
           env,
           hubRepo,
           "ledger/discussions-publication-queue.json",
-          JSON.stringify(queueDoc, null, 2) + "\n",
-          `chore(media-queue): coalesce ${repoSlug} into already-published ${canonicalId} (${deliveredRepos.length} repos, throttled)`,
+          slimQueueDocForOperationalWrite(queueDoc),
+          appendSkipCi(`chore(media-queue): coalesce ${repoSlug} into already-published ${canonicalId} (${deliveredRepos.length} repos, throttled)`),
           branch,
           qFile.sha
         );
         invalidateQueueIdleCache();
       } catch (err) {
-        if (attempt === 3 || !String(err?.message || "").includes("409")) throw err;
+        if (attempt === 3 || !isConflict409Error(err)) throw err;
         continue;
       }
       return {
@@ -1151,16 +1323,18 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
     queueDoc.updated_at = mergedAt;
     queueDoc.items = items;
 
-    const commitMsg = enqueuedDeliveryItem
-      ? `chore(media-queue): enqueue ${enqueuedDeliveryItem.canonicalId} (Row ${enqueuedDeliveryItem.sheetRow}) & update ${canonicalId} (+${finalXp} XP)`
-      : `chore(media-queue): mark ${canonicalId} COMPLETED (+${finalXp} XP, ${repoSlug})`;
+    const commitMsg = appendSkipCi(
+      enqueuedDeliveryItem
+        ? `chore(media-queue): enqueue ${enqueuedDeliveryItem.canonicalId} (Row ${enqueuedDeliveryItem.sheetRow}) & update ${canonicalId} (+${finalXp} XP)`
+        : `chore(media-queue): mark ${canonicalId} COMPLETED (+${finalXp} XP, ${repoSlug})`
+    );
 
     try {
       await helpers.putRepoFile(
         env,
         hubRepo,
         "ledger/discussions-publication-queue.json",
-        JSON.stringify(queueDoc, null, 2) + "\n",
+        slimQueueDocForOperationalWrite(queueDoc),
         commitMsg,
         branch,
         qFile.sha
@@ -1168,7 +1342,7 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
       invalidateQueueIdleCache();
       break;
     } catch (err) {
-      if (attempt === 3 || !String(err?.message || "").includes("409")) throw err;
+      if (attempt === 3 || !isConflict409Error(err)) throw err;
     }
   }
 
