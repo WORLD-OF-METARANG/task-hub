@@ -43,6 +43,14 @@ import {
   formatArbitrationDigestMarker,
   shouldSuppressDuplicateArbitrationPost,
 } from "./arbitration-comment-dedup.js";
+import {
+  ARBITRATION_LABEL as DATA_ARBITRATION_LABEL,
+  HOLD_STATUS as DATA_HOLD_STATUS,
+  scanDataSovereigntyPrFiles,
+  buildDataImpactManifest,
+  renderDataImpactMarkdown,
+  buildDataSovereigntyAlertCard,
+} from "./data-sovereignty-guard.js";
 
 export const ARBITRATION_CHECK_NAME = "governance-arbitration-quorum";
 export const DEFAULT_EVALUATION_KIND = "arbitration-quorum";
@@ -1124,13 +1132,41 @@ export function evaluateFiveVaultArbitration(context = {}) {
       });
     }
 
+    const labelActors = Object.fromEntries(
+      Object.entries(context?.labelActors || {}).map(([k, v]) => [String(k).toLowerCase(), String(v || "").toLowerCase()])
+    );
+    const hasLabelActors = Object.keys(labelActors).length > 0;
+    const hotfixVerified =
+      prLabels.has("hotfix:emergency-main") &&
+      (!hasLabelActors || labelActors["hotfix:emergency-main"] === "hosseinqadiri");
+    if (prLabels.has("hotfix:emergency-main") && hasLabelActors && labelActors["hotfix:emergency-main"] !== "hosseinqadiri") {
+      thFindings.push({
+        ruleCode: "TH-05",
+        evidence: `LABEL_SPOOF_VETO: hotfix:emergency-main by ${labelActors["hotfix:emergency-main"] || "unknown"}`,
+        reasonEn: `TH-05 (LABEL_SPOOF_VETO): Protected label \`hotfix:emergency-main\` was applied by \`${labelActors["hotfix:emergency-main"] || "unknown"}\` — only \`hosseinqadiri\` may apply it.`,
+        reasonFa: `قاعده TH-05: برچسب اضطراری \`hotfix:emergency-main\` توسط کاربر غیرمجاز ثبت شده و تنها توسط \`hosseinqadiri\` معتبر است.`,
+        remediationEn: "Remove the spoofed label or have `hosseinqadiri` apply it personally.",
+        remediationFa: "برچسب غیرمجاز را حذف کنید یا تنها با تأیید شخصی `hosseinqadiri` اعمال نمایید.",
+      });
+    }
+    if (prLabels.has("override:architect") && hasLabelActors && labelActors["override:architect"] !== "hosseinqadiri") {
+      thFindings.push({
+        ruleCode: "TH-05",
+        evidence: `LABEL_SPOOF_VETO: override:architect by ${labelActors["override:architect"] || "unknown"}`,
+        reasonEn: `TH-05 (LABEL_SPOOF_VETO): Protected label \`override:architect\` was applied by \`${labelActors["override:architect"] || "unknown"}\` — only \`hosseinqadiri\` may apply it.`,
+        reasonFa: `قاعده TH-05: برچسب \`override:architect\` توسط کاربر غیرمجاز ثبت شده و تنها توسط \`hosseinqadiri\` معتبر است.`,
+        remediationEn: "Remove the spoofed label or have `hosseinqadiri` apply it personally.",
+        remediationFa: "برچسب غیرمجاز را حذف کنید.",
+      });
+    }
+
     // TH-05 (GOV-STAGE-11): Stage-First runtime bugfix routing on Dokploy stage-enabled repos
     if (
       dokployStageEnabled &&
       isBugfixPr &&
       prBaseRef.toLowerCase() === "main" &&
       modifiedRuntimeOutsideDocsCi.length > 0 &&
-      !prLabels.has("hotfix:emergency-main") &&
+      !hotfixVerified &&
       !isOfficialPromotion
     ) {
       const sampleRt = modifiedRuntimeOutsideDocsCi.slice(0, 4).join(", ");
@@ -1198,6 +1234,18 @@ export function evaluateFiveVaultArbitration(context = {}) {
       reasonFa: `قاعده PRIV-04 (GOV-PRIV-13 ZERO_OVERRIDE): تعداد ${privilegeEscalationViolations.length} تخلف ارتقای دسترسی شناسایی شد — ادغام فوراً مسدود شده و هشدار P0 امنیت سایبری به کانال ${CENTRAL_SECURITY_CHANNEL_ID} ارسال می‌شود.`,
       remediationEn: "Remove all unauthorized admin/super-admin grants and user/citizen DB mutations immediately.",
       remediationFa: "تمامی کدهای اعطای دسترسی ادمین/سوپرادمین و دستکاری دیتابیس شهروندان را فوراً حذف کنید.",
+    });
+  }
+
+  const dataSovereignty = scanDataSovereigntyPrFiles(files, context?.prReviews || [], headSha);
+  if (dataSovereignty.data03Blocked) {
+    thFindings.push({
+      ruleCode: "DATA-03",
+      evidence: `${DATA_HOLD_STATUS} (${dataSovereignty.data03Reasons.length} DDL/DML hit(s))`,
+      reasonEn: `DATA-03 (GOV-DATA-14 ${DATA_HOLD_STATUS}): Table creation/drop/rename, column drop/alter, or central row deletion requires an APPROVED PR review by \`hosseinqadiri\` on exact \`head_sha\` containing \`[ARCHITECT-DATA-APPROVED: HM-2000001]\`.`,
+      reasonFa: `قاعده DATA-03 (GOV-DATA-14): ایجاد/حذف/تغییر نام جدول، حذف ستون یا حذف ردیف داده مرکزی نیازمند تأیید شخصی \`hosseinqadiri\` روی همین \`head_sha\` با توکن \`[ARCHITECT-DATA-APPROVED: HM-2000001]\` است.`,
+      remediationEn: "Request a personal APPROVED review from `hosseinqadiri` on the current `head_sha` with `[ARCHITECT-DATA-APPROVED: HM-2000001]`.",
+      remediationFa: "تأیید شخصی `hosseinqadiri` روی همین `head_sha` با عبارت `[ARCHITECT-DATA-APPROVED: HM-2000001]` را ثبت کنید.",
     });
   }
 
@@ -1328,6 +1376,18 @@ export function evaluateFiveVaultArbitration(context = {}) {
         reasonFa: `قاعده ${pv.ruleCode} (GOV-PRIV-13): اعطای دسترسی غیرمجاز ادمین/سوپرادمین یا تغییر دیتابیس حساب شهروندان در \`${pv.file}:${pv.line}\` مطلقاً ممنوع است.`,
         remediationEn: `Remove the forbidden privilege grant or user/citizen DB mutation from \`${pv.file}\` (GOV-PRIV-13 ZERO_OVERRIDE).`,
         remediationFa: `کد اعطای دسترسی ادمین یا تغییر دیتابیس شهروندان را از \`${pv.file}\` حذف نمایید (قانون عالی GOV-PRIV-13).`,
+      });
+    }
+  }
+  for (const dv of dataSovereignty.vetoes || []) {
+    if (dv.ruleCode === "DATA-01" || dv.ruleCode === "DATA-02") {
+      ciFindings.push({
+        ruleCode: dv.ruleCode,
+        evidence: `\`${dv.file}:${dv.line}\``,
+        reasonEn: `${dv.ruleCode} (GOV-DATA-14): ${dv.message}`,
+        reasonFa: `قاعده ${dv.ruleCode} (GOV-DATA-14): دستکاری سطح شهروندی، امتیاز/XP، دارایی دیجیتال، ارزش‌گذاری پنل مدیریت یا محتوای ثبت‌شده در \`${dv.file}:${dv.line}\` مطلقاً ممنوع است.`,
+        remediationEn: `Remove the forbidden citizen/asset/valuation/content mutation from \`${dv.file}\` (GOV-DATA-14 ZERO_OVERRIDE).`,
+        remediationFa: `کد تغییر سطح، دارایی، ارزش‌گذاری یا محتوای ثبت‌شده را از \`${dv.file}\` حذف نمایید.`,
       });
     }
   }
@@ -1748,6 +1808,7 @@ export function evaluateFiveVaultArbitration(context = {}) {
     blockingLeasePrs,
     baseRef: prBaseRef,
     privilegeEscalationViolations,
+    dataSovereignty,
     algorithmImpacts: algoEval.impacts,
     votes,
     headSha,
@@ -2125,6 +2186,29 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
     options.algorithmRegistry !== undefined
       ? options.algorithmRegistry
       : await fetchAlgorithmRegistryCached(env, helpers, org);
+  let labelActors = options.labelActors || null;
+  if (!labelActors && prLabelNames.some((l) => l === "hotfix:emergency-main" || l === "override:architect")) {
+    labelActors = {};
+    try {
+      const evts = await helpers.ghFetch(env, `/repos/${org}/${repoSlug}/issues/${prNumber}/events?per_page=100`);
+      for (const ev of Array.isArray(evts) ? evts : []) {
+        if (ev?.event === "labeled" && ev?.label?.name && ev?.actor?.login) {
+          labelActors[String(ev.label.name).toLowerCase()] = String(ev.actor.login);
+        }
+      }
+    } catch {}
+  }
+
+  let existingReviews = Array.isArray(options.existingReviews) ? options.existingReviews : null;
+  if (!existingReviews) {
+    try {
+      const fetchedRev = await helpers.ghFetch(env, `/repos/${org}/${repoSlug}/pulls/${prNumber}/reviews?per_page=100`);
+      existingReviews = Array.isArray(fetchedRev) ? fetchedRev : [];
+    } catch {
+      existingReviews = [];
+    }
+  }
+
   const evaluation = evaluateFiveVaultArbitration({
     repo: repoSlug,
     prNumber,
@@ -2145,6 +2229,8 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
     evaluatedAt,
     evaluationKind,
     prLabels: prLabelNames,
+    labelActors: labelActors || {},
+    prReviews: existingReviews,
     isBot: isBotAuthor || isDependabot,
     isDependabot,
     files,
@@ -2156,6 +2242,13 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
     impactedConsumers: options.impactedConsumers || null,
     algorithmRegistry,
   });
+
+  let dataImpactManifest = null;
+  if (evaluation.dataSovereignty?.dataFiles?.length > 0) {
+    dataImpactManifest = await buildDataImpactManifest(files);
+    evaluation.dataImpactManifest = dataImpactManifest;
+    evaluation.summaryMarkdown = `${evaluation.summaryMarkdown}\n\n${renderDataImpactMarkdown(dataImpactManifest)}`;
+  }
 
   // 4b. Auto-supersede stale duplicate / obsolete workflow PRs if detected
   const supersededClosed = [];
@@ -2203,9 +2296,6 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
   }
 
   // 5. Idempotent ARB-DIGEST Comment Deduplication (`Zero-PATCH` + `Zero-4x-Spam`)
-  //    Embeds `<!-- METARANG-ARB-DIGEST: <sha256> -->` covering
-  //    { head_sha, base_ref, verdict, sorted_failed_rules, sorted_blocking_leases, task_uid }.
-  //    Suppresses duplicate timeline posts when unchanged while STILL updating Check Run & labels.
   const arbDigest = await computeArbitrationDigest({
     headSha,
     baseRef: prBaseRef,
@@ -2213,6 +2303,7 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
     failedRules: evaluation.failedRuleCodes,
     blockingLeases: evaluation.blockingLeasePrs,
     taskUid: evaluation.taskUid,
+    dataImpactDigest: dataImpactManifest?.data_impact_digest || "",
   });
   const digestMarker = formatArbitrationDigestMarker(arbDigest);
   const summaryWithDigest = `${digestMarker}\n${evaluation.summaryMarkdown}`;
@@ -2221,16 +2312,7 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
   evaluation.summaryMarkdown = summaryWithDigest;
 
   const digestCacheKey = `${repoSlug}#${prNumber}:${arbDigest}`;
-  let existingReviews = Array.isArray(options.existingReviews) ? options.existingReviews : null;
   let existingComments = Array.isArray(options.existingComments) ? options.existingComments : null;
-  if (!existingReviews) {
-    try {
-      const fetchedRev = await helpers.ghFetch(env, `/repos/${org}/${repoSlug}/pulls/${prNumber}/reviews?per_page=100`);
-      existingReviews = Array.isArray(fetchedRev) ? fetchedRev : [];
-    } catch {
-      existingReviews = [];
-    }
-  }
   if (!existingComments) {
     try {
       const fetchedCmt = await helpers.ghFetch(env, `/repos/${org}/${repoSlug}/issues/${prNumber}/comments?per_page=100`);
@@ -2256,6 +2338,7 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
 
   // 6. Publish deterministic GitHub Check Run (`governance-arbitration-quorum`) — ALWAYS refreshed even when duplicate comment is suppressed
   let checkRunId = null;
+  const isData03Hold = Boolean(evaluation.dataSovereignty?.data03Blocked);
   if (headSha) {
     try {
       const cr = await helpers.ghFetch(env, `/repos/${org}/${repoSlug}/check-runs`, {
@@ -2265,11 +2348,12 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
           name: ARBITRATION_CHECK_NAME,
           head_sha: headSha,
           status: "completed",
-          conclusion: evaluation.verdict === "VETO" ? "failure" : "success",
+          conclusion: isData03Hold ? "action_required" : evaluation.verdict === "VETO" ? "failure" : "success",
           completed_at: evaluatedAt,
           output: {
-            title:
-              evaluation.verdict === "VETO"
+            title: isData03Hold
+              ? `🔒 ${DATA_HOLD_STATUS}`
+              : evaluation.verdict === "VETO"
                 ? `⛔ VETO (${evaluation.approvedCount}/${evaluation.totalArbiters} APPROVE, ${evaluation.vetoCount}/${evaluation.totalArbiters} VETO)`
                 : `✅ APPROVED (${evaluation.approvedCount}/${evaluation.totalArbiters} Control-Plane & Consumer Arbiters)`,
             summary: summaryWithDigest,
@@ -2280,15 +2364,20 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
     } catch {}
   }
 
-  // 7. Sync arbitration status label (`arbitration:approved` vs `arbitration:veto`)
+  // 7. Sync arbitration status label (`arbitration:approved` vs `arbitration:veto` + `arbitration:architect-data-review`)
   const targetArbLabel = evaluation.verdict === "VETO" ? "arbitration:veto" : "arbitration:approved";
   const staleArbLabel = evaluation.verdict === "VETO" ? "arbitration:approved" : "arbitration:veto";
   await ensureRepoLabelExists(env, helpers, repoSlug, targetArbLabel);
+  const labelsToAdd = [targetArbLabel];
+  if (isData03Hold) {
+    await ensureRepoLabelExists(env, helpers, repoSlug, DATA_ARBITRATION_LABEL);
+    labelsToAdd.push(DATA_ARBITRATION_LABEL);
+  }
   await helpers
     .ghFetch(env, `/repos/${org}/${repoSlug}/issues/${prNumber}/labels`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ labels: [targetArbLabel] }),
+      body: JSON.stringify({ labels: labelsToAdd }),
     })
     .catch(() => {});
   await helpers
@@ -2298,6 +2387,15 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
       { method: "DELETE" }
     )
     .catch(() => {});
+  if (!isData03Hold) {
+    await helpers
+      .ghFetch(
+        env,
+        `/repos/${org}/${repoSlug}/issues/${prNumber}/labels/${encodeURIComponent(DATA_ARBITRATION_LABEL)}`,
+        { method: "DELETE" }
+      )
+      .catch(() => {});
+  }
 
   // 7b. Prevent premature APPROVE review while CI/Security/Spec gates are pending or failing
   let ciGatesReady = options.ciGatesReady !== undefined ? Boolean(options.ciGatesReady) : null;
@@ -2451,6 +2549,48 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
           .catch(() => {});
         priv04SecurityAlertSent = true;
         recordSeenArbitrationKey(privAlertKey);
+      }
+    }
+  }
+
+  let data14AlertSent = false;
+  if (evaluation.dataSovereignty?.blocked && !priv04SecurityAlertSent) {
+    const dataAlertKey = `data14:${repoSlug}#${prNumber}:${arbDigest}`;
+    if (!SEEN_ARBITRATION_DELIVERIES.has(dataAlertKey)) {
+      const dataCard = buildDataSovereigntyAlertCard({
+        repoSlug,
+        prNumber,
+        prAuthor,
+        prUrl: pr.html_url || `https://github.com/${org}/${repoSlug}/pull/${prNumber}`,
+        headSha,
+        scan: evaluation.dataSovereignty,
+        manifest: dataImpactManifest,
+      });
+      if (env.BALE_ROUTER && typeof env.BALE_ROUTER.notifyRepo === "function") {
+        try {
+          await env.BALE_ROUTER.notifyRepo("security-http3-api", dataCard, {
+            event: "gov_data_14_alert",
+            chat_id: CENTRAL_SECURITY_CHANNEL_ID,
+            channel: "CENTRAL_SECURITY_AND_GATE",
+            repo_slug: repoSlug,
+            pr_number: prNumber,
+            head_sha: headSha,
+            rule_codes: evaluation.dataSovereignty.vetoCodes,
+          });
+          data14AlertSent = true;
+          recordSeenArbitrationKey(dataAlertKey);
+        } catch {}
+      } else if (typeof helpers.notifyBale === "function") {
+        await helpers
+          .notifyBale(env, dataCard, "security-http3-api", {
+            event: "gov_data_14_alert",
+            chat_id: CENTRAL_SECURITY_CHANNEL_ID,
+            channel: "CENTRAL_SECURITY_AND_GATE",
+            pr_number: prNumber,
+          })
+          .catch(() => {});
+        data14AlertSent = true;
+        recordSeenArbitrationKey(dataAlertKey);
       }
     }
   }

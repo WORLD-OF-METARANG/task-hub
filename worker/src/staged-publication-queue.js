@@ -70,38 +70,34 @@ export async function enrichWithGeminiEvidenceEngine(item, env, helpers) {
     .map(([k, v]) => `- ${k} -> ${v}`)
     .join("\n");
 
-  const prompt = [
-    "You are the Principal Technical Architecture Chronicler for WORLD-OF-METARANG (Metaverse Rang).",
-    "Synthesize a deeply technical, zero-fluff, evidence-grounded 6-section engineering report in JSON format {\"summaryEn\": \"...\", \"summaryFa\": \"...\"}.",
-    "STRICT REQUIREMENTS:",
-    "1. summaryEn MUST exceed 400 pure technical prose words (NO upper word cap). summaryFa MUST exceed 400 pure technical prose words (NO upper word cap).",
-    "2. ZERO word-spam or generic filler: ground every section in the exact technologies, mechanisms, file paths, 4 Zero-Override CI/Security gates, cross-repo topology, specialist Citizen-ID/XP/SLA metrics, and actionable media syndication takeaways.",
-    "3. Respect the Locked Terminology Glossary:",
-    glossaryLines,
-    "4. Event Evidence Payload:",
-    JSON.stringify({
-      uid: item.uid,
-      category: item.categorySlug,
-      targetRepo: item.targetRepo,
-      titleEn: item.titleEn,
-      titleFa: item.titleFa,
-      seedEn: item.summaryEn,
-      seedFa: item.summaryFa,
-      specialistGithub: item.specialistGithub,
-      citizenId: item.citizenId,
-      finalXp: item.finalXp,
-      sourceUrl: item.sourceUrl,
-      handoffReadme: handoffText,
-    }),
-  ].join("\n\n");
+  const { buildPublicationSystemInstruction, wrapUntrustedSource, sanitizePublicationText } = await import("./publication-prompt-sanitizer.js");
+  const systemInstruction = buildPublicationSystemInstruction(glossaryLines);
+  const userTurn = wrapUntrustedSource({
+    uid: item.uid,
+    category: item.categorySlug,
+    targetRepo: item.targetRepo,
+    titleEn: item.titleEn,
+    titleFa: item.titleFa,
+    seedEn: item.summaryEn,
+    seedFa: item.summaryFa,
+    specialistGithub: item.specialistGithub,
+    citizenId: item.citizenId,
+    finalXp: item.finalXp,
+    sourceUrl: item.sourceUrl,
+    handoffReadme: handoffText,
+  });
 
   try {
-    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${env.GEMINI_API_KEY}`;
+    const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
     const resp = await fetch(apiUrl, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": String(env.GEMINI_API_KEY),
+      },
       body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
+        system_instruction: { parts: [{ text: systemInstruction }] },
+        contents: [{ role: "user", parts: [{ text: userTurn }] }],
         generationConfig: { responseMimeType: "application/json", temperature: 0.25 },
       }),
     });
@@ -109,12 +105,14 @@ export async function enrichWithGeminiEvidenceEngine(item, env, helpers) {
       const data = await resp.json();
       const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
       const parsed = JSON.parse(rawJson);
+      const cleanEn = sanitizePublicationText(parsed.summaryEn);
+      const cleanFa = sanitizePublicationText(parsed.summaryFa);
       if (
-        countPureProseWords(parsed.summaryEn) >= MIN_PROSE_WORDS_PER_LANG &&
-        countPureProseWords(parsed.summaryFa) >= MIN_PROSE_WORDS_PER_LANG
+        countPureProseWords(cleanEn) >= MIN_PROSE_WORDS_PER_LANG &&
+        countPureProseWords(cleanFa) >= MIN_PROSE_WORDS_PER_LANG
       ) {
-        item.summaryEn = parsed.summaryEn;
-        item.summaryFa = parsed.summaryFa;
+        item.summaryEn = cleanEn;
+        item.summaryFa = cleanFa;
       }
     }
   } catch {}

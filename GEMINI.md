@@ -29,10 +29,10 @@ Before designing, editing, or opening Pull Requests in any `WORLD-OF-METARANG` r
 ---
 
 <!-- METARANG-GOV-GRAPH:START -->
-## Live Governance Graph & Agent Preflight (`v2.4.0`)
+## Live Governance Graph & Agent Preflight (`v2.5.0`)
 - **Preflight CLI:** `python3 ../task-hub/scripts/metarang_preflight.py --repos task-hub --format markdown --live-leases`
 - **Edge MCP Tool:** `metarang_get_live_governance_context({ "repos": ["task-hub"] })`
-- **Living Constitution:** [`governance-constitution.json`](https://github.com/WORLD-OF-METARANG/executive-specs/blob/main/constitution/governance-constitution.json) (`v2.4.0` · `AE-MOD-01`, `AE-HC-02`, `GOV-STAGE-11`, `GOV-RCA-12`, `GOV-PRIV-13`)
+- **Living Constitution:** [`governance-constitution.json`](https://github.com/WORLD-OF-METARANG/executive-specs/blob/main/constitution/governance-constitution.json) (`v2.5.0` · `AE-MOD-01`, `AE-HC-02`, `GOV-STAGE-11`, `GOV-RCA-12`, `GOV-PRIV-13`, `GOV-DATA-14`)
 - **GOV-STAGE-11 Branch Rule:** Non-Dokploy repository (`dokploy_stage_enabled: false`): open DCO-signed PRs directly against `main` with `ci-actions@v2` gates.
 - **Upstream Providers:** `ci-actions`, `code-graph`, `repo-topology`, `ui-ux` · **Downstream `LOCKSTEP` Consumers:** `.github`, `ai-mcp-server`, `audit-engine`, `ci-actions`, `code-graph`, `core-algorithms`, `executive-specs`, `multiverse-foundation`
 - **Cataloged `ALG-*` Guards (`CG-ALGO-01`):** `ALG-DAO-04`, `ALG-DAO-05`, `ALG-XP-01`, `ALG-XP-02`, `ALG-XP-03`, `ALG-XP-04`, `ALG-MFL-05`, `ALG-MFL-06`, `ALG-SEC-06` ([registry](https://github.com/WORLD-OF-METARANG/core-algorithms/blob/main/catalog/algorithms-registry.json))
