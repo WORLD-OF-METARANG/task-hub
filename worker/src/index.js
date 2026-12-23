@@ -1920,7 +1920,7 @@ async function handleGithubWebhook(request, env, ctx) {
     const orgSlug = env.GITHUB_ORG || "WORLD-OF-METARANG";
     for (const pItem of wfPrs) {
       if (pItem?.number && repoSlug && env.WORKER_API_KEY) {
-        const approveKey = `${repoSlug}#${pItem.number}:${headSha}`;
+        const approveKey = `${repoSlug}#${pItem.number}:${headSha}:${payload.workflow_run?.id || ""}`;
         if (recordRingBuffer(isolateState.autoApproveRing, approveKey, 10 * 60 * 1000)) {
           continue;
         }

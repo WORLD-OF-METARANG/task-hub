@@ -76,11 +76,16 @@ jobs:
           BOT_1001_TOKEN: ${{ steps.mint.outputs.token }}
           GEMINI_API_KEY_POOL: ${{ secrets.GEMINI_API_KEY_POOL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TARGET_REPO: ${{ inputs.target_repo }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          COMMENT_ID: ${{ inputs.comment_id }}
+          COMMENT_TYPE: ${{ inputs.comment_type }}
+          REVIEWER_LOGIN: ${{ inputs.reviewer_login }}
         run: |
           python3 _task_hub/scripts/bot_1001_review_responder.py \
             --org WORLD-OF-METARANG \
-            --repo "${{ inputs.target_repo }}" \
-            --pr-number "${{ inputs.pr_number }}" \
-            --comment-id "${{ inputs.comment_id }}" \
-            --comment-type "${{ inputs.comment_type }}" \
-            --reviewer-login "${{ inputs.reviewer_login }}"
+            --repo "$TARGET_REPO" \
+            --pr-number "$PR_NUMBER" \
+            --comment-id "$COMMENT_ID" \
+            --comment-type "$COMMENT_TYPE" \
+            --reviewer-login "$REVIEWER_LOGIN"
