@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-23T00:20:53Z",
+  "updated_at": "2026-12-23T00:30:34.856Z",
   "total_events": 289,
   "items": [
     {
@@ -8929,10 +8929,10 @@
     },
     {
       "canonicalId": "TASK:MR-PATH1-GOV-CLOSURE-WAVE-B",
-      "discussionNumber": null,
+      "discussionNumber": 321,
       "sheetRow": 277,
-      "status": "QUEUED",
-      "bale_notified": false,
+      "status": "PUBLISHED",
+      "bale_notified": true,
       "titleEn": "[COMPLETED] MR-PATH1-GOV-CLOSURE-WAVE-B: feat(governance): idempotent Repository Ruleset support and 7-lang 41-repo doc alignment (MR-PATH1-GOV-CLOSURE-WAVE-B) — Verified +91.1 XP (.github (10 repos))",
       "titleFa": "[تکمیل‌شده] [MR-PATH1-GOV-CLOSURE-WAVE-B] Atomic Governance Control-Plane Remediation Wave B & Final Zero-Gap Verification (GAP-GOV-010,013..021) (+91.1 XP در .github)",
       "categorySlug": "tasks",
@@ -8978,7 +8978,10 @@
         "https://github.com/WORLD-OF-METARANG/multiverse-foundation/pull/7",
         "https://github.com/WORLD-OF-METARANG/.github/pull/15"
       ],
-      "totalProseWords": 875
+      "totalProseWords": 875,
+      "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/321",
+      "publishedAt": "2026-12-23T00:30:34.856Z",
+      "bale_notified_at": "2026-12-23T00:30:34.856Z"
     },
     {
       "canonicalId": "DELIVERY:ci-actions:MR-PATH1-GOV-CLOSURE-WAVE-B:PR-50",
