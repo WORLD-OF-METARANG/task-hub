@@ -105,6 +105,7 @@ export function applyRemediationToAccountabilityLog({
   taskUids = [],
   targetRepo = "",
   prAuthorLogin = "",
+  commitAuthors = [],
   prUrl = "",
   prNumber = null,
   mergedAt = "",
@@ -200,7 +201,11 @@ export function applyRemediationToAccountabilityLog({
 
     const baseEscalated = resolveBaseEscalatedPenalty(rec);
     const forgivenessPct = Number(rec.self_remediation_forgiveness_pct || 75);
-    const isSameAuthor = cleanAuthor.toLowerCase() === attributedLogin.toLowerCase();
+    const allPrAuthors = new Set([
+      cleanAuthor.toLowerCase(),
+      ...(Array.isArray(commitAuthors) ? commitAuthors.map((a) => normalizeGithubLogin(a).toLowerCase()).filter(Boolean) : []),
+    ]);
+    const isSameAuthor = allPrAuthors.has(attributedLogin.toLowerCase());
     const prevStatus = String(rec.remediation_status || "").toUpperCase();
 
     if (isSameAuthor) {

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "agent_id": "BOT-1001",
+  "github_login": "metarang-bot-1001[bot]",
+  "constitution_law": "GOV-AUTONOMY-15",
+  "xp_split_policy": {
+    "bot_pct": 64,
+    "human_supervisor_pct": 36,
+    "zero_inflation_verified": true
+  },
+  "treasury_xp_balance": 0.0,
+  "total_credited_xp": 0.0,
+  "total_debited_xp": 0.0,
+  "total_human_supervisor_xp_awarded": 0.0,
+  "settlements": [],
+  "quarantine_events": [],
+  "updated_at": "2026-12-23T12:45:00Z"
+}

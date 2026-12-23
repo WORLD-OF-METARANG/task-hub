@@ -51,6 +51,7 @@ import {
   renderDataImpactMarkdown,
   buildDataSovereigntyAlertCard,
 } from "./data-sovereignty-guard.js";
+import { evaluateAutonomyGuard } from "./autonomy-identity-guard.js";
 
 export const ARBITRATION_CHECK_NAME = "governance-arbitration-quorum";
 export const DEFAULT_EVALUATION_KIND = "arbitration-quorum";
@@ -1246,6 +1247,34 @@ export function evaluateFiveVaultArbitration(context = {}) {
       reasonFa: `قاعده DATA-03 (GOV-DATA-14): ایجاد/حذف/تغییر نام جدول، حذف ستون یا حذف ردیف داده مرکزی نیازمند تأیید شخصی \`hosseinqadiri\` روی همین \`head_sha\` با توکن \`[ARCHITECT-DATA-APPROVED: HM-2000001]\` است.`,
       remediationEn: "Request a personal APPROVED review from `hosseinqadiri` on the current `head_sha` with `[ARCHITECT-DATA-APPROVED: HM-2000001]`.",
       remediationFa: "تأیید شخصی `hosseinqadiri` روی همین `head_sha` با عبارت `[ARCHITECT-DATA-APPROVED: HM-2000001]` را ثبت کنید.",
+    });
+  }
+
+  const autonomyEval = evaluateAutonomyGuard({
+    repo,
+    prBody,
+    prAuthor,
+    prAuthorType: context?.prAuthorType || context?.pr_author_type || "",
+    baseRef: prBaseRef,
+    headSha,
+    files,
+    prReviews: context?.prReviews || [],
+    prComments: context?.prComments || [],
+    prReviewComments: context?.prReviewComments || [],
+    isBugfixPr,
+    linkedIssue: context?.linkedIssue || null,
+    infraLockedIssues: context?.infraLockedIssues || [],
+    rosterVerifiedLogins: context?.rosterVerifiedLogins || [],
+  });
+  for (const fMsg of autonomyEval.findings || []) {
+    const codeMatch = String(fMsg).match(/^(AUTON-0[1-6])/);
+    thFindings.push({
+      ruleCode: codeMatch ? codeMatch[1] : "AUTON-06",
+      evidence: fMsg,
+      reasonEn: fMsg,
+      reasonFa: fMsg,
+      remediationEn: "Resolve GOV-AUTONOMY-15 (AUTON-01..06) finding before merge.",
+      remediationFa: "تخلف قانون GOV-AUTONOMY-15 (AUTON-01..06) را پیش از ادغام برطرف کنید.",
     });
   }
 

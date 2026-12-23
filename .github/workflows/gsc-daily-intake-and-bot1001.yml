@@ -1,0 +1,112 @@
+name: "GSC Daily Intake & BOT-1001 Executor Dispatch"
+
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Execution mode: gsc_dry_run | gsc_intake | bot1001_dispatch"
+        required: true
+        type: choice
+        default: gsc_dry_run
+        options:
+          - gsc_dry_run
+          - gsc_intake
+          - bot1001_dispatch
+      bot1001_action_mode:
+        description: "BOT-1001 executor action_mode (when mode=bot1001_dispatch)"
+        required: false
+        type: string
+        default: "verify_identity"
+      target_repo:
+        description: "Target repo slug under WORLD-OF-METARANG"
+        required: false
+        type: string
+        default: "task-hub"
+      issue_or_pr_number:
+        description: "Issue or PR number"
+        required: false
+        type: string
+        default: ""
+      reply_to_comment_id:
+        description: "Human comment ID for METARANG-BOT-REVIEW-REPLY"
+        required: false
+        type: string
+        default: ""
+      body_markdown:
+        description: "Markdown payload"
+        required: false
+        type: string
+        default: ""
+      pr_title:
+        description: "PR title"
+        required: false
+        type: string
+        default: ""
+      pr_head:
+        description: "PR head branch"
+        required: false
+        type: string
+        default: ""
+      pr_base:
+        description: "PR base branch"
+        required: false
+        type: string
+        default: "staging"
+
+permissions:
+  contents: read
+
+jobs:
+  gsc-intake:
+    name: "GSC sc-domain:metarang.com Read-Only Intake"
+    runs-on: ubuntu-latest
+    if: >-
+      vars.AUTONOMY_KILL_SWITCH != 'true' &&
+      (github.event_name == 'schedule' || inputs.mode == 'gsc_dry_run' || inputs.mode == 'gsc_intake')
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout task-hub
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install cryptography
+        run: python3 -m pip install --quiet cryptography
+
+      - name: Run GSC Service Account Intake
+        env:
+          GSC_CLIENT_EMAIL: ${{ secrets.GSC_CLIENT_EMAIL }}
+          GSC_PRIVATE_KEY: ${{ secrets.GSC_PRIVATE_KEY }}
+          GSC_MODE: ${{ inputs.mode || 'gsc_intake' }}
+        run: |
+          if [ "$GSC_MODE" = "gsc_dry_run" ]; then
+            python3 scripts/gsc_service_account_intake.py --site "sc-domain:metarang.com" --dry-run --inspect-limit 0
+          else
+            python3 scripts/gsc_service_account_intake.py --site "sc-domain:metarang.com" --inspect-limit 20
+          fi
+
+  bot-1001-dispatch:
+    name: "Dispatch metarang-bot-1001[bot] Executor"
+    if: >-
+      vars.AUTONOMY_KILL_SWITCH != 'true' &&
+      github.event_name == 'workflow_dispatch' &&
+      inputs.mode == 'bot1001_dispatch'
+    uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-bot-1001-executor.yml@v2
+    with:
+      action_mode: ${{ inputs.bot1001_action_mode || 'verify_identity' }}
+      target_repo: ${{ inputs.target_repo || 'task-hub' }}
+      issue_or_pr_number: ${{ inputs.issue_or_pr_number }}
+      reply_to_comment_id: ${{ inputs.reply_to_comment_id }}
+      body_markdown: ${{ inputs.body_markdown }}
+      pr_title: ${{ inputs.pr_title }}
+      pr_head: ${{ inputs.pr_head }}
+      pr_base: ${{ inputs.pr_base || 'staging' }}
+    secrets:
+      BOT_1001_APP_ID: ${{ secrets.BOT_1001_APP_ID }}
+      BOT_1001_APP_PRIVATE_KEY: ${{ secrets.BOT_1001_APP_PRIVATE_KEY }}
