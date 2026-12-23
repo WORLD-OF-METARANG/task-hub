@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-23T09:52:40Z",
+  "updated_at": "2026-12-23T09:55:40.148Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -6615,6 +6615,28 @@
       "multi_repo_count": 5,
       "multi_repo_multiplier": 1.2,
       "task_total_xp": 2246.4
+    },
+    {
+      "task_uid": "MR-AUTON-W2-GOV-DATA-14-AND-SECURITY-HARDENING",
+      "target_repo": "ai-mcp-server",
+      "science_branch": "ai-agents-mcp",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/ai-mcp-server/pull/36",
+      "merged_at": "2026-12-23T09:55:34Z",
+      "base_score": 1500,
+      "gamma_multiplier": 1.25,
+      "q_exec": 1.24,
+      "final_score": 91.1,
+      "reliability_100": 98.9,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-AUTON-W2-GOV-DATA-14-AND-SECURITY-HARDENING.md",
+      "raw_base_score": 1500,
+      "multi_repo_count": 6,
+      "multi_repo_multiplier": 1.25,
+      "task_total_xp": 2337.5
     }
   ]
 }
