@@ -16,7 +16,8 @@ from bot_1001_claim_verifier import verify
 from bot_1001_dossier import (http_audit_md, latest_k6_evidence, load_json, render_promotion_dossier,
                               render_review_reply, stage_qa_branch)
 from bot_1001_gov_investigator import GovSource, investigate
-from bot_1001_io import fetch_comment_body, gh_api, isolate_reviewer_feedback, query_gemini_pool  # noqa: F401
+from bot_1001_io import (COMMENT_TYPES, digits_arg, fetch_comment_body, gh_api, isolate_reviewer_feedback, login_arg,  # noqa: F401
+                         query_gemini_pool, slug_arg)
 
 TASK_UID_RE = re.compile(r"Task-UID:?\*?\*?:?\s*`?([A-Z0-9][A-Z0-9-]+)`?", re.IGNORECASE)
 
@@ -31,8 +32,8 @@ def build_reply_markdown(comment_id: str, reviewer_login: str, analysis: str, ch
 
 def parse_args(argv: list[str] | None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="BOT-1001 Option-B PR Review Responder.")
-    for name, kw in (("--org", {"default": "WORLD-OF-METARANG"}), ("--repo", {"required": True}), ("--pr-number", {"type": int, "required": True}),
-                     ("--comment-id", {"required": True}), ("--comment-type", {"default": "issue_comment"}), ("--reviewer-login", {"required": True}),
+    for name, kw in (("--org", {"default": "WORLD-OF-METARANG", "type": slug_arg}), ("--repo", {"required": True, "type": slug_arg}), ("--pr-number", {"type": int, "required": True}),
+                     ("--comment-id", {"required": True, "type": digits_arg}), ("--comment-type", {"default": "issue_comment", "choices": COMMENT_TYPES}), ("--reviewer-login", {"required": True, "type": login_arg}),
                      ("--surface", {"default": "feature", "choices": ["feature", "stage_qa", "promotion"]}), ("--gov-root", {}), ("--target-root", {}),
                      ("--task-uid", {"default": ""}), ("--staging-sha", {"default": ""}), ("--http-audit-json", {}), ("--http-audit-run-url", {"default": ""}),
                      ("--evidence-run-url", {"default": ""}), ("--feedback-file", {})):

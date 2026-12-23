@@ -31,6 +31,29 @@ class TestModularCeiling(unittest.TestCase):
             self.assertLessEqual(n, 140, name)
 
 
+class TestInputHardening(unittest.TestCase):
+    def test_slug_login_digit_validators_reject_injection(self):
+        import bot_1001_io as io_mod
+        for bad in ("../x", "-rf", "a/b", "a b", "", "x;rm", "."):
+            with self.assertRaises(ValueError, msg=bad):
+                io_mod.slug_arg(bad)
+        self.assertEqual(io_mod.slug_arg("web-nextjs"), "web-nextjs")
+        self.assertEqual(io_mod.login_arg("metarang-bot-1001[bot]"), "metarang-bot-1001[bot]")
+        with self.assertRaises(ValueError):
+            io_mod.login_arg("a;b")
+        with self.assertRaises(ValueError):
+            io_mod.digits_arg("1/../2")
+        with self.assertRaises(ValueError):
+            io_mod.fetch_comment_body("o", "r", 1, "5", "issues/../admin", "t")
+        with self.assertRaises(ValueError):
+            io_mod.fetch_comment_body("o", "r", 1, "5; x", "issue_comment", "t")
+
+    def test_workflow_validates_inputs_before_use(self):
+        wf = (REPO_ROOT / ".github/workflows/bot-1001-pr-responder.yml").read_text(encoding="utf-8")
+        self.assertLess(wf.index("Validate dispatch inputs"), wf.index("Mint read-scoped token"))
+        self.assertIn("clone --quiet --depth 1 --", wf)
+
+
 class TestInvestigator(unittest.TestCase):
     def test_collision_static_vs_dynamic(self):
         cols = inv.detect_collisions(["public/robots.txt", "src/app/robots.ts", "src/app/about/page.tsx"])

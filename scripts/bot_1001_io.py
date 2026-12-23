@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import urllib.error
 import urllib.request
 from typing import Any
@@ -61,7 +62,34 @@ def query_gemini_pool(prompt: str, api_keys: list[str]) -> str:
     return ""
 
 
+SLUG_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$")
+LOGIN_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})(?:\[bot\])?$")
+COMMENT_TYPES = ("issue_comment", "pull_request_review", "pull_request_review_comment")
+
+
+def slug_arg(value: str) -> str:
+    """Strict org/repo slug (no path separators, no leading '-'): rejects traversal and flag injection."""
+    if not SLUG_RE.fullmatch(str(value)) or str(value) in {".", ".."}:
+        raise ValueError(f"invalid slug: {value!r}")
+    return str(value)
+
+
+def login_arg(value: str) -> str:
+    if not LOGIN_RE.fullmatch(str(value)):
+        raise ValueError(f"invalid GitHub login: {value!r}")
+    return str(value)
+
+
+def digits_arg(value: str) -> str:
+    if not re.fullmatch(r"[0-9]{1,20}", str(value)):
+        raise ValueError(f"invalid numeric id: {value!r}")
+    return str(value)
+
+
 def fetch_comment_body(org: str, repo: str, pr_number: int, comment_id: str, comment_type: str, token: str) -> str:
+    org, repo, comment_id, pr_number = slug_arg(org), slug_arg(repo), digits_arg(comment_id), int(pr_number)
+    if comment_type not in COMMENT_TYPES:
+        raise ValueError(f"invalid comment_type: {comment_type!r}")
     if comment_type == "pull_request_review":
         data = gh_api(f"/repos/{org}/{repo}/pulls/{pr_number}/reviews/{comment_id}", token)
     elif comment_type == "pull_request_review_comment":

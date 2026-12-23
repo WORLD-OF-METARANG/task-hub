@@ -72,6 +72,33 @@ jobs:
       contents: read
       actions: read
     steps:
+      - name: Validate dispatch inputs (fail-closed allowlists; no shell interpolation of inputs)
+        env:
+          I_REPO: ${{ inputs.target_repo }}
+          I_PR: ${{ inputs.pr_number }}
+          I_COMMENT: ${{ inputs.comment_id }}
+          I_TYPE: ${{ inputs.comment_type }}
+          I_LOGIN: ${{ inputs.reviewer_login }}
+          I_SURFACE: ${{ inputs.surface }}
+          I_UID: ${{ inputs.task_uid }}
+          I_REF: ${{ inputs.target_ref }}
+          I_SHA: ${{ inputs.staging_sha }}
+          I_RUN: ${{ inputs.http_audit_run_id }}
+          I_URL: ${{ inputs.evidence_run_url }}
+        run: |
+          fail() { echo "::error::Invalid workflow input: $1"; exit 1; }
+          [[ "$I_REPO" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$ ]] || fail target_repo
+          [[ "$I_PR" =~ ^[0-9]{1,10}$ ]] || fail pr_number
+          [[ "$I_COMMENT" =~ ^[0-9]{1,20}$ ]] || fail comment_id
+          [[ "$I_TYPE" =~ ^(issue_comment|pull_request_review|pull_request_review_comment)$ ]] || fail comment_type
+          [[ "$I_LOGIN" =~ ^[A-Za-z0-9]([A-Za-z0-9-]{0,38})(\[bot\])?$ ]] || fail reviewer_login
+          [[ "$I_SURFACE" =~ ^(feature|stage_qa|promotion)$ ]] || fail surface
+          [[ "$I_UID" =~ ^[A-Za-z0-9._-]{0,120}$ ]] || fail task_uid
+          [[ -z "$I_REF" || "$I_REF" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]{0,199}$ ]] || fail target_ref
+          [[ "$I_SHA" =~ ^[0-9a-f]{0,40}$ ]] || fail staging_sha
+          [[ "$I_RUN" =~ ^[0-9]{0,20}$ ]] || fail http_audit_run_id
+          [[ -z "$I_URL" || "$I_URL" =~ ^https://github\.com/WORLD-OF-METARANG/[A-Za-z0-9._-]+/actions/runs/[0-9]+$ ]] || fail evidence_run_url
+
       - name: Checkout task-hub responder script
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -119,7 +146,7 @@ jobs:
           mkdir -p _gov
           for r in executive-specs repo-topology code-graph audit-engine; do
             git -c http.extraheader="Authorization: Basic $(printf 'x-access-token:%s' "$READ_TOKEN" | base64 -w0)" \
-              clone --quiet --depth 1 "https://github.com/WORLD-OF-METARANG/$r.git" "_gov/$r"
+              clone --quiet --depth 1 -- "https://github.com/WORLD-OF-METARANG/$r.git" "_gov/$r"
           done
           ln -s "$PWD/_task_hub" _gov/task-hub
 
@@ -130,7 +157,7 @@ jobs:
           TARGET_REF: ${{ inputs.target_ref }}
         run: |
           hdr="Authorization: Basic $(printf 'x-access-token:%s' "$READ_TOKEN" | base64 -w0)"
-          git -c http.extraheader="$hdr" clone --quiet --depth 1 ${TARGET_REF:+--branch "$TARGET_REF"} "https://github.com/WORLD-OF-METARANG/$TARGET_REPO.git" _target
+          git -c http.extraheader="$hdr" clone --quiet --depth 1 ${TARGET_REF:+--branch "$TARGET_REF"} -- "https://github.com/WORLD-OF-METARANG/$TARGET_REPO.git" _target
 
       - name: Download cited Stage HTTP audit artifact
         if: ${{ inputs.http_audit_run_id != '' }}

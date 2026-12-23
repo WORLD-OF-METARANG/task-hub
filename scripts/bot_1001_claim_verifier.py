@@ -49,7 +49,7 @@ def p_robots_and_admin(root: str, packet: dict) -> tuple[bool, list[str]]:
 
 
 def p_tests_not_http(root: str, _: dict) -> tuple[bool, list[str]]:
-    hits = [p for p in Path(root).glob("src/**/*.test.ts") if re.search(r"redirect:\s*[\"']manual[\"']", p.read_text(encoding="utf-8", errors="ignore"))]
+    hits = [p for p in Path(root).glob("src/**/*.test.ts") if p.name.endswith(".http.test.ts") or re.search(r"redirect:\s*[\"']manual[\"']", p.read_text(encoding="utf-8", errors="ignore"))]
     return not hits, [str(p.relative_to(root)) for p in hits] or ["src/lib/seo/url-guard.test.ts:1 (direct middleware(NextRequest) calls only)"]
 
 
