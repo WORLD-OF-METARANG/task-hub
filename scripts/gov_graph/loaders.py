@@ -79,7 +79,7 @@ def load_governance_sources(org_root: Path) -> dict[str, Any]:
 
     return {
         "organization": org,
-        "constitution_version": str(constitution_doc.get("constitution_version") or "2.3.0"),
+        "constitution_version": str(constitution_doc.get("constitution_version") or "2.4.0"),
         "constitution_url": (
             f"https://github.com/{org}/executive-specs/blob/main/constitution/governance-constitution.json"
         ),

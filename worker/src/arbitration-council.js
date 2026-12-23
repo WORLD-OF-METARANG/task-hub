@@ -33,6 +33,16 @@ import {
   formatAlgorithmImpactNoticeMarkdown,
   fetchAlgorithmRegistryCached,
 } from "./algorithm-drift-monitor.js";
+import {
+  CENTRAL_SECURITY_CHANNEL_ID,
+  scanPrFilesForPrivilegeEscalation,
+  buildPriv04SecurityAlertCard,
+} from "./privilege-escalation-guard.js";
+import {
+  computeArbitrationDigest,
+  formatArbitrationDigestMarker,
+  shouldSuppressDuplicateArbitrationPost,
+} from "./arbitration-comment-dedup.js";
 
 export const ARBITRATION_CHECK_NAME = "governance-arbitration-quorum";
 export const DEFAULT_EVALUATION_KIND = "arbitration-quorum";
@@ -1167,6 +1177,30 @@ export function evaluateFiveVaultArbitration(context = {}) {
     }
   }
 
+  const privilegeEscalationViolations = scanPrFilesForPrivilegeEscalation(files, { isBot });
+  for (const pv of privilegeEscalationViolations) {
+    if (pv.ruleCode === "PRIV-03") {
+      thFindings.push({
+        ruleCode: "PRIV-03",
+        evidence: `\`${pv.file}:${pv.line}\``,
+        reasonEn: `PRIV-03 (GOV-PRIV-13): ${pv.message}`,
+        reasonFa: `قاعده PRIV-03 (GOV-PRIV-13): اقدام ربات/CI/اسکریپت به تغییر حساب شهروندی یا نقش دیتابیسی در \`${pv.file}:${pv.line}\` مطلقاً ممنوع است.`,
+        remediationEn: `Remove the restricted CLI/DB identity or RBAC mutation from \`${pv.file}\`; autonomous bots and workflows are constitutionally barred from modifying admin/citizen privileges.`,
+        remediationFa: `دستور تغییر حساب یا نقش دیتابیسی را از \`${pv.file}\` حذف کنید؛ ربات‌ها و ورک‌فلوها مطلقاً مجاز به تغییر دسترسی ادمین/شهروند نیستند.`,
+      });
+    }
+  }
+  if (privilegeEscalationViolations.length > 0) {
+    thFindings.push({
+      ruleCode: "PRIV-04",
+      evidence: `ZERO_OVERRIDE (${privilegeEscalationViolations.length} violation(s) -> channel ${CENTRAL_SECURITY_CHANNEL_ID})`,
+      reasonEn: `PRIV-04 (GOV-PRIV-13 ZERO_OVERRIDE): ${privilegeEscalationViolations.length} privilege escalation violation(s) detected — immediate merge block and P0 Cyber-Security alert dispatched to channel ${CENTRAL_SECURITY_CHANNEL_ID}.`,
+      reasonFa: `قاعده PRIV-04 (GOV-PRIV-13 ZERO_OVERRIDE): تعداد ${privilegeEscalationViolations.length} تخلف ارتقای دسترسی شناسایی شد — ادغام فوراً مسدود شده و هشدار P0 امنیت سایبری به کانال ${CENTRAL_SECURITY_CHANNEL_ID} ارسال می‌شود.`,
+      remediationEn: "Remove all unauthorized admin/super-admin grants and user/citizen DB mutations immediately.",
+      remediationFa: "تمامی کدهای اعطای دسترسی ادمین/سوپرادمین و دستکاری دیتابیس شهروندان را فوراً حذف کنید.",
+    });
+  }
+
   const thPassEvidence =
     th04Lease.status === "LEASE_HOLDER"
       ? `\`TH-04-LEASE\`: ${resolvedTaskUid ? `Task-UID \`${resolvedTaskUid}\`` : "Isolated PR"} · Active Merge Lease Holder (queued: ${th04Lease.queuedFollowers.map((f) => `#${f.prNumber}`).join(", ")})`
@@ -1206,7 +1240,7 @@ export function evaluateFiveVaultArbitration(context = {}) {
     findings: thFindings,
   });
 
-  // 2. arbiter:ci-actions — Workflow/action integrity, SHA pinning, secret hygiene, non-bypass & CI-05 auth contracts
+  // 2. arbiter:ci-actions — Workflow/action integrity, SHA pinning, secret hygiene, non-bypass, CI-05 & GOV-PRIV-13
   const ciFindings = [];
   for (const f of files) {
     const fname = String(f.filename || "");
@@ -1285,6 +1319,18 @@ export function evaluateFiveVaultArbitration(context = {}) {
       remediationFa: `خطای قرارداد احراز هویت \`${av.ruleId}\` را در \`${av.file}\` اصلاح کنید و با \`auth_contract_gate.py\` تأیید نمایید.`,
     });
   }
+  for (const pv of privilegeEscalationViolations) {
+    if (pv.ruleCode === "PRIV-01" || pv.ruleCode === "PRIV-02") {
+      ciFindings.push({
+        ruleCode: pv.ruleCode,
+        evidence: `\`${pv.file}:${pv.line}\``,
+        reasonEn: `${pv.ruleCode} (GOV-PRIV-13): ${pv.message}`,
+        reasonFa: `قاعده ${pv.ruleCode} (GOV-PRIV-13): اعطای دسترسی غیرمجاز ادمین/سوپرادمین یا تغییر دیتابیس حساب شهروندان در \`${pv.file}:${pv.line}\` مطلقاً ممنوع است.`,
+        remediationEn: `Remove the forbidden privilege grant or user/citizen DB mutation from \`${pv.file}\` (GOV-PRIV-13 ZERO_OVERRIDE).`,
+        remediationFa: `کد اعطای دسترسی ادمین یا تغییر دیتابیس شهروندان را از \`${pv.file}\` حذف نمایید (قانون عالی GOV-PRIV-13).`,
+      });
+    }
+  }
   votes.push({
     arbiter: "arbiter:ci-actions",
     domain: ARBITER_DEFINITIONS[1].domain,
@@ -1293,13 +1339,13 @@ export function evaluateFiveVaultArbitration(context = {}) {
     ruleCodes: ciFindings.length ? [...new Set(ciFindings.map((f) => f.ruleCode))] : ["CI-PASS"],
     evidence: ciFindings.length
       ? ciFindings.map((f) => `\`${f.ruleCode}\`: ${f.evidence}`).join("; ")
-      : "`CI-PASS`: 0 workflow/SHA/Zero-Override/CI-05 violations",
+      : "`CI-PASS`: 0 workflow/SHA/Zero-Override/CI-05/GOV-PRIV-13 violations",
     reasons: ciFindings.length
       ? ciFindings.map((f) => f.reasonEn)
-      : ["Workflow integrity, 40-char SHA pinning, Zero-Override, and CI-05 auth contracts verified."],
+      : ["Workflow integrity, 40-char SHA pinning, Zero-Override, CI-05 auth contracts, and GOV-PRIV-13 verified."],
     reasonsFa: ciFindings.length
       ? ciFindings.map((f) => f.reasonFa)
-      : ["سلامت ورک‌فلوها، پین ۴۰ کاراکتری، Zero-Override و قراردادهای احراز هویت CI-05 تأیید شد."],
+      : ["سلامت ورک‌فلوها، پین ۴۰ کاراکتری، Zero-Override، قراردادهای CI-05 و قانون GOV-PRIV-13 تأیید شد."],
     findings: ciFindings,
   });
 
@@ -1684,6 +1730,11 @@ export function evaluateFiveVaultArbitration(context = {}) {
 
   const summaryMarkdown = sections.join("\n");
 
+  const failedRuleCodes = [...new Set(allVetoFindings.map((f) => String(f.ruleCode || "").trim()).filter(Boolean))].sort();
+  const blockingLeasePrs = (th04Lease.activeBlockers || [])
+    .map((b) => `PR#${b.prNumber}`)
+    .sort();
+
   return {
     checkName: ARBITRATION_CHECK_NAME,
     verdict,
@@ -1693,6 +1744,10 @@ export function evaluateFiveVaultArbitration(context = {}) {
     vetoArbiters,
     allVetoReasons,
     allVetoFindings,
+    failedRuleCodes,
+    blockingLeasePrs,
+    baseRef: prBaseRef,
+    privilegeEscalationViolations,
     algorithmImpacts: algoEval.impacts,
     votes,
     headSha,
@@ -2147,22 +2202,61 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
     });
   }
 
-  // 5. Same-SHA Retry Guard ONLY — deduplicate strictly on (repo, pr_number, head_sha, evaluation_kind, verdict).
-  //    Every new commit SHA (or post-CI VETO -> APPROVE upgrade) appends a fresh chronological box; earlier comments are NEVER PATCHed.
-  const verdictDedupKey = `${evaluation.dedupKey}:${evaluation.verdict}`;
-  const duplicateRetrySkipped = await detectSameShaAlreadyPosted(env, helpers, {
-    org,
-    repoSlug,
-    prNumber,
+  // 5. Idempotent ARB-DIGEST Comment Deduplication (`Zero-PATCH` + `Zero-4x-Spam`)
+  //    Embeds `<!-- METARANG-ARB-DIGEST: <sha256> -->` covering
+  //    { head_sha, base_ref, verdict, sorted_failed_rules, sorted_blocking_leases, task_uid }.
+  //    Suppresses duplicate timeline posts when unchanged while STILL updating Check Run & labels.
+  const arbDigest = await computeArbitrationDigest({
     headSha,
-    evaluationKind,
-    dedupKey: evaluation.dedupKey,
+    baseRef: prBaseRef,
     verdict: evaluation.verdict,
+    failedRules: evaluation.failedRuleCodes,
+    blockingLeases: evaluation.blockingLeasePrs,
+    taskUid: evaluation.taskUid,
   });
+  const digestMarker = formatArbitrationDigestMarker(arbDigest);
+  const summaryWithDigest = `${digestMarker}\n${evaluation.summaryMarkdown}`;
+  evaluation.arbDigest = arbDigest;
+  evaluation.digestMarker = digestMarker;
+  evaluation.summaryMarkdown = summaryWithDigest;
 
-  // 6. Publish deterministic GitHub Check Run (`governance-arbitration-quorum`)
+  const digestCacheKey = `${repoSlug}#${prNumber}:${arbDigest}`;
+  let existingReviews = Array.isArray(options.existingReviews) ? options.existingReviews : null;
+  let existingComments = Array.isArray(options.existingComments) ? options.existingComments : null;
+  if (!existingReviews) {
+    try {
+      const fetchedRev = await helpers.ghFetch(env, `/repos/${org}/${repoSlug}/pulls/${prNumber}/reviews?per_page=100`);
+      existingReviews = Array.isArray(fetchedRev) ? fetchedRev : [];
+    } catch {
+      existingReviews = [];
+    }
+  }
+  if (!existingComments) {
+    try {
+      const fetchedCmt = await helpers.ghFetch(env, `/repos/${org}/${repoSlug}/issues/${prNumber}/comments?per_page=100`);
+      existingComments = Array.isArray(fetchedCmt) ? fetchedCmt : [];
+    } catch {
+      existingComments = [];
+    }
+  }
+  const dedupCheck = shouldSuppressDuplicateArbitrationPost({
+    existingReviews,
+    existingComments,
+    digest: arbDigest,
+    headSha,
+    verdict: evaluation.verdict,
+    failedRules: evaluation.failedRuleCodes,
+  });
+  const duplicateRetrySkipped = Boolean(
+    SEEN_ARBITRATION_DELIVERIES.has(digestCacheKey) || dedupCheck.suppress
+  );
+  if (duplicateRetrySkipped) {
+    recordSeenArbitrationKey(digestCacheKey);
+  }
+
+  // 6. Publish deterministic GitHub Check Run (`governance-arbitration-quorum`) — ALWAYS refreshed even when duplicate comment is suppressed
   let checkRunId = null;
-  if (headSha && !duplicateRetrySkipped) {
+  if (headSha) {
     try {
       const cr = await helpers.ghFetch(env, `/repos/${org}/${repoSlug}/check-runs`, {
         method: "POST",
@@ -2178,7 +2272,7 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
               evaluation.verdict === "VETO"
                 ? `⛔ VETO (${evaluation.approvedCount}/${evaluation.totalArbiters} APPROVE, ${evaluation.vetoCount}/${evaluation.totalArbiters} VETO)`
                 : `✅ APPROVED (${evaluation.approvedCount}/${evaluation.totalArbiters} Control-Plane & Consumer Arbiters)`,
-            summary: evaluation.summaryMarkdown,
+            summary: summaryWithDigest,
           },
         }),
       });
@@ -2205,17 +2299,50 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
     )
     .catch(() => {});
 
-  // 8. Append-Only Chronological PR Box Posting (NEVER PATCH earlier comments/reviews)
+  // 7b. Prevent premature APPROVE review while CI/Security/Spec gates are pending or failing
+  let ciGatesReady = options.ciGatesReady !== undefined ? Boolean(options.ciGatesReady) : null;
+  if (ciGatesReady === null && evaluation.verdict === "APPROVE" && !isBotAuthor && headSha) {
+    try {
+      const checksResp = await helpers.ghFetch(
+        env,
+        `/repos/${org}/${repoSlug}/commits/${headSha}/check-runs?per_page=100`
+      );
+      if (Array.isArray(checksResp?.check_runs)) {
+        const nonArbRuns = checksResp.check_runs.filter(
+          (r) => String(r?.name || "") !== ARBITRATION_CHECK_NAME
+        );
+        ciGatesReady =
+          nonArbRuns.length > 0 &&
+          nonArbRuns.every(
+            (r) =>
+              r?.status === "completed" &&
+              ["success", "skipped", "neutral"].includes(String(r?.conclusion || "").toLowerCase())
+          );
+      } else {
+        ciGatesReady = false;
+      }
+    } catch {
+      ciGatesReady = false;
+    }
+  }
+
+  // 8. Append-Only Chronological PR Box Posting (NEVER PATCH earlier comments/reviews; suppress identical ARB-DIGEST)
   let reviewSubmitted = null;
   let timelinePost = null;
   if (duplicateRetrySkipped) {
     timelinePost = {
       channel: "skipped_same_sha_retry",
+      arb_digest: arbDigest,
       dedup_key: evaluation.dedupKey,
-      reason: "EXACT_SAME_SHA_ALREADY_EVALUATED",
+      reason: dedupCheck.reason || "IDENTICAL_ARBITRATION_DIGEST_ALREADY_POSTED",
     };
   } else if (!isBotAuthor && headSha) {
-    const reviewEvent = evaluation.verdict === "VETO" ? "REQUEST_CHANGES" : "APPROVE";
+    const reviewEvent =
+      evaluation.verdict === "VETO"
+        ? "REQUEST_CHANGES"
+        : ciGatesReady
+          ? "APPROVE"
+          : "COMMENT";
     try {
       const rev = await helpers.ghFetch(env, `/repos/${org}/${repoSlug}/pulls/${prNumber}/reviews`, {
         method: "POST",
@@ -2223,7 +2350,7 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
         body: JSON.stringify({
           commit_id: headSha,
           event: reviewEvent,
-          body: evaluation.summaryMarkdown,
+          body: summaryWithDigest,
         }),
       });
       reviewSubmitted = { id: rev?.id || null, event: reviewEvent };
@@ -2232,8 +2359,9 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
         id: rev?.id || null,
         event: reviewEvent,
         head_sha: headSha,
+        arb_digest: arbDigest,
       };
-      recordSeenArbitrationKey(verdictDedupKey);
+      recordSeenArbitrationKey(digestCacheKey);
     } catch (err) {
       reviewSubmitted = { error: err?.message || String(err), event: reviewEvent };
       try {
@@ -2241,16 +2369,17 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            body: evaluation.summaryMarkdown,
+            body: summaryWithDigest,
           }),
         });
         timelinePost = {
           channel: "pr_comment_fallback",
           id: cm?.id || null,
           head_sha: headSha,
+          arb_digest: arbDigest,
           fallback_from: reviewEvent,
         };
-        recordSeenArbitrationKey(verdictDedupKey);
+        recordSeenArbitrationKey(digestCacheKey);
       } catch (commentErr) {
         timelinePost = {
           channel: "failed",
@@ -2264,15 +2393,16 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          body: evaluation.summaryMarkdown,
+          body: summaryWithDigest,
         }),
       });
       timelinePost = {
         channel: "pr_comment",
         id: cm?.id || null,
         head_sha: headSha,
+        arb_digest: arbDigest,
       };
-      recordSeenArbitrationKey(verdictDedupKey);
+      recordSeenArbitrationKey(digestCacheKey);
     } catch (commentErr) {
       timelinePost = {
         channel: "failed",
@@ -2281,8 +2411,50 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
     }
   }
 
-  // 9. Dispatch dedicated Bale alert card when ANY arbiter casts VETO (skip duplicate same-SHA retries)
+  // 9. Dispatch dedicated Bale alert card when ANY arbiter casts VETO + P0 PRIV-04 Cyber-Security alert (channel 5598386950)
   let baleVetoNotified = false;
+  let priv04SecurityAlertSent = false;
+  if (evaluation.privilegeEscalationViolations.length > 0) {
+    const privAlertKey = `priv04:${repoSlug}#${prNumber}:${arbDigest}`;
+    if (!SEEN_ARBITRATION_DELIVERIES.has(privAlertKey)) {
+      const alertCard = buildPriv04SecurityAlertCard({
+        repoSlug,
+        prNumber,
+        prAuthor,
+        prUrl: pr.html_url || `https://github.com/${org}/${repoSlug}/pull/${prNumber}`,
+        headSha,
+        violations: evaluation.privilegeEscalationViolations,
+      });
+      if (env.BALE_ROUTER && typeof env.BALE_ROUTER.notifyRepo === "function") {
+        try {
+          await env.BALE_ROUTER.notifyRepo("security-http3-api", alertCard, {
+            event: "gov_priv_13_p0_alert",
+            chat_id: CENTRAL_SECURITY_CHANNEL_ID,
+            channel: "CENTRAL_SECURITY_AND_GATE",
+            repo_slug: repoSlug,
+            pr_number: prNumber,
+            pr_author: prAuthor,
+            head_sha: headSha,
+            rule_codes: [...new Set(evaluation.privilegeEscalationViolations.map((v) => v.ruleCode))],
+          });
+          priv04SecurityAlertSent = true;
+          recordSeenArbitrationKey(privAlertKey);
+        } catch {}
+      } else if (typeof helpers.notifyBale === "function") {
+        await helpers
+          .notifyBale(env, alertCard, "security-http3-api", {
+            event: "gov_priv_13_p0_alert",
+            chat_id: CENTRAL_SECURITY_CHANNEL_ID,
+            channel: "CENTRAL_SECURITY_AND_GATE",
+            pr_number: prNumber,
+          })
+          .catch(() => {});
+        priv04SecurityAlertSent = true;
+        recordSeenArbitrationKey(privAlertKey);
+      }
+    }
+  }
+
   if (evaluation.verdict === "VETO" && !duplicateRetrySkipped) {
     if (env.BALE_ROUTER && typeof env.BALE_ROUTER.notifyArbitrationVerdict === "function") {
       try {
@@ -2325,9 +2497,12 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
     review_submitted: reviewSubmitted,
     timeline_post: timelinePost,
     duplicate_retry_skipped: duplicateRetrySkipped,
+    arb_digest: arbDigest,
+    ci_gates_ready: ciGatesReady,
     superseded_closed: supersededClosed,
     sync_issues_registered: syncIssuesRegistered,
     bale_veto_notified: baleVetoNotified,
+    priv04_security_alert_sent: priv04SecurityAlertSent,
     ...evaluation,
   };
 }
@@ -2336,7 +2511,8 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
  * Post-Merge / Post-Close Automatic Unblock & Branch Update (`pull_request.closed`):
  * Finds open PRs in the same repo holding `TH-04-QUEUED` / `arbitration:veto` against
  * the closed/merged PR #N, triggers `update-branch` (or `@dependabot rebase`), and
- * automatically re-runs `runPullRequestArbitration` to promote the next Lease-Holder.
+ * re-runs `runPullRequestArbitration` ONLY when branch update did not emit a fresh
+ * `pull_request.synchronize` webhook (eliminating TH-04 double-arbitration).
  */
 export async function handlePullRequestClosedUnblockQueue(env, payload, helpers, options = {}) {
   const closedPr = payload?.pull_request;
@@ -2422,6 +2598,19 @@ export async function handlePullRequestClosedUnblockQueue(env, payload, helpers,
           branchAction = "update_branch_skipped";
         }
       }
+    }
+
+    // Avoid TH-04 double-arbitration: when update-branch or @dependabot rebase succeeded,
+    // GitHub immediately fires pull_request.synchronize on the updated head SHA.
+    if (branchAction === "update_branch" || branchAction === "dependabot_rebase") {
+      unblocked.push({
+        pr_number: candidate.number,
+        branch_action: branchAction,
+        new_verdict: "DEFERRED_TO_SYNCHRONIZE",
+        th04_status: "REBASE_TRIGGERED",
+        deferred_to_synchronize: true,
+      });
+      continue;
     }
 
     const arbResult = await runPullRequestArbitration(

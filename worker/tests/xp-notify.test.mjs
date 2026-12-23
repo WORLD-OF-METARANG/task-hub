@@ -310,7 +310,10 @@ describe("MR-XP-BALE-NOTIFY-01: Task Hub 11-Field XP Computation, Security & Fal
       }
       if (u.includes("/issues/16/comments")) {
         return new Response(
-          JSON.stringify([{ body: '<!-- METARANG-AI-REVIEW {"quality_score_0_100": 95, "kpi_docs_0_100": 95} -->' }]),
+          JSON.stringify([{
+            user: { login: "github-actions[bot]", type: "Bot" },
+            body: '<!-- METARANG-AI-REVIEW {"quality_score_0_100": 95, "kpi_docs_0_100": 95} -->',
+          }]),
           { status: 200 }
         );
       }

@@ -11,7 +11,7 @@ sys.path.insert(0, str(HUB_ROOT / "scripts"))
 import metarang_preflight as pf  # noqa: E402
 
 RULE_CODE_LITERAL_RE = re.compile(
-    r"""["']((?:TH|CI|TOPO|AUD|DOC|CONS)-(?:[0-9]{2}(?:-[A-Z]+)?|PASS|LEASE|QUEUED)|CG-ALGO-01|LOCKSTEP_READY|AE-(?:MOD-01|HC-02|ISO-03|SIM-04))["']"""
+    r"""["']((?:TH|CI|TOPO|AUD|DOC|CONS|PRIV)-(?:[0-9]{2}(?:-[A-Z]+)?|PASS|LEASE|QUEUED)|CG-ALGO-01|LOCKSTEP_READY|AE-(?:MOD-01|HC-02|ISO-03|SIM-04))["']"""
 )
 
 
@@ -29,10 +29,11 @@ class TestConstitutionArbiterParityAndPreflight(unittest.TestCase):
     def test_worker_arbiter_rule_codes_match_living_constitution_100_percent(self):
         constitution = _load_constitution()
         registered = {r["rule_code"] for r in constitution.get("arbiter_rule_registry", [])}
-        self.assertGreaterEqual(len(registered), 20)
+        self.assertGreaterEqual(len(registered), 44)
 
         worker_sources = [
             HUB_ROOT / "worker" / "src" / "arbitration-council.js",
+            HUB_ROOT / "worker" / "src" / "privilege-escalation-guard.js",
             HUB_ROOT / "worker" / "src" / "cross-repo-consumer-arbiter.js",
             HUB_ROOT / "worker" / "src" / "algorithm-drift-monitor.js",
         ]
@@ -46,6 +47,8 @@ class TestConstitutionArbiterParityAndPreflight(unittest.TestCase):
         self.assertIn("CONS-01", enforced)
         for ae_code in ("AE-MOD-01", "AE-HC-02", "AE-ISO-03", "AE-SIM-04"):
             self.assertIn(ae_code, enforced)
+        for priv_code in ("PRIV-01", "PRIV-02", "PRIV-03", "PRIV-04"):
+            self.assertIn(priv_code, enforced)
         missing = enforced - registered
         self.assertEqual(missing, set(), f"Unregistered Worker arbiter rule code(s): {sorted(missing)}")
 
@@ -60,13 +63,15 @@ class TestConstitutionArbiterParityAndPreflight(unittest.TestCase):
             allow_network=True,
         )
         self.assertEqual(brief["active_repository_count"], expected_n)
-        self.assertGreaterEqual(len(brief["active_laws"]), 11)
+        self.assertGreaterEqual(len(brief["active_laws"]), 13)
         self.assertEqual(len(brief["repositories"]), 2)
         self.assertIn("CG-ALGO-01", brief["registered_arbiter_rule_codes"])
         self.assertIn("TH-05", brief["registered_arbiter_rule_codes"])
         self.assertIn("AUD-05", brief["registered_arbiter_rule_codes"])
         self.assertIn("CI-05", brief["registered_arbiter_rule_codes"])
         self.assertIn("AE-MOD-01", brief["registered_arbiter_rule_codes"])
+        self.assertIn("PRIV-01", brief["registered_arbiter_rule_codes"])
+        self.assertIn("PRIV-04", brief["registered_arbiter_rule_codes"])
         self.assertEqual(len(brief.get("ratified_domain_parameters", [])), 12)
 
         md = pf.render_markdown_brief(brief)
@@ -74,6 +79,7 @@ class TestConstitutionArbiterParityAndPreflight(unittest.TestCase):
         self.assertIn("WORLD-OF-METARANG/web-nextjs", md)
         self.assertIn("GOV-ALGO-10", md)
         self.assertIn("GOV-STAGE-11", md)
+        self.assertIn("GOV-PRIV-13", md)
         self.assertIn("B2-01", md)
 
     def test_bootloaders_present_and_no_hardcoded_repo_count_in_preflight(self):

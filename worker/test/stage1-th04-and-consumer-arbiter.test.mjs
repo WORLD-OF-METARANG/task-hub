@@ -252,10 +252,12 @@ describe("MR-STAGE1: TH-04 Priority-Lease, Auto-Unblock & Cross-Repo Consumer Ar
     assert.equal(unblockRes.unblocked_count, 2);
     assert.equal(unblockRes.unblocked[0].pr_number, 245);
     assert.equal(unblockRes.unblocked[0].branch_action, "update_branch");
-    assert.equal(unblockRes.unblocked[0].new_verdict, "APPROVE");
+    assert.equal(unblockRes.unblocked[0].new_verdict, "DEFERRED_TO_SYNCHRONIZE");
+    assert.equal(unblockRes.unblocked[0].deferred_to_synchronize, true);
     assert.equal(unblockRes.unblocked[1].pr_number, 249);
     assert.equal(unblockRes.unblocked[1].branch_action, "dependabot_rebase");
-    assert.equal(unblockRes.unblocked[1].new_verdict, "APPROVE");
+    assert.equal(unblockRes.unblocked[1].new_verdict, "DEFERRED_TO_SYNCHRONIZE");
+    assert.equal(unblockRes.unblocked[1].deferred_to_synchronize, true);
     assert.equal(harness.state.updateBranchCalls.length, 1);
     assert.equal(harness.state.updateBranchCalls[0].prNumber, 245);
     assert.equal(harness.state.commentPatchCalls, 0);

@@ -35,6 +35,14 @@ describe("MR-ARBITRATION-GATE-AND-MEDIA-FIX-01: 5-Vault Arbitration Council, Vet
       async ghFetch(_env, endpoint, init) {
         const body = init?.body ? JSON.parse(init.body) : null;
         apiCalls.push({ endpoint, method: init?.method || "GET", body });
+        if (endpoint.includes("/commits/") && endpoint.includes("/check-runs")) {
+          return {
+            check_runs: [
+              { name: "auto-ci / ci-summary-gate", status: "completed", conclusion: "success" },
+              { name: "security-gate / security-summary-gate", status: "completed", conclusion: "success" },
+            ],
+          };
+        }
         if (endpoint.endsWith("/check-runs")) return { id: 9001 };
         if (endpoint.endsWith("/reviews")) return { id: 7001 };
         return { ok: true };
