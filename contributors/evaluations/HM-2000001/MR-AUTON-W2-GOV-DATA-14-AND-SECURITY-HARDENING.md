@@ -1,10 +1,10 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-AUTON-W2-GOV-DATA-14-AND-SECURITY-HARDENING
 
-- **مخزن:** `WORLD-OF-METARANG/task-hub`
-- **شاخه علمی:** `governance-task-ledger`
+- **مخزن:** `WORLD-OF-METARANG/ai-mcp-server`
+- **شاخه علمی:** `ai-agents-mcp`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/task-hub/pull/184
-- **تاریخ مرج:** 2026-12-23T09:52:16Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/ai-mcp-server/pull/36
+- **تاریخ مرج:** 2026-12-23T09:55:34Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
@@ -13,21 +13,21 @@
 | پوشش تست و کیفیت مهندسی (Gemini AI) | 25% | 98 |
 | بهره‌وری بازبینی کد (0 دور اصلاح) | 20% | 100 |
 | تحویل به‌موقع (SLA) | 15% | 100 |
-| مستندسازی و Conventional Commits | 15% | 99 |
-| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **99.3 / 1.25 / 1875 XP** |
+| مستندسازی و Conventional Commits | 15% | 96 |
+| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **98.9 / 1.24 / 1860 XP** |
 
 ---
 
-<!-- METARANG-AI-REVIEW {"task_uid":"MR-AUTON-W2-GOV-DATA-14-AND-SECURITY-HARDENING","citizen_id":"HM-2000001","head_sha":"3acece7bed3af561460c5710f24fe81460f0a613","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":99,"override":false,"audit_mode":"LLM:gemini-3.5-flash-lite"} -->
+<!-- METARANG-AI-REVIEW {"task_uid":"MR-AUTON-W2-GOV-DATA-14-AND-SECURITY-HARDENING","citizen_id":"HM-2000001","head_sha":"7bbfafb7ee33baf2a1b41638020a88ff656f4688","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":96,"override":false,"audit_mode":"LLM:gemini-3.5-flash-lite"} -->
 ### 🤖 گزارش گیت هوشمند انطباق تسک — Gemini AI Spec Gate (✅ PASS)
 
 | شاخص ارزیابی | نتیجه |
 | :--- | :---: |
 | انطباق با فیلدهای الزامی تسک | **✅ PASS** |
 | امتیاز کیفیت مهندسی | **98 / 100** |
-| امتیاز مستندسازی و خوانایی | **99 / 100** |
+| امتیاز مستندسازی و خوانایی | **96 / 100** |
 
 **تحلیل تخصصی (قابل ثبت در کارنامه مجری):**
-تغییرات این پول ریکوئست با موفقیت قوانین حاکمیت داده GOV-DATA-14 (شامل DATA-01 الی DATA-04)، قفل داوری شخصی معمار، ایزوله‌سازی پرامپت‌ها و انطباق کامل با ساختار و تست‌های ارائه‌شده را در مخزن task-hub پیاده‌سازی و تضمین می‌کند.
+تغییرات این درخواست پول (PR) مسائل امنیتی حیاتی مربوط به احراز هویت fail-closed در مسیر /mcp/dev و محدودسازی دسته‌ای درخواست‌های JSON-RPC را با موفقیت و مطابق استانداردهای سخت‌گیرانه حاکمیت گپ متارنگ پیاده‌سازی و تست کرده است.
 
 **تمامی الزامات اصلی تسک پوشش داده شده‌اند.**
