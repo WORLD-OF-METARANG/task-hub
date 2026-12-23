@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-23T07:12:14Z",
+  "updated_at": "2026-12-23T08:11:12.861Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -6439,6 +6439,28 @@
       "multi_repo_count": 3,
       "multi_repo_multiplier": 1.1,
       "task_total_xp": 2062.5
+    },
+    {
+      "task_uid": "MR-GOV-PRIV13-ARB-DEDUP-PR242",
+      "target_repo": "executive-specs",
+      "science_branch": "executive-architecture-rfcs",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/executive-specs/pull/28",
+      "merged_at": "2026-12-23T08:11:08Z",
+      "base_score": 1500,
+      "gamma_multiplier": 1,
+      "q_exec": 1.24,
+      "final_score": 1860,
+      "reliability_100": 97.6,
+      "review_rounds": 1,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-GOV-PRIV13-ARB-DEDUP-PR242.md",
+      "raw_base_score": 1500,
+      "multi_repo_count": 1,
+      "multi_repo_multiplier": 1,
+      "task_total_xp": 1860
     }
   ]
 }
