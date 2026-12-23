@@ -1,0 +1,74 @@
+name: "Stage HTTP SEO Audit (GitHub Actions runner)"
+
+# Remote agent VMs hit SANDBOX_EGRESS_TIMEOUT toward Dokploy Stage hosts; this workflow performs the
+# live hop-by-hop HTTPS probes from an ubuntu-latest runner and uploads the JSON artifact (GOV-STAGE-11).
+on:
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: "Comma-separated repo slugs whose registry stage_url is probed"
+        required: false
+        type: string
+        default: "web-nextjs,core-microservices"
+      expected_sha:
+        description: "Optional staging SHA this audit is attributed to (recorded in the report)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage-http-seo-audit-${{ inputs.expected_sha || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  stage-http-audit:
+    name: "Probe live Stage hosts hop-by-hop"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout task-hub
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Run live Stage HTTP audit
+        id: audit
+        env:
+          TARGETS: ${{ inputs.targets }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          set +e
+          python3 scripts/run_stage_http_audit.py --targets "$TARGETS" --out stage-http-audit.json
+          code=$?
+          python3 - <<'PY'
+          import json, os
+          d = json.load(open("stage-http-audit.json"))
+          d["expected_sha"] = os.environ.get("EXPECTED_SHA", "")
+          d["run_url"] = f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+          json.dump(d, open("stage-http-audit.json", "w"), indent=2, ensure_ascii=False)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
+              fh.write("### Stage HTTP SEO audit\n```json\n" + json.dumps({"summary": d["summary"], "assertions_passed": d["assertions_passed"]}, indent=2) + "\n```\n")
+          PY
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Upload audit artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: stage-http-audit
+          path: stage-http-audit.json
+          if-no-files-found: error
+
+      - name: Fail when assertions fail
+        if: steps.audit.outputs.exit_code != '0'
+        run: |
+          echo "::error::Stage HTTP audit assertions failed (see uploaded stage-http-audit artifact)."
+          exit 1

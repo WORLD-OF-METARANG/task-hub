@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Hop-by-hop live Stage HTTP probes run from GitHub Actions runners (GOV-STAGE-11). Stage base URLs resolve from schema/repo-registry.json (stage_url).",
+  "locales": ["fa", "en", "ar", "ru", "zh", "tr", "ja"],
+  "max_hops": 10,
+  "targets": {
+    "web-nextjs": [
+      {"label": "robots.txt", "path": "/robots.txt", "expect": {"final_status": [200], "max_hops": 0, "body_contains": ["Disallow: /"]}},
+      {"label": "admin final-hop noindex", "path": "/admin", "expect": {"initial_status": [301, 308], "max_hops": 1, "final_not_error": true, "x_robots_contains": "noindex"}},
+      {"label": "news admin final-hop noindex", "path": "/news/admin", "expect": {"initial_status": [301, 308], "max_hops": 1, "final_not_error": true, "x_robots_contains": "noindex"}},
+      {"label": "legacy news index", "path": "/home-news.html", "expect": {"initial_status": [301, 308], "max_hops": 1, "final_status": [200]}},
+      {"label": "legacy articles index", "path": "/home-blogs.html", "expect": {"initial_status": [301, 308], "max_hops": 1, "final_status": [200]}},
+      {"label": "legacy about", "path": "/about.html", "expect": {"initial_status": [301, 308], "max_hops": 1, "final_status": [200]}},
+      {"label": "legacy contact", "path": "/contact.html", "expect": {"initial_status": [301, 308], "max_hops": 1, "final_status": [200]}},
+      {"label": "spider trap forgot-password/about", "path": "/forgot-password/about", "expect": {"initial_status": [404], "max_hops": 0, "x_robots_contains": "noindex"}},
+      {"label": "spider trap about.html/news", "path": "/about.html/news", "expect": {"initial_status": [404], "max_hops": 0, "x_robots_contains": "noindex"}},
+      {"label": "spider trap about.html/levels", "path": "/about.html/levels/citizen/undefined/gem", "expect": {"initial_status": [404], "max_hops": 0, "x_robots_contains": "noindex"}},
+      {"label": "spider trap home-blogs news_10006", "path": "/home-blogs.html/articles/categories/x/news_10006", "expect": {"initial_status": [404], "max_hops": 0, "x_robots_contains": "noindex"}},
+      {"label": "corrupted undefined", "path": "/undefined", "expect": {"initial_status": [410], "max_hops": 0}},
+      {"label": "corrupted ampersand", "path": "/&", "expect": {"initial_status": [410], "max_hops": 0}},
+      {"label": "corrupted dollar", "path": "/$", "expect": {"initial_status": [410], "max_hops": 0}},
+      {"label": "corrupted raw FBX JSON", "path": "/fa/levels/citizen/%7B%22fbx%22:%22a%22%7D/gem", "expect": {"initial_status": [410], "max_hops": 0}},
+      {"label": "citizen sub-tab noindex", "path": "/citizens/HM-2000001/wallet-history", "expect": {"initial_status": [301, 308], "max_hops": 1, "final_status": [200], "x_robots_contains": "noindex"}}
+    ],
+    "core-microservices": [
+      {"label": "api noindex header", "path": "/", "expect": {"any_status": true, "x_robots_contains": "noindex"}}
+    ]
+  },
+  "per_locale_templates": [
+    {"label": "education", "path": "/{locale}/education", "expect": {"final_status": [200], "max_hops": 0}},
+    {"label": "news", "path": "/{locale}/news", "expect": {"final_status": [200], "max_hops": 0}},
+    {"label": "versions", "path": "/{locale}/versions", "expect": {"final_status": [200], "max_hops": 0}}
+  ],
+  "per_locale_targets": ["web-nextjs"]
+}

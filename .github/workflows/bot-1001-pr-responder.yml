@@ -24,9 +24,40 @@ on:
         description: "Authorized Tier-1 reviewer GitHub login"
         required: true
         type: string
+      surface:
+        description: "feature | stage_qa | promotion"
+        required: false
+        type: string
+        default: "feature"
+      task_uid:
+        description: "Task-UID (optional; derived from PR body when empty)"
+        required: false
+        type: string
+        default: ""
+      target_ref:
+        description: "Target repo ref to analyze (default branch when empty)"
+        required: false
+        type: string
+        default: ""
+      staging_sha:
+        description: "Current staging HEAD SHA (promotion/stage_qa dossiers)"
+        required: false
+        type: string
+        default: ""
+      http_audit_run_id:
+        description: "task-hub stage-http-seo-audit run id to cite"
+        required: false
+        type: string
+        default: ""
+      evidence_run_url:
+        description: "audit-engine stage-k6-auth-audit run URL to cite"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: bot-1001-pr-responder-${{ inputs.target_repo }}-${{ inputs.pr_number }}
@@ -39,6 +70,7 @@ jobs:
     if: vars.AUTONOMY_KILL_SWITCH != 'true'
     permissions:
       contents: read
+      actions: read
     steps:
       - name: Checkout task-hub responder script
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -60,7 +92,17 @@ jobs:
       - name: Install cryptography
         run: python3 -m pip install --quiet cryptography
 
-      - name: Mint scoped metarang-bot-1001[bot] installation token
+      - name: Mint read-scoped token (governance graph + target repo)
+        id: mint_read
+        env:
+          AUTONOMY_KILL_SWITCH: ${{ vars.AUTONOMY_KILL_SWITCH || 'false' }}
+          BOT_1001_APP_ID: ${{ secrets.BOT_1001_APP_ID }}
+          BOT_1001_APP_PRIVATE_KEY: ${{ secrets.BOT_1001_APP_PRIVATE_KEY }}
+          TARGET_REPO: ${{ inputs.target_repo }}
+        run: |
+          python3 _ci_actions/scripts/mint_bot_1001_token.py --org WORLD-OF-METARANG --repos "executive-specs,repo-topology,code-graph,audit-engine,task-hub,$TARGET_REPO"
+
+      - name: Mint scoped metarang-bot-1001[bot] posting token (target repo only)
         id: mint
         env:
           AUTONOMY_KILL_SWITCH: ${{ vars.AUTONOMY_KILL_SWITCH || 'false' }}
@@ -69,6 +111,33 @@ jobs:
           TARGET_REPO: ${{ inputs.target_repo }}
         run: |
           python3 _ci_actions/scripts/mint_bot_1001_token.py --org WORLD-OF-METARANG --repos "$TARGET_REPO"
+
+      - name: Checkout governance-intelligence repositories (read-only)
+        env:
+          READ_TOKEN: ${{ steps.mint_read.outputs.token }}
+        run: |
+          mkdir -p _gov
+          for r in executive-specs repo-topology code-graph audit-engine; do
+            git -c http.extraheader="Authorization: Basic $(printf 'x-access-token:%s' "$READ_TOKEN" | base64 -w0)" \
+              clone --quiet --depth 1 "https://github.com/WORLD-OF-METARANG/$r.git" "_gov/$r"
+          done
+          ln -s "$PWD/_task_hub" _gov/task-hub
+
+      - name: Checkout target repository at analyzed ref (read-only)
+        env:
+          READ_TOKEN: ${{ steps.mint_read.outputs.token }}
+          TARGET_REPO: ${{ inputs.target_repo }}
+          TARGET_REF: ${{ inputs.target_ref }}
+        run: |
+          hdr="Authorization: Basic $(printf 'x-access-token:%s' "$READ_TOKEN" | base64 -w0)"
+          git -c http.extraheader="$hdr" clone --quiet --depth 1 ${TARGET_REF:+--branch "$TARGET_REF"} "https://github.com/WORLD-OF-METARANG/$TARGET_REPO.git" _target
+
+      - name: Download cited Stage HTTP audit artifact
+        if: ${{ inputs.http_audit_run_id != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.http_audit_run_id }}
+        run: gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n stage-http-audit -D _http_audit
 
       - name: Run isolated BOT-1001 review responder
         env:
@@ -81,11 +150,25 @@ jobs:
           COMMENT_ID: ${{ inputs.comment_id }}
           COMMENT_TYPE: ${{ inputs.comment_type }}
           REVIEWER_LOGIN: ${{ inputs.reviewer_login }}
+          SURFACE: ${{ inputs.surface }}
+          TASK_UID: ${{ inputs.task_uid }}
+          STAGING_SHA: ${{ inputs.staging_sha }}
+          EVIDENCE_RUN_URL: ${{ inputs.evidence_run_url }}
+          HTTP_AUDIT_RUN_ID: ${{ inputs.http_audit_run_id }}
         run: |
+          audit_args=()
+          if [ -n "$HTTP_AUDIT_RUN_ID" ]; then
+            audit_args=(--http-audit-json _http_audit/stage-http-audit.json \
+              --http-audit-run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$HTTP_AUDIT_RUN_ID")
+          fi
           python3 _task_hub/scripts/bot_1001_review_responder.py \
             --org WORLD-OF-METARANG \
             --repo "$TARGET_REPO" \
             --pr-number "$PR_NUMBER" \
             --comment-id "$COMMENT_ID" \
             --comment-type "$COMMENT_TYPE" \
-            --reviewer-login "$REVIEWER_LOGIN"
+            --reviewer-login "$REVIEWER_LOGIN" \
+            --surface "$SURFACE" \
+            --gov-root _gov --target-root _target \
+            --task-uid "$TASK_UID" --staging-sha "$STAGING_SHA" \
+            --evidence-run-url "$EVIDENCE_RUN_URL" "${audit_args[@]}"

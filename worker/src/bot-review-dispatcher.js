@@ -1,7 +1,8 @@
 /**
  * Option B Strict Tier-1 PR Review Auto-Responder Dispatcher (<= 140 LOC).
  */
-import { computeTier1AuthorizedReviewers } from "./autonomy-identity-guard.js";
+import { computeTier1AuthorizedReviewers } from "./tier1-reviewers.js";
+import { resolveResponderSurface } from "./bot-review-surfaces.js";
 
 export const MAX_BOT_REPLIES_PER_PR_PER_HOUR = 3;
 export const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
@@ -113,6 +114,8 @@ export async function dispatchBot1001PrResponder(env, payload, event, deps = {})
       console.warn("[bot-review-dispatcher] eyes reaction failed:", err?.message || String(err));
     });
   }
+  const surface = await resolveResponderSurface(env, ghFetchFn, { org, repo: info.repoSlug, prNumber: info.prNumber, commentId: info.commentId });
+  if (!surface) return { dispatched: false, reason: "task_uid_already_on_main_or_closed_pr" };
   if (ghFetchFn) {
     await ghFetchFn(env, `/repos/${org}/${hubRepo}/actions/workflows/bot-1001-pr-responder.yml/dispatches`, {
       method: "POST",
@@ -121,10 +124,11 @@ export async function dispatchBot1001PrResponder(env, payload, event, deps = {})
         inputs: {
           target_repo: info.repoSlug, pr_number: String(info.prNumber),
           comment_id: info.commentId, comment_type: info.commentType, reviewer_login: info.authorLogin,
+          surface: surface.surface, task_uid: surface.taskUid || "", target_ref: surface.targetRef || "",
         },
       }),
     });
   }
   rateStore.set(prKey, [...recentReplyMs, nowMs]);
-  return { dispatched: true, reason: decision.reason, target_repo: info.repoSlug, pr_number: info.prNumber, comment_id: info.commentId, reviewer_login: info.authorLogin };
+  return { dispatched: true, surface: surface.surface, reason: decision.reason, target_repo: info.repoSlug, pr_number: info.prNumber, comment_id: info.commentId, reviewer_login: info.authorLogin };
 }
