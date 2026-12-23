@@ -1,10 +1,10 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-AUTON-W2-GOV-DATA-14-AND-SECURITY-HARDENING
 
-- **مخزن:** `WORLD-OF-METARANG/ci-actions`
-- **شاخه علمی:** `devsecops-automation`
+- **مخزن:** `WORLD-OF-METARANG/task-hub`
+- **شاخه علمی:** `governance-task-ledger`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/ci-actions/pull/55
-- **تاریخ مرج:** 2026-12-23T09:40:19Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/task-hub/pull/184
+- **تاریخ مرج:** 2026-12-23T09:52:16Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
@@ -13,21 +13,21 @@
 | پوشش تست و کیفیت مهندسی (Gemini AI) | 25% | 98 |
 | بهره‌وری بازبینی کد (0 دور اصلاح) | 20% | 100 |
 | تحویل به‌موقع (SLA) | 15% | 100 |
-| مستندسازی و Conventional Commits | 15% | 95 |
-| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **98.8 / 1.24 / 1860 XP** |
+| مستندسازی و Conventional Commits | 15% | 99 |
+| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **99.3 / 1.25 / 1875 XP** |
 
 ---
 
-<!-- METARANG-AI-REVIEW {"task_uid":"MR-AUTON-W2-GOV-DATA-14-AND-SECURITY-HARDENING","citizen_id":"HM-2000001","head_sha":"756eda765819bb6e5b0706ca04970716b69c1737","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":95,"override":false,"audit_mode":"LLM:gemini-3.5-flash-lite"} -->
+<!-- METARANG-AI-REVIEW {"task_uid":"MR-AUTON-W2-GOV-DATA-14-AND-SECURITY-HARDENING","citizen_id":"HM-2000001","head_sha":"3acece7bed3af561460c5710f24fe81460f0a613","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":99,"override":false,"audit_mode":"LLM:gemini-3.5-flash-lite"} -->
 ### 🤖 گزارش گیت هوشمند انطباق تسک — Gemini AI Spec Gate (✅ PASS)
 
 | شاخص ارزیابی | نتیجه |
 | :--- | :---: |
 | انطباق با فیلدهای الزامی تسک | **✅ PASS** |
 | امتیاز کیفیت مهندسی | **98 / 100** |
-| امتیاز مستندسازی و خوانایی | **95 / 100** |
+| امتیاز مستندسازی و خوانایی | **99 / 100** |
 
 **تحلیل تخصصی (قابل ثبت در کارنامه مجری):**
-این پول ریکوئست مکانیزم مدیریت خطای HTTP 404 و جابجایی خودکار بین مدل‌های هوش مصنوعی (Failover) را در redteam_agent.py با موفقیت پیاده‌سازی و تست‌های مربوطه را اضافه کرده است.
+تغییرات این پول ریکوئست با موفقیت قوانین حاکمیت داده GOV-DATA-14 (شامل DATA-01 الی DATA-04)، قفل داوری شخصی معمار، ایزوله‌سازی پرامپت‌ها و انطباق کامل با ساختار و تست‌های ارائه‌شده را در مخزن task-hub پیاده‌سازی و تضمین می‌کند.
 
 **تمامی الزامات اصلی تسک پوشش داده شده‌اند.**
