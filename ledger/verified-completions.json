@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-23T06:59:13.219Z",
+  "updated_at": "2026-12-23T07:10:43.366Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -6395,6 +6395,28 @@
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
       "task_total_xp": 1875
+    },
+    {
+      "task_uid": "MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE",
+      "target_repo": ".github",
+      "science_branch": "governance-org-profile",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/.github/pull/17",
+      "merged_at": "2026-12-23T07:10:38Z",
+      "base_score": 1500,
+      "gamma_multiplier": 1.05,
+      "q_exec": 1.25,
+      "final_score": 93.8,
+      "reliability_100": 99.5,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE.md",
+      "raw_base_score": 1500,
+      "multi_repo_count": 2,
+      "multi_repo_multiplier": 1.05,
+      "task_total_xp": 1968.8
     }
   ]
 }
