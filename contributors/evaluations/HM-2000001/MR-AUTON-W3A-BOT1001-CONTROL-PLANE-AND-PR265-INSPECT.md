@@ -1,10 +1,10 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-AUTON-W3A-BOT1001-CONTROL-PLANE-AND-PR265-INSPECT
 
-- **مخزن:** `WORLD-OF-METARANG/ci-actions`
-- **شاخه علمی:** `devsecops-automation`
+- **مخزن:** `WORLD-OF-METARANG/task-hub`
+- **شاخه علمی:** `governance-task-ledger`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/ci-actions/pull/57
-- **تاریخ مرج:** 2026-12-23T12:44:52Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/task-hub/pull/188
+- **تاریخ مرج:** 2026-12-23T13:08:14Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
@@ -13,21 +13,21 @@
 | پوشش تست و کیفیت مهندسی (Gemini AI) | 25% | 98 |
 | بهره‌وری بازبینی کد (0 دور اصلاح) | 20% | 100 |
 | تحویل به‌موقع (SLA) | 15% | 95 |
-| مستندسازی و Conventional Commits | 15% | 98 |
-| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **98.5 / 1.24 / 310 XP** |
+| مستندسازی و Conventional Commits | 15% | 100 |
+| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **98.8 / 1.24 / 310 XP** |
 
 ---
 
-<!-- METARANG-AI-REVIEW {"task_uid":"MR-AUTON-W3A-BOT1001-CONTROL-PLANE-AND-PR265-INSPECT","citizen_id":"HM-2000001","head_sha":"beeb11d194c8cc75d58167c499c6126996608e55","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":98,"override":false,"audit_mode":"LLM:gemini-3.5-flash-lite"} -->
+<!-- METARANG-AI-REVIEW {"task_uid":"MR-AUTON-W3A-BOT1001-CONTROL-PLANE-AND-PR265-INSPECT","citizen_id":"HM-2000001","head_sha":"86bac5571699a01252e4a11195a8bf1a89c4a901","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":100,"override":false,"audit_mode":"LLM:gemini-3.5-flash-lite"} -->
 ### 🤖 گزارش گیت هوشمند انطباق تسک — Gemini AI Spec Gate (✅ PASS)
 
 | شاخص ارزیابی | نتیجه |
 | :--- | :---: |
 | انطباق با فیلدهای الزامی تسک | **✅ PASS** |
 | امتیاز کیفیت مهندسی | **98 / 100** |
-| امتیاز مستندسازی و خوانایی | **98 / 100** |
+| امتیاز مستندسازی و خوانایی | **100 / 100** |
 
 **تحلیل تخصصی (قابل ثبت در کارنامه مجری):**
-تغییرات این پول ریکوئست پیاده‌سازی کامل و امن گمردهای استقلال خودکار (GOV-AUTONOMY-15 / AUTON-01..06) و اکسترکتور احراز هویت‌شده GitHub App برای metarang-bot-1001[bot] را با رعایت دقیق محدودیت‌های حجم کد و آزمون‌های جامع به انجام رسانده است.
+تغییرات این پول ریکوئست با موفقیت استانداردهای حاکمیتی قانون GOV-AUTONOMY-15 (نسخه ۲.۶.۰) و موتور اجرایی ربات BOT-1001 را پیاده‌سازی و اجرا می‌کند. تقسیم سود XP با نسبت دقیق ۶۴٪ به ربات و ۳۶٪ به ناظر انسانی بدون تورم، رعایت محدودیت خطوط کد (حداکثر ۱۴۰ خط برای فایل‌های worker جدید) و محافظت از قفل زیرساختی (infra-cutover-lock) به شکل کامل و بدون تخلف رعایت شده است.
 
 **تمامی الزامات اصلی تسک پوشش داده شده‌اند.**
