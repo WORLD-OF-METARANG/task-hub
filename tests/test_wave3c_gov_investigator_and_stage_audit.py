@@ -68,6 +68,17 @@ class TestClaimVerifier(unittest.TestCase):
         res = [r for r in cv.verify("news.json fallback masks upstream 500 instead of 503", str(self.root), {}) if r["claim_id"] == "C2"]
         self.assertFalse(res[0]["defect_present_in_tree"])
 
+    def test_robots_admin_probe_clears_after_unification(self):
+        packet = {"topology": {"file_collisions": [{"route": "/robots.txt", "files": ["public/robots.txt", "src/app/robots.ts"]}]}}
+        write(self.root, "public/robots.txt", "User-agent: *\n")
+        write(self.root, "src/lib/seo/url-guard.ts", "export const x = 1;\n")
+        before = [r for r in cv.verify("robots.txt X-Robots-Tag admin", str(self.root), packet) if r["claim_id"] == "C3"][0]
+        self.assertTrue(before["defect_present_in_tree"])
+        (self.root / "public/robots.txt").unlink()
+        write(self.root, "src/lib/seo/url-guard.ts", "const ADMIN_PANEL_RE = /admin/;\n")
+        after = [r for r in cv.verify("robots.txt X-Robots-Tag admin", str(self.root), {}) if r["claim_id"] == "C3"][0]
+        self.assertFalse(after["defect_present_in_tree"])
+
     def test_gsc_cap_is_feasibility_bounded_with_persian_digits(self):
         res = cv.verify("لیست کامل ۵٬۲۲۶ URL و export جدول GSC", str(self.root), {})
         c7 = [r for r in res if r["claim_id"] == "C7"]

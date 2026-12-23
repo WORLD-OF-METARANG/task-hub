@@ -44,7 +44,7 @@ def p_news_fallback(root: str, _: dict) -> tuple[bool, list[str]]:
 def p_robots_and_admin(root: str, packet: dict) -> tuple[bool, list[str]]:
     coll = [c for c in packet.get("topology", {}).get("file_collisions", []) if c["route"] == "/robots.txt"]
     live = bool(coll) and (Path(root) / "public/robots.txt").is_file()
-    no_admin_hdr = not grep(root, "src/lib/seo/url-guard.ts", r"ADMIN_NOINDEX|/admin") and (Path(root) / "src/lib/seo/url-guard.ts").is_file()
+    no_admin_hdr = not grep(root, "src/lib/seo/url-guard.ts", r"ADMIN_PANEL_RE|ADMIN_NOINDEX") and (Path(root) / "src/lib/seo/url-guard.ts").is_file()
     return live or no_admin_hdr, [f for c in coll for f in c["files"]] + (["src/lib/seo/url-guard.ts:0 (no admin final-hop X-Robots-Tag)"] if no_admin_hdr else [])
 
 
