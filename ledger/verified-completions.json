@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-23T12:44:59.445Z",
+  "updated_at": "2026-12-23T12:45:20Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -6647,18 +6647,18 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/executive-specs/pull/32",
       "merged_at": "2026-12-23T12:42:39Z",
       "base_score": 250,
-      "gamma_multiplier": 1,
+      "gamma_multiplier": 1.05,
       "q_exec": 1.24,
-      "final_score": 310,
+      "final_score": 162.8,
       "reliability_100": 98,
       "review_rounds": 0,
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-AUTON-W3A-BOT1001-CONTROL-PLANE-AND-PR265-INSPECT.md",
       "raw_base_score": 250,
-      "multi_repo_count": 1,
-      "multi_repo_multiplier": 1,
-      "task_total_xp": 310
+      "multi_repo_count": 2,
+      "multi_repo_multiplier": 1.05,
+      "task_total_xp": 325.5
     },
     {
       "task_uid": "MR-AUTON-W3A-BOT1001-CONTROL-PLANE-AND-PR265-INSPECT",
@@ -6671,7 +6671,7 @@
       "base_score": 250,
       "gamma_multiplier": 1.05,
       "q_exec": 1.24,
-      "final_score": 15.5,
+      "final_score": 162.7,
       "reliability_100": 98.5,
       "review_rounds": 0,
       "has_regression_test": true,
