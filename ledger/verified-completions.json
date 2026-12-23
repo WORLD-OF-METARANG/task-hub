@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-23T13:08:53Z",
+  "updated_at": "2026-12-23T13:40:01.695Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -6658,7 +6658,7 @@
       "raw_base_score": 250,
       "multi_repo_count": 3,
       "multi_repo_multiplier": 1.1,
-      "task_total_xp": 341.0
+      "task_total_xp": 341
     },
     {
       "task_uid": "MR-AUTON-W3A-BOT1001-CONTROL-PLANE-AND-PR265-INSPECT",
@@ -6680,7 +6680,7 @@
       "raw_base_score": 250,
       "multi_repo_count": 3,
       "multi_repo_multiplier": 1.1,
-      "task_total_xp": 341.0
+      "task_total_xp": 341
     },
     {
       "task_uid": "MR-AUTON-W3A-BOT1001-CONTROL-PLANE-AND-PR265-INSPECT",
@@ -6702,7 +6702,29 @@
       "raw_base_score": 250,
       "multi_repo_count": 3,
       "multi_repo_multiplier": 1.1,
-      "task_total_xp": 341.0
+      "task_total_xp": 341
+    },
+    {
+      "task_uid": "MR-AUTON-W3B-AUTO-RESPONDER-AND-SEO-404-STAGE-DELIVERY",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/189",
+      "merged_at": "2026-12-23T13:39:55Z",
+      "base_score": 250,
+      "gamma_multiplier": 1,
+      "q_exec": 1.23,
+      "final_score": 307.5,
+      "reliability_100": 95.6,
+      "review_rounds": 1,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-AUTON-W3B-AUTO-RESPONDER-AND-SEO-404-STAGE-DELIVERY.md",
+      "raw_base_score": 250,
+      "multi_repo_count": 1,
+      "multi_repo_multiplier": 1,
+      "task_total_xp": 307.5
     }
   ]
 }
