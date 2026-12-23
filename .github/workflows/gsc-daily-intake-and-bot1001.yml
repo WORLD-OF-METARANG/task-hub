@@ -54,6 +54,11 @@ on:
         required: false
         type: string
         default: "staging"
+      reviewers:
+        description: "Comma-separated reviewer logins for open_or_update_pr"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -107,6 +112,7 @@ jobs:
       pr_title: ${{ inputs.pr_title }}
       pr_head: ${{ inputs.pr_head }}
       pr_base: ${{ inputs.pr_base || 'staging' }}
+      reviewers: ${{ inputs.reviewers || '' }}
     secrets:
       BOT_1001_APP_ID: ${{ secrets.BOT_1001_APP_ID }}
       BOT_1001_APP_PRIVATE_KEY: ${{ secrets.BOT_1001_APP_PRIVATE_KEY }}

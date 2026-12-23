@@ -1,0 +1,91 @@
+name: "BOT-1001 Option-B PR Review Auto-Responder"
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_repo:
+        description: "Target repository under WORLD-OF-METARANG"
+        required: true
+        type: string
+      pr_number:
+        description: "Pull Request number"
+        required: true
+        type: string
+      comment_id:
+        description: "Triggering Tier-1 comment or review ID"
+        required: true
+        type: string
+      comment_type:
+        description: "issue_comment | pull_request_review | pull_request_review_comment"
+        required: false
+        type: string
+        default: "issue_comment"
+      reviewer_login:
+        description: "Authorized Tier-1 reviewer GitHub login"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bot-1001-pr-responder-${{ inputs.target_repo }}-${{ inputs.pr_number }}
+  cancel-in-progress: false
+
+jobs:
+  respond-to-tier1-review:
+    name: "Respond as metarang-bot-1001[bot]"
+    runs-on: ubuntu-latest
+    if: vars.AUTONOMY_KILL_SWITCH != 'true'
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout task-hub responder script
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: _task_hub
+
+      - name: Checkout ci-actions BOT-1001 token minter
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: WORLD-OF-METARANG/ci-actions
+          ref: v2
+          path: _ci_actions
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install cryptography
+        run: python3 -m pip install --quiet cryptography
+
+      - name: Mint scoped metarang-bot-1001[bot] installation token
+        id: mint
+        env:
+          AUTONOMY_KILL_SWITCH: ${{ vars.AUTONOMY_KILL_SWITCH || 'false' }}
+          BOT_1001_APP_ID: ${{ secrets.BOT_1001_APP_ID }}
+          BOT_1001_APP_PRIVATE_KEY: ${{ secrets.BOT_1001_APP_PRIVATE_KEY }}
+          TARGET_REPO: ${{ inputs.target_repo }}
+        run: |
+          python3 _ci_actions/scripts/mint_bot_1001_token.py --org WORLD-OF-METARANG --repos "$TARGET_REPO"
+
+      - name: Run isolated BOT-1001 review responder
+        env:
+          AUTONOMY_KILL_SWITCH: ${{ vars.AUTONOMY_KILL_SWITCH || 'false' }}
+          BOT_1001_TOKEN: ${{ steps.mint.outputs.token }}
+          GEMINI_API_KEY_POOL: ${{ secrets.GEMINI_API_KEY_POOL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TARGET_REPO: ${{ inputs.target_repo }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          COMMENT_ID: ${{ inputs.comment_id }}
+          COMMENT_TYPE: ${{ inputs.comment_type }}
+          REVIEWER_LOGIN: ${{ inputs.reviewer_login }}
+        run: |
+          python3 _task_hub/scripts/bot_1001_review_responder.py \
+            --org WORLD-OF-METARANG \
+            --repo "$TARGET_REPO" \
+            --pr-number "$PR_NUMBER" \
+            --comment-id "$COMMENT_ID" \
+            --comment-type "$COMMENT_TYPE" \
+            --reviewer-login "$REVIEWER_LOGIN"
