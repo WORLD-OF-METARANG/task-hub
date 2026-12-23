@@ -2,12 +2,8 @@
  * Deterministic GOV-DATA-14 (DATA-01..04) Worker Guard & Impact Manifest Generator.
  * Parity mirror of `ci-actions/scripts/data_sovereignty_gate.py` & `data_impact_manifest.py`.
  */
-export const ARCHITECT_LOGIN = "hosseinqadiri";
-export const ARCHITECT_CITIZEN_ID = "HM-2000001";
-export const ARCHITECT_DATA_TOKEN = "[ARCHITECT-DATA-APPROVED: HM-2000001]";
-export const HOLD_STATUS = "HOLD: ARCHITECT_DATA_ARBITRATION_REQUIRED";
-export const ARBITRATION_LABEL = "arbitration:architect-data-review";
-export const MANIFEST_MARKER = "<!-- METARANG-DATA-IMPACT-MANIFEST -->";
+export const ARCHITECT_LOGIN = "hosseinqadiri", ARCHITECT_CITIZEN_ID = "HM-2000001", ARCHITECT_DATA_TOKEN = "[ARCHITECT-DATA-APPROVED: HM-2000001]";
+export const HOLD_STATUS = "HOLD: ARCHITECT_DATA_ARBITRATION_REQUIRED", ARBITRATION_LABEL = "arbitration:architect-data-review", MANIFEST_MARKER = "<!-- METARANG-DATA-IMPACT-MANIFEST -->";
 const EXCL_RE = /(?:^|\/)(?:tests?|__tests__|fixtures?|testdata|mocks?|data_sovereignty_gate\.py|data_impact_manifest\.py|data-sovereignty-guard\.js|governance-constitution\.json|CONSTITUTION\.md)(?:\/|$)|\.(?:test|spec)\.[a-z0-9]+$|(?:^|\/)test_[^/]+\.py$|_test\.(?:go|py)$/i;
 const DATA_CLASSES = [
   ["ledger", /(?:^|\/)ledgers?\/.*\.json$/i], ["sql", /\.sql$/i],
@@ -45,11 +41,17 @@ export function classifyDataFile(path) {
   return (DATA_CLASSES.find(([, rx]) => rx.test(norm)) || [null])[0];
 }
 export function hasVerifiedArchitectApproval(reviews, headSha) {
-  return Boolean(headSha && Array.isArray(reviews)) && reviews.some((r) =>
-    String(r?.author || r?.user?.login || "").toLowerCase() === ARCHITECT_LOGIN &&
-    String(r?.state || "").toUpperCase() === "APPROVED" &&
-    String(r?.commit_id || "") === headSha && String(r?.body || "").includes(ARCHITECT_DATA_TOKEN)
-  );
+  if (typeof headSha !== "string" || !headSha.trim() || !Array.isArray(reviews)) return false;
+  const expectedSha = headSha.trim();
+  return reviews.some((r) => {
+    if (!r || typeof r !== "object") return false;
+    const login = typeof r.author === "string" ? r.author : (typeof r.user?.login === "string" ? r.user.login : "");
+    const isBot = String(r.user?.type || "").toLowerCase() === "bot";
+    return !isBot && login.trim().toLowerCase() === ARCHITECT_LOGIN &&
+      typeof r.state === "string" && r.state.trim().toUpperCase() === "APPROVED" &&
+      typeof r.commit_id === "string" && r.commit_id.trim() === expectedSha &&
+      typeof r.body === "string" && r.body.includes(ARCHITECT_DATA_TOKEN);
+  });
 }
 export function scanDataSovereigntyPrFiles(files = [], reviews = [], headSha = "") {
   const vetoes = [], data03Reasons = [], additiveHits = [], dataFiles = new Set();

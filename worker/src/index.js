@@ -1930,10 +1930,13 @@ async function handleGithubWebhook(request, env, ctx) {
 
   // C0a. GOV-DATA-14 (DATA-03): Immediate re-evaluation on personal Architect APPROVED review
   if (event === "pull_request_review" && prActionLower === "submitted" && payload.pull_request && payload.review) {
-    const revAuthor = String(payload.review.user?.login || "").toLowerCase();
-    const revState = String(payload.review.state || "").toLowerCase();
+    const revAuthor = String(payload.review.user?.login || "").trim().toLowerCase();
+    const revIsBot = String(payload.review.user?.type || "").toLowerCase() === "bot";
+    const revState = String(payload.review.state || "").trim().toLowerCase();
     const revBody = String(payload.review.body || "");
-    if (revAuthor === "hosseinqadiri" && revState === "approved" && revBody.includes("[ARCHITECT-DATA-APPROVED: HM-2000001]")) {
+    const revCommit = String(payload.review.commit_id || "").trim();
+    const prHead = String(payload.pull_request.head?.sha || "").trim();
+    if (!revIsBot && revAuthor === "hosseinqadiri" && revState === "approved" && revCommit && revCommit === prHead && revBody.includes("[ARCHITECT-DATA-APPROVED: HM-2000001]")) {
       const arbRes = await runPullRequestArbitration(env, {
         action: "synchronize",
         repository: payload.repository,
