@@ -44,6 +44,7 @@ import {
   isInfraLockedIssue,
   enforceInfraCutoverLockOnClose,
 } from "./infra-cutover-lock.js";
+import { dispatchBot1001PrResponder } from "./bot-review-dispatcher.js";
 import {
   isAccountabilityAppealIssue,
   isAppealSlashCommand,
@@ -1899,6 +1900,16 @@ async function handleGithubWebhook(request, env, ctx) {
       });
       return jsonResp({ status: "roster_updated", task_uid: taskUid });
     }
+    if (payload.issue?.pull_request) {
+      const botResp = await dispatchBot1001PrResponder(env, payload, event, { ghFetch });
+      return jsonResp({ status: botResp.dispatched ? "bot1001_responder_dispatched" : "ignored", ...botResp });
+    }
+  }
+
+  // B2. Option B PR inline review comment auto-responder
+  if (event === "pull_request_review_comment" && payload.action === "created") {
+    const botResp = await dispatchBot1001PrResponder(env, payload, event, { ghFetch });
+    return jsonResp({ status: botResp.dispatched ? "bot1001_responder_dispatched" : "ignored", ...botResp });
   }
 
   // C. Merged Pull Request -> Real 5-KPI Calculation + AI Evaluation Archival + Resume Ledger
@@ -1958,7 +1969,7 @@ async function handleGithubWebhook(request, env, ctx) {
     return jsonResp({ status: "arbitration_evaluated", ...arbRes });
   }
 
-  // C0a. GOV-DATA-14 (DATA-03): Immediate re-evaluation on personal Architect APPROVED review
+  // C0a. GOV-DATA-14 (DATA-03) + Option B PR Review Auto-Responder
   if (event === "pull_request_review" && prActionLower === "submitted" && payload.pull_request && payload.review) {
     const revAuthor = String(payload.review.user?.login || "").trim().toLowerCase();
     const revIsBot = String(payload.review.user?.type || "").toLowerCase() === "bot";
@@ -1986,7 +1997,8 @@ async function handleGithubWebhook(request, env, ctx) {
       }
       return jsonResp({ status: "architect_data_review_evaluated", ...arbRes });
     }
-    return jsonResp({ status: "ignored", reason: "non_architect_data_review" });
+    const botResp = await dispatchBot1001PrResponder(env, payload, event, { ghFetch });
+    return jsonResp({ status: botResp.dispatched ? "bot1001_responder_dispatched" : "ignored", ...botResp });
   }
 
   // C0b. Post-Close / Post-Merge Automatic TH-04 Queue Unblock & Branch Update

@@ -4,8 +4,8 @@
  */
 
 export const TASK_HUB_ALLOWED_WEBHOOK_EVENTS = Object.freeze([
-  "repository", "issues", "issue_comment", "pull_request", "pull_request_review", "workflow_run",
-  "star", "discussion", "discussion_comment", "release",
+  "repository", "issues", "issue_comment", "pull_request", "pull_request_review", "pull_request_review_comment",
+  "workflow_run", "star", "discussion", "discussion_comment", "release",
 ]);
 
 export const TASK_HUB_ALLOWED_EVENTS_SET = new Set(TASK_HUB_ALLOWED_WEBHOOK_EVENTS);
