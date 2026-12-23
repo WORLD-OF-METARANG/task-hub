@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-23T07:11:20Z",
+  "updated_at": "2026-12-23T07:11:31Z",
   "total_events": 292,
   "items": [
     {
@@ -9501,13 +9501,15 @@
       "summaryFa": "### ۱. دامنه تسک، مخزن هدف و جایگاه معماری در اکوسیستم ۴۱ مخزنی\n\nتسک `MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE` (زیرمجموعه اپیک `EP-INFRA-00` در سطح تخصصی `L4-architect`) روی مخزن `WORLD-OF-METARANG/github-bale-router` در لایه معماری `edge` و شاخه علمی `notification-routing` از زیست‌بوم ۴۱ مخزنی WORLD-OF-METARANG (متاورس رنگ) متمرکز است. عنوان و مأموریت اجرایی: «Atomic Autonomy Wave 1: Cloudflare Burn Arrest, Cascade Breaker & >1MB Ledger Rescue». پشته فنی این مخزن مبتنی بر cloudflare-worker runtime stack (پروفایل CI: `cloudflare-worker`) بوده و هماهنگی میان‌مخزنی آن با `WORLD-OF-METARANG/task-hub` و `WORLD-OF-METARANG/ci-actions` برقرار می‌شود.\n\n### ۲. خروجی‌های مستند، ماژول‌های درگیر و معیارهای پذیرش واقعی\n\nالزامات فنی و معیارهای پذیرش استخراج‌شده از سند مرجع گیت‌هاب برای شناسه `MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE` شامل موارد زیر است: (1) Task-UID: MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE؛ (2) Citizen-ID: HM-2000001؛ (3) Hub Reference: Refs WORLD-OF-METARANG/task-hub#178؛ (4) Sub-Issue: Closes WORLD-OF-METARANG/github-bale-router#47؛ (5) Modular Early Event Allowlist & Payload Size Ceiling (src/webhook-guard.js, 123 LOC, worker.js):؛ (6) Immediately rejects non-allowlisted X-GitHub-Event types (checkrun, checksuite, workflowjob, status, deployment, deploymentstatus, pagebuild) at webhook entry with fast 202 Accepted ({\"ignored\": true,. فایل‌ها، اسکریپت‌ها و ماژول‌های کلیدی درگیر در این تغییر شامل `src/webhook-guard.js`، `worker.js`، `tests/webhook-guard.test.mjs`، `42/42`، `kv-seed.json`، `deploy-worker.yml`، `modular_anti_hardcode_auditor.py` هستند. تمامی تغییرات همراه با تست‌های واحد تکرارپذیر و سند تحویل دوزبانه در مسیر `docs/tasks/MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE/README.md` ثبت می‌شوند تا هم توسعه‌دهندگان و هم عامل‌های هوشمند Gemini CLI امکان راستی‌آزمایی دقیق خروجی‌ها را داشته باشند.\n\n### ۳. دروازه‌های کنترل کیفیت CI/CD، امنیت Zero-Override و شعاع اثر\n\nتمامی تغییرات مرتبط با `MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE` پیش از ادغام در شاخه حفاظت‌شده `main` مخزن `WORLD-OF-METARANG/github-bale-router` توسط `WORLD-OF-METARANG/ci-actions@v2` در چهار گیت بدون استثنا ممیزی می‌شوند: گیت `governance` برای کنترل عنوان استاندارد، امضای حقوقی DCO، شناسه شهروندی و اتصال ایشو در `task-hub`؛ گیت `auto-ci` برای اجرای سوئیت تست و بیلد اختصاصی `cloudflare-worker`؛ گیت `security-gate` شامل Gitleaks، Semgrep SAST، Trivy و پین ۴۰ کاراکتری اکشن‌ها؛ و گیت `gemini-spec-hard-gate` جهت انطباق خط‌به‌خط کد با معیارهای پذیرش.\n\n### ۴. همگام‌سازی عملیاتی، شیت ۲۲ ستونی رسانه و ردیابی میان‌مخزنی\n\nوضعیت چرخه حیات تسک `MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE` به‌صورت خودکار از `WORLD-OF-METARANG/task-hub` در صف `ledger/discussions-publication-queue.json`، دیسکاشن‌های رسمی `WORLD-OF-METARANG/metarang-media` و تب ۲۲ ستونی `Discussions_Queue` در گوگل شیت مرکزی تحت قفل `SHEET_PUBLISH_LOCKED` همگام‌سازی می‌شود و ستون‌های بازنشر انسانی (P تا U شامل لینکدین، مدیوم/ساب‌استک، اینستاگرام، پرتال خبری، یوتیوب و دانشگاه متاورس) را کاملاً حفظ می‌کند. لینک مرجع: https://github.com/WORLD-OF-METARANG/github-bale-router/pull/48.\n\n### ۵. کارنامه متخصص، وضعیت چرخه حیات و تسویه امتیاز XP\n\nوضعیت فعلی: **[COMPLETED / تکمیل‌شده]**. متخصص @hosseinqadiri (شناسه شهروندی `HM-2000001`) تسک `MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE` را در مخزن `WORLD-OF-METARANG/github-bale-router` (https://github.com/WORLD-OF-METARANG/github-bale-router/pull/48) با عبور کامل از چهار گیت اجباری ادغام نمود و امتیاز تأییدشده **+1875 XP** (امتیاز پایه 1500 با ضریب کیفیت `Q_exec=1.25`) در دفترکل `ledger/verified-completions.json` و رزومه بین‌المللی متن‌باز ایشان ثبت شد.\n\n### ۶. بسته خبری و خلاصه اختصاصی برای تیم محتوا و رسانه‌ها\n\nمحور خبر فنی برای `MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE`: «Atomic Autonomy Wave 1: Cloudflare Burn Arrest, Cascade Breaker & >1MB Ledger Rescue» در مخزن `WORLD-OF-METARANG/github-bale-router` با تکیه بر cloudflare-worker runtime stack و ماژول‌های `src/webhook-guard.js`، `worker.js`، `tests/webhook-guard.test.mjs`، `42/42`، `kv-seed.json`، `deploy-worker.yml`، `modular_anti_hardcode_auditor.py`. این دستاورد در شاخه علمی `notification-routing` آماده بازنشر تخصصی در لینکدین، مقالات تحلیلی مدیوم و ساب‌استک، پرتال خبری متارنگ و دانشگاه متاورس است.",
       "deliveredRepos": [
         "github-bale-router",
-        ".github"
+        ".github",
+        "task-hub"
       ],
       "qExec": 1.25,
       "mergedAt": "2026-12-23T06:59:08Z",
       "prUrls": [
         "https://github.com/WORLD-OF-METARANG/github-bale-router/pull/48",
-        "https://github.com/WORLD-OF-METARANG/.github/pull/17"
+        "https://github.com/WORLD-OF-METARANG/.github/pull/17",
+        "https://github.com/WORLD-OF-METARANG/task-hub/pull/179"
       ],
       "totalProseWords": 874,
       "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/339",
