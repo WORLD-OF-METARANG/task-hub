@@ -52,6 +52,7 @@ import {
   buildDataSovereigntyAlertCard,
 } from "./data-sovereignty-guard.js";
 import { evaluateAutonomyGuard } from "./autonomy-identity-guard.js";
+import { extractTaskUid as extractLinkageTaskUid, fetchLinkedStagingContext } from "./stage-qa-linkage.js";
 
 export const ARBITRATION_CHECK_NAME = "governance-arbitration-quorum";
 export const DEFAULT_EVALUATION_KIND = "arbitration-quorum";
@@ -1265,6 +1266,13 @@ export function evaluateFiveVaultArbitration(context = {}) {
     linkedIssue: context?.linkedIssue || null,
     infraLockedIssues: context?.infraLockedIssues || [],
     rosterVerifiedLogins: context?.rosterVerifiedLogins || [],
+    headRef: context?.prHeadRef || "",
+    stagingHeadSha: context?.stageHeadSha || "",
+    linkedStagingPrs: context?.linkedStagingPrs || [],
+    openStageQaDeltaPrs: context?.openStageQaDeltaPrs || [],
+    linkFailed: Boolean(context?.stageQaLinkFailed),
+    codeownersLogins: context?.codeownersLogins || [],
+    domainTeamLogins: context?.domainTeamLogins || [],
   });
   for (const fMsg of autonomyEval.findings || []) {
     const codeMatch = String(fMsg).match(/^(AUTON-0[1-6])/);
@@ -2238,7 +2246,18 @@ export async function runPullRequestArbitration(env, payload, helpers, options =
     }
   }
 
+  let stageQaLinkage = {};
+  if (isPromoCandidate && (isBotAuthor || /^metarang-bot-1001/i.test(prAuthor))) {
+    try {
+      stageQaLinkage = await fetchLinkedStagingContext(env, helpers.ghFetch, { org, repo: repoSlug, taskUid: extractLinkageTaskUid(pr.body), stageBranch });
+    } catch (linkErr) {
+      console.warn(`Stage-QA linkage lookup failed for ${repoSlug}#${prNumber} (fail-closed):`, linkErr?.message || linkErr);
+      stageQaLinkage = { stageQaLinkFailed: true };
+    }
+  }
+
   const evaluation = evaluateFiveVaultArbitration({
+    ...stageQaLinkage,
     repo: repoSlug,
     prNumber,
     prTitle: pr.title || "",

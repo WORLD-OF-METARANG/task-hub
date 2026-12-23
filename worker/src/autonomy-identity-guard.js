@@ -5,13 +5,12 @@
 export const BOT_1001_LOGIN = "metarang-bot-1001[bot]";
 export const BOT_1001_CITIZEN_ID = "BOT-1001";
 export const BOT_1001_APP_ID = 6357994;
-export const ARCHITECT_LOGIN = "hosseinqadiri";
+export { ARCHITECT_LOGIN } from "./tier1-reviewers.js";
 export const RCA_DOSSIER_MARKER = "<!-- METARANG-RCA-DOSSIER -->";
 export const INFRA_LOCK_MARKER = "<!-- METARANG-INFRA-LOCK -->";
 export const INFRA_LOCK_LABEL = "infra:architect-lock";
 
 const BOT_1001_CLAIM_RE = /\*?\*?Citizen-ID:?\*?\*?:?\s*`?(BOT-1001)`?/i;
-const BOT_REPLY_RE = /<!--\s*METARANG-BOT-REVIEW-REPLY:\s*(\d+)\s*-->/gi;
 const RCA_DOSSIER_RE = /<!--\s*METARANG-RCA-DOSSIER(?::[^>]*)?\s*-->/i;
 const CLOSES_REF_RE = /\b(?:Closes|Fixes|Resolves)\s+(?:WORLD-OF-METARANG\/)?([a-z0-9._-]+)?#(\d+)\b/gi;
 
@@ -28,49 +27,10 @@ export function isVerifiedBot1001(login, userType = "") {
 export function claimsBot1001Identity(prBody) {
   return BOT_1001_CLAIM_RE.test(String(prBody || ""));
 }
-export function computeTier1AuthorizedReviewers(verifiedHumans = null, codeowners = null, domainTeamLogins = null) {
-  const norm = (xs) => new Set([...(xs || [])].map((u) => String(u || "").trim().toLowerCase()).filter(Boolean));
-  const verified = norm(verifiedHumans);
-  const owners = norm(codeowners);
-  const team = norm(domainTeamLogins);
-  const repoScoped = new Set([...owners, ...team]);
-  if (repoScoped.size > 0) {
-    const out = new Set([ARCHITECT_LOGIN, ...owners]);
-    for (const u of repoScoped) if (verified.size === 0 || verified.has(u)) out.add(u);
-    return out;
-  }
-  return verified.size > 0 ? new Set([ARCHITECT_LOGIN, ...verified]) : new Set([ARCHITECT_LOGIN]);
-}
-export function findUnansweredHumanComments(prComments = [], prReviewComments = [], allowedHumans = null, codeowners = null, domainTeamLogins = null) {
-  const entries = [];
-  for (const list of [prComments || [], prReviewComments || []]) {
-    for (const item of list) {
-      if (!item || typeof item !== "object" || item.id == null) continue;
-      const login = String(item.user?.login || item.author || "").trim();
-      const userType = String(item.user?.type || item.user_type || "").trim().toLowerCase();
-      const body = String(item.body || "").trim();
-      if (!login || !body) continue;
-      entries.push({ id: Number(item.id), login, loginLower: login.toLowerCase(), userType, body, createdAt: String(item.created_at || "") });
-    }
-  }
-  entries.sort((a, b) => (a.createdAt < b.createdAt ? -1 : a.createdAt > b.createdAt ? 1 : a.id - b.id));
-  const replyPos = new Map();
-  for (const e of entries) {
-    if (e.loginLower !== BOT_1001_LOGIN) continue;
-    for (const m of e.body.matchAll(BOT_REPLY_RE)) {
-      replyPos.set(Number(m[1]), `${e.createdAt}#${String(e.id).padStart(16, "0")}`);
-    }
-  }
-  const allowSet = computeTier1AuthorizedReviewers(allowedHumans, codeowners, domainTeamLogins);
-  const unanswered = [];
-  for (const e of entries) {
-    if (e.userType === "bot" || e.loginLower.endsWith("[bot]") || !allowSet.has(e.loginLower)) continue;
-    const myPos = `${e.createdAt}#${String(e.id).padStart(16, "0")}`;
-    const rPos = replyPos.get(e.id);
-    if (!rPos || rPos <= myPos) unanswered.push({ comment_id: e.id, author: e.login, created_at: e.createdAt });
-  }
-  return unanswered;
-}
+export { computeTier1AuthorizedReviewers } from "./tier1-reviewers.js";
+export { findUnansweredHumanComments } from "./unanswered-comments.js";
+import { findUnansweredHumanComments } from "./unanswered-comments.js";
+import { evaluatePromotionLifecycle } from "./stage-qa-linkage.js";
 
 export function evaluateAutonomyGuard(ctx = {}) {
   const repo = String(ctx.repo || "").trim().toLowerCase();
@@ -121,6 +81,10 @@ export function evaluateAutonomyGuard(ctx = {}) {
       ruleCodes.push("AUTON-06");
       findings.push(`AUTON-06: UNANSWERED_HUMAN_REVIEW_COMMENT [${unanswered.map((u) => u.comment_id).join(", ")}].`);
     }
+  }
+  if (verifiedBot && baseRef === "main" && String(ctx.headRef || ctx.pr_head_ref || "").trim().toLowerCase() === "staging") {
+    const promo = evaluatePromotionLifecycle({ ...ctx, stagingHeadSha: ctx.stagingHeadSha || headSha });
+    for (const f of promo.findings) { ruleCodes.push("AUTON-06"); findings.push(f); }
   }
   const lockedNums = new Set((ctx.infraLockedIssues || []).map((n) => String(n).replace(/^#/, "")));
   const li = ctx.linkedIssue;
