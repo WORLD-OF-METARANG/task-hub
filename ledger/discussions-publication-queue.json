@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-23T06:59:29Z",
+  "updated_at": "2026-12-23T07:00:34.680Z",
   "total_events": 292,
   "items": [
     {
@@ -9478,10 +9478,10 @@
     },
     {
       "canonicalId": "TASK:MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE",
-      "discussionNumber": null,
+      "discussionNumber": 339,
       "sheetRow": 293,
-      "status": "QUEUED",
-      "bale_notified": false,
+      "status": "PUBLISHED",
+      "bale_notified": true,
       "titleEn": "[COMPLETED] MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE: feat(bale-router): early event allowlist 202 pruning, 512KB payload guard & Gemini 2.5 translation gate (MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE) — Verified +1875 XP (gith",
       "titleFa": "[تکمیل‌شده] [MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE] Atomic Autonomy Wave 1: Cloudflare Burn Arrest, Cascade Breaker & >1MB Ledger Rescue (+1875 XP در github-bale-router)",
       "categorySlug": "tasks",
@@ -9507,7 +9507,10 @@
       "prUrls": [
         "https://github.com/WORLD-OF-METARANG/github-bale-router/pull/48"
       ],
-      "totalProseWords": 874
+      "totalProseWords": 874,
+      "discussionUrl": "https://github.com/orgs/WORLD-OF-METARANG/discussions/339",
+      "publishedAt": "2026-12-23T07:00:34.680Z",
+      "bale_notified_at": "2026-12-23T07:00:34.680Z"
     }
   ]
 }
