@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-23T16:18:18.636Z",
+  "updated_at": "2026-12-23T16:18:46Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -6779,18 +6779,18 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/ci-actions/pull/61",
       "merged_at": "2026-12-23T15:59:22Z",
       "base_score": 250,
-      "gamma_multiplier": 1,
+      "gamma_multiplier": 1.05,
       "q_exec": 1.23,
-      "final_score": 307.5,
+      "final_score": 159.4,
       "reliability_100": 97,
       "review_rounds": 0,
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-AUTON-W3C-GOV-GRAPH-INVESTIGATOR-AND-STAGE-QA.md",
       "raw_base_score": 250,
-      "multi_repo_count": 1,
-      "multi_repo_multiplier": 1,
-      "task_total_xp": 307.5
+      "multi_repo_count": 2,
+      "multi_repo_multiplier": 1.05,
+      "task_total_xp": 318.9
     },
     {
       "task_uid": "MR-AUTON-W3C-GOV-GRAPH-INVESTIGATOR-AND-STAGE-QA",
@@ -6803,7 +6803,7 @@
       "base_score": 250,
       "gamma_multiplier": 1.05,
       "q_exec": 1.2,
-      "final_score": 11.4,
+      "final_score": 159.5,
       "reliability_100": 91.5,
       "review_rounds": 0,
       "has_regression_test": true,
