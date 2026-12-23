@@ -372,6 +372,9 @@ function isRoutineIgnoredWebhook(event, payload) {
   if (evt === "pull_request") {
     const act = String(payload?.action || "").toLowerCase();
     if (act === "closed" && payload?.pull_request?.merged) return false;
+    if (act === "edited") {
+      return !(payload?.changes?.body !== undefined || payload?.changes?.base !== undefined);
+    }
     return !["opened", "synchronize", "reopened", "closed", "ready_for_review", "assigned", "labeled"].includes(act);
   }
   return false;
@@ -1911,10 +1914,14 @@ async function handleGithubWebhook(request, env, ctx) {
     return jsonResp({ status: "workflow_run_processed", repo: repoSlug, prs_checked: wfPrs.length, kv_writes: 0, kv_lists: 0 });
   }
 
-  // C0. Control-Plane 5-Vault Governance Arbitration Council & Auto-Metadata (opened, synchronize, reopened)
+  // C0. Control-Plane 5-Vault Governance Arbitration Council & Auto-Metadata (opened, synchronize, reopened, edited body/base)
+  const prActionLower = String(payload.action || "").toLowerCase();
+  const isEditedBodyOrBase =
+    prActionLower === "edited" &&
+    (payload?.changes?.body !== undefined || payload?.changes?.base !== undefined);
   if (
     event === "pull_request" &&
-    ["opened", "synchronize", "reopened"].includes(String(payload.action || "").toLowerCase()) &&
+    (["opened", "synchronize", "reopened"].includes(prActionLower) || isEditedBodyOrBase) &&
     payload.pull_request
   ) {
     const arbRes = await runPullRequestArbitration(env, payload, { ...MEDIA_HELPERS, notifyBale });
@@ -2080,6 +2087,43 @@ async function handleGithubWebhook(request, env, ctx) {
       return jsonResp(ciSyncResults ? { status: "ci_synced", ...ciSyncResults } : { status: "ignored", reason: "not_hub_tracked_pr" });
     }
 
+    // Citizen-ID ownership anti-spoof verification against schema/citizen-roster.json
+    const prAuthorLogin = String(pr.user?.login || "").trim().toLowerCase();
+    try {
+      const rosterFile = await getRepoFile(env, env.HUB_REPO, "schema/citizen-roster.json", env.HUB_BRANCH).catch(() => null);
+      if (rosterFile?.text && prAuthorLogin) {
+        const rosterDoc = JSON.parse(rosterFile.text);
+        const citizens = Array.isArray(rosterDoc?.citizens) ? rosterDoc.citizens : [];
+        const byCid = citizens.find((c) => String(c.citizen_id || "").toUpperCase() === citizenId);
+        const byLogin = citizens.find((c) => String(c.github_login || "").toLowerCase() === prAuthorLogin);
+        if (byCid && byCid.anti_spoof_locked !== false && String(byCid.github_login || "").toLowerCase() !== prAuthorLogin) {
+          return jsonResp({
+            status: "rejected",
+            reason: "ID_SPOOF_VETO",
+            citizen_id: citizenId,
+            claimed_by: prAuthorLogin,
+            registered_owner: byCid.github_login,
+          }, 403);
+        }
+        if (
+          byLogin &&
+          byLogin.citizen_id &&
+          ["CLAIMED", "ROSTER_VERIFIED"].includes(String(byLogin.status || "").toUpperCase()) &&
+          String(byLogin.citizen_id).toUpperCase() !== citizenId
+        ) {
+          return jsonResp({
+            status: "rejected",
+            reason: "ID_SPOOF_VETO",
+            citizen_id: citizenId,
+            claimed_by: prAuthorLogin,
+            expected_citizen_id: byLogin.citizen_id,
+          }, 403);
+        }
+      }
+    } catch (rosterErr) {
+      console.warn("citizen-roster.json anti-spoof check warning:", rosterErr?.message || rosterErr);
+    }
+
     // Fetch PR reviews to count CHANGES_REQUESTED rounds
     const reviews = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repoName}/pulls/${pr.number}/reviews`);
     const changeRounds = reviews.filter((r) => r.state === "CHANGES_REQUESTED").length;
@@ -2106,9 +2150,20 @@ async function handleGithubWebhook(request, env, ctx) {
       }
     }
 
-    // Fetch PR comments to extract Gemini AI Spec Gate evaluation JSON & summary
+    // Fetch PR comments to extract verified bot-authored Gemini AI Spec Gate evaluation JSON & summary
+    const TRUSTED_AI_REVIEW_BOTS = new Set([
+      "github-actions[bot]",
+      "world-of-metarang-governance-app[bot]",
+    ]);
     const comments = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repoName}/issues/${pr.number}/comments`);
-    const aiComments = comments.filter((c) => (c.body || "").includes("<!-- METARANG-AI-REVIEW"));
+    const aiComments = (Array.isArray(comments) ? comments : []).filter((c) => {
+      const login = String(c?.user?.login || "").toLowerCase();
+      return (
+        c?.user?.type === "Bot" &&
+        TRUSTED_AI_REVIEW_BOTS.has(login) &&
+        (c.body || "").includes("<!-- METARANG-AI-REVIEW")
+      );
+    });
     const latestAiComment = aiComments.length ? aiComments[aiComments.length - 1].body : "";
     let aiMeta = { quality_score_0_100: 85, kpi_docs_0_100: 85, passed: true, override: false };
     const aiJsonMatch = latestAiComment.match(/<!--\s*METARANG-AI-REVIEW\s*(\{.*?\})\s*-->/);
