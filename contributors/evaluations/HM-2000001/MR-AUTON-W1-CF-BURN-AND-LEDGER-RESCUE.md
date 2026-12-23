@@ -1,10 +1,10 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE
 
-- **مخزن:** `WORLD-OF-METARANG/.github`
-- **شاخه علمی:** `governance-org-profile`
+- **مخزن:** `WORLD-OF-METARANG/task-hub`
+- **شاخه علمی:** `governance-task-ledger`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/.github/pull/17
-- **تاریخ مرج:** 2026-12-23T07:10:38Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/task-hub/pull/179
+- **تاریخ مرج:** 2026-12-23T07:11:31Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
@@ -13,21 +13,21 @@
 | پوشش تست و کیفیت مهندسی (Gemini AI) | 25% | 98 |
 | بهره‌وری بازبینی کد (0 دور اصلاح) | 20% | 100 |
 | تحویل به‌موقع (SLA) | 15% | 100 |
-| مستندسازی و Conventional Commits | 15% | 100 |
-| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **99.5 / 1.25 / 1875 XP** |
+| مستندسازی و Conventional Commits | 15% | 99 |
+| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **99.3 / 1.25 / 1875 XP** |
 
 ---
 
-<!-- METARANG-AI-REVIEW {"task_uid":"MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE","citizen_id":"HM-2000001","head_sha":"378cf6f65b9c1efac1f2abb6e9054705f8807c34","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":100,"override":false,"audit_mode":"LLM:gemini-3.5-flash-lite"} -->
+<!-- METARANG-AI-REVIEW {"task_uid":"MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE","citizen_id":"HM-2000001","head_sha":"e178f2bd105eee8841616e705a0a5e3e3e92bb6f","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":99,"override":false,"audit_mode":"LLM:gemini-3.5-flash-lite"} -->
 ### 🤖 گزارش گیت هوشمند انطباق تسک — Gemini AI Spec Gate (✅ PASS)
 
 | شاخص ارزیابی | نتیجه |
 | :--- | :---: |
 | انطباق با فیلدهای الزامی تسک | **✅ PASS** |
 | امتیاز کیفیت مهندسی | **98 / 100** |
-| امتیاز مستندسازی و خوانایی | **100 / 100** |
+| امتیاز مستندسازی و خوانایی | **99 / 100** |
 
 **تحلیل تخصصی (قابل ثبت در کارنامه مجری):**
-این پول ریکوئست مانیفست استاندارد Webhookهای سازمانی و قوانین WAF ابری Cloudflare را با موفقیت و مطابق با استانداردهای سخت‌گیرانه پروژه پیاده‌سازی کرده است. تست‌های پایتون افزوده شده تمامی سناریوهای اعتبارسنچی رویدادهای پرحجم را پوشش می‌دهند و هیچ‌گونه نقص یا مغایرتی در معیارهای پذیرش مشاهده نشد.
+موج اول خودمختاری اتمیک (MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE) با موفقیت و کیفیت عالی پیاده‌سازی و بازبینی شد. قابلیت بازیابی فایل‌های لجر قطور بالای ۱ مگابایت از طریق Git Trees و Blobs، شکستن زنجیره کامیت‌های خودکار با [skip ci]، مدیریت تداخل‌های 409 و اصلاح زمان‌بندی کرون‌ها به‌طور کامل و دقیق انجام گرفته است.
 
 **تمامی الزامات اصلی تسک پوشش داده شده‌اند.**
