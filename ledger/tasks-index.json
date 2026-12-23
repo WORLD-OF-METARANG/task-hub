@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-23T03:01:04Z",
+  "updated_at": "2026-12-23T06:53:21.148Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -5967,6 +5967,21 @@
       "depends_on": [],
       "issue_number": 177,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/177",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE",
+      "epic_uid": "EP-INFRA-00",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "tier": "L4-architect",
+      "base_score": 1500,
+      "template_version": "v2.3.0",
+      "stage": "in-progress",
+      "sla_due": "2026-12-30T23:59:59Z",
+      "depends_on": [],
+      "issue_number": 178,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/178",
       "source": "google-sheets"
     }
   ]
