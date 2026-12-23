@@ -2,7 +2,7 @@ name: Automated SLA Deadline Warning & Stalled Task Unassign Watchdog
 
 on:
   schedule:
-    - cron: '15 */6 * * *'
+    - cron: '40 */6 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -35,7 +35,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Sweep Active Assignments for 24h SLA Warnings & Expired Locks (with GH006 Fallback PR)
+      - name: Sweep Active Assignments for 24h SLA Warnings & Expired Locks (with Rebase Retry & GH006 Fallback PR)
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
           GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
@@ -52,26 +52,45 @@ jobs:
             exit 0
           fi
           git commit -s -m "chore(sla): auto-update active assignments after SLA watchdog sweep [skip ci]"
-          set +e
-          PUSH_OUT=$(git push origin HEAD:main 2>&1)
-          PUSH_RC=$?
-          set -e
-          echo "${PUSH_OUT}"
-          if [ "${PUSH_RC}" -eq 0 ]; then
-            exit 0
-          fi
-          if echo "${PUSH_OUT}" | grep -qiE "GH006|protected branch|required status checks"; then
-            BRANCH="chore/auto-sla-watchdog"
-            git push --force origin "HEAD:refs/heads/${BRANCH}"
-            EXISTING=$(gh pr list --repo "${GITHUB_REPOSITORY}" --head "${BRANCH}" --base main --state open --json number --jq '.[0].number // empty')
-            if [ -z "${EXISTING}" ]; then
-              gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
-                --title "chore(sla): auto-update active assignments after SLA watchdog sweep" \
-                --body "- **Task-UID:** \`MR-PATH1-GOV-CLOSURE-WAVE-A\`\n- **Citizen-ID:** \`HM-2000001\`\n- Refs WORLD-OF-METARANG/task-hub#163\n\n- [x] **DCO Sign-Off:** Automated SLA watchdog sweep update.\n- [x] **License Agreement:** AGPL-3.0-only." \
-                --label "automation:auto-merge" || gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
-                --title "chore(sla): auto-update active assignments after SLA watchdog sweep" \
-                --body "- **Task-UID:** \`MR-PATH1-GOV-CLOSURE-WAVE-A\`\n- **Citizen-ID:** \`HM-2000001\`\n- Refs WORLD-OF-METARANG/task-hub#163\n\n- [x] **DCO Sign-Off:** Automated SLA watchdog sweep update.\n- [x] **License Agreement:** AGPL-3.0-only."
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main; then
+              set +e
+              PUSH_OUT=$(git push origin HEAD:main 2>&1)
+              PUSH_RC=$?
+              set -e
+              echo "${PUSH_OUT}"
+              if [ "${PUSH_RC}" -eq 0 ]; then
+                echo "Pushed SLA watchdog sweep on attempt ${attempt}/3."
+                exit 0
+              fi
+              if echo "${PUSH_OUT}" | grep -qiE "GH006|protected branch|required status checks"; then
+                BRANCH="chore/auto-sla-watchdog"
+                git push --force origin "HEAD:refs/heads/${BRANCH}"
+                EXISTING=$(gh pr list --repo "${GITHUB_REPOSITORY}" --head "${BRANCH}" --base main --state open --json number --jq '.[0].number // empty')
+                if [ -z "${EXISTING}" ]; then
+                  PR_BODY=$(cat <<'EOF'
+          - **Task-UID:** `MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE`
+          - **Citizen-ID:** `HM-2000001`
+          - Refs WORLD-OF-METARANG/task-hub#178
+
+          Automated `sla-watchdog.yml` fallback PR triggered because direct push to `main` was declined by `GH006` branch protection.
+
+          - [x] **DCO Sign-Off:** Automated SLA watchdog sweep update (DCO 1.1).
+          - [x] **License Agreement:** Contributions are licensed under `AGPL-3.0-only`.
+          EOF
+                  )
+                  gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
+                    --title "chore(sla): auto-update active assignments after SLA watchdog sweep" \
+                    --body "${PR_BODY}" \
+                    --label "automation:auto-merge" || gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
+                    --title "chore(sla): auto-update active assignments after SLA watchdog sweep" \
+                    --body "${PR_BODY}"
+                fi
+                exit 0
+              fi
             fi
-            exit 0
-          fi
-          exit "${PUSH_RC}"
+            git rebase --abort 2>/dev/null || true
+            sleep 3
+          done
+          echo "::error::Failed pushing SLA watchdog sweep after 3 attempts."
+          exit 1

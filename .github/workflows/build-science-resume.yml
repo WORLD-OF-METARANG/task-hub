@@ -1,11 +1,16 @@
 name: Rebuild Templates, Science Pages & Contributor Resumes
 
 on:
+  schedule:
+    - cron: '5,35 * * * *'
   push:
     branches: [main]
     paths:
       - "schema/**"
       - "ledger/**"
+      - "!ledger/discussions-publication-queue.json"
+      - "!ledger/sheets/**"
+      - "!ledger/rca-triage-ledger.json"
       - "contributors/evaluations/**"
   pull_request:
     branches: [main]
@@ -41,7 +46,7 @@ jobs:
         run: python scripts/verify_appeal_ownership.py
 
   rebuild-hub-on-main:
-    if: "github.event_name != 'pull_request' && !contains(github.event.head_commit.message, 'chore(hub): auto-sync')"
+    if: "github.event_name != 'pull_request' && (github.event_name != 'push' || (!contains(github.event.head_commit.message, 'chore(hub):') && !contains(github.event.head_commit.message, 'chore(media-queue):') && !contains(github.event.head_commit.message, 'chore(sheets):') && !contains(github.event.head_commit.message, 'chore(sla):') && !contains(github.event.head_commit.message, 'chore(rca):')))"
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -165,7 +170,7 @@ jobs:
               break
             fi
 
-            git commit -s -m "chore(hub): auto-sync templates, science index and verified resumes"
+            git commit -s -m "chore(hub): auto-sync templates, science index and verified resumes [skip ci]"
 
             if ! git fetch origin main || ! git rebase origin/main; then
               echo "::warning::Rebase race detected on attempt ${attempt}/3; aborting rebase and retrying cleanly on latest origin/main..."

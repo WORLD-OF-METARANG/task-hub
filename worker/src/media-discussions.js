@@ -99,11 +99,30 @@ export async function handleExternalMediaPublish(request, env, helpers) {
   return helpers.jsonResp({ status: "published", category: category_slug, discussion: disc });
 }
 
+export function isMediaRelevantWebhookEvent(event, payload, env) {
+  const evt = String(event || "").trim().toLowerCase();
+  const action = String(payload?.action || "").trim().toLowerCase();
+  if (evt === "star" && action === "created") return true;
+  if (evt === "discussion" && action === "created") return true;
+  if (evt === "discussion_comment" && action === "created") return true;
+  if (evt === "release" && action === "published") return true;
+  if (evt === "issues" && action === "labeled") {
+    const labelName = String(payload?.label?.name || "").toLowerCase();
+    return labelName.includes("bug") || labelName.includes("feature") || labelName === "status:approved";
+  }
+  return false;
+}
+
 export async function handleMediaWebhookEvent(event, payload, env, helpers) {
   const repoName = payload.repository?.name;
   const sender = payload.sender?.login;
   const isGovTaskPublish = event === "issues" && repoName === env.HUB_REPO && ["opened", "labeled"].includes(payload.action);
   if (!sender || (sender.endsWith("[bot]") && !isGovTaskPublish)) return null;
+
+  // Short-circuit BEFORE 4 GitHub GETs (loadMediaConfig) unless event/label actually targets metarang-media publication or credit accrual
+  if (!isMediaRelevantWebhookEvent(event, payload, env)) {
+    return null;
+  }
 
   const { categoriesCfg, state, stateSha, weights } = await loadMediaConfig(env, helpers);
   let pointsToAdd = 0;

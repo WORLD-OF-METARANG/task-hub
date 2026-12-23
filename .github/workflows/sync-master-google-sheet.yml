@@ -16,7 +16,6 @@ on:
     paths:
       - 'schema/master-sheet-contract.json'
       - 'schema/repo-registry.json'
-      - 'ledger/sheets/**'
       - 'scripts/compile_sheets_manifest.py'
       - 'scripts/push_master_sheet_gcp.py'
 
@@ -31,6 +30,7 @@ permissions:
 
 jobs:
   sync-master-google-sheet:
+    if: "github.event_name != 'push' || (!contains(github.event.head_commit.message, 'chore(media-queue):') && !contains(github.event.head_commit.message, 'chore(sheets):') && !contains(github.event.head_commit.message, 'chore(hub):') && !contains(github.event.head_commit.message, 'chore(sla):'))"
     name: "Compile 10-Tab Manifest & Sync Master Google Sheet"
     runs-on: ubuntu-latest
     steps:
@@ -108,12 +108,23 @@ jobs:
                 git push --force origin "HEAD:refs/heads/${BRANCH}"
                 EXISTING=$(gh pr list --repo "${GITHUB_REPOSITORY}" --head "${BRANCH}" --base main --state open --json number --jq '.[0].number // empty')
                 if [ -z "${EXISTING}" ]; then
+                  PR_BODY=$(cat <<'EOF'
+          - **Task-UID:** `MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE`
+          - **Citizen-ID:** `HM-2000001`
+          - Refs WORLD-OF-METARANG/task-hub#178
+
+          Automated `sync-master-google-sheet.yml` fallback PR triggered because direct push to `main` was declined by `GH006` branch protection.
+
+          - [x] **DCO Sign-Off:** Automated deterministic sheet manifest sync (DCO 1.1).
+          - [x] **License Agreement:** Contributions are licensed under `AGPL-3.0-only`.
+          EOF
+                  )
                   gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
                     --title "chore(sheets): persist 10-tab manifest & public #gid deep-links" \
-                    --body "- **Task-UID:** \`MR-PATH1-GOV-CLOSURE-WAVE-A\`\n- **Citizen-ID:** \`HM-2000001\`\n- Refs WORLD-OF-METARANG/task-hub#163\n\n- [x] **DCO Sign-Off:** Automated deterministic sheet manifest sync.\n- [x] **License Agreement:** AGPL-3.0-only." \
+                    --body "${PR_BODY}" \
                     --label "automation:auto-merge" || gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
                     --title "chore(sheets): persist 10-tab manifest & public #gid deep-links" \
-                    --body "- **Task-UID:** \`MR-PATH1-GOV-CLOSURE-WAVE-A\`\n- **Citizen-ID:** \`HM-2000001\`\n- Refs WORLD-OF-METARANG/task-hub#163\n\n- [x] **DCO Sign-Off:** Automated deterministic sheet manifest sync.\n- [x] **License Agreement:** AGPL-3.0-only."
+                    --body "${PR_BODY}"
                 fi
                 exit 0
               fi

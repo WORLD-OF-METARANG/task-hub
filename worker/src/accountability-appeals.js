@@ -553,43 +553,77 @@ export async function handleAccountabilityAppealEvent(event, payload, env, helpe
     },
   };
 
-  appealsDoc.updated_at = nowIso;
-  appealsDoc.appeals[appealId] = appealRecord;
+  const putWith409Retry = async (ledgerPath, commitMsg, mutateFn, initialFile, initialDoc) => {
+    for (let attempt = 1; attempt <= 4; attempt += 1) {
+      const currentFile =
+        attempt === 1 && initialFile
+          ? initialFile
+          : await helpers.getRepoFile(env, hubRepo, ledgerPath, hubBranch).catch(() => ({ sha: undefined, text: "{}" }));
+      const currentDoc =
+        attempt === 1 && initialDoc ? initialDoc : JSON.parse(currentFile.text || "{}");
+      mutateFn(currentDoc);
+      try {
+        await helpers.putRepoFile(
+          env,
+          hubRepo,
+          ledgerPath,
+          JSON.stringify(currentDoc, null, 2) + "\n",
+          commitMsg,
+          hubBranch,
+          currentFile?.sha
+        );
+        return currentDoc;
+      } catch (err) {
+        const msg = String(err?.message || err || "").toLowerCase();
+        if (attempt === 4 || (!msg.includes("409") && !msg.includes("does not match"))) {
+          throw err;
+        }
+        console.warn(JSON.stringify({ component: "appeal_ledger_retry", path: ledgerPath, attempt, error: err?.message || String(err) }));
+      }
+    }
+    return initialDoc;
+  };
 
-  await helpers.putRepoFile(
-    env,
-    hubRepo,
+  await putWith409Retry(
     "ledger/accountability-appeals.json",
-    JSON.stringify(appealsDoc, null, 2) + "\n",
     `chore(appeal): record verified defense ${appealId} by @${senderLogin}`,
-    hubBranch,
-    appealsFile?.sha
+    (doc) => {
+      doc.updated_at = nowIso;
+      if (!doc.appeals || typeof doc.appeals !== "object") doc.appeals = {};
+      doc.appeals[appealId] = appealRecord;
+    },
+    appealsFile,
+    appealsDoc
   );
 
   // Update appeal_status on matching records in ledger/accountability-log.json
   const contestedSet = new Set(submission.incident_ids.map((id) => id.toUpperCase()));
   let updatedIncidents = 0;
-  for (const rec of accDoc.records || []) {
-    if (contestedSet.has(String(rec.incident_id || "").toUpperCase())) {
-      rec.appeal_status = APPEAL_INITIAL_STATUS;
-      rec.appeal_id = appealId;
-      const existingIds = Array.isArray(rec.appeal_ids) ? rec.appeal_ids : [];
-      if (!existingIds.includes(appealId)) {
-        rec.appeal_ids = [...existingIds, appealId];
+  const applyIncidentUpdates = (doc) => {
+    updatedIncidents = 0;
+    for (const rec of doc.records || []) {
+      if (contestedSet.has(String(rec.incident_id || "").toUpperCase())) {
+        rec.appeal_status = APPEAL_INITIAL_STATUS;
+        rec.appeal_id = appealId;
+        const existingIds = Array.isArray(rec.appeal_ids) ? rec.appeal_ids : [];
+        if (!existingIds.includes(appealId)) {
+          rec.appeal_ids = [...existingIds, appealId];
+        }
+        updatedIncidents++;
       }
-      updatedIncidents++;
     }
-  }
-  accDoc.updated_at = nowIso;
+    doc.updated_at = nowIso;
+  };
+  applyIncidentUpdates(accDoc);
 
-  await helpers.putRepoFile(
-    env,
-    hubRepo,
+  await putWith409Retry(
     "ledger/accountability-log.json",
-    JSON.stringify(accDoc, null, 2) + "\n",
     `chore(appeal): mark ${updatedIncidents} incident(s) as ${APPEAL_INITIAL_STATUS} (${appealId})`,
-    hubBranch,
-    accFile.sha
+    (doc) => {
+      if (doc !== accDoc) applyIncidentUpdates(doc);
+    },
+    accFile,
+    accDoc
   );
 
   await addIssueLabels(env, helpers, repoName, issueNumber, [
