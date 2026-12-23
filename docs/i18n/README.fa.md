@@ -14,7 +14,7 @@
 **زبان‌های رسمی (۷/۷):** [English](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/docs/i18n/README.ja.md)
 > **نقش معماری (`architecture-topology` · `REPO-001`):** نقطه ورود واحد، ارکستراتور حکمرانی خودکار تمامی مخازن فعال (۴۱ مخزن در `schema/repo-registry.json`)، ورکر کلودفلر حکمرانی (v2.4.0) و دفترکل منصفانه امتیاز XP و رزومه بین‌المللی برای متاورس رنگ (متارنگ).
 <!-- METARANG-7LANG-HEADER-END -->
-<!-- METARANG-DOC-REV: 2026-12-23T06:53:38Z | MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION -->
+<!-- METARANG-DOC-REV: 2026-12-23T06:59:28Z | MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION -->
 
 # متاورس رنگ (متارنگ) / `task-hub` (`REPO-001`)
 
@@ -322,8 +322,8 @@ sequenceDiagram
       <strong>🥇 #1 — @hosseinqadiri</strong><br/>
       🆔 <code>HM-2000001</code><br/>
       <img src="https://img.shields.io/badge/Tier-L7_Sovereign_Multiverse_Architect-B91C1C?style=flat-square" alt="🔱 Sovereign Multiverse Architect / معمار حاکم متاورس" /><br/>
-      <sub><strong>187,962.8 Net XP</strong> · Sup+20%: <strong>+3,405.0</strong> · AI-KPI: <strong>98.3/100</strong></sub><br/>
-      <sub>✅ 91 Tasks (302 PRs) · 📜 339 HT-* (41 repos)</sub><br/>
+      <sub><strong>189,837.8 Net XP</strong> · Sup+20%: <strong>+3,405.0</strong> · AI-KPI: <strong>98.3/100</strong></sub><br/>
+      <sub>✅ 92 Tasks (303 PRs) · 📜 339 HT-* (41 repos)</sub><br/>
       <sub>🔬 Task Governance, XP Ledger & International Resumes</sub><br/>
       <a href="../../contributors/profiles/HM-2000001.md">📘 رزومه</a> · <a href="../../contributors/evaluations/HM-2000001/">🤖 کارنامه AI</a>
     </td>
@@ -394,7 +394,7 @@ sequenceDiagram
 
 | رتبه | توسعه‌دهنده | وضعیت شناسه | سطح تخصصی | زنده (Live) | تاریخی (Hist) | داوری سرپرست (۲۰٪) | جرائم پاسخگویی | تراز خالص (Net XP) | تسک‌های HT-* | رزومه بین‌الملل |
 | :---: | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **🥇 #1** | <img src="https://github.com/hosseinqadiri.png?size=40" width="24" height="24" align="absmiddle" /> [**@hosseinqadiri**](https://github.com/hosseinqadiri) | `Claimed HM-2000001` | 🔱 Sovereign Multiverse Architect / معمار حاکم متاورس | $\color{#16a34a}{\textbf{+135,358.2\ XP}}$ | $\color{#16a34a}{\textbf{+49,863.6\ XP}}$ | $\color{#16a34a}{\textbf{+3,405.0\ XP}}$ | $\color{#dc2626}{\textbf{-664.0\ XP}}$ | $\color{#16a34a}{\textbf{+187,962.8\ XP}}$ | `339` | [📘 رزومه](../../contributors/profiles/HM-2000001.md) · [🤖 کارنامه AI](../../contributors/evaluations/HM-2000001/) |
+| **🥇 #1** | <img src="https://github.com/hosseinqadiri.png?size=40" width="24" height="24" align="absmiddle" /> [**@hosseinqadiri**](https://github.com/hosseinqadiri) | `Claimed HM-2000001` | 🔱 Sovereign Multiverse Architect / معمار حاکم متاورس | $\color{#16a34a}{\textbf{+137,233.2\ XP}}$ | $\color{#16a34a}{\textbf{+49,863.6\ XP}}$ | $\color{#16a34a}{\textbf{+3,405.0\ XP}}$ | $\color{#dc2626}{\textbf{-664.0\ XP}}$ | $\color{#16a34a}{\textbf{+189,837.8\ XP}}$ | `339` | [📘 رزومه](../../contributors/profiles/HM-2000001.md) · [🤖 کارنامه AI](../../contributors/evaluations/HM-2000001/) |
 | **🥈 #2** | <img src="https://github.com/abbasajorlou1371.png?size=40" width="24" height="24" align="absmiddle" /> [**@abbasajorlou1371**](https://github.com/abbasajorlou1371) | 🆔 Roster Verified · Pending Claim | 🔱 Sovereign Multiverse Architect / معمار حاکم متاورس | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+191,315.2\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#dc2626}{\textbf{-7,200.0\ XP}}$ | $\color{#16a34a}{\textbf{+184,115.2\ XP}}$ | `562` | [📘 رزومه](../../contributors/profiles/abbasajorlou1371.md) |
 | **🥉 #3** | <img src="https://github.com/theAwmin.png?size=40" width="24" height="24" align="absmiddle" /> [**@theAwmin**](https://github.com/theAwmin) | `Claimed HM-2000007` | 👑 Principal Ecosystem Fellow / هموند ارشد اکوسیستم | $\color{#16a34a}{\textbf{+7,030.0\ XP}}$ | $\color{#16a34a}{\textbf{+93,151.8\ XP}}$ | $\color{#16a34a}{\textbf{+18,390.0\ XP}}$ | $\color{#dc2626}{\textbf{-2,631.5\ XP}}$ | $\color{#16a34a}{\textbf{+115,940.3\ XP}}$ | `287` | [📘 رزومه](../../contributors/profiles/HM-2000007.md) · [🤖 کارنامه AI](../../contributors/evaluations/HM-2000007/) |
 | **🎖️ #4** | <img src="https://github.com/m6hdix.png?size=40" width="24" height="24" align="absmiddle" /> [**@m6hdix**](https://github.com/m6hdix) | 🆔 Roster Verified · Pending Claim | 🌌 Distinguished Systems Architect / معمار ممتاز سیستم‌ها | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+48,150.0\ XP}}$ | $\color{#16a34a}{\textbf{+880.0\ XP}}$ | $\color{#64748b}{\textbf{0.0\ XP}}$ | $\color{#16a34a}{\textbf{+49,030.0\ XP}}$ | `167` | [📘 رزومه](../../contributors/profiles/m6hdix.md) |
