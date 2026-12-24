@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-24T07:49:10Z",
+  "updated_at": "2026-12-24T14:30:29.360Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -6043,6 +6043,21 @@
       "issue_number": 186,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/186",
       "source": "github-issue"
+    },
+    {
+      "task_uid": "MR-RCA-MULTIVERSE-FOUNDATION-3",
+      "epic_uid": "EP-INFRA-00",
+      "target_repo": "multiverse-foundation",
+      "science_branch": "ai-agents-mcp",
+      "tier": "L3-advanced",
+      "base_score": 625,
+      "template_version": "2.2.0",
+      "stage": "in-progress",
+      "sla_due": "2026-12-29T00:00:00Z",
+      "depends_on": [],
+      "issue_number": 193,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/193",
+      "source": "google-sheets"
     }
   ]
 }
