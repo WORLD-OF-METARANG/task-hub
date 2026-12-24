@@ -3,7 +3,7 @@
   "law_id": "GOV-RCA-12",
   "storage_plane": "git-only-zero-kv",
   "kv_writes_count": 0,
-  "updated_at": "2026-12-24T06:53:36Z",
+  "updated_at": "2026-12-24T14:30:27Z",
   "records": {
     "ebe94d3001522a3f": {
       "rca_id": "ebe94d3001522a3f",
@@ -377,6 +377,36 @@
       "ack_comment_url": "https://github.com/WORLD-OF-METARANG/web-nextjs/issues/226#issuecomment-7974042581",
       "supersedes": [],
       "triaged_at": "2026-12-23T00:52:37Z"
+    },
+    "9a65a5d390cd5071": {
+      "rca_id": "9a65a5d390cd5071",
+      "task_uid": "MR-RCA-MULTIVERSE-FOUNDATION-3",
+      "source_issue": "WORLD-OF-METARANG/multiverse-foundation#3",
+      "source_url": "https://github.com/WORLD-OF-METARANG/multiverse-foundation/issues/3",
+      "severity": "P2",
+      "sla_due_on": "2026-12-29T00:00:00Z",
+      "master_issue_number": 193,
+      "master_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/193",
+      "hub_milestone": {
+        "repo": "task-hub",
+        "number": 6,
+        "title": "GOV-RCA-12 P2 Remediation (168h SLA)",
+        "due_on": "2026-12-29T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/task-hub/milestone/6",
+        "reused": true
+      },
+      "repo_milestone": {
+        "repo": "multiverse-foundation",
+        "number": 1,
+        "title": "GOV-RCA-12 P2 Remediation (168h SLA)",
+        "due_on": "2026-12-31T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/multiverse-foundation/milestone/1",
+        "reused": false
+      },
+      "sub_issues": [],
+      "ack_comment_url": "https://github.com/WORLD-OF-METARANG/multiverse-foundation/issues/3#issuecomment-8036270787",
+      "supersedes": [],
+      "triaged_at": "2026-12-24T14:30:27Z"
     }
   }
 }
