@@ -46,7 +46,7 @@
     "WORLD-OF-METARANG/audit-engine",
     "WORLD-OF-METARANG/multiverse-foundation"
   ],
-  "compiled_at_utc": "2026-12-24T07:49:10Z",
+  "compiled_at_utc": "2026-12-24T14:30:47Z",
   "tab_count": 10,
   "tabs": [
     {
@@ -55,9 +55,9 @@
       "sheet_name": "Discussions_Queue",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/discussions_queue.json",
-      "row_count": 300,
+      "row_count": 301,
       "col_count": 22,
-      "sha256": "f453bf202fb6c37499ba9f7c6d1116082a66691023bcb0363f9285e44fc4d059"
+      "sha256": "d59d416620b1d3f41c32f47f8b9b90517b3fc36d8a3fbc11aa46850536e68383"
     },
     {
       "tab_order": 2,
@@ -75,9 +75,9 @@
       "sheet_name": "Issues_Queue",
       "strategy": "UPSERT_BY_KEY",
       "data_path": "ledger/sheets/issues_queue.json",
-      "row_count": 66,
+      "row_count": 67,
       "col_count": 17,
-      "sha256": "7f1c1ab98b676dfa7eaab18c0b1564b5237e710022662f1586a604fa57f33e60"
+      "sha256": "bd765b9147a6c8c3525603e432c7a8340fd6c43ce3bad271fac6dba997411eff"
     },
     {
       "tab_order": 4,
@@ -87,7 +87,7 @@
       "data_path": "ledger/sheets/dashboard_summary.json",
       "row_count": 9,
       "col_count": 3,
-      "sha256": "4b3eeca57a271bd98d90827abeb4263289f114279c6ec68d5f68c5f550274394"
+      "sha256": "1a189771aa994100adbd7dfed369cc03270307e4bca8efeaa36a5ade42272643"
     },
     {
       "tab_order": 5,
@@ -97,7 +97,7 @@
       "data_path": "ledger/sheets/repo_readmes_master.json",
       "row_count": 41,
       "col_count": 14,
-      "sha256": "070b0245d9c0b08b53cef66f7d74bbd1bb53e015953ca6641791a40937d8db3c"
+      "sha256": "1b059fe3e0971a93d4c3621be65dbd1df2195006cf37ade34498f211eb4fdbe5"
     },
     {
       "tab_order": 6,
@@ -107,7 +107,7 @@
       "data_path": "ledger/sheets/org_audit_snapshots.json",
       "row_count": 1,
       "col_count": 12,
-      "sha256": "5e557afa8879b4aba2a543f8fa11ae1c7f622d9f020cab8a005e45f32f182a38"
+      "sha256": "717f7d8b319be06c760684fe29675e4f4ccfcdfb1d31b1f05761c75352bb1c81"
     },
     {
       "tab_order": 7,
@@ -117,7 +117,7 @@
       "data_path": "ledger/sheets/contributors_master.json",
       "row_count": 26,
       "col_count": 19,
-      "sha256": "2cff1ac3f9aba9b30e3a3a307084034ed39eded04019186eea0625e6bf126e24"
+      "sha256": "5bac13a7bea2701824503c610c3743dddede417d192f70efbb8f842b7dcd5386"
     },
     {
       "tab_order": 8,
@@ -150,5 +150,5 @@
       "sha256": "98c70439685c91962137812333f6447937f02013226cee2d5d92808919673d8e"
     }
   ],
-  "manifest_sha256": "f18a6ca7e24e67e5c62fbcc7ea3814b65eacbbf9fa07d1d1e7fd8cf7e3a8adae"
+  "manifest_sha256": "304e3fd8ca97b2c483e8c3ef4552a6d2661463b5a27291b2721921a5cd37a893"
 }
