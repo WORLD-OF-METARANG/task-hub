@@ -4,6 +4,7 @@ import {
   isConflict409Error,
   slimQueueDocForOperationalWrite,
 } from "./github-ledger-io.js";
+import { triggerSheetsManifestRefresh } from "./sheets-manifest-dispatch.js";
 
 export const MIN_PROSE_WORDS_PER_LANG = 351;
 const PUBLISHING_CLAIM_TTL_MS = 15 * 60 * 1000;
@@ -667,6 +668,7 @@ export async function processNextQueuedDiscussionTick(env, helpers, options = {}
         }
       }
       invalidateQueueIdleCache();
+      await triggerSheetsManifestRefresh(env, helpers, { reason: "media-queue-bale-retry" });
       return {
         ok: true,
         status: "BALE_MEDIA_CARD_RETRIED",
@@ -863,6 +865,7 @@ export async function processNextQueuedDiscussionTick(env, helpers, options = {}
     }
   }
   invalidateQueueIdleCache();
+  await triggerSheetsManifestRefresh(env, helpers, { reason: "media-queue-discussion-published" });
 
   const card = renderBacklinkMarkdownCard(disc.url, disc.number, claimedItem.uid, claimedItem.targetRepo);
   if (claimedItem.hubIssueNumber) {
@@ -1106,6 +1109,7 @@ export async function enqueueStagedMediaDiscussionItem(env, helpers, itemSeed) {
         qFile.sha
       );
       invalidateQueueIdleCache();
+      await triggerSheetsManifestRefresh(env, helpers, { reason: "media-queue-enqueue" });
       return { ok: true, enqueued: newItem.canonicalId, sheetRow: nextSheetRow };
     } catch (err) {
       if (attempt === 4 || !isConflict409Error(err)) throw err;
@@ -1147,6 +1151,7 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
   let enqueuedDeliveryItem = null;
   let isAlreadyPublishedCompleted = false;
   let wasPublishedOpenTask = false;
+  let queueWritten = false;
   const canDispatchBale = Boolean(
     (helpers && typeof helpers.notifyMediaBale === "function") ||
     (env?.BALE_ROUTER && (typeof env.BALE_ROUTER.notifyMediaPackage === "function" || typeof env.BALE_ROUTER.notifyRepo === "function"))
@@ -1234,6 +1239,7 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
         if (attempt === 3 || !isConflict409Error(err)) throw err;
         continue;
       }
+      await triggerSheetsManifestRefresh(env, helpers, { reason: "media-queue-completed-coalesce" });
       return {
         ok: true,
         canonicalId,
@@ -1404,6 +1410,7 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
         qFile.sha
       );
       invalidateQueueIdleCache();
+      queueWritten = true;
       break;
     } catch (err) {
       if (attempt === 3 || !isConflict409Error(err)) throw err;
@@ -1519,6 +1526,10 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
       updatedItem.bale_notified = false;
       updatedItem.bale_last_error = baleRes.error || "BALE_DISPATCH_FAILED";
     }
+  }
+
+  if (queueWritten) {
+    await triggerSheetsManifestRefresh(env, helpers, { reason: "media-queue-task-completed" });
   }
 
   return {

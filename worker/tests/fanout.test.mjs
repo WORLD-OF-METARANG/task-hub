@@ -175,7 +175,10 @@ stageQueueTest("processNextQueuedDiscussionTick publishes next QUEUED item with 
       createDiscussion: { discussion: { id: "D_32", number: 32, url: "https://github.com/WORLD-OF-METARANG/metarang-media/discussions/32" } }
     }),
     putRepoFile: async (_env, _repo, _path, content) => { savedQueue = JSON.parse(content); },
-    ghFetch: async (_env, apiPath) => { commentedPaths.push(apiPath); return { ok: true }; },
+    ghFetch: async (_env, apiPath) => {
+      if (String(apiPath).includes("/comments")) commentedPaths.push(apiPath);
+      return { ok: true };
+    },
   };
   const out = await processNextQueuedDiscussionTick({ GITHUB_ORG: "WORLD-OF-METARANG", HUB_REPO: "task-hub" }, helpers);
   stageAssert.equal(out.ok, true);

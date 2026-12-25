@@ -1,0 +1,104 @@
+name: Auto-Refresh 10-Tab Sheets Manifest on Media-Queue Updates
+
+on:
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "Trigger reason for refreshing 10-tab sheets manifest"
+        required: false
+        type: string
+        default: "media-queue-update"
+
+concurrency:
+  group: task-hub-refresh-sheets-manifest
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  refresh-manifest:
+    name: "Compile & Commit Refreshed 10-Tab Sheets Manifest"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Mint Short-Lived Governance App Token
+        id: app-token
+        continue-on-error: true
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ secrets.GOVERNANCE_APP_ID }}
+          private-key: ${{ secrets.GOVERNANCE_APP_PRIVATE_KEY }}
+          owner: WORLD-OF-METARANG
+
+      - name: Checkout task-hub
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ steps.app-token.outputs.token || github.token }}
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Compile & Push 10-Tab Sheets Manifest (3-Attempt Retry + GH006 Fallback)
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+          INPUT_REASON: ${{ inputs.reason }}
+        run: |
+          set -euo pipefail
+          RAW_REASON="${INPUT_REASON:-media-queue-update}"
+          if ! [[ "${RAW_REASON}" =~ ^[A-Za-z0-9._:-]{0,80}$ ]]; then
+            echo "::error::Invalid inputs.reason format (must match ^[A-Za-z0-9._:-]{0,80}$)."
+            exit 1
+          fi
+          echo "Refreshing 10-tab sheets manifest (reason=${RAW_REASON})..."
+          git config user.name "world-of-metarang-governance-app[bot]"
+          git config user.email "6097802+world-of-metarang-governance-app[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            if [ "${attempt}" -gt 1 ]; then
+              git fetch origin main && git reset --hard origin/main
+            fi
+            PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/compile_sheets_manifest.py --offline
+            git add ledger/sheets/
+            if git diff --cached --quiet; then
+              echo "No sheet manifest drift detected on attempt ${attempt}/3."
+              exit 0
+            fi
+            git commit -s -m "chore(sheets): auto-refresh 10-tab manifest after media-queue update [skip ci]"
+            set +e
+            PUSH_OUT=$(git push origin HEAD:main 2>&1)
+            PUSH_RC=$?
+            set -e
+            echo "${PUSH_OUT}"
+            if [ "${PUSH_RC}" -eq 0 ]; then
+              echo "Pushed refreshed 10-tab manifest on attempt ${attempt}/3."
+              exit 0
+            fi
+            if echo "${PUSH_OUT}" | grep -qiE "GH006|protected branch|required status checks"; then
+              BRANCH="chore/auto-sync-master-google-sheet"
+              git push --force origin "HEAD:refs/heads/${BRANCH}"
+              EXISTING=$(gh pr list --repo "${GITHUB_REPOSITORY}" --head "${BRANCH}" --base main --state open --json number --jq '.[0].number // empty')
+              if [ -z "${EXISTING}" ]; then
+                PR_BODY=$(cat <<'EOF'
+          - **Task-UID:** `MR-GOV-SHEETS-MANIFEST-FAST-SYNC-01`
+          - **Citizen-ID:** `HM-2000001`
+          - Refs WORLD-OF-METARANG/task-hub#81
+
+          Automated `refresh-sheets-manifest.yml` fallback PR triggered when direct push to `main` hit `GH006` branch protection.
+
+          - [x] **DCO Sign-Off**: All commits are signed off (`Signed-off-by`) by Citizen `HM-2000001`.
+          - [x] **License Agreement**: Licensed under `GNU AGPL-3.0-only`.
+          EOF
+                )
+                TITLE="chore(sheets): auto-refresh 10-tab manifest after media-queue update"
+                gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" --title "${TITLE}" --body "${PR_BODY}" --label "automation:auto-merge" \
+                  || gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" --title "${TITLE}" --body "${PR_BODY}"
+              fi
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::Failed pushing refreshed 10-tab manifest after 3 attempts."
+          exit 1
