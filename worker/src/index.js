@@ -55,6 +55,10 @@ import {
   didCiCheckRunsPass,
   applyRemediationToAccountabilityLog,
 } from "./self-remediation.js";
+import {
+  buildLatestCheckRunsEndpoint,
+  evaluateAutoApproveCheckRuns,
+} from "./auto-approve-check-gate.js";
 /**
  * WORLD-OF-METARANG Governance & Task Hub Worker (v2.1.0)
  *
@@ -2888,48 +2892,15 @@ async function handleAutoApproveGreenPr(request, env) {
   const headSha = pr.head.sha;
   let checksData;
   try {
-    checksData = await ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/commits/${headSha}/check-runs?per_page=100`);
+    checksData = await ghFetch(env, buildLatestCheckRunsEndpoint(env.GITHUB_ORG, repo, headSha));
   } catch (err) {
     return jsonResp({ ok: false, error: "CHECKS_FETCH_FAILED", detail: err?.message || String(err) }, 502);
   }
-  const runs = Array.isArray(checksData?.check_runs) ? checksData.check_runs : [];
-
-  // Never auto-approve if governance-arbitration-quorum has cast a VETO
-  const arbVeto = runs.find(
-    (r) => String(r.name || "") === "governance-arbitration-quorum" && r.status === "completed" && r.conclusion !== "success"
-  );
-  if (arbVeto) {
-    return jsonResp({ ok: false, error: "ARBITRATION_VETO_ACTIVE", check_run_id: arbVeto.id }, 412);
+  const gateEval = evaluateAutoApproveCheckRuns(checksData?.check_runs);
+  if (!gateEval.eligible) {
+    return jsonResp(gateEval.payload, gateEval.statusCode);
   }
-
-  const requiredMatchers = [
-    { key: "governance", match: (n) => n.includes("Validate Conventional Title") || n.endsWith("/ governance") || n === "governance" },
-    { key: "auto-ci", match: (n) => n.includes("ci-summary-gate") },
-    { key: "security-gate", match: (n) => n.includes("security-summary-gate") },
-    { key: "ai-spec-gate", match: (n) => n.includes("gemini-spec-hard-gate") },
-  ];
-
-  const verified = [];
-  const missingOrFailed = [];
-  for (const req of requiredMatchers) {
-    const found = runs.find((r) => req.match(String(r.name || "")));
-    if (!found || found.status !== "completed" || found.conclusion !== "success") {
-      missingOrFailed.push({ gate: req.key, status: found?.status || "missing", conclusion: found?.conclusion || null });
-    } else {
-      verified.push({ gate: req.key, name: found.name, id: found.id, url: found.html_url });
-    }
-  }
-
-  // Also ensure zero other check_runs on this SHA have failed
-  const anyFailure = runs.filter((r) => r.status === "completed" && ["failure", "timed_out", "action_required", "cancelled"].includes(r.conclusion));
-  if (missingOrFailed.length > 0 || anyFailure.length > 0) {
-    return jsonResp({
-      ok: false,
-      error: "GATES_NOT_ALL_GREEN",
-      missing_or_failed: missingOrFailed,
-      other_failures: anyFailure.map((f) => ({ name: f.name, conclusion: f.conclusion })),
-    }, 412);
-  }
+  const verified = gateEval.verified;
 
   const auditRows = verified.map((v) => `| \`${v.gate}\` | ✅ \`success\` | [Check Run #${v.id}](${v.url}) |`).join("\n");
   const reviewBody = [
@@ -2965,6 +2936,7 @@ export {
   verifyApiKey,
   verifyGithubSignature,
   handleGithubWebhook,
+  handleAutoApproveGreenPr,
   notifyBale,
   claimUnclaimedProfileOnMerge,
   reconcileAccountabilityRemediationOnMerge,
