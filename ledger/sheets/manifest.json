@@ -46,7 +46,7 @@
     "WORLD-OF-METARANG/audit-engine",
     "WORLD-OF-METARANG/multiverse-foundation"
   ],
-  "compiled_at_utc": "2026-12-25T21:11:27Z",
+  "compiled_at_utc": "2026-12-25T21:12:51Z",
   "tab_count": 10,
   "tabs": [
     {
@@ -55,9 +55,9 @@
       "sheet_name": "Discussions_Queue",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/discussions_queue.json",
-      "row_count": 311,
+      "row_count": 312,
       "col_count": 22,
-      "sha256": "bfbe868a2d6b596636ae8655fd19c3568f2c300ab39282bb72b5bf208f304b16"
+      "sha256": "b4b754dfade762bad9bc42fa47990effbb1e805cdb78a18fa58449f0c3b92686"
     },
     {
       "tab_order": 2,
@@ -87,7 +87,7 @@
       "data_path": "ledger/sheets/dashboard_summary.json",
       "row_count": 9,
       "col_count": 3,
-      "sha256": "e2268f698359199930a5f8740a90e26569be00e5a5c68d8f3cd98da01d73c6c2"
+      "sha256": "40c2fd2fddf1a5b9a76f04b95810e0780d33c59015018e90a203d0b91ae1049b"
     },
     {
       "tab_order": 5,
@@ -97,7 +97,7 @@
       "data_path": "ledger/sheets/repo_readmes_master.json",
       "row_count": 41,
       "col_count": 14,
-      "sha256": "05beadfe7653e99085a5d53949008c2c7895ae834f87a3e0a8e88ff292d1151b"
+      "sha256": "606beb1ab5ec36859935773fd47c2721fe1427e72bc5d273f9c4cda2d78eecbe"
     },
     {
       "tab_order": 6,
@@ -107,7 +107,7 @@
       "data_path": "ledger/sheets/org_audit_snapshots.json",
       "row_count": 1,
       "col_count": 12,
-      "sha256": "093309ddeb7a047a716654b672b855fc5bdedff81e46cb5eda249bc3c915b719"
+      "sha256": "c863b57eaccae369dbca34033ff49c42a94eede24965afedc1dfefd2456bb57a"
     },
     {
       "tab_order": 7,
@@ -117,7 +117,7 @@
       "data_path": "ledger/sheets/contributors_master.json",
       "row_count": 26,
       "col_count": 19,
-      "sha256": "feca3ea754c188275c2d35bd45ccec5c0ff063ee6afc1a0785a29f8c1b9a1a3b"
+      "sha256": "ab13a3468ea8007e22ac96c964a3ab1072c7d18fb86f87fd15fa5076ea39d6e0"
     },
     {
       "tab_order": 8,
@@ -127,7 +127,7 @@
       "data_path": "ledger/sheets/forensic_bugs_tracker.json",
       "row_count": 205,
       "col_count": 14,
-      "sha256": "b46e1e586778241a17d102637f76ed42584153dd67d1a9f118e2128c4cbeb5d8"
+      "sha256": "b1c7922a7f5fcc6c9bfa05d99d16d40cb5f658506ea73c01274c4b8781e81d55"
     },
     {
       "tab_order": 9,
@@ -150,5 +150,5 @@
       "sha256": "98c70439685c91962137812333f6447937f02013226cee2d5d92808919673d8e"
     }
   ],
-  "manifest_sha256": "a37ee69bfbde8bdef4480f8fa425cc0ab19df64e74de2632604b6f3ed9974ef1"
+  "manifest_sha256": "256c532735f01fa09990af34261dd23ec3a901b7e380e41bca91f8d5d892a232"
 }

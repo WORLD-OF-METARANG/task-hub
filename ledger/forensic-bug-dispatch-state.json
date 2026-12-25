@@ -1396,7 +1396,9 @@
       "sub_issue_attached": true,
       "attach_note": "attached",
       "status": "CREATED_AND_ATTACHED",
-      "dispatched_at": "2026-12-21T09:16:19Z"
+      "dispatched_at": "2026-12-21T09:16:19Z",
+      "github_issue_state": "CLOSED",
+      "reconciled_closed_at": "2026-12-25T21:12:27Z"
     },
     "MR-FIX-CIACTI-SEC-CI-01": {
       "task_uid": "MR-FIX-CIACTI-SEC-CI-01",
