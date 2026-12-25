@@ -22,7 +22,7 @@
 | `EP-01-SPEC` | `EP-01` | `core-microservices` | `L3-advanced` | **775** | `v2.1.0` | `blocked` |
 | `EP-01-BE` | `EP-01` | `core-microservices` | `L3-advanced` | **875** | `v2.1.0` | `blocked` |
 | `EP-02` | `EP-02` | `task-hub` | `L4-architect` | **1900** | `2.1.0` | `scheduled` |
-| `EP-02-CONTRACTS` | `EP-02` | `shared-contracts` | `L4-architect` | **1750** | `2.1.0` | `blocked` |
+| `EP-02-CONTRACTS` | `EP-02` | `shared-contracts` | `L4-architect` | **1750** | `2.1.0` | `completed` |
 | `MR-ALN-06-MARKET` | `EP-ALN-00` | `shop-3d-api` | `L3-advanced` | **875** | `v2.3.0` | `blocked` |
 | `MR-ALN-07-CORE` | `EP-ALN-00` | `core-microservices` | `L4-architect` | **1900** | `v2.3.0` | `blocked` |
 | `MR-ALN-08-ADMIN` | `EP-ALN-00` | `admin-panel` | `L3-advanced` | **700** | `v2.3.0` | `blocked` |
@@ -32,7 +32,7 @@
 | `MR-CAL-02-HUB-SYNC` | `EP-CAL-00` | `core-microservices` | `L3-advanced` | **900** | `v2.3.0` | `blocked` |
 | `MR-ENTRY-02-CORE` | `EP-ENTRY-00` | `core-microservices` | `L4-architect` | **1900** | `v2.3.0` | `blocked` |
 | `MR-ENTRY-05-MON` | `EP-ENTRY-00` | `core-microservices` | `L3-advanced` | **900** | `v2.3.0` | `blocked` |
-| `MR-SSO-SEC-01` | `MR-AUDIT-REM-02` | `sso-core` | `L4-architect` | **1600** | `v2.3.0` | `dispatched` |
+| `MR-SSO-SEC-01` | `MR-AUDIT-REM-02` | `sso-core` | `L4-architect` | **1600** | `v2.3.0` | `completed` |
 | `EP-MFL-CORE-00` | `EP-MFL-CORE-00` | `multiverse-foundation` | `L4-architect` | **2000** | `2.2.0` | `backlog` |
 | `MR-FIX-SHOP3D-SEC-S3A-07` | `EP-ORG-AUDIT-00` | `shop-3d-api` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
 | `MR-FIX-SHOP3D-SEC-S3A-02` | `EP-ORG-AUDIT-00` | `shop-3d-api` | `L4-architect` | **1000** | `v2.3.0` | `dispatched` |
@@ -67,12 +67,12 @@
 | `MR-FIX-I18NEN-SEC-I18N-01` | `EP-ORG-AUDIT-00` | `i18n-engine` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
 | `MR-FIX-I18NEN-SEC-I18N-03` | `EP-ORG-AUDIT-00` | `i18n-engine` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
 | `MR-FIX-SSOCOR-SEC-SSO-01` | `EP-ORG-AUDIT-00` | `sso-core` | `L4-architect` | **1000** | `v2.3.0` | `completed` |
-| `MR-FIX-SSOCOR-SEC-SSO-05` | `EP-ORG-AUDIT-00` | `sso-core` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-SSOCOR-SEC-SSO-05` | `EP-ORG-AUDIT-00` | `sso-core` | `L3-advanced` | **700** | `v2.3.0` | `completed` |
 | `MR-FIX-ADMINP-SEC-AP-03` | `EP-ORG-AUDIT-00` | `admin-panel` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
 | `MR-FIX-COREMI-SEC-CORE-05` | `EP-ORG-AUDIT-00` | `core-microservices` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
 | `MR-FIX-COREMI-SEC-CORE-07` | `EP-ORG-AUDIT-00` | `core-microservices` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
 | `MR-FIX-MAPAPI-SEC-MA-04` | `EP-ORG-AUDIT-00` | `map-api` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
-| `MR-FIX-I18NEN-SEC-I18N-02` | `EP-ORG-AUDIT-00` | `i18n-engine` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-I18NEN-SEC-I18N-02` | `EP-ORG-AUDIT-00` | `i18n-engine` | `L3-advanced` | **700** | `v2.3.0` | `completed` |
 | `MR-FIX-I18NEN-SEC-I18N-04` | `EP-ORG-AUDIT-00` | `i18n-engine` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
 | `MR-FIX-I18NEN-SEC-I18N-05` | `EP-ORG-AUDIT-00` | `i18n-engine` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
 | `MR-FIX-I18NEN-SEC-I18N-06` | `EP-ORG-AUDIT-00` | `i18n-engine` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |

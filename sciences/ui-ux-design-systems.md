@@ -15,7 +15,7 @@
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
 | `EP-01-UI` | `EP-01` | `ui-ux` | `L2-standard` | **350** | `v2.1.0` | `scheduled` |
 | `MR-ALN-02-UI` | `EP-ALN-00` | `ui-ux` | `L3-advanced` | **800** | `v2.3.0` | `blocked` |
-| `MR-FIX-UIUX-SEC-UI-04` | `EP-ORG-AUDIT-00` | `ui-ux` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-FIX-UIUX-SEC-UI-04` | `EP-ORG-AUDIT-00` | `ui-ux` | `L3-advanced` | **700** | `v2.3.0` | `completed` |
 | `MR-FIX-UIUX-SEC-UI-01` | `EP-ORG-AUDIT-00` | `ui-ux` | `L4-architect` | **1000** | `v2.3.0` | `dispatched` |
 | `MR-FIX-UIUX-SEC-UI-02` | `EP-ORG-AUDIT-00` | `ui-ux` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
 | `MR-FIX-UIUX-SEC-UI-03` | `EP-ORG-AUDIT-00` | `ui-ux` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
