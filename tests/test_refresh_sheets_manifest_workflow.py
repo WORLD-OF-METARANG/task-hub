@@ -46,7 +46,7 @@ class TestRefreshSheetsManifestWorkflow(unittest.TestCase):
         self.assertNotIn(b"\r", test_bytes, "Test file must use strict LF line endings")
         wf_loc = len(wf_bytes.decode("utf-8").splitlines())
         test_loc = len(test_bytes.decode("utf-8").splitlines())
-        self.assertLessEqual(wf_loc, 110, f"refresh-sheets-manifest.yml exceeds 110 LOC ({wf_loc})")
+        self.assertLessEqual(wf_loc, 120, f"refresh-sheets-manifest.yml exceeds 120 LOC ({wf_loc})")
         self.assertLessEqual(test_loc, 140, f"{THIS_FILE.name} exceeds 140 LOC ({test_loc})")
 
     def test_workflow_structure_permissions_concurrency_and_trigger(self):
@@ -75,8 +75,9 @@ class TestRefreshSheetsManifestWorkflow(unittest.TestCase):
             text,
         )
 
-    def test_40char_sha_pins_zero_raw_input_shell_interpolation_and_anti_loop_commit(self):
+    def test_40char_sha_pins_online_compile_and_fail_closed_row_count_guard(self):
         text = WF_PATH.read_text(encoding="utf-8")
+        self.assertNotIn("--offline", text, "refresh-sheets-manifest.yml must not pass --offline")
         lines = text.splitlines()
         uses_values: list[str] = []
         for ln in lines:
@@ -105,8 +106,19 @@ class TestRefreshSheetsManifestWorkflow(unittest.TestCase):
         self.assertIn("^[A-Za-z0-9._:-]{0,80}$", script)
         self.assertIn("for attempt in 1 2 3; do", script)
         self.assertIn("git fetch origin main && git reset --hard origin/main", script)
-        self.assertIn("PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/compile_sheets_manifest.py --offline", script)
-        self.assertIn("git add ledger/sheets/", script)
+        compile_cmd = "PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/compile_sheets_manifest.py"
+        self.assertIn(compile_cmd, script)
+        self.assertIn("core_algorithms_registry.json", script)
+        self.assertIn("forensic_bugs_tracker.json", script)
+        self.assertIn(">= 65", script)
+        self.assertIn(">= 205", script)
+        compile_pos = script.index(compile_cmd)
+        guard_pos = script.index("core_algorithms_registry.json")
+        exit_pos = script.index("exit 1", guard_pos)
+        git_add_pos = script.index("git add ledger/sheets/")
+        self.assertLess(compile_pos, guard_pos)
+        self.assertLess(guard_pos, exit_pos)
+        self.assertLess(exit_pos, git_add_pos)
         self.assertIn(
             'git commit -s -m "chore(sheets): auto-refresh 10-tab manifest after media-queue update [skip ci]"',
             script,
