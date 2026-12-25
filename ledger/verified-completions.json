@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-25T21:10:41.721Z",
+  "updated_at": "2026-12-25T21:12:32.353Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -6989,6 +6989,28 @@
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
       "task_total_xp": 310
+    },
+    {
+      "task_uid": "MR-FIX-GITHUB-SEC-GH-03",
+      "target_repo": ".github",
+      "science_branch": "governance-org-profile",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/.github/pull/18",
+      "merged_at": "2026-12-25T21:12:27Z",
+      "base_score": 700,
+      "gamma_multiplier": 1,
+      "q_exec": 1.24,
+      "final_score": 868,
+      "reliability_100": 98.3,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-FIX-GITHUB-SEC-GH-03.md",
+      "raw_base_score": 700,
+      "multi_repo_count": 1,
+      "multi_repo_multiplier": 1,
+      "task_total_xp": 868
     }
   ]
 }
