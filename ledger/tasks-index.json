@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-25T09:34:00Z",
+  "updated_at": "2026-12-25T09:45:04.502Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -6072,6 +6072,21 @@
       "depends_on": [],
       "issue_number": 194,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/194",
+      "source": "github-issue"
+    },
+    {
+      "task_uid": "3D-10002",
+      "epic_uid": "",
+      "target_repo": "assets-3d-models",
+      "science_branch": "3d-spatial-unity",
+      "tier": "L4-architect",
+      "base_score": 1250,
+      "template_version": "2.2.0",
+      "stage": "backlog",
+      "sla_due": "",
+      "depends_on": [],
+      "issue_number": 195,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/195",
       "source": "github-issue"
     }
   ]
