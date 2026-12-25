@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-25T10:37:45.903Z",
+  "updated_at": "2026-12-25T18:54:12.557Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -6901,6 +6901,28 @@
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
       "task_total_xp": 961
+    },
+    {
+      "task_uid": "MR-MEDIA-COMPLETED-CATEGORY-MIGRATION-01",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/197",
+      "merged_at": "2026-12-25T18:54:07Z",
+      "base_score": 250,
+      "gamma_multiplier": 1,
+      "q_exec": 1.24,
+      "final_score": 310,
+      "reliability_100": 98,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-MEDIA-COMPLETED-CATEGORY-MIGRATION-01.md",
+      "raw_base_score": 250,
+      "multi_repo_count": 1,
+      "multi_repo_multiplier": 1,
+      "task_total_xp": 310
     }
   ]
 }
