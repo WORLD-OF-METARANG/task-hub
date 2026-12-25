@@ -60,7 +60,11 @@ jobs:
             if [ "${attempt}" -gt 1 ]; then
               git fetch origin main && git reset --hard origin/main
             fi
-            PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/compile_sheets_manifest.py --offline
+            PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/compile_sheets_manifest.py
+            if ! python3 -c 'import json,sys; a=json.load(open("ledger/sheets/core_algorithms_registry.json",encoding="utf-8")).get("row_count",0); b=json.load(open("ledger/sheets/forensic_bugs_tracker.json",encoding="utf-8")).get("row_count",0); sys.exit(0 if (a >= 65 and b >= 205) else 1)'; then
+              echo "::error::Fail-closed integrity guard: expected core_algorithms_registry row_count >= 65 and forensic_bugs_tracker row_count >= 205."
+              exit 1
+            fi
             git add ledger/sheets/
             if git diff --cached --quiet; then
               echo "No sheet manifest drift detected on attempt ${attempt}/3."
