@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "protocol_id": "GOV-PROTO-2026-001",
   "protocol_reference": "WORLD-OF-METARANG/executive-specs/governance/ACCOUNTABILITY_AND_SURGICAL_PURGE_PROTOCOL.md",
-  "updated_at": "2026-12-22T20:42:00Z",
+  "updated_at": "2026-12-25T08:43:48.883Z",
   "penalty_policy": {
     "severity_base_xp": {
       "CRITICAL": -800,
@@ -10,7 +10,7 @@
       "MEDIUM": -150
     },
     "repeat_escalation_multipliers": {
-      "1": 1.0,
+      "1": 1,
       "2": 1.5,
       "3": 2.25,
       "4_plus": 3.5
@@ -34,7 +34,7 @@
       "severity": "CRITICAL",
       "base_xp_penalty": -800,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
+      "repeat_escalation_multiplier": 1,
       "effective_xp_penalty": -800,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
@@ -113,9 +113,9 @@
       "resume_sync_status": "STAGED_FOR_PROFILE_ENGINE",
       "redaction_verified": true,
       "remediation_status": "REMEDIATED_BY_PEER",
-      "base_escalated_penalty_xp": -800.0,
-      "effective_penalty_xp": -800.0,
-      "forgiven_xp": 0.0,
+      "base_escalated_penalty_xp": -800,
+      "effective_penalty_xp": -800,
+      "forgiven_xp": 0,
       "remediated_by": "@hosseinqadiri",
       "remediated_task_uid": "MR-SSO-SEC-01",
       "remediated_pr_url": "https://github.com/WORLD-OF-METARANG/sso-core/pull/56",
@@ -135,10 +135,10 @@
       "severity": "CRITICAL",
       "location": "src/app/api/dev/webhook-inspector/route.ts:7-30 & src/lib/webhook-inspector/auth.ts:5-28",
       "summary": "Unauthenticated dev webhook inspector API: GET/DELETE /api/dev/webhook-inspector only checks WEBHOOK_INSPECTOR_ENABLED === 'true' and never invokes isWebhookInspectorAdmin(request), exposing up to 150 captured webhook payloads/headers anonymously.",
-      "base_xp_penalty": -800.0,
+      "base_xp_penalty": -800,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -800.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -800,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "responsible_author": {
@@ -154,7 +154,7 @@
         "role": null,
         "pr_number": 218,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "Self-Merged",
         "self_merged": true,
         "notes": "PR #218 was self-merged by @theAwmin with 0 external reviewers; no external Preview Miss liability."
@@ -176,9 +176,9 @@
       "resume_sync_status": "ACTIVE_PILOT_WEB_NEXTJS",
       "redaction_verified": true,
       "remediation_status": "REMEDIATED_BY_PEER",
-      "base_escalated_penalty_xp": -800.0,
-      "effective_penalty_xp": -800.0,
-      "forgiven_xp": 0.0,
+      "base_escalated_penalty_xp": -800,
+      "effective_penalty_xp": -800,
+      "forgiven_xp": 0,
       "remediated_by": "@hosseinqadiri",
       "remediated_task_uid": "MR-WN-01-LOCK-INSPECTOR",
       "remediated_pr_url": "https://github.com/WORLD-OF-METARANG/web-nextjs/pull/258",
@@ -198,10 +198,10 @@
       "severity": "HIGH",
       "location": "next.config.js:83-140,172-192",
       "summary": "Zero HTTP security headers configured (CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy); /lang/:path* exposes wildcard Access-Control-Allow-Origin: *; images.remotePatterns permits plaintext http:// hosts.",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -400.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -400,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "responsible_author": {
@@ -217,7 +217,7 @@
         "role": null,
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "Direct Push",
         "self_merged": true,
         "notes": "Introduced via direct pushes to main without PR review."
@@ -270,10 +270,10 @@
       "severity": "HIGH",
       "location": "src/app/[lang]/api/webhook/route.ts:12-17,53 & src/app/api/webhook/route.ts:12-17,53",
       "summary": "Duplicate webhook handlers compare plaintext x-webhook-secret using non-constant-time !==, log raw payloads via console.log, and omit HMAC-SHA256 verification (CACHE_INVALIDATION_HMAC_SECRET unimplemented). Both files landed in PR #159 (counted as 1.0x single incident).",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -400.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -400,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "responsible_author": {
@@ -289,7 +289,7 @@
         "role": null,
         "pr_number": 159,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "Self-Merged",
         "self_merged": true,
         "notes": "PR #159 was self-merged by @theAwmin with 0 external reviewers."
@@ -323,10 +323,10 @@
       "severity": "HIGH",
       "location": "src/components/ui/Accordion/Accordion.tsx:42 & src/components/templates/firstpage/versionContent.tsx:12",
       "summary": "Unsanitized dangerouslySetInnerHTML sinks rendering upstream HTML without sanitizeHtml() across Accordion.tsx and versionContent.tsx (both merged together in PR #4 — consolidated as 1st 1.0x incident per nuanced repeat rule).",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -400.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -400,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "responsible_author": {
@@ -342,7 +342,7 @@
         "role": "merger",
         "pr_number": 4,
         "shared_liability_pct": 33,
-        "xp_penalty": -132.0,
+        "xp_penalty": -132,
         "classification": "Preview Miss",
         "self_merged": false,
         "notes": "PR #4 authored by @warchief98 was merged into main by @theAwmin without catching unsanitized dangerouslySetInnerHTML sinks (33% Preview Miss = -132.0 XP)."
@@ -385,10 +385,10 @@
       "severity": "HIGH",
       "location": "src/components/features/video/SingleVideoDetailsModule.tsx:139,148",
       "summary": "2nd distinct-feature occurrence (6 months after PR #4): freshly authored unsanitized dangerouslySetInnerHTML sinks in Education SingleVideoDetailsModule.tsx (lines 139 & 148 in PR #39 count as one incident escalated to 1.5x).",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 2,
       "repeat_escalation_multiplier": 1.5,
-      "effective_xp_penalty": -600.0,
+      "effective_xp_penalty": -600,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "responsible_author": {
@@ -404,7 +404,7 @@
         "role": null,
         "pr_number": 39,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "Self-Merged",
         "self_merged": true,
         "notes": "PR #39 was self-merged by @warchief98 with 0 external reviewers."
@@ -437,10 +437,10 @@
       "severity": "HIGH",
       "location": "src/components/templates/verion/versionDescriptionBox.tsx:144",
       "summary": "1st occurrence: unsanitized dangerouslySetInnerHTML rendering selectedVersion.description without sanitizeHtml() in Version section (PR #44).",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -400.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -400,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "responsible_author": {
@@ -456,7 +456,7 @@
         "role": null,
         "pr_number": 44,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "Self-Merged",
         "self_merged": true,
         "notes": "PR #44 was self-merged by @parsabr80."
@@ -489,10 +489,10 @@
       "severity": "HIGH",
       "location": "src/components/templates/envent/EventList.tsx:704",
       "summary": "2nd distinct-feature occurrence (3+ months after PR #44): freshly authored unsanitized dangerouslySetInnerHTML sink in Events Calendar EventList.tsx (PR #47 -> 1.5x escalation).",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 2,
       "repeat_escalation_multiplier": 1.5,
-      "effective_xp_penalty": -600.0,
+      "effective_xp_penalty": -600,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "responsible_author": {
@@ -508,7 +508,7 @@
         "role": null,
         "pr_number": 47,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "Self-Merged",
         "self_merged": true,
         "notes": "PR #47 was self-merged by @parsabr80."
@@ -541,10 +541,10 @@
       "severity": "HIGH",
       "location": "src/components/templates/envent/SingleEvent.tsx:282",
       "summary": "1st occurrence: unsanitized dangerouslySetInnerHTML rendering event.desc in SingleEvent.tsx introduced in PR #53 authored & merged by @theAwmin (later refactor commits in NewsContent/ArticleHeader/versionList preserved pre-existing sinks and are not escalated).",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -400.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -400,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "responsible_author": {
@@ -560,7 +560,7 @@
         "role": null,
         "pr_number": 53,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "Self-Merged",
         "self_merged": true,
         "notes": "PR #53 was authored and merged by @theAwmin."
@@ -593,10 +593,10 @@
       "severity": "MEDIUM",
       "location": ".github/workflows/metarang-core.yml:35-56",
       "summary": "ai-spec-gate declares needs: [governance] omitting security-gate, violating ci-actions@v2 sequential AI queueing invariant and risking Gemini 429 collisions (Zero-Exception Executive Parity applied).",
-      "base_xp_penalty": -150.0,
+      "base_xp_penalty": -150,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "responsible_author": {
@@ -612,7 +612,7 @@
         "role": null,
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "Direct Push",
         "self_merged": true,
         "notes": "Direct governance sync commit by @hosseinqadiri; zero-exception executive parity enforced."
@@ -642,8 +642,8 @@
       "audit_report_ref": "WORLD-OF-METARANG/audit-engine/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
       "resume_sync_status": "ACTIVE_PILOT_WEB_NEXTJS",
       "redaction_verified": true,
-      "original_effective_xp_penalty": -150.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -150,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
@@ -660,10 +660,10 @@
       "severity": "MEDIUM",
       "location": "src/app/[lang]/layout.tsx:113-149 & .env.example",
       "summary": "dir={langData.direction} is placed on <main> instead of <html> (PR #55), and MOCK_ACTIVE_LANGUAGES in .env.example covers 5/7 locales omitting tr and ja (PR #204).",
-      "base_xp_penalty": -150.0,
+      "base_xp_penalty": -150,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -150.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -150,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "responsible_author": {
@@ -679,7 +679,7 @@
         "role": null,
         "pr_number": 55,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "Self-Merged",
         "self_merged": true,
         "notes": "PR #55 and PR #204 were self-merged by @theAwmin."
@@ -722,10 +722,10 @@
       "severity": "MEDIUM",
       "location": "package.json:49-51",
       "summary": "Added overlapping UI framework (@mui/material + @emotion/react + @emotion/styled) alongside Tailwind CSS in package.json, inflating client JS bundle size at 100M+ scale.",
-      "base_xp_penalty": -150.0,
+      "base_xp_penalty": -150,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -150.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -150,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "responsible_author": {
@@ -774,10 +774,10 @@
       "severity": "MEDIUM",
       "location": "package.json:64",
       "summary": "Added redundant animation library (gsap) on top of existing motion, lottie-react, and atropos stacks in PR #95, compounding client JS bundle bloat.",
-      "base_xp_penalty": -150.0,
+      "base_xp_penalty": -150,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -150.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -150,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "responsible_author": {
@@ -793,7 +793,7 @@
         "role": null,
         "pr_number": 95,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "Self-Merged",
         "self_merged": true,
         "notes": "PR #95 was self-merged by @theAwmin."
@@ -826,10 +826,10 @@
       "severity": "MEDIUM",
       "location": "src/app/[lang]/api/webhook/route.ts & src/app/api/webhook/route.ts & env.example",
       "summary": "100% duplicated 82-LOC webhook handlers across root and [lang] routes (PR #159) plus duplicate root env.example alongside .env.example (4aacaf4fa1), causing maintenance drift.",
-      "base_xp_penalty": -150.0,
+      "base_xp_penalty": -150,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -150.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -150,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "responsible_author": {
@@ -845,7 +845,7 @@
         "role": null,
         "pr_number": 159,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "Self-Merged",
         "self_merged": true,
         "notes": "Direct push (4aacaf4fa1) and self-merged PR #159 by @theAwmin."
@@ -886,10 +886,10 @@
       "category": "auth-or-access-control",
       "blame_classification": "PERSONAL_FEATURE_DEFECT",
       "severity": "CRITICAL",
-      "base_xp_penalty": -800.0,
+      "base_xp_penalty": -800,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -800.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -800,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "app/Policies/ProductPolicy.php:39-44; app/Http/Resources/ProductResource.php:15, 67",
@@ -907,7 +907,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -929,10 +929,10 @@
       "category": "code-quality-or-governance",
       "blame_classification": "PERSONAL_FEATURE_DEFECT",
       "severity": "CRITICAL",
-      "base_xp_penalty": -800.0,
+      "base_xp_penalty": -800,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -800.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -800,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "app/Http/Controllers/Api/V1/UserAssetController.php:100-121",
@@ -950,7 +950,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -972,10 +972,10 @@
       "category": "auth-or-access-control",
       "blame_classification": "PERSONAL_FEATURE_DEFECT",
       "severity": "CRITICAL",
-      "base_xp_penalty": -800.0,
+      "base_xp_penalty": -800,
       "occurrence_in_category": 2,
       "repeat_escalation_multiplier": 1.5,
-      "effective_xp_penalty": -1200.0,
+      "effective_xp_penalty": -1200,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "app/Http/Controllers/AuthController.php:33, 68-73, 105-110, 158-166; app/Models/User.php:55-72",
@@ -993,7 +993,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -1015,10 +1015,10 @@
       "category": "code-quality-or-governance",
       "blame_classification": "PERSONAL_FEATURE_DEFECT",
       "severity": "HIGH",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -400.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -400,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "app/Http/Controllers/Api/QuestionController.php:24-26, 119-130, 172; app/Http/Controllers/Api/CategoryController.php:95-104; app/Services/ActivityService.php:33-37",
@@ -1036,7 +1036,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -1058,10 +1058,10 @@
       "category": "auth-or-access-control",
       "blame_classification": "PERSONAL_FEATURE_DEFECT",
       "severity": "HIGH",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 3,
       "repeat_escalation_multiplier": 2.25,
-      "effective_xp_penalty": -900.0,
+      "effective_xp_penalty": -900,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "app/Policies/CommentPolicy.php:77-96; app/Http/Controllers/Api/QuestionController.php:414-437; app/Http/Controllers/Api/AuthorController.php:36-42, 114-120; app/Http/Controllers/Api/DashboardController.php:47,110,189,255,291",
@@ -1079,7 +1079,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -1101,10 +1101,10 @@
       "category": "auth-or-access-control",
       "blame_classification": "PERSONAL_FEATURE_DEFECT",
       "severity": "HIGH",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 4,
       "repeat_escalation_multiplier": 3.5,
-      "effective_xp_penalty": -1400.0,
+      "effective_xp_penalty": -1400,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "app/Http/Middleware/OptionalAuthSanctum.php:26-52; app/Http/Controllers/AuthController.php:138-140; config/sanctum.php:55",
@@ -1122,7 +1122,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -1144,10 +1144,10 @@
       "category": "injection-or-traversal",
       "blame_classification": "PERSONAL_FEATURE_DEFECT",
       "severity": "CRITICAL",
-      "base_xp_penalty": -800.0,
+      "base_xp_penalty": -800,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -800.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -800,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "LLM/views.py:134-168, LLM/rag_system.py:77, STT/views.py:105-119, VC/utils.py:23,57, VC/wavlm/WavLM.py:229",
@@ -1165,7 +1165,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -1187,10 +1187,10 @@
       "category": "xss-or-html-injection",
       "blame_classification": "PERSONAL_FEATURE_DEFECT",
       "severity": "HIGH",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -400.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -400,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "LLM/views.py:295-408, LLM/rag_system.py:210,234,314-412, LLM/templates/rag_chat.html:959",
@@ -1208,7 +1208,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -1230,10 +1230,10 @@
       "category": "xss-or-html-injection",
       "blame_classification": "PERSONAL_FEATURE_DEFECT",
       "severity": "CRITICAL",
-      "base_xp_penalty": -800.0,
+      "base_xp_penalty": -800,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -800.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -800,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "app/Http/Controllers/Api/{QuestionController:92,196; AnswerController:83; CommentController:62}; app/Services/HtmlSanitizer.php:202-207, 226-237, 247-249, 323-336",
@@ -1251,7 +1251,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -1273,10 +1273,10 @@
       "category": "secret-or-credential-exposure",
       "blame_classification": "SINGLE_WAVE_TEMPLATE_1X",
       "severity": "MEDIUM",
-      "base_xp_penalty": -150.0,
+      "base_xp_penalty": -150,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "README.md:1-30; The Aryana Island/lib/ & The Middle Tower/lib/; The Earth NFT/; .github/workflows/metarang-core.yml:34",
@@ -1294,7 +1294,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -1306,8 +1306,8 @@
           "location": "README.md:1-30; The Aryana Island/lib/ & The Middle Tower/lib/; The Earth NFT/; .github/workflows/metarang-core.yml:34"
         }
       ],
-      "original_effective_xp_penalty": -150.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -150,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
@@ -1321,10 +1321,10 @@
       "category": "auth-or-access-control",
       "blame_classification": "PERSONAL_FEATURE_DEFECT",
       "severity": "HIGH",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 5,
       "repeat_escalation_multiplier": 3.5,
-      "effective_xp_penalty": 0.0,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "shared/pkg/grpc/tls.go:15-32,45-75; services/financial-service/internal/service/order_payment.go:159-182; services/financial-service/internal/sadad/client.go:358-364; services/auth-service/internal/service/auth_service.go:392-395; services/websocket-gateway/internal/hub/hub.go:173-176",
@@ -1342,7 +1342,7 @@
         "role": "none",
         "pr_number": 62,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -1354,8 +1354,8 @@
           "location": "shared/pkg/grpc/tls.go:15-32,45-75; services/financial-service/internal/service/order_payment.go:159-182; services/financial-service/internal/sadad/client.go:358-364; services/auth-service/internal/service/auth_service.go:392-395; services/websocket-gateway/internal/hub/hub.go:173-176"
         }
       ],
-      "original_effective_xp_penalty": -1400.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -1400,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
@@ -1369,10 +1369,10 @@
       "category": "secret-or-credential-exposure",
       "blame_classification": "SINGLE_WAVE_TEMPLATE_1X",
       "severity": "MEDIUM",
-      "base_xp_penalty": -150.0,
+      "base_xp_penalty": -150,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -150.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -150,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "docker-compose.yml:33,47-48,81,112-144; config/reverb.php:85; routes/web.php:8-10; bootstrap/app.php:20; .github/workflows/metarang-core.yml:37; composer.json:3-7,20",
@@ -1390,7 +1390,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -1412,10 +1412,10 @@
       "category": "xss-or-html-injection",
       "blame_classification": "SINGLE_WAVE_TEMPLATE_1X",
       "severity": "MEDIUM",
-      "base_xp_penalty": -150.0,
+      "base_xp_penalty": -150,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "package.json; wrangler.toml:4,21-22; docs/DELEGATION_CHARTER.md:51-86; .github/workflows/metarang-core.yml:34",
@@ -1433,7 +1433,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -1445,8 +1445,8 @@
           "location": "package.json; wrangler.toml:4,21-22; docs/DELEGATION_CHARTER.md:51-86; .github/workflows/metarang-core.yml:34"
         }
       ],
-      "original_effective_xp_penalty": -150.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -150,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
@@ -1460,10 +1460,10 @@
       "category": "auth-or-access-control",
       "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
       "severity": "CRITICAL",
-      "base_xp_penalty": -800.0,
+      "base_xp_penalty": -800,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "workers/index.ts:15,243-292,362-418,632-703",
@@ -1481,7 +1481,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -1493,8 +1493,8 @@
           "location": "workers/index.ts:15,243-292,362-418,632-703"
         }
       ],
-      "original_effective_xp_penalty": -800.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -800,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
@@ -1508,10 +1508,10 @@
       "category": "dos-or-resource-exhaustion",
       "blame_classification": "PERSONAL_FEATURE_DEFECT",
       "severity": "CRITICAL",
-      "base_xp_penalty": -800.0,
+      "base_xp_penalty": -800,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -800.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -800,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "index.js:67-78, 84-122, 154-195; .github/readme.md:1-130",
@@ -1529,7 +1529,7 @@
         "role": "none",
         "pr_number": 9,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -1551,10 +1551,10 @@
       "category": "injection-or-traversal",
       "blame_classification": "PERSONAL_FEATURE_DEFECT",
       "severity": "HIGH",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -400.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -400,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "index.js:70-122, 171-195",
@@ -1572,7 +1572,7 @@
         "role": "none",
         "pr_number": 9,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -1594,10 +1594,10 @@
       "category": "dos-or-resource-exhaustion",
       "blame_classification": "PERSONAL_FEATURE_DEFECT",
       "severity": "HIGH",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -400.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -400,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "src/main.js:91,117-159,184,226; public/tile.json:8,11",
@@ -1615,7 +1615,7 @@
         "role": "none",
         "pr_number": 7,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -1637,10 +1637,10 @@
       "category": "xss-or-html-injection",
       "blame_classification": "PERSONAL_FEATURE_DEFECT",
       "severity": "CRITICAL",
-      "base_xp_penalty": -800.0,
+      "base_xp_penalty": -800,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -800.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -800,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "src/middleware/AuthMiddleware.jsx:9-25; src/hooks/useAuth.js:119; src/hooks/useRequest.js:62-66",
@@ -1658,7 +1658,7 @@
         "role": "none",
         "pr_number": 180,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -1680,10 +1680,10 @@
       "category": "code-quality-or-governance",
       "blame_classification": "PERSONAL_FEATURE_DEFECT",
       "severity": "HIGH",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -400.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -400,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "src/hooks/useRequest.js:10-13 & src/hooks/useWalletLink.js:14-15",
@@ -1701,7 +1701,7 @@
         "role": "none",
         "pr_number": 180,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -1723,10 +1723,10 @@
       "category": "ci-workflow-governance-defect",
       "blame_classification": "SINGLE_WAVE_TEMPLATE_1X",
       "severity": "HIGH",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": true,
       "location": ".github/workflows/metarang-core.yml:16-20,37, .github/CODEOWNERS:11, README.md, CONTRIBUTING.md",
@@ -1744,7 +1744,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -1757,17 +1757,17 @@
         }
       ],
       "remediation_status": "SELF_REMEDIATED",
-      "base_escalated_penalty_xp": -400.0,
-      "effective_penalty_xp": -100.0,
-      "forgiven_xp": 300.0,
+      "base_escalated_penalty_xp": -400,
+      "effective_penalty_xp": -100,
+      "forgiven_xp": 300,
       "remediated_by": "@hosseinqadiri",
       "remediated_task_uid": "MR-FIX-UIUX-SEC-UI-04",
       "remediated_pr_url": "https://github.com/WORLD-OF-METARANG/ui-ux/pull/31",
       "remediated_at": "2026-12-21T12:03:45Z",
       "regression_test_verified": true,
       "ci_passed_verified": true,
-      "original_effective_xp_penalty": -400.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -400,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
@@ -1781,10 +1781,10 @@
       "category": "xss-or-html-injection",
       "blame_classification": "SINGLE_WAVE_TEMPLATE_1X",
       "severity": "MEDIUM",
-      "base_xp_penalty": -150.0,
+      "base_xp_penalty": -150,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -150.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -150,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "requirements.txt:1; .github/workflows/metarang-core.yml:16-36; scripts/generate_catalog.py",
@@ -1802,7 +1802,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -1824,10 +1824,10 @@
       "category": "xss-or-html-injection",
       "blame_classification": "PERSONAL_FEATURE_DEFECT",
       "severity": "HIGH",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 2,
       "repeat_escalation_multiplier": 1.5,
-      "effective_xp_penalty": -600.0,
+      "effective_xp_penalty": -600,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "scripts/analyze_3d_model.py:340-356",
@@ -1845,7 +1845,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -1867,10 +1867,10 @@
       "category": "xss-or-html-injection",
       "blame_classification": "PERSONAL_FEATURE_DEFECT",
       "severity": "HIGH",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -400.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -400,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "scripts/deploy_webhook.py:37,65,68; scripts/apply-branch-protection.sh:4-5",
@@ -1888,7 +1888,7 @@
         "role": "none",
         "pr_number": 9,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -1910,10 +1910,10 @@
       "category": "secret-or-credential-exposure",
       "blame_classification": "PERSONAL_FEATURE_DEFECT",
       "severity": "HIGH",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -400.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -400,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "tokens/PSDToken.sol:18 vs token-psd/PSD.sol:15; blockchain-abi/dist/index.json; shared-sdk/src/contracts/abis.ts",
@@ -1931,7 +1931,7 @@
         "role": "none",
         "pr_number": 16,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -1953,10 +1953,10 @@
       "category": "xss-or-html-injection",
       "blame_classification": "PERSONAL_FEATURE_DEFECT",
       "severity": "HIGH",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -400.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -400,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "scripts/uniswap-config.js:49-50; scripts/deploy-uniswap-pool.js:94-104,170-182,211-215",
@@ -1974,7 +1974,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -1996,10 +1996,10 @@
       "category": "xss-or-html-injection",
       "blame_classification": "SINGLE_WAVE_TEMPLATE_1X",
       "severity": "MEDIUM",
-      "base_xp_penalty": -150.0,
+      "base_xp_penalty": -150,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": -150.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": -150,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "scripts/deploy-uniswap-pool.js:123-128,166-167,198-205; .github/workflows/metarang-core.yml:34",
@@ -2017,7 +2017,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -2039,10 +2039,10 @@
       "category": "auth-or-access-control",
       "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
       "severity": "CRITICAL",
-      "base_xp_penalty": -800.0,
+      "base_xp_penalty": -800,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "src/middleware/auth.ts:19-51",
@@ -2060,7 +2060,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -2072,8 +2072,8 @@
           "location": "src/middleware/auth.ts:19-51"
         }
       ],
-      "original_effective_xp_penalty": -800.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -800,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
@@ -2087,10 +2087,10 @@
       "category": "secret-or-credential-exposure",
       "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
       "severity": "CRITICAL",
-      "base_xp_penalty": -800.0,
+      "base_xp_penalty": -800,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": true,
       "location": "templates/metarang-core.yml:20-45",
@@ -2108,7 +2108,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -2121,17 +2121,17 @@
         }
       ],
       "remediation_status": "SELF_REMEDIATED",
-      "base_escalated_penalty_xp": -800.0,
-      "effective_penalty_xp": -200.0,
-      "forgiven_xp": 600.0,
+      "base_escalated_penalty_xp": -800,
+      "effective_penalty_xp": -200,
+      "forgiven_xp": 600,
       "remediated_by": "@hosseinqadiri",
       "remediated_task_uid": "MR-FIX-GITHUB-SEC-GH-01",
       "remediated_pr_url": "https://github.com/WORLD-OF-METARANG/.github/pull/9",
       "remediated_at": "2026-12-21T11:31:09Z",
       "regression_test_verified": true,
       "ci_passed_verified": true,
-      "original_effective_xp_penalty": -800.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -800,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
@@ -2145,10 +2145,10 @@
       "category": "auth-or-access-control",
       "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
       "severity": "CRITICAL",
-      "base_xp_penalty": -800.0,
+      "base_xp_penalty": -800,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "worker/src/index.js:205-206",
@@ -2166,7 +2166,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -2178,8 +2178,8 @@
           "location": "worker/src/index.js:205-206"
         }
       ],
-      "original_effective_xp_penalty": -800.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -800,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
@@ -2193,12 +2193,12 @@
       "category": "secret-or-credential-exposure",
       "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
       "severity": "HIGH",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
-      "self_remediated": false,
+      "self_remediated": true,
       "location": "actions/scan-secrets/action.yml:13-17",
       "title": "SEC-CI-01",
       "responsible_author": {
@@ -2214,7 +2214,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -2226,11 +2226,22 @@
           "location": "actions/scan-secrets/action.yml:13-17"
         }
       ],
-      "original_effective_xp_penalty": -400.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -400,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
-      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
+      "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B",
+      "remediation_status": "SELF_REMEDIATED",
+      "base_escalated_penalty_xp": 0,
+      "effective_penalty_xp": 0,
+      "forgiven_xp": 0,
+      "remediated_by": "@hosseinqadiri",
+      "remediated_task_uid": "MR-FIX-CIACTI-SEC-CI-01",
+      "remediated_pr_url": "https://github.com/WORLD-OF-METARANG/ci-actions/pull/62",
+      "remediated_pr_number": 62,
+      "remediated_at": "2026-12-25T08:43:35Z",
+      "regression_test_verified": true,
+      "ci_passed_verified": true
     },
     {
       "incident_id": "INC-2026-GITHUB-031",
@@ -2241,10 +2252,10 @@
       "category": "auth-or-access-control",
       "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
       "severity": "CRITICAL",
-      "base_xp_penalty": -800.0,
+      "base_xp_penalty": -800,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "worker.js:193-195,1472-1519",
@@ -2262,7 +2273,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -2274,8 +2285,8 @@
           "location": "worker.js:193-195,1472-1519"
         }
       ],
-      "original_effective_xp_penalty": -800.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -800,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
@@ -2289,10 +2300,10 @@
       "category": "xss-or-html-injection",
       "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
       "severity": "HIGH",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "scripts/init_repo_list.py:32,52; scripts/scan_repo_batch.py:90; scripts/analyze_snapshots.py:147,183",
@@ -2310,7 +2321,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -2322,8 +2333,8 @@
           "location": "scripts/init_repo_list.py:32,52; scripts/scan_repo_batch.py:90; scripts/analyze_snapshots.py:147,183"
         }
       ],
-      "original_effective_xp_penalty": -400.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -400,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
@@ -2337,10 +2348,10 @@
       "category": "xss-or-html-injection",
       "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
       "severity": "MEDIUM",
-      "base_xp_penalty": -150.0,
+      "base_xp_penalty": -150,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "scripts/scan_repo_batch.py:72, scripts/distribute_dna_wave.py:10,30 & metarang.dna.json",
@@ -2358,7 +2369,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -2370,8 +2381,8 @@
           "location": "scripts/scan_repo_batch.py:72, scripts/distribute_dna_wave.py:10,30 & metarang.dna.json"
         }
       ],
-      "original_effective_xp_penalty": -150.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -150,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
@@ -2385,10 +2396,10 @@
       "category": "xss-or-html-injection",
       "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
       "severity": "HIGH",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "scripts/analyze_snapshots.py:9-17, 93, 117",
@@ -2406,7 +2417,7 @@
         "role": "none",
         "pr_number": null,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -2418,8 +2429,8 @@
           "location": "scripts/analyze_snapshots.py:9-17, 93, 117"
         }
       ],
-      "original_effective_xp_penalty": -400.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -400,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
@@ -2433,10 +2444,10 @@
       "category": "xss-or-html-injection",
       "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
       "severity": "HIGH",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "abis/index.json, scripts/validate_contracts.py:72, shared-sdk/src/contracts/abis.ts & blockchain-abi/scripts/build-abi-registry.mjs:46",
@@ -2454,7 +2465,7 @@
         "role": "none",
         "pr_number": 1,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -2466,8 +2477,8 @@
           "location": "abis/index.json, scripts/validate_contracts.py:72, shared-sdk/src/contracts/abis.ts & blockchain-abi/scripts/build-abi-registry.mjs:46"
         }
       ],
-      "original_effective_xp_penalty": -400.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -400,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
@@ -2481,10 +2492,10 @@
       "category": "auth-or-access-control",
       "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
       "severity": "HIGH",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "src/sso/timeTunnelClient.ts:110-112",
@@ -2502,7 +2513,7 @@
         "role": "none",
         "pr_number": 1,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -2514,8 +2525,8 @@
           "location": "src/sso/timeTunnelClient.ts:110-112"
         }
       ],
-      "original_effective_xp_penalty": -400.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -400,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
@@ -2529,10 +2540,10 @@
       "category": "auth-or-access-control",
       "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
       "severity": "CRITICAL",
-      "base_xp_penalty": -800.0,
+      "base_xp_penalty": -800,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "gateway/src/middleware/rateLimiter.ts:9-24",
@@ -2550,7 +2561,7 @@
         "role": "none",
         "pr_number": 1,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -2562,8 +2573,8 @@
           "location": "gateway/src/middleware/rateLimiter.ts:9-24"
         }
       ],
-      "original_effective_xp_penalty": -800.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -800,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
@@ -2577,10 +2588,10 @@
       "category": "contract-or-schema-drift",
       "blame_classification": "PERSONAL_FEATURE_DEFECT",
       "severity": "CRITICAL",
-      "base_xp_penalty": -800.0,
+      "base_xp_penalty": -800,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "wrangler.toml:22, src/tools/index.ts:336-388,545-556",
@@ -2598,7 +2609,7 @@
         "role": "none",
         "pr_number": 9,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -2610,8 +2621,8 @@
           "location": "wrangler.toml:22, src/tools/index.ts:336-388,545-556"
         }
       ],
-      "original_effective_xp_penalty": -800.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -800,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
@@ -2625,10 +2636,10 @@
       "category": "xss-or-html-injection",
       "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
       "severity": "HIGH",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "scripts/validate_http3_security.py:7-34",
@@ -2646,7 +2657,7 @@
         "role": "none",
         "pr_number": 2,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -2658,8 +2669,8 @@
           "location": "scripts/validate_http3_security.py:7-34"
         }
       ],
-      "original_effective_xp_penalty": -400.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -400,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
@@ -2673,10 +2684,10 @@
       "category": "xss-or-html-injection",
       "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
       "severity": "HIGH",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "scripts/build-abi-registry.mjs:46-47,76-78; dist/index.json:6 vs shared-contracts/abis/index.json:6",
@@ -2694,7 +2705,7 @@
         "role": "none",
         "pr_number": 13,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -2706,8 +2717,8 @@
           "location": "scripts/build-abi-registry.mjs:46-47,76-78; dist/index.json:6 vs shared-contracts/abis/index.json:6"
         }
       ],
-      "original_effective_xp_penalty": -400.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -400,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
@@ -2721,10 +2732,10 @@
       "category": "xss-or-html-injection",
       "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
       "severity": "HIGH",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "scripts/sync-i18n-keys.mjs:9,101-113 & dist/index.mjs:101-112",
@@ -2742,7 +2753,7 @@
         "role": "none",
         "pr_number": 21,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -2754,8 +2765,8 @@
           "location": "scripts/sync-i18n-keys.mjs:9,101-113 & dist/index.mjs:101-112"
         }
       ],
-      "original_effective_xp_penalty": -400.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -400,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
@@ -2769,10 +2780,10 @@
       "category": "contract-or-schema-drift",
       "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
       "severity": "MEDIUM",
-      "base_xp_penalty": -150.0,
+      "base_xp_penalty": -150,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "Root governance manifests & tests/test_contracts_gate.py",
@@ -2790,7 +2801,7 @@
         "role": "none",
         "pr_number": 5,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -2802,8 +2813,8 @@
           "location": "Root governance manifests & tests/test_contracts_gate.py"
         }
       ],
-      "original_effective_xp_penalty": -150.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -150,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
@@ -2817,10 +2828,10 @@
       "category": "xss-or-html-injection",
       "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
       "severity": "HIGH",
-      "base_xp_penalty": -400.0,
+      "base_xp_penalty": -400,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "scripts/build-seo-geo-index.mjs:44-97",
@@ -2838,7 +2849,7 @@
         "role": "none",
         "pr_number": 22,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -2850,8 +2861,8 @@
           "location": "scripts/build-seo-geo-index.mjs:44-97"
         }
       ],
-      "original_effective_xp_penalty": -400.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -400,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
@@ -2865,10 +2876,10 @@
       "category": "auth-or-access-control",
       "blame_classification": "SINGLE_WAVE_BOOTSTRAP_1X",
       "severity": "MEDIUM",
-      "base_xp_penalty": -150.0,
+      "base_xp_penalty": -150,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "engine/operational_flow_probes.py:37-49",
@@ -2886,7 +2897,7 @@
         "role": "none",
         "pr_number": 2,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -2898,8 +2909,8 @@
           "location": "engine/operational_flow_probes.py:37-49"
         }
       ],
-      "original_effective_xp_penalty": -150.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -150,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
@@ -2913,10 +2924,10 @@
       "category": "auth-or-access-control",
       "blame_classification": "PERSONAL_FEATURE_DEFECT",
       "severity": "MEDIUM",
-      "base_xp_penalty": -150.0,
+      "base_xp_penalty": -150,
       "occurrence_in_category": 1,
-      "repeat_escalation_multiplier": 1.0,
-      "effective_xp_penalty": 0.0,
+      "repeat_escalation_multiplier": 1,
+      "effective_xp_penalty": 0,
       "self_remediation_forgiveness_pct": 75,
       "self_remediated": false,
       "location": "engine/cloud_gemini_7lang_worker.py:384-396",
@@ -2934,7 +2945,7 @@
         "role": "none",
         "pr_number": 6,
         "shared_liability_pct": 0,
-        "xp_penalty": 0.0,
+        "xp_penalty": 0,
         "classification": "None"
       },
       "introducing_commits": [
@@ -2946,8 +2957,8 @@
           "location": "engine/cloud_gemini_7lang_worker.py:384-396"
         }
       ],
-      "original_effective_xp_penalty": -150.0,
-      "calibrated_author_penalty_xp": 0.0,
+      "original_effective_xp_penalty": -150,
+      "calibrated_author_penalty_xp": 0,
       "calibration_reason": "EXCLUDED_MIGRATION_BOOTSTRAP_OR_MERGE_COMMIT",
       "calibration_applied_at": "2026-12-22T20:42:00Z",
       "calibration_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B"
