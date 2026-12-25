@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-25T09:22:02Z",
+  "updated_at": "2026-12-25T09:33:43.613Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -6058,6 +6058,21 @@
       "issue_number": 193,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/193",
       "source": "google-sheets"
+    },
+    {
+      "task_uid": "3D-10001",
+      "epic_uid": "",
+      "target_repo": "world-3d-client",
+      "science_branch": "3d-spatial-unity",
+      "tier": "L4-architect",
+      "base_score": 1250,
+      "template_version": "2.2.0",
+      "stage": "backlog",
+      "sla_due": "",
+      "depends_on": [],
+      "issue_number": 194,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/194",
+      "source": "github-issue"
     }
   ]
 }
