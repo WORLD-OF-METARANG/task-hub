@@ -1,0 +1,67 @@
+name: Central Automation Heartbeat Watchdog & Bale Infrastructure Alert
+
+on:
+  schedule:
+    - cron: '25 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Evaluate heartbeat schema without contacting GitHub API or Bale Router"
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: task-hub-automation-heartbeat-watchdog
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  heartbeat-watchdog:
+    name: "Audit Scheduled Automations & Alert Bale Infrastructure Audit Group"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Mint Short-Lived Governance App Token
+        id: app-token
+        continue-on-error: true
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ secrets.GOVERNANCE_APP_ID }}
+          private-key: ${{ secrets.GOVERNANCE_APP_PRIVATE_KEY }}
+          owner: WORLD-OF-METARANG
+
+      - name: Checkout task-hub
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Evaluate Organization Automation Heartbeats
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+          BALE_ROUTER_XP_WEBHOOK_URL: ${{ vars.BALE_ROUTER_XP_WEBHOOK_URL || secrets.BALE_ROUTER_XP_WEBHOOK_URL }}
+          XP_AWARD_HMAC_SECRET: ${{ secrets.XP_AWARD_HMAC_SECRET }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          ARGS=(--out _heartbeat-report.json)
+          if [ "${INPUT_DRY_RUN:-false}" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          python3 -B scripts/automation_heartbeat_monitor.py "${ARGS[@]}"
+          cat _heartbeat-report.json >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Upload Heartbeat Report Artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: automation-heartbeat-report
+          path: _heartbeat-report.json
+          if-no-files-found: error

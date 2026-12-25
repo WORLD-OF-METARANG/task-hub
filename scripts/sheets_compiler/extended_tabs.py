@@ -4,6 +4,14 @@ from __future__ import annotations
 from typing import Any
 from .core_tabs import strip_org
 
+_CLOSED_DISPATCH_STATES = frozenset({
+    "SKIPPED_ALREADY_CLOSED",
+    "COMPLETED",
+    "CLOSED_ON_GITHUB",
+    "SELF_REMEDIATED",
+    "REMEDIATED_BY_PEER",
+})
+
 
 def build_contributors_rows(contrib_doc: dict[str, Any], now_iso: str) -> list[list[Any]]:
     rows: list[list[Any]] = []
@@ -32,15 +40,37 @@ def build_contributors_rows(contrib_doc: dict[str, Any], now_iso: str) -> list[l
     return rows
 
 
+def _collect_completed_uids(
+    comp_doc: dict[str, Any] | None,
+    tasks_doc: dict[str, Any] | None,
+) -> set[str]:
+    done: set[str] = set()
+    for c in (comp_doc or {}).get("completions") or []:
+        u = str(c.get("task_uid") or "").strip().upper()
+        if u:
+            done.add(u)
+    for t in (tasks_doc or {}).get("tasks") or []:
+        u = str(t.get("task_uid") or "").strip().upper()
+        if u and (
+            str(t.get("stage") or "").lower() == "completed"
+            or str(t.get("hub_status") or "").upper() == "COMPLETED"
+        ):
+            done.add(u)
+    return done
+
+
 def build_forensic_bugs_rows(
     forensic_doc: dict[str, Any],
     dispatch_doc: dict[str, Any],
     accountability_doc: dict[str, Any],
     rca_doc: dict[str, Any],
     dossier_index: dict[str, Any],
+    comp_doc: dict[str, Any] | None = None,
+    tasks_doc: dict[str, Any] | None = None,
 ) -> list[list[Any]]:
     dispatched = dispatch_doc.get("dispatched") or {}
     dossier_repos = dossier_index.get("repositories") or {}
+    completed_uids = _collect_completed_uids(comp_doc, tasks_doc)
 
     acc_by_inc: dict[str, dict[str, Any]] = {}
     acc_by_uid: dict[str, dict[str, Any]] = {}
@@ -63,27 +93,36 @@ def build_forensic_bugs_rows(
     for it in forensic_doc.get("issues") or []:
         fid = str(it.get("finding_id") or "").strip()
         uid = str(it.get("task_uid") or "").strip()
+        uid_up = uid.upper()
         repo = strip_org(it.get("sub_repo") or it.get("target_repo") or "")
         disp = dispatched.get(uid) or {}
         inc_ids = [str(x).upper() for x in (it.get("incident_ids") or [])]
-        acc = acc_by_uid.get(uid.upper()) or next((acc_by_inc[i] for i in inc_ids if i in acc_by_inc), None)
+        acc = acc_by_uid.get(uid_up) or next((acc_by_inc[i] for i in inc_ids if i in acc_by_inc), None)
 
-        status = str(disp.get("status") or "STAGED_FOR_REMEDIATION")
-        if acc and str(acc.get("remediation_status") or "").upper() == "SELF_REMEDIATED":
+        raw_disp_status = str(disp.get("status") or "STAGED_FOR_REMEDIATION").strip().upper()
+        gh_issue_closed = str(disp.get("github_issue_state") or "").strip().upper() == "CLOSED"
+        acc_rem = str((acc or {}).get("remediation_status") or "").strip().upper()
+
+        if acc_rem == "SELF_REMEDIATED":
             self_rem = "75% Self-Remediated"
             status = "SELF_REMEDIATED"
-        elif acc and str(acc.get("remediation_status") or "").upper() == "REMEDIATED_BY_PEER":
+        elif acc_rem == "REMEDIATED_BY_PEER":
             self_rem = "Remediated By Peer (0% Forgiveness)"
             status = "REMEDIATED_BY_PEER"
-        elif status == "SKIPPED_ALREADY_CLOSED":
+        elif raw_disp_status == "SKIPPED_ALREADY_CLOSED":
             self_rem = "Closed / Verified"
+            status = "SKIPPED_ALREADY_CLOSED"
+        elif uid_up in completed_uids or gh_issue_closed or raw_disp_status in _CLOSED_DISPATCH_STATES:
+            self_rem = "Closed / Verified"
+            status = "COMPLETED"
         else:
             self_rem = "Eligible (75% Self-Remediated on Verified Fix)"
+            status = raw_disp_status or "STAGED_FOR_REMEDIATION"
 
         d_entry = dossier_repos.get(repo) or {}
         dossier_url = str(
             d_entry.get("dossier_url")
-            or f"https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json"
+            or "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json"
         )
         rows.append([
             fid,

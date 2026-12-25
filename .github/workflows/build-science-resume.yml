@@ -75,7 +75,13 @@ jobs:
           run_rebuild() {
             python3 -B scripts/sync_templates_from_schema.py
             python3 -B scripts/rebuild_ledgers.py
+            for bot_json in schema/bots/*.json; do
+              [ -f "$bot_json" ] || continue
+              bot_id="$(basename "$bot_json" .json)"
+              git checkout HEAD -- "contributors/profiles/${bot_id}.md" 2>/dev/null || true
+            done
             python3 -B scripts/sync_master_sheets_ledgers.py --offline
+            python3 -B scripts/reconcile_forensic_bug_closures.py --offline
             python3 -B scripts/compile_sheets_manifest.py
           }
 
@@ -98,6 +104,7 @@ jobs:
             ledger/historical-tasks-catalog.json
             ledger/supervisor-reviews.json
             ledger/accountability-log.json
+            ledger/forensic-bug-dispatch-state.json
             ledger/sheets
           )
 
