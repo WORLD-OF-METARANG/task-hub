@@ -37,6 +37,7 @@
 | `MR-FIX-GEOMAP-SEC-GM-03` | `EP-ORG-AUDIT-00` | `geo-maps` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
 | `3D-10001` | `` | `world-3d-client` | `L4-architect` | **1250** | `2.2.0` | `backlog` |
 | `3D-10002` | `` | `assets-3d-models` | `L4-architect` | **1250** | `2.2.0` | `backlog` |
+| `MR-3D-0011` | `` | `geo-maps` | `L1-starter` | **125** | `2.2.0` | `backlog` |
 
 ## برترین مجریان تأییدشده این شاخه
 
