@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-25T09:46:05.403Z",
+  "updated_at": "2026-12-25T10:37:45.903Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -6879,6 +6879,28 @@
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
       "task_total_xp": 868
+    },
+    {
+      "task_uid": "MR-AUDIT-REM-05",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/196",
+      "merged_at": "2026-12-25T10:37:41Z",
+      "base_score": 775,
+      "gamma_multiplier": 1,
+      "q_exec": 1.24,
+      "final_score": 961,
+      "reliability_100": 98.2,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-AUDIT-REM-05.md",
+      "raw_base_score": 775,
+      "multi_repo_count": 1,
+      "multi_repo_multiplier": 1,
+      "task_total_xp": 961
     }
   ]
 }
