@@ -55,9 +55,9 @@
       "sheet_name": "Discussions_Queue",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/discussions_queue.json",
-      "row_count": 310,
+      "row_count": 311,
       "col_count": 22,
-      "sha256": "715d9f5a7a06862c74113129dcf40874b788f4de19d4524dfed82fba16460bb9"
+      "sha256": "f44d138d140c464ab49f8a668928e1785cde89223ec7965cd5c20e142bd2a438"
     },
     {
       "tab_order": 2,
@@ -87,7 +87,7 @@
       "data_path": "ledger/sheets/dashboard_summary.json",
       "row_count": 9,
       "col_count": 3,
-      "sha256": "775d1a3c24067d88b3ebf86dc9c8880adda405833f477adfdb426fe5a869b842"
+      "sha256": "aa059160779144d2f45d7ec1b100322381a95d22b1ea29dcb40c9eb503178b0c"
     },
     {
       "tab_order": 5,
@@ -127,7 +127,7 @@
       "data_path": "ledger/sheets/forensic_bugs_tracker.json",
       "row_count": 205,
       "col_count": 14,
-      "sha256": "1d67cc64b2361570910b0a0b0b2d16bf814fcc88e11781df7a8ff9041a3ce88d"
+      "sha256": "b46e1e586778241a17d102637f76ed42584153dd67d1a9f118e2128c4cbeb5d8"
     },
     {
       "tab_order": 9,
@@ -145,10 +145,10 @@
       "sheet_name": "Core_Algorithms_Registry",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/core_algorithms_registry.json",
-      "row_count": 0,
+      "row_count": 65,
       "col_count": 12,
-      "sha256": "f16f0749d3aeadf6505a2032da7a56d3fce0bf28627a4873e49cda16e9e068fa"
+      "sha256": "98c70439685c91962137812333f6447937f02013226cee2d5d92808919673d8e"
     }
   ],
-  "manifest_sha256": "276864f0ccb89bd47ec4dd35cfefbcd5637708f54e98ac712831a046224f45dd"
+  "manifest_sha256": "4430ddbb441df3afc8f512f52f88edbcab0a81e0f26f5c05e4393aa83ece2a57"
 }
