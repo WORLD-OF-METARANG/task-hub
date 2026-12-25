@@ -73,9 +73,9 @@
 
 | شناسه حادثه | یافته | مخزن | نقش | شدت | ضریب تکرار | وضعیت خوداصلاحی / اعتراض | کسر امتیاز | موقعیت کد |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| `INC-2026-WN-004` | `SEC-WN-04` | `web-nextjs` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `src/components/ui/Accordion/Accordion.tsx:42 & src/components/templates/firstpage/versionContent.tsx:12` |
+| `INC-2026-WN-004` | `SEC-WN-04` | `web-nextjs` | Author | **HIGH** | `1x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `src/components/ui/Accordion/Accordion.tsx:42 & src/components/templates/firstpage/versionContent.tsx:12` |
 | `INC-2026-WN-005` | `SEC-WN-04` | `web-nextjs` | Author | **HIGH** | `1.5x` (Occ #2) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-600.0\ XP}}$ | `src/components/features/video/SingleVideoDetailsModule.tsx:139,148` |
-| `INC-2026-WN-011` | `PERF-WN-01` | `web-nextjs` | Author | **MEDIUM** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-150.0\ XP}}$ | `package.json:49-51` |
+| `INC-2026-WN-011` | `PERF-WN-01` | `web-nextjs` | Author | **MEDIUM** | `1x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-150.0\ XP}}$ | `package.json:49-51` |
 
 ### 🛡️ جایگاه ثبت دفاعیه، اعتراض رسمی و مستندات متخصص (Specialist Defense & Evidence Record)
 

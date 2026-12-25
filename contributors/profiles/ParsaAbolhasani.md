@@ -111,10 +111,10 @@
 
 | شناسه حادثه | یافته | مخزن | نقش | شدت | ضریب تکرار | وضعیت خوداصلاحی / اعتراض | کسر امتیاز | موقعیت کد |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| `INC-2026-CONTRA-010` | `SEC-SOV-04` | `contracts-sovereign-assets` | Author | **MEDIUM** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#64748b}{\textbf{0.0\ XP}}$ | `README.md:1-30; The Aryana Island/lib/ & The Middle Tower/lib/; The Earth NFT/; .github/workflows/metarang-core.yml:34` |
-| `INC-2026-CONTRA-024` | `SEC-CLV-03` | `contracts-citizen-levels` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `tokens/PSDToken.sol:18 vs token-psd/PSD.sol:15; blockchain-abi/dist/index.json; shared-sdk/src/contracts/abis.ts` |
-| `INC-2026-DEFIUN-025` | `SEC-DEFI-02` | `defi-uniswap-liquidity` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `scripts/uniswap-config.js:49-50; scripts/deploy-uniswap-pool.js:94-104,170-182,211-215` |
-| `INC-2026-DEFIUN-026` | `SEC-DEFI-04` | `defi-uniswap-liquidity` | Author | **MEDIUM** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-150.0\ XP}}$ | `scripts/deploy-uniswap-pool.js:123-128,166-167,198-205; .github/workflows/metarang-core.yml:34` |
+| `INC-2026-CONTRA-010` | `SEC-SOV-04` | `contracts-sovereign-assets` | Author | **MEDIUM** | `1x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#64748b}{\textbf{0.0\ XP}}$ | `README.md:1-30; The Aryana Island/lib/ & The Middle Tower/lib/; The Earth NFT/; .github/workflows/metarang-core.yml:34` |
+| `INC-2026-CONTRA-024` | `SEC-CLV-03` | `contracts-citizen-levels` | Author | **HIGH** | `1x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `tokens/PSDToken.sol:18 vs token-psd/PSD.sol:15; blockchain-abi/dist/index.json; shared-sdk/src/contracts/abis.ts` |
+| `INC-2026-DEFIUN-025` | `SEC-DEFI-02` | `defi-uniswap-liquidity` | Author | **HIGH** | `1x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `scripts/uniswap-config.js:49-50; scripts/deploy-uniswap-pool.js:94-104,170-182,211-215` |
+| `INC-2026-DEFIUN-026` | `SEC-DEFI-04` | `defi-uniswap-liquidity` | Author | **MEDIUM** | `1x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-150.0\ XP}}$ | `scripts/deploy-uniswap-pool.js:123-128,166-167,198-205; .github/workflows/metarang-core.yml:34` |
 
 ### 🛡️ جایگاه ثبت دفاعیه، اعتراض رسمی و مستندات متخصص (Specialist Defense & Evidence Record)
 

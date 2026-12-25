@@ -61,7 +61,7 @@
 
 | شناسه حادثه | یافته | مخزن | نقش | شدت | ضریب تکرار | وضعیت خوداصلاحی / اعتراض | کسر امتیاز | موقعیت کد |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| `INC-2026-001` | `MR-SSO-SEC-01` | `sso-core` | Author | **CRITICAL** | `1.0x` (Occ #1) | 🤝 Remediated by Peer (@hosseinqadiri) | $\color{#dc2626}{\textbf{-800.0\ XP}}$ | `sensitive-database-dump-exposure` |
+| `INC-2026-001` | `MR-SSO-SEC-01` | `sso-core` | Author | **CRITICAL** | `1x` (Occ #1) | 🤝 Remediated by Peer (@hosseinqadiri) | $\color{#dc2626}{\textbf{-800.0\ XP}}$ | `sensitive-database-dump-exposure` |
 
 ### 🛡️ جایگاه ثبت دفاعیه، اعتراض رسمی و مستندات متخصص (Specialist Defense & Evidence Record)
 

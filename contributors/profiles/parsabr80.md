@@ -105,13 +105,13 @@
 
 | شناسه حادثه | یافته | مخزن | نقش | شدت | ضریب تکرار | وضعیت خوداصلاحی / اعتراض | کسر امتیاز | موقعیت کد |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| `INC-2026-WN-006` | `SEC-WN-04` | `web-nextjs` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `src/components/templates/verion/versionDescriptionBox.tsx:144` |
+| `INC-2026-WN-006` | `SEC-WN-04` | `web-nextjs` | Author | **HIGH** | `1x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `src/components/templates/verion/versionDescriptionBox.tsx:144` |
 | `INC-2026-WN-007` | `SEC-WN-04` | `web-nextjs` | Author | **HIGH** | `1.5x` (Occ #2) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-600.0\ XP}}$ | `src/components/templates/envent/EventList.tsx:704` |
-| `INC-2026-MAPAPI-015` | `SEC-MA-01` | `map-api` | Author | **CRITICAL** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-800.0\ XP}}$ | `index.js:67-78, 84-122, 154-195; .github/readme.md:1-130` |
-| `INC-2026-MAPAPI-016` | `SEC-MA-02` | `map-api` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `index.js:70-122, 171-195` |
-| `INC-2026-MAPWEB-017` | `SEC-MW-02` | `map-web` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `src/main.js:91,117-159,184,226; public/tile.json:8,11` |
-| `INC-2026-APPREA-018` | `SEC-AR-01` | `app-reactjs` | Author | **CRITICAL** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-800.0\ XP}}$ | `src/middleware/AuthMiddleware.jsx:9-25; src/hooks/useAuth.js:119; src/hooks/useRequest.js:62-66` |
-| `INC-2026-APPREA-019` | `SEC-AR-02` | `app-reactjs` | Author | **HIGH** | `1.0x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `src/hooks/useRequest.js:10-13 & src/hooks/useWalletLink.js:14-15` |
+| `INC-2026-MAPAPI-015` | `SEC-MA-01` | `map-api` | Author | **CRITICAL** | `1x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-800.0\ XP}}$ | `index.js:67-78, 84-122, 154-195; .github/readme.md:1-130` |
+| `INC-2026-MAPAPI-016` | `SEC-MA-02` | `map-api` | Author | **HIGH** | `1x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `index.js:70-122, 171-195` |
+| `INC-2026-MAPWEB-017` | `SEC-MW-02` | `map-web` | Author | **HIGH** | `1x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `src/main.js:91,117-159,184,226; public/tile.json:8,11` |
+| `INC-2026-APPREA-018` | `SEC-AR-01` | `app-reactjs` | Author | **CRITICAL** | `1x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-800.0\ XP}}$ | `src/middleware/AuthMiddleware.jsx:9-25; src/hooks/useAuth.js:119; src/hooks/useRequest.js:62-66` |
+| `INC-2026-APPREA-019` | `SEC-AR-02` | `app-reactjs` | Author | **HIGH** | `1x` (Occ #1) | ⏳ Open (75% forgiveness eligible) | $\color{#dc2626}{\textbf{-400.0\ XP}}$ | `src/hooks/useRequest.js:10-13 & src/hooks/useWalletLink.js:14-15` |
 
 ### 🛡️ جایگاه ثبت دفاعیه، اعتراض رسمی و مستندات متخصص (Specialist Defense & Evidence Record)
 
