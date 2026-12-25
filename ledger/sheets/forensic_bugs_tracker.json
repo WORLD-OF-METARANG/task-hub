@@ -1437,8 +1437,8 @@
       ".github",
       "devops",
       "L2-standard",
-      "CREATED_AND_ATTACHED",
-      "Eligible (75% Self-Remediated on Verified Fix)",
+      "COMPLETED",
+      "Closed / Verified",
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-GITHUB-028)",
       "",
@@ -3302,5 +3302,5 @@
       "configs/Caddyfile.h3-strict:29"
     ]
   ],
-  "sha256": "b1c7922a7f5fcc6c9bfa05d99d16d40cb5f658506ea73c01274c4b8781e81d55"
+  "sha256": "f1c250cf886986cacb4b80ce6bac9d9f6c39b9aefd7433d858678ef42d407d8a"
 }

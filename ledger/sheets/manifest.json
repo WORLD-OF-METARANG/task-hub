@@ -127,7 +127,7 @@
       "data_path": "ledger/sheets/forensic_bugs_tracker.json",
       "row_count": 205,
       "col_count": 14,
-      "sha256": "b1c7922a7f5fcc6c9bfa05d99d16d40cb5f658506ea73c01274c4b8781e81d55"
+      "sha256": "f1c250cf886986cacb4b80ce6bac9d9f6c39b9aefd7433d858678ef42d407d8a"
     },
     {
       "tab_order": 9,
@@ -150,5 +150,5 @@
       "sha256": "98c70439685c91962137812333f6447937f02013226cee2d5d92808919673d8e"
     }
   ],
-  "manifest_sha256": "40a98668462b306796b41b49cac8e2852dea21b71da2806485ec121d52ccfa2a"
+  "manifest_sha256": "f8e6e92a20c806472a06b042ce311f36ee027b0e91dadc3f9b35b059f76591e9"
 }

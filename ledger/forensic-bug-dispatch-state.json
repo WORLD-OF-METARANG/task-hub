@@ -2628,7 +2628,9 @@
       "sub_issue_attached": true,
       "attach_note": "attached",
       "status": "CREATED_AND_ATTACHED",
-      "dispatched_at": "2026-12-21T09:26:37Z"
+      "dispatched_at": "2026-12-21T09:26:37Z",
+      "github_issue_state": "CLOSED",
+      "reconciled_closed_at": "2026-12-25T21:12:28Z"
     },
     "MR-FIX-TASKHU-SEC-TH-05": {
       "task_uid": "MR-FIX-TASKHU-SEC-TH-05",
