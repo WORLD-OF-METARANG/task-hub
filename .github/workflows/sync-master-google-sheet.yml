@@ -18,6 +18,10 @@ on:
       - 'schema/repo-registry.json'
       - 'scripts/compile_sheets_manifest.py'
       - 'scripts/push_master_sheet_gcp.py'
+      - 'scripts/reconcile_forensic_bug_closures.py'
+      - 'scripts/sheets_compiler/**'
+      - 'ledger/verified-completions.json'
+      - 'ledger/forensic-bug-dispatch-state.json'
 
 concurrency:
   group: task-hub-sync-master-google-sheet
@@ -53,9 +57,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Compile 10-Tab Master Sheet Manifest
+      - name: Reconcile Closed Forensic Bugs & Compile 10-Tab Master Sheet Manifest
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
         run: |
           set -euo pipefail
+          python3 -B scripts/reconcile_forensic_bug_closures.py --live-github || python3 -B scripts/reconcile_forensic_bug_closures.py --offline
           python3 -B scripts/compile_sheets_manifest.py
 
       - name: Push 10-Tab Manifest via GCP Service Account
@@ -86,7 +93,7 @@ jobs:
           set -euo pipefail
           git config user.name "world-of-metarang-governance-app[bot]"
           git config user.email "6097802+world-of-metarang-governance-app[bot]@users.noreply.github.com"
-          git add ledger/sheets/
+          git add ledger/sheets/ ledger/forensic-bug-dispatch-state.json ledger/tasks-index.json
           if git diff --cached --quiet; then
             echo "No sheet manifest or public tab link changes to commit."
             exit 0

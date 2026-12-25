@@ -92,7 +92,9 @@ def compile_sheets_manifest(org_root: Path | None = None, allow_network: bool = 
     n_repos = len(active_repos)
 
     readme_rows, snap_rows = build_readmes_and_audit_rows(org_audit_doc, audit_summary_doc, n_repos, now_iso)
-    forensic_rows = build_forensic_bugs_rows(forensic_doc, dispatch_doc, accountability_doc, rca_doc, dossier_index)
+    forensic_rows = build_forensic_bugs_rows(
+        forensic_doc, dispatch_doc, accountability_doc, rca_doc, dossier_index, comp_doc=comp_doc, tasks_doc=tasks_doc
+    )
     hist_rows = build_historical_tasks_rows(hist_doc)
     algo_rows = build_core_algorithms_rows(algo_doc)
 
@@ -132,7 +134,24 @@ def compile_sheets_manifest(org_root: Path | None = None, allow_network: bool = 
         digest = _canonical_sha256(tab_payload)
         tab_payload["sha256"] = digest
         tab_path = HUB_ROOT / tab_spec["data_path"]
-        serialized = json.dumps(tab_payload, ensure_ascii=False, separators=(",", ":")) + "\n"
+        prev_sha = _load_json(tab_path, allow_network=False).get("sha256") if tab_path.is_file() else ""
+        if not check_only and prev_sha == digest:
+            manifest_tabs.append({
+                "tab_order": tab_spec["tab_order"],
+                "tab_id": tid,
+                "sheet_name": tab_spec["sheet_name"],
+                "strategy": tab_spec["strategy"],
+                "data_path": tab_spec["data_path"],
+                "row_count": len(rows),
+                "col_count": len(headers),
+                "sha256": digest,
+            })
+            continue
+        serialized = (
+            json.dumps(tab_payload, indent=2, ensure_ascii=False) + "\n"
+            if tid == "forensic_bugs_tracker"
+            else json.dumps(tab_payload, ensure_ascii=False, separators=(",", ":")) + "\n"
+        )
         if not check_only:
             tab_path.write_text(serialized, encoding="utf-8", newline="\n")
         manifest_tabs.append({
