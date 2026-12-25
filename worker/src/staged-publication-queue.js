@@ -402,43 +402,86 @@ export function resolveQueueItemLifecycleStage(item = {}) {
   return "OPEN_TASK";
 }
 
+export function normalizeCompletedTaskLifecycleState(item) {
+  if (!item || typeof item !== "object") return { changed: false, item };
+  if (resolveQueueItemLifecycleStage(item) !== "COMPLETED") {
+    return { changed: false, item };
+  }
+  const uid = String(item.uid || String(item.canonicalId || "").split(":").pop() || "").trim().toUpperCase();
+  const norm = normalizeDiscussionTitleParts(item.titleEn, item.titleFa, "COMPLETED", uid);
+  const nextTitleEn = `[COMPLETED] ${uid}: ${norm.cleanEn}`.slice(0, 220);
+  const nextTitleFa = norm.displayFa.slice(0, 220);
+
+  let changed = false;
+  if (item.categorySlug !== "task-deliveries") {
+    item.categorySlug = "task-deliveries";
+    changed = true;
+  }
+  if (item.categoryName && String(item.categoryName).trim().toLowerCase() === "tasks") {
+    item.categoryName = "Task Deliveries";
+    changed = true;
+  }
+  if (String(item.badgePrefix || "").toUpperCase() !== "COMPLETED") {
+    item.badgePrefix = "COMPLETED";
+    changed = true;
+  }
+  if (String(item.eventKind || "").toUpperCase() !== "TASK_DELIVERY") {
+    item.eventKind = "TASK_DELIVERY";
+    changed = true;
+  }
+  if (!String(item.titleEn || "").trim().startsWith("[COMPLETED]")) {
+    item.titleEn = nextTitleEn;
+    changed = true;
+  }
+  if (!String(item.titleFa || "").trim().startsWith("[تکمیل‌شده]")) {
+    item.titleFa = nextTitleFa;
+    changed = true;
+  }
+  return { changed, item };
+}
+
 export async function dispatchMediaCardToBale(item, env, helpers, options = {}) {
-  const discNum = Number(item?.discussionNumber || 0) || null;
-  const lifecycleStage = options?.lifecycleStage || resolveQueueItemLifecycleStage(item);
+  const effectiveItem = item && typeof item === "object" ? { ...item } : {};
+  normalizeCompletedTaskLifecycleState(effectiveItem);
+  const discNum = Number(effectiveItem?.discussionNumber || 0) || null;
+  const lifecycleStage = options?.lifecycleStage || resolveQueueItemLifecycleStage(effectiveItem);
   const rendered = options?.rendered || null;
+  const effectiveBadge = lifecycleStage === "COMPLETED" ? "COMPLETED" : (effectiveItem?.badgePrefix || "OPEN TASK");
   const normalizedTitle = rendered?.title
-    || normalizeDiscussionTitleParts(item?.titleEn, item?.titleFa, item?.badgePrefix, item?.uid).fullDiscussionTitle;
-  const wordsEn = Number(item?.proseWordsEn || rendered?.wordsEn || countPureProseWords(item?.summaryEn));
-  const wordsFa = Number(item?.proseWordsFa || rendered?.wordsFa || countPureProseWords(item?.summaryFa));
-  const totalProseWords = Number(rendered?.totalProseWords || item?.totalProseWords || (wordsEn + wordsFa) || 0);
+    || normalizeDiscussionTitleParts(effectiveItem?.titleEn, effectiveItem?.titleFa, effectiveBadge, effectiveItem?.uid).fullDiscussionTitle;
+  const wordsEn = Number(effectiveItem?.proseWordsEn || rendered?.wordsEn || countPureProseWords(effectiveItem?.summaryEn));
+  const wordsFa = Number(effectiveItem?.proseWordsFa || rendered?.wordsFa || countPureProseWords(effectiveItem?.summaryFa));
+  const totalProseWords = Number(rendered?.totalProseWords || effectiveItem?.totalProseWords || (wordsEn + wordsFa) || 0);
   const slaObj = rendered?.sla || (lifecycleStage === "COMPLETED"
-    ? computeSlaDeliveryBadge(item?.createdAt, item?.mergedAt, item?.slaDue, item?.estimatedDays)
+    ? computeSlaDeliveryBadge(effectiveItem?.createdAt, effectiveItem?.mergedAt, effectiveItem?.slaDue, effectiveItem?.estimatedDays)
     : null);
-  const faFirstParaMatch = String(item?.summaryFa || "").match(/###\s*۱\.[^\n]*\n+([^\n#]+)/);
-  const summaryFaExcerpt = (faFirstParaMatch && faFirstParaMatch[1] ? faFirstParaMatch[1] : String(item?.summaryFa || ""))
+  const faFirstParaMatch = String(effectiveItem?.summaryFa || "").match(/###\s*۱\.[^\n]*\n+([^\n#]+)/);
+  const summaryFaExcerpt = (faFirstParaMatch && faFirstParaMatch[1] ? faFirstParaMatch[1] : String(effectiveItem?.summaryFa || ""))
     .replace(/[*_`]/g, "")
     .trim()
     .slice(0, 360);
 
   const payload = {
-    canonical_id: item?.canonicalId || `DISC-${discNum || "NEW"}`,
+    canonical_id: effectiveItem?.canonicalId || `DISC-${discNum || "NEW"}`,
     discussion_number: discNum,
-    discussion_url: item?.discussionUrl || "",
-    category_slug: item?.categorySlug || "news",
-    category_name: item?.categoryName || item?.categorySlug || "news",
-    target_repo: item?.targetRepo || "metarang-media",
-    sheet_row: Number(item?.sheetRow || 0),
+    discussion_url: effectiveItem?.discussionUrl || "",
+    category_slug: lifecycleStage === "COMPLETED" ? "task-deliveries" : (effectiveItem?.categorySlug || "news"),
+    category_name: lifecycleStage === "COMPLETED"
+      ? (effectiveItem?.categoryName && String(effectiveItem.categoryName).toLowerCase() !== "tasks" ? effectiveItem.categoryName : "task-deliveries")
+      : (effectiveItem?.categoryName || effectiveItem?.categorySlug || "news"),
+    target_repo: effectiveItem?.targetRepo || "metarang-media",
+    sheet_row: Number(effectiveItem?.sheetRow || 0),
     lifecycle_stage: lifecycleStage,
-    event_kind: item?.eventKind || "",
-    badge_prefix: item?.badgePrefix || "",
+    event_kind: lifecycleStage === "COMPLETED" ? "TASK_DELIVERY" : (effectiveItem?.eventKind || ""),
+    badge_prefix: effectiveBadge,
     title: normalizedTitle,
-    title_en: item?.titleEn || "",
-    title_fa: item?.titleFa || "",
-    specialist_github: item?.specialistGithub || "",
-    citizen_id: item?.citizenId || "",
-    base_score: item?.baseScore || null,
-    final_xp: item?.finalXp || null,
-    q_exec: item?.qExec || null,
+    title_en: effectiveItem?.titleEn || "",
+    title_fa: effectiveItem?.titleFa || "",
+    specialist_github: effectiveItem?.specialistGithub || "",
+    citizen_id: effectiveItem?.citizenId || "",
+    base_score: effectiveItem?.baseScore || null,
+    final_xp: effectiveItem?.finalXp || null,
+    q_exec: effectiveItem?.qExec || null,
     sla_status: slaObj?.status || "",
     sla_label_fa: slaObj?.status === "ON_TIME"
       ? "✅ بدون تأخیر (On-Time SLA)"
@@ -590,6 +633,7 @@ export async function processNextQueuedDiscussionTick(env, helpers, options = {}
   if (pendingBaleRetry) {
     idleCache.empty = false;
     idleCache.sha = qFile?.sha || "";
+    normalizeCompletedTaskLifecycleState(pendingBaleRetry);
     const retryRes = await dispatchMediaCardToBale(pendingBaleRetry, env, helpers, { forceRetry: true });
     const nowIso = new Date().toISOString();
     if (retryRes.ok) {
@@ -602,6 +646,7 @@ export async function processNextQueuedDiscussionTick(env, helpers, options = {}
         }
         const curItems = Array.isArray(curDoc.items) ? curDoc.items : [];
         const target = curItems.find((x) => x.canonicalId === pendingBaleRetry.canonicalId) || pendingBaleRetry;
+        normalizeCompletedTaskLifecycleState(target);
         target.bale_notified = true;
         target.bale_notified_at = nowIso;
         delete target.bale_last_error;
@@ -708,6 +753,7 @@ export async function processNextQueuedDiscussionTick(env, helpers, options = {}
     return { ok: false, reason: "CLAIM_LOCK_FAILED", canonicalId: targetCid, duplicate_discussion_created: false };
   }
 
+  normalizeCompletedTaskLifecycleState(claimedItem);
   await enrichWithGeminiEvidenceEngine(claimedItem, env, helpers);
   const rendered = renderBilingualDiscussionPayload({ ...claimedItem, enforceDepthGate: true });
 
@@ -783,6 +829,11 @@ export async function processNextQueuedDiscussionTick(env, helpers, options = {}
       if (freshTarget) {
         Object.assign(freshTarget, {
           status: "PUBLISHED",
+          categorySlug: claimedItem.categorySlug,
+          badgePrefix: claimedItem.badgePrefix,
+          eventKind: claimedItem.eventKind,
+          titleEn: claimedItem.titleEn,
+          titleFa: claimedItem.titleFa,
           discussionNumber: disc.number,
           discussionUrl: disc.url,
           publishedAt: nowIso,
@@ -1095,6 +1146,11 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
   let updatedItem = null;
   let enqueuedDeliveryItem = null;
   let isAlreadyPublishedCompleted = false;
+  let wasPublishedOpenTask = false;
+  const canDispatchBale = Boolean(
+    (helpers && typeof helpers.notifyMediaBale === "function") ||
+    (env?.BALE_ROUTER && (typeof env.BALE_ROUTER.notifyMediaPackage === "function" || typeof env.BALE_ROUTER.notifyRepo === "function"))
+  );
   for (let attempt = 1; attempt <= 3; attempt++) {
     let qFile;
     try {
@@ -1111,6 +1167,11 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
     isAlreadyPublishedCompleted = Boolean(
       wasAlreadyCompleted &&
       (Number(item?.discussionNumber || 0) > 0 || String(item?.status || "").toUpperCase() === "PUBLISHED")
+    );
+    wasPublishedOpenTask = Boolean(
+      item &&
+      !wasAlreadyCompleted &&
+      (Number(item.discussionNumber || 0) > 0 || String(item.status || "").toUpperCase() === "PUBLISHED")
     );
     const isAdditionalMultiRepoPr = Boolean(
       deliveryCanonicalId &&
@@ -1221,6 +1282,7 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
     const wordsFa = countPureProseWords(built.proseFa);
 
     if (item) {
+      item.categorySlug = "task-deliveries";
       item.badgePrefix = "COMPLETED";
       item.eventKind = "TASK_DELIVERY";
       item.titleEn = nextTitleEn;
@@ -1241,6 +1303,10 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
       item.proseWordsFa = wordsFa;
       item.totalProseWords = wordsEn + wordsFa;
       item.estimatedReadMinutes = Math.max(4, Math.round((wordsEn + wordsFa) / 190));
+      if (wasPublishedOpenTask) {
+        item.bale_notified = false;
+      }
+      normalizeCompletedTaskLifecycleState(item);
       updatedItem = item;
     } else {
       const nextSheetRow = items.length + 2;
@@ -1345,8 +1411,10 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
   }
 
   // Update live GitHub Discussion in metarang-media ONLY on first OPEN_TASK -> COMPLETED transition
-  // (or explicit forceDiscussionEdit), preventing redundant discussion.edited Bale storms on sub-PR sweeps.
+  // (or explicit forceDiscussionEdit), migrating categoryId -> task-deliveries and preventing redundant storms.
   let discussionUpdated = false;
+  let targetCategoryId = null;
+  let renderedForCompletion = null;
   const shouldUpdateLiveDiscussion = Boolean(
     updatedItem?.discussionNumber &&
     typeof helpers.ghGraphQL === "function" &&
@@ -1355,6 +1423,13 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
   if (shouldUpdateLiveDiscussion) {
     try {
       const org = env.GITHUB_ORG || "WORLD-OF-METARANG";
+      if (updatedItem.categorySlug === "task-deliveries" && typeof helpers.getRepoFile === "function") {
+        try {
+          const catFile = await helpers.getRepoFile(env, "metarang-media", "config/discussion-categories.json", "main");
+          const catCfg = JSON.parse(catFile?.text || "{}");
+          targetCategoryId = catCfg?.categories?.["task-deliveries"] || null;
+        } catch {}
+      }
       const lookupQ = `
         query($owner: String!, $repo: String!, $num: Int!) {
           repository(owner: $owner, name: $repo) {
@@ -1372,22 +1447,78 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
         lookupRes?.data?.repository?.discussion?.id ||
         null;
       if (discId) {
-        const rendered = renderBilingualDiscussionPayload(updatedItem);
-        const updMut = `
-          mutation($id: ID!, $title: String!, $body: String!) {
-            updateDiscussion(input: { discussionId: $id, title: $title, body: $body }) {
-              discussion { id number url }
+        renderedForCompletion = renderBilingualDiscussionPayload(updatedItem);
+        const updMut = targetCategoryId
+          ? `
+            mutation($id: ID!, $categoryId: ID!, $title: String!, $body: String!) {
+              updateDiscussion(input: { discussionId: $id, categoryId: $categoryId, title: $title, body: $body }) {
+                discussion { id number url category { slug name } }
+              }
             }
-          }
-        `;
-        await helpers.ghGraphQL(env, updMut, {
-          id: discId,
-          title: rendered.title,
-          body: rendered.body,
-        });
+          `
+          : `
+            mutation($id: ID!, $title: String!, $body: String!) {
+              updateDiscussion(input: { discussionId: $id, title: $title, body: $body }) {
+                discussion { id number url }
+              }
+            }
+          `;
+        await helpers.ghGraphQL(
+          env,
+          updMut,
+          targetCategoryId
+            ? { id: discId, categoryId: targetCategoryId, title: renderedForCompletion.title, body: renderedForCompletion.body }
+            : { id: discId, title: renderedForCompletion.title, body: renderedForCompletion.body }
+        );
         discussionUpdated = true;
       }
     } catch {}
+  }
+
+  // For already-PUBLISHED open tasks transitioning to COMPLETED, dispatch strictly ONE [COMPLETED] Bale card
+  // (after atomic categorySlug/badgePrefix/title migration) and flip bale_notified=true to prevent cron duplicates.
+  if (wasPublishedOpenTask && canDispatchBale && updatedItem) {
+    const baleRes = await dispatchMediaCardToBale(updatedItem, env, helpers, {
+      forceRetry: false,
+      rendered: renderedForCompletion,
+    });
+    if (baleRes.ok) {
+      const notifiedIso = new Date().toISOString();
+      updatedItem.bale_notified = true;
+      updatedItem.bale_notified_at = notifiedIso;
+      delete updatedItem.bale_last_error;
+      for (let attempt = 1; attempt <= 3; attempt += 1) {
+        try {
+          const curFile = await helpers.getRepoFile(env, hubRepo, "ledger/discussions-publication-queue.json", branch);
+          const curDoc = JSON.parse(curFile.text);
+          const curItems = Array.isArray(curDoc.items) ? curDoc.items : [];
+          const target = curItems.find((x) => x.canonicalId === canonicalId);
+          if (target) {
+            normalizeCompletedTaskLifecycleState(target);
+            target.bale_notified = true;
+            target.bale_notified_at = notifiedIso;
+            delete target.bale_last_error;
+          }
+          curDoc.updated_at = notifiedIso;
+          await helpers.putRepoFile(
+            env,
+            hubRepo,
+            "ledger/discussions-publication-queue.json",
+            slimQueueDocForOperationalWrite(curDoc),
+            appendSkipCi(`chore(media-queue): mark bale_notified=true after COMPLETED migration for ${canonicalId}`),
+            branch,
+            curFile.sha
+          );
+          invalidateQueueIdleCache();
+          break;
+        } catch (err) {
+          if (attempt === 3 || !isConflict409Error(err)) break;
+        }
+      }
+    } else {
+      updatedItem.bale_notified = false;
+      updatedItem.bale_last_error = baleRes.error || "BALE_DISPATCH_FAILED";
+    }
   }
 
   return {
@@ -1395,7 +1526,10 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
     canonicalId,
     sheetRow: updatedItem?.sheetRow || null,
     discussionNumber: updatedItem?.discussionNumber || null,
+    categorySlug: updatedItem?.categorySlug || null,
+    categoryMigrated: Boolean(discussionUpdated && targetCategoryId),
     discussionUpdated,
+    bale_notified: updatedItem?.bale_notified ?? null,
     throttled: false,
     deliveryCanonicalId: enqueuedDeliveryItem?.canonicalId || null,
     deliverySheetRow: enqueuedDeliveryItem?.sheetRow || null,

@@ -499,7 +499,61 @@ def fetch_recent_hub_issues(min_issue: int = 74) -> dict[str, dict[str, Any]]:
         return {}
 
 
+def resolve_discussion_category_id(category_slug: str, categories_path: Path | None = None) -> str | None:
+    slug = str(category_slug or "").strip().lower()
+    if not slug:
+        return None
+    fp = categories_path or (ORG_BASE / "metarang-media" / "config" / "discussion-categories.json")
+    if fp.is_file():
+        try:
+            cfg = json.loads(fp.read_text(encoding="utf-8"))
+            cat_id = (cfg.get("categories") or {}).get(slug)
+            if cat_id:
+                return str(cat_id)
+        except Exception:
+            pass
+    return None
+
+
+def normalize_completed_task_item(item: dict[str, Any]) -> bool:
+    is_completed = (
+        str(item.get("eventKind") or "").upper() == "TASK_DELIVERY"
+        or str(item.get("badgePrefix") or "").upper() == "COMPLETED"
+        or str(item.get("categorySlug") or "").lower() == "task-deliveries"
+        or float(item.get("finalXp") or 0) > 0
+    )
+    if not is_completed:
+        return False
+    changed = False
+    if str(item.get("categorySlug") or "").lower() != "task-deliveries":
+        item["categorySlug"] = "task-deliveries"
+        changed = True
+    if str(item.get("badgePrefix") or "").upper() != "COMPLETED":
+        item["badgePrefix"] = "COMPLETED"
+        changed = True
+    if str(item.get("eventKind") or "").upper() != "TASK_DELIVERY":
+        item["eventKind"] = "TASK_DELIVERY"
+        changed = True
+    uid = str(item.get("uid") or "").strip().upper()
+    title_en = str(item.get("titleEn") or "").strip()
+    if title_en and not title_en.startswith("[COMPLETED]"):
+        clean_en = re.sub(r"^\[(?:OPEN TASK|COMPLETED|TASK DELIVERY)\]\s*", "", title_en, flags=re.IGNORECASE).strip()
+        if uid and not clean_en.upper().startswith(uid):
+            clean_en = f"{uid}: {clean_en}"
+        item["titleEn"] = f"[COMPLETED] {clean_en}"[:220]
+        changed = True
+    title_fa = str(item.get("titleFa") or "").strip()
+    if title_fa and not title_fa.startswith("[تکمیل‌شده]"):
+        clean_fa = re.sub(r"^\[(?:تسک باز|تکمیل‌شده|تحویل تسک)\]\s*", "", title_fa).strip()
+        if uid and not clean_fa.startswith(f"[{uid}]"):
+            clean_fa = f"[{uid}] {clean_fa}"
+        item["titleFa"] = f"[تکمیل‌شده] {clean_fa}"[:220]
+        changed = True
+    return changed
+
+
 def update_live_github_discussion(disc_number: int, item: dict[str, Any]) -> bool:
+    normalize_completed_task_item(item)
     lookup_q = """
     query($owner: String!, $repo: String!, $num: Int!) {
       repository(owner: $owner, name: $repo) {
@@ -531,7 +585,11 @@ def update_live_github_discussion(disc_number: int, item: dict[str, Any]) -> boo
     read_en = max(2, (words_en + 189) // 190)
     read_fa = max(2, (words_fa + 189) // 190)
     badge = item.get("badgePrefix") or ("COMPLETED" if item.get("finalXp") else "OPEN TASK")
-    title = f"[{badge}] {item.get('uid')}: {re.sub(r'^\\[[^\\]]+\\]\\s*', '', str(item.get('titleEn') or ''))} | {item.get('titleFa') or ''}"[:240]
+    uid = str(item.get("uid") or "").strip().upper()
+    clean_en = re.sub(r"^\[[^\]]+\]\s*", "", str(item.get("titleEn") or "")).strip()
+    if uid:
+        clean_en = re.sub(rf"^\[?{re.escape(uid)}\]?\s*[:\-–—]?\s*", "", clean_en, flags=re.IGNORECASE).strip()
+    title = f"[{badge}] {uid}: {clean_en} | {item.get('titleFa') or ''}"[:240]
 
     schema_ld = {
         "@context": "https://schema.org",
@@ -604,24 +662,43 @@ def update_live_github_discussion(disc_number: int, item: dict[str, Any]) -> boo
         "```",
     ])
 
-    upd_mut = """
-    mutation($id: ID!, $title: String!, $body: String!) {
-      updateDiscussion(input: { discussionId: $id, title: $title, body: $body }) {
-        discussion { id number url }
-      }
-    }
-    """
-    p2 = subprocess.run(
-        [
+    target_category_id = (
+        resolve_discussion_category_id("task-deliveries")
+        if str(item.get("categorySlug") or "").lower() == "task-deliveries"
+        else None
+    )
+    if target_category_id:
+        upd_mut = """
+        mutation($id: ID!, $categoryId: ID!, $title: String!, $body: String!) {
+          updateDiscussion(input: { discussionId: $id, categoryId: $categoryId, title: $title, body: $body }) {
+            discussion { id number url category { slug name } }
+          }
+        }
+        """
+        cmd = [
+            "gh", "api", "graphql",
+            "-f", f"query={upd_mut}",
+            "-f", f"id={disc_id}",
+            "-f", f"categoryId={target_category_id}",
+            "-f", f"title={title}",
+            "-f", f"body={body}",
+        ]
+    else:
+        upd_mut = """
+        mutation($id: ID!, $title: String!, $body: String!) {
+          updateDiscussion(input: { discussionId: $id, title: $title, body: $body }) {
+            discussion { id number url }
+          }
+        }
+        """
+        cmd = [
             "gh", "api", "graphql",
             "-f", f"query={upd_mut}",
             "-f", f"id={disc_id}",
             "-f", f"title={title}",
             "-f", f"body={body}",
-        ],
-        capture_output=True,
-        check=False,
-    )
+        ]
+    p2 = subprocess.run(cmd, capture_output=True, check=False)
     return p2.returncode == 0
 
 
@@ -710,10 +787,16 @@ def sync_all_ledgers(update_discussions: bool = False, fetch_github: bool = True
         t_meta = tasks_by_uid.get(uid, {})
         iss = issues_by_uid.get(uid)
 
-        needs_completion_sync = cid.startswith("TASK:") and bool(comps) and (
-            str(it.get("badgePrefix") or "").upper() != "COMPLETED"
-            or not it.get("finalXp")
-            or not it.get("specialistGithub")
+        is_completed_task = cid.startswith("TASK:") and (
+            bool(comps)
+            or str(it.get("badgePrefix") or "").upper() == "COMPLETED"
+            or str(it.get("eventKind") or "").upper() == "TASK_DELIVERY"
+        )
+        needs_completion_sync = is_completed_task and (
+            str(it.get("categorySlug") or "").lower() != "task-deliveries"
+            or str(it.get("badgePrefix") or "").upper() != "COMPLETED"
+            or str(it.get("eventKind") or "").upper() != "TASK_DELIVERY"
+            or (bool(comps) and (not it.get("finalXp") or not it.get("specialistGithub")))
         )
         needs_prose_remediation = is_boilerplate_item(it) or needs_completion_sync
 
@@ -722,6 +805,7 @@ def sync_all_ledgers(update_discussions: bool = False, fetch_github: bool = True
                 tot_xp = round(sum(float(c.get("final_score", 0)) for c in comps), 1)
                 avg_q = round(sum(float(c.get("q_exec", 1.24)) for c in comps) / len(comps), 2)
                 latest_c = comps[-1]
+                it["categorySlug"] = "task-deliveries"
                 it["badgePrefix"] = "COMPLETED"
                 it["eventKind"] = "TASK_DELIVERY"
                 it["specialistGithub"] = latest_c.get("github") or "hosseinqadiri"
@@ -740,11 +824,15 @@ def sync_all_ledgers(update_discussions: bool = False, fetch_github: bool = True
                     clean_en = f"{uid}: Delivered on {', '.join(sorted({c.get('target_repo', '') for c in comps}))}"
                 it["titleEn"] = f"[COMPLETED] {clean_en} (+{tot_xp} XP)"[:220]
                 it["titleFa"] = f"[تکمیل‌شده] {clean_fa} (+{tot_xp} XP)"[:220]
+            elif is_completed_task:
+                normalize_completed_task_item(it)
             elif "Architecture, Implementation & CI Gate Verification in" in str(it.get("titleEn") or "") and iss:
                 clean_fa = re.sub(r"\|\s*رزومه.*$", "", str(iss.get("title") or "")).strip()
                 it["titleEn"] = f"[OPEN TASK] {uid}: {it.get('targetRepo', 'task-hub')} Engineering Specification & Rollout"[:220]
                 if clean_fa:
                     it["titleFa"] = clean_fa[:220]
+            if is_completed_task:
+                normalize_completed_task_item(it)
 
             repo_entry = repos_by_slug.get(str(it.get("targetRepo") or "task-hub"), {})
             prose_en, prose_fa = synthesize_task_specific_bilingual_prose(it, repo_entry, comps, iss, t_meta)
@@ -762,6 +850,7 @@ def sync_all_ledgers(update_discussions: bool = False, fetch_github: bool = True
                 "canonicalId": cid,
                 "sheetRow": it.get("sheetRow"),
                 "discussionNumber": it.get("discussionNumber"),
+                "categorySlug": it.get("categorySlug"),
                 "badgePrefix": it.get("badgePrefix"),
                 "specialistGithub": it.get("specialistGithub"),
                 "finalXp": it.get("finalXp"),
