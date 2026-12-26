@@ -1466,7 +1466,9 @@
       "sub_issue_attached": true,
       "attach_note": "attached",
       "status": "CREATED_AND_ATTACHED",
-      "dispatched_at": "2026-12-21T09:17:18Z"
+      "dispatched_at": "2026-12-21T09:17:18Z",
+      "github_issue_state": "CLOSED",
+      "reconciled_closed_at": "2026-12-26T16:57:55Z"
     },
     "MR-FIX-REPOTO-SEC-RT-02": {
       "task_uid": "MR-FIX-REPOTO-SEC-RT-02",
@@ -1482,7 +1484,9 @@
       "sub_issue_attached": true,
       "attach_note": "attached",
       "status": "CREATED_AND_ATTACHED",
-      "dispatched_at": "2026-12-21T09:18:05Z"
+      "dispatched_at": "2026-12-21T09:18:05Z",
+      "github_issue_state": "CLOSED",
+      "reconciled_closed_at": "2026-12-26T16:57:55Z"
     },
     "MR-FIX-SHARED-SEC-SC-02": {
       "task_uid": "MR-FIX-SHARED-SEC-SC-02",
@@ -1792,7 +1796,9 @@
       "sub_issue_attached": true,
       "attach_note": "attached",
       "status": "CREATED_AND_ATTACHED",
-      "dispatched_at": "2026-12-21T09:20:09Z"
+      "dispatched_at": "2026-12-21T09:20:09Z",
+      "github_issue_state": "CLOSED",
+      "reconciled_closed_at": "2026-12-26T16:57:55Z"
     },
     "MR-FIX-EXECUT-SEC-ES-02": {
       "task_uid": "MR-FIX-EXECUT-SEC-ES-02",
@@ -2698,7 +2704,9 @@
       "sub_issue_attached": true,
       "attach_note": "attached",
       "status": "CREATED_AND_ATTACHED",
-      "dispatched_at": "2026-12-21T09:27:03Z"
+      "dispatched_at": "2026-12-21T09:27:03Z",
+      "github_issue_state": "CLOSED",
+      "reconciled_closed_at": "2026-12-26T16:57:55Z"
     },
     "MR-FIX-SHARED-SEC-SDK-04": {
       "task_uid": "MR-FIX-SHARED-SEC-SDK-04",

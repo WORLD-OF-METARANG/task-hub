@@ -1661,8 +1661,8 @@
       "repo-topology",
       "devops",
       "L3-advanced",
-      "CREATED_AND_ATTACHED",
-      "Eligible (75% Self-Remediated on Verified Fix)",
+      "SELF_REMEDIATED",
+      "75% Self-Remediated",
       "@hosseinqadiri (HM-2000001)",
       "-400.0 XP (1.0x Bootstrap Wave)",
       "",
@@ -1677,8 +1677,8 @@
       "repo-topology",
       "devops",
       "L2-standard",
-      "CREATED_AND_ATTACHED",
-      "Eligible (75% Self-Remediated on Verified Fix)",
+      "SELF_REMEDIATED",
+      "75% Self-Remediated",
       "@hosseinqadiri (HM-2000001)",
       "-150.0 XP (1.0x Bootstrap Wave)",
       "",
@@ -1693,8 +1693,8 @@
       "repo-topology",
       "devops",
       "L3-advanced",
-      "CREATED_AND_ATTACHED",
-      "Eligible (75% Self-Remediated on Verified Fix)",
+      "SELF_REMEDIATED",
+      "75% Self-Remediated",
       "@hosseinqadiri (HM-2000001)",
       "-400.0 XP (1.0x Bootstrap Wave)",
       "",
@@ -2285,8 +2285,8 @@
       "repo-topology",
       "devops",
       "L3-advanced",
-      "CREATED_AND_ATTACHED",
-      "Eligible (75% Self-Remediated on Verified Fix)",
+      "COMPLETED",
+      "Closed / Verified",
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
@@ -3302,5 +3302,5 @@
       "configs/Caddyfile.h3-strict:29"
     ]
   ],
-  "sha256": "cd9fba79c3c24ba0573554ed224838ba7cf01f641b8db745663dc06f40307cb0"
+  "sha256": "756842122d6df1c3daf10ee311c95a0fcb7d6cadba99d1e98c1cb926d06a59b3"
 }
