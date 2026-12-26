@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-25T21:12:32.353Z",
+  "updated_at": "2026-12-26T05:24:24.358Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -7011,6 +7011,28 @@
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
       "task_total_xp": 868
+    },
+    {
+      "task_uid": "MR-RCA-CORE-ALGORITHMS-5",
+      "target_repo": "core-algorithms",
+      "science_branch": "algorithmic-specifications",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/core-algorithms/pull/23",
+      "merged_at": "2026-12-26T05:24:19Z",
+      "base_score": 625,
+      "gamma_multiplier": 1,
+      "q_exec": 1.22,
+      "final_score": 762.5,
+      "reliability_100": 95,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-RCA-CORE-ALGORITHMS-5.md",
+      "raw_base_score": 625,
+      "multi_repo_count": 1,
+      "multi_repo_multiplier": 1,
+      "task_total_xp": 762.5
     }
   ]
 }
