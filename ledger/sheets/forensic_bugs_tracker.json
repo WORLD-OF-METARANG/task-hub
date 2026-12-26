@@ -1709,8 +1709,8 @@
       "shared-contracts",
       "devops",
       "L3-advanced",
-      "CREATED_AND_ATTACHED",
-      "Eligible (75% Self-Remediated on Verified Fix)",
+      "SELF_REMEDIATED",
+      "75% Self-Remediated",
       "@hosseinqadiri (HM-2000001)",
       "-400.0 XP (1.0x Bootstrap Wave)",
       "",
@@ -1725,8 +1725,8 @@
       "shared-contracts",
       "devops",
       "L3-advanced",
-      "CREATED_AND_ATTACHED",
-      "Eligible (75% Self-Remediated on Verified Fix)",
+      "COMPLETED",
+      "Closed / Verified",
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-SHARED-035)",
       "",
@@ -1981,8 +1981,8 @@
       "shared-contracts",
       "devops",
       "L2-standard",
-      "CREATED_AND_ATTACHED",
-      "Eligible (75% Self-Remediated on Verified Fix)",
+      "SELF_REMEDIATED",
+      "75% Self-Remediated",
       "@hosseinqadiri (HM-2000001)",
       "-150.0 XP (1.0x Bootstrap Wave)",
       "",
@@ -2253,8 +2253,8 @@
       "shared-contracts",
       "devops",
       "L2-standard",
-      "CREATED_AND_ATTACHED",
-      "Eligible (75% Self-Remediated on Verified Fix)",
+      "COMPLETED",
+      "Closed / Verified",
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
@@ -3302,5 +3302,5 @@
       "configs/Caddyfile.h3-strict:29"
     ]
   ],
-  "sha256": "756842122d6df1c3daf10ee311c95a0fcb7d6cadba99d1e98c1cb926d06a59b3"
+  "sha256": "d6dedc202fe036cf2d1436bd3a482c69783da5411c0032f22d89201b012c2f39"
 }

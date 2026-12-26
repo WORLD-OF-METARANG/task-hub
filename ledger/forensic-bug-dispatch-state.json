@@ -1502,7 +1502,9 @@
       "sub_issue_attached": true,
       "attach_note": "attached",
       "status": "CREATED_AND_ATTACHED",
-      "dispatched_at": "2026-12-21T09:18:12Z"
+      "dispatched_at": "2026-12-21T09:18:12Z",
+      "github_issue_state": "CLOSED",
+      "reconciled_closed_at": "2026-12-26T16:59:31Z"
     },
     "MR-FIX-SHARED-SEC-SC-03": {
       "task_uid": "MR-FIX-SHARED-SEC-SC-03",
@@ -1518,7 +1520,9 @@
       "sub_issue_attached": true,
       "attach_note": "attached",
       "status": "CREATED_AND_ATTACHED",
-      "dispatched_at": "2026-12-21T09:18:18Z"
+      "dispatched_at": "2026-12-21T09:18:18Z",
+      "github_issue_state": "CLOSED",
+      "reconciled_closed_at": "2026-12-26T16:59:31Z"
     },
     "MR-FIX-SHARED-SEC-SDK-03": {
       "task_uid": "MR-FIX-SHARED-SEC-SDK-03",
@@ -2786,7 +2790,9 @@
       "sub_issue_attached": true,
       "attach_note": "attached",
       "status": "CREATED_AND_ATTACHED",
-      "dispatched_at": "2026-12-21T09:27:35Z"
+      "dispatched_at": "2026-12-21T09:27:35Z",
+      "github_issue_state": "CLOSED",
+      "reconciled_closed_at": "2026-12-26T16:59:31Z"
     },
     "MR-FIX-METARA-SEC-MED-02": {
       "task_uid": "MR-FIX-METARA-SEC-MED-02",
@@ -2908,7 +2914,9 @@
       "sub_issue_attached": true,
       "attach_note": "attached",
       "status": "CREATED_AND_ATTACHED",
-      "dispatched_at": "2026-12-21T09:28:20Z"
+      "dispatched_at": "2026-12-21T09:28:20Z",
+      "github_issue_state": "CLOSED",
+      "reconciled_closed_at": "2026-12-26T16:59:31Z"
     },
     "MR-FIX-EXECUT-SEC-ES-03": {
       "task_uid": "MR-FIX-EXECUT-SEC-ES-03",
