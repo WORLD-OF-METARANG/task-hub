@@ -29,7 +29,7 @@
 | `MR-FIX-AIMCPS-SEC-MCP-03` | `EP-ORG-AUDIT-00` | `ai-mcp-server` | `L4-architect` | **1000** | `v2.3.0` | `dispatched` |
 | `MR-FIX-AINPCE-SEC-NPC-06` | `EP-ORG-AUDIT-00` | `ai-npc-engine` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
 | `MR-FIX-AIMCPS-SEC-MCP-06` | `EP-ORG-AUDIT-00` | `ai-mcp-server` | `L3-advanced` | **700** | `v2.3.0` | `completed` |
-| `MR-RCA-MULTIVERSE-FOUNDATION-3` | `EP-INFRA-00` | `multiverse-foundation` | `L3-advanced` | **625** | `2.2.0` | `in-progress` |
+| `MR-RCA-MULTIVERSE-FOUNDATION-3` | `EP-INFRA-00` | `multiverse-foundation` | `L3-advanced` | **625** | `2.2.0` | `completed` |
 
 ## برترین مجریان تأییدشده این شاخه
 
