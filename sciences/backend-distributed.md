@@ -79,6 +79,7 @@
 | `MR-RCA-CORE-MICROSERVICES-183` | `EP-INFRA-00` | `core-microservices` | `L3-advanced` | **700** | `2.2.0` | `in-progress` |
 | `MR-RCA-I18N-ENGINE-36` | `EP-INFRA-00` | `i18n-engine` | `L3-advanced` | **625** | `2.2.0` | `in-progress` |
 | `MR-AUTH-OAUTH-REDIRECT-AND-SEC-HARDENING-242` | `EP-INFRA-00` | `core-microservices` | `L3-advanced` | **1200** | `v2.4.0` | `in-progress` |
+| `MR-RCA-CORE-MICROSERVICES-272` | `EP-INFRA-00` | `core-microservices` | `L3-advanced` | **625** | `2.2.0` | `in-progress` |
 
 ## برترین مجریان تأییدشده این شاخه
 

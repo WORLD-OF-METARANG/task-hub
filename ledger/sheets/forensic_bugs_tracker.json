@@ -401,7 +401,7 @@
       "Eligible (75% Self-Remediated on Verified Fix)",
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
-      "[MR-RCA-CORE-MICROSERVICES-183] https://github.com/WORLD-OF-METARANG/task-hub/issues/164",
+      "[MR-RCA-CORE-MICROSERVICES-272] https://github.com/WORLD-OF-METARANG/task-hub/issues/203",
       "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/core-microservices/FORENSIC_DOSSIER.md",
       "services/auth-service/internal/repository/token_repository.go:9,84-98,173-183; services/auth-service/internal/handler/http_auth_account.go:225-255; kong/kong.yml:528; shared/pkg/helpers/id_generator.g"
     ],
@@ -417,7 +417,7 @@
       "Eligible (75% Self-Remediated on Verified Fix)",
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
-      "[MR-RCA-CORE-MICROSERVICES-183] https://github.com/WORLD-OF-METARANG/task-hub/issues/164",
+      "[MR-RCA-CORE-MICROSERVICES-272] https://github.com/WORLD-OF-METARANG/task-hub/issues/203",
       "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/core-microservices/FORENSIC_DOSSIER.md",
       "services/storage-service/internal/handler/http_handler.go:57-74,109-202,258-285; services/storage-service/internal/service/chunk_manager.go:112-154,223-240; kong/kong.yml:160-191"
     ],
@@ -433,7 +433,7 @@
       "Eligible (75% Self-Remediated on Verified Fix)",
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
-      "[MR-RCA-CORE-MICROSERVICES-183] https://github.com/WORLD-OF-METARANG/task-hub/issues/164",
+      "[MR-RCA-CORE-MICROSERVICES-272] https://github.com/WORLD-OF-METARANG/task-hub/issues/203",
       "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/core-microservices/FORENSIC_DOSSIER.md",
       "services/features-service/internal/service/marketplace_service.go:180-211,306-330,1261-1355"
     ],
@@ -449,7 +449,7 @@
       "Eligible (75% Self-Remediated on Verified Fix)",
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
-      "[MR-RCA-CORE-MICROSERVICES-183] https://github.com/WORLD-OF-METARANG/task-hub/issues/164",
+      "[MR-RCA-CORE-MICROSERVICES-272] https://github.com/WORLD-OF-METARANG/task-hub/issues/203",
       "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/core-microservices/FORENSIC_DOSSIER.md",
       "services/commercial-service/internal/repository/wallet_repository.go:258-378; services/commercial-service/internal/service/wallet_service.go:127-187"
     ],
@@ -577,7 +577,7 @@
       "Eligible (75% Self-Remediated on Verified Fix)",
       "@abbasajorlou1371 (PENDING_CITIZEN_ID)",
       "-1,400.0 XP (3.5x)",
-      "[MR-RCA-CORE-MICROSERVICES-183] https://github.com/WORLD-OF-METARANG/task-hub/issues/164",
+      "[MR-RCA-CORE-MICROSERVICES-272] https://github.com/WORLD-OF-METARANG/task-hub/issues/203",
       "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/core-microservices/FORENSIC_DOSSIER.md",
       "shared/pkg/grpc/tls.go:15-32,45-75; services/financial-service/internal/service/order_payment.go:159-182; services/financial-service/internal/sadad/client.go:358-364; services/auth-service/internal/se"
     ],
@@ -2641,7 +2641,7 @@
       "Eligible (75% Self-Remediated on Verified Fix)",
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
-      "[MR-RCA-CORE-MICROSERVICES-183] https://github.com/WORLD-OF-METARANG/task-hub/issues/164",
+      "[MR-RCA-CORE-MICROSERVICES-272] https://github.com/WORLD-OF-METARANG/task-hub/issues/203",
       "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/core-microservices/FORENSIC_DOSSIER.md",
       "services/{calendar,dynasty,levels,notifications,social,storage,support,training}-service/cmd/server/main.go; services/{buildings,commercial,features,financial}-service/cmd/server/main.go; shared/pkg/a"
     ],
@@ -2657,7 +2657,7 @@
       "Eligible (75% Self-Remediated on Verified Fix)",
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
-      "[MR-RCA-CORE-MICROSERVICES-183] https://github.com/WORLD-OF-METARANG/task-hub/issues/164",
+      "[MR-RCA-CORE-MICROSERVICES-272] https://github.com/WORLD-OF-METARANG/task-hub/issues/203",
       "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/core-microservices/FORENSIC_DOSSIER.md",
       "services/*/Dockerfile (all 16: GOSUMDB=off); services/storage-service/{Dockerfile,docker-entrypoint.sh,internal/ftp/client.go}; k8s/istio/virtual-services.yaml; .github/workflows/metarang-core.yml:37;"
     ],
@@ -3302,5 +3302,5 @@
       "configs/Caddyfile.h3-strict:29"
     ]
   ],
-  "sha256": "7ce2602e771f41201ea9b616ba74e63cefeab3d5a022e001e4c53c2bb19c4694"
+  "sha256": "cd9fba79c3c24ba0573554ed224838ba7cf01f641b8db745663dc06f40307cb0"
 }
