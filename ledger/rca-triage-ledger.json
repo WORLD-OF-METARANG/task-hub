@@ -3,7 +3,7 @@
   "law_id": "GOV-RCA-12",
   "storage_plane": "git-only-zero-kv",
   "kv_writes_count": 0,
-  "updated_at": "2026-12-26T03:42:47Z",
+  "updated_at": "2026-12-26T10:42:57Z",
   "records": {
     "ebe94d3001522a3f": {
       "rca_id": "ebe94d3001522a3f",
@@ -407,6 +407,36 @@
       "ack_comment_url": "https://github.com/WORLD-OF-METARANG/multiverse-foundation/issues/3#issuecomment-8036270787",
       "supersedes": [],
       "triaged_at": "2026-12-24T14:30:27Z"
+    },
+    "1e56a46151014c61": {
+      "rca_id": "1e56a46151014c61",
+      "task_uid": "MR-RCA-CORE-MICROSERVICES-272",
+      "source_issue": "WORLD-OF-METARANG/core-microservices#272",
+      "source_url": "https://github.com/WORLD-OF-METARANG/core-microservices/issues/272",
+      "severity": "P2",
+      "sla_due_on": "2026-12-29T00:00:00Z",
+      "master_issue_number": 203,
+      "master_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/203",
+      "hub_milestone": {
+        "repo": "task-hub",
+        "number": 6,
+        "title": "GOV-RCA-12 P2 Remediation (168h SLA)",
+        "due_on": "2026-12-29T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/task-hub/milestone/6",
+        "reused": true
+      },
+      "repo_milestone": {
+        "repo": "core-microservices",
+        "number": 4,
+        "title": "GOV-RCA-12 P2 Remediation (168h SLA)",
+        "due_on": "2027-01-02T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/core-microservices/milestone/4",
+        "reused": false
+      },
+      "sub_issues": [],
+      "ack_comment_url": "https://github.com/WORLD-OF-METARANG/core-microservices/issues/272#issuecomment-8091046137",
+      "supersedes": [],
+      "triaged_at": "2026-12-26T10:42:57Z"
     }
   }
 }
