@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-26T07:00:51.215Z",
+  "updated_at": "2026-12-26T07:01:13Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -7107,18 +7107,18 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/multiverse-foundation/pull/8",
       "merged_at": "2026-12-26T06:58:49Z",
       "base_score": 625,
-      "gamma_multiplier": 1,
+      "gamma_multiplier": 1.05,
       "q_exec": 1.25,
-      "final_score": 781.3,
+      "final_score": 403.6,
       "reliability_100": 99.5,
       "review_rounds": 0,
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-RCA-MULTIVERSE-FOUNDATION-3.md",
       "raw_base_score": 625,
-      "multi_repo_count": 1,
-      "multi_repo_multiplier": 1,
-      "task_total_xp": 781.3
+      "multi_repo_count": 2,
+      "multi_repo_multiplier": 1.05,
+      "task_total_xp": 807.2
     },
     {
       "task_uid": "MR-RCA-MULTIVERSE-FOUNDATION-3",
@@ -7132,7 +7132,7 @@
       "base_score": 625,
       "gamma_multiplier": 1.05,
       "q_exec": 1.21,
-      "final_score": 25.9,
+      "final_score": 403.6,
       "reliability_100": 92,
       "review_rounds": 0,
       "evaluation_path": "",
