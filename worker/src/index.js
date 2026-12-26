@@ -2793,8 +2793,16 @@ export default {
         }
       }
       if (request.method === "POST" && url.pathname === "/api/audit/notify-infra") {
-        if (!verifyApiKey(request, env)) return jsonResp({ ok: false, error: "UNAUTHORIZED_AUDIT_ENGINE" }, 401);
-        const body = await request.json();
+        const sigHdr = request.headers.get("X-MetaRang-Signature-256") || "";
+        const tsHdr = (request.headers.get("X-MetaRang-Timestamp") || "").trim();
+        const rawText = await request.text();
+        let authed = verifyApiKey(request, env);
+        if (!authed && sigHdr && env.XP_AWARD_HMAC_SECRET) {
+          const signInput = tsHdr ? `${tsHdr}.${rawText}` : rawText;
+          authed = await verifyHmacSha256(signInput, sigHdr, env.XP_AWARD_HMAC_SECRET);
+        }
+        if (!authed) return jsonResp({ ok: false, error: "UNAUTHORIZED_AUDIT_ENGINE" }, 401);
+        const body = JSON.parse(rawText || "{}");
         const msg = String(body.text || "").trim();
         if (!msg) return jsonResp({ ok: false, error: "EMPTY_ALERT_TEXT" }, 400);
         if (env.BALE_ROUTER) {
@@ -2872,6 +2880,8 @@ export default {
       const res = await processNextQueuedDiscussionTick(env, MEDIA_HELPERS).catch((e) => ({ ok: false, error: String(e?.message || e) }));
       if (new Date().getUTCMinutes() % 30 < 10) await runMediaCronTick(env, MEDIA_HELPERS);
       console.log("Media Cron completed:", JSON.stringify(res));
+      const hbRes = await runHeartbeatAutoWakeup(env, ghFetch).catch((e) => ({ ok: false, error: String(e?.message || e) }));
+      if (hbRes?.dispatchedIds?.length) console.log("Heartbeat Auto-Wakeup dispatched:", JSON.stringify(hbRes));
       // Daily Self-Healing Sync (strictly ONCE at 03:00-03:09 UTC): reconcile PR templates
       const now = new Date();
       if (now.getUTCHours() === 3 && now.getUTCMinutes() < 10) {
@@ -2883,6 +2893,8 @@ export default {
     }
   },
 };
+
+import { runHeartbeatAutoWakeup } from "./heartbeat-auto-wakeup.js";
 
 
 async function handleAutoApproveGreenPr(request, env) {

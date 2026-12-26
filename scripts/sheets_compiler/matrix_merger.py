@@ -127,6 +127,10 @@ def compute_tab_matrix(
                 grid.append(row)
         return preserve_formulas(grid, live_rows)
 
+    if strategy == "TWO_TIER_DASHBOARD_V3":
+        v3_hdrs = ["metric_key", "metric_value", "notes", "aux_1", "aux_2", "aux_3", "aux_4", "aux_5"]
+        return [v3_hdrs] + [(list(sr) + [""] * 8)[:8] for sr in src_rows]
+
     if len(live_rows) < 2:
         return [headers] + src_rows
     merged = merged_lookup(merges)

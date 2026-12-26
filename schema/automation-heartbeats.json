@@ -9,6 +9,7 @@
       "repo": "task-hub",
       "workflow": "build-science-resume.yml",
       "max_age_hours": 3.0,
+      "wakeup_age_hours": 2.0,
       "critical": true
     },
     {
@@ -16,6 +17,7 @@
       "repo": "task-hub",
       "workflow": "rca-comment-to-milestone.yml",
       "max_age_hours": 3.0,
+      "wakeup_age_hours": 2.0,
       "critical": true
     },
     {
@@ -23,6 +25,7 @@
       "repo": "task-hub",
       "workflow": "sync-master-google-sheet.yml",
       "max_age_hours": 8.0,
+      "wakeup_age_hours": 5.0,
       "critical": true
     },
     {
@@ -30,6 +33,7 @@
       "repo": "task-hub",
       "workflow": "sla-watchdog.yml",
       "max_age_hours": 10.0,
+      "wakeup_age_hours": 6.5,
       "critical": true
     },
     {
@@ -44,6 +48,7 @@
       "repo": "audit-engine",
       "workflow": "cyclic-audit-loop.yml",
       "max_age_hours": 10.0,
+      "wakeup_age_hours": 6.5,
       "critical": true
     },
     {

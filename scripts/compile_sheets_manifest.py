@@ -20,18 +20,20 @@ if str(HUB_ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(HUB_ROOT / "scripts"))
 
 from sheets_compiler.core_tabs import (  # noqa: E402
-    build_dashboard_metrics,
     build_discussions_rows,
     build_issues_queue_rows,
     build_readmes_and_audit_rows,
     build_repo_registry_rows,
 )
+from sheets_compiler.dashboard_charts import build_dashboard_v3_rows  # noqa: E402
 from sheets_compiler.extended_tabs import (  # noqa: E402
     build_contributors_rows,
     build_core_algorithms_rows,
     build_forensic_bugs_rows,
     build_historical_tasks_rows,
 )
+from sheets_compiler.live_signals_collector import collect_live_governance_signals  # noqa: E402
+from sheets_compiler.probabilistic_engine import run_probabilistic_telemetry  # noqa: E402
 
 ORG_NAME = "WORLD-OF-METARANG"
 
@@ -58,6 +60,7 @@ def compile_sheets_manifest(org_root: Path | None = None, allow_network: bool = 
     root = org_root or HUB_ROOT.parent
     contract = _load_json(HUB_ROOT / "schema" / "master-sheet-contract.json")
     reg_doc = _load_json(HUB_ROOT / "schema" / "repo-registry.json")
+    hb_spec = _load_json(HUB_ROOT / "schema" / "automation-heartbeats.json", allow_network=False)
     queue_doc = _load_json(HUB_ROOT / "ledger" / "discussions-publication-queue.json")
     tasks_doc = _load_json(HUB_ROOT / "ledger" / "tasks-index.json")
     comp_doc = _load_json(HUB_ROOT / "ledger" / "verified-completions.json")
@@ -79,6 +82,9 @@ def compile_sheets_manifest(org_root: Path | None = None, allow_network: bool = 
         f"https://raw.githubusercontent.com/{ORG_NAME}/audit-engine/main/catalog/dossier-url-index.json",
         allow_network=allow_network,
     )
+    if not dossier_index.get("repositories"):
+        prev_fbt = _load_json(HUB_ROOT / "ledger" / "sheets" / "forensic_bugs_tracker.json", allow_network=False)
+        dossier_index = {"repositories": {str(r[4]): {"dossier_url": str(r[12])} for r in (prev_fbt.get("rows") or []) if len(r) > 12 and r[4]}}
 
     now_iso = str(
         audit_summary_doc.get("generated_at")
@@ -96,14 +102,23 @@ def compile_sheets_manifest(org_root: Path | None = None, allow_network: bool = 
         forensic_doc, dispatch_doc, accountability_doc, rca_doc, dossier_index, comp_doc=comp_doc, tasks_doc=tasks_doc
     )
     hist_rows = build_historical_tasks_rows(hist_doc)
-    algo_rows = build_core_algorithms_rows(algo_doc)
+    algo_rows = build_core_algorithms_rows(algo_doc) if algo_doc.get("algorithms") else list(
+        _load_json(HUB_ROOT / "ledger" / "sheets" / "core_algorithms_registry.json", allow_network=False).get("rows") or []
+    )
+    signals = collect_live_governance_signals(
+        HUB_ROOT, root, reg_doc, forensic_rows, tasks_doc, hb_spec, now_iso, check_only=check_only
+    )
+    telemetry = run_probabilistic_telemetry(
+        signals, reg_doc, tasks_doc, comp_doc, org_audit_doc, audit_summary_doc, algo_rows, hist_rows
+    )
 
     rows_by_tab: dict[str, list[list[Any]]] = {
         "discussions_queue": build_discussions_rows(queue_doc, now_iso),
         "repo_registry": build_repo_registry_rows(reg_doc),
         "issues_queue": build_issues_queue_rows(tasks_doc, comp_doc, rca_doc, allowed_domains),
-        "dashboard_summary": build_dashboard_metrics(
-            reg_doc, comp_doc, tasks_doc, audit_summary_doc, len(forensic_rows), len(hist_rows), len(algo_rows), now_iso
+        "dashboard_summary": build_dashboard_v3_rows(
+            reg_doc, comp_doc, tasks_doc, audit_summary_doc, signals, telemetry,
+            len(forensic_rows), len(hist_rows), len(algo_rows), now_iso,
         ),
         "repo_readmes_master": readme_rows,
         "org_audit_snapshots": snap_rows,
