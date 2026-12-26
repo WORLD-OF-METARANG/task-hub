@@ -20,7 +20,8 @@ from sheets_compiler.extended_tabs import build_forensic_bugs_rows  # noqa: E402
 
 class TestM0Step4SheetsAndHeartbeat(unittest.TestCase):
     def test_preflight_resolves_v290_18_laws_and_66_arbiter_codes(self):
-        brief = pf.build_preflight_brief(["task-hub"], org_root=HUB_ROOT.parent, live_leases=False, allow_network=False)
+        has_local_specs = (HUB_ROOT.parent / "executive-specs" / "constitution" / "governance-constitution.json").is_file()
+        brief = pf.build_preflight_brief(["task-hub"], org_root=HUB_ROOT.parent, live_leases=False, allow_network=not has_local_specs)
         law_ids = {lw["law_id"] for lw in brief["active_laws"]}
         self.assertGreaterEqual(len(law_ids), 18)
         for lid in ("GOV-BUGFIRST-16", "GOV-TEAMS-17", "GOV-MILESTONE-18"):

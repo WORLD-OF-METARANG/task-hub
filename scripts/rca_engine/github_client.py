@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 import json
+import time
 import urllib.error
 import urllib.request
 from typing import Any
 
 USER_AGENT = "WORLD-OF-METARANG-RCA-Engine/1.0"
+RETRYABLE_HTTP_CODES = frozenset({429, 500, 502, 503, 504})
 
 
 def gh_request(
@@ -16,6 +18,7 @@ def gh_request(
     payload: dict[str, Any] | None = None,
     *,
     timeout: int = 20,
+    max_attempts: int = 3,
 ) -> tuple[int, Any]:
     """Send an authenticated GitHub REST API request and return (http_status, parsed_json)."""
     url = endpoint if endpoint.startswith("https://") else f"https://api.github.com/{endpoint.lstrip('/')}"
@@ -28,20 +31,29 @@ def gh_request(
         headers["Authorization"] = f"Bearer {token}"
     if data is not None:
         headers["Content-Type"] = "application/json"
-    req = urllib.request.Request(url, data=data, headers=headers, method=method)
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            raw = resp.read().decode("utf-8")
-            return resp.status, json.loads(raw) if raw else {}
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="ignore")
+    for attempt in range(1, max(1, max_attempts) + 1):
+        req = urllib.request.Request(url, data=data, headers=headers, method=method)
         try:
-            parsed = json.loads(body) if body else {"error": str(exc)}
-        except json.JSONDecodeError:
-            parsed = {"error": body or str(exc)}
-        return exc.code, parsed
-    except (urllib.error.URLError, OSError, json.JSONDecodeError) as exc:
-        return 0, {"error": str(exc)}
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read().decode("utf-8")
+                return resp.status, json.loads(raw) if raw else {}
+        except urllib.error.HTTPError as exc:
+            body = exc.read().decode("utf-8", errors="ignore")
+            try:
+                parsed = json.loads(body) if body else {"error": str(exc)}
+            except json.JSONDecodeError:
+                parsed = {"error": body or str(exc)}
+            if exc.code in RETRYABLE_HTTP_CODES and attempt < max_attempts:
+                ra = (exc.headers.get("Retry-After") if exc.headers else None) or ""
+                time.sleep(min(int(ra), 10) if ra.isdigit() else min(2 ** (attempt - 1), 4))
+                continue
+            return exc.code, parsed
+        except (urllib.error.URLError, OSError, json.JSONDecodeError) as exc:
+            if attempt < max_attempts and not isinstance(exc, json.JSONDecodeError):
+                time.sleep(min(2 ** (attempt - 1), 4))
+                continue
+            return 0, {"error": str(exc)}
+    return 0, {"error": "Exhausted retry budget"}
 
 
 def graphql_request(query: str, token: str, *, timeout: int = 25) -> dict[str, Any]:

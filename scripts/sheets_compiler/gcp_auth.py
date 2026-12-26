@@ -91,6 +91,9 @@ def mint_service_account_token(sa_key: dict[str, Any]) -> str:
     return token
 
 
+RETRYABLE_HTTP_CODES = frozenset({429, 500, 502, 503, 504})
+
+
 def sheets_api_request(
     method: str,
     spreadsheet_id: str,
@@ -98,6 +101,7 @@ def sheets_api_request(
     access_token: str,
     payload: dict[str, Any] | None = None,
     timeout: int = 60,
+    max_attempts: int = 4,
 ) -> tuple[int, dict[str, Any]]:
     url = f"{SHEETS_API_BASE}/{spreadsheet_id}{suffix}"
     data = json.dumps(payload, ensure_ascii=False).encode("utf-8") if payload is not None else None
@@ -107,18 +111,30 @@ def sheets_api_request(
     }
     if data is not None:
         headers["Content-Type"] = "application/json; charset=utf-8"
-    req = urllib.request.Request(url, data=data, method=method.upper(), headers=headers)
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            raw = resp.read().decode("utf-8")
-            return resp.status, (json.loads(raw) if raw.strip() else {})
-    except urllib.error.HTTPError as err:
-        raw = err.read().decode("utf-8", errors="replace")
+    for attempt in range(1, max(1, max_attempts) + 1):
+        req = urllib.request.Request(url, data=data, method=method.upper(), headers=headers)
         try:
-            parsed = json.loads(raw)
-        except json.JSONDecodeError:
-            parsed = {"error": {"message": raw[:400]}}
-        return err.code, parsed
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read().decode("utf-8")
+                return resp.status, (json.loads(raw) if raw.strip() else {})
+        except urllib.error.HTTPError as err:
+            raw = err.read().decode("utf-8", errors="replace")
+            try:
+                parsed = json.loads(raw)
+            except json.JSONDecodeError:
+                parsed = {"error": {"message": raw[:400]}}
+            if err.code in RETRYABLE_HTTP_CODES and attempt < max_attempts:
+                ra = (err.headers.get("Retry-After") if err.headers else None) or ""
+                delay = min(int(ra), 15) if ra.isdigit() else min(2 ** (attempt - 1), 8)
+                time.sleep(delay)
+                continue
+            return err.code, parsed
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            if attempt < max_attempts:
+                time.sleep(min(2 ** (attempt - 1), 8))
+                continue
+            return 503, {"error": {"message": f"Transient transport failure after {attempt} attempts: {exc}"}}
+    return 503, {"error": {"message": "Exhausted retry budget"}}
 
 
 _A1_RANGE_RE = re.compile(r"^([A-Z]+)(\d+):([A-Z]+)(\d*)$", re.IGNORECASE)

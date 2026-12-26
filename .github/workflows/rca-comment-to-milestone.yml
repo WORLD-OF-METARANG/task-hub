@@ -22,19 +22,20 @@ on:
         default: ""
 
 concurrency:
-  group: task-hub-rca-comment-to-milestone
+  group: task-hub-rca-milestone-triage
   cancel-in-progress: false
 
-permissions:
-  contents: write
-  issues: write
-  pull-requests: write
-  security-events: read
+permissions: {}
 
 jobs:
   rca-triage-cycle:
     name: "Run Zero-KV Comment-to-Milestone RCA Engine"
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      security-events: read
     env:
       MAX_ESCALATIONS_PER_RUN: "3"
     steps:
@@ -84,6 +85,8 @@ jobs:
           set -euo pipefail
           git config user.name "world-of-metarang-governance-app[bot]"
           git config user.email "6097802+world-of-metarang-governance-app[bot]@users.noreply.github.com"
+          cp ledger/rca-triage-ledger.json /tmp/rca-triage-ledger.json
+          cp ledger/rca-triage-cursor.json /tmp/rca-triage-cursor.json
           git add ledger/rca-triage-ledger.json ledger/rca-triage-cursor.json
           if git diff --cached --quiet; then
             echo "No RCA ledger or cursor changes to commit."
@@ -91,33 +94,56 @@ jobs:
           fi
           git commit -s -m "chore(rca): persist GOV-RCA-12 triage ledger & cursor [skip ci]"
           for attempt in 1 2 3; do
-            if git pull --rebase origin main; then
-              set +e
-              PUSH_OUT=$(git push origin HEAD:main 2>&1)
-              PUSH_RC=$?
-              set -e
-              echo "${PUSH_OUT}"
-              if [ "${PUSH_RC}" -eq 0 ]; then
-                echo "Pushed RCA ledger on attempt ${attempt}/3."
+            if ! (git fetch origin main && git rebase origin/main); then
+              git rebase --abort 2>/dev/null || true
+              git reset --hard origin/main
+              cp /tmp/rca-triage-ledger.json ledger/rca-triage-ledger.json
+              cp /tmp/rca-triage-cursor.json ledger/rca-triage-cursor.json
+              git add ledger/rca-triage-ledger.json ledger/rca-triage-cursor.json
+              if git diff --cached --quiet; then
+                echo "No RCA ledger changes remaining after conflict-free rebase onto origin/main."
                 exit 0
               fi
-              if echo "${PUSH_OUT}" | grep -qiE "GH006|protected branch|required status checks"; then
-                BRANCH="chore/auto-rca-triage-ledger"
-                git push --force origin "HEAD:refs/heads/${BRANCH}"
-                EXISTING=$(gh pr list --repo "${GITHUB_REPOSITORY}" --head "${BRANCH}" --base main --state open --json number --jq '.[0].number // empty')
-                if [ -z "${EXISTING}" ]; then
-                  gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
-                    --title "chore(rca): persist GOV-RCA-12 triage ledger & cursor" \
-                    --body "- **Task-UID:** \`MR-PATH1-GOV-CLOSURE-WAVE-A\`\n- **Citizen-ID:** \`HM-2000001\`\n- Refs WORLD-OF-METARANG/task-hub#163\n\n- [x] **DCO Sign-Off:** Automated GOV-RCA-12 triage ledger update.\n- [x] **License Agreement:** AGPL-3.0-only." \
-                    --label "automation:auto-merge" || gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
-                    --title "chore(rca): persist GOV-RCA-12 triage ledger & cursor" \
-                    --body "- **Task-UID:** \`MR-PATH1-GOV-CLOSURE-WAVE-A\`\n- **Citizen-ID:** \`HM-2000001\`\n- Refs WORLD-OF-METARANG/task-hub#163\n\n- [x] **DCO Sign-Off:** Automated GOV-RCA-12 triage ledger update.\n- [x] **License Agreement:** AGPL-3.0-only."
-                fi
-                exit 0
-              fi
+              git commit -s -m "chore(rca): persist GOV-RCA-12 triage ledger & cursor [skip ci]"
             fi
-            git rebase --abort 2>/dev/null || true
-            sleep 3
+            set +e
+            PUSH_OUT=$(git push origin HEAD:main 2>&1)
+            PUSH_RC=$?
+            set -e
+            echo "${PUSH_OUT}"
+            if [ "${PUSH_RC}" -eq 0 ]; then
+              echo "Pushed RCA ledger on attempt ${attempt}/3."
+              exit 0
+            fi
+            if echo "${PUSH_OUT}" | grep -qiE "GH006|protected branch|required status checks"; then
+              BRANCH="chore/auto-rca-triage-ledger"
+              REMOTE_SHA=$(git ls-remote --heads origin "refs/heads/${BRANCH}" | awk '{print $1}')
+              git push --force-with-lease="refs/heads/${BRANCH}:${REMOTE_SHA}" origin "HEAD:refs/heads/${BRANCH}"
+              EXISTING=$(gh pr list --repo "${GITHUB_REPOSITORY}" --head "${BRANCH}" --base main --state open --json number --jq '.[0].number // empty')
+              if [ -z "${EXISTING}" ]; then
+                PR_BODY=$(cat <<'EOF'
+          - **Task-UID:** `MR-RCA-TASK-HUB-WATCHDOG-01`
+          - **Citizen-ID:** `HM-2000001`
+          - Refs WORLD-OF-METARANG/task-hub#204
+
+          Automated `rca-comment-to-milestone.yml` fallback PR triggered because direct push to `main` hit `GH006` branch protection.
+
+          - [x] **DCO Sign-Off:** Automated GOV-RCA-12 triage ledger update (DCO 1.1).
+          - [x] **License Agreement:** Contributions are licensed under `AGPL-3.0-only`.
+          EOF
+                )
+                gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
+                  --title "chore(rca): persist GOV-RCA-12 triage ledger & cursor" \
+                  --body "${PR_BODY}" \
+                  --label "automation:auto-merge" || gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
+                  --title "chore(rca): persist GOV-RCA-12 triage ledger & cursor" \
+                  --body "${PR_BODY}"
+              else
+                echo "Reused existing open fallback PR #${EXISTING} on ${BRANCH}."
+              fi
+              exit 0
+            fi
+            sleep $((attempt * 3))
           done
           echo "::error::Failed pushing RCA ledger after 3 attempts."
           exit 1

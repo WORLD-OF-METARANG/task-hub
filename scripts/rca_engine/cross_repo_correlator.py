@@ -170,6 +170,9 @@ def correlate_rca_blueprint(
     for rec in candidate.get("recurrences") or []:
         if rec.get("repo") in reg_by_name and rec["repo"] != reported_repo:
             outbound.add(rec["repo"])
+    if not edges and _PRIMARY_BACKEND_REPO in reg_by_name and reported_repo != _PRIMARY_BACKEND_REPO:
+        if "auth_login_tunnel" in clusters or "calendar_event_media" in clusters:
+            outbound.add(_PRIMARY_BACKEND_REPO)
 
     def _rank_upstream(slug: str) -> tuple[int, str]:
         if "auth_login_tunnel" in clusters:
