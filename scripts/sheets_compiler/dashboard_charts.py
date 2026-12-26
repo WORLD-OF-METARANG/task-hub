@@ -107,7 +107,7 @@ def build_dashboard_visual_requests(sheet_id: int, matrix: list[list[Any]], shee
         pos = {"overlayPosition": {"anchorCell": {"sheetId": sheet_id, "rowIndex": zc_r + (p_i // 2) * 7, "columnIndex": (p_i % 2) * 4}, "offsetXPixels": 8, "offsetYPixels": 6, "widthPixels": 500, "heightPixels": 265}}
         if cid in cids:
             reqs.append({"updateChartSpec": {"chartId": cid, "spec": spec}})
-            reqs.append({"updateEmbeddedObjectPosition": {"objectId": cid, "newPosition": pos, "fields": "overlayPosition"}})
+            reqs.append({"updateEmbeddedObjectPosition": {"objectId": cid, "newPosition": pos, "fields": "*"}})
         else:
             reqs.append({"addChart": {"chart": {"chartId": cid, "spec": spec, "position": pos}}})
     return reqs

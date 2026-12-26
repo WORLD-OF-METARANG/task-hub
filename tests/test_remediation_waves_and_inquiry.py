@@ -55,6 +55,7 @@ class TestRemediationWavesAndInquiry(unittest.TestCase):
         self.assertEqual(len(del_grps), 2)
         pos_reqs = [r["updateEmbeddedObjectPosition"] for r in reqs if "updateEmbeddedObjectPosition" in r]
         self.assertEqual(len(pos_reqs), 6)
+        self.assertTrue(all(p["fields"] == "*" for p in pos_reqs))
         max_anchor = max(p["newPosition"]["overlayPosition"]["anchorCell"]["rowIndex"] for p in pos_reqs)
         self.assertLessEqual(max_anchor + 7, t2_row)
 
