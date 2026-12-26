@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-26T05:24:24.358Z",
+  "updated_at": "2026-12-26T05:26:16.095Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -7033,6 +7033,27 @@
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
       "task_total_xp": 762.5
+    },
+    {
+      "task_uid": "MR-RCA-CORE-ALGORITHMS-5",
+      "target_repo": "task-hub",
+      "science_branch": "algorithmic-specifications",
+      "citizen_id": "HM-2000001",
+      "github": "world-of-metarang-governance-app[bot]",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/166",
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/166",
+      "merged_at": "2026-12-26T05:26:14Z",
+      "base_score": 625,
+      "gamma_multiplier": 1.05,
+      "q_exec": 1.18,
+      "final_score": 25,
+      "reliability_100": 87.5,
+      "review_rounds": 0,
+      "evaluation_path": "",
+      "raw_base_score": 625,
+      "multi_repo_count": 2,
+      "multi_repo_multiplier": 1.05,
+      "task_total_xp": 787.5
     }
   ]
 }
