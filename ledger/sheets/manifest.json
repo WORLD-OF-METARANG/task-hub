@@ -87,7 +87,7 @@
       "data_path": "ledger/sheets/dashboard_summary.json",
       "row_count": 9,
       "col_count": 3,
-      "sha256": "313ae1335f24427d107a3cba743d6f771f663ca53d4b9116c2ec753ad7b69eb9"
+      "sha256": "e200c92c474d4752a71ecb0555d27c93f9271751dbac97acd874f3ab5471d823"
     },
     {
       "tab_order": 5,
@@ -127,7 +127,7 @@
       "data_path": "ledger/sheets/forensic_bugs_tracker.json",
       "row_count": 205,
       "col_count": 14,
-      "sha256": "cfae4185438464eb6f8436fe923e1cf29421b529fe02665a4d35de2395faace3"
+      "sha256": "7ce2602e771f41201ea9b616ba74e63cefeab3d5a022e001e4c53c2bb19c4694"
     },
     {
       "tab_order": 9,
@@ -145,10 +145,10 @@
       "sheet_name": "Core_Algorithms_Registry",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/core_algorithms_registry.json",
-      "row_count": 0,
+      "row_count": 65,
       "col_count": 12,
-      "sha256": "f16f0749d3aeadf6505a2032da7a56d3fce0bf28627a4873e49cda16e9e068fa"
+      "sha256": "98c70439685c91962137812333f6447937f02013226cee2d5d92808919673d8e"
     }
   ],
-  "manifest_sha256": "749e39cbf287e5304af087513650f200971f6f2df6d8eb8d9a0dfc23830560f8"
+  "manifest_sha256": "833cadf2b9a14fb888954327d294d66fe03e8c990a88b2b4696f3012f6ffc486"
 }

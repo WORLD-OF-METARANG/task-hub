@@ -34,7 +34,7 @@
       "@theAwmin (HM-2000007)",
       "-800.0 XP (1.0x)",
       "[MR-RCA-WEB-NEXTJS-226] https://github.com/WORLD-OF-METARANG/task-hub/issues/177",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
       "src/app/api/dev/webhook-inspector/route.ts:7-30 & src/lib/webhook-inspector/auth.ts:5-28"
     ],
     [
@@ -50,7 +50,7 @@
       "@theAwmin (HM-2000007)",
       "-400.0 XP (1.0x)",
       "[MR-RCA-WEB-NEXTJS-226] https://github.com/WORLD-OF-METARANG/task-hub/issues/177",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
       "next.config.js:83-140,172-192"
     ],
     [
@@ -66,7 +66,7 @@
       "@theAwmin (HM-2000007)",
       "-400.0 XP (1.0x)",
       "[MR-RCA-WEB-NEXTJS-226] https://github.com/WORLD-OF-METARANG/task-hub/issues/177",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
       "src/app/[lang]/api/webhook/route.ts:12-17,53 & src/app/api/webhook/route.ts:12-17,53"
     ],
     [
@@ -82,7 +82,7 @@
       "@warchief98 (-1,000.0 XP: 1.0x+1.5x), @parsabr80 (-1,000.0 XP: 1.0x+1.5x), @theAwmin (-400.0 XP: 1.0x)",
       "-2,400.0 XP total across 3 authors",
       "[MR-RCA-WEB-NEXTJS-226] https://github.com/WORLD-OF-METARANG/task-hub/issues/177",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
       "Accordion.tsx:42; versionContent.tsx:12; SingleVideoDetailsModule.tsx:139,148; versionDescriptionBox.tsx:144; EventList.tsx:704; SingleEvent.tsx:282; DashboardHeaderModule.tsx:18,31; SectionTimer.tsx:"
     ],
     [
@@ -98,7 +98,7 @@
       "@hosseinqadiri (-150.0 XP CI queue) & @theAwmin (-150.0 XP RTL dir / 5-of-7 locales)",
       "-150.0 XP each (1.0x)",
       "[MR-RCA-WEB-NEXTJS-226] https://github.com/WORLD-OF-METARANG/task-hub/issues/177",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
       ".github/workflows/metarang-core.yml:35-56; src/app/[lang]/layout.tsx:113-149; .env.example"
     ],
     [
@@ -114,7 +114,7 @@
       "@warchief98 (-150.0 XP MUI/Emotion) & @theAwmin (-150.0 XP GSAP)",
       "-150.0 XP each (1.0x)",
       "[MR-RCA-WEB-NEXTJS-226] https://github.com/WORLD-OF-METARANG/task-hub/issues/177",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
       "package.json:49-96"
     ],
     [
@@ -130,7 +130,7 @@
       "@theAwmin (HM-2000007)",
       "-150.0 XP (1.0x)",
       "[MR-RCA-WEB-NEXTJS-226] https://github.com/WORLD-OF-METARANG/task-hub/issues/177",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
       "src/app/[lang]/api/webhook/route.ts & src/app/api/webhook/route.ts & env.example"
     ],
     [
@@ -146,7 +146,7 @@
       "Repo Backlog (0 personal -XP)",
       "0.0 XP (LOW Backlog)",
       "[MR-RCA-WEB-NEXTJS-226] https://github.com/WORLD-OF-METARANG/task-hub/issues/177",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/web-nextjs/FORENSIC_DOSSIER.md",
       "package.json & src/components/utils/items.tsx:944"
     ],
     [
@@ -162,7 +162,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/shop-3d-api/FORENSIC_DOSSIER.md",
       "app/Providers/AppServiceProvider.php:31-33; app/Support/IntendedUrl.php:17; app/Services/ProductService.php:170-174; config/cors.php:22-43; bootstrap/app.php:20-27; app/Models/User.php:23-46; .github/"
     ],
     [
@@ -178,7 +178,7 @@
       "@abbasajorlou1371 (PENDING_CITIZEN_ID)",
       "-800.0 XP (1.0x)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/shop-3d-api/FORENSIC_DOSSIER.md",
       "app/Policies/ProductPolicy.php:39-44; app/Http/Resources/ProductResource.php:15, 67"
     ],
     [
@@ -194,7 +194,7 @@
       "@abbasajorlou1371 (PENDING_CITIZEN_ID)",
       "-800.0 XP (1.0x)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/shop-3d-api/FORENSIC_DOSSIER.md",
       "app/Http/Controllers/Api/V1/UserAssetController.php:100-121"
     ],
     [
@@ -210,7 +210,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/faqhub-api/FORENSIC_DOSSIER.md",
       "bootstrap/app.php:19-25; routes/api.php:1-95 (commit d43115aa); app/Http/Controllers/Api/{AuthorController,TagController,CategoryController}.php"
     ],
     [
@@ -226,7 +226,7 @@
       "@abbasajorlou1371 (PENDING_CITIZEN_ID)",
       "-1,200.0 XP (1.5x)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/faqhub-api/FORENSIC_DOSSIER.md",
       "app/Http/Controllers/AuthController.php:33, 68-73, 105-110, 158-166; app/Models/User.php:55-72"
     ],
     [
@@ -242,7 +242,7 @@
       "@abbasajorlou1371 (PENDING_CITIZEN_ID)",
       "-400.0 XP (1.0x)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/faqhub-api/FORENSIC_DOSSIER.md",
       "app/Http/Controllers/Api/QuestionController.php:24-26, 119-130, 172; app/Http/Controllers/Api/CategoryController.php:95-104; app/Services/ActivityService.php:33-37"
     ],
     [
@@ -258,7 +258,7 @@
       "@abbasajorlou1371 (PENDING_CITIZEN_ID)",
       "-900.0 XP (2.25x)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/faqhub-api/FORENSIC_DOSSIER.md",
       "app/Policies/CommentPolicy.php:77-96; app/Http/Controllers/Api/QuestionController.php:414-437; app/Http/Controllers/Api/AuthorController.php:36-42, 114-120; app/Http/Controllers/Api/DashboardControlle"
     ],
     [
@@ -274,7 +274,7 @@
       "@abbasajorlou1371 (PENDING_CITIZEN_ID)",
       "-1,400.0 XP (3.5x)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/faqhub-api/FORENSIC_DOSSIER.md",
       "app/Http/Middleware/OptionalAuthSanctum.php:26-52; app/Http/Controllers/AuthController.php:138-140; config/sanctum.php:55"
     ],
     [
@@ -290,7 +290,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/faqhub-web/FORENSIC_DOSSIER.md",
       "next.config.ts:103, 118-145"
     ],
     [
@@ -306,7 +306,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/ai-npc-engine/FORENSIC_DOSSIER.md",
       "MetaRangNPC/settings.py:23-26,64,152-155, AgentAPI/views.py:42-43,150-151, MetaRangNPC/asgi.py:21"
     ],
     [
@@ -322,7 +322,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/world-3d-client/FORENSIC_DOSSIER.md",
       "Assets/Script/Login/Runtime/Meta_LoginManager.cs:87-107"
     ],
     [
@@ -338,7 +338,7 @@
       "@HoseinNasiriShahraki (PENDING_CITIZEN_ID)",
       "-800.0 XP (1.0x)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/ai-npc-engine/FORENSIC_DOSSIER.md",
       "LLM/views.py:134-168, LLM/rag_system.py:77, STT/views.py:105-119, VC/utils.py:23,57, VC/wavlm/WavLM.py:229"
     ],
     [
@@ -354,7 +354,7 @@
       "@HoseinNasiriShahraki (PENDING_CITIZEN_ID)",
       "Consolidated into Same-Commit Incident (INC-2026-AINPCE-007)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/ai-npc-engine/FORENSIC_DOSSIER.md",
       "LLM/views.py:56,62,488-538, LLM/rag_system.py:53-54, STT/views.py:356-393"
     ],
     [
@@ -370,7 +370,7 @@
       "@HoseinNasiriShahraki (PENDING_CITIZEN_ID)",
       "-400.0 XP (1.0x)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/ai-npc-engine/FORENSIC_DOSSIER.md",
       "LLM/views.py:295-408, LLM/rag_system.py:210,234,314-412, LLM/templates/rag_chat.html:959"
     ],
     [
@@ -386,7 +386,7 @@
       "@HoseinNasiriShahraki (PENDING_CITIZEN_ID)",
       "Consolidated into Same-Commit Incident (INC-2026-AINPCE-007)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/ai-npc-engine/FORENSIC_DOSSIER.md",
       "LLM/models.py:13, STT/views.py:168-178,427-530, VC/utils.py:241"
     ],
     [
@@ -402,7 +402,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "[MR-RCA-CORE-MICROSERVICES-183] https://github.com/WORLD-OF-METARANG/task-hub/issues/164",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/core-microservices/FORENSIC_DOSSIER.md",
       "services/auth-service/internal/repository/token_repository.go:9,84-98,173-183; services/auth-service/internal/handler/http_auth_account.go:225-255; kong/kong.yml:528; shared/pkg/helpers/id_generator.g"
     ],
     [
@@ -418,7 +418,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "[MR-RCA-CORE-MICROSERVICES-183] https://github.com/WORLD-OF-METARANG/task-hub/issues/164",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/core-microservices/FORENSIC_DOSSIER.md",
       "services/storage-service/internal/handler/http_handler.go:57-74,109-202,258-285; services/storage-service/internal/service/chunk_manager.go:112-154,223-240; kong/kong.yml:160-191"
     ],
     [
@@ -434,7 +434,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "[MR-RCA-CORE-MICROSERVICES-183] https://github.com/WORLD-OF-METARANG/task-hub/issues/164",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/core-microservices/FORENSIC_DOSSIER.md",
       "services/features-service/internal/service/marketplace_service.go:180-211,306-330,1261-1355"
     ],
     [
@@ -450,7 +450,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "[MR-RCA-CORE-MICROSERVICES-183] https://github.com/WORLD-OF-METARANG/task-hub/issues/164",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/core-microservices/FORENSIC_DOSSIER.md",
       "services/commercial-service/internal/repository/wallet_repository.go:258-378; services/commercial-service/internal/service/wallet_service.go:127-187"
     ],
     [
@@ -466,7 +466,7 @@
       "@abbasajorlou1371 (PENDING_CITIZEN_ID)",
       "-800.0 XP (1.0x)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/faqhub-api/FORENSIC_DOSSIER.md",
       "app/Http/Controllers/Api/{QuestionController:92,196; AnswerController:83; CommentController:62}; app/Services/HtmlSanitizer.php:202-207, 226-237, 247-249, 323-336"
     ],
     [
@@ -482,7 +482,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/admin-panel/FORENSIC_DOSSIER.md",
       "resources/js/utils/api.ts:45-47, 123; resources/js/store/authStore.js:46-48; resources/js/router/index.js:541-563"
     ],
     [
@@ -498,7 +498,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/admin-panel/FORENSIC_DOSSIER.md",
       "app/Http/Middleware/SecurityHeaders.php:21-26"
     ],
     [
@@ -514,7 +514,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/admin-panel/FORENSIC_DOSSIER.md",
       ".env.example:91; resources/views/app.blade.php:18; composer.json:2,6"
     ],
     [
@@ -530,7 +530,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/admin-panel/FORENSIC_DOSSIER.md",
       ".github/workflows/metarang-core.yml:37; resources/js/router/menuConfig.js:34,38"
     ],
     [
@@ -546,7 +546,7 @@
       "@ParsaAbolhasani (PENDING_CITIZEN_ID)",
       "-150.0 XP (1.0x Single-Wave Template)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/contracts-sovereign-assets/FORENSIC_DOSSIER.md",
       "README.md:1-30; The Aryana Island/lib/ & The Middle Tower/lib/; The Earth NFT/; .github/workflows/metarang-core.yml:34"
     ],
     [
@@ -562,7 +562,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/world-3d-client/FORENSIC_DOSSIER.md",
       "Assets/Scripts/Network_A/Core/GrpcNativeUnaryClient.cs:127; Assets/Scripts/Network_A/Realtime/Transport/GrpcStreaming/GrpcStreamingRealtimeTransport.cs:284-287; Assets/Scripts/Network_A/Auth/ServerCon"
     ],
     [
@@ -578,7 +578,7 @@
       "@abbasajorlou1371 (PENDING_CITIZEN_ID)",
       "-1,400.0 XP (3.5x)",
       "[MR-RCA-CORE-MICROSERVICES-183] https://github.com/WORLD-OF-METARANG/task-hub/issues/164",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/core-microservices/FORENSIC_DOSSIER.md",
       "shared/pkg/grpc/tls.go:15-32,45-75; services/financial-service/internal/service/order_payment.go:159-182; services/financial-service/internal/sadad/client.go:358-364; services/auth-service/internal/se"
     ],
     [
@@ -594,7 +594,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/token-psd/FORENSIC_DOSSIER.md",
       "PSD.sol:280-325"
     ],
     [
@@ -610,7 +610,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/token-psd/FORENSIC_DOSSIER.md",
       "PSD.sol:145-216"
     ],
     [
@@ -626,7 +626,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/token-psd/FORENSIC_DOSSIER.md",
       "PSD.sol:14-29, 62, 109-136, 220-261"
     ],
     [
@@ -642,7 +642,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/token-psd/FORENSIC_DOSSIER.md",
       "PSD.sol:1,18; README.md:6,182; .github/workflows/metarang-core.yml:34"
     ],
     [
@@ -658,7 +658,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "[MR-RCA-SHOP-3D-WEB-19] https://github.com/WORLD-OF-METARANG/task-hub/issues/151",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/shop-3d-web/FORENSIC_DOSSIER.md",
       "next.config.ts:4-40"
     ],
     [
@@ -674,7 +674,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "[MR-RCA-SHOP-3D-WEB-19] https://github.com/WORLD-OF-METARANG/task-hub/issues/151",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/shop-3d-web/FORENSIC_DOSSIER.md",
       "proxy.ts:1-24; components/auth/RequireAuth.tsx:19-44"
     ],
     [
@@ -690,7 +690,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/shop-3d-api/FORENSIC_DOSSIER.md",
       "app/Services/CheckoutService.php:135, 157-164; app/Models/Order.php:104-107"
     ],
     [
@@ -706,7 +706,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/shop-3d-api/FORENSIC_DOSSIER.md",
       "app/Http/Requests/Api/StoreSubmitOrderRequest.php:44; app/Services/SubmitOrderService.php:24; docker/nginx/default.conf:23-34"
     ],
     [
@@ -722,7 +722,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/shop-3d-api/FORENSIC_DOSSIER.md",
       "app/Http/Requests/Api/StoreAvatarRequest.php:21-22; app/Jobs/DownloadFileJob.php:37-38; app/Models/File.php:48-51; app/Http/Controllers/Api/V1/{AvatarController,BuildPackageController}.php"
     ],
     [
@@ -738,7 +738,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/shop-3d-api/FORENSIC_DOSSIER.md",
       "app/Services/CheckoutService.php:84-232; config/payment-gateway.php:4; routes/web.php:42-44; app/Rules/SecureFile.php:79-104; app/Services/AdminProductService.php:209,245-266"
     ],
     [
@@ -754,7 +754,7 @@
       "@abbasajorlou1371 (PENDING_CITIZEN_ID)",
       "-150.0 XP (1.0x Single-Wave Template)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/faqhub-api/FORENSIC_DOSSIER.md",
       "docker-compose.yml:33,47-48,81,112-144; config/reverb.php:85; routes/web.php:8-10; bootstrap/app.php:20; .github/workflows/metarang-core.yml:37; composer.json:3-7,20"
     ],
     [
@@ -770,7 +770,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/world-3d-server/FORENSIC_DOSSIER.md",
       "infrastructure/envoy/envoy.vps.yaml:24-30; infrastructure/nginx/sites-available/metaverse-server:7-13"
     ],
     [
@@ -786,7 +786,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/world-3d-server/FORENSIC_DOSSIER.md",
       "server/src/gameServerControl/gameServerControlConfig.js:9,98,132; server/src/gameServerControl/*.selftest.js"
     ],
     [
@@ -802,7 +802,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/world-3d-server/FORENSIC_DOSSIER.md",
       "server/src/integrations/microservice/microservice.config.js:24-30; infrastructure/nginx/sites-available/metaverse-server:3"
     ],
     [
@@ -818,7 +818,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/sso-core/FORENSIC_DOSSIER.md",
       "internal/transport/httpapi/server.go:457-458; internal/transport/httpapi/contracts.go:187-199; internal/transport/httpapi/web_contracts.go:357-365"
     ],
     [
@@ -834,7 +834,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/sso-core/FORENSIC_DOSSIER.md",
       "internal/application/oauth.go:160-161, 203-205, 276-279; internal/transport/httpapi/oauth.go:152-182, 246, 264-314; internal/application/password_grant.go:8-38"
     ],
     [
@@ -850,7 +850,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/sso-core/FORENSIC_DOSSIER.md",
       "internal/infrastructure/security/jwt.go:20, 85-86; internal/transport/httpapi/server.go:55-110; internal/application/oauth.go:359-369"
     ],
     [
@@ -866,7 +866,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/sso-core/FORENSIC_DOSSIER.md",
       "internal/transport/httpapi/web3.go:62-81; internal/application/web3.go:256-273; internal/transport/httpapi/profile.go:191-195; internal/infrastructure/cache/cache.go:37,161"
     ],
     [
@@ -882,7 +882,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/sso-web/FORENSIC_DOSSIER.md",
       "next.config.ts:21-24"
     ],
     [
@@ -898,7 +898,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/sso-web/FORENSIC_DOSSIER.md",
       "src/lib/wallet.ts:11-26 & .env.example:5"
     ],
     [
@@ -914,7 +914,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/sso-web/FORENSIC_DOSSIER.md",
       "src/features/auth/oauth-consent.tsx:48 & src/lib/navigation.ts:14"
     ],
     [
@@ -930,7 +930,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/geo-maps/FORENSIC_DOSSIER.md",
       ".github/workflows/metarang-core.yml:32-46; README.md:6-9,86,193"
     ],
     [
@@ -946,7 +946,7 @@
       "@hosseinqadiri (HM-2000001)",
       "-150.0 XP (1.0x Single-Wave Template)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/dao-governance/FORENSIC_DOSSIER.md",
       "package.json; wrangler.toml:4,21-22; docs/DELEGATION_CHARTER.md:51-86; .github/workflows/metarang-core.yml:34"
     ],
     [
@@ -962,7 +962,7 @@
       "@hosseinqadiri (HM-2000001)",
       "-800.0 XP (1.0x Bootstrap Wave)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/dao-governance/FORENSIC_DOSSIER.md",
       "workers/index.ts:15,243-292,362-418,632-703"
     ],
     [
@@ -978,7 +978,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-DAOGOV-014)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/dao-governance/FORENSIC_DOSSIER.md",
       "workers/index.ts:211-214,311,342,373,479,549-614; wrangler.toml:21-22"
     ],
     [
@@ -994,7 +994,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-DAOGOV-014)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/dao-governance/FORENSIC_DOSSIER.md",
       "workers/index.ts:33-47,162-181,660-696 vs contracts-citizen-levels/HadETasarEngine.sol:302-317 & token-psd/PSD.sol:145-216"
     ],
     [
@@ -1010,7 +1010,7 @@
       "@parsabr80 (PENDING_CITIZEN_ID)",
       "-800.0 XP (1.0x)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/map-api/FORENSIC_DOSSIER.md",
       "index.js:67-78, 84-122, 154-195; .github/readme.md:1-130"
     ],
     [
@@ -1026,7 +1026,7 @@
       "@parsabr80 (PENDING_CITIZEN_ID)",
       "-400.0 XP (1.0x)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/map-api/FORENSIC_DOSSIER.md",
       "index.js:70-122, 171-195"
     ],
     [
@@ -1042,7 +1042,7 @@
       "@parsabr80 (PENDING_CITIZEN_ID)",
       "Consolidated into Same-Commit Incident (INC-2026-MAPAPI-016)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/map-api/FORENSIC_DOSSIER.md",
       "index.js:11-65, 80-82; .env.example:3"
     ],
     [
@@ -1058,7 +1058,7 @@
       "@parsabr80 (PENDING_CITIZEN_ID)",
       "-400.0 XP (1.0x)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/map-web/FORENSIC_DOSSIER.md",
       "src/main.js:91,117-159,184,226; public/tile.json:8,11"
     ],
     [
@@ -1074,7 +1074,7 @@
       "@parsabr80 (PENDING_CITIZEN_ID)",
       "Consolidated into Same-Commit Incident (INC-2026-MAPWEB-017)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/map-web/FORENSIC_DOSSIER.md",
       "src/main.js:205-273; public/office.fbx; public/shahid.fbx"
     ],
     [
@@ -1090,7 +1090,7 @@
       "@parsabr80 (PENDING_CITIZEN_ID)",
       "-800.0 XP (1.0x)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/app-reactjs/FORENSIC_DOSSIER.md",
       "src/middleware/AuthMiddleware.jsx:9-25; src/hooks/useAuth.js:119; src/hooks/useRequest.js:62-66"
     ],
     [
@@ -1106,7 +1106,7 @@
       "@parsabr80 (PENDING_CITIZEN_ID)",
       "-400.0 XP (1.0x)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/app-reactjs/FORENSIC_DOSSIER.md",
       "src/hooks/useRequest.js:10-13 & src/hooks/useWalletLink.js:14-15"
     ],
     [
@@ -1122,7 +1122,7 @@
       "@hosseinqadiri (HM-2000001)",
       "-400.0 XP (1.0x Single-Wave Template)",
       "[MR-RCA-UI-UX-21] https://github.com/WORLD-OF-METARANG/task-hub/issues/176",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ui-ux-design-systems/ui-ux/FORENSIC_DOSSIER.md",
       ".github/workflows/metarang-core.yml:16-20,37, .github/CODEOWNERS:11, README.md, CONTRIBUTING.md"
     ],
     [
@@ -1138,7 +1138,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/token-psc/FORENSIC_DOSSIER.md",
       "src/PSCTreasury.sol:171-175; src/MerkleAirdrop.sol:86-88"
     ],
     [
@@ -1154,7 +1154,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/token-psc/FORENSIC_DOSSIER.md",
       "src/ParadiseSupplyChain.sol:32,39-52; src/PSCTreasury.sol:139,210-253"
     ],
     [
@@ -1170,7 +1170,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/token-psc/FORENSIC_DOSSIER.md",
       "src/SupplyChainModule.sol:62-88; blockchain-abi/PSC_ABI.json.txt"
     ],
     [
@@ -1186,7 +1186,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/defi-uniswap-liquidity/FORENSIC_DOSSIER.md",
       "uniswap-config.js:44,52,71; deploy-uniswap-pool.js:90-105; testuniswap-pool.fork.test.js:1-167"
     ],
     [
@@ -1202,7 +1202,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/token-psc/FORENSIC_DOSSIER.md",
       "src/testPSC.t.sol:5-8; .env.example:2-7; package.json.json:1-5; .github/workflows/metarang-core.yml:34"
     ],
     [
@@ -1218,7 +1218,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/contracts-citizen-levels/FORENSIC_DOSSIER.md",
       "ProductionLevelSystem.sol:56-97; WhitelistWithLevelsAdvanced.sol:66-78; LevelAssets1155.sol:139-166"
     ],
     [
@@ -1234,7 +1234,7 @@
       "@abbasajorlou1371 (PENDING_CITIZEN_ID)",
       "-150.0 XP (1.0x Single-Wave Template)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/assets-3d-models/FORENSIC_DOSSIER.md",
       "requirements.txt:1; .github/workflows/metarang-core.yml:16-36; scripts/generate_catalog.py"
     ],
     [
@@ -1250,7 +1250,7 @@
       "@abbasajorlou1371 (PENDING_CITIZEN_ID)",
       "-600.0 XP (1.5x)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/assets-3d-models/FORENSIC_DOSSIER.md",
       "scripts/analyze_3d_model.py:340-356"
     ],
     [
@@ -1266,7 +1266,7 @@
       "@hosseinqadiri (HM-2000001)",
       "-400.0 XP (1.0x)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/assets-3d-models/FORENSIC_DOSSIER.md",
       "scripts/deploy_webhook.py:37,65,68; scripts/apply-branch-protection.sh:4-5"
     ],
     [
@@ -1282,7 +1282,7 @@
       "PRE_MIGRATION_BASELINE (Legacy Org Transfer)",
       "None (PRE_MIGRATION_BASELINE — Legacy Repo Import)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/contracts-citizen-levels/FORENSIC_DOSSIER.md",
       "HadETasarEngine.sol:316,585-635,648-686,745-776,1013-1030,1049-1076"
     ],
     [
@@ -1298,7 +1298,7 @@
       "@ParsaAbolhasani (PENDING_CITIZEN_ID)",
       "-400.0 XP (1.0x)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/contracts-citizen-levels/FORENSIC_DOSSIER.md",
       "tokens/PSDToken.sol:18 vs token-psd/PSD.sol:15; blockchain-abi/dist/index.json; shared-sdk/src/contracts/abis.ts"
     ],
     [
@@ -1314,7 +1314,7 @@
       "@ParsaAbolhasani (PENDING_CITIZEN_ID)",
       "-400.0 XP (1.0x)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/defi-uniswap-liquidity/FORENSIC_DOSSIER.md",
       "scripts/uniswap-config.js:49-50; scripts/deploy-uniswap-pool.js:94-104,170-182,211-215"
     ],
     [
@@ -1330,7 +1330,7 @@
       "@ParsaAbolhasani (PENDING_CITIZEN_ID)",
       "-150.0 XP (1.0x Single-Wave Template)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/defi-uniswap-liquidity/FORENSIC_DOSSIER.md",
       "scripts/deploy-uniswap-pool.js:123-128,166-167,198-205; .github/workflows/metarang-core.yml:34"
     ],
     [
@@ -1346,7 +1346,7 @@
       "@hosseinqadiri (HM-2000001)",
       "-800.0 XP (1.0x Bootstrap Wave)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/ai-mcp-server/FORENSIC_DOSSIER.md",
       "src/middleware/auth.ts:19-51"
     ],
     [
@@ -1362,7 +1362,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-AIMCPS-027)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/ai-mcp-server/FORENSIC_DOSSIER.md",
       "src/middleware/auth.ts:10-63, wrangler.toml:9"
     ],
     [
@@ -1378,7 +1378,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-AIMCPS-027)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/ai-mcp-server/FORENSIC_DOSSIER.md",
       "src/core/server.ts:37-43,80-95,163-170,206-216"
     ],
     [
@@ -1394,7 +1394,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-AIMCPS-027)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/ai-mcp-server/FORENSIC_DOSSIER.md",
       "src/tools/index.ts:221-234,236-562"
     ],
     [
@@ -1410,7 +1410,7 @@
       "@hosseinqadiri (HM-2000001)",
       "-800.0 XP (1.0x Bootstrap Wave)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/.github/FORENSIC_DOSSIER.md",
       "templates/metarang-core.yml:20-45"
     ],
     [
@@ -1426,7 +1426,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-GITHUB-028)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/.github/FORENSIC_DOSSIER.md",
       "scripts/configure_repo_standards.py:32-36,59-127"
     ],
     [
@@ -1442,7 +1442,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-GITHUB-028)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/.github/FORENSIC_DOSSIER.md",
       "profile/README.md & SECURITY.md & governance/repo-migration-map.json"
     ],
     [
@@ -1458,7 +1458,7 @@
       "@hosseinqadiri (HM-2000001)",
       "-800.0 XP (1.0x Bootstrap Wave)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/task-hub/FORENSIC_DOSSIER.md",
       "worker/src/index.js:205-206"
     ],
     [
@@ -1474,7 +1474,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Single-Wave Incident (INC-2026-DAOGOV-013)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/task-hub/FORENSIC_DOSSIER.md",
       "worker/src/index.js:265-280,1106-1115,1325-1382 & scripts/rebuild_ledgers.py:30-38,258-277 & .github/workflows/build-science-resume.yml:32-65"
     ],
     [
@@ -1490,7 +1490,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-TASKHU-029)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/task-hub/FORENSIC_DOSSIER.md",
       "worker/src/index.js:200-219, 1520-1545"
     ],
     [
@@ -1506,7 +1506,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Single-Wave Incident (INC-2026-UIUX-020)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/task-hub/FORENSIC_DOSSIER.md",
       "schema/repo-registry.json & worker/src/index.js:1259"
     ],
     [
@@ -1522,7 +1522,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Single-Wave Incident (INC-2026-UIUX-020)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/task-hub/FORENSIC_DOSSIER.md",
       "metarang.dna.json, worker/wrangler.toml:10-12 & .github/workflows/{build-science-resume,sla-watchdog}.yml"
     ],
     [
@@ -1538,7 +1538,7 @@
       "@hosseinqadiri (HM-2000001)",
       "-400.0 XP (1.0x Bootstrap Wave)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/ci-actions/FORENSIC_DOSSIER.md",
       "actions/scan-secrets/action.yml:13-17"
     ],
     [
@@ -1554,7 +1554,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-CIACTI-030)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/ci-actions/FORENSIC_DOSSIER.md",
       "configs/gitleaks.toml:20-25"
     ],
     [
@@ -1570,7 +1570,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Single-Wave Incident (INC-2026-UIUX-020)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/ci-actions/FORENSIC_DOSSIER.md",
       "configs/semgrep-custom-rules.yml:52"
     ],
     [
@@ -1586,7 +1586,7 @@
       "@hosseinqadiri (HM-2000001)",
       "-800.0 XP (1.0x Bootstrap Wave)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/github-bale-router/FORENSIC_DOSSIER.md",
       "worker.js:193-195,1472-1519"
     ],
     [
@@ -1602,7 +1602,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-GITHUB-031)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/github-bale-router/FORENSIC_DOSSIER.md",
       "worker.js:160-206,350-397,543-595,980-1011,1623-1634 & kv-seed.json:1-270"
     ],
     [
@@ -1618,7 +1618,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-GITHUB-031)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/github-bale-router/FORENSIC_DOSSIER.md",
       "worker.js:223-228"
     ],
     [
@@ -1634,7 +1634,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-GITHUB-031)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/github-bale-router/FORENSIC_DOSSIER.md",
       "worker.js:82-89,1433-1436"
     ],
     [
@@ -1650,7 +1650,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-GITHUB-031)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/github-bale-router/FORENSIC_DOSSIER.md",
       "worker.js:161-251"
     ],
     [
@@ -1666,7 +1666,7 @@
       "@hosseinqadiri (HM-2000001)",
       "-400.0 XP (1.0x Bootstrap Wave)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/repo-topology/FORENSIC_DOSSIER.md",
       "scripts/init_repo_list.py:32,52; scripts/scan_repo_batch.py:90; scripts/analyze_snapshots.py:147,183"
     ],
     [
@@ -1682,7 +1682,7 @@
       "@hosseinqadiri (HM-2000001)",
       "-150.0 XP (1.0x Bootstrap Wave)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/repo-topology/FORENSIC_DOSSIER.md",
       "scripts/scan_repo_batch.py:72, scripts/distribute_dna_wave.py:10,30 & metarang.dna.json"
     ],
     [
@@ -1698,7 +1698,7 @@
       "@hosseinqadiri (HM-2000001)",
       "-400.0 XP (1.0x Bootstrap Wave)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/repo-topology/FORENSIC_DOSSIER.md",
       "scripts/analyze_snapshots.py:9-17, 93, 117"
     ],
     [
@@ -1714,7 +1714,7 @@
       "@hosseinqadiri (HM-2000001)",
       "-400.0 XP (1.0x Bootstrap Wave)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/shared-contracts/FORENSIC_DOSSIER.md",
       "abis/index.json, scripts/validate_contracts.py:72, shared-sdk/src/contracts/abis.ts & blockchain-abi/scripts/build-abi-registry.mjs:46"
     ],
     [
@@ -1730,7 +1730,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-SHARED-035)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/shared-contracts/FORENSIC_DOSSIER.md",
       "scripts/validate_contracts.py:45-83 & schemas/contracts-baseline.lock.json"
     ],
     [
@@ -1746,7 +1746,7 @@
       "@hosseinqadiri (HM-2000001)",
       "-400.0 XP (1.0x Bootstrap Wave)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/shared-sdk/FORENSIC_DOSSIER.md",
       "src/sso/timeTunnelClient.ts:110-112"
     ],
     [
@@ -1762,7 +1762,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-SHARED-036)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/shared-sdk/FORENSIC_DOSSIER.md",
       "src/sso/timeTunnelClient.ts:91-152"
     ],
     [
@@ -1778,7 +1778,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-SHARED-036)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/shared-sdk/FORENSIC_DOSSIER.md",
       "src/web3/accountAbstraction.ts:25-42"
     ],
     [
@@ -1794,7 +1794,7 @@
       "@hosseinqadiri (HM-2000001)",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/shared-sdk/FORENSIC_DOSSIER.md",
       "src/contracts/canonicalAuth.ts:25-27"
     ],
     [
@@ -1810,7 +1810,7 @@
       "@hosseinqadiri (HM-2000001)",
       "-800.0 XP (1.0x Bootstrap Wave)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/code-graph/FORENSIC_DOSSIER.md",
       "gateway/src/middleware/rateLimiter.ts:9-24"
     ],
     [
@@ -1826,7 +1826,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-CODEGR-037)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/code-graph/FORENSIC_DOSSIER.md",
       "gateway/src/graph/d1Queries.ts:24,27-34,82-89,141,183-192"
     ],
     [
@@ -1842,7 +1842,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-CODEGR-037)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/code-graph/FORENSIC_DOSSIER.md",
       "gateway/src/index.ts:19-101,115-118 & contextGovernor.ts:12-41"
     ],
     [
@@ -1858,7 +1858,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-CODEGR-037)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/code-graph/FORENSIC_DOSSIER.md",
       "indexer/internal/scanner/scanner.go:39-58,107-121,189-209"
     ],
     [
@@ -1874,7 +1874,7 @@
       "@hosseinqadiri (HM-2000001)",
       "-800.0 XP (1.0x)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/ai-mcp-server/FORENSIC_DOSSIER.md",
       "wrangler.toml:22, src/tools/index.ts:336-388,545-556"
     ],
     [
@@ -1890,7 +1890,7 @@
       "@hosseinqadiri (HM-2000001)",
       "-400.0 XP (1.0x Bootstrap Wave)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/security-http3-api/FORENSIC_DOSSIER.md",
       "scripts/validate_http3_security.py:7-34"
     ],
     [
@@ -1906,7 +1906,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-SECURI-039)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/security-http3-api/FORENSIC_DOSSIER.md",
       "scripts/validate_http3_security.py:37-57"
     ],
     [
@@ -1922,7 +1922,7 @@
       "@hosseinqadiri (HM-2000001)",
       "-400.0 XP (1.0x Bootstrap Wave)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/blockchain-abi/FORENSIC_DOSSIER.md",
       "scripts/build-abi-registry.mjs:46-47,76-78; dist/index.json:6 vs shared-contracts/abis/index.json:6"
     ],
     [
@@ -1938,7 +1938,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Single-Wave Incident (INC-2026-DAOGOV-013)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/blockchain-abi/FORENSIC_DOSSIER.md",
       "scripts/build-abi-registry.mjs:96-109; .github/workflows/metarang-core.yml:34"
     ],
     [
@@ -1954,7 +1954,7 @@
       "@hosseinqadiri (HM-2000001)",
       "-400.0 XP (1.0x Bootstrap Wave)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ui-ux-design-systems/i18n-engine/FORENSIC_DOSSIER.md",
       "scripts/sync-i18n-keys.mjs:9,101-113 & dist/index.mjs:101-112"
     ],
     [
@@ -1970,7 +1970,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-I18NEN-041)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ui-ux-design-systems/i18n-engine/FORENSIC_DOSSIER.md",
       "scripts/sync-i18n-keys.mjs:75-88 & package.json:26-30"
     ],
     [
@@ -1986,7 +1986,7 @@
       "@hosseinqadiri (HM-2000001)",
       "-150.0 XP (1.0x Bootstrap Wave)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/shared-contracts/FORENSIC_DOSSIER.md",
       "Root governance manifests & tests/test_contracts_gate.py"
     ],
     [
@@ -2002,7 +2002,7 @@
       "@hosseinqadiri (HM-2000001)",
       "-400.0 XP (1.0x Bootstrap Wave)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/metarang-media/FORENSIC_DOSSIER.md",
       "scripts/build-seo-geo-index.mjs:44-97"
     ],
     [
@@ -2018,7 +2018,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-METARA-043)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/metarang-media/FORENSIC_DOSSIER.md",
       "scripts/build-seo-geo-index.mjs:140-147 & package.json:6-11"
     ],
     [
@@ -2034,7 +2034,7 @@
       "@hosseinqadiri (HM-2000001)",
       "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-METARA-043)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/metarang-media/FORENSIC_DOSSIER.md",
       "scripts/build-seo-geo-index.mjs:8-16,107-138"
     ],
     [
@@ -2050,7 +2050,7 @@
       "@hosseinqadiri (HM-2000001)",
       "-150.0 XP (1.0x Bootstrap Wave)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/audit-engine/FORENSIC_DOSSIER.md",
       "engine/operational_flow_probes.py:37-49"
     ],
     [
@@ -2066,7 +2066,7 @@
       "@hosseinqadiri (HM-2000001)",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/audit-engine/FORENSIC_DOSSIER.md",
       "engine/badge_generator.py:29"
     ],
     [
@@ -2082,7 +2082,7 @@
       "@hosseinqadiri (HM-2000001)",
       "-150.0 XP (1.0x)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/audit-engine/FORENSIC_DOSSIER.md",
       "engine/cloud_gemini_7lang_worker.py:384-396"
     ],
     [
@@ -2098,7 +2098,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/shared-sdk/FORENSIC_DOSSIER.md",
       ".github/workflows/metarang-core.yml:55"
     ],
     [
@@ -2114,7 +2114,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/shared-sdk/FORENSIC_DOSSIER.md",
       ".github/workflows/metarang-core.yml:37"
     ],
     [
@@ -2130,7 +2130,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/sso-core/FORENSIC_DOSSIER.md",
       "mysql_backup_2026-11-06_10-21-27.sql:1026,1238,1302,1514,1551; ssogo-backup.sql:531,1610,1839,1948,2132,2236,2316,2353; ssogo-backup.sql.gz"
     ],
     [
@@ -2146,7 +2146,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/sso-core/FORENSIC_DOSSIER.md",
       ".github/workflows/metarang-core.yml:16-20, 37; 19 inline static-analysis suppression comments across internal/, cmd/, scripts/"
     ],
     [
@@ -2162,7 +2162,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "[MR-RCA-CORE-ALGORITHMS-5] https://github.com/WORLD-OF-METARANG/task-hub/issues/166",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/core-algorithms/FORENSIC_DOSSIER.md",
       "01-tokenomics-economy/README.md .. 08-spatial-3d-ecosystem/README.md"
     ],
     [
@@ -2178,7 +2178,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "[MR-RCA-CORE-ALGORITHMS-5] https://github.com/WORLD-OF-METARANG/task-hub/issues/166",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/core-algorithms/FORENSIC_DOSSIER.md",
       "03-governance-had-e-tasar/README.md & 08-spatial-3d-ecosystem/README.md"
     ],
     [
@@ -2194,7 +2194,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "[MR-RCA-CORE-ALGORITHMS-5] https://github.com/WORLD-OF-METARANG/task-hub/issues/166",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/core-algorithms/FORENSIC_DOSSIER.md",
       ".github/workflows/metarang-core.yml:6-58"
     ],
     [
@@ -2210,7 +2210,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "[MR-RCA-CORE-ALGORITHMS-5] https://github.com/WORLD-OF-METARANG/task-hub/issues/166",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/core-algorithms/FORENSIC_DOSSIER.md",
       "Repository root (missing LICENSE, .gitattributes, AGENTS.md, GEMINI.md, metarang.dna.json)"
     ],
     [
@@ -2226,7 +2226,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "[MR-RCA-CORE-ALGORITHMS-5] https://github.com/WORLD-OF-METARANG/task-hub/issues/166",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/core-algorithms/FORENSIC_DOSSIER.md",
       "E2E_HEALTHCHECK.md & catalog ID aliasing"
     ],
     [
@@ -2242,7 +2242,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/shared-contracts/FORENSIC_DOSSIER.md",
       ".github/workflows/metarang-core.yml:34, 55"
     ],
     [
@@ -2258,7 +2258,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/shared-contracts/FORENSIC_DOSSIER.md",
       "scripts/__pycache__/validate_contracts.cpython-314.pyc & tests/__pycache__/test_contracts_gate.cpython-314.pyc"
     ],
     [
@@ -2274,7 +2274,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/repo-topology/FORENSIC_DOSSIER.md",
       ".github/workflows/metarang-core.yml:34, 55"
     ],
     [
@@ -2290,7 +2290,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/repo-topology/FORENSIC_DOSSIER.md",
       "topology/repos.json, topology/state.json, topology/dna/index.json"
     ],
     [
@@ -2306,7 +2306,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/executive-specs/FORENSIC_DOSSIER.md",
       ".github/workflows/metarang-core.yml:34, 55"
     ],
     [
@@ -2322,7 +2322,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/executive-specs/FORENSIC_DOSSIER.md",
       "playbooks/refactor-protocol.schema.json:15-58"
     ],
     [
@@ -2338,7 +2338,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/executive-specs/FORENSIC_DOSSIER.md",
       "README.md, adr/ADR-0001-dao-governance-rfc-lifecycle.md, playbooks/MULTI_REPO_AI_REFACTOR_PLAYBOOK.md, specs/MCP_V2_EXECUTIVE_SPEC.md"
     ],
     [
@@ -2354,7 +2354,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/executive-specs/FORENSIC_DOSSIER.md",
       "Repository root (missing AGENTS.md, GEMINI.md, metarang.dna.json, tests/)"
     ],
     [
@@ -2370,7 +2370,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/executive-specs/FORENSIC_DOSSIER.md",
       "adr/ADR-0001-dao-governance-rfc-lifecycle.md:12"
     ],
     [
@@ -2386,7 +2386,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/task-hub/FORENSIC_DOSSIER.md",
       ".github/workflows/metarang-core.yml:1-48"
     ],
     [
@@ -2402,7 +2402,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/admin-panel/FORENSIC_DOSSIER.md",
       "docker/php/Dockerfile:76-177"
     ],
     [
@@ -2418,7 +2418,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/ai-npc-engine/FORENSIC_DOSSIER.md",
       ".github/workflows/metarang-core.yml:16-20,37, .github/add-to-project.yml:15-17, git tree"
     ],
     [
@@ -2434,7 +2434,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/audit-engine/FORENSIC_DOSSIER.md",
       ".github/workflows/cloud-gemini-7lang-readme-sync.yml:33-47,74"
     ],
     [
@@ -2450,7 +2450,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/audit-engine/FORENSIC_DOSSIER.md",
       "engine/__pycache__/*.pyc & tests/__pycache__/*.pyc"
     ],
     [
@@ -2466,7 +2466,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/app-reactjs/FORENSIC_DOSSIER.md",
       "nginx.conf:1-65"
     ],
     [
@@ -2482,7 +2482,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/app-reactjs/FORENSIC_DOSSIER.md",
       "package.json & .github/workflows/metarang-core.yml:35-56"
     ],
     [
@@ -2498,7 +2498,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/app-reactjs/FORENSIC_DOSSIER.md",
       "src/services/reducers/ThemeContext.jsx:17; index.html:7-10; src/layouts/map/Routers.jsx:265,327; package.json"
     ],
     [
@@ -2514,7 +2514,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/contracts-sovereign-assets/FORENSIC_DOSSIER.md",
       "The Aryana Island/src/AryanaIsland.sol:62-65,100-106"
     ],
     [
@@ -2530,7 +2530,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/contracts-sovereign-assets/FORENSIC_DOSSIER.md",
       "The Middle Tower/src/MiddleTower.sol:36-41,60-74,90-99,111-117"
     ],
     [
@@ -2546,7 +2546,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/contracts-sovereign-assets/FORENSIC_DOSSIER.md",
       "Ariyana F1/AriyanaF1.sol:22-32,152-173; Ariyana F1-U1/Ariyana-floor1-u1.sol:22-32,64-85; Ariyana tower/AriyanaTower.sol:22-32,152-173; greate tunb/great Tunb.sol:22-32,152-173; the Earth/The Earth.sol"
     ],
     [
@@ -2562,7 +2562,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "[MR-RCA-SHOP-3D-WEB-19] https://github.com/WORLD-OF-METARANG/task-hub/issues/151",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/shop-3d-web/FORENSIC_DOSSIER.md",
       "lib/sanitize-html.ts:134-147; components/product/ProductDetailTabs.tsx:60"
     ],
     [
@@ -2578,7 +2578,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "[MR-RCA-SHOP-3D-WEB-19] https://github.com/WORLD-OF-METARANG/task-hub/issues/151",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/shop-3d-web/FORENSIC_DOSSIER.md",
       "package-lock.json (202 occurrences)"
     ],
     [
@@ -2594,7 +2594,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "[MR-RCA-SHOP-3D-WEB-19] https://github.com/WORLD-OF-METARANG/task-hub/issues/151",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/shop-3d-web/FORENSIC_DOSSIER.md",
       ".github/workflows/metarang-core.yml:37; app/layout.tsx:45; components/layout/AppShell.tsx:18"
     ],
     [
@@ -2610,7 +2610,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/sso-web/FORENSIC_DOSSIER.md",
       "src/app/layout.tsx:14; src/components/layout/app-shell.tsx:28-31; package.json"
     ],
     [
@@ -2626,7 +2626,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/sso-web/FORENSIC_DOSSIER.md",
       ".github/workflows/metarang-core.yml:35-56"
     ],
     [
@@ -2642,7 +2642,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "[MR-RCA-CORE-MICROSERVICES-183] https://github.com/WORLD-OF-METARANG/task-hub/issues/164",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/core-microservices/FORENSIC_DOSSIER.md",
       "services/{calendar,dynasty,levels,notifications,social,storage,support,training}-service/cmd/server/main.go; services/{buildings,commercial,features,financial}-service/cmd/server/main.go; shared/pkg/a"
     ],
     [
@@ -2658,7 +2658,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "[MR-RCA-CORE-MICROSERVICES-183] https://github.com/WORLD-OF-METARANG/task-hub/issues/164",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/backend-distributed/core-microservices/FORENSIC_DOSSIER.md",
       "services/*/Dockerfile (all 16: GOSUMDB=off); services/storage-service/{Dockerfile,docker-entrypoint.sh,internal/ftp/client.go}; k8s/istio/virtual-services.yaml; .github/workflows/metarang-core.yml:37;"
     ],
     [
@@ -2674,7 +2674,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/faqhub-web/FORENSIC_DOSSIER.md",
       "src/app/layout.tsx:24,30; src/contexts/AuthContext.tsx:88,211-223; src/app/api/auth/session/route.ts:22-38"
     ],
     [
@@ -2690,7 +2690,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/faqhub-web/FORENSIC_DOSSIER.md",
       "package-lock.json (279 occurrences)"
     ],
     [
@@ -2706,7 +2706,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/faqhub-web/FORENSIC_DOSSIER.md",
       "Repository root (missing .env.example & AGENTS.md); README.md (origin/main); ecosystem.config.js:8,12,46"
     ],
     [
@@ -2722,7 +2722,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/frontend-engineering/faqhub-web/FORENSIC_DOSSIER.md",
       ".github/workflows/metarang-core.yml:37; package.json:14,27; src/app/layout.tsx:27"
     ],
     [
@@ -2738,7 +2738,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/map-api/FORENSIC_DOSSIER.md",
       "package.json:1-14; Dockerfile:1-14; vercel.json:1-16; .github/workflows/metarang-core.yml:32-46"
     ],
     [
@@ -2754,7 +2754,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/map-web/FORENSIC_DOSSIER.md",
       "nginx.conf:1-16; Dockerfile:1-19; .env:1"
     ],
     [
@@ -2770,7 +2770,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/map-web/FORENSIC_DOSSIER.md",
       "package.json:5-10; .github/workflows/metarang-core.yml:32-46"
     ],
     [
@@ -2786,7 +2786,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "[MR-RCA-UI-UX-21] https://github.com/WORLD-OF-METARANG/task-hub/issues/176",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ui-ux-design-systems/ui-ux/FORENSIC_DOSSIER.md",
       ".github/workflows/ & scaffold_result.json"
     ],
     [
@@ -2802,7 +2802,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "[MR-RCA-UI-UX-21] https://github.com/WORLD-OF-METARANG/task-hub/issues/176",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ui-ux-design-systems/ui-ux/FORENSIC_DOSSIER.md",
       "03-3d-environments/ & 01-external-index/ & 02-internal-index/"
     ],
     [
@@ -2818,7 +2818,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "[MR-RCA-UI-UX-21] https://github.com/WORLD-OF-METARANG/task-hub/issues/176",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ui-ux-design-systems/ui-ux/FORENSIC_DOSSIER.md",
       "00-design-system/tokens/{colors-dark.json,colors-light.json,typography.json}"
     ],
     [
@@ -2834,7 +2834,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "[MR-RCA-UI-UX-21] https://github.com/WORLD-OF-METARANG/task-hub/issues/176",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ui-ux-design-systems/ui-ux/FORENSIC_DOSSIER.md",
       "00-design-system/ & repository root"
     ],
     [
@@ -2850,7 +2850,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "[MR-RCA-UI-UX-21] https://github.com/WORLD-OF-METARANG/task-hub/issues/176",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ui-ux-design-systems/ui-ux/FORENSIC_DOSSIER.md",
       ".gitattributes & 03-3d-environments/.../en/ (7 typos, 13.07 MB)"
     ],
     [
@@ -2866,7 +2866,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/world-3d-client/FORENSIC_DOSSIER.md",
       "Packages/manifest.json:26"
     ],
     [
@@ -2882,7 +2882,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/world-3d-client/FORENSIC_DOSSIER.md",
       "Packages/manifest.json:1-70; ProjectSettings/ProjectSettings.asset"
     ],
     [
@@ -2898,7 +2898,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/world-3d-client/FORENSIC_DOSSIER.md",
       ".github/workflows/metarang-core.yml:16-36; Assets/Scripts/Network_A/Tests/"
     ],
     [
@@ -2914,7 +2914,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/world-3d-server/FORENSIC_DOSSIER.md",
       ".github/workflows/metarang-core.yml:16-36"
     ],
     [
@@ -2930,7 +2930,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/contracts-citizen-levels/FORENSIC_DOSSIER.md",
       "HadETasarEngine.sol:1065; hardhat/hardhat.config.js; Root (missing package.json); .github/workflows/metarang-core.yml:34"
     ],
     [
@@ -2946,7 +2946,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/.github/FORENSIC_DOSSIER.md",
       ".github/workflows/"
     ],
     [
@@ -2962,7 +2962,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/ai-mcp-server/FORENSIC_DOSSIER.md",
       ".github/workflows/metarang-core.yml:16-20,37 & deploy-edge-worker.yml:29"
     ],
     [
@@ -2978,7 +2978,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/assets-3d-models/FORENSIC_DOSSIER.md",
       "schemas/category-registry.json:175-270; scripts/validators/"
     ],
     [
@@ -2994,7 +2994,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/blockchain-abi/FORENSIC_DOSSIER.md",
       "PSC_ABI.json.txt; LqABI.json.txt; dist/abis/PSCToken.abi.json; dist/abis/UniswapV3Liquidity.abi.json"
     ],
     [
@@ -3010,7 +3010,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/blockchain-abi/FORENSIC_DOSSIER.md",
       "dist/index.json vs shared-sdk/src/contracts/abis.ts; Pele.jason.txt"
     ],
     [
@@ -3026,7 +3026,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/ci-actions/FORENSIC_DOSSIER.md",
       ".github/workflows/metarang-core.yml:16-20"
     ],
     [
@@ -3042,7 +3042,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/ci-actions/FORENSIC_DOSSIER.md",
       "configs/gate-status.json:4"
     ],
     [
@@ -3058,7 +3058,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/code-graph/FORENSIC_DOSSIER.md",
       ".github/workflows/metarang-core.yml:37,55 & deploy-worker.yml:27"
     ],
     [
@@ -3074,7 +3074,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/code-graph/FORENSIC_DOSSIER.md",
       "indexer/ (12 files) & .github/workflows/incremental-index.yml:38-41"
     ],
     [
@@ -3090,7 +3090,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/blockchain-cryptography/defi-uniswap-liquidity/FORENSIC_DOSSIER.md",
       "Repository Root (missing package.json, package-lock.json, hardhat.config.js); mocks/MockPSC.sol:1"
     ],
     [
@@ -3106,7 +3106,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/geo-maps/FORENSIC_DOSSIER.md",
       "Earh/AryanaIsland/{ArianaTower,MiddleTower,OneTower,Park,Tejari,ZeroTower}/*.geojson (174/176 files)"
     ],
     [
@@ -3122,7 +3122,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/geo-maps/FORENSIC_DOSSIER.md",
       "Earh/AryanaIsland/ vs. {airport,aryana-tower,middle-tower,park,tejari,zero-tower}/"
     ],
     [
@@ -3138,7 +3138,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/3d-spatial-unity/geo-maps/FORENSIC_DOSSIER.md",
       "Earh/AryanaIsland/OneTower/TowerOne_F0.qmd:23; 175/176 *.qmd files"
     ],
     [
@@ -3154,7 +3154,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/github-bale-router/FORENSIC_DOSSIER.md",
       "kv-seed.json"
     ],
     [
@@ -3170,7 +3170,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ui-ux-design-systems/i18n-engine/FORENSIC_DOSSIER.md",
       ".github/workflows/metarang-core.yml:16-20,37 & .github/CODEOWNERS:11"
     ],
     [
@@ -3186,7 +3186,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ui-ux-design-systems/i18n-engine/FORENSIC_DOSSIER.md",
       "flags/ (272 SVGs, 1.84 MB) & flags/svg.svg (1 byte)"
     ],
     [
@@ -3202,7 +3202,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ui-ux-design-systems/i18n-engine/FORENSIC_DOSSIER.md",
       "lang/{fa,en,ar,ru,zh,tr,ja}.json (key '1000' & keys '1859'..'1895')"
     ],
     [
@@ -3218,7 +3218,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ui-ux-design-systems/i18n-engine/FORENSIC_DOSSIER.md",
       "readme.md (root lowercase) & missing constitutional files"
     ],
     [
@@ -3234,7 +3234,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/metarang-media/FORENSIC_DOSSIER.md",
       ".github/workflows/metarang-core.yml:11-20,37,48-50 & .github/CODEOWNERS:11"
     ],
     [
@@ -3250,7 +3250,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/metarang-media/FORENSIC_DOSSIER.md",
       "archives/state.json:52-60 & archives/2026/12/W51/19/specialist-rankings.json:18-22"
     ],
     [
@@ -3266,7 +3266,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/security-http3-api/FORENSIC_DOSSIER.md",
       "scripts/__pycache__/*.pyc & tests/__pycache__/*.pyc"
     ],
     [
@@ -3282,7 +3282,7 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/security-http3-api/FORENSIC_DOSSIER.md",
       "requirements.txt & metarang.dna.json"
     ],
     [
@@ -3298,9 +3298,9 @@
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "",
-      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/security-http3-api/FORENSIC_DOSSIER.md",
       "configs/Caddyfile.h3-strict:29"
     ]
   ],
-  "sha256": "cfae4185438464eb6f8436fe923e1cf29421b529fe02665a4d35de2395faace3"
+  "sha256": "7ce2602e771f41201ea9b616ba74e63cefeab3d5a022e001e4c53c2bb19c4694"
 }
