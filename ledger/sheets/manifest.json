@@ -46,7 +46,7 @@
     "WORLD-OF-METARANG/audit-engine",
     "WORLD-OF-METARANG/multiverse-foundation"
   ],
-  "compiled_at_utc": "2026-12-26T05:54:26Z",
+  "compiled_at_utc": "2026-12-26T05:54:50Z",
   "tab_count": 10,
   "tabs": [
     {
@@ -57,7 +57,7 @@
       "data_path": "ledger/sheets/discussions_queue.json",
       "row_count": 313,
       "col_count": 22,
-      "sha256": "6a5ebb85af7b12192a18cbe82d513aec51c71eb2f6bc7ce1cc91a1606a36820b"
+      "sha256": "b3d3c6094dd7f0ff582ea2125ae1615a6854d1384a47b9b497d7103ac1929712"
     },
     {
       "tab_order": 2,
@@ -87,7 +87,7 @@
       "data_path": "ledger/sheets/dashboard_summary.json",
       "row_count": 9,
       "col_count": 3,
-      "sha256": "ab088c010288785ba9ad702d47b07220dff003cc138ab858a2b719bbc4a5d5fe"
+      "sha256": "d38582175b91fef89e7a908f7bcaf08b6772744a72ebb3d481c04bd502440774"
     },
     {
       "tab_order": 5,
@@ -97,7 +97,7 @@
       "data_path": "ledger/sheets/repo_readmes_master.json",
       "row_count": 41,
       "col_count": 14,
-      "sha256": "e1bcc3c9fc0cc5095bfbd1459b3e3228df5cbf56320b5993c6fd76cd6d9d77e7"
+      "sha256": "e375374f4c70964612d75db19d823737856d0fe103d17e03a19ba62ad0f50fdb"
     },
     {
       "tab_order": 6,
@@ -107,7 +107,7 @@
       "data_path": "ledger/sheets/org_audit_snapshots.json",
       "row_count": 1,
       "col_count": 12,
-      "sha256": "ad011f1f35dcf88df5f5576e335cb0e15af842af159ca539cbb31e8377c3dd98"
+      "sha256": "d2dc91efc64eec62ac494c61ac5d5520428e408cf3ade7b3aea765142038d4e2"
     },
     {
       "tab_order": 7,
@@ -117,7 +117,7 @@
       "data_path": "ledger/sheets/contributors_master.json",
       "row_count": 26,
       "col_count": 19,
-      "sha256": "34e59873b61bc64463d67208ad8dc61c3d56a741fd6a61e4c333548d47c67362"
+      "sha256": "ac9564098b5f6a878ac5fd86c62e1f94b8dd1d7b89ee6d3c7cd191b2b40a47b9"
     },
     {
       "tab_order": 8,
@@ -145,10 +145,10 @@
       "sheet_name": "Core_Algorithms_Registry",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/core_algorithms_registry.json",
-      "row_count": 65,
+      "row_count": 0,
       "col_count": 12,
-      "sha256": "98c70439685c91962137812333f6447937f02013226cee2d5d92808919673d8e"
+      "sha256": "f16f0749d3aeadf6505a2032da7a56d3fce0bf28627a4873e49cda16e9e068fa"
     }
   ],
-  "manifest_sha256": "c79ab268ecfe38f5ad731aaf935b2409fa318c9ae3d96b436a58ffda864043d1"
+  "manifest_sha256": "6c22c22dbc6db4bbb93eee7ba6454c8ef2e1f6bd00e9412ab73256401b8a1fcb"
 }
