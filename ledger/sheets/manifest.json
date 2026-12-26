@@ -57,7 +57,7 @@
       "data_path": "ledger/sheets/discussions_queue.json",
       "row_count": 316,
       "col_count": 22,
-      "sha256": "abc24ac69a979ad0205fda85268563da63d61425a4fe0508a339945ce2a2ad13"
+      "sha256": "cb70d44ce0d6a9dbe721e750196b9a7255a4844fa807f8f7ea3d0aa44b13bb28"
     },
     {
       "tab_order": 2,
@@ -150,5 +150,5 @@
       "sha256": "98c70439685c91962137812333f6447937f02013226cee2d5d92808919673d8e"
     }
   ],
-  "manifest_sha256": "9514e1635818b34da11fecd155e7f2d1165ca2571ce21543679259008d0c1600"
+  "manifest_sha256": "2056d6e964cc7e16320a0ea3f2e59c9bfa3f8ca12bfc4a991b628017f1420105"
 }
