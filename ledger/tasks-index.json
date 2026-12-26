@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-26T11:44:14Z",
+  "updated_at": "2026-12-26T11:46:39Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -1160,7 +1160,7 @@
       "tier": "L3-advanced",
       "base_score": 775,
       "template_version": "v2.3.0",
-      "stage": "in-progress",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [
         "MR-AUDIT-01-ENGINE"
@@ -1171,7 +1171,7 @@
       "title": "[MR-AUDIT-REM-03] رفع خطاها و ارتقای استاندارد شاخه «DevSecOps & Git Governance» (3 مخزن — AUDIT-v2026.12.18-R1) | رزومه بین الملل متن باز",
       "assignee_github": "hosseinqadiri",
       "citizen_id": "HM-2000001",
-      "hub_status": "IN_HUB"
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-AUDIT-REM-04",
