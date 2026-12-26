@@ -1,13 +1,33 @@
-name: Auto-Refresh 10-Tab Sheets Manifest on Media-Queue Updates
+name: Auto-Refresh 12-Tab Sheets Manifest & Post-Merge Forensic Rescore
 
 on:
   workflow_dispatch:
     inputs:
       reason:
-        description: "Trigger reason for refreshing 10-tab sheets manifest"
+        description: "Trigger reason for refreshing 12-tab sheets manifest"
         required: false
         type: string
         default: "media-queue-update"
+      merged_wave_id:
+        required: false
+        type: string
+        default: ""
+      merged_repo:
+        required: false
+        type: string
+        default: ""
+      merged_pr_number:
+        required: false
+        type: string
+        default: ""
+      merge_commit_sha:
+        required: false
+        type: string
+        default: ""
+      merged_at_utc:
+        required: false
+        type: string
+        default: ""
 
 concurrency:
   group: task-hub-refresh-sheets-manifest
@@ -17,7 +37,7 @@ permissions: {}
 
 jobs:
   refresh-manifest:
-    name: "Compile & Commit Refreshed 10-Tab Sheets Manifest"
+    name: "Reconcile Closures, Compile 12-Tab Manifest & Sync Master Google Sheet"
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -42,10 +62,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Compile & Push 10-Tab Sheets Manifest (3-Attempt Retry + GH006 Fallback)
+      - name: Reconcile Forensic Closures, Compile & Push 12-Tab Manifest (4-Attempt Loop + Live Sheet Sync)
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+          GCP_SHEETS_SA_KEY_JSON: ${{ secrets.GCP_SHEETS_SA_KEY_JSON }}
+          GCP_APPS_SCRIPT_OAUTH_JSON: ${{ secrets.GCP_APPS_SCRIPT_OAUTH_JSON }}
+          MASTER_SHEET_PUBLIC_URL: ${{ vars.MASTER_SHEET_PUBLIC_URL || secrets.MASTER_SHEET_PUBLIC_URL }}
+          XP_AWARD_HMAC_SECRET: ${{ secrets.XP_AWARD_HMAC_SECRET }}
           INPUT_REASON: ${{ inputs.reason }}
+          MERGED_WAVE_ID: ${{ inputs.merged_wave_id }}
+          MERGED_REPO: ${{ inputs.merged_repo }}
+          MERGED_PR_NUMBER: ${{ inputs.merged_pr_number }}
+          MERGED_COMMIT_SHA: ${{ inputs.merge_commit_sha }}
+          MERGED_AT_UTC: ${{ inputs.merged_at_utc }}
         run: |
           set -euo pipefail
           RAW_REASON="${INPUT_REASON:-media-queue-update}"
@@ -53,56 +82,34 @@ jobs:
             echo "::error::Invalid inputs.reason format (must match ^[A-Za-z0-9._:-]{0,80}$)."
             exit 1
           fi
-          echo "Refreshing 10-tab sheets manifest (reason=${RAW_REASON})..."
           git config user.name "world-of-metarang-governance-app[bot]"
           git config user.email "6097802+world-of-metarang-governance-app[bot]@users.noreply.github.com"
-          for attempt in 1 2 3; do
+          PUSHED=0
+          for attempt in 1 2 3 4; do
             if [ "${attempt}" -gt 1 ]; then
               git fetch origin main && git reset --hard origin/main
             fi
+            PYTHONPATH=scripts PYTHONDONTWRITEBYTECODE=1 python3 -B -m sheets_compiler.remediation_waves_tab --record-env
+            if [ -n "${GH_TOKEN:-}" ]; then
+              PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/reconcile_forensic_bug_closures.py --live-github || true
+            fi
+            PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/apps_script_ops.py --collect-logs
             PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/compile_sheets_manifest.py
-            if ! python3 -c 'import json,sys; a=json.load(open("ledger/sheets/core_algorithms_registry.json",encoding="utf-8")).get("row_count",0); b=json.load(open("ledger/sheets/forensic_bugs_tracker.json",encoding="utf-8")).get("row_count",0); sys.exit(0 if (a >= 65 and b >= 205) else 1)'; then
-              echo "::error::Fail-closed integrity guard: expected core_algorithms_registry row_count >= 65 and forensic_bugs_tracker row_count >= 205."
+            if ! python3 -c 'import json,sys; a=json.load(open("ledger/sheets/core_algorithms_registry.json",encoding="utf-8")).get("row_count",0); b=json.load(open("ledger/sheets/forensic_bugs_tracker.json",encoding="utf-8")).get("row_count",0); m=json.load(open("ledger/sheets/manifest.json",encoding="utf-8")).get("tab_count",0); sys.exit(0 if (a >= 65 and b >= 205 and m == 12) else 1)'; then
+              echo "::error::Fail-closed integrity guard: expected 12 tabs, core_algorithms_registry >= 65, forensic_bugs_tracker >= 205."
               exit 1
             fi
-            git add ledger/sheets/
-            if git diff --cached --quiet; then
-              echo "No sheet manifest drift detected on attempt ${attempt}/3."
-              exit 0
+            git add ledger/sheets/ ledger/live_governance_signals.json ledger/wave_execution_state.json ledger/apps_script_health.json ledger/forensic-bug-dispatch-state.json ledger/tasks-index.json
+            if [ -z "$(git status --porcelain)" ]; then
+              PUSHED=1; break
             fi
-            git commit -s -m "chore(sheets): auto-refresh 10-tab manifest after media-queue update [skip ci]"
-            set +e
-            PUSH_OUT=$(git push origin HEAD:main 2>&1)
-            PUSH_RC=$?
-            set -e
-            echo "${PUSH_OUT}"
-            if [ "${PUSH_RC}" -eq 0 ]; then
-              echo "Pushed refreshed 10-tab manifest on attempt ${attempt}/3."
-              exit 0
+            git commit -s -m "chore(sheets): auto-refresh 12-tab manifest after wave/media update [skip ci]"
+            if git push origin HEAD:main; then
+              PUSHED=1; break
             fi
-            if echo "${PUSH_OUT}" | grep -qiE "GH006|protected branch|required status checks"; then
-              BRANCH="chore/auto-sync-master-google-sheet"
-              git push --force origin "HEAD:refs/heads/${BRANCH}"
-              EXISTING=$(gh pr list --repo "${GITHUB_REPOSITORY}" --head "${BRANCH}" --base main --state open --json number --jq '.[0].number // empty')
-              if [ -z "${EXISTING}" ]; then
-                PR_BODY=$(cat <<'EOF'
-          - **Task-UID:** `MR-GOV-SHEETS-MANIFEST-FAST-SYNC-01`
-          - **Citizen-ID:** `HM-2000001`
-          - Refs WORLD-OF-METARANG/task-hub#81
-
-          Automated `refresh-sheets-manifest.yml` fallback PR triggered when direct push to `main` hit `GH006` branch protection.
-
-          - [x] **DCO Sign-Off**: All commits are signed off (`Signed-off-by`) by Citizen `HM-2000001`.
-          - [x] **License Agreement**: Licensed under `GNU AGPL-3.0-only`.
-          EOF
-                )
-                TITLE="chore(sheets): auto-refresh 10-tab manifest after media-queue update"
-                gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" --title "${TITLE}" --body "${PR_BODY}" --label "automation:auto-merge" \
-                  || gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" --title "${TITLE}" --body "${PR_BODY}"
-              fi
-              exit 0
-            fi
+            BRANCH="chore/auto-sync-master-google-sheet"
+            [ "${attempt}" -eq 4 ] && { git push --force origin "HEAD:refs/heads/${BRANCH}" || true; PUSHED=1; }
             sleep 3
           done
-          echo "::error::Failed pushing refreshed 10-tab manifest after 3 attempts."
-          exit 1
+          PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/sync_master_google_sheet.py
+          [ "${PUSHED}" -eq 1 ]

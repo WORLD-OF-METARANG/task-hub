@@ -1,0 +1,190 @@
+{
+  "tab_id": "inquiry_prompt_bench",
+  "sheet_name": "Inquiry_Prompt_Bench",
+  "strategy": "RAW_GRID_WORKBENCH",
+  "headers": [
+    "QUESTION_ID",
+    "STEP_STAGE",
+    "ARBITER_AND_LAW_CODES",
+    "HIGH_VALUE_QUESTION_EN",
+    "HIGH_VALUE_QUESTION_FA",
+    "AUTO_WAVE_SIGNAL_CONTEXT",
+    "HUMAN_DECISION",
+    "ARCHITECT_CONSTRAINT_NOTES"
+  ],
+  "row_count": 17,
+  "col_count": 8,
+  "rows": [
+    [
+      "ACTIVE_TARGET_WAVE",
+      "WAVE-01",
+      "COUPLED_REPOS",
+      "=IFERROR(TEXTJOIN(\", \",TRUE,FILTER(Remediation_Waves!E2:E200,Remediation_Waves!A2:A200=B1)),\"NONE\")",
+      "MAX_PRIORITY_SCORE",
+      "=IFERROR(MAX(FILTER(Remediation_Waves!C2:C200,Remediation_Waves!A2:A200=B1)),0)",
+      "INQUIRY_READINESS",
+      "=IF(COUNTIF(G4:G13,\"HOLD_WAVE\")>0,\"HELD_BY_ARCHITECT\",IF(COUNTIF(G4:G13,\"CONFIRMED\")=10,\"READY_FOR_EXECUTION\",\"AWAITING_STEP_REVIEW\"))"
+    ],
+    [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "QUESTION_ID",
+      "STEP_STAGE",
+      "ARBITER_AND_LAW_CODES",
+      "HIGH_VALUE_QUESTION_EN",
+      "HIGH_VALUE_QUESTION_FA",
+      "AUTO_WAVE_SIGNAL_CONTEXT",
+      "HUMAN_DECISION",
+      "ARCHITECT_CONSTRAINT_NOTES"
+    ],
+    [
+      "Q-01",
+      "01_WAVE_SCOPE",
+      "AE-HC-02 · TOPO-DAG",
+      "Are the 2-3 coupled wave repositories and upstream-to-downstream topological MERGE_SEQ (1/3..3/3) confirmed?",
+      "آیا دامنه موج ۲ تا ۳ مخزنی و ترتیب ادغام توپولوژیک از بالادست به پایین‌دست (MERGE_SEQ) تایید است؟",
+      "WAVE-01 (3 repos): core-microservices -> sso-core -> faqhub-api (11 total waves)",
+      "PENDING_HUMAN_REVIEW",
+      ""
+    ],
+    [
+      "Q-02",
+      "02_BUGFIRST_UIDS",
+      "GOV-BUGFIRST-16 · TH-01",
+      "Does every finding map 1:1 to a registered Task-UID & Closes #<issue> without prematurely closing multi-finding umbrellas?",
+      "آیا هر یافته نگاشت ۱:۱ به Task-UID و Closes #<issue> دارد بدون آنکه ایشوهای چتری زودهنگام بسته شوند؟",
+      "18 open signals; Task-UIDs: MR-AUTH-OAUTH-REDIRECT-AND-SEC-HARDENING-242, MR-FIX-COREMI-SEC-CORE-01, MR-FIX-COREMI-SEC-CORE-02, MR-FIX-COREMI-SEC-CORE-03, MR-FIX-COREMI-SEC-CORE-04",
+      "PENDING_HUMAN_REVIEW",
+      ""
+    ],
+    [
+      "Q-03",
+      "03_LEASES_MILESTONES",
+      "ALG-DAO-04 · TH-04 · GOV-MILESTONE-18",
+      "Are active TH-04 MR-RCA-* priority leases and MILE-* milestone locks reconciled cleanly across target repos?",
+      "آیا اجاره‌های اولویت‌دار فعال TH-04 (MR-RCA-*) و قفل‌های مایلستون MILE-* تعیین‌تکلیف شده‌اند؟",
+      "Active TH-04 leases in WAVE-01: core-microservices:MR-RCA-CORE-MICROSERVICES-183,MR-AUTH-OAUTH-REDIRECT-AND-SEC-HARDENING-242,MR-RCA-CORE-MICROSERVICES-272",
+      "PENDING_HUMAN_REVIEW",
+      ""
+    ],
+    [
+      "Q-04",
+      "04_AST_MODULAR_CAPS",
+      "CG-ALGO-01 · AE-MOD-01",
+      "Are all cataloged AST-locked functions preserved untouched and per-directory LOC caps enforced?",
+      "آیا تمام توابع قفل‌شده AST دست‌نخورده مانده و سقف خطوط کد دایرکتوری (AE-MOD-01) رعایت می‌شود؟",
+      "9 task-hub + org cataloged AST locks; strict AE-MOD-01 per-dir LOC caps",
+      "PENDING_HUMAN_REVIEW",
+      ""
+    ],
+    [
+      "Q-05",
+      "05_CONSUMER_ARBITER",
+      "ALG-DAO-05 · CONS-01",
+      "Are downstream consumer contracts (ABI/Proto/OpenAPI/SDK/DTO) backward-compatible or paired with LOCKSTEP_READY PRs?",
+      "آیا قراردادهای مصرف‌کنندگان پایین‌دست سازگار با قبل هستند یا با PRهای همگام LOCKSTEP_READY جفت شده‌اند؟",
+      "Provider->Consumer DAG order locked for core-microservices, sso-core, faqhub-api",
+      "PENDING_HUMAN_REVIEW",
+      ""
+    ],
+    [
+      "Q-06",
+      "06_DOMAIN_GATES_TPL",
+      "GOV-TEAMS-17 · GOV-STAGE-11",
+      "Are domain specialist gates, branch targets (main vs staging), and canonical task-hub issue/PR forms aligned?",
+      "آیا گیت‌های تخصصی دامنه، شاخه مقصد (GOV-STAGE-11) و فرم‌های استاندارد task-hub هم‌تراز هستند؟",
+      "GOV-STAGE-11 branch targets + canonical task-hub forms enforced",
+      "PENDING_HUMAN_REVIEW",
+      ""
+    ],
+    [
+      "Q-07",
+      "07_ISOLATED_SAST",
+      "AUD-01 · AUD-04 · SEC-SAST",
+      "Are isolated /tmp runner tests, AUD-04 negative tamper tests, Semgrep SAST, and Gitleaks (0 secrets) mandatory?",
+      "آیا تست ایزوله /tmp، تست منفی AUD-04، اسکن SAST و عدم افشای رازها (Gitleaks=0) الزام شده‌اند؟",
+      "Isolated /tmp determinism + AUD-04 negative tests + 0 Semgrep/Gitleaks",
+      "PENDING_HUMAN_REVIEW",
+      ""
+    ],
+    [
+      "Q-08",
+      "08_ACYCLIC_HB03",
+      "HB-03 · GOV-EDGE-08",
+      "Are acyclic workflow triggers (0 webhook loops) and HB-03 fault-isolated API error handling guaranteed?",
+      "آیا گراف بدون حلقه ورک‌فلوها و ایزوله‌سازی خطا برای پایداری HB-03 تضمین شده است؟",
+      "Acyclic [skip ci] commits + 0 telemetry workflow dispatches + HB-03 safe",
+      "PENDING_HUMAN_REVIEW",
+      ""
+    ],
+    [
+      "Q-09",
+      "09_FIVE_VAULT_MERGE",
+      "5-VAULT · ALG-XP-02",
+      "Must live checkbox merge enforce 5-Vault + Consumer quorum, 5 constitutional gates, bot APPROVED, and mergeable_state=='clean'?",
+      "آیا ادغام چک‌باکسی ملزم به حدنصاب ۵ داور + مصرف‌کننده، ۵ گیت اصلی، تایید بات و mergeable_state=='clean' است؟",
+      "Live 5-Vault + Consumer arbiters + 5 gates + mergeable_state=='clean'",
+      "PENDING_HUMAN_REVIEW",
+      ""
+    ],
+    [
+      "Q-10",
+      "10_POSTMERGE_RESCORE",
+      "RCA-INV-04 · GAP-GOV-03",
+      "Will post-merge settlement verify upstream main CI green and run reconcile_forensic_bug_closures.py before next step?",
+      "آیا پس از هر ادغام، سبز بودن CI شاخه main بالادست و بازمحاسبه خودکار شیت قبل از گام بعدی اجرا می‌شود؟",
+      "Upstream main 0 failed checks + reconcile_forensic_bug_closures.py rescore",
+      "PENDING_HUMAN_REVIEW",
+      ""
+    ],
+    [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "GENERATED_EXECUTION_PROMPT_BELOW_INQUIRY",
+      "LIVE_STEP_BY_STEP_ANTIGRAVITY_PROMPT",
+      "SYNTHESIZED_FROM_B1_AND_Q01_Q10",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "LIVE_SYNTHESIZED_PROMPT",
+      "=IF(COUNTIF(G4:G13,\"HOLD_WAVE\")>0,\"[WAVE HELD BY ARCHITECT] Resolve HOLD_WAVE items in G4:H13 for \"&B1&\" (\"&D1&\") before execution.\",TEXTJOIN(CHAR(10),TRUE,\"ROLE: Decentralized Wave Remediation Architect (Constitution v2.9.0 | Operator Citizen-ID: HM-2000001)\",\"TARGET_WAVE: \"&B1&\" | COUPLED_REPOS: \"&D1&\" | MAX_PRIORITY_SCORE: \"&F1&\" | READINESS: \"&H1,\"WAVE_TOPOLOGICAL_PR_LEDGER (SEQ | REPO | FINDINGS | TASK_UIDS):\",IFERROR(TEXTJOIN(CHAR(10),TRUE,FILTER(Remediation_Waves!B2:B200&\" | \"&Remediation_Waves!E2:E200&\" | \"&Remediation_Waves!F2:F200&\" | \"&Remediation_Waves!G2:G200,Remediation_Waves!A2:A200=B1)),\"NO_WAVE_ROWS\"),\"STEP_BY_STEP_HUMAN_INQUIRY_DECISIONS (Q-01..Q-10):\",TEXTJOIN(CHAR(10),TRUE,ARRAYFORMULA(A4:A13&\" [\"&B4:B13&\"] decision=\"&G4:G13&IF(LEN(H4:H13)>0,\" | note=\"&H4:H13,\"\")))))",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "BASELINE_WAVE01_PROMPT",
+      "ROLE: Decentralized Wave Remediation Architect (Constitution v2.9.0 | Citizen-ID: HM-2000001)\nBASELINE_TARGET_WAVE: WAVE-01 | COUPLED_REPOS: core-microservices, sso-core, faqhub-api | MAX_PRIORITY_SCORE: 78.69\nTOPOLOGICAL_PR_PLAN (1 PR PER REPO, ZERO --admin, STRICT MERGE_SEQ):\n  1/3 | core-microservices | findings=[SEC-CORE-01, SEC-CORE-02, SEC-CORE-03, SEC-CORE-04, SEC-CORE-05, SEC-CORE-06, SEC-CORE-07] | uids=[MR-AUTH-OAUTH-REDIRECT-AND-SEC-HARDENING-242, MR-FIX-COREMI-SEC-CORE-01, MR-FIX-COREMI-SEC-CORE-02, MR-FIX-COREMI-SEC-CORE-03, MR-FIX-COREMI-SEC-CORE-04, MR-FIX-COREMI-SEC-CORE-05, MR-FIX-COREMI-SEC-CORE-06, MR-FIX-COREMI-SEC-CORE-07, MR-RCA-CORE-MICROSERVICES-183, MR-RCA-CORE-MICROSERVICES-272]\n  2/3 | sso-core | findings=[SEC-SSO-02, SEC-SSO-03, SEC-SSO-04, SEC-SSO-06] | uids=[MR-FIX-SSOCOR-SEC-SSO-02, MR-FIX-SSOCOR-SEC-SSO-03, MR-FIX-SSOCOR-SEC-SSO-04, MR-FIX-SSOCOR-SEC-SSO-06]\n  3/3 | faqhub-api | findings=[SEC-FHA-01, SEC-FHA-02, SEC-FHA-03, SEC-FHA-04, SEC-FHA-05, SEC-FHA-06, SEC-FHA-07] | uids=[MR-FIX-FAQHUB-SEC-FHA-01, MR-FIX-FAQHUB-SEC-FHA-02, MR-FIX-FAQHUB-SEC-FHA-03, MR-FIX-FAQHUB-SEC-FHA-04, MR-FIX-FAQHUB-SEC-FHA-05, MR-FIX-FAQHUB-SEC-FHA-06, MR-FIX-FAQHUB-SEC-FHA-07]\nMANDATORY_10_STEP_GATES:\n  Q-01 [01_WAVE_SCOPE] (AE-HC-02 · TOPO-DAG): ENFORCE\n  Q-02 [02_BUGFIRST_UIDS] (GOV-BUGFIRST-16 · TH-01): ENFORCE\n  Q-03 [03_LEASES_MILESTONES] (ALG-DAO-04 · TH-04 · GOV-MILESTONE-18): ENFORCE\n  Q-04 [04_AST_MODULAR_CAPS] (CG-ALGO-01 · AE-MOD-01): ENFORCE\n  Q-05 [05_CONSUMER_ARBITER] (ALG-DAO-05 · CONS-01): ENFORCE\n  Q-06 [06_DOMAIN_GATES_TPL] (GOV-TEAMS-17 · GOV-STAGE-11): ENFORCE\n  Q-07 [07_ISOLATED_SAST] (AUD-01 · AUD-04 · SEC-SAST): ENFORCE\n  Q-08 [08_ACYCLIC_HB03] (HB-03 · GOV-EDGE-08): ENFORCE\n  Q-09 [09_FIVE_VAULT_MERGE] (5-VAULT · ALG-XP-02): ENFORCE\n  Q-10 [10_POSTMERGE_RESCORE] (RCA-INV-04 · GAP-GOV-03): ENFORCE",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ]
+  ],
+  "sha256": "119ddf4f5d9cca70187caabe5d577f9204f40ad8219a73971a53ce3ff192236d"
+}

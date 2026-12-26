@@ -39,7 +39,8 @@ def _scan_siblings(org_root: Path, repo_names: list[str]) -> dict[str, Any]:
     dna_lt, no_sec0, tpl_ovr, lock_adv = [], [], [], []
     for slug in sorted(repo_names):
         rdir = org_root / slug
-        if str(_rj(rdir / "metarang.dna.json").get("schema_version") or "0.0.0") < "2.1.0":
+        dna = _rj(rdir / "metarang.dna.json")
+        if (dna.get("dna_schema_version") or dna.get("schema_version") or "") != "2.1.0":
             dna_lt.append(slug)
         ag_txt = (rdir / "AGENTS.md").read_text(encoding="utf-8", errors="ignore") if (rdir / "AGENTS.md").is_file() else ""
         if "metarang_preflight.py" not in ag_txt and "Autonomous Preflight Bootloader" not in ag_txt:

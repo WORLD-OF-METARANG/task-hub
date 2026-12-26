@@ -2866,6 +2866,8 @@ export default {
         if (new Date().getUTCMinutes() % 30 < 10) await runMediaCronTick(env, MEDIA_HELPERS);
         return jsonResp(res);
       }
+      if (request.method === "POST" && url.pathname === "/api/sheets-merge-dispatch") return await handleSheetsMergeDispatch(request, env, ctx, ghFetch);
+      if (request.method === "POST" && url.pathname === "/api/apps-script-telemetry") return await handleAppsScriptTelemetry(request, env);
       if (request.method === "POST" && url.pathname === "/api/github-webhook") {
         return await handleGithubWebhook(request, env, ctx);
       }
@@ -2895,6 +2897,7 @@ export default {
 };
 
 import { runHeartbeatAutoWakeup } from "./heartbeat-auto-wakeup.js";
+import { handleAppsScriptTelemetry, handleSheetsMergeDispatch } from "./sheets-merge-dispatcher.js";
 
 
 async function handleAutoApproveGreenPr(request, env) {
