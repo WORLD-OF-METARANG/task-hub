@@ -57,7 +57,7 @@
       "data_path": "ledger/sheets/dashboard_summary.json",
       "row_count": 119,
       "col_count": 3,
-      "sha256": "2971a53ecbc95292a9635516cac29fda3f34d387557d8ac3cb8e7cf49503d955"
+      "sha256": "3b202e80fbf8fab9daab223c66cef98105db6eac79fc4fac5d568e6906b8eed3"
     },
     {
       "tab_order": 2,
@@ -170,5 +170,5 @@
       "sha256": "98c70439685c91962137812333f6447937f02013226cee2d5d92808919673d8e"
     }
   ],
-  "manifest_sha256": "a23591a20f192f4ae0cc2cd7a0bbf7aaf7b0794de56ba4eecf73b14b82d59ebf"
+  "manifest_sha256": "58bc7854c4be738f1bdda95e6a434aee7e255e25e99c7d2a7c2cb7aedafe2515"
 }
