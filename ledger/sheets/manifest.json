@@ -46,7 +46,7 @@
     "WORLD-OF-METARANG/audit-engine",
     "WORLD-OF-METARANG/multiverse-foundation"
   ],
-  "compiled_at_utc": "2026-12-26T11:52:07Z",
+  "compiled_at_utc": "2026-12-26T11:52:50Z",
   "tab_count": 10,
   "tabs": [
     {
@@ -57,7 +57,7 @@
       "data_path": "ledger/sheets/discussions_queue.json",
       "row_count": 316,
       "col_count": 22,
-      "sha256": "5ab0eb5a517d4817510a637aa697e929f622b5b4fb1ced12289ee638ccf7ee21"
+      "sha256": "468dd410550139f69fd370fcd8e77783c9b9009ec6ec0773454c787a65365dd3"
     },
     {
       "tab_order": 2,
@@ -77,7 +77,7 @@
       "data_path": "ledger/sheets/issues_queue.json",
       "row_count": 72,
       "col_count": 17,
-      "sha256": "82ebebdc10d91bb8b2ef9e73a2f70b0cb0fc432cd15e26a3a6dfcd5ebbf48615"
+      "sha256": "6fc52c5be2cd8e9555f7bad983815826e5c7e28ad37afc3bcea53f1b21d2ee64"
     },
     {
       "tab_order": 4,
@@ -87,7 +87,7 @@
       "data_path": "ledger/sheets/dashboard_summary.json",
       "row_count": 9,
       "col_count": 3,
-      "sha256": "94149a8cd2862c0edd552611d121d2b6bc4a374af1dc84ab969f1e309e480339"
+      "sha256": "e8cb67c2f3e705e4935eb9975a56f761fc5f80d290d5689a33a518f3bc4cccec"
     },
     {
       "tab_order": 5,
@@ -97,7 +97,7 @@
       "data_path": "ledger/sheets/repo_readmes_master.json",
       "row_count": 41,
       "col_count": 14,
-      "sha256": "a84c063de253e2681c2f3b30db6dfe1494efddf93253e44e70cf828528168287"
+      "sha256": "5213a78a6441d09a6b89010529455939a0a6b90c0de62fe12e9bd24a66e7fb35"
     },
     {
       "tab_order": 6,
@@ -107,7 +107,7 @@
       "data_path": "ledger/sheets/org_audit_snapshots.json",
       "row_count": 1,
       "col_count": 12,
-      "sha256": "328bc88150846ffedc76a2b85c5291524d5c0bbb70a666ebc35558dc95e2b67c"
+      "sha256": "3daf9bf5fb75e72821d39a054898ce5d17f541e3ab88e0d5314ea4e9a46d5601"
     },
     {
       "tab_order": 7,
@@ -117,7 +117,7 @@
       "data_path": "ledger/sheets/contributors_master.json",
       "row_count": 26,
       "col_count": 19,
-      "sha256": "e4954829182f7367060eecc09a57aeee0c2ec75add84cd497f2a10ec5f2514b1"
+      "sha256": "c360e4a008c29a80a0ca4be9e804e78d02c7876c3f4168c565c6e85e9a4d6c3f"
     },
     {
       "tab_order": 8,
@@ -150,5 +150,5 @@
       "sha256": "98c70439685c91962137812333f6447937f02013226cee2d5d92808919673d8e"
     }
   ],
-  "manifest_sha256": "f74c43c96729e5c814457cb3e578bab5d61620cfe4a90db6a5c59cc4ba547ae9"
+  "manifest_sha256": "f3e2f1bea9ebf0bcac1f0a8511f4682dd7bec17900d1ae09aaf3ba67c515d9a1"
 }
