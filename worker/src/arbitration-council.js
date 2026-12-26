@@ -90,7 +90,7 @@ const VALID_LINK_RE = /(?:Closes|Fixes|Resolves|Refs)\s+\[?(?:(?:WORLD-OF-METARA
 const MISSING_HASH_RE = /(?:Closes|Fixes|Resolves|Refs)\s+(?:WORLD-OF-METARANG\/)?task-hub(\d+)\b/i;
 const DOC_REV_RE = /<!--\s*METARANG-DOC-REV:\s*([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z)\s*\|\s*([A-Za-z0-9._-]+)\s*-->/;
 const SECURITY_GUARD_PATH_RE = /^(?:\.github\/workflows\/metarang-core\.yml|configs\/gate-status\.json|configs\/semgrep-custom-rules\.yml|configs\/gitleaks\.toml)$/;
-const TEST_FILE_RE = /(?:^|\/)(?:__tests__|tests?)\/|(?:^|\/)(?:test_|spec_)|(?:^|\/)(?:tests?|specs?)\.[a-z0-9]+$|(?:[._-](?:tests?|specs?)\.)|(?:(?:Test|Tests|Spec|Specs)\.[a-z0-9]+$)|(?:\.t\.sol$)/i;
+const TEST_FILE_RE = /^(?!.*(?:^|\/)__pycache__\/)(?!.*\.py[co]$).*(?:(?:^|\/)(?:__tests__|tests?)\/|(?:^|\/)(?:test_|spec_)|(?:^|\/)(?:tests?|specs?)\.[a-z0-9]+$|(?:[._-](?:tests?|specs?)\.)|(?:(?:Test|Tests|Spec|Specs)\.[a-z0-9]+$)|(?:\.t\.sol$))/i;
 const RUNTIME_CODE_RE = /\.(?:js|mjs|cjs|ts|tsx|py|go|php|sol|cs)$/i;
 const BUGFIX_BRANCH_RE = /^(?:fix|bugfix|hotfix)\//i;
 const BUGFIX_TITLE_RE = /^fix(?:\([^)]*\))?!?:/i;
@@ -1552,7 +1552,7 @@ export function evaluateFiveVaultArbitration(context = {}) {
   }
   for (const f of files) {
     const fname = String(f.filename || "");
-    if (fname.endsWith(".pyc") || fname.includes("__pycache__/")) {
+    if (String(f.status || "").trim().toLowerCase() !== "removed" && (/\.py[co]$/i.test(fname) || fname.replace(/\\/g, "/").includes("__pycache__/"))) {
       auditFindings.push({
         ruleCode: "AUD-03",
         evidence: `\`${fname}\``,
