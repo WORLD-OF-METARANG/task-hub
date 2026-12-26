@@ -5,8 +5,8 @@
 
 function onOpen() {
   SpreadsheetApp.getUi()
-    .createMenu("🚀 WORLD-OF-METARANG Hub (v2.4)")
-    .addItem("۱. همگام‌سازی کامل ۱۰ تب شیت مرکزی (Declarative Sync)", "syncAllMasterTabsDeclarative")
+    .createMenu("🚀 WORLD-OF-METARANG Hub (v2.5)")
+    .addItem("۱. همگام‌سازی کامل ۱۲ تب شیت مرکزی (Declarative Sync)", "syncAllMasterTabsDeclarative")
     .addItem("۲. قفل دوگانه مالک + Service Account روی تمام تب‌ها", "authorizeServiceAccountAndLockAllTabs")
     .addItem("۳. نصب تریگر ۱۰ دقیقه‌ای همگام‌سازی خودکار", "installTenMinuteMasterSheetTrigger")
     .addSeparator()

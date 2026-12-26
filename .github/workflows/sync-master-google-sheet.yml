@@ -1,4 +1,4 @@
-name: Sync 10-Tab Master Google Sheet (GCP Service Account)
+name: Sync 12-Tab Master Google Sheet & Apps Script Bridge (GCP Service Account)
 
 on:
   workflow_dispatch:
@@ -18,8 +18,10 @@ on:
       - 'schema/repo-registry.json'
       - 'scripts/compile_sheets_manifest.py'
       - 'scripts/push_master_sheet_gcp.py'
+      - 'scripts/apps_script_ops.py'
       - 'scripts/reconcile_forensic_bug_closures.py'
       - 'scripts/sheets_compiler/**'
+      - 'scripts/sheets-modules/**'
       - 'ledger/verified-completions.json'
       - 'ledger/forensic-bug-dispatch-state.json'
 
@@ -32,7 +34,7 @@ permissions: {}
 jobs:
   sync-master-google-sheet:
     if: "github.event_name != 'push' || (!contains(github.event.head_commit.message, 'chore(media-queue):') && !contains(github.event.head_commit.message, 'chore(sheets):') && !contains(github.event.head_commit.message, 'chore(hub):') && !contains(github.event.head_commit.message, 'chore(sla):'))"
-    name: "Compile 10-Tab Manifest & Sync Master Google Sheet"
+    name: "Compile 12-Tab Manifest, Sync Apps Script Bridge & Push Master Google Sheet"
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -57,15 +59,25 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Reconcile Closed Forensic Bugs & Compile 10-Tab Master Sheet Manifest
+      - name: Reconcile Closed Forensic Bugs, Sync 8-Scope Apps Script & Compile 12-Tab Manifest
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+          GCP_APPS_SCRIPT_OAUTH_JSON: ${{ secrets.GCP_APPS_SCRIPT_OAUTH_JSON }}
+          MASTER_SHEET_PUBLIC_URL: ${{ vars.MASTER_SHEET_PUBLIC_URL || secrets.MASTER_SHEET_PUBLIC_URL }}
+          XP_AWARD_HMAC_SECRET: ${{ secrets.XP_AWARD_HMAC_SECRET }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
         run: |
           set -euo pipefail
           python3 -B scripts/reconcile_forensic_bug_closures.py --live-github || python3 -B scripts/reconcile_forensic_bug_closures.py --offline
+          if [ "${INPUT_DRY_RUN:-false}" = "true" ]; then
+            python3 -B scripts/apps_script_ops.py --dry-run
+          else
+            python3 -B scripts/apps_script_ops.py --all | tee /tmp/gcp-apps-script-sync.json
+            cat /tmp/gcp-apps-script-sync.json >> "${GITHUB_STEP_SUMMARY}"
+          fi
           python3 -B scripts/compile_sheets_manifest.py
 
-      - name: Push 10-Tab Manifest via GCP Service Account
+      - name: Push 12-Tab Manifest via GCP Service Account
         id: gcp-sync
         env:
           GCP_SHEETS_SA_KEY_JSON: ${{ secrets.GCP_SHEETS_SA_KEY_JSON }}
@@ -96,27 +108,27 @@ jobs:
           if [ -f ledger/sheets/public-tab-links.json ]; then
             cp ledger/sheets/public-tab-links.json /tmp/public-tab-links.json
           fi
-          git add ledger/sheets/ ledger/forensic-bug-dispatch-state.json ledger/tasks-index.json
+          git add ledger/sheets/ ledger/live_governance_signals.json ledger/apps_script_health.json ledger/forensic-bug-dispatch-state.json ledger/tasks-index.json
           if git diff --cached --quiet; then
             echo "No sheet manifest or public tab link changes to commit."
             exit 0
           fi
-          git commit -s -m "chore(sheets): persist 10-tab manifest & public #gid deep-links [skip ci]"
+          git commit -s -m "chore(sheets): persist 12-tab manifest & public #gid deep-links [skip ci]"
           for attempt in 1 2 3; do
             if ! (git fetch origin main && git rebase origin/main); then
               git rebase --abort 2>/dev/null || true
               git reset --hard origin/main
               PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/reconcile_forensic_bug_closures.py --offline
+              PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/apps_script_ops.py --collect-logs --dry-run || true
               PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/compile_sheets_manifest.py
               if [ -f /tmp/public-tab-links.json ]; then
                 cp /tmp/public-tab-links.json ledger/sheets/public-tab-links.json
               fi
-              git add ledger/sheets/ ledger/forensic-bug-dispatch-state.json ledger/tasks-index.json
+              git add ledger/sheets/ ledger/live_governance_signals.json ledger/apps_script_health.json ledger/forensic-bug-dispatch-state.json ledger/tasks-index.json
               if git diff --cached --quiet; then
-                echo "No sheet manifest drift remaining after conflict-free rebuild on origin/main."
                 exit 0
               fi
-              git commit -s -m "chore(sheets): persist 10-tab manifest & public #gid deep-links [skip ci]"
+              git commit -s -m "chore(sheets): persist 12-tab manifest & public #gid deep-links [skip ci]"
             fi
             set +e
             PUSH_OUT=$(git push origin HEAD:main 2>&1)
@@ -124,7 +136,6 @@ jobs:
             set -e
             echo "${PUSH_OUT}"
             if [ "${PUSH_RC}" -eq 0 ]; then
-              echo "Pushed sheet links on attempt ${attempt}/3."
               exit 0
             fi
             if echo "${PUSH_OUT}" | grep -qiE "GH006|protected branch|required status checks"; then
@@ -134,9 +145,9 @@ jobs:
               EXISTING=$(gh pr list --repo "${GITHUB_REPOSITORY}" --head "${BRANCH}" --base main --state open --json number --jq '.[0].number // empty')
               if [ -z "${EXISTING}" ]; then
                 PR_BODY=$(cat <<'EOF'
-          - **Task-UID:** `MR-RCA-TASK-HUB-WATCHDOG-01`
+          - **Task-UID:** `MR-GOV-SHEETS-WAVES-MERGE-01`
           - **Citizen-ID:** `HM-2000001`
-          - Refs WORLD-OF-METARANG/task-hub#204
+          - Refs WORLD-OF-METARANG/task-hub#209
 
           Automated `sync-master-google-sheet.yml` fallback PR triggered because direct push to `main` was declined by `GH006` branch protection.
 
@@ -145,17 +156,14 @@ jobs:
           EOF
                 )
                 gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
-                  --title "chore(sheets): persist 10-tab manifest & public #gid deep-links" \
+                  --title "chore(sheets): persist 12-tab manifest & public #gid deep-links" \
                   --body "${PR_BODY}" \
                   --label "automation:auto-merge" || gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
-                  --title "chore(sheets): persist 10-tab manifest & public #gid deep-links" \
+                  --title "chore(sheets): persist 12-tab manifest & public #gid deep-links" \
                   --body "${PR_BODY}"
-              else
-                echo "Reused existing open fallback PR #${EXISTING} on ${BRANCH}."
               fi
               exit 0
             fi
             sleep $((attempt * 3))
           done
-          echo "::error::Failed pushing sheet links after 3 attempts."
           exit 1

@@ -105,7 +105,7 @@ class TestTelemetryV3AndHb02Wakeup(unittest.TestCase):
                 shutil.copytree(HUB_ROOT / sub, iso / sub)
             proc = subprocess.run([sys.executable, "-B", "scripts/compile_sheets_manifest.py", "--check", "--offline"], cwd=iso, capture_output=True, text=True, check=False)
             self.assertEqual(proc.returncode, 0, proc.stderr)
-            self.assertIn("10 tabs verified", proc.stdout)
+            self.assertIn("12 tabs verified", proc.stdout)
             iso_sha = json.loads((iso / "ledger/sheets/manifest.json").read_text(encoding="utf-8"))["manifest_sha256"]
             self.assertEqual(iso_sha, committed_sha)
 

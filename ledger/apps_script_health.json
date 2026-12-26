@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "code_bundle_sha256": "f00afcd435d738d2595b00e6a1cc8caa5bc41f163ed12fd5513fc8262f90d4df",
+  "module_count": 9,
+  "module_stems": [
+    "00_ContractAndDigest",
+    "01_SecurityAndLocks",
+    "02_ValidationAndFormulas",
+    "03_DeclarativeTabExecutor",
+    "04_OrchestratorAndHealth",
+    "05_ControlMenuAndPublish",
+    "06_DispatchAndWebhookBridge",
+    "06_WaveMergeBootstrap",
+    "07_WaveMergeDispatcher"
+  ],
+  "open_incidents": [],
+  "content_sha256": "eefb9abb1b9f1d05f55b44bbf6447faddb4733f0b6881e8a1a1cb57c8022e0e5"
+}

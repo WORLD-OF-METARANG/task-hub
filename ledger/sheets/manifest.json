@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.0.0",
-  "contract_id": "METARANG-MASTER-SHEET-10TAB-CONTRACT",
+  "schema_version": "1.2.0",
+  "contract_id": "METARANG-MASTER-SHEET-12TAB-CONTRACT",
   "organization": "WORLD-OF-METARANG",
   "active_repositories_count": 41,
   "active_repo_full_names": [
@@ -47,20 +47,50 @@
     "WORLD-OF-METARANG/multiverse-foundation"
   ],
   "compiled_at_utc": "2026-12-26T21:51:15Z",
-  "tab_count": 10,
+  "tab_count": 12,
   "tabs": [
     {
       "tab_order": 1,
+      "tab_id": "dashboard_summary",
+      "sheet_name": "Dashboard_Summary",
+      "strategy": "METRIC_KEY_LOOKUP",
+      "data_path": "ledger/sheets/dashboard_summary.json",
+      "row_count": 119,
+      "col_count": 3,
+      "sha256": "0b9515c027be7cecbbb1ecca0ad13949b5827912b19611cd600ad7bee9b41cb2"
+    },
+    {
+      "tab_order": 2,
+      "tab_id": "remediation_waves",
+      "sheet_name": "Remediation_Waves",
+      "strategy": "MIRROR_PRESERVE_COLS",
+      "data_path": "ledger/sheets/remediation_waves.json",
+      "row_count": 33,
+      "col_count": 18,
+      "sha256": "b1708eb77d382ae365f378bc322020dcb6421ce86a2f3bbed4553d56668ea837"
+    },
+    {
+      "tab_order": 3,
+      "tab_id": "inquiry_prompt_bench",
+      "sheet_name": "Inquiry_Prompt_Bench",
+      "strategy": "RAW_GRID_WORKBENCH",
+      "data_path": "ledger/sheets/inquiry_prompt_bench.json",
+      "row_count": 17,
+      "col_count": 8,
+      "sha256": "119ddf4f5d9cca70187caabe5d577f9204f40ad8219a73971a53ce3ff192236d"
+    },
+    {
+      "tab_order": 4,
       "tab_id": "discussions_queue",
       "sheet_name": "Discussions_Queue",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/discussions_queue.json",
       "row_count": 326,
       "col_count": 22,
-      "sha256": "ba25d7c00e58ae7f31dc0d60ecd156819ad6f4d08e2f29e12a57612994b8fd55"
+      "sha256": "4df1141b3c07cdc76808d20f35568ef2773f53d376fc7027169e6412ca7dad07"
     },
     {
-      "tab_order": 2,
+      "tab_order": 5,
       "tab_id": "repo_registry",
       "sheet_name": "Repo_Registry",
       "strategy": "UPSERT_BY_KEY",
@@ -70,7 +100,7 @@
       "sha256": "99c90311b329037e1f3b4fd6c0eabbbef9b9ecaf4d24bd0ea660eb454a4da5e7"
     },
     {
-      "tab_order": 3,
+      "tab_order": 6,
       "tab_id": "issues_queue",
       "sheet_name": "Issues_Queue",
       "strategy": "UPSERT_BY_KEY",
@@ -80,17 +110,7 @@
       "sha256": "9924db787dc03751db82279cd09b3e21c37552bb6d230be898c1aed961a20c33"
     },
     {
-      "tab_order": 4,
-      "tab_id": "dashboard_summary",
-      "sheet_name": "Dashboard_Summary",
-      "strategy": "METRIC_KEY_LOOKUP",
-      "data_path": "ledger/sheets/dashboard_summary.json",
-      "row_count": 129,
-      "col_count": 3,
-      "sha256": "bbda41a13031ce7cc88b621a79484f6306ae90d7b81e9f42cfa118dbb7fabdf6"
-    },
-    {
-      "tab_order": 5,
+      "tab_order": 7,
       "tab_id": "repo_readmes_master",
       "sheet_name": "Repo_Readmes_Master",
       "strategy": "UPSERT_BY_KEY",
@@ -100,7 +120,7 @@
       "sha256": "d81e454bd6b99569857564d2615082afa5572fe996909a7fb984882c2301823c"
     },
     {
-      "tab_order": 6,
+      "tab_order": 8,
       "tab_id": "org_audit_snapshots",
       "sheet_name": "Org_Audit_Snapshots",
       "strategy": "APPEND_ONLY_BY_KEY",
@@ -110,7 +130,7 @@
       "sha256": "7e2cba4d0e4ee14f08a6f0137777073254ff027a720734be31fc529edc0d71b1"
     },
     {
-      "tab_order": 7,
+      "tab_order": 9,
       "tab_id": "contributors_master",
       "sheet_name": "Contributors_Master",
       "strategy": "MIRROR_PRESERVE_COLS",
@@ -120,7 +140,7 @@
       "sha256": "053897d2b28829549d334ca4ca784ef5fd8c456b479eeb3817eb17d3a6b3cda8"
     },
     {
-      "tab_order": 8,
+      "tab_order": 10,
       "tab_id": "forensic_bugs_tracker",
       "sheet_name": "Forensic_Bugs_Tracker",
       "strategy": "UPSERT_BY_KEY",
@@ -130,7 +150,7 @@
       "sha256": "d6dedc202fe036cf2d1436bd3a482c69783da5411c0032f22d89201b012c2f39"
     },
     {
-      "tab_order": 9,
+      "tab_order": 11,
       "tab_id": "historical_tasks_catalog",
       "sheet_name": "Historical_Tasks_Catalog",
       "strategy": "MIRROR_PRESERVE_COLS",
@@ -140,7 +160,7 @@
       "sha256": "8b1b14d4eab8b94a122895828e908ba705c92494fe4f0552080cd90be28346d4"
     },
     {
-      "tab_order": 10,
+      "tab_order": 12,
       "tab_id": "core_algorithms_registry",
       "sheet_name": "Core_Algorithms_Registry",
       "strategy": "MIRROR_PRESERVE_COLS",
@@ -150,5 +170,5 @@
       "sha256": "98c70439685c91962137812333f6447937f02013226cee2d5d92808919673d8e"
     }
   ],
-  "manifest_sha256": "234d4ae4ea25421cb24a15d219b95f9749623f50ce0967ec0eb1f8e2d6939e8b"
+  "manifest_sha256": "b9bc92fbbaea173f5e8b3c7bd9186d4cfdd951a7d2bda70792748a2103549a04"
 }

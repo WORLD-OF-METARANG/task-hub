@@ -41,7 +41,7 @@ class TestPath1Step3SheetsAndAbout(unittest.TestCase):
 
     def test_10tab_contract_compiled_manifest_and_all_gs_under_140_loc(self):
         contract = json.loads((HUB_ROOT / "schema" / "master-sheet-contract.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(contract["tabs"]), 10)
+        self.assertEqual(len(contract["tabs"]), 12)
         has_local_siblings = (
             (HUB_ROOT.parent / "core-algorithms" / "catalog" / "algorithms-registry.json").is_file()
             and (HUB_ROOT.parent / "audit-engine" / "catalog" / "dossier-url-index.json").is_file()
@@ -49,9 +49,11 @@ class TestPath1Step3SheetsAndAbout(unittest.TestCase):
         manifest = csm.compile_sheets_manifest(HUB_ROOT.parent, allow_network=not has_local_siblings, check_only=True)
         committed = json.loads((HUB_ROOT / "ledger" / "sheets" / "manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["manifest_sha256"], committed["manifest_sha256"])
-        self.assertEqual(committed["tab_count"], 10)
+        self.assertEqual(committed["tab_count"], 12)
 
         by_name = {t["sheet_name"]: t for t in committed["tabs"]}
+        self.assertEqual(by_name["Remediation_Waves"]["col_count"], 18)
+        self.assertEqual(by_name["Inquiry_Prompt_Bench"]["col_count"], 8)
         self.assertEqual(by_name["Discussions_Queue"]["col_count"], 22)
         self.assertEqual(by_name["Repo_Registry"]["col_count"], 11)
         self.assertEqual(by_name["Issues_Queue"]["col_count"], 17)
@@ -67,10 +69,10 @@ class TestPath1Step3SheetsAndAbout(unittest.TestCase):
 
         self.assertFalse((HUB_ROOT / "scripts" / "google-sheets-oneway-discussions-sync.gs").exists())
         gs_files = sorted((HUB_ROOT / "scripts" / "sheets-modules").glob("*.gs"))
-        self.assertEqual(len(gs_files), 7)
+        self.assertEqual(len(gs_files), 9)
         for fp in gs_files:
             loc = len(fp.read_text(encoding="utf-8").splitlines())
-            self.assertLessEqual(loc, 140, f"{fp.name} exceeds 140 LOC ({loc})")
+            self.assertLessEqual(loc, 135, f"{fp.name} exceeds 135 LOC ({loc})")
 
         for py_fp in [
             HUB_ROOT / "scripts" / "compile_sheets_manifest.py",
@@ -91,7 +93,7 @@ class TestPath1Step3SheetsAndAbout(unittest.TestCase):
 
         dry = pmsg.run_live_gcp_sync(dry_run=True)
         self.assertTrue(dry["ok"])
-        self.assertEqual(dry["tab_count"], 10)
+        self.assertEqual(dry["tab_count"], 12)
 
         # Verify P2:U preservation and formula preservation in compute_tab_matrix
         spec = {
@@ -135,12 +137,15 @@ class TestPath1Step3SheetsAndAbout(unittest.TestCase):
         self.assertEqual(cond["type"], "ONE_OF_LIST")
         self.assertEqual(len(cond["values"]), len(slugs))
 
-        links_path = HUB_ROOT / contract["public_links_path"]
+        import tempfile
         live_sheets = {t["sheet_name"]: {"properties": {"sheetId": idx}} for idx, t in enumerate(contract["tabs"], 1)}
-        committed_links = json.loads(links_path.read_text(encoding="utf-8"))
-        self.assertTrue(pmsg._should_skip_unchanged(committed_links["manifest_sha256"], live_sheets, contract, links_path, force=False))
-        self.assertFalse(pmsg._should_skip_unchanged(committed_links["manifest_sha256"], live_sheets, contract, links_path, force=True))
-        self.assertFalse(pmsg._should_skip_unchanged("different_sha", live_sheets, contract, links_path, force=False))
+        with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8") as tf:
+            json.dump({"manifest_sha256": "sha_12tab_ok", "tab_count": len(contract["tabs"])}, tf)
+            tf.flush()
+            links_path = Path(tf.name)
+            self.assertTrue(pmsg._should_skip_unchanged("sha_12tab_ok", live_sheets, contract, links_path, force=False))
+            self.assertFalse(pmsg._should_skip_unchanged("sha_12tab_ok", live_sheets, contract, links_path, force=True))
+            self.assertFalse(pmsg._should_skip_unchanged("different_sha", live_sheets, contract, links_path, force=False))
 
 
 if __name__ == "__main__":

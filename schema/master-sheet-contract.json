@@ -1,8 +1,8 @@
 {
-  "schema_version": "1.0.0",
-  "contract_id": "METARANG-MASTER-SHEET-10TAB-CONTRACT",
+  "schema_version": "1.2.0",
+  "contract_id": "METARANG-MASTER-SHEET-12TAB-CONTRACT",
   "organization": "WORLD-OF-METARANG",
-  "task_uid": "MR-PATH1-STEP3-ZERO-HARDCODE-10TAB-SHEETS-AND-ABOUT-SCHEMA",
+  "task_uid": "MR-GOV-SHEETS-WAVES-MERGE-01",
   "dynamic_repo_source": "schema/repo-registry.json",
   "manifest_path": "ledger/sheets/manifest.json",
   "public_links_path": "ledger/sheets/public-tab-links.json",
@@ -30,6 +30,59 @@
   "tabs": [
     {
       "tab_order": 1,
+      "visual_index": 0,
+      "tab_id": "dashboard_summary",
+      "sheet_name": "Dashboard_Summary",
+      "strategy": "METRIC_KEY_LOOKUP",
+      "key_column": "metric_key",
+      "data_path": "ledger/sheets/dashboard_summary.json",
+      "protection_mode": "DUAL_WHITELIST_LOCK",
+      "scan_cols": 3,
+      "preserve_formulas": true,
+      "skip_merged": true,
+      "headers": ["metric_key", "metric_value", "notes"]
+    },
+    {
+      "tab_order": 2,
+      "visual_index": 1,
+      "tab_id": "remediation_waves",
+      "sheet_name": "Remediation_Waves",
+      "strategy": "MIRROR_PRESERVE_COLS",
+      "key_column": "TARGET_REPO",
+      "data_path": "ledger/sheets/remediation_waves.json",
+      "protection_mode": "WAVE_MERGE_TRIGGER_EXCEPTION",
+      "unprotected_a1": "P2:P",
+      "preserve_cols": [],
+      "preserve_formulas": false,
+      "headers": [
+        "WAVE_ID", "MERGE_SEQ", "PRIORITY_SCORE", "SCIENCE_BRANCH",
+        "TARGET_REPO", "TARGET_FINDINGS", "REGISTERED_TASK_UIDS", "WAVE_STAGE",
+        "OP_TEST_STATUS", "OP_TEST_SUMMARY", "CI_CHECKS_ROLLUP", "GOV_GATES_VERDICT",
+        "PR_REVIEW_LINK", "EXPECTED_HEAD_SHA", "MERGE_READY_STATE", "MERGE_TRIGGER",
+        "MERGE_EXECUTION_LOG", "LAST_SYNC_UTC"
+      ]
+    },
+    {
+      "tab_order": 3,
+      "visual_index": 2,
+      "tab_id": "inquiry_prompt_bench",
+      "sheet_name": "Inquiry_Prompt_Bench",
+      "strategy": "RAW_GRID_WORKBENCH",
+      "key_column": "QUESTION_ID",
+      "data_path": "ledger/sheets/inquiry_prompt_bench.json",
+      "protection_mode": "INQUIRY_WORKBENCH_EXCEPTION",
+      "unprotected_a1": "B1:B1,G4:H13",
+      "preserve_cols": [6, 7],
+      "preserve_formulas": true,
+      "headers": [
+        "QUESTION_ID", "STEP_STAGE", "ARBITER_AND_LAW_CODES",
+        "HIGH_VALUE_QUESTION_EN", "HIGH_VALUE_QUESTION_FA",
+        "AUTO_WAVE_SIGNAL_CONTEXT", "HUMAN_DECISION", "ARCHITECT_CONSTRAINT_NOTES"
+      ]
+    },
+    {
+      "tab_order": 4,
+      "visual_index": 3,
       "tab_id": "discussions_queue",
       "sheet_name": "Discussions_Queue",
       "strategy": "MIRROR_PRESERVE_COLS",
@@ -51,7 +104,8 @@
       ]
     },
     {
-      "tab_order": 2,
+      "tab_order": 5,
+      "visual_index": 4,
       "tab_id": "repo_registry",
       "sheet_name": "Repo_Registry",
       "strategy": "UPSERT_BY_KEY",
@@ -66,7 +120,8 @@
       ]
     },
     {
-      "tab_order": 3,
+      "tab_order": 6,
+      "visual_index": 5,
       "tab_id": "issues_queue",
       "sheet_name": "Issues_Queue",
       "strategy": "UPSERT_BY_KEY",
@@ -85,20 +140,8 @@
       ]
     },
     {
-      "tab_order": 4,
-      "tab_id": "dashboard_summary",
-      "sheet_name": "Dashboard_Summary",
-      "strategy": "METRIC_KEY_LOOKUP",
-      "key_column": "metric_key",
-      "data_path": "ledger/sheets/dashboard_summary.json",
-      "protection_mode": "DUAL_WHITELIST_LOCK",
-      "scan_cols": 3,
-      "preserve_formulas": true,
-      "skip_merged": true,
-      "headers": ["metric_key", "metric_value", "notes"]
-    },
-    {
-      "tab_order": 5,
+      "tab_order": 7,
+      "visual_index": 6,
       "tab_id": "repo_readmes_master",
       "sheet_name": "Repo_Readmes_Master",
       "strategy": "UPSERT_BY_KEY",
@@ -114,7 +157,8 @@
       ]
     },
     {
-      "tab_order": 6,
+      "tab_order": 8,
+      "visual_index": 7,
       "tab_id": "org_audit_snapshots",
       "sheet_name": "Org_Audit_Snapshots",
       "strategy": "APPEND_ONLY_BY_KEY",
@@ -132,7 +176,8 @@
       ]
     },
     {
-      "tab_order": 7,
+      "tab_order": 9,
+      "visual_index": 8,
       "tab_id": "contributors_master",
       "sheet_name": "Contributors_Master",
       "strategy": "MIRROR_PRESERVE_COLS",
@@ -151,7 +196,8 @@
       ]
     },
     {
-      "tab_order": 8,
+      "tab_order": 10,
+      "visual_index": 9,
       "tab_id": "forensic_bugs_tracker",
       "sheet_name": "Forensic_Bugs_Tracker",
       "strategy": "UPSERT_BY_KEY",
@@ -167,7 +213,8 @@
       ]
     },
     {
-      "tab_order": 9,
+      "tab_order": 11,
+      "visual_index": 10,
       "tab_id": "historical_tasks_catalog",
       "sheet_name": "Historical_Tasks_Catalog",
       "strategy": "MIRROR_PRESERVE_COLS",
@@ -184,7 +231,8 @@
       ]
     },
     {
-      "tab_order": 10,
+      "tab_order": 12,
+      "visual_index": 11,
       "tab_id": "core_algorithms_registry",
       "sheet_name": "Core_Algorithms_Registry",
       "strategy": "MIRROR_PRESERVE_COLS",

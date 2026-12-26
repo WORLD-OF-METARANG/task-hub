@@ -1,7 +1,7 @@
 /**
- * Module 01 — Dual-Whitelist Security Guards & 10-Tab Protection Lock Manager.
+ * Module 01 — Dual-Whitelist Security Guards & 12-Tab Protection Lock Manager.
  * Authorizes BOTH owner_email and service_account_email from ScriptProperties while keeping
- * human media editors restricted to P2:U on Discussions_Queue and public links Commenter-only.
+ * P2:P on Remediation_Waves, B1/G4:H13 on Inquiry_Prompt_Bench, and P2:U on Discussions_Queue unprotected.
  */
 
 function cleanPropEmail_(raw) {
@@ -64,10 +64,15 @@ function applyTabDualWhitelistProtection_(sheet, tabSpec, contract) {
   const desc = "WORLD-OF-METARANG Dual-Whitelist Lock [" + tabSpec.sheet_name + "]";
   const prot = sheet.protect().setDescription(desc);
 
-  if (tabSpec.protection_mode === "SOCIAL_6COL_EXCEPTION" && tabSpec.unprotected_a1) {
+  if (tabSpec.unprotected_a1) {
     const maxRows = Math.max(sheet.getMaxRows(), 2);
-    const rangeA1 = String(tabSpec.unprotected_a1).replace(/(\d+):([A-Z]+)$/i, "$1:$2" + maxRows);
-    prot.setUnprotectedRanges([sheet.getRange(rangeA1)]);
+    const parts = String(tabSpec.unprotected_a1).split(",");
+    const ranges = [];
+    for (let p = 0; p < parts.length; p++) {
+      const part = parts[p].trim();
+      if (part) ranges.push(sheet.getRange(part.replace(/(\d+):([A-Z]+)$/i, "$1:$2" + maxRows)));
+    }
+    if (ranges.length > 0) prot.setUnprotectedRanges(ranges);
   }
 
   const currentEditors = prot.getEditors() || [];

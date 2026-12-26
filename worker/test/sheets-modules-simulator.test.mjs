@@ -17,6 +17,8 @@ const MODULE_FILES = [
   "04_OrchestratorAndHealth.gs",
   "05_ControlMenuAndPublish.gs",
   "06_DispatchAndWebhookBridge.gs",
+  "06_WaveMergeBootstrap.gs",
+  "07_WaveMergeDispatcher.gs",
 ];
 
 function createFakeSpreadsheetEnv({
@@ -176,6 +178,10 @@ function createFakeSpreadsheetEnv({
               }
             }
           },
+          getValue: () => {
+            ensureCell(r1 - 1, c1 - 1);
+            return grid[r1 - 1][c1 - 1];
+          },
           setValue: (val) => {
             ensureCell(r1 - 1, c1 - 1);
             grid[r1 - 1][c1 - 1] = val;
@@ -264,6 +270,10 @@ function createFakeSpreadsheetEnv({
         workerPosts.push({ url: u, payload: JSON.parse(opts.payload) });
         return { getResponseCode: () => 200, getContentText: () => JSON.stringify({ ok: true }) };
       }
+      if (u.includes("/api/sheets-merge-dispatch")) {
+        workerPosts.push({ url: u, headers: opts.headers, payload: JSON.parse(opts.payload) });
+        return { getResponseCode: () => 200, getContentText: () => JSON.stringify({ ok: true, merge_commit_sha: "deadbeef1234567890abcdef1234567890abcdef", merged_at_utc: "2026-12-26T22:00:00Z", quorum: "5/5" }) };
+      }
       if (u.includes("/commits/main")) {
         return { getResponseCode: () => 200, getContentText: () => JSON.stringify({ sha: "a".repeat(40) }) };
       }
@@ -291,7 +301,12 @@ function createFakeSpreadsheetEnv({
     SpreadsheetApp,
     UrlFetchApp,
     ContentService,
-    Utilities: { sleep: () => {} },
+    LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock: () => {} }) },
+    Utilities: {
+      sleep: () => {},
+      newBlob: (s) => ({ getBytes: () => Array.from(Buffer.from(String(s), "utf8"), (b) => (b > 127 ? b - 256 : b)) }),
+      computeHmacSha256Signature: (msgBytes) => msgBytes.slice(0, 32).concat(new Array(Math.max(0, 32 - msgBytes.length)).fill(-5)),
+    },
     PropertiesService: {
       getScriptProperties: () => ({
         getProperty: (k) => (scriptProps.has(k) ? scriptProps.get(k) : null),
@@ -306,6 +321,15 @@ function createFakeSpreadsheetEnv({
       getProjectTriggers: () => triggers.slice(),
       deleteTrigger: (t) => { const idx = triggers.indexOf(t); if (idx >= 0) triggers.splice(idx, 1); },
       newTrigger: (fn) => ({
+        forSpreadsheet: (sid) => ({
+          onEdit: () => ({
+            create: () => {
+              const t = { getHandlerFunction: () => fn, sid, getUniqueId: () => `trig-${triggers.length + 1}` };
+              triggers.push(t);
+              return t;
+            },
+          }),
+        }),
         timeBased: () => ({
           everyMinutes: (m) => ({
             create: () => {
@@ -338,21 +362,23 @@ function createFakeSpreadsheetEnv({
   return { ctx, sheets, scriptProps, triggers, healthPosts, menuItems, workerPosts, getFlushCount: () => flushCount, makeValidationRule };
 }
 
-describe("Declarative 10-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp Simulator)", () => {
-  it("enforces AE-MOD-01 (<= 140 LOC per .gs module) and zero hardcoded headers/repo counts", () => {
+describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp Simulator)", () => {
+  it("enforces AE-MOD-01 (<= 135 LOC per .gs module) and zero hardcoded headers/repo counts", () => {
     for (const mf of MODULE_FILES) {
       const fp = path.join(MODULES_DIR, mf);
       assert.ok(fs.existsSync(fp), `Missing module ${mf}`);
       const content = fs.readFileSync(fp, "utf8");
       const loc = content.split(/\r?\n/).length;
-      assert.ok(loc <= 140, `${mf} has ${loc} LOC (must be <= 140 LOC)`);
+      assert.ok(loc <= 135, `${mf} has ${loc} LOC (must be <= 135 LOC)`);
       assert.doesNotMatch(content, /\b(39|40|41)\s+repositor/i);
       assert.doesNotMatch(content, /\bconst\s+[A-Z0-9_]*HEADERS\s*=\s*\[/);
     }
   });
 
-  it("syncs all 10 tabs, preserves P2:U social links, formulas, merged cells, and expands VALUE_IN_LIST & VALUE_IN_RANGE", () => {
+  it("syncs all 12 tabs, preserves P2:U social links, formulas, merged cells, and expands VALUE_IN_LIST & VALUE_IN_RANGE", () => {
     const contract = JSON.parse(fs.readFileSync(path.join(HUB_ROOT, "schema/master-sheet-contract.json"), "utf8"));
+    const discHeaders = contract.tabs.find((t) => t.sheet_name === "Discussions_Queue").headers;
+    const issHeaders = contract.tabs.find((t) => t.sheet_name === "Issues_Queue").headers;
     const discPayload = JSON.parse(fs.readFileSync(path.join(HUB_ROOT, "ledger/sheets/discussions_queue.json"), "utf8"));
     const firstCid = discPayload.rows[0][0];
 
@@ -371,14 +397,14 @@ describe("Declarative 10-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
       initialSheets: {
         Discussions_Queue: {
           values: [
-            contract.tabs[0].headers,
+            discHeaders,
             [firstCid, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "https://linkedin.com/post/1", "https://medium.com/p/1", "https://instagram.com/p/1", "https://metarang.com/news/1", "https://youtube.com/watch?v=1", "https://uni.metarang.com/1", ""],
           ],
           maxCols: 22,
         },
         Issues_Queue: {
           values: [
-            contract.tabs[2].headers,
+            issHeaders,
             ["MR-DRAFT-LOCAL-01", "EP-01", "WORLD-OF-METARANG/task-hub", "devops", "L3", 500, "DRAFT", "DRAFT", "hosseinqadiri", "domain:devops", "HM-2000001", "", "Keep Draft", "", "v2.3.0", "", "sheet"],
           ],
           formulas: [
@@ -412,9 +438,9 @@ describe("Declarative 10-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
 
     const summary = env.ctx.syncAllMasterTabsDeclarative(false);
     assert.equal(summary.ok, true);
-    assert.equal(summary.total_tabs, 10);
-    assert.equal(summary.ok_tabs, 10);
-    assert.equal(env.getFlushCount(), 10);
+    assert.equal(summary.total_tabs, 12);
+    assert.equal(summary.ok_tabs, 12);
+    assert.equal(env.getFlushCount(), 12);
 
     // Verify P2:U preserved on Discussions_Queue
     const dq = env.sheets.get("Discussions_Queue");
@@ -432,16 +458,33 @@ describe("Declarative 10-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     assert.equal(iq.grid[1][5], "=500*1");
     assert.ok(iq.dvs[1][2].getCriteriaValues()[0].includes("WORLD-OF-METARANG/multiverse-foundation"));
 
-    // Verify Tabs 7..10 created with live compiled rows
+    // Verify Remediation_Waves, Inquiry_Prompt_Bench, and Tabs 7..12 created with live compiled rows
+    assert.ok(env.sheets.get("Remediation_Waves").grid.length >= 10);
+    assert.equal(env.sheets.get("Inquiry_Prompt_Bench").grid.length, 17);
     assert.equal(env.sheets.get("Contributors_Master").grid.length, 27);
     assert.equal(env.sheets.get("Forensic_Bugs_Tracker").grid.length, 206);
     assert.equal(env.sheets.get("Historical_Tasks_Catalog").grid.length, 1677);
     assert.equal(env.sheets.get("Core_Algorithms_Registry").grid.length, 66);
 
-    // Second run with same SHA-256 digests skips all 10 tabs cleanly
+    // Verify remoteBootstrapWaveMerge and handleRemediationWaveEditTrigger
+    const boot = env.ctx.remoteBootstrapWaveMerge("mock-sheet-id", "mock-hmac", "https://worker.metarang.com");
+    assert.equal(boot.ok, true);
+    assert.equal(boot.triggerInstalled, true);
+    const rw = env.sheets.get("Remediation_Waves");
+    rw.getRange(2, 13).setValue("https://github.com/WORLD-OF-METARANG/sso-core/pull/77");
+    rw.getRange(2, 14).setValue("a".repeat(40));
+    rw.getRange(2, 15).setValue("READY_TO_MERGE");
+    rw.getRange(2, 16).setValue(true);
+    const mRes = env.ctx.handleRemediationWaveEditTrigger({ range: rw.getRange(2, 16), value: "TRUE" });
+    assert.equal(mRes.ok, true);
+    assert.equal(rw.grid[1][14], "MERGED");
+    assert.equal(rw.grid[1][15], false);
+    assert.match(String(rw.grid[1][16]), /^MERGED @ .*squash_sha=deadbeef/);
+
+    // Second run with same SHA-256 digests skips all 12 tabs cleanly
     const second = env.ctx.syncAllMasterTabsDeclarative(false);
     assert.equal(second.ok, true);
-    assert.equal(second.results.filter((r) => r.skipped).length, 10);
+    assert.equal(second.results.filter((r) => r.skipped).length, 12);
   });
 
   it("enforces Dual-Whitelist protection (owner + SA) and reports per-tab failures to /api/sheets-health", () => {
@@ -457,7 +500,7 @@ describe("Declarative 10-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
 
     const lockRes = env.ctx.authorizeServiceAccountAndLockAllTabs();
     assert.equal(lockRes.ok, true);
-    assert.equal(lockRes.lockedCount, 10);
+    assert.equal(lockRes.lockedCount, 12);
     const dqProt = env.sheets.get("Discussions_Queue").protections[0];
     assert.equal(dqProt.unprotectedRanges[0].a1, "P2:U20");
     const editors = dqProt.getEditors().map((e) => e.getEmail());
@@ -469,7 +512,7 @@ describe("Declarative 10-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     const runRes = env.ctx.syncAllMasterTabsDeclarative(true);
     assert.equal(runRes.ok, false);
     assert.equal(runRes.status, "DEGRADED");
-    assert.equal(runRes.ok_tabs, 9);
+    assert.equal(runRes.ok_tabs, 11);
     assert.equal(runRes.failed_tabs.length, 1);
     assert.equal(runRes.failed_tabs[0].tab, "Repo_Registry");
     assert.equal(env.healthPosts.length, 1);
@@ -491,6 +534,7 @@ describe("Declarative 10-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
 
     const discPayload = JSON.parse(fs.readFileSync(path.join(HUB_ROOT, "ledger/sheets/discussions_queue.json"), "utf8"));
     const contract = JSON.parse(fs.readFileSync(path.join(HUB_ROOT, "schema/master-sheet-contract.json"), "utf8"));
+    const discHeaders = contract.tabs.find((t) => t.sheet_name === "Discussions_Queue").headers;
     const firstCid = discPayload.rows[0][0];
 
     const enumRule = {
@@ -510,7 +554,7 @@ describe("Declarative 10-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
       initialSheets: {
         Discussions_Queue: {
           values: [
-            contract.tabs[0].headers,
+            discHeaders,
             [firstCid, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "AWAITING_10MIN_GITHUB_PUBLISH", "https://medium.com/keep", "", "", "", "", ""],
           ],
           rangeProtections: ["Legacy stale range lock"],
