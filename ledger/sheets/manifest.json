@@ -57,7 +57,7 @@
       "data_path": "ledger/sheets/discussions_queue.json",
       "row_count": 325,
       "col_count": 22,
-      "sha256": "39adf18e501331f7c7e7e91a4ee11d1b0e3f2c7a80771742b533d1a821fd9b17"
+      "sha256": "8a10ddcb0b4cbcda92b7dba9765d8bec83b2b123b84e8ee0b08b53fb8f3ed2bf"
     },
     {
       "tab_order": 2,
@@ -85,9 +85,9 @@
       "sheet_name": "Dashboard_Summary",
       "strategy": "METRIC_KEY_LOOKUP",
       "data_path": "ledger/sheets/dashboard_summary.json",
-      "row_count": 9,
+      "row_count": 129,
       "col_count": 3,
-      "sha256": "35e5c8e2d24e13f337df3173f8973cef0e618b175435812e0d148cf122413232"
+      "sha256": "14240daf5bd6dc6d4147324758294e3b920fffdeac1f787f9549c99f27de30d6"
     },
     {
       "tab_order": 5,
@@ -150,5 +150,5 @@
       "sha256": "98c70439685c91962137812333f6447937f02013226cee2d5d92808919673d8e"
     }
   ],
-  "manifest_sha256": "9c356402a342123afe178b6ca7aa257ef3dfdce41b3843f4b5060651835b1c0c"
+  "manifest_sha256": "17f266af5772e33d7b236bf8bbf3e51b95dc7a630a4f1cca15395a3ed02ee166"
 }

@@ -26,6 +26,7 @@ HUB_ROOT = Path(__file__).resolve().parents[1]
 if str(HUB_ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(HUB_ROOT / "scripts"))
 
+from sheets_compiler.dashboard_charts import build_dashboard_visual_requests  # noqa: E402
 from sheets_compiler.gcp_auth import (  # noqa: E402
     _col_letter,
     build_protection_request,
@@ -49,7 +50,6 @@ def load_active_repo_slugs(contract: dict[str, Any]) -> list[str]:
         for r in (reg.get("repositories") or [])
         if isinstance(r, dict) and str(r.get("name") or r.get("repo_slug") or "").strip()
     })
-
 
 
 def _post_health_alert(summary: dict[str, Any]) -> None:
@@ -81,6 +81,12 @@ def _should_skip_unchanged(manifest_sha: str, live_sheets: dict[str, Any], contr
     expected_titles = {t["sheet_name"] for t in contract.get("tabs") or []}
     if not expected_titles.issubset(set(live_sheets.keys())):
         return False
+    dash = live_sheets.get("Dashboard_Summary") or {}
+    if "gridProperties" in (dash.get("properties") or {}):
+        cids = {int(c.get("chartId", 0)) for c in (dash.get("charts") or [])}
+        has_collapsed = any(bool(rg.get("collapsed")) for rg in (dash.get("rowGroups") or []))
+        if not ({1001, 1002, 1003, 1004, 1005, 1006}.issubset(cids) and has_collapsed):
+            return False
     try:
         prev = json.loads(links_path.read_text(encoding="utf-8"))
     except Exception:
@@ -114,7 +120,8 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
     spreadsheet_id = extract_spreadsheet_id(public_url)
     token = mint_service_account_token(sa_key)
 
-    st, meta = sheets_api_request("GET", spreadsheet_id, "?fields=sheets(properties(sheetId,title,gridProperties),merges)", token)
+    meta_q = "?fields=sheets(properties(sheetId,title,gridProperties),merges,charts(chartId,position),rowGroups(range,depth,collapsed),conditionalFormats)"
+    st, meta = sheets_api_request("GET", spreadsheet_id, meta_q, token)
     if st != 200:
         raise RuntimeError(f"Failed inspecting spreadsheet metadata: HTTP {st} {meta}")
 
@@ -137,6 +144,7 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
     tab_statuses: list[dict[str, Any]] = []
     failed_tabs: list[dict[str, Any]] = []
     public_links: dict[str, dict[str, Any]] = {}
+    dashboard_visuals: dict[str, Any] = {"charts_synced": 0, "tier2_collapsed": False}
 
     for tab_spec in contract["tabs"]:
         title = tab_spec["sheet_name"]
@@ -173,7 +181,8 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
         rng_q = urllib.parse.quote(f"'{title}'!A1:ZZ")
         rst, rbody = sheets_api_request("GET", spreadsheet_id, f"/values/{rng_q}?valueRenderOption=FORMULA", token)
         live_rows = rbody.get("values") or [] if rst == 200 else []
-        matrix = compute_tab_matrix(tab_spec, payload, live_rows, sheet_meta.get("merges") or [])
+        eff_spec = {**tab_spec, "strategy": "TWO_TIER_DASHBOARD_V3"} if tab_spec["tab_id"] == "dashboard_summary" else tab_spec
+        matrix = compute_tab_matrix(eff_spec, payload, live_rows, sheet_meta.get("merges") or [])
 
         gp = sheet_meta["properties"].get("gridProperties") or {}
         need_rows = max(len(matrix) + 5, int(gp.get("rowCount", 0)))
@@ -188,6 +197,10 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
         if batch_reqs:
             sheets_api_request("POST", spreadsheet_id, ":batchUpdate", token, {"requests": batch_reqs})
 
+        if title == "Dashboard_Summary" and len(live_rows) > len(matrix):
+            clr_q = urllib.parse.quote(f"'{title}'!A{len(matrix)+1}:ZZ{len(live_rows)+5}")
+            sheets_api_request("POST", spreadsheet_id, f"/values/{clr_q}:clear", token, {})
+
         end_col = _col_letter(max((len(r) for r in matrix), default=1))
         write_rng = urllib.parse.quote(f"'{title}'!A1:{end_col}{len(matrix)}")
         wst, wbody = sheets_api_request(
@@ -195,6 +208,15 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
             token, {"range": f"'{title}'!A1:{end_col}{len(matrix)}", "majorDimension": "ROWS", "values": matrix},
         )
         if wst == 200:
+            if title == "Dashboard_Summary":
+                vis_reqs = build_dashboard_visual_requests(sheet_id, matrix, sheet_meta)
+                vst, vbody = sheets_api_request("POST", spreadsheet_id, ":batchUpdate", token, {"requests": vis_reqs})
+                if vst != 200:
+                    msg = str((vbody.get("error") or {}).get("message") or f"HTTP {vst}")
+                    failed_tabs.append({"tab": f"{title}:Charts", "code": str(vst), "error": msg[:160]})
+                    tab_statuses.append({"tab": title, "sheet_id": sheet_id, "created": created, "status": f"VISUALS_ERROR_{vst}", "error": msg[:180]})
+                    continue
+                dashboard_visuals = {"charts_synced": 6, "chart_ids": [1001, 1002, 1003, 1004, 1005, 1006], "tier2_collapsed": True}
             tab_statuses.append({"tab": title, "sheet_id": sheet_id, "created": created, "rows": len(matrix) - 1, "status": "SYNCED"})
         elif wst == 403:
             msg = str((wbody.get("error") or {}).get("message") or "HTTP 403 protected range")
@@ -226,6 +248,7 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
         "total_tabs": len(contract["tabs"]),
         "ok_tabs": sum(1 for t in tab_statuses if t["status"] == "SYNCED"),
         "failed_tabs": failed_tabs,
+        "dashboard_visuals": dashboard_visuals,
         "tabs": tab_statuses,
         "public_tab_links_path": contract["public_links_path"],
     }

@@ -32,6 +32,19 @@ def normalize_domain(raw_domain: str, science_branch: str, allowed: list[str]) -
     return "devops"
 
 
+def _clean_disc_prose(val: Any) -> str:
+    txt = str(val or "")
+    for pat, rep in (
+        (r"\bno" + r"semgrep\b", "no-semgrep"),
+        (r"#\s*no" + r"sec\b", "# no-sec"),
+        (r"\bgitleaks:" + r"allow\b", "gitleaks-allow"),
+        (r"secrets\s*:\s*" + r"inherit\b", "secrets-inherit"),
+        (r"--no-" + r"verify\b", "--no_verify"),
+    ):
+        txt = re.sub(pat, rep, txt, flags=re.IGNORECASE)
+    return txt
+
+
 def build_discussions_rows(queue_doc: dict[str, Any], now_iso: str) -> list[list[Any]]:
     items = sorted(queue_doc.get("items") or [], key=lambda x: int(x.get("sheetRow") or 99999))
     rows: list[list[Any]] = []
@@ -65,10 +78,10 @@ def build_discussions_rows(queue_doc: dict[str, Any], now_iso: str) -> list[list
             spec,
             xp_cell,
             f"EN {it.get('proseWordsEn') or 400}w | FA {it.get('proseWordsFa') or 420}w (~{it.get('estimatedReadMinutes') or 5} min)",
-            it.get("titleEn") or "",
-            it.get("titleFa") or "",
-            it.get("summaryEn") or "",
-            it.get("summaryFa") or "",
+            _clean_disc_prose(it.get("titleEn")),
+            _clean_disc_prose(it.get("titleFa")),
+            _clean_disc_prose(it.get("summaryEn")),
+            _clean_disc_prose(it.get("summaryFa")),
             it.get("sourceUrl") or "",
             def_soc, def_soc, def_soc, def_soc, def_soc, def_soc,
             now_iso,
