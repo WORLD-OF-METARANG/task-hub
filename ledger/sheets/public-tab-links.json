@@ -1,74 +1,88 @@
 {
-  "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-26T20:06:27Z",
-  "manifest_sha256": "dd3e0a0adb262be6edfad7512c7fee46e2a467ba7e6d8c2ddcf37a1acebde707",
-  "tab_count": 10,
+  "schema_version": "1.2.0",
+  "generated_at_utc": "2026-12-26T22:32:48Z",
+  "manifest_sha256": "a23591a20f192f4ae0cc2cd7a0bbf7aaf7b0794de56ba4eecf73b14b82d59ebf",
+  "tab_count": 12,
   "tabs": {
-    "Discussions_Queue": {
+    "Dashboard_Summary": {
       "tab_order": 1,
+      "tab_id": "dashboard_summary",
+      "sheet_id": 1001,
+      "gid": 1001,
+      "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1001#gid=1001"
+    },
+    "Remediation_Waves": {
+      "tab_order": 2,
+      "tab_id": "remediation_waves",
+      "sheet_id": 1011,
+      "gid": 1011,
+      "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1011#gid=1011"
+    },
+    "Inquiry_Prompt_Bench": {
+      "tab_order": 3,
+      "tab_id": "inquiry_prompt_bench",
+      "sheet_id": 1012,
+      "gid": 1012,
+      "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1012#gid=1012"
+    },
+    "Discussions_Queue": {
+      "tab_order": 4,
       "tab_id": "discussions_queue",
       "sheet_id": 1003,
       "gid": 1003,
       "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1003#gid=1003"
     },
     "Repo_Registry": {
-      "tab_order": 2,
+      "tab_order": 5,
       "tab_id": "repo_registry",
       "sheet_id": 0,
       "gid": 0,
       "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=0#gid=0"
     },
     "Issues_Queue": {
-      "tab_order": 3,
+      "tab_order": 6,
       "tab_id": "issues_queue",
       "sheet_id": 1002,
       "gid": 1002,
       "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1002#gid=1002"
     },
-    "Dashboard_Summary": {
-      "tab_order": 4,
-      "tab_id": "dashboard_summary",
-      "sheet_id": 1001,
-      "gid": 1001,
-      "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1001#gid=1001"
-    },
     "Repo_Readmes_Master": {
-      "tab_order": 5,
+      "tab_order": 7,
       "tab_id": "repo_readmes_master",
       "sheet_id": 656180027,
       "gid": 656180027,
       "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=656180027#gid=656180027"
     },
     "Org_Audit_Snapshots": {
-      "tab_order": 6,
+      "tab_order": 8,
       "tab_id": "org_audit_snapshots",
       "sheet_id": 1005,
       "gid": 1005,
       "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1005#gid=1005"
     },
     "Contributors_Master": {
-      "tab_order": 7,
+      "tab_order": 9,
       "tab_id": "contributors_master",
       "sheet_id": 483767247,
       "gid": 483767247,
       "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=483767247#gid=483767247"
     },
     "Forensic_Bugs_Tracker": {
-      "tab_order": 8,
+      "tab_order": 10,
       "tab_id": "forensic_bugs_tracker",
       "sheet_id": 491700838,
       "gid": 491700838,
       "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=491700838#gid=491700838"
     },
     "Historical_Tasks_Catalog": {
-      "tab_order": 9,
+      "tab_order": 11,
       "tab_id": "historical_tasks_catalog",
       "sheet_id": 25717900,
       "gid": 25717900,
       "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=25717900#gid=25717900"
     },
     "Core_Algorithms_Registry": {
-      "tab_order": 10,
+      "tab_order": 12,
       "tab_id": "core_algorithms_registry",
       "sheet_id": 1804485187,
       "gid": 1804485187,
