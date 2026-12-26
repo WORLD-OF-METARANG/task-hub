@@ -57,7 +57,7 @@
       "data_path": "ledger/sheets/dashboard_summary.json",
       "row_count": 119,
       "col_count": 3,
-      "sha256": "0b9515c027be7cecbbb1ecca0ad13949b5827912b19611cd600ad7bee9b41cb2"
+      "sha256": "2971a53ecbc95292a9635516cac29fda3f34d387557d8ac3cb8e7cf49503d955"
     },
     {
       "tab_order": 2,
@@ -87,7 +87,7 @@
       "data_path": "ledger/sheets/discussions_queue.json",
       "row_count": 326,
       "col_count": 22,
-      "sha256": "4df1141b3c07cdc76808d20f35568ef2773f53d376fc7027169e6412ca7dad07"
+      "sha256": "3b28cf1aed9f286e734343269c1cfbce0d3d6c5f3c687c0f2bc695c7eb78fb90"
     },
     {
       "tab_order": 5,
@@ -107,7 +107,7 @@
       "data_path": "ledger/sheets/issues_queue.json",
       "row_count": 74,
       "col_count": 17,
-      "sha256": "9924db787dc03751db82279cd09b3e21c37552bb6d230be898c1aed961a20c33"
+      "sha256": "d6270b2ff0ad4b9eff87d2af960fdc5dc25f2bc842909e19447e2f999ecca20b"
     },
     {
       "tab_order": 7,
@@ -170,5 +170,5 @@
       "sha256": "98c70439685c91962137812333f6447937f02013226cee2d5d92808919673d8e"
     }
   ],
-  "manifest_sha256": "b9bc92fbbaea173f5e8b3c7bd9186d4cfdd951a7d2bda70792748a2103549a04"
+  "manifest_sha256": "a23591a20f192f4ae0cc2cd7a0bbf7aaf7b0794de56ba4eecf73b14b82d59ebf"
 }

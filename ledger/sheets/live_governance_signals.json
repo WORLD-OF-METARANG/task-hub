@@ -34,7 +34,6 @@
       "map-web",
       "shop-3d-web",
       "sso-web",
-      "task-hub",
       "ui-ux",
       "web-nextjs"
     ]
@@ -1997,7 +1996,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "2ff614ac55b0c72733fda327d74063b3023bfb4f4b1f263c11ba5774b88c4b8e",
+  "signals_sha256": "9ff12ef0b6e502bb8fff3de6e16d57f0e0d267e7e53d966038e29a906f8e1f75",
   "total_open_signals_scored": 154,
   "repo_topological_order": {
     "i18n-engine": 0,
