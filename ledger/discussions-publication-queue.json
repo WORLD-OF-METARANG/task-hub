@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0-UNCAPPED-LONGFORM",
-  "updated_at": "2026-12-26T11:52:50Z",
+  "updated_at": "2026-12-26T16:14:28Z",
   "total_events": 316,
   "items": [
     {
@@ -2818,7 +2818,8 @@
       "qExec": 1.24,
       "mergedAt": "2026-12-26T11:46:08Z",
       "prUrls": [
-        "https://github.com/WORLD-OF-METARANG/ci-actions/pull/63"
+        "https://github.com/WORLD-OF-METARANG/ci-actions/pull/63",
+        "https://github.com/WORLD-OF-METARANG/ci-actions/pull/64"
       ],
       "bale_notified": true,
       "bale_notified_at": "2026-12-26T11:46:23.918Z"
