@@ -5,29 +5,52 @@ Reads strictly from live JSON registries (zero hardcoded repo counts or static r
 from __future__ import annotations
 
 import json
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Any
 
+HUB_ROOT = Path(__file__).resolve().parents[2]
 
-def _read_json(path: Path) -> dict[str, Any]:
-    if not path.is_file():
-        return {}
-    return json.loads(path.read_text(encoding="utf-8"))
+
+def _read_json(path: Path, raw_url: str = "") -> dict[str, Any]:
+    if path.is_file():
+        return json.loads(path.read_text(encoding="utf-8"))
+    if raw_url:
+        try:
+            req = urllib.request.Request(raw_url, headers={"User-Agent": "MetaRang-GovGraph-Loader/1.0"})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                doc = json.loads(resp.read().decode("utf-8"))
+                return doc if isinstance(doc, dict) else {}
+        except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError):
+            return {}
+    return {}
 
 
 def load_governance_sources(org_root: Path) -> dict[str, Any]:
-    hub_dir = org_root / "task-hub"
+    cand_hub = org_root / "task-hub"
+    hub_dir = cand_hub if (cand_hub / "schema" / "repo-registry.json").is_file() else HUB_ROOT
     registry_doc = _read_json(hub_dir / "schema" / "repo-registry.json")
-    constitution_doc = _read_json(org_root / "executive-specs" / "constitution" / "governance-constitution.json")
+    org = str(registry_doc.get("organization") or "WORLD-OF-METARANG").strip()
+    constitution_doc = _read_json(
+        org_root / "executive-specs" / "constitution" / "governance-constitution.json",
+        f"https://raw.githubusercontent.com/{org}/executive-specs/main/constitution/governance-constitution.json",
+    )
     sheet_links_doc = _read_json(hub_dir / "ledger" / "sheets" / "public-tab-links.json")
-    edges_doc = _read_json(org_root / "repo-topology" / "topology" / "edges.json")
+    edges_doc = _read_json(
+        org_root / "repo-topology" / "topology" / "edges.json",
+        f"https://raw.githubusercontent.com/{org}/repo-topology/main/topology/edges.json",
+    )
 
     algo_path = org_root / "core-algorithms" / "catalog" / "algorithms-registry.json"
     if not algo_path.is_file():
-        algo_path = org_root / "core-algorithms" / "registry" / "algorithms-index.json"
-    algo_doc = _read_json(algo_path)
-
-    org = str(registry_doc.get("organization") or "WORLD-OF-METARANG").strip()
+        alt = org_root / "core-algorithms" / "registry" / "algorithms-index.json"
+        if alt.is_file():
+            algo_path = alt
+    algo_doc = _read_json(
+        algo_path,
+        f"https://raw.githubusercontent.com/{org}/core-algorithms/main/catalog/algorithms-registry.json",
+    )
     active_repos = [
         r for r in registry_doc.get("repositories", [])
         if isinstance(r, dict) and str(r.get("migration_status") or "active").lower() == "active"

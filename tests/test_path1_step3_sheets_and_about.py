@@ -42,7 +42,11 @@ class TestPath1Step3SheetsAndAbout(unittest.TestCase):
     def test_10tab_contract_compiled_manifest_and_all_gs_under_140_loc(self):
         contract = json.loads((HUB_ROOT / "schema" / "master-sheet-contract.json").read_text(encoding="utf-8"))
         self.assertEqual(len(contract["tabs"]), 10)
-        manifest = csm.compile_sheets_manifest(HUB_ROOT.parent, allow_network=False, check_only=True)
+        has_local_siblings = (
+            (HUB_ROOT.parent / "core-algorithms" / "catalog" / "algorithms-registry.json").is_file()
+            and (HUB_ROOT.parent / "audit-engine" / "catalog" / "dossier-url-index.json").is_file()
+        )
+        manifest = csm.compile_sheets_manifest(HUB_ROOT.parent, allow_network=not has_local_siblings, check_only=True)
         committed = json.loads((HUB_ROOT / "ledger" / "sheets" / "manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["manifest_sha256"], committed["manifest_sha256"])
         self.assertEqual(committed["tab_count"], 10)

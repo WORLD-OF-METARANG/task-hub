@@ -198,8 +198,9 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
             tab_statuses.append({"tab": title, "sheet_id": sheet_id, "created": created, "rows": len(matrix) - 1, "status": "SYNCED"})
         elif wst == 403:
             msg = str((wbody.get("error") or {}).get("message") or "HTTP 403 protected range")
-            failed_tabs.append({"tab": title, "code": "403", "error": f"Legacy owner-only protection ({msg[:120]})"})
-            tab_statuses.append({"tab": title, "sheet_id": sheet_id, "created": created, "status": "PROTECTED_OWNER_ONLY_403", "error": msg[:180]})
+            rng_label = f"'{title}'!A1:{end_col}{len(matrix)}"
+            failed_tabs.append({"tab": title, "range": rng_label, "service_account_email": sa_email, "code": "403", "error": f"Legacy owner-only protection ({msg[:120]})"})
+            tab_statuses.append({"tab": title, "sheet_id": sheet_id, "range": rng_label, "created": created, "status": "PROTECTED_OWNER_ONLY_403", "error": msg[:180]})
         else:
             msg = str((wbody.get("error") or {}).get("message") or f"HTTP {wst}")
             failed_tabs.append({"tab": title, "code": str(wst), "error": msg[:160]})
@@ -220,6 +221,7 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
         "ok": len(failed_tabs) == 0,
         "status": "OK" if not failed_tabs else "DEGRADED",
         "source": "gcp-service-account-sync",
+        "service_account_email": sa_email,
         "manifest_sha": manifest_sha,
         "total_tabs": len(contract["tabs"]),
         "ok_tabs": sum(1 for t in tab_statuses if t["status"] == "SYNCED"),
@@ -239,7 +241,7 @@ def main() -> int:
     args = parser.parse_args()
     summary = run_live_gcp_sync(dry_run=args.dry_run, force=args.force)
     print(json.dumps(summary, indent=2, ensure_ascii=False))
-    return 0
+    return 0 if summary.get("ok", False) else 1
 
 
 if __name__ == "__main__":

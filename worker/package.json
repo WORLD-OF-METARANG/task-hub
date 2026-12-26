@@ -8,7 +8,7 @@
     "test": "node --import ./test/json-loader.mjs --test tests/*.test.mjs test/*.test.mjs"
   },
   "devDependencies": {
-    "wrangler": "^3.109.0"
+    "wrangler": "^4.177.0"
   },
   "type": "module"
 }
