@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-26T08:20:53.132Z",
+  "updated_at": "2026-12-26T08:21:10Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -6999,18 +6999,18 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/.github/pull/18",
       "merged_at": "2026-12-25T21:12:27Z",
       "base_score": 700,
-      "gamma_multiplier": 1,
+      "gamma_multiplier": 1.05,
       "q_exec": 1.24,
-      "final_score": 868,
+      "final_score": 455.7,
       "reliability_100": 98.3,
       "review_rounds": 0,
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-FIX-GITHUB-SEC-GH-03.md",
       "raw_base_score": 700,
-      "multi_repo_count": 1,
-      "multi_repo_multiplier": 1,
-      "task_total_xp": 868
+      "multi_repo_count": 2,
+      "multi_repo_multiplier": 1.05,
+      "task_total_xp": 911.4
     },
     {
       "task_uid": "MR-RCA-CORE-ALGORITHMS-5",
@@ -7174,7 +7174,7 @@
       "base_score": 700,
       "gamma_multiplier": 1.05,
       "q_exec": 1.24,
-      "final_score": 43.4,
+      "final_score": 455.7,
       "reliability_100": 98.2,
       "review_rounds": 0,
       "has_regression_test": true,
