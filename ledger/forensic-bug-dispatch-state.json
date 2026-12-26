@@ -2864,7 +2864,9 @@
       "sub_issue_attached": true,
       "attach_note": "attached",
       "status": "CREATED_AND_ATTACHED",
-      "dispatched_at": "2026-12-21T09:28:07Z"
+      "dispatched_at": "2026-12-21T09:28:07Z",
+      "github_issue_state": "CLOSED",
+      "reconciled_closed_at": "2026-12-26T05:24:20Z"
     },
     "MR-FIX-COREAL-SEC-CA-05": {
       "task_uid": "MR-FIX-COREAL-SEC-CA-05",
@@ -2880,7 +2882,9 @@
       "sub_issue_attached": true,
       "attach_note": "attached",
       "status": "CREATED_AND_ATTACHED",
-      "dispatched_at": "2026-12-21T09:28:14Z"
+      "dispatched_at": "2026-12-21T09:28:14Z",
+      "github_issue_state": "CLOSED",
+      "reconciled_closed_at": "2026-12-26T05:24:21Z"
     },
     "MR-FIX-SHARED-SEC-SC-04": {
       "task_uid": "MR-FIX-SHARED-SEC-SC-04",

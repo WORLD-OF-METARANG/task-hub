@@ -2205,8 +2205,8 @@
       "core-algorithms",
       "devops",
       "L2-standard",
-      "CREATED_AND_ATTACHED",
-      "Eligible (75% Self-Remediated on Verified Fix)",
+      "COMPLETED",
+      "Closed / Verified",
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "[MR-RCA-CORE-ALGORITHMS-5] https://github.com/WORLD-OF-METARANG/task-hub/issues/166",
@@ -2221,8 +2221,8 @@
       "core-algorithms",
       "devops",
       "L2-standard",
-      "CREATED_AND_ATTACHED",
-      "Eligible (75% Self-Remediated on Verified Fix)",
+      "COMPLETED",
+      "Closed / Verified",
       "Org-Level Architecture Debt",
       "None (Org-Level / Pre-Existing Architecture Debt)",
       "[MR-RCA-CORE-ALGORITHMS-5] https://github.com/WORLD-OF-METARANG/task-hub/issues/166",
@@ -3302,5 +3302,5 @@
       "configs/Caddyfile.h3-strict:29"
     ]
   ],
-  "sha256": "f1c250cf886986cacb4b80ce6bac9d9f6c39b9aefd7433d858678ef42d407d8a"
+  "sha256": "7ce2602e771f41201ea9b616ba74e63cefeab3d5a022e001e4c53c2bb19c4694"
 }

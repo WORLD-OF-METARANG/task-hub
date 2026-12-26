@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-26T01:34:11Z",
+  "updated_at": "2026-12-26T05:24:38Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -4387,7 +4387,7 @@
       "tier": "L2-standard",
       "base_score": 350,
       "template_version": "v2.3.0",
-      "stage": "dispatched",
+      "stage": "completed",
       "parent_hub_issue": 81,
       "parent_hub_uid": "MR-AUDIT-REM-05",
       "depends_on": [
@@ -4406,7 +4406,7 @@
       "tier": "L2-standard",
       "base_score": 350,
       "template_version": "v2.3.0",
-      "stage": "dispatched",
+      "stage": "completed",
       "parent_hub_issue": 81,
       "parent_hub_uid": "MR-AUDIT-REM-05",
       "depends_on": [
@@ -5872,7 +5872,7 @@
       "tier": "L3-advanced",
       "base_score": 625,
       "template_version": "2.2.0",
-      "stage": "in-progress",
+      "stage": "completed",
       "sla_due": "2026-12-24T00:00:00Z",
       "depends_on": [],
       "issue_number": 166,

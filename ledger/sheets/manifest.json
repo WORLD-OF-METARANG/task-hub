@@ -77,7 +77,7 @@
       "data_path": "ledger/sheets/issues_queue.json",
       "row_count": 70,
       "col_count": 17,
-      "sha256": "73ca707790eabcb1927642f192f2037c13219d114a532cc3091d606c351ee8bb"
+      "sha256": "02e6f40895a6d05872b72f53fd6f42a7f243fe02fd3445c8e751e150706b4aae"
     },
     {
       "tab_order": 4,
@@ -87,7 +87,7 @@
       "data_path": "ledger/sheets/dashboard_summary.json",
       "row_count": 9,
       "col_count": 3,
-      "sha256": "111379311294be5df82fe20f90a67e1272873b458901d4032baaf0b2209d8feb"
+      "sha256": "f0c4af7ae12be4c3eb8a55216108840f7f038628f1814ada9bcb96aa7e30e8c6"
     },
     {
       "tab_order": 5,
@@ -127,7 +127,7 @@
       "data_path": "ledger/sheets/forensic_bugs_tracker.json",
       "row_count": 205,
       "col_count": 14,
-      "sha256": "f1c250cf886986cacb4b80ce6bac9d9f6c39b9aefd7433d858678ef42d407d8a"
+      "sha256": "7ce2602e771f41201ea9b616ba74e63cefeab3d5a022e001e4c53c2bb19c4694"
     },
     {
       "tab_order": 9,
@@ -150,5 +150,5 @@
       "sha256": "98c70439685c91962137812333f6447937f02013226cee2d5d92808919673d8e"
     }
   ],
-  "manifest_sha256": "ef8bbccd7aed64e200e127564173f454e91210d46df5af45ce3a36285b964be4"
+  "manifest_sha256": "b2313b81c91f345d7786d56818c6d317d2ab43f8f66cad80c0effe9c6522df31"
 }
