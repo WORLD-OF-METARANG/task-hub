@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-26T05:26:16.095Z",
+  "updated_at": "2026-12-26T05:26:34Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -7021,18 +7021,18 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/core-algorithms/pull/23",
       "merged_at": "2026-12-26T05:24:19Z",
       "base_score": 625,
-      "gamma_multiplier": 1,
+      "gamma_multiplier": 1.05,
       "q_exec": 1.22,
-      "final_score": 762.5,
+      "final_score": 393.8,
       "reliability_100": 95,
       "review_rounds": 0,
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-RCA-CORE-ALGORITHMS-5.md",
       "raw_base_score": 625,
-      "multi_repo_count": 1,
-      "multi_repo_multiplier": 1,
-      "task_total_xp": 762.5
+      "multi_repo_count": 2,
+      "multi_repo_multiplier": 1.05,
+      "task_total_xp": 787.5
     },
     {
       "task_uid": "MR-RCA-CORE-ALGORITHMS-5",
@@ -7046,7 +7046,7 @@
       "base_score": 625,
       "gamma_multiplier": 1.05,
       "q_exec": 1.18,
-      "final_score": 25,
+      "final_score": 393.7,
       "reliability_100": 87.5,
       "review_rounds": 0,
       "evaluation_path": "",
