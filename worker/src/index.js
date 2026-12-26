@@ -59,6 +59,13 @@ import {
   buildLatestCheckRunsEndpoint,
   evaluateAutoApproveCheckRuns,
 } from "./auto-approve-check-gate.js";
+import {
+  isVerifiedBot1001User,
+  findRegistryRepoEntry,
+  hasExistingGovernanceAppApproval,
+  evaluateFiveGateAutoApproveCheckRuns,
+  evaluateAutoApproveActorPolicy,
+} from "./auto-approve-actor-policy.js";
 /**
  * WORLD-OF-METARANG Governance & Task Hub Worker (v2.1.0)
  *
@@ -1918,10 +1925,26 @@ async function handleGithubWebhook(request, env, ctx) {
 
   // C. Merged Pull Request -> Real 5-KPI Calculation + AI Evaluation Archival + Resume Ledger
   if (event === "workflow_run" && payload.action === "completed" && payload.workflow_run?.conclusion === "success") {
-    const wfPrs = Array.isArray(payload.workflow_run?.pull_requests) ? payload.workflow_run.pull_requests : [];
+    let wfPrs = Array.isArray(payload.workflow_run?.pull_requests) ? payload.workflow_run.pull_requests : [];
     const repoSlug = payload.repository?.name || "";
     const headSha = payload.workflow_run?.head_sha || "";
     const orgSlug = env.GITHUB_ORG || "WORLD-OF-METARANG";
+    if (
+      wfPrs.length === 0 &&
+      repoSlug &&
+      payload.workflow_run?.head_branch &&
+      (isVerifiedBot1001User(payload.sender) || isVerifiedBot1001User(payload.workflow_run?.actor))
+    ) {
+      try {
+        const openPrs = await ghFetch(
+          env,
+          `/repos/${orgSlug}/${repoSlug}/pulls?state=open&head=${encodeURIComponent(`${orgSlug}:${payload.workflow_run.head_branch}`)}`
+        );
+        if (Array.isArray(openPrs)) wfPrs = openPrs.filter((p) => !headSha || p?.head?.sha === headSha);
+      } catch (_) {
+        wfPrs = [];
+      }
+    }
     for (const pItem of wfPrs) {
       if (pItem?.number && repoSlug && env.WORKER_API_KEY) {
         const approveKey = `${repoSlug}#${pItem.number}:${headSha}:${payload.workflow_run?.id || ""}`;
@@ -1953,6 +1976,8 @@ async function handleGithubWebhook(request, env, ctx) {
         });
         if (ctx && typeof ctx.waitUntil === "function") {
           ctx.waitUntil(postCiTask);
+        } else {
+          await postCiTask;
         }
       }
     }
@@ -2881,11 +2906,38 @@ async function handleAutoApproveGreenPr(request, env) {
   if (!pr || pr.state !== "open") {
     return jsonResp({ ok: false, error: "PR_NOT_OPEN", state: pr?.state || null }, 409);
   }
-  if (String(pr.user?.login || "").toLowerCase() !== "hosseinqadiri") {
+  let actorPolicy = evaluateAutoApproveActorPolicy({ pr, repoSlug: repo });
+  let reviews = [];
+  if (!actorPolicy.allowed && isVerifiedBot1001User(pr.user) && pr.draft !== true) {
+    try {
+      const [regFile, revData, filesData, issComments, revComments] = await Promise.all([
+        getRepoFile(env, env.HUB_REPO || "task-hub", "schema/repo-registry.json", env.HUB_BRANCH || "main"),
+        ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/pulls/${prNumber}/reviews?per_page=100`),
+        ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/pulls/${prNumber}/files?per_page=100`),
+        ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/issues/${prNumber}/comments?per_page=100`),
+        ghFetch(env, `/repos/${env.GITHUB_ORG}/${repo}/pulls/${prNumber}/comments?per_page=100`),
+      ]);
+      reviews = Array.isArray(revData) ? revData : [];
+      actorPolicy = evaluateAutoApproveActorPolicy({
+        pr,
+        repoSlug: repo,
+        repoEntry: findRegistryRepoEntry(JSON.parse(regFile?.text || "{}"), repo),
+        reviews,
+        issueComments: Array.isArray(issComments) ? issComments : [],
+        reviewComments: Array.isArray(revComments) ? revComments : [],
+        changedFiles: Array.isArray(filesData) ? filesData : [],
+      });
+    } catch (ctxErr) {
+      return jsonResp({ ok: false, error: "BOT_POLICY_CONTEXT_FETCH_FAILED", detail: ctxErr?.message || String(ctxErr) }, 502);
+    }
+  }
+  if (!actorPolicy.allowed) {
     return jsonResp({
       ok: false,
-      error: "FORBIDDEN_NON_OWNER_PR",
-      message: "Governance App auto-approval is restricted strictly to @hosseinqadiri PRs."
+      error: actorPolicy.reasonCode || "FORBIDDEN_NON_OWNER_PR",
+      reason_code: actorPolicy.reasonCode || "FORBIDDEN_NON_OWNER_PR",
+      findings: actorPolicy.findings || [],
+      message: "Governance App auto-approval requires @hosseinqadiri or AUTON-03/AUTON-06 eligible BOT-1001 staging PR.",
     }, 403);
   }
 
@@ -2896,17 +2948,31 @@ async function handleAutoApproveGreenPr(request, env) {
   } catch (err) {
     return jsonResp({ ok: false, error: "CHECKS_FETCH_FAILED", detail: err?.message || String(err) }, 502);
   }
-  const gateEval = evaluateAutoApproveCheckRuns(checksData?.check_runs);
+  const gateEval = actorPolicy.actorKind === "bot-1001-staging"
+    ? evaluateFiveGateAutoApproveCheckRuns(checksData?.check_runs)
+    : evaluateAutoApproveCheckRuns(checksData?.check_runs);
   if (!gateEval.eligible) {
     return jsonResp(gateEval.payload, gateEval.statusCode);
+  }
+  const existingApproval = hasExistingGovernanceAppApproval(reviews, headSha);
+  if (existingApproval) {
+    return jsonResp({
+      ok: true,
+      already_approved: true,
+      actor_kind: actorPolicy.actorKind,
+      review_id: existingApproval.id || null,
+      head_sha: headSha,
+      verified_gates: gateEval.verified,
+    });
   }
   const verified = gateEval.verified;
 
   const auditRows = verified.map((v) => `| \`${v.gate}\` | ✅ \`success\` | [Check Run #${v.id}](${v.url}) |`).join("\n");
+  const gateCountLabel = verified.length === 5 ? "۵" : "۴";
   const reviewBody = [
     "### 🛡️ تاییدیه خودکار ممیزی حاکمیتی (`WORLD-OF-METARANG Governance App`)",
     "",
-    `تمامی ۴ دروازه اجباری کنترل کیفیت، تست، امنیت (Zero-Override) و انطباق مشخصات هوش مصنوعی روی کامیت \`${headSha.slice(0, 8)}\` با موفقیت کامل پاس شدند:`,
+    `تمامی ${gateCountLabel} دروازه اجباری کنترل کیفیت، تست، امنیت (Zero-Override) و انطباق مشخصات هوش مصنوعی روی کامیت \`${headSha.slice(0, 8)}\` با موفقیت کامل پاس شدند:`,
     "",
     "| دروازه حاکمیتی (Hard Gate) | وضعیت | لینک لاگ ممیزی |",
     "| :--- | :---: | :--- |",
@@ -2929,7 +2995,7 @@ async function handleAutoApproveGreenPr(request, env) {
   } catch (err) {
     return jsonResp({ ok: false, error: "REVIEW_POST_FAILED", detail: err?.message || String(err) }, 502);
   }
-  return jsonResp({ ok: true, review_id: revJson?.id || null, head_sha: headSha, verified_gates: verified });
+  return jsonResp({ ok: true, actor_kind: actorPolicy.actorKind, review_id: revJson?.id || null, head_sha: headSha, verified_gates: verified });
 }
 
 export {
