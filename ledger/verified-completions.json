@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-27T16:17:53.179Z",
+  "updated_at": "2026-12-27T20:33:54.145Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -7668,6 +7668,50 @@
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
       "task_total_xp": 1562.5
+    },
+    {
+      "task_uid": "MR-GOV-WORKBOOK-16TAB-FULL-DYNAMIC-01",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/226",
+      "merged_at": "2026-12-27T20:33:48Z",
+      "base_score": 1250,
+      "gamma_multiplier": 1,
+      "q_exec": 1.25,
+      "final_score": 1562.5,
+      "reliability_100": 99.5,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-GOV-WORKBOOK-16TAB-FULL-DYNAMIC-01.md",
+      "raw_base_score": 1250,
+      "multi_repo_count": 1,
+      "multi_repo_multiplier": 1,
+      "task_total_xp": 1562.5
+    },
+    {
+      "task_uid": "EP-ORG-AUDIT-00",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/226",
+      "merged_at": "2026-12-27T20:33:48Z",
+      "base_score": 1550,
+      "gamma_multiplier": 1.05,
+      "q_exec": 1.24,
+      "final_score": 96.1,
+      "reliability_100": 98.8,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/EP-ORG-AUDIT-00.md",
+      "raw_base_score": 1550,
+      "multi_repo_count": 2,
+      "multi_repo_multiplier": 1.05,
+      "task_total_xp": 2018.1
     }
   ]
 }
