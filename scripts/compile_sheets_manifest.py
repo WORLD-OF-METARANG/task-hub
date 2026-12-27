@@ -15,6 +15,7 @@ if str(HUB_ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(HUB_ROOT / "scripts"))
 
 from sheets_compiler.core_tabs import build_discussions_rows, build_issues_queue_rows, build_readmes_and_audit_rows, build_repo_registry_rows  # noqa: E402
+from sheets_compiler.dao_prompt_votes_tab import build_dao_prompt_votes_rows  # noqa: E402
 from sheets_compiler.dashboard_charts import build_dashboard_v3_rows  # noqa: E402
 from sheets_compiler.extended_tabs import build_contributors_rows, build_core_algorithms_rows, build_forensic_bugs_rows, build_historical_tasks_rows  # noqa: E402
 from sheets_compiler.inquiry_prompt_tab import build_inquiry_prompt_bench_rows  # noqa: E402
@@ -51,6 +52,7 @@ def compile_sheets_manifest(org_root: Path | None = None, allow_network: bool = 
     accountability_doc = _load_json(HUB_ROOT / "ledger/accountability-log.json")
     rca_doc = _load_json(HUB_ROOT / "ledger/rca-triage-ledger.json")
     hist_doc = _load_json(HUB_ROOT / "ledger/historical-tasks-catalog.json")
+    dao_votes_doc = _load_json(HUB_ROOT / "ledger/dao_prompt_votes.json")
     algo_doc = _load_json(root / "core-algorithms/catalog/algorithms-registry.json")
     dossier_index = _load_json(root / "audit-engine/catalog/dossier-url-index.json")
     if not dossier_index.get("repositories"):
@@ -70,11 +72,13 @@ def compile_sheets_manifest(org_root: Path | None = None, allow_network: bool = 
     telemetry = run_probabilistic_telemetry(signals, reg_doc, tasks_doc, comp_doc, org_audit_doc, audit_summary_doc, algo_rows, hist_rows)
     reconciled = reconcile_signals_and_waves(HUB_ROOT, root, reg_doc, signals, telemetry, tasks_doc, check_only=check_only)
     wave_rows = build_remediation_waves_rows(reconciled, load_wave_execution_state(HUB_ROOT), now_iso)
-    inquiry_rows = build_inquiry_prompt_bench_rows(reconciled, wave_rows)
+    inquiry_rows = build_inquiry_prompt_bench_rows(reconciled, wave_rows, dao_votes_doc=dao_votes_doc, hub_root=HUB_ROOT)
+    dao_vote_rows = build_dao_prompt_votes_rows(dao_votes_doc, reconciled, now_iso)
 
     rows_by_tab: dict[str, list[list[Any]]] = {
         "dashboard_summary": build_dashboard_v3_rows(reg_doc, comp_doc, tasks_doc, audit_summary_doc, signals, telemetry, len(forensic_rows), len(hist_rows), len(algo_rows), now_iso),
-        "remediation_waves": wave_rows, "inquiry_prompt_bench": inquiry_rows, "discussions_queue": build_discussions_rows(queue_doc, now_iso),
+        "remediation_waves": wave_rows, "inquiry_prompt_bench": inquiry_rows, "dao_prompt_votes": dao_vote_rows,
+        "discussions_queue": build_discussions_rows(queue_doc, now_iso),
         "repo_registry": build_repo_registry_rows(reg_doc), "issues_queue": build_issues_queue_rows(tasks_doc, comp_doc, rca_doc, allowed_domains),
         "repo_readmes_master": readme_rows, "org_audit_snapshots": snap_rows, "contributors_master": build_contributors_rows(contrib_doc, now_iso),
         "forensic_bugs_tracker": forensic_rows, "historical_tasks_catalog": hist_rows, "core_algorithms_registry": algo_rows,
@@ -89,10 +93,10 @@ def compile_sheets_manifest(org_root: Path | None = None, allow_network: bool = 
         digest = _canonical_sha256(tab_payload); tab_payload["sha256"] = digest
         tab_path = HUB_ROOT / tab_spec["data_path"]
         if not check_only and _load_json(tab_path).get("sha256") != digest:
-            fmt = json.dumps(tab_payload, indent=2, ensure_ascii=False) if tid in ("forensic_bugs_tracker", "remediation_waves", "inquiry_prompt_bench") else json.dumps(tab_payload, ensure_ascii=False, separators=(",", ":"))
+            fmt = json.dumps(tab_payload, indent=2, ensure_ascii=False) if tid in ("forensic_bugs_tracker", "remediation_waves", "inquiry_prompt_bench", "dao_prompt_votes") else json.dumps(tab_payload, ensure_ascii=False, separators=(",", ":"))
             tab_path.write_text(fmt + "\n", encoding="utf-8", newline="\n")
         manifest_tabs.append({"tab_order": tab_spec["tab_order"], "tab_id": tid, "sheet_name": tab_spec["sheet_name"], "strategy": tab_spec["strategy"], "data_path": tab_spec["data_path"], "row_count": len(rows), "col_count": len(headers), "sha256": digest})
-    manifest = {"schema_version": contract.get("schema_version", "1.2.0"), "contract_id": contract.get("contract_id"), "organization": ORG_NAME, "active_repositories_count": n_repos, "active_repo_full_names": active_repos, "compiled_at_utc": now_iso, "tab_count": len(manifest_tabs), "tabs": manifest_tabs, "manifest_sha256": _canonical_sha256(manifest_tabs)}
+    manifest = {"schema_version": contract.get("schema_version", "1.3.0"), "contract_id": contract.get("contract_id"), "organization": ORG_NAME, "active_repositories_count": n_repos, "active_repo_full_names": active_repos, "compiled_at_utc": now_iso, "tab_count": len(manifest_tabs), "tabs": manifest_tabs, "manifest_sha256": _canonical_sha256(manifest_tabs)}
     if not check_only:
         (HUB_ROOT / contract["manifest_path"]).write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     return manifest

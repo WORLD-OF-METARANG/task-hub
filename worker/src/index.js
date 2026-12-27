@@ -2754,6 +2754,9 @@ async function handleGithubWebhook(request, env, ctx) {
     });
   }
 
+  if (["discussion", "discussion_comment"].includes(String(event || "").toLowerCase())) {
+    await handleDaoPromptWebhookOrVote(event, payload, env, ghFetch).catch(() => null);
+  }
   const projectRes = await handleProjectWebhookEvent(event, payload, env, MEDIA_HELPERS);
   const mediaRes = MEDIA_RELEVANT_WEBHOOK_EVENTS.has(String(event || "").toLowerCase())
     ? await handleMediaWebhookEvent(event, payload, env, MEDIA_HELPERS)
@@ -2868,6 +2871,10 @@ export default {
       }
       if (request.method === "POST" && url.pathname === "/api/sheets-merge-dispatch") return await handleSheetsMergeDispatch(request, env, ctx, ghFetch);
       if (request.method === "POST" && url.pathname === "/api/apps-script-telemetry") return await handleAppsScriptTelemetry(request, env);
+      if (request.method === "POST" && url.pathname === "/api/dao-prompt-vote") {
+        if (!verifyApiKey(request, env)) return jsonResp({ ok: false, error: "Unauthorized" }, 401);
+        return jsonResp(await handleDaoPromptWebhookOrVote("api-vote", await request.json(), env, ghFetch));
+      }
       if (request.method === "POST" && url.pathname === "/api/github-webhook") {
         return await handleGithubWebhook(request, env, ctx);
       }
@@ -2896,6 +2903,7 @@ export default {
   },
 };
 
+import { handleDaoPromptWebhookOrVote } from "./dao-prompt-voting.js";
 import { runHeartbeatAutoWakeup } from "./heartbeat-auto-wakeup.js";
 import { handleAppsScriptTelemetry, handleSheetsMergeDispatch } from "./sheets-merge-dispatcher.js";
 

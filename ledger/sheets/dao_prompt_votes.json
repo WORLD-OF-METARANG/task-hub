@@ -1,0 +1,40 @@
+{
+  "tab_id": "dao_prompt_votes",
+  "sheet_name": "DAO_Prompt_Votes",
+  "strategy": "MIRROR_PRESERVE_COLS",
+  "headers": [
+    "VOTE_ID",
+    "PROMPT_ID",
+    "WAVE_ID",
+    "DISCUSSION_URL",
+    "GITHUB_VOTER",
+    "CITIZEN_ID",
+    "API_VERIFY_STATUS",
+    "CRAWLED_CITIZEN_SCORE",
+    "CITIZEN_LEVEL_ROLE",
+    "HAD_E_TASAR_CAPACITY",
+    "VOTE_DIRECTION",
+    "EFFECTIVE_VOTE_UNITS",
+    "VOTED_AT_UTC"
+  ],
+  "row_count": 1,
+  "col_count": 13,
+  "rows": [
+    [
+      "GENESIS-WAVE-01",
+      "PROMPT-WAVE-01",
+      "WAVE-01",
+      "https://github.com/WORLD-OF-METARANG/dao-governance/discussions",
+      "world-of-metarang-governance-app[bot]",
+      "SYSTEM-DAO",
+      "GENESIS_READY",
+      0,
+      "L13 (LegislatorTarget)",
+      16369,
+      "AWAITING_VOTES",
+      0,
+      "2026-12-26T21:51:15Z"
+    ]
+  ],
+  "sha256": "a1875259efa04b9e68408f884f6c3868f438801cb1ebd383740b8f23e121dfcb"
+}

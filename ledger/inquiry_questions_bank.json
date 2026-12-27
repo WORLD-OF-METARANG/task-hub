@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.1.0",
+  "task_uid": "MR-GOV-DAO-PROMPT-VOTING-01",
+  "questions": [
+    {
+      "question_id": "Q-01",
+      "step_stage": "01_WAVE_SCOPE",
+      "arbiter_and_law_codes": "AE-HC-02 · TOPO-DAG",
+      "question_en": "Are the 2-3 coupled wave repositories and upstream-to-downstream topological MERGE_SEQ (1/3..3/3) confirmed?",
+      "question_fa": "آیا دامنه موج ۲ تا ۳ مخزنی و ترتیب ادغام توپولوژیک از بالادست به پایین‌دست (MERGE_SEQ) تایید است؟"
+    },
+    {
+      "question_id": "Q-02",
+      "step_stage": "02_BUGFIRST_UIDS",
+      "arbiter_and_law_codes": "GOV-BUGFIRST-16 · TH-01",
+      "question_en": "Does every finding map 1:1 to a registered Task-UID & Closes #<issue> without prematurely closing multi-finding umbrellas?",
+      "question_fa": "آیا هر یافته نگاشت ۱:۱ به Task-UID و Closes #<issue> دارد بدون آنکه ایشوهای چتری زودهنگام بسته شوند؟"
+    },
+    {
+      "question_id": "Q-03",
+      "step_stage": "03_LEASES_MILESTONES",
+      "arbiter_and_law_codes": "ALG-DAO-04 · TH-04 · GOV-MILESTONE-18",
+      "question_en": "Are active TH-04 MR-RCA-* priority leases and MILE-* milestone locks reconciled cleanly across target repos?",
+      "question_fa": "آیا اجاره‌های اولویت‌دار فعال TH-04 (MR-RCA-*) و قفل‌های مایلستون MILE-* تعیین‌تکلیف شده‌اند؟"
+    },
+    {
+      "question_id": "Q-04",
+      "step_stage": "04_AST_MODULAR_CAPS",
+      "arbiter_and_law_codes": "CG-ALGO-01 · AE-MOD-01",
+      "question_en": "Are all cataloged AST-locked functions preserved untouched and per-directory LOC caps enforced?",
+      "question_fa": "آیا تمام توابع قفل‌شده AST دست‌نخورده مانده و سقف خطوط کد دایرکتوری (AE-MOD-01) رعایت می‌شود؟"
+    },
+    {
+      "question_id": "Q-05",
+      "step_stage": "05_CONSUMER_ARBITER",
+      "arbiter_and_law_codes": "ALG-DAO-05 · CONS-01",
+      "question_en": "Are downstream consumer contracts (ABI/Proto/OpenAPI/SDK/DTO) backward-compatible or paired with LOCKSTEP_READY PRs?",
+      "question_fa": "آیا قراردادهای مصرف‌کنندگان پایین‌دست سازگار با قبل هستند یا با PRهای همگام LOCKSTEP_READY جفت شده‌اند؟"
+    },
+    {
+      "question_id": "Q-06",
+      "step_stage": "06_DOMAIN_GATES_TPL",
+      "arbiter_and_law_codes": "GOV-TEAMS-17 · GOV-STAGE-11",
+      "question_en": "Are domain specialist gates, branch targets (main vs staging), and canonical task-hub issue/PR forms aligned?",
+      "question_fa": "آیا گیت‌های تخصصی دامنه، شاخه مقصد (GOV-STAGE-11) و فرم‌های استاندارد task-hub هم‌تراز هستند؟"
+    },
+    {
+      "question_id": "Q-07",
+      "step_stage": "07_ISOLATED_SAST",
+      "arbiter_and_law_codes": "AUD-01 · AUD-04 · SEC-SAST",
+      "question_en": "Are isolated /tmp runner tests, AUD-04 negative tamper tests, Semgrep SAST, and Gitleaks (0 secrets) mandatory?",
+      "question_fa": "آیا تست ایزوله /tmp، تست منفی AUD-04، اسکن SAST و عدم افشای رازها (Gitleaks=0) الزام شده‌اند؟"
+    },
+    {
+      "question_id": "Q-08",
+      "step_stage": "08_ACYCLIC_HB03",
+      "arbiter_and_law_codes": "HB-03 · GOV-EDGE-08",
+      "question_en": "Are acyclic workflow triggers (0 webhook loops) and HB-03 fault-isolated API error handling guaranteed?",
+      "question_fa": "آیا گراف بدون حلقه ورک‌فلوها و ایزوله‌سازی خطا برای پایداری HB-03 تضمین شده است؟"
+    },
+    {
+      "question_id": "Q-09",
+      "step_stage": "09_FIVE_VAULT_MERGE",
+      "arbiter_and_law_codes": "5-VAULT · ALG-XP-02",
+      "question_en": "Must live checkbox merge enforce 5-Vault + Consumer quorum, 5 constitutional gates, bot APPROVED, and mergeable_state=='clean'?",
+      "question_fa": "آیا ادغام چک‌باکسی ملزم به حدنصاب ۵ داور + مصرف‌کننده، ۵ گیت اصلی، تایید بات و mergeable_state=='clean' است؟"
+    },
+    {
+      "question_id": "Q-10",
+      "step_stage": "10_POSTMERGE_RESCORE",
+      "arbiter_and_law_codes": "RCA-INV-04 · GAP-GOV-03",
+      "question_en": "Will post-merge settlement verify upstream main CI green and run reconcile_forensic_bug_closures.py before next step?",
+      "question_fa": "آیا پس از هر ادغام، سبز بودن CI شاخه main بالادست و بازمحاسبه خودکار شیت قبل از گام بعدی اجرا می‌شود؟"
+    },
+    {
+      "question_id": "Q-11",
+      "step_stage": "11_TH04_OPEN_PR_CONFLICTS",
+      "arbiter_and_law_codes": "ALG-DAO-04 · TH-04 · PR-CONFLICT",
+      "question_en": "Are active TH-04 leases and conflicting open PRs (core-microservices#183/#242/#271, faqhub-api#33) audited and sequenced cleanly?",
+      "question_fa": "آیا اجاره‌های فعال TH-04 و PRهای باز متداخل (core-microservices#183/#242/#271 و faqhub-api#33) بدون تداخل تعیین‌تکلیف شده‌اند؟"
+    },
+    {
+      "question_id": "Q-12",
+      "step_stage": "12_STAGE11_AND_DAO_VOTE",
+      "arbiter_and_law_codes": "GOV-STAGE-11 · AUD-05 · GOV-DAO-24H",
+      "question_en": "Is 2-stage GOV-STAGE-11 promotion (staging -> trusted-bot METARANG-STAGE-K6-EVIDENCE -> main) and 24h DAO PROMPT_SHA256 vote verified?",
+      "question_fa": "آیا ارتقای دو مرحله‌ای GOV-STAGE-11 (staging -> شواهد METARANG-STAGE-K6-EVIDENCE -> main) و رای ۲۴ساعته DAO احراز شده است؟"
+    }
+  ]
+}

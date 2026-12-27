@@ -105,6 +105,12 @@ jobs:
             ledger/supervisor-reviews.json
             ledger/accountability-log.json
             ledger/forensic-bug-dispatch-state.json
+            ledger/live_governance_signals.json
+            ledger/apps_script_health.json
+            ledger/wave_execution_state.json
+            ledger/inquiry_questions_bank.json
+            ledger/citizen_impact_cache.json
+            ledger/dao_prompt_votes.json
             ledger/sheets
           )
 

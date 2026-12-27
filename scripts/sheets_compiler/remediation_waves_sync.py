@@ -1,4 +1,4 @@
-"""12-Tab Title-Resolved Sheet Sync, RAW Remediation_Waves Checkboxes & Inquiry_Prompt_Bench Formulas (<= 125 LOC)."""
+"""13-Tab Title-Resolved Sheet Sync, Stage-11 Remediation_Waves & Dynamic Inquiry_Prompt_Bench (<= 132 LOC)."""
 from __future__ import annotations
 
 import hashlib
@@ -11,7 +11,7 @@ import urllib.parse
 from typing import Any
 
 from sheets_compiler.gcp_auth import parse_a1_unprotected_range, sheets_api_request
-from sheets_compiler.inquiry_prompt_tab import DECISION_ENUM, FORMULA_B16, FORMULA_D1, FORMULA_F1, FORMULA_H1
+from sheets_compiler.inquiry_prompt_tab import DECISION_ENUM, FORMULA_B16, FORMULA_D1, FORMULA_F1, FORMULA_H1, LAST_Q_ROW_1IDX, PROMPT_ROW_1IDX
 
 
 def allocate_next_sheet_id(used_ids: set[int]) -> int:
@@ -50,23 +50,24 @@ def ensure_twelve_tabs_and_order(spreadsheet_id: str, token: str, contract: dict
     return created
 
 
-def _try_auto_dispatch_checked_row(row: list[Any], all_live: list[list[Any]]) -> tuple[bool, str]:
+def _try_auto_dispatch_checked_row(row: list[Any], all_live: list[list[Any]]) -> tuple[bool, str, str]:
     host = urllib.parse.urlsplit(os.environ.get("WORKER_MERGE_BASE_URL", "https://world-of-metarang-governance-worker.qzparadisehossein.workers.dev").strip()).netloc
     secret = os.environ.get("XP_AWARD_HMAC_SECRET", "").strip()
     if not secret or not host.endswith(".workers.dev"):
-        return False, ""
+        return False, "", ""
     step = int(str(row[1] or "1/1").split("/")[0] or 1)
     peers = [{"target_repo": r[4], "merge_seq": r[1], "pr_url": r[12], "merge_commit_sha": r[13]} for r in all_live if len(r) > 14 and r[0] == row[0] and int(str(r[1] or "9/9").split("/")[0] or 9) < step]
-    body = json.dumps({"wave_id": row[0], "merge_seq": row[1], "target_repo": row[4], "pr_url": row[12], "expected_head_sha": row[13], "operator_citizen_id": "HM-2000001", "upstream_peers": peers}).encode("utf-8")
+    body = json.dumps({"wave_id": row[0], "merge_seq": row[1], "target_repo": row[4], "pr_url": row[12], "expected_head_sha": row[13], " upstream_peers": peers}).replace('" upstream_peers"', '"upstream_peers"').encode("utf-8")
     ts = str(int(time.time()))
     sig = hmac.new(secret.encode("utf-8"), f"{ts}.".encode("utf-8") + body, hashlib.sha256).hexdigest()
     try:
         conn = http.client.HTTPSConnection(host, timeout=25)
         conn.request("POST", "/api/sheets-merge-dispatch", body=body, headers={"Content-Type": "application/json", "X-MetaRang-Timestamp": ts, "X-MetaRang-Signature-256": f"sha256={sig}", "User-Agent": "world-of-metarang-governance-worker"})
         resp = conn.getresponse(); doc = json.loads(resp.read().decode("utf-8") or "{}"); conn.close()
-        return (True, f"MERGED @ {doc.get('merged_at_utc', '')} · squash_sha={str(doc.get('merge_commit_sha', ''))[:8]} · quorum=5/5") if (resp.status == 200 and doc.get("ok")) else (False, f"DISPATCH_REJECTED({resp.status}): {str(doc.get('error') or 'blocked')[:120]}")
+        st = "STAGED_ON_STAGING" if doc.get("merged_base_branch") == "staging" else "MERGED"
+        return (True, st, f"{st} @ {doc.get('merged_at_utc', '')} · squash_sha={str(doc.get('merge_commit_sha', ''))[:8]} · quorum=5/5") if (resp.status == 200 and doc.get("ok")) else (False, "", f"DISPATCH_REJECTED({resp.status}): {str(doc.get('error') or 'blocked')[:120]}")
     except Exception:
-        return False, ""
+        return False, "", ""
 
 
 def sync_remediation_waves_tab(spreadsheet_id: str, sheet_id: int, token: str, payload: dict[str, Any], req_fn=sheets_api_request) -> int:
@@ -80,10 +81,12 @@ def sync_remediation_waves_tab(spreadsheet_id: str, sheet_id: int, token: str, p
             l_st, l_tr, l_lg = str(lr[14]).strip().upper(), len(lr) > 15 and str(lr[15]).strip().upper() == "TRUE", (str(lr[16]).strip() if len(lr) > 16 else "")
             if l_st == "MERGED" or l_lg.startswith("MERGED @"):
                 row[7], row[12], row[13], row[14], row[15], row[16] = "MERGED", lr[12], lr[13], "MERGED", False, l_lg
+            elif (l_st == "STAGED_ON_STAGING" or l_lg.startswith("STAGED_ON_STAGING @")) and (str(src[13]).strip() == str(lr[13]).strip() or str(src[14]).strip().upper() != "READY_TO_MERGE"):
+                row[7], row[12], row[13], row[14], row[15], row[16] = "STAGED_ON_STAGING", lr[12], lr[13], "STAGED_ON_STAGING", False, l_lg
             elif l_tr and l_st == "READY_TO_MERGE" and len(lr) > 13 and lr[12] and lr[13]:
-                ok, msg = _try_auto_dispatch_checked_row(lr, live_rows)
+                ok, new_st, msg = _try_auto_dispatch_checked_row(lr, live_rows)
                 if ok:
-                    row[7], row[12], row[13], row[14], row[15], row[16] = "MERGED", lr[12], lr[13], "MERGED", False, msg
+                    row[7], row[12], row[13], row[14], row[15], row[16] = new_st, lr[12], lr[13], new_st, False, msg
                 elif msg:
                     row[15], row[16] = False, msg
         row[15] = False; out_rows.append(row)
@@ -96,28 +99,32 @@ def sync_remediation_waves_tab(spreadsheet_id: str, sheet_id: int, token: str, p
 
 
 def sync_inquiry_prompt_bench_tab(spreadsheet_id: str, sheet_id: int, token: str, payload: dict[str, Any], wave_ids: list[str], merges: list[dict[str, Any]], req_fn=sheets_api_request) -> int:
-    rst, rbody = req_fn("GET", spreadsheet_id, f"/values/{urllib.parse.quote('Inquiry_Prompt_Bench!A1:H18')}?valueRenderOption=FORMATTED_VALUE", token)
+    rst, rbody = req_fn("GET", spreadsheet_id, f"/values/{urllib.parse.quote('Inquiry_Prompt_Bench!A1:H40')}?valueRenderOption=FORMATTED_VALUE", token)
     live, grid = ((rbody.get("values") or []) if rst == 200 else []), [list(r) for r in (payload.get("rows") or [])]
+    q_end = next((i for i in range(3, len(grid)) if not str(grid[i][0]).startswith("Q-")), LAST_Q_ROW_1IDX)
+    p_row_1idx = next((i + 1 for i, r in enumerate(grid) if r and str(r[0]) == "LIVE_SYNTHESIZED_PROMPT"), PROMPT_ROW_1IDX)
+    f_h1 = str(grid[0][7]) if (grid and len(grid[0]) > 7 and str(grid[0][7]).startswith("=")) else FORMULA_H1
+    f_prompt = str(grid[p_row_1idx - 1][1]) if (p_row_1idx - 1 < len(grid) and len(grid[p_row_1idx - 1]) > 1 and str(grid[p_row_1idx - 1][1]).startswith("=")) else FORMULA_B16
     if live and len(live[0]) > 1 and str(live[0][1]).strip() in wave_ids:
         grid[0][1] = str(live[0][1]).strip()
-    for r_i in range(3, min(13, len(grid))):
+    for r_i in range(3, min(q_end, len(grid))):
         if r_i < len(live) and len(live[r_i]) > 6 and str(live[r_i][6]).strip() in DECISION_ENUM:
             grid[r_i][6] = str(live[r_i][6]).strip()
         if r_i < len(live) and len(live[r_i]) > 7 and str(live[r_i][7]).strip():
             grid[r_i][7] = str(live[r_i][7])
-    req_fn("POST", spreadsheet_id, f"/values/{urllib.parse.quote('Inquiry_Prompt_Bench!A1:Z40')}:clear", token, {})
+    req_fn("POST", spreadsheet_id, f"/values/{urllib.parse.quote('Inquiry_Prompt_Bench!A1:Z45')}:clear", token, {})
     wst, _ = req_fn("PUT", spreadsheet_id, f"/values/{urllib.parse.quote(f'Inquiry_Prompt_Bench!A1:H{len(grid)}')}?valueInputOption=RAW", token, {"range": f"Inquiry_Prompt_Bench!A1:H{len(grid)}", "majorDimension": "ROWS", "values": grid})
     if wst != 200:
         return wst
-    req_fn("POST", spreadsheet_id, "/values:batchUpdate", token, {"valueInputOption": "USER_ENTERED", "data": [{"range": "Inquiry_Prompt_Bench!D1", "values": [[FORMULA_D1]]}, {"range": "Inquiry_Prompt_Bench!F1", "values": [[FORMULA_F1]]}, {"range": "Inquiry_Prompt_Bench!H1", "values": [[FORMULA_H1]]}, {"range": "Inquiry_Prompt_Bench!B16", "values": [[FORMULA_B16]]}]})
+    req_fn("POST", spreadsheet_id, "/values:batchUpdate", token, {"valueInputOption": "USER_ENTERED", "data": [{"range": "Inquiry_Prompt_Bench!D1", "values": [[FORMULA_D1]]}, {"range": "Inquiry_Prompt_Bench!F1", "values": [[FORMULA_F1]]}, {"range": "Inquiry_Prompt_Bench!H1", "values": [[f_h1]]}, {"range": f"Inquiry_Prompt_Bench!B{p_row_1idx}", "values": [[f_prompt]]}]})
     w_vals, d_vals = [{"userEnteredValue": w} for w in (wave_ids or ["WAVE-01"])], [{"userEnteredValue": d} for d in DECISION_ENUM]
     reqs: list[dict[str, Any]] = [{"unmergeCells": {"range": m}} for m in (merges or [])] + [
         {"updateSheetProperties": {"properties": {"sheetId": sheet_id, "gridProperties": {"frozenRowCount": 3}}, "fields": "gridProperties.frozenRowCount"}},
         {"repeatCell": {"range": {"sheetId": sheet_id, "startRowIndex": 0, "endRowIndex": len(grid), "startColumnIndex": 0, "endColumnIndex": 8}, "cell": {"userEnteredFormat": {"wrapStrategy": "WRAP"}}, "fields": "userEnteredFormat.wrapStrategy"}},
-        {"mergeCells": {"range": {"sheetId": sheet_id, "startRowIndex": 15, "endRowIndex": 16, "startColumnIndex": 1, "endColumnIndex": 8}, "mergeType": "MERGE_ALL"}},
-        {"mergeCells": {"range": {"sheetId": sheet_id, "startRowIndex": 16, "endRowIndex": 17, "startColumnIndex": 1, "endColumnIndex": 8}, "mergeType": "MERGE_ALL"}},
+        {"mergeCells": {"range": {"sheetId": sheet_id, "startRowIndex": p_row_1idx - 1, "endRowIndex": p_row_1idx, "startColumnIndex": 1, "endColumnIndex": 8}, "mergeType": "MERGE_ALL"}},
+        {"mergeCells": {"range": {"sheetId": sheet_id, "startRowIndex": p_row_1idx, "endRowIndex": p_row_1idx + 1, "startColumnIndex": 1, "endColumnIndex": 8}, "mergeType": "MERGE_ALL"}},
         {"setDataValidation": {"range": {"sheetId": sheet_id, "startRowIndex": 0, "endRowIndex": 1, "startColumnIndex": 1, "endColumnIndex": 2}, "rule": {"condition": {"type": "ONE_OF_LIST", "values": w_vals}, "strict": True, "showCustomUi": True}}},
-        {"setDataValidation": {"range": {"sheetId": sheet_id, "startRowIndex": 3, "endRowIndex": 13, "startColumnIndex": 6, "endColumnIndex": 7}, "rule": {"condition": {"type": "ONE_OF_LIST", "values": d_vals}, "strict": True, "showCustomUi": True}}},
+        {"setDataValidation": {"range": {"sheetId": sheet_id, "startRowIndex": 3, "endRowIndex": q_end, "startColumnIndex": 6, "endColumnIndex": 7}, "rule": {"condition": {"type": "ONE_OF_LIST", "values": d_vals}, "strict": True, "showCustomUi": True}}},
     ]
     req_fn("POST", spreadsheet_id, ":batchUpdate", token, {"requests": reqs})
     return 200

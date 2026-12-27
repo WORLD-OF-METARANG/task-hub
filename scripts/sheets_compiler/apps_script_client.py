@@ -25,7 +25,7 @@ def parse_apps_script_oauth(raw_json: str) -> dict[str, str]:
         "client_secret": str(doc.get("client_secret") or sub.get("client_secret") or "").strip(),
         "refresh_token": str(doc.get("refresh_token") or sub.get("refresh_token") or "").strip(),
         "script_id": str(doc.get("script_id") or doc.get("scriptId") or "").strip(),
-        "project_id": str(doc.get("project_id") or doc.get("quota_project_id") or sub.get("project_id") or "").strip(),
+        "project_id": str(doc.get("gcp_project_id") or doc.get("project_id") or doc.get("quota_project_id") or sub.get("project_id") or "").strip(),
     }
 
 
@@ -89,7 +89,8 @@ def fetch_gas_error_incidents(project_id: str, token: str) -> tuple[str, list[di
     if not project_id:
         return "SKIPPED_NO_PROJECT_ID", []
     body = json.dumps({"resourceNames": [f"projects/{project_id}"], "filter": 'resource.type="app_script_function" AND severity>=ERROR', "orderBy": "timestamp desc", "pageSize": 15}).encode("utf-8")
-    st, doc = google_https_json("logging.googleapis.com", "POST", "/v2/entries:list", {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}, body)
+    hdrs = {"Authorization": f"Bearer {token}", "Content-Type": "application/json", "X-Goog-User-Project": project_id}
+    st, doc = google_https_json("logging.googleapis.com", "POST", "/v2/entries:list", hdrs, body)
     if st != 200:
         return str((doc.get("error") or {}).get("status") or f"HTTP_{st}"), []
     seen = {"GAS-ERR-" + hashlib.sha256(msg.encode("utf-8")).hexdigest()[:8].upper(): {"incident_id": "GAS-ERR-" + hashlib.sha256(msg.encode("utf-8")).hexdigest()[:8].upper(), "severity": "HIGH", "summary": msg} for ent in (doc.get("entries") or []) if (msg := str(ent.get("textPayload") or (ent.get("jsonPayload") or {}).get("message") or "").strip()[:140])}

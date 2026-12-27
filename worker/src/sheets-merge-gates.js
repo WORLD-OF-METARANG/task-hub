@@ -3,6 +3,7 @@
  */
 import { evaluateFiveVaultArbitration } from "./arbitration-council.js";
 import { evaluateCrossRepoConsumerArbiters } from "./cross-repo-consumer-arbiter.js";
+import { verifyDaoAndStageContext } from "./dao-prompt-voting.js";
 import { didCiCheckRunsPass } from "./self-remediation.js";
 
 export const WORKER_UA = { "User-Agent": "world-of-metarang-governance-worker" };
@@ -58,7 +59,7 @@ export async function evaluateLiveMergeGates(env, ghFetchFn, payload = {}, deps 
   let pr = await ghJson(ghFetchFn, env, `/repos/${org}/${repo}/pulls/${prNum}`);
   if (pr?.merged === true && pr?.head?.sha === sha) return { ok: true, alreadyMerged: true, mergeCommitSha: pr.merge_commit_sha || sha, pr };
   for (let k = 0; k < 2 && pr?.state === "open" && pr?.mergeable === null; k++) { await sleepFn(1500); pr = await ghJson(ghFetchFn, env, `/repos/${org}/${repo}/pulls/${prNum}`); }
-  if (!(pr?.state === "open" && !pr?.draft && pr?.base?.ref === "main" && pr?.head?.sha === sha && pr?.mergeable === true && pr?.mergeable_state === "clean")) return { ok: false, status: 409, error: `PR_NOT_CLEAN_MERGEABLE:${pr?.mergeable_state || "unknown"}` };
+  if (!(pr?.state === "open" && !pr?.draft && ["main", "staging"].includes(pr?.base?.ref) && pr?.head?.sha === sha && pr?.mergeable === true && pr?.mergeable_state === "clean")) return { ok: false, status: 409, error: `PR_NOT_CLEAN_MERGEABLE:${pr?.mergeable_state || "unknown"}` };
   const step = Number(String(payload.merge_seq || "1/1").split("/")[0]) || 1;
   if (step > 1) {
     const peers = Array.isArray(payload.upstream_peers) ? payload.upstream_peers : [];
@@ -67,7 +68,7 @@ export async function evaluateLiveMergeGates(env, ghFetchFn, payload = {}, deps 
       const pRepo = String(p.target_repo || "").replace(/^WORLD-OF-METARANG\//i, "").trim();
       const pNum = Number(p.pr_number || (String(p.pr_url || "").match(/\/pull\/(\d+)/)?.[1]) || 0);
       const uPr = pRepo && pNum > 0 ? await ghJson(ghFetchFn, env, `/repos/${org}/${pRepo}/pulls/${pNum}`) : null;
-      if (!uPr?.merged || !uPr?.merge_commit_sha) return { ok: false, status: 412, error: `UPSTREAM_NOT_MERGED:${pRepo}` };
+      if (!uPr?.merged || !uPr?.merge_commit_sha || (uPr?.base?.ref || "main") !== pr.base.ref) return { ok: false, status: 412, error: `UPSTREAM_NOT_MERGED:${pRepo}` };
       const uRuns = await paginateGh(ghFetchFn, env, `/repos/${org}/${pRepo}/commits/${uPr.merge_commit_sha}/check-runs?filter=latest`, (d) => d?.check_runs);
       if (!(deps.didCiCheckRunsPass || didCiCheckRunsPass)(uRuns) || uRuns.some((r) => BAD_CONC.has(String(r?.conclusion || "").toLowerCase()))) return { ok: false, status: 412, error: `UPSTREAM_MAIN_CI_FAILED:${pRepo}` };
     }
@@ -79,9 +80,11 @@ export async function evaluateLiveMergeGates(env, ghFetchFn, payload = {}, deps 
   }
   const stDoc = await ghJson(ghFetchFn, env, `/repos/${org}/${repo}/commits/${sha}/status`);
   if ((stDoc?.statuses?.length || 0) > 0 && String(stDoc?.state || "").toLowerCase() !== "success") return { ok: false, status: 412, error: `COMMIT_STATUS_${stDoc?.state}` };
+  const stageCtx = await verifyDaoAndStageContext(env, ghFetchFn, org, repo, prNum, pr, payload, deps, runs);
+  if (!stageCtx.ok) return stageCtx;
   const files = await paginateGh(ghFetchFn, env, `/repos/${org}/${repo}/pulls/${prNum}/files`, (d) => d);
   const reviews = await paginateGh(ghFetchFn, env, `/repos/${org}/${repo}/pulls/${prNum}/reviews`, (d) => d);
-  const arb = (deps.evaluateFiveVaultArbitration || evaluateFiveVaultArbitration)({ repo, prNumber: prNum, prTitle: pr.title || "", prBody: pr.body || "", prAuthor: pr.user?.login || "", prAuthorType: pr.user?.type || "", prHeadRef: pr.head?.ref || "", prBaseRef: "main", headSha: sha, prLabels: (pr.labels || []).map((l) => l?.name || l), prReviews: reviews, files, sheetsSimulatorPassed: true });
+  const arb = (deps.evaluateFiveVaultArbitration || evaluateFiveVaultArbitration)({ repo, prNumber: prNum, prTitle: pr.title || "", prBody: pr.body || "", prAuthor: pr.user?.login || "", prAuthorType: pr.user?.type || "", prHeadRef: pr.head?.ref || "", prBaseRef: pr.base?.ref || "main", headSha: sha, dokployStageEnabled: stageCtx.dokployStageEnabled, stageBranch: stageCtx.stageBranch, prComments: stageCtx.prComments, stageCiVerified: stageCtx.stageCiVerified, prLabels: (pr.labels || []).map((l) => l?.name || l), prReviews: reviews, files, sheetsSimulatorPassed: true });
   const cons = (deps.evaluateCrossRepoConsumerArbiters || evaluateCrossRepoConsumerArbiters)({ repo, prNumber: prNum, prTitle: pr.title || "", prBody: pr.body || "", files });
   if (arb?.verdict !== "APPROVE" || cons?.lockstepStatus === "LOCKSTEP_BLOCKED" || (cons?.votes || []).some((v) => v.vote === "VETO")) return { ok: false, status: 412, error: "FIVE_VAULT_OR_CONSUMER_VETO" };
   const latestRev = new Map();
@@ -89,5 +92,5 @@ export async function evaluateLiveMergeGates(env, ghFetchFn, payload = {}, deps 
   if ([...latestRev.values()].some((r) => r.state === "CHANGES_REQUESTED")) return { ok: false, status: 412, error: "ACTIVE_CHANGES_REQUESTED" };
   const botRev = latestRev.get("world-of-metarang-governance-app");
   if (botRev?.state !== "APPROVED" || botRev?.commit_id !== sha) return { ok: false, status: 412, error: "MISSING_GOVERNANCE_BOT_APPROVAL_AT_SHA" };
-  return { ok: true, org, repo, prNum, sha, pr, fiveVaultVerdict: `${arb.approvedCount || 5}/${arb.totalArbiters || 5}_APPROVE`, consumerArbiterStatus: cons?.lockstepStatus || "APPROVED" };
+  return { ok: true, org, repo, prNum, sha, pr, daoVerdict: stageCtx.daoVerdict, fiveVaultVerdict: `${arb.approvedCount || 5}/${arb.totalArbiters || 5}_APPROVE`, consumerArbiterStatus: cons?.lockstepStatus || "APPROVED" };
 }
