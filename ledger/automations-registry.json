@@ -78,7 +78,7 @@
       "cron_schedule_utc": "5,35 * * * *",
       "secrets_and_bindings": "BALE_ROUTER_XP_WEBHOOK_URL, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL",
       "process_details_fa": "بازسازی نیم‌ساعته صفحات علمی، رزومه دوزبانه متخصصان، تالار افتخارات XP و انتشار GitHub Pages",
-      "last_verified_run_utc": "2026-12-27T15:13:19Z",
+      "last_verified_run_utc": "2026-12-27T16:17:57Z",
       "live_health_status": "HEALTHY (Pages deployed 20:10Z)",
       "heartbeat_sla_rule": "Every 30m (5,35 * * * *; Max delay 60m)",
       "linked_task_uid": "MR-AUTO-MONOLITH-SLICER-AE-MOD-01"
@@ -654,7 +654,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY",
       "process_details_fa": "ممیزی اسکیمای ایشوها و ارکستراتور چرخه حیات تسک (دارای SHA متفاوت github-script)",
-      "last_verified_run_utc": "2026-12-27T15:12:48Z",
+      "last_verified_run_utc": "2026-12-27T16:18:06Z",
       "live_health_status": "HEALTHY (Needs SHA unification & modular slice)",
       "heartbeat_sla_rule": "On every issue event in task-hub",
       "linked_task_uid": "MR-AUTO-MONOLITH-SLICER-AE-MOD-01"
@@ -1380,5 +1380,5 @@
       "linked_task_uid": "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     }
   ],
-  "content_sha256": "d4fc608e59273577d780bee822a8e7cc639918aac4641a97c80bdd0a7b57c610"
+  "content_sha256": "26f28630b409001746846de6a2582160bcddf922cfdf9f187753b4e54e745a07"
 }

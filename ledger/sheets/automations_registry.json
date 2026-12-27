@@ -80,7 +80,7 @@
       "5,35 * * * *",
       "BALE_ROUTER_XP_WEBHOOK_URL, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL",
       "بازسازی نیم‌ساعته صفحات علمی، رزومه دوزبانه متخصصان، تالار افتخارات XP و انتشار GitHub Pages",
-      "2026-12-27T15:13:19Z",
+      "2026-12-27T16:17:57Z",
       "HEALTHY (Pages deployed 20:10Z)",
       "[HB-01] <= 3.0h | Every 30m (5,35 * * * *; Max delay 60m)",
       "MR-AUTO-MONOLITH-SLICER-AE-MOD-01"
@@ -656,7 +656,7 @@
       "NONE",
       "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY",
       "ممیزی اسکیمای ایشوها و ارکستراتور چرخه حیات تسک (دارای SHA متفاوت github-script)",
-      "2026-12-27T15:12:48Z",
+      "2026-12-27T16:18:06Z",
       "HEALTHY (Needs SHA unification & modular slice)",
       "On every issue event in task-hub",
       "MR-AUTO-MONOLITH-SLICER-AE-MOD-01"
@@ -1382,5 +1382,5 @@
       "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     ]
   ],
-  "sha256": "bf5f7f8362dd1d8ebee5a88b02281d9bb06985639c20f9f78e3f39dbf211b016"
+  "sha256": "491438f5b4ce524b5fb9e38d3ee95a30948eeddb00d6cd1ef8406ccb6f3eab65"
 }
