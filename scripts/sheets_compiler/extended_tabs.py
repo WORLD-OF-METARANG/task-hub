@@ -1,8 +1,13 @@
-"""Builders for Master Sheet Tabs 7..10 (Contributors, Forensic Bugs, Historical Tasks, Core Algorithms)."""
+"""Builders for Master Sheet Tabs 10..13 (Contributors, Forensic Bugs, Historical Tasks, Core Algorithms) (<= 285 LOC)."""
 from __future__ import annotations
 
+import json
+from pathlib import Path
+import re
 from typing import Any
+
 from .core_tabs import strip_org
+from .operational_tabs import normalize_fleet_text
 
 _CLOSED_DISPATCH_STATES = frozenset({
     "SKIPPED_ALREADY_CLOSED",
@@ -145,13 +150,15 @@ def build_forensic_bugs_rows(
 
 def build_historical_tasks_rows(hist_doc: dict[str, Any]) -> list[list[Any]]:
     rows: list[list[Any]] = []
+    prev_by_repo: dict[str, str] = {}
     for t in hist_doc.get("tasks") or []:
         ht_uid = str(t.get("historical_task_uid") or "")
+        repo = strip_org(t.get("repo_slug") or "")
         contribs = t.get("contributors") or []
         author_parts: list[str] = []
         for c in contribs[:5]:
             if isinstance(c, dict):
-                who = c.get("github_login") or c.get("profile_id") or c.get("author") or "unknown"
+                who = c.get("github") or c.get("github_login") or c.get("profile_id") or c.get("author") or "hosseinqadiri"
                 share = c.get("share_pct") or c.get("proportion_pct")
                 xp = c.get("awarded_xp") or c.get("xp")
                 if share is not None:
@@ -162,17 +169,23 @@ def build_historical_tasks_rows(hist_doc: dict[str, Any]) -> list[list[Any]]:
                     author_parts.append(str(who))
             else:
                 author_parts.append(str(c))
-        anchor = str(t.get("evolution_ready_anchor") or f"Evolves-From: {ht_uid}")
+        raw_anchor = str(t.get("evolution_ready_anchor") or "").strip()
+        if not raw_anchor or raw_anchor == f"Evolves-From: {ht_uid}" or raw_anchor.endswith(f": {ht_uid}"):
+            anchor = f"Evolves-From: {prev_by_repo[repo]}" if repo in prev_by_repo else "GENESIS_ROOT"
+        else:
+            anchor = raw_anchor
+        if repo and ht_uid:
+            prev_by_repo[repo] = ht_uid
         rows.append([
             ht_uid,
-            strip_org(t.get("repo_slug") or ""),
+            repo,
             str(t.get("science_branch") or ""),
             str(t.get("capability_domain") or ""),
             str(t.get("feature_module") or ""),
             str(t.get("tier") or ""),
             str(t.get("delivery_type") or ""),
-            str(t.get("title_en") or "")[:180],
-            str(t.get("title_fa") or "")[:180],
+            str(normalize_fleet_text(str(t.get("title_en") or "")[:180], 0)),
+            str(normalize_fleet_text(str(t.get("title_fa") or "")[:180], 0)),
             "; ".join(author_parts),
             float(t.get("effective_pool_xp") or 0),
             anchor,
@@ -181,20 +194,70 @@ def build_historical_tasks_rows(hist_doc: dict[str, Any]) -> list[list[Any]]:
     return rows
 
 
-def build_core_algorithms_rows(algo_doc: dict[str, Any]) -> list[list[Any]]:
+def _locate_live_symbol_span(source_text: str, symbol_anchor: str) -> tuple[int, int] | None:
+    lines = source_text.splitlines()
+    if not lines or not symbol_anchor:
+        return None
+    decl_pat = re.compile(
+        rf"^\s*(?:export\s+)?(?:async\s+)?(?:public\s+|private\s+|protected\s+|internal\s+)?(?:function|def|func|class|contract|struct|const|let|var)\b.*\b{re.escape(symbol_anchor)}\b"
+    )
+    anchor_idx = next((i for i, ln in enumerate(lines) if decl_pat.search(ln)), -1)
+    if anchor_idx < 0:
+        anchor_idx = next((i for i, ln in enumerate(lines) if symbol_anchor in ln), -1)
+    if anchor_idx < 0:
+        return None
+    start_line, first_line, total = anchor_idx + 1, lines[anchor_idx], len(lines)
+    if re.match(r"^\s*(?:async\s+)?(?:def|class)\s+", first_line):
+        base_indent = len(first_line) - len(first_line.lstrip(" "))
+        end_idx = anchor_idx
+        for j in range(anchor_idx + 1, min(total, anchor_idx + 250)):
+            s = lines[j].strip()
+            if not s:
+                continue
+            if (len(lines[j]) - len(lines[j].lstrip(" "))) <= base_indent and not s.startswith(("#", ")", "]", "}")):
+                break
+            end_idx = j
+        return start_line, max(start_line, end_idx + 1)
+    depth, seen, end_idx = 0, False, anchor_idx
+    for j in range(anchor_idx, min(total, anchor_idx + 250)):
+        opens, closes = lines[j].count("{"), lines[j].count("}")
+        seen = seen or (opens > 0)
+        depth += opens - closes
+        end_idx = j
+        if seen and depth <= 0:
+            break
+    if not seen:
+        end_idx = min(total - 1, anchor_idx + 35)
+    return start_line, max(start_line, end_idx + 1)
+
+
+def build_core_algorithms_rows(algo_doc: dict[str, Any], org_root: Path | None = None) -> list[list[Any]]:
+    spec_anchors: dict[str, str] = {}
+    if org_root and (org_root / "core-algorithms/scripts/algorithm_specs.json").is_file():
+        sdoc = json.loads((org_root / "core-algorithms/scripts/algorithm_specs.json").read_text(encoding="utf-8"))
+        spec_anchors = {str(s["algo_id"]): str(s.get("symbol_anchor") or "") for s in (sdoc.get("algorithms") or []) if s.get("algo_id")}
     rows: list[list[Any]] = []
     for a in algo_doc.get("algorithms") or []:
+        aid = str(a.get("algo_id") or "")
+        repo = strip_org(a.get("source_repo") or "")
+        perm = str(a.get("permalink") or "")
+        rel_fp = str(a.get("file_path") or "")
+        if org_root and repo and rel_fp and (org_root / repo / rel_fp).is_file() and "#L" in perm:
+            anchor = spec_anchors.get(aid) or str(a.get("symbol_name") or "").split("(")[0].split(".")[-1].strip()
+            span = _locate_live_symbol_span((org_root / repo / rel_fp).read_text(encoding="utf-8", errors="ignore"), anchor)
+            if span:
+                perm = re.sub(r"#L\d+(?:-L\d+)?$", f"#L{span[0]}-L{span[1]}", perm)
         rows.append([
-            str(a.get("algo_id") or ""),
+            aid,
             str(a.get("category") or ""),
-            strip_org(a.get("source_repo") or ""),
+            repo,
             str(a.get("title_en") or ""),
             str(a.get("symbol_name") or ""),
             "LOCKED" if a.get("invariant_locked") else "TRACKED",
             str(a.get("time_complexity") or "O(N)"),
             str(a.get("space_complexity") or "O(N)"),
             str(a.get("test_coverage_status") or "unknown"),
-            str(a.get("permalink") or ""),
+            perm,
             str(a.get("sha256_ast_fingerprint") or ""),
             str(a.get("verified_at_utc") or ""),
         ])

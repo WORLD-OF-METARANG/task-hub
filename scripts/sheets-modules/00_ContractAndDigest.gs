@@ -6,7 +6,7 @@
 const HUB_REPO_FULL = "WORLD-OF-METARANG/task-hub";
 const CONTRACT_REL_PATH = "schema/master-sheet-contract.json";
 const TAB_DIGEST_PROP_PREFIX = "MR_SHEET_TAB_SHA_";
-const EXPECTED_MASTER_TAB_COUNT = 13;
+const EXPECTED_MASTER_TAB_COUNT = 16;
 
 function resolveHubCommitSha_() {
   const apiUrl = "https://api.github.com/repos/" + HUB_REPO_FULL + "/commits/main";

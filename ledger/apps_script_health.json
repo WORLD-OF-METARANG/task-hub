@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "code_bundle_sha256": "798db10eb3c9ccef09ddf8f845b48d7e39544fb6021545c098c2b3a0ee292a13",
+  "code_bundle_sha256": "91c498a57675345f54498c08c530625eb4846d355e29139549c4d2aefe796d85",
   "module_count": 9,
   "module_stems": [
     "00_ContractAndDigest",
@@ -13,12 +13,6 @@
     "06_WaveMergeBootstrap",
     "07_WaveMergeDispatcher"
   ],
-  "open_incidents": [
-    {
-      "incident_id": "GAS-ERR-ED0194E6",
-      "severity": "HIGH",
-      "summary": "Exception: You do not have permission to call UrlFetchApp.fetch. Required permissions: https://www.googleapis.com/auth/script.external_reque"
-    }
-  ],
-  "content_sha256": "100e2de1594b587faec35245892fee04fc737cb898c7f4224fcde544a9c6d794"
+  "open_incidents": [],
+  "content_sha256": "5f0e938f46ee3419a9945f2b82b8131269af46ecedbf1d38fd878eed099679e5"
 }

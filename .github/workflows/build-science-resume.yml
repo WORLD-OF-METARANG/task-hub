@@ -111,6 +111,8 @@ jobs:
             ledger/inquiry_questions_bank.json
             ledger/citizen_impact_cache.json
             ledger/dao_prompt_votes.json
+            ledger/master-task-backlog.json
+            ledger/automations-registry.json
             ledger/sheets
           )
 

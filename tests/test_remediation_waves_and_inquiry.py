@@ -121,7 +121,7 @@ class TestRemediationWavesAndInquiry(unittest.TestCase):
                 shutil.copytree(HUB_ROOT / sub, iso / sub)
             p = subprocess.run([sys.executable, "-B", "scripts/compile_sheets_manifest.py", "--check", "--offline"], cwd=iso, capture_output=True, text=True, check=False)
             self.assertEqual(p.returncode, 0, p.stderr)
-            self.assertIn("13 tabs verified", p.stdout)
+            self.assertIn("16 tabs verified", p.stdout)
 
 
 if __name__ == "__main__":
