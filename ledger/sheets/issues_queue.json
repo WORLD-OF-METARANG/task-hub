@@ -1550,7 +1550,7 @@
       "WORLD-OF-METARANG/task-hub",
       "governance-task-ledger",
       "L4-architect",
-      "=IF(AND(ISNUMBER(M82),M82>0),ROUND(M82*(1+N82+O82+P82),0),1550)",
+      "=IF(AND(ISNUMBER(M82),M82>0),ROUND(M82*(1+N82+O82+P82),0),1400)",
       "IN_HUB",
       "DISPATCHED_MIRRORED",
       "hosseinqadiri",
@@ -1678,5 +1678,5 @@
       "rca-engine"
     ]
   ],
-  "sha256": "fd764d6587c4796db14e4d12d792e043e2c0da06bb29fa29d1273dee703d2f04"
+  "sha256": "b7cc4660377c6bbc2b2e737efb2a825f9ae8e60705d58db5017b04c1773eaa4e"
 }
