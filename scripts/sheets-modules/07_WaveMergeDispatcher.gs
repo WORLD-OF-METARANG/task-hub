@@ -76,11 +76,11 @@ function handleRemediationWaveEditTrigger(e) {
     const utc = String(parsed.merged_at_utc || new Date().toISOString());
     e.range.setValue(false);
     if (resp.getResponseCode() === 200 && parsed.ok) {
-      const sha8 = String(parsed.merge_commit_sha || expectedSha).slice(0, 8);
-      sheet.getRange(row, 8).setValue("MERGED"); sheet.getRange(row, 15).setValue("MERGED");
-      sheet.getRange(row, 17).setValue("MERGED @ " + utc + " · squash_sha=" + sha8 + " · quorum=" + (parsed.quorum || "5/5"));
+      const sha8 = String(parsed.merge_commit_sha || expectedSha).slice(0, 8), st = parsed.merged_base_branch === "staging" ? "STAGED_ON_STAGING" : "MERGED";
+      sheet.getRange(row, 8).setValue(st); sheet.getRange(row, 15).setValue(st);
+      sheet.getRange(row, 17).setValue(st + " @ " + utc + " · squash_sha=" + sha8 + " · quorum=" + (parsed.quorum || "5/5"));
       sheet.getRange(row, 18).setValue(utc);
-      return { ok: true, merge_commit_sha: parsed.merge_commit_sha };
+      return { ok: true, merge_commit_sha: parsed.merge_commit_sha, merged_state: st };
     }
     sheet.getRange(row, 17).setValue("ERROR @ " + utc + " · HTTP_" + resp.getResponseCode() + ": " + String(parsed.error || "VETO").slice(0, 140));
     return { ok: false, status: resp.getResponseCode(), error: parsed.error || "VETO" };

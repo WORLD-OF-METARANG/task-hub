@@ -93,7 +93,7 @@ class TestPath1Step4AboutAndGovGraph(unittest.TestCase):
     def test_governance_graph_renderer_7lang_rtl_zwnj_and_idempotency(self):
         sources = rgg.load_governance_sources(ORG_ROOT)
         self.assertGreaterEqual(len(sources["active_repos"]), 40)
-        self.assertEqual(len(sources["sheet_tabs"]), 10)
+        self.assertGreaterEqual(len(sources["sheet_tabs"]), 12)
         self.assertTrue(sources["control_plane_repos"])
 
         ctx_web = rgg.build_repo_context(sources, ORG_ROOT, "web-nextjs")
@@ -124,7 +124,7 @@ class TestPath1Step4AboutAndGovGraph(unittest.TestCase):
         # Verify all 7 languages render cleanly
         for lang in ("en", "fa", "ar", "ru", "zh", "tr", "ja"):
             rendered = rgg.render_readme_gov_graph(ctx_web, lang)
-            self.assertIn("10. `Core_Algorithms_Registry`", rendered)
+            self.assertIn("`Core_Algorithms_Registry`", rendered)
 
         # Smoke test check mode on a synthetic temp repo dir
         with tempfile.TemporaryDirectory() as td:

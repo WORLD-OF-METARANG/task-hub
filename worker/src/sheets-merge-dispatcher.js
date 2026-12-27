@@ -37,10 +37,11 @@ export async function handleSheetsMergeDispatch(request, env, ctx, ghFetchFn, ga
   const gates = await evaluateLiveMergeGates(env, ghFetchFn, auth.payload, gateDeps);
   if (!gates.ok) return jsonOut({ ok: false, error: gates.error }, gates.status || 412);
   if (gates.alreadyMerged) {
-    return jsonOut({ ok: true, idempotent: true, used_admin: false, merge_commit_sha: gates.mergeCommitSha, quorum: "5/5" });
+    return jsonOut({ ok: true, idempotent: true, used_admin: false, merge_commit_sha: gates.mergeCommitSha, merged_base_branch: gates.pr?.base?.ref || "main", quorum: "5/5" });
   }
 
   const { org, repo, prNum, sha, pr } = gates;
+  const baseBranch = pr.base?.ref || "main", mergeMethod = (pr.head?.ref === "staging" && baseBranch === "main") ? "merge" : "squash";
   const commitDoc = await ghJson(ghFetchFn, env, `/repos/${org}/${repo}/commits/${sha}`).catch(() => ({}));
   const commitMessage = buildSquashCommitTrailers(pr, commitDoc?.commit?.message || "", auth.payload.operator_citizen_id || "HM-2000001");
 
@@ -48,7 +49,7 @@ export async function handleSheetsMergeDispatch(request, env, ctx, ghFetchFn, ga
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      merge_method: "squash", sha,
+      merge_method: mergeMethod, sha,
       commit_title: `${String(pr.title || "").trim()} (#${prNum})`,
       commit_message: commitMessage,
     }),
@@ -79,7 +80,7 @@ export async function handleSheetsMergeDispatch(request, env, ctx, ghFetchFn, ga
   else await disp;
 
   return jsonOut({
-    ok: true, used_admin: false, merge_commit_sha: mergeSha, merged_at_utc: mergedAt,
+    ok: true, used_admin: false, merge_commit_sha: mergeSha, merged_at_utc: mergedAt, merged_base_branch: baseBranch,
     quorum: "5/5", five_vault_verdict: gates.fiveVaultVerdict, consumer_arbiter_status: gates.consumerArbiterStatus,
   });
 }

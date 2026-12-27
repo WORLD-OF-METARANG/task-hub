@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "content_sha256": "ea18d9e44550acc9f5029c0d3c4cbab8ae3de0e552a61bef497cdb32af4449fc",
+  "citizens": {
+    "HM-2000001": {
+      "citizen_id": "HM-2000001",
+      "status": "FALLBACK_LEDGER_TIER",
+      "score": 7896000,
+      "score_tier": 13,
+      "level": 13,
+      "role": "Legislator",
+      "had_e_tasar_capacity": 16369,
+      "developer_plus": true
+    },
+    "HM-2000007": {
+      "citizen_id": "HM-2000007",
+      "status": "FALLBACK_LEDGER_TIER",
+      "score": 3696000,
+      "score_tier": 12,
+      "level": 12,
+      "role": "Arbitrator",
+      "had_e_tasar_capacity": 7896,
+      "developer_plus": true
+    }
+  }
+}
