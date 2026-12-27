@@ -111,3 +111,8 @@ def build_zone_d_sci_rows(sci_rows: list[list[Any]], first_sci_row1: int) -> lis
         mean_c_f = f'=IFERROR(ROUND(AVERAGEIFS(Remediation_Waves!C$2:C$200,Remediation_Waves!D$2:D$200,A{r1},Remediation_Waves!O$2:O$200,"<>MERGED"),2),0)'
         out.append([sr[0], sr[1], repo_f, sr[3], sr[4], sr[5], open_w_f, mean_c_f])
     return out
+
+
+def sealed_formula_set(extra_rows: list[list[Any]] | None = None) -> frozenset[str]:
+    dyn = {str(c) for r in (extra_rows or []) for c in r if isinstance(c, str) and c.startswith("=")}
+    return frozenset(SIBLING_FORMULAS.values()) | dyn
