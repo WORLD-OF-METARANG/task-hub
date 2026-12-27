@@ -21,7 +21,7 @@
     "depends_on",
     "source"
   ],
-  "row_count": 80,
+  "row_count": 81,
   "col_count": 17,
   "rows": [
     [
@@ -1526,12 +1526,31 @@
       "google-sheets"
     ],
     [
+      "MR-GOV-PAGE1-I18N-HOVER-PILOT-01",
+      "EP-ORG-AUDIT-00",
+      "WORLD-OF-METARANG/task-hub",
+      "governance-task-ledger",
+      "L4-architect",
+      "=IF(AND(ISNUMBER(M81),M81>0),ROUND(M81*(1+N81+O81+P81),0),1250)",
+      "IN_HUB",
+      "DISPATCHED_MIRRORED",
+      "hosseinqadiri",
+      "devops",
+      "HM-2000001",
+      "https://github.com/WORLD-OF-METARANG/task-hub/issues/228",
+      "[MR-GOV-PAGE1-I18N-HOVER-PILOT-01]",
+      "2026-12-30T18:00:00Z",
+      "v2.3.0",
+      "",
+      "google-sheets"
+    ],
+    [
       "MR-RCA-SHOP-3D-WEB-19",
       "EP-INFRA-00",
       "WORLD-OF-METARANG/shop-3d-web",
       "devops-cybersecurity",
       "L3-advanced",
-      "=IF(AND(ISNUMBER(M81),M81>0),ROUND(M81*(1+N81+O81+P81),0),700)",
+      "=IF(AND(ISNUMBER(M82),M82>0),ROUND(M82*(1+N82+O82+P82),0),700)",
       "IN_HUB",
       "DISPATCHED_MIRRORED",
       "hosseinqadiri",
@@ -1545,5 +1564,5 @@
       "rca-engine"
     ]
   ],
-  "sha256": "edf35682e44298f84f799bfb0b19ff6c67542c0185c80898ab77b2a362adf6a3"
+  "sha256": "eac0acfad4ab7b25d0b56334a3c52f332e4146db85b53fa209c17f47aa2ae33f"
 }
