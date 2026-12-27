@@ -161,7 +161,7 @@
       "GOV-STAGE-11 · AUD-05 · GOV-DAO-24H",
       "Is 2-stage GOV-STAGE-11 promotion (staging -> trusted-bot METARANG-STAGE-K6-EVIDENCE -> main) and 24h DAO PROMPT_SHA256 vote verified?",
       "آیا ارتقای دو مرحله‌ای GOV-STAGE-11 (staging -> شواهد METARANG-STAGE-K6-EVIDENCE -> main) و رای ۲۴ساعته DAO احراز شده است؟",
-      "GOV-STAGE-11 (executive-specs->direct->main, ci-actions->direct->main, task-hub->direct->main) & 24h DAO verdict=PENDING_24H_DAO_VOTE",
+      "GOV-STAGE-11 (executive-specs->direct->main, ci-actions->direct->main, task-hub->direct->main) & 24h DAO verdict=APPROVED_FAST_TRACK",
       "PENDING_HUMAN_REVIEW",
       ""
     ],
@@ -219,11 +219,11 @@
       "DAO_24H_PROMPT_VOTING_CARD",
       "PROMPT-GOV-WAVE-01",
       "DAO_VERDICT",
-      "PENDING_24H_DAO_VOTE",
+      "APPROVED_FAST_TRACK",
       "DEV_PLUS_NET_UNITS",
-      0,
+      76,
       "TOTAL_NET_UNITS",
-      0
+      76
     ],
     [
       "DAO_DISCUSSION_URL",
@@ -231,10 +231,10 @@
       "EXPIRES_AT_UTC",
       "2026-12-28T14:16:36Z",
       "PROMPT_SHA256",
-      "e8471ef3fd59c30be08c4c02fc85b0fc20842c8e52673525dfcf2cb0d4f1a14d",
+      "77e44b093174c92e4226a66c73926bd2a4ce67c627f704bbd9c9cbb3c927324d",
       "VOTER_COUNT",
-      0
+      1
     ]
   ],
-  "sha256": "a96ced41e2f052bcc4c7a2839868bbde643f13abf9fe226e6c2f6aeeca052667"
+  "sha256": "72562e3df786268e27c52a12e7754d112cad4465dcccda3d56b06facf492249f"
 }

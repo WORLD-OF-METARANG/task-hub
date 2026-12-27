@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "task_uid": "MR-GOV-DAO-PROMPT-VOTING-01",
-  "content_sha256": "f49de5e6f6a06eafec7548f226656090e35bfe078dc622b8990a57555ce39604",
+  "content_sha256": "ec877d1582d783f2260376f8ee14d1e2c7af2b71c0bf7fb6565b7bef55dc42e5",
   "prompts": {
     "WAVE-01": {
       "prompt_id": "PROMPT-WAVE-01",
@@ -47,14 +47,31 @@
       "discussion_number": 15,
       "discussion_url": "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/15",
       "author_login": "world-of-metarang-governance-app",
-      "prompt_sha256": "e8471ef3fd59c30be08c4c02fc85b0fc20842c8e52673525dfcf2cb0d4f1a14d",
+      "prompt_sha256": "77e44b093174c92e4226a66c73926bd2a4ce67c627f704bbd9c9cbb3c927324d",
       "published_at_utc": "2026-12-27T14:16:36Z",
       "expires_at_utc": "2026-12-28T14:16:36Z",
-      "verdict": "PENDING_24H_DAO_VOTE",
-      "developer_plus_net_units": 0,
-      "total_net_units": 0,
-      "voter_count": 0,
-      "votes": []
+      "verdict": "APPROVED_FAST_TRACK",
+      "developer_plus_net_units": 76,
+      "total_net_units": 76,
+      "voter_count": 1,
+      "votes": [
+        {
+          "vote_id": "VOTE-GOV-WAVE-01-HOSSEINQADIRI",
+          "prompt_id": "PROMPT-GOV-WAVE-01",
+          "wave_id": "GOV-WAVE-01",
+          "discussion_url": "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/15",
+          "github_voter": "hosseinqadiri",
+          "citizen_id": "HM-2000001",
+          "api_verify_status": "LIVE_VERIFIED:api.metarang.com",
+          "crawled_citizen_score": 41899,
+          "citizen_level_role": "L6 (Merchant)",
+          "had_e_tasar_capacity": 76,
+          "vote_direction": "APPROVE",
+          "effective_vote_units": 76,
+          "voted_at_utc": "2026-12-27T14:35:03Z",
+          "developer_plus": true
+        }
+      ]
     }
   }
 }

@@ -1,5 +1,19 @@
 {
   "schema_version": "1.0.0",
   "operator_citizen_id": "HM-2000001",
-  "executions": {}
+  "executions": {
+    "core-microservices": {
+      "wave_id": "WAVE-01",
+      "target_repo": "core-microservices",
+      "pr_number": 271,
+      "pr_url": "https://github.com/WORLD-OF-METARANG/core-microservices/pull/271",
+      "head_sha": "7a1c3d8853b09d46b2d022777efca6649a02fcaa",
+      "expected_head_sha": "7a1c3d8853b09d46b2d022777efca6649a02fcaa",
+      "ci_rollup": "3/3_GREEN",
+      "gates_verdict": "PENDING_QUORUM",
+      "ready_state": "PR_OPEN_CI_RUNNING",
+      "status": "PR_OPEN_CI_RUNNING"
+    }
+  },
+  "content_sha256": "2bfaa65c4146d1c1976775b28cc2d8e2a5c27612ce0369f2c1dad7c67b6e598d"
 }
