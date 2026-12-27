@@ -6,7 +6,7 @@
     "total_tracked": 205,
     "closed_verified": 57,
     "open_forensic": 148,
-    "open_total": 154,
+    "open_total": 155,
     "open_by_severity": {
       "CRITICAL": 29,
       "HIGH": 82,
@@ -1994,10 +1994,19 @@
       "repo": "sso-web",
       "domain": "devops",
       "status": "LIVE_SIGNAL_OPEN"
+    },
+    {
+      "finding_id": "GAS-ERR-ED0194E6",
+      "task_uid": "MR-GOV-SHEETS-WAVES-MERGE-01",
+      "severity": "HIGH",
+      "priority": "P1",
+      "repo": "task-hub",
+      "domain": "devops",
+      "status": "GAS_LOG_OPEN"
     }
   ],
-  "signals_sha256": "2d805216077df966e3488820ad2fa07e2bb84afb7ff17bede648d4a277c83736",
-  "total_open_signals_scored": 154,
+  "signals_sha256": "094d658880d937e15d4947ab8d9be0a37f4391455dfd8f19deb2903a5d6e636d",
+  "total_open_signals_scored": 155,
   "repo_topological_order": {
     "i18n-engine": 0,
     "blockchain-abi": 1,

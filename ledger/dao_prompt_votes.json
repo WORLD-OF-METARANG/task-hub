@@ -1,6 +1,25 @@
 {
   "schema_version": "1.0.0",
   "task_uid": "MR-GOV-DAO-PROMPT-VOTING-01",
-  "content_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-  "prompts": {}
+  "content_sha256": "303e430335cd50fd7300ba26a033a06ab0149298aa42dcbacba917f2b61cd73e",
+  "prompts": {
+    "WAVE-01": {
+      "prompt_id": "PROMPT-WAVE-01",
+      "wave_id": "WAVE-01",
+      "repository": "WORLD-OF-METARANG/dao-governance",
+      "category_slug": "public-decisions",
+      "discussion_id": "D_kwDOVN18Ns4Asm2B",
+      "discussion_number": 13,
+      "discussion_url": "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/13",
+      "author_login": "world-of-metarang-governance-app",
+      "prompt_sha256": "ec73b09704d5206d47bd3102bbe6b9bd36c64cc00c30f283bb79dc5e9f667f08",
+      "published_at_utc": "2026-12-27T08:00:04Z",
+      "expires_at_utc": "2026-12-28T08:00:04Z",
+      "verdict": "PENDING_24H_DAO_VOTE",
+      "developer_plus_net_units": 0,
+      "total_net_units": 0,
+      "voter_count": 0,
+      "votes": []
+    }
+  }
 }

@@ -51,7 +51,7 @@
       "AE-HC-02 · TOPO-DAG",
       "Are the 2-3 coupled wave repositories and upstream-to-downstream topological MERGE_SEQ (1/3..3/3) confirmed?",
       "آیا دامنه موج ۲ تا ۳ مخزنی و ترتیب ادغام توپولوژیک از بالادست به پایین‌دست (MERGE_SEQ) تایید است؟",
-      "WAVE-01 (3 repos): core-microservices -> sso-core -> faqhub-api (11 total waves)",
+      "WAVE-01 (3 repos): core-microservices -> sso-core -> faqhub-api (12 total waves)",
       "PENDING_HUMAN_REVIEW",
       ""
     ],
@@ -227,14 +227,14 @@
     ],
     [
       "DAO_DISCUSSION_URL",
-      "AWAITING_DISCUSSION_PUBLISH",
+      "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/13",
       "EXPIRES_AT_UTC",
-      "PENDING_24H_WINDOW",
+      "2026-12-28T08:00:04Z",
       "PROMPT_SHA256",
-      "PENDING_SHA256",
+      "ec73b09704d5206d47bd3102bbe6b9bd36c64cc00c30f283bb79dc5e9f667f08",
       "VOTER_COUNT",
       0
     ]
   ],
-  "sha256": "8924e08f541cafced00ba5be79d0257698a9df223f8972d90812087d871040dd"
+  "sha256": "52e5b558ad582776801d2f8ea6fa40c33be439999cac421a8b88657b45a9dfea"
 }

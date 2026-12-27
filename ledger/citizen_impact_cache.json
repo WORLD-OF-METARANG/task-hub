@@ -1,25 +1,25 @@
 {
   "schema_version": "1.0.0",
-  "content_sha256": "ea18d9e44550acc9f5029c0d3c4cbab8ae3de0e552a61bef497cdb32af4449fc",
+  "content_sha256": "fc033dd0cfbe370bf29507406b30ff271048fdc3429d450bd3418ebfe3cbfb87",
   "citizens": {
     "HM-2000001": {
       "citizen_id": "HM-2000001",
-      "status": "FALLBACK_LEDGER_TIER",
-      "score": 7896000,
-      "score_tier": 13,
-      "level": 13,
-      "role": "Legislator",
-      "had_e_tasar_capacity": 16369,
+      "status": "LIVE_VERIFIED:api.metarang.com",
+      "score": 41899,
+      "score_tier": 6,
+      "level": 6,
+      "role": "Merchant",
+      "had_e_tasar_capacity": 76,
       "developer_plus": true
     },
     "HM-2000007": {
       "citizen_id": "HM-2000007",
-      "status": "FALLBACK_LEDGER_TIER",
-      "score": 3696000,
-      "score_tier": 12,
-      "level": 12,
-      "role": "Arbitrator",
-      "had_e_tasar_capacity": 7896,
+      "status": "LIVE_VERIFIED:api.metarang.com",
+      "score": 32236,
+      "score_tier": 5,
+      "level": 5,
+      "role": "Inspector",
+      "had_e_tasar_capacity": 36,
       "developer_plus": true
     }
   }
