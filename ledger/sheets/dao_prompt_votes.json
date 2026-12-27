@@ -32,9 +32,9 @@
       "L6 (Merchant)",
       76,
       "APPROVE",
-      76,
+      "=IF(K2=\"APPROVE\",J2,IF(K2=\"VETO\",-J2,0))",
       "2026-12-27T14:35:03Z"
     ]
   ],
-  "sha256": "9d8c4039e46a1873a95ab0c32576a60e731ec5c294b0fe6c29f1e0c1219f6dd2"
+  "sha256": "5e4d093921f0e9e2d99308872dd5bd728f1b24def6d63871a672741659ee1544"
 }

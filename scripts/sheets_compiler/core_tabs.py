@@ -207,10 +207,8 @@ def build_issues_queue_rows(
 
 
 def build_readmes_and_audit_rows(
-    org_audit_doc: dict[str, Any],
-    audit_summary_doc: dict[str, Any],
-    n_repos: int,
-    now_iso: str,
+    org_audit_doc: dict[str, Any], audit_summary_doc: dict[str, Any], n_repos: int, now_iso: str,
+    incidents_doc: dict[str, Any] | None = None,
 ) -> tuple[list[list[Any]], list[list[Any]]]:
     readme_rows: list[list[Any]] = []
     audit_ver = str(org_audit_doc.get("audit_version") or audit_summary_doc.get("audit_version") or "AUDIT-v2026.12.19-R3")
@@ -245,7 +243,10 @@ def build_readmes_and_audit_rows(
     dossiers = str(normalize_fleet_text(str(audit_summary_doc.get("forensic_dossiers_staged") or f"{total_repos}/{total_repos}"), total_repos))
     synced_ratio = str(normalize_fleet_text(str(audit_summary_doc.get("readme_7lang_synced_repos") or f"{audit_summary_doc.get('readme_7lang_merged_count', 0)}/{total_repos}"), total_repos))
     progress = f"{synced_ratio} merged (7/7 SYNCED on main) / {audit_summary_doc.get('readme_7lang_open_prs_count', 0)} open PRs"
-    notes = str(normalize_fleet_text(str(audit_summary_doc.get("readme_rollout_summary") or f"{total_repos} repos | {dossiers} dossiers | {progress}"), total_repos)) + gm_tag
+    incs = list((incidents_doc or {}).get("incidents") or [])
+    locks_n = sum(1 for x in incs if str(x.get("lock_state") or "") == "CRITICAL_LOCK_HELD")
+    inc_tag = f" | INC_Guardrails={len(incs) - locks_n}/{len(incs)} ACTIVE (CriticalLocks={locks_n})" if incs else ""
+    notes = str(normalize_fleet_text(str(audit_summary_doc.get("readme_rollout_summary") or f"{total_repos} repos | {dossiers} dossiers | {progress}"), total_repos)) + gm_tag + inc_tag
     snap_rows = [[
         "SNAP-AUTO",
         str(audit_summary_doc.get("audit_version") or audit_ver),

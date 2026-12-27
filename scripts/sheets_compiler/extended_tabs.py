@@ -9,13 +9,7 @@ from typing import Any
 from .core_tabs import strip_org
 from .operational_tabs import normalize_fleet_text
 
-_CLOSED_DISPATCH_STATES = frozenset({
-    "SKIPPED_ALREADY_CLOSED",
-    "COMPLETED",
-    "CLOSED_ON_GITHUB",
-    "SELF_REMEDIATED",
-    "REMEDIATED_BY_PEER",
-})
+_CLOSED_DISPATCH_STATES = frozenset({"SKIPPED_ALREADY_CLOSED", "COMPLETED", "CLOSED_ON_GITHUB", "SELF_REMEDIATED", "REMEDIATED_BY_PEER"})
 
 
 def build_contributors_rows(contrib_doc: dict[str, Any], now_iso: str) -> list[list[Any]]:
@@ -65,13 +59,9 @@ def _collect_completed_uids(
 
 
 def build_forensic_bugs_rows(
-    forensic_doc: dict[str, Any],
-    dispatch_doc: dict[str, Any],
-    accountability_doc: dict[str, Any],
-    rca_doc: dict[str, Any],
-    dossier_index: dict[str, Any],
-    comp_doc: dict[str, Any] | None = None,
-    tasks_doc: dict[str, Any] | None = None,
+    forensic_doc: dict[str, Any], dispatch_doc: dict[str, Any], accountability_doc: dict[str, Any],
+    rca_doc: dict[str, Any], dossier_index: dict[str, Any], comp_doc: dict[str, Any] | None = None,
+    tasks_doc: dict[str, Any] | None = None, incidents_doc: dict[str, Any] | None = None,
 ) -> list[list[Any]]:
     dispatched = dispatch_doc.get("dispatched") or {}
     dossier_repos = dossier_index.get("repositories") or {}
@@ -129,23 +119,23 @@ def build_forensic_bugs_rows(
             d_entry.get("dossier_url")
             or "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/dossier-url-index.json"
         )
-        rows.append([
-            fid,
-            uid,
-            str(it.get("severity") or "MEDIUM"),
-            str(it.get("priority") or "P2"),
-            repo,
-            str(it.get("domain") or "devops"),
-            str(it.get("tier") or "L3-advanced"),
-            status,
-            self_rem,
-            str(it.get("attributed_author") or "Unassigned"),
-            str(it.get("author_xp_penalty_label") or "0 XP"),
-            rca_by_repo.get(repo.lower(), ""),
-            dossier_url,
-            str(it.get("location") or "")[:200],
-        ])
+        rows.append([fid, uid, str(it.get("severity") or "MEDIUM"), str(it.get("priority") or "P2"), repo, str(it.get("domain") or "devops"), str(it.get("tier") or "L3-advanced"), status, self_rem, str(it.get("attributed_author") or "Unassigned"), str(it.get("author_xp_penalty_label") or "0 XP"), rca_by_repo.get(repo.lower(), ""), dossier_url, str(it.get("location") or "")[:200]])
+    if incidents_doc:
+        rows.extend(build_incident_lesson_rows(incidents_doc))
     return rows
+
+
+def build_incident_lesson_rows(incidents_doc: dict[str, Any] | None) -> list[list[Any]]:
+    inc_url = "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json"
+    out: list[list[Any]] = []
+    for inc in (incidents_doc or {}).get("incidents") or []:
+        if not (iid := str(inc.get("incident_id") or "").strip()):
+            continue
+        sev = str(inc.get("severity") or "HIGH").strip().upper()
+        st = "STAGED_CRITICAL_LOCK" if str(inc.get("lock_state") or "") == "CRITICAL_LOCK_HELD" else "SELF_REMEDIATED"
+        loc = f"[HALTED-LOCK LESSON] {inc.get('title', '')} | GUARDRAIL: {inc.get('guardrail', '')}"[:200]
+        out.append([iid, str(inc.get("task_uid") or (incidents_doc or {}).get("task_uid") or "MR-GOV-WORKBOOK-16TAB-FULL-DYNAMIC-01"), sev, {"CRITICAL": "P0", "HIGH": "P1"}.get(sev, "P2"), "task-hub", "devops", "L4-architect", st, "75% Self-Remediated", "hosseinqadiri", "0 XP (Governance Guardrail)", "", inc_url, loc])
+    return out
 
 
 def build_historical_tasks_rows(hist_doc: dict[str, Any]) -> list[list[Any]]:

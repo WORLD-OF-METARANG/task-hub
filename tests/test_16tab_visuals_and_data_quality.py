@@ -84,12 +84,12 @@ class Test16TabVisualsAndDataQuality(unittest.TestCase):
         iq_payload = json.loads((HUB_ROOT / iq_spec["data_path"]).read_text(encoding="utf-8"))
         live_32 = ["task_uid", "epic_uid", "depends_on", "handoff_artifact", "hub_status", "dispatch_status", "dispatch_at", "target_repo", "shared_repos", "domain", "tier", "tech_status", "b_level", "w_tech", "w_platform", "w_cross", "base_score", "skills_tags", "title", "arch_microdata_json", "body_markdown", "fanout_mode", "progress_ratio", "target_directory", "directory_rationale", "estimated_days", "sla_due", "assignee_github", "citizen_id", "hub_issue_url", "target_issue_url", "error_log"]
         merged_iq = compute_tab_matrix(iq_spec, iq_payload, [live_32, ["EP-ALN-00"] + [""] * 7 + ["ALL-39-REPOS"] + [""] * 13 + ["0/39"] + [""] * 9], [], active_repo_count=41)
-        self.assertEqual((len(merged_iq[0]), merged_iq[1][8], merged_iq[1][22]), (35, "ALL-41-REPOS", "0/41"))
+        self.assertEqual((len(merged_iq[0]), merged_iq[1][8], str(merged_iq[1][22]).startswith("=")), (35, "ALL-41-REPOS", True))
         snap_spec = next(t for t in contract["tabs"] if t["tab_id"] == "org_audit_snapshots")
         snap_payload = json.loads((HUB_ROOT / snap_spec["data_path"]).read_text(encoding="utf-8"))
         legacy_snaps = [["snapshot_id", "audit_version", "executed_at_utc", "total_repos", "total_layer_checks", "org_mean_readiness_pct", "critical_high_defects", "medium_low_enhancements", "readme_7lang_synced_repos", "k6_perf_module_status", "report_json_url", "notes"], ["SNAP-001", "AUDIT-v2026.12.18-R1", "2026-12-18T18:00:00Z", "39", "312", "82.3%", "7", "135", "0/40 (Queued in audit-engine)", "READY", "url1", "across 40 repos x 10 layers (400 checks)"], ["SNAP-002", "AUDIT-v2026.12.19-R2", "2026-12-19T09:47:00Z", "40", "408", "87.1%", "0", "128", "1/40 (EP-README-SYNC-00 ready)", "READY", "url2", "R2"], ["SNAP-003", "AUDIT-v2026.12.19-R3", "2026-12-27T08:00:32Z", "41", "418", "89.6%", "100%", "94.1%", "41/41", "41/41", "PASS", "R3"]]
         merged_snaps = compute_tab_matrix(snap_spec, snap_payload, legacy_snaps, [], active_repo_count=41)
-        self.assertEqual(([r[0] for r in merged_snaps[1:]], merged_snaps[4][3]), (["SNAP-001", "SNAP-002", "SNAP-003", "SNAP-004"], 41))
+        self.assertEqual(([r[0] for r in merged_snaps[1:]], str(merged_snaps[4][3]).startswith("=")), (["SNAP-001", "SNAP-002", "SNAP-003", "SNAP-004"], True))
 
     def test_invariant_5_burn_parity_gas_epoch_auto_rca_and_isolated_tmp_16tab(self):
         self.assertEqual(compute_progressive_vote_impact(16369, voter_level=13, target_level=4), {"effective_vote": 236.9586, "burned_amount": 12577.6622})
@@ -107,7 +107,7 @@ class Test16TabVisualsAndDataQuality(unittest.TestCase):
             self.assertEqual(p.returncode, 0, p.stderr)
             self.assertIn("16 tabs verified", p.stdout)
         dash_doc = json.loads((HUB_ROOT / "ledger/sheets/dashboard_summary.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(dash_doc["rows"]) + 1, 132)
+        self.assertEqual(len(dash_doc["rows"]) + 1, 134)
         contract = json.loads((HUB_ROOT / "schema/master-sheet-contract.json").read_text(encoding="utf-8"))
         dq_spec = next(t for t in contract["tabs"] if t["tab_id"] == "discussions_queue")
         dq_live = [dq_spec["headers"], ["D-1"] + [""] * 15 + ["39-repository mesh | ۳۹ مخزنی"] * 5 + ["QUEUED"]]

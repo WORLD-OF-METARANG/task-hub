@@ -27,6 +27,7 @@ SCI_ALGO_FORMULAS: dict[str, str] = {
 
 _BRANCH_PARITY_TEXT = '=(COUNTA(Repo_Registry!A$2:A$200)-COUNTIFS(Remediation_Waves!F$2:F$200,"*ADMINLOCK*",Remediation_Waves!O$2:O$200,"<>MERGED"))&"/"&COUNTA(Repo_Registry!A$2:A$200)&" Protected"'
 _BRANCH_PARITY_RATIO = '=(COUNTA(Repo_Registry!A$2:A$200)-COUNTIFS(Remediation_Waves!F$2:F$200,"*ADMINLOCK*",Remediation_Waves!O$2:O$200,"<>MERGED"))&"/"&COUNTA(Repo_Registry!A$2:A$200)'
+_BRANCH_PARITY_BAND = '=IF(COUNTIFS(Remediation_Waves!F$2:F$200,"*ADMINLOCK*",Remediation_Waves!O$2:O$200,"<>MERGED")=0,"100% Enforced","Gap: "&COUNTIFS(Remediation_Waves!F$2:F$200,"*ADMINLOCK*",Remediation_Waves!O$2:O$200,"<>MERGED")&" AdminLock")'
 
 
 def _sci_wave_tokens(r_a: int) -> str:
@@ -38,8 +39,10 @@ def build_dynamic_tier2_feeders(sci_codes: list[str], zd_r0: int, t2_r0: int) ->
     rmap: dict[str, int] = {}
 
     def _add(key: str, tag: str, hdr: list[str], rows: list[list[Any]]) -> None:
-        rmap[key] = t2_r0 + len(t2) + 2
-        t2.extend([[tag, len(rows), "Statistical feeder block"], hdr, *rows])
+        r_first = t2_r0 + len(t2) + 2
+        r_last, b_r = r_first + len(rows) - 1, r_first - 2
+        rmap[key] = r_first
+        t2.extend([[tag, f"=COUNTA(A{r_first}:A{r_last})", f'="Statistical feeder ("&B{b_r}&" live series rows)"'], hdr, *rows])
 
     b0 = t2_r0 + len(t2) + 2
     beta = [[c, f"=IFERROR(ROUND(E{b0+i}/(E{b0+i}+F{b0+i}),4),0.5)", f"=IFERROR(ROUND(MAX(0,B{b0+i}-1.96*SQRT((B{b0+i}*(1-B{b0+i}))/(E{b0+i}+F{b0+i}+1))),4),0)", f"=IFERROR(ROUND(MIN(1,B{b0+i}+1.96*SQRT((B{b0+i}*(1-B{b0+i}))/(E{b0+i}+F{b0+i}+1))),4),1)", f"=IFERROR(ROUND(2+C{zd_r0+i}*3.5+D{zd_r0+i}*0.8,2),5)", f"=IFERROR(ROUND(1+0.35*{_sci_wave_tokens(b0+i)},2),1)", f"=IFERROR(ROUND(D{zd_r0+i}/MAX(1,C{zd_r0+i}),4),0)"] for i, c in enumerate(sci_codes)]
@@ -58,8 +61,8 @@ def build_dynamic_tier2_feeders(sci_codes: list[str], zd_r0: int, t2_r0: int) ->
     d0 = t2_r0 + len(t2) + 2
     dag = [[
         f'=IFERROR(INDEX(Remediation_Waves!E$2:E$200,{k}),"repo-"&{k})',
-        f"=IFERROR(ROUND(MIN(100,22+G{d0+k-1}*1.8+F{d0+k-1}*4.5+D{d0+k-1}*0.25),2),25)",
-        f"=IFERROR(ROUND(MIN(100,MAX(0,(1-POWER(0.88,E{d0+k-1}+F{d0+k-1}/2))*100)),2),0)",
+        f"=IFERROR(ROUND(100*(1-EXP(-(D{d0+k-1}*0.012+F{d0+k-1}*0.035+G{d0+k-1}*0.018))),2),25)",
+        f"=IFERROR(ROUND(100*(1-EXP(-(D{d0+k-1}*0.014+E{d0+k-1}*0.12+G{d0+k-1}*0.02))),2),0)",
         f"=IFERROR(ROUND(INDEX(Remediation_Waves!C$2:C$200,MATCH(A{d0+k-1},Remediation_Waves!E$2:E$200,0)),2),0)",
         f'=IFERROR(IF(INDEX(Remediation_Waves!O$2:O$200,MATCH(A{d0+k-1},Remediation_Waves!E$2:E$200,0))="MERGED",0,IF(LEN(TRIM(INDEX(Remediation_Waves!F$2:F$200,MATCH(A{d0+k-1},Remediation_Waves!E$2:E$200,0))))=0,0,LEN(INDEX(Remediation_Waves!F$2:F$200,MATCH(A{d0+k-1},Remediation_Waves!E$2:E$200,0)))-LEN(SUBSTITUTE(INDEX(Remediation_Waves!F$2:F$200,MATCH(A{d0+k-1},Remediation_Waves!E$2:E$200,0)),",",""))+1)),0)',
         f'=IFERROR(COUNTIF(Master_Task_Backlog!P$2:P$300,"*"&A{d0+k-1}&"*")+COUNTIF(Core_Algorithms_Registry!C$2:C$200,A{d0+k-1}),0)',
@@ -79,8 +82,8 @@ def build_dynamic_tier2_feeders(sci_codes: list[str], zd_r0: int, t2_r0: int) ->
     z0 = t2_r0 + len(t2) + 2
     z_specs = [
         ("GPI", lambda r: f"=IFERROR(ROUND((G{r}-85)/4,4),0)", '=IFERROR(ROUND((COUNTIF(Automations_Registry!B$2:B$200,"IMPLEMENTED_HEALTHY")+COUNTIF(Automations_Registry!B$2:B$200,"IMPLEMENTED_NEEDS_FIX")*0.75)*100/MAX(1,COUNTA(Automations_Registry!A$2:A$200)),2),91)'),
-        ("CDR", lambda r: f"=IFERROR(ROUND((G{r}-98)/2,4),0)", '=IFERROR(ROUND(COUNTIF(Repo_Registry!H$2:H$200,"ci-actions@v2")*100/MAX(1,COUNTA(Repo_Registry!A$2:A$200)),2),98)'),
-        ("AOR", lambda r: f"=IFERROR(ROUND((G{r}-98)/2,4),0)", '=IFERROR(ROUND(COUNTIF(Core_Algorithms_Registry!F$2:F$200,"LOCKED")*100/MAX(1,COUNTA(Core_Algorithms_Registry!A$2:A$200)),2),98)'),
+        ("CDR", lambda r: f"=IFERROR(ROUND((G{r}-98)/2,4),0)", '=IFERROR(ROUND(COUNTIF(Repo_Registry!H$2:H$200,"ci-actions@v2*")*100/MAX(1,COUNTA(Repo_Registry!A$2:A$200)),2),98)'),
+        ("AOR", lambda r: f"=IFERROR(ROUND((G{r}-68)/6,4),0)", '=IFERROR(ROUND(COUNTIF(Core_Algorithms_Registry!F$2:F$200,"LOCKED")*100/MAX(1,COUNTA(Core_Algorithms_Registry!A$2:A$200)),2),68)'),
         ("TTFG", lambda r: f"=IFERROR(ROUND((4.5-G{r})/0.8,4),0)", '=IFERROR(ROUND(3.5+COUNTIF(Issues_Queue!G$2:G$1000,"IN_HUB")*4.5/MAX(1,COUNTA(Issues_Queue!A$2:A$1000)),2),4.5)'),
         ("BRI", lambda r: f"=IFERROR(ROUND((52-G{r})/10,4),0)", f"=IFERROR(ROUND(AVERAGE(B{d0}:B{d0+11}),2),38)"),
         ("CCR", lambda r: f"=IFERROR(ROUND((G{r}-82)/5,4),0)", '=IFERROR(ROUND((COUNTA(Forensic_Bugs_Tracker!A$2:A$500)-COUNTIFS(Forensic_Bugs_Tracker!C$2:C$500,"CRITICAL",Forensic_Bugs_Tracker!H$2:H$500,"CREATED*"))*100/MAX(1,COUNTA(Forensic_Bugs_Tracker!A$2:A$500)),2),85)'),
@@ -95,7 +98,7 @@ def build_dynamic_zone_b_rows(metrics: list[str], zb_r0: int, z_r0: int, fan_r0:
     zb: list[list[Any]] = [["ZONE_B_EXECUTIVE_PULSE_KPIS", "live_value", "control_band", "z_score", "control_status", "branch_parity", "sparkline_trend", "notes"]]
     for i, mk in enumerate(metrics):
         r, sr = zb_r0 + i, z_r0 + i
-        zb.append([f"KPI_{mk}", f"=IFERROR(G{sr},0)", "2.0s Control Band", f"=IFERROR(B{sr},0)", f'=IF(ABS(D{r})<=2,"IN_CONTROL",IF(ABS(D{r})<=3,"WARN_2SIGMA","OUT_OF_CONTROL"))', _BRANCH_PARITY_TEXT, f"=SPARKLINE(B{sr}:G{sr})", f"Standardized Z-score for {mk}"])
+        zb.append([f"KPI_{mk}", f"=IFERROR(G{sr},0)", f'="+/-"&TEXT(C{sr},"0.0")&"s Band ["&D{sr}&","&C{sr}&"]"', f"=IFERROR(B{sr},0)", f'=IF(ABS(D{r})<=2,"IN_CONTROL",IF(ABS(D{r})<=3,"WARN_2SIGMA","OUT_OF_CONTROL"))', _BRANCH_PARITY_TEXT, f"=SPARKLINE(B{sr}:G{sr})", f'="Live "&A{r}&"="&G{sr}&" | z="&TEXT(D{r},"0.00")&" ("&E{r}&")"'])
     pr = zb_r0 + len(metrics)
-    zb.append(["KPI_BRANCH_PARITY", _BRANCH_PARITY_RATIO, "100% Enforced", '=IFERROR(ROUND(-COUNTIFS(Remediation_Waves!F$2:F$200,"*ADMINLOCK*",Remediation_Waves!O$2:O$200,"<>MERGED")*0.4,4),0)', f'=IF(ABS(D{pr})<=2,"IN_CONTROL",IF(ABS(D{pr})<=3,"WARN_2SIGMA","OUT_OF_CONTROL"))', _BRANCH_PARITY_TEXT, f"=SPARKLINE(B{fan_r0}:B{fan_r0+5})", "Protected branches across active mesh"])
+    zb.append(["KPI_BRANCH_PARITY", _BRANCH_PARITY_RATIO, _BRANCH_PARITY_BAND, '=IFERROR(ROUND(-COUNTIFS(Remediation_Waves!F$2:F$200,"*ADMINLOCK*",Remediation_Waves!O$2:O$200,"<>MERGED")*0.4,4),0)', f'=IF(ABS(D{pr})<=2,"IN_CONTROL",IF(ABS(D{pr})<=3,"WARN_2SIGMA","OUT_OF_CONTROL"))', _BRANCH_PARITY_TEXT, f"=SPARKLINE(B{fan_r0}:B{fan_r0+5})", f'="Protected: "&B{pr}&" | Status: "&E{pr}'])
     return zb
