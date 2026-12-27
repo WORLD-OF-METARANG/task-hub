@@ -4,6 +4,7 @@ from __future__ import annotations
 from typing import Any
 
 from sheets_compiler.dashboard_feeder_formulas import SCI_ALGO_FORMULAS, SCI_REPO_FORMULAS
+from sheets_compiler.page1_hover_and_i18n import ZONE_A_BILINGUAL_NOTES, ZONE_D_BILINGUAL_TITLES
 
 _FBT_CLOSED_SUM = (
     'COUNTIF(Forensic_Bugs_Tracker!H2:H500,"COMPLETED")+COUNTIF(Forensic_Bugs_Tracker!H2:H500,"SELF_REMEDIATED")'
@@ -98,7 +99,7 @@ _ZA_ORDER: tuple[str, ...] = (
 
 def build_zone_a_rows(n_repos: int, signals: dict[str, Any], now_iso: str) -> list[list[Any]]:
     _ = (signals, now_iso)
-    sf, nf = SIBLING_FORMULAS, ZONE_A_NOTE_FORMULAS
+    sf, nf = SIBLING_FORMULAS, ZONE_A_BILINGUAL_NOTES
     return [["telemetry_schema_version", "TELEMETRY_SCHEMA_V3", nf["telemetry_schema_version"]], ["random_seed_lock", 20261226, nf["random_seed_lock"]], ["repositories", n_repos, nf["repositories"]], *[[k, sf[k], nf[k]] for k in _ZA_ORDER]]
 
 
@@ -110,7 +111,7 @@ def build_zone_d_sci_rows(sci_rows: list[list[Any]], first_sci_row1: int, beta_r
         algo_f = SCI_ALGO_FORMULAS.get(code, "=IFERROR(COUNTA(Core_Algorithms_Registry!A$2:A$200),0)")
         open_w_f = f'=IFERROR(COUNTIFS(Remediation_Waves!D$2:D$200,A{r1},Remediation_Waves!O$2:O$200,"<>MERGED"),0)'
         mean_c_f = f'=IFERROR(ROUND(AVERAGEIFS(Remediation_Waves!C$2:C$200,Remediation_Waves!D$2:D$200,A{r1},Remediation_Waves!O$2:O$200,"<>MERGED"),2),0)'
-        out.append([code, sr[1], repo_f, algo_f, f"=IFERROR(B{beta_row1+idx},0)", f"=IFERROR(B{entropy_row1+idx},0)", open_w_f, mean_c_f])
+        out.append([code, ZONE_D_BILINGUAL_TITLES.get(code, sr[1]), repo_f, algo_f, f"=IFERROR(B{beta_row1+idx},0)", f"=IFERROR(B{entropy_row1+idx},0)", open_w_f, mean_c_f])
     return out
 
 

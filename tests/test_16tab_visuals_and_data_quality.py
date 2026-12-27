@@ -48,7 +48,7 @@ class Test16TabVisualsAndDataQuality(unittest.TestCase):
     def test_invariant_1_and_2_show_all_charts_and_navy_teal_1540px_geometry(self):
         dash = json.loads((HUB_ROOT / "ledger/sheets/dashboard_summary.json").read_text(encoding="utf-8"))
         matrix = compute_tab_matrix({"strategy": "TWO_TIER_DASHBOARD_V3"}, dash, [], [])
-        self.assertEqual(matrix[0], ["metric_key", "metric_value", "notes", "", "", "", "", ""])
+        self.assertEqual(matrix[0], ["metric_key", "metric_value", "notes", "", "", "", "🌐 UI_LANG / زبان", "🌐 EN"])
         self.assertEqual((sum(DASH_COL_WIDTHS[:4]), sum(DASH_COL_WIDTHS[4:8]), sum(DASH_COL_WIDTHS), 7 * ZONE_C_ROW_HEIGHT_PX), (750, 790, 1540, 308))
         reqs = build_dashboard_visual_requests(1001, matrix, {"charts": [], "rowGroups": [], "conditionalFormats": []})
         sp_reqs = [r["updateSheetProperties"]["properties"]["gridProperties"] for r in reqs if "updateSheetProperties" in r]

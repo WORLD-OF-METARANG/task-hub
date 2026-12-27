@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from sheets_compiler.page1_hover_and_i18n import BANNER_BILINGUAL_SUBTITLES, zone_b_bilingual_note
+
 SCI_REPO_FORMULAS: dict[str, str] = {
     "SCI-01": '=IFERROR(COUNTIFS(Repo_Readmes_Master!D$2:D$200,"ai-agents-mcp",Repo_Readmes_Master!H$2:H$200,"ai")+COUNTIF(Repo_Registry!E$2:E$200,"automated-media-intelligence"),0)',
     "SCI-02": '=IFERROR(COUNTIFS(Repo_Readmes_Master!D$2:D$200,"ai-agents-mcp",Repo_Readmes_Master!H$2:H$200,"core")+COUNTIF(Repo_Registry!E$2:E$200,"ai-codebase-intelligence")+COUNTIF(Repo_Registry!E$2:E$200,"algorithmic-specifications")+COUNTIF(Repo_Registry!E$2:E$200,"contract-bridge-specs")+COUNTIF(Repo_Registry!E$2:E$200,"shared-client-runtime-sdk"),0)',
@@ -95,10 +97,10 @@ def build_dynamic_tier2_feeders(sci_codes: list[str], zd_r0: int, t2_r0: int) ->
 
 
 def build_dynamic_zone_b_rows(metrics: list[str], zb_r0: int, z_r0: int, fan_r0: int) -> list[list[Any]]:
-    zb: list[list[Any]] = [["ZONE_B_EXECUTIVE_PULSE_KPIS", "live_value", "control_band", "z_score", "control_status", "branch_parity", "sparkline_trend", "notes"]]
+    zb: list[list[Any]] = [["ZONE_B_EXECUTIVE_PULSE_KPIS", *BANNER_BILINGUAL_SUBTITLES["ZONE_B_EXECUTIVE_PULSE_KPIS"]]]
     for i, mk in enumerate(metrics):
         r, sr = zb_r0 + i, z_r0 + i
-        zb.append([f"KPI_{mk}", f"=IFERROR(G{sr},0)", f'="+/-"&TEXT(C{sr},"0.0")&"s Band ["&D{sr}&","&C{sr}&"]"', f"=IFERROR(B{sr},0)", f'=IF(ABS(D{r})<=2,"IN_CONTROL",IF(ABS(D{r})<=3,"WARN_2SIGMA","OUT_OF_CONTROL"))', _BRANCH_PARITY_TEXT, f"=SPARKLINE(B{sr}:G{sr})", f'="Live "&A{r}&"="&G{sr}&" | z="&TEXT(D{r},"0.00")&" ("&E{r}&")"'])
+        zb.append([f"KPI_{mk}", f"=IFERROR(G{sr},0)", f'="+/-"&TEXT(C{sr},"0.0")&"s Band ["&D{sr}&","&C{sr}&"]"', f"=IFERROR(B{sr},0)", f'=IF(ABS(D{r})<=2,"IN_CONTROL",IF(ABS(D{r})<=3,"WARN_2SIGMA","OUT_OF_CONTROL"))', _BRANCH_PARITY_TEXT, f"=SPARKLINE(B{sr}:G{sr})", zone_b_bilingual_note(mk, r, sr)])
     pr = zb_r0 + len(metrics)
-    zb.append(["KPI_BRANCH_PARITY", _BRANCH_PARITY_RATIO, _BRANCH_PARITY_BAND, '=IFERROR(ROUND(-COUNTIFS(Remediation_Waves!F$2:F$200,"*ADMINLOCK*",Remediation_Waves!O$2:O$200,"<>MERGED")*0.4,4),0)', f'=IF(ABS(D{pr})<=2,"IN_CONTROL",IF(ABS(D{pr})<=3,"WARN_2SIGMA","OUT_OF_CONTROL"))', _BRANCH_PARITY_TEXT, f"=SPARKLINE(B{fan_r0}:B{fan_r0+5})", f'="Protected: "&B{pr}&" | Status: "&E{pr}'])
+    zb.append(["KPI_BRANCH_PARITY", _BRANCH_PARITY_RATIO, _BRANCH_PARITY_BAND, '=IFERROR(ROUND(-COUNTIFS(Remediation_Waves!F$2:F$200,"*ADMINLOCK*",Remediation_Waves!O$2:O$200,"<>MERGED")*0.4,4),0)', f'=IF(ABS(D{pr})<=2,"IN_CONTROL",IF(ABS(D{pr})<=3,"WARN_2SIGMA","OUT_OF_CONTROL"))', _BRANCH_PARITY_TEXT, f"=SPARKLINE(B{fan_r0}:B{fan_r0+5})", zone_b_bilingual_note("BRANCH_PARITY", pr)])
     return zb

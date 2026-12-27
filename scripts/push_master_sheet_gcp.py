@@ -1,20 +1,12 @@
 #!/usr/bin/env python3
-"""WORLD-OF-METARANG GCP Service Account Live 16-Tab Master Sheet Sync & Visual Readback Engine (<= 285 LOC)."""
+"""WORLD-OF-METARANG GCP Service Account Live 16-Tab Master Sheet Sync & Visual Readback Engine (<= 232 LOC)."""
 from __future__ import annotations
 
 import argparse
 from datetime import datetime, timezone
-import hashlib
-import hmac
-import http.client
-import json
-import os
+import hashlib, hmac, http.client, json, os, re, sys, time, urllib.parse
 from pathlib import Path
-import re
-import sys
-import time
 from typing import Any
-import urllib.parse
 
 HUB_ROOT = Path(__file__).resolve().parents[1]
 if str(HUB_ROOT / "scripts") not in sys.path:
@@ -22,23 +14,14 @@ if str(HUB_ROOT / "scripts") not in sys.path:
 
 from sheets_compiler.apps_script_client import exchange_oauth_refresh_token, parse_apps_script_oauth  # noqa: E402
 from sheets_compiler.dashboard_charts import build_dashboard_visual_requests  # noqa: E402
-from sheets_compiler.gcp_auth import (  # noqa: E402
-    _col_letter,
-    build_protection_request,
-    build_public_tab_url,
-    build_validation_expansion_requests,
-    extract_spreadsheet_id,
-    mint_service_account_token,
-    sheets_api_request,
-)
+from sheets_compiler.gcp_auth import _col_letter, build_protection_request, build_public_tab_url, build_validation_expansion_requests, extract_spreadsheet_id, mint_service_account_token, sheets_api_request  # noqa: E402
 from sheets_compiler.matrix_merger import compute_tab_matrix  # noqa: E402
-from sheets_compiler.remediation_waves_sync import (  # noqa: E402
-    ensure_twelve_tabs_and_order,
-    sync_inquiry_prompt_bench_tab,
-    sync_remediation_waves_tab,
-)
+from sheets_compiler.page1_hover_and_i18n import build_page1_h1_protection_requests  # noqa: E402
+from sheets_compiler.remediation_waves_sync import ensure_twelve_tabs_and_order, sync_inquiry_prompt_bench_tab, sync_remediation_waves_tab  # noqa: E402
 
+_ = build_protection_request
 _CLEAR_TABS = frozenset({"Dashboard_Summary", "Repo_Readmes_Master", "Template_Schema", "Master_Task_Backlog", "Automations_Registry"})
+META_FIELDS_QUERY = "?fields=sheets(properties(sheetId,title,index,gridProperties),protectedRanges(protectedRangeId,range,description,warningOnly,editors,unprotectedRanges),merges,charts(chartId,position,spec(hiddenDimensionStrategy)),rowGroups(range,depth,collapsed),conditionalFormats)"
 
 
 def _redact_api_err(msg: Any) -> str:
@@ -52,12 +35,9 @@ def _unlock_protections_for_sa(spreadsheet_id: str, owner_tok: str, owner_email:
     for sh in live_sheets.values():
         for pr in sh.get("protectedRanges") or []:
             pid, users = pr.get("protectedRangeId"), list(((pr.get("editors") or {}).get("users")) or [])
-            low = {str(u).lower() for u in users}
-            if pid is not None and not pr.get("warningOnly") and sa_email.lower() not in low:
-                merged_u = [u for u in [*users, owner_email, sa_email] if u]
-                dedup_u = list(dict.fromkeys(merged_u))
-                req = {"updateProtectedRange": {"protectedRange": {"protectedRangeId": pid, "editors": {"users": dedup_u}}, "fields": "editors.users"}}
-                sheets_api_request("POST", spreadsheet_id, ":batchUpdate", owner_tok, {"requests": [req]})
+            if pid is not None and not pr.get("warningOnly") and sa_email.lower() not in {str(u).lower() for u in users}:
+                dedup_u = list(dict.fromkeys([u for u in [*users, owner_email, sa_email] if u]))
+                sheets_api_request("POST", spreadsheet_id, ":batchUpdate", owner_tok, {"requests": [{"updateProtectedRange": {"protectedRange": {"protectedRangeId": pid, "editors": {"users": dedup_u}}, "fields": "editors.users"}}]})
 
 
 def load_active_repo_slugs(contract: dict[str, Any]) -> list[str]:
@@ -69,19 +49,16 @@ def load_active_repo_slugs(contract: dict[str, Any]) -> list[str]:
 
 
 def _post_health_alert(summary: dict[str, Any]) -> None:
-    url = os.environ.get("BALE_SHEETS_HEALTH_URL", "").strip()
-    secret = os.environ.get("XP_AWARD_HMAC_SECRET", "").strip()
+    url, secret = os.environ.get("BALE_SHEETS_HEALTH_URL", "").strip(), os.environ.get("XP_AWARD_HMAC_SECRET", "").strip()
     parsed = urllib.parse.urlsplit(url)
     if not url or not secret or parsed.scheme != "https" or not parsed.netloc:
         return
-    raw = json.dumps(summary, ensure_ascii=False).encode("utf-8")
-    ts = str(int(time.time()))
+    raw, ts = json.dumps(summary, ensure_ascii=False).encode("utf-8"), str(int(time.time()))
     sig = hmac.new(secret.encode("utf-8"), f"{ts}.".encode("utf-8") + raw, hashlib.sha256).hexdigest()
     try:
         conn = http.client.HTTPSConnection(parsed.netloc, timeout=15)
         conn.request("POST", parsed.path or "/api/sheets-health", body=raw, headers={"Content-Type": "application/json", "X-MetaRang-Timestamp": ts, "X-MetaRang-Signature-256": f"sha256={sig}", "User-Agent": "MetaRang-GCP-Sheets-Sync/1.4"})
-        conn.getresponse().read()
-        conn.close()
+        conn.getresponse().read(); conn.close()
     except Exception:
         pass
 
@@ -97,8 +74,7 @@ def _should_skip_unchanged(manifest_sha: str, live_sheets: dict[str, Any], contr
         charts = dash.get("charts") or []
         cids = {int(c.get("chartId", 0)) for c in charts}
         all_show = all((c.get("spec") or {}).get("hiddenDimensionStrategy") == "SHOW_ALL" for c in charts if int(c.get("chartId", 0)) in {1001, 1002, 1003, 1004, 1005, 1006})
-        has_collapsed = any(bool(rg.get("collapsed")) for rg in (dash.get("rowGroups") or []))
-        if not ({1001, 1002, 1003, 1004, 1005, 1006}.issubset(cids) and all_show and has_collapsed):
+        if not ({1001, 1002, 1003, 1004, 1005, 1006}.issubset(cids) and all_show and any(bool(rg.get("collapsed")) for rg in (dash.get("rowGroups") or []))):
             return False
     try:
         prev = json.loads(links_path.read_text(encoding="utf-8"))
@@ -108,59 +84,37 @@ def _should_skip_unchanged(manifest_sha: str, live_sheets: dict[str, Any], contr
 
 
 def _readback_dashboard_geometry(spreadsheet_id: str, token: str, zc_start_row: int) -> dict[str, Any]:
-    q = (
-        f"?ranges={urllib.parse.quote('Dashboard_Summary!A1:H140')}"
-        "&fields=sheets(properties(title,gridProperties),charts(chartId,spec(hiddenDimensionStrategy),position),"
-        "rowGroups(range,collapsed),data(rowMetadata(pixelSize,hiddenByUser),columnMetadata(pixelSize)))"
-    )
+    q = f"?ranges={urllib.parse.quote('Dashboard_Summary!A1:H140')}&fields=sheets(properties(title,gridProperties),charts(chartId,spec(hiddenDimensionStrategy),position),rowGroups(range,collapsed),data(rowMetadata(pixelSize,hiddenByUser),columnMetadata(pixelSize)))"
     st, doc = sheets_api_request("GET", spreadsheet_id, q, token)
     if st != 200:
         return {"readback_http": st}
     dash = next((s for s in (doc.get("sheets") or []) if (s.get("properties") or {}).get("title") == "Dashboard_Summary"), {})
     grid_data = (dash.get("data") or [{}])[0]
-    col_meta = grid_data.get("columnMetadata") or []
-    row_meta = grid_data.get("rowMetadata") or []
-    col_widths = [int(c.get("pixelSize", 0)) for c in col_meta[:8]]
-    zc_heights = [int(r.get("pixelSize", 0)) for r in row_meta[zc_start_row : zc_start_row + 21]]
+    col_meta, row_meta = (grid_data.get("columnMetadata") or []), (grid_data.get("rowMetadata") or [])
     rows_121_130_hidden = [bool((row_meta[i] if i < len(row_meta) else {}).get("hiddenByUser", False)) for i in range(120, 130)]
-    charts = dash.get("charts") or []
-    show_all = [int(c.get("chartId", 0)) for c in charts if (c.get("spec") or {}).get("hiddenDimensionStrategy") == "SHOW_ALL"]
-    return {
-        "readback_http": 200,
-        "hide_gridlines": bool(((dash.get("properties") or {}).get("gridProperties") or {}).get("hideGridlines")),
-        "col_widths_a_to_h_px": col_widths,
-        "zone_c_canvas_row_heights_px": zc_heights,
-        "rows_121_130_any_hidden_by_user": any(rows_121_130_hidden),
-        "charts_show_all_ids": sorted(show_all),
-        "charts_show_all_count": len(show_all),
-    }
+    show_all = [int(c.get("chartId", 0)) for c in (dash.get("charts") or []) if (c.get("spec") or {}).get("hiddenDimensionStrategy") == "SHOW_ALL"]
+    return {"readback_http": 200, "hide_gridlines": bool(((dash.get("properties") or {}).get("gridProperties") or {}).get("hideGridlines")), "col_widths_a_to_h_px": [int(c.get("pixelSize", 0)) for c in col_meta[:8]], "zone_c_canvas_row_heights_px": [int(r.get("pixelSize", 0)) for r in row_meta[zc_start_row : zc_start_row + 21]], "rows_121_130_any_hidden_by_user": any(rows_121_130_hidden), "charts_show_all_ids": sorted(show_all), "charts_show_all_count": len(show_all)}
 
 
 def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, Any]:
     contract = json.loads((HUB_ROOT / "schema/master-sheet-contract.json").read_text(encoding="utf-8"))
     manifest = json.loads((HUB_ROOT / contract["manifest_path"]).read_text(encoding="utf-8"))
     manifest_sha = str(manifest.get("manifest_sha256") or "")
-    public_url = os.environ.get("MASTER_SHEET_PUBLIC_URL", "").strip()
-    sa_raw = os.environ.get("GCP_SHEETS_SA_KEY_JSON", "").strip()
+    public_url, sa_raw = os.environ.get("MASTER_SHEET_PUBLIC_URL", "").strip(), os.environ.get("GCP_SHEETS_SA_KEY_JSON", "").strip()
     owner_email = os.environ.get("SHEETS_OWNER_EMAIL") or contract["security_policy"]["default_owner_email"]
     active_slugs = load_active_repo_slugs(contract)
     if dry_run:
         return {"ok": True, "dry_run": True, "force": force, "tab_count": len(contract["tabs"]), "active_repo_slugs": len(active_slugs), "manifest_sha256": manifest_sha}
     if not public_url or not sa_raw:
         raise RuntimeError("MASTER_SHEET_PUBLIC_URL and GCP_SHEETS_SA_KEY_JSON must be configured.")
-
     sa_key = json.loads(sa_raw)
-    sa_email = str(sa_key.get("client_email") or "").strip()
-    spreadsheet_id = extract_spreadsheet_id(public_url)
-    token = mint_service_account_token(sa_key)
-    owner_tok = ""
+    sa_email, spreadsheet_id, token, owner_tok = str(sa_key.get("client_email") or "").strip(), extract_spreadsheet_id(public_url), mint_service_account_token(sa_key), ""
     if raw_oauth := os.environ.get("GCP_APPS_SCRIPT_OAUTH_JSON", "").strip():
         try:
             _, owner_tok, _, _ = exchange_oauth_refresh_token(parse_apps_script_oauth(raw_oauth))
         except Exception:
             owner_tok = ""
-    meta_q = "?fields=sheets(properties(sheetId,title,index,gridProperties),protectedRanges,merges,charts(chartId,position,spec(hiddenDimensionStrategy)),rowGroups(range,depth,collapsed),conditionalFormats)"
-    st, meta = sheets_api_request("GET", spreadsheet_id, meta_q, token)
+    st, meta = sheets_api_request("GET", spreadsheet_id, META_FIELDS_QUERY, token)
     if st != 200:
         raise RuntimeError(f"Failed inspecting spreadsheet metadata: HTTP {st}")
     live_sheets: dict[str, dict[str, Any]] = {s["properties"]["title"]: s for s in (meta.get("sheets") or [])}
@@ -168,18 +122,14 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
     links_path = HUB_ROOT / contract["public_links_path"]
     if _should_skip_unchanged(manifest_sha, live_sheets, contract, links_path, force=force):
         return {"ok": True, "status": "SKIPPED_UNCHANGED", "skipped": True, "source": "gcp-service-account-sync", "manifest_sha": manifest_sha, "total_tabs": len(contract["tabs"]), "ok_tabs": len(contract["tabs"]), "failed_tabs": [], "public_tab_links_path": contract["public_links_path"]}
-
     created_titles = ensure_twelve_tabs_and_order(spreadsheet_id, owner_tok or token, contract, live_sheets, [owner_email, sa_email])
     waves_payload = json.loads((HUB_ROOT / "ledger/sheets/remediation_waves.json").read_text(encoding="utf-8"))
     wave_ids = sorted({str(r[0]) for r in (waves_payload.get("rows") or []) if r and r[0]})
     tab_statuses, failed_tabs, public_links = [], [], {}
     dashboard_visuals: dict[str, Any] = {"charts_synced": 0, "tier2_collapsed": False}
-    zc_start_row = 41
-
     for tab_spec in contract["tabs"]:
         title, tid = tab_spec["sheet_name"], tab_spec["tab_id"]
-        payload = json.loads((HUB_ROOT / tab_spec["data_path"]).read_text(encoding="utf-8"))
-        created = title in created_titles
+        payload, created = json.loads((HUB_ROOT / tab_spec["data_path"]).read_text(encoding="utf-8")), (title in created_titles)
         if title not in live_sheets:
             failed_tabs.append({"tab": title, "code": "404", "error": "Sheet creation failed"})
             tab_statuses.append({"tab": title, "status": "CREATE_FAILED", "error": "Sheet missing"})
@@ -188,16 +138,12 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
         sheet_id = int(sheet_meta["properties"]["sheetId"])
         public_links[title] = {"tab_order": tab_spec["tab_order"], "tab_id": tid, "sheet_id": sheet_id, "gid": sheet_id, "public_url": build_public_tab_url(public_url, sheet_id)}
         err_detail = ""
-
         if tid == "remediation_waves":
-            wst = sync_remediation_waves_tab(spreadsheet_id, sheet_id, token, payload)
-            rows_n, cols_n = len(payload.get("rows") or []), len(payload.get("headers") or [])
+            wst, rows_n, cols_n = sync_remediation_waves_tab(spreadsheet_id, sheet_id, token, payload), len(payload.get("rows") or []), len(payload.get("headers") or [])
         elif tid == "inquiry_prompt_bench":
-            wst = sync_inquiry_prompt_bench_tab(spreadsheet_id, sheet_id, token, payload, wave_ids, sheet_meta.get("merges") or [])
-            rows_n, cols_n = len(payload.get("rows") or []), len(payload.get("headers") or [])
+            wst, rows_n, cols_n = sync_inquiry_prompt_bench_tab(spreadsheet_id, sheet_id, token, payload, wave_ids, sheet_meta.get("merges") or []), len(payload.get("rows") or []), len(payload.get("headers") or [])
         else:
-            rng_q = urllib.parse.quote(f"'{title}'!A1:ZZ")
-            rst, rbody = sheets_api_request("GET", spreadsheet_id, f"/values/{rng_q}?valueRenderOption=FORMULA", token)
+            rst, rbody = sheets_api_request("GET", spreadsheet_id, f"/values/{urllib.parse.quote(chr(39) + title + chr(39) + '!A1:ZZ')}?valueRenderOption=FORMULA", token)
             live_rows = rbody.get("values") or [] if rst == 200 else []
             eff_spec = {**tab_spec, "strategy": "TWO_TIER_DASHBOARD_V3"} if tid == "dashboard_summary" else tab_spec
             matrix = compute_tab_matrix(eff_spec, payload, live_rows, sheet_meta.get("merges") or [], active_repo_count=len(active_slugs))
@@ -237,6 +183,10 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
                 err_detail = _redact_api_err(((wbody.get("error") or {}).get("message")) or f"HTTP {wst}")
             rows_n = len(matrix) - 1
             if wst == 200 and title == "Dashboard_Summary":
+                if p_reqs := build_page1_h1_protection_requests(sheet_id, sheet_meta):
+                    pst, _ = sheets_api_request("POST", spreadsheet_id, ":batchUpdate", owner_tok or token, {"requests": p_reqs})
+                    if pst != 200 and owner_tok:
+                        sheets_api_request("POST", spreadsheet_id, ":batchUpdate", token, {"requests": p_reqs})
                 zc_start_row = next((i + 1 for i, r in enumerate(matrix) if r and str(r[0]) == "ZONE_C_EMBEDDED_CHARTS_DECK"), 41)
                 vst, vbody = sheets_api_request("POST", spreadsheet_id, ":batchUpdate", token, {"requests": build_dashboard_visual_requests(sheet_id, matrix, sheet_meta)})
                 if vst != 200:
@@ -245,7 +195,6 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
                     tab_statuses.append({"tab": title, "created": created, "status": f"VISUALS_ERROR_{vst}", "error": msg})
                     continue
                 dashboard_visuals = {"charts_synced": 6, "chart_ids": [1001, 1002, 1003, 1004, 1005, 1006], "tier2_collapsed": True, **_readback_dashboard_geometry(spreadsheet_id, token, zc_start_row)}
-
         if os.environ.get("GITHUB_ACTIONS") == "true":
             time.sleep(0.4)
         if wst == 200:
@@ -253,7 +202,6 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
         else:
             failed_tabs.append({"tab": title, "code": str(wst), "error": err_detail or f"HTTP {wst}"})
             tab_statuses.append({"tab": title, "created": created, "status": f"ERROR_{wst}"})
-
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     links_path.parent.mkdir(parents=True, exist_ok=True)
     links_path.write_text(json.dumps({"schema_version": "1.4.0", "generated_at_utc": now_iso, "manifest_sha256": manifest_sha, "tab_count": len(public_links), "tabs": public_links}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
@@ -265,8 +213,7 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Push compiled 16-tab Master Sheet manifest via GCP Service Account.")
-    parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--force", action="store_true")
+    parser.add_argument("--dry-run", action="store_true"); parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
     summary = run_live_gcp_sync(dry_run=args.dry_run, force=args.force)
     print(json.dumps(summary, indent=2, ensure_ascii=False))
