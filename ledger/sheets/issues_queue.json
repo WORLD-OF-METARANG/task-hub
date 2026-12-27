@@ -1475,8 +1475,8 @@
       "governance-task-ledger",
       "L4-architect",
       1250,
-      "IN_HUB",
-      "DISPATCHED_MIRRORED",
+      "COMPLETED",
+      "COMPLETED",
       "hosseinqadiri",
       "devops",
       "HM-2000001",
@@ -1507,5 +1507,5 @@
       "rca-engine"
     ]
   ],
-  "sha256": "cb1f6d2cafe304473aeb0a39e62c9368ee49a66f8fe2a861d272d354c43b3877"
+  "sha256": "756c35dfc1dfda6371b68ea7a378fb0a8037b6a3e00b14de31795d82f2ccd668"
 }
