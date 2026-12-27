@@ -21,7 +21,7 @@
     "depends_on",
     "source"
   ],
-  "row_count": 78,
+  "row_count": 79,
   "col_count": 17,
   "rows": [
     [
@@ -1488,6 +1488,25 @@
       "google-sheets"
     ],
     [
+      "MR-GOV-FULL-DYNAMIC-CHARTS-AND-CELLS-01",
+      "EP-ORG-AUDIT-00",
+      "WORLD-OF-METARANG/task-hub",
+      "governance-task-ledger",
+      "L4-architect",
+      1250,
+      "IN_HUB",
+      "DISPATCHED_MIRRORED",
+      "hosseinqadiri",
+      "devops",
+      "HM-2000001",
+      "https://github.com/WORLD-OF-METARANG/task-hub/issues/223",
+      "[MR-GOV-FULL-DYNAMIC-CHARTS-AND-CELLS-01]",
+      "2026-12-30T18:00:00Z",
+      "v2.3.0",
+      "",
+      "google-sheets"
+    ],
+    [
       "MR-RCA-SHOP-3D-WEB-19",
       "EP-INFRA-00",
       "WORLD-OF-METARANG/shop-3d-web",
@@ -1507,5 +1526,5 @@
       "rca-engine"
     ]
   ],
-  "sha256": "756c35dfc1dfda6371b68ea7a378fb0a8037b6a3e00b14de31795d82f2ccd668"
+  "sha256": "33d2eeecf4f20d69015d4a2d682b7c3118cc096e06f5385a72cca7e4927006c4"
 }
