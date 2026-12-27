@@ -1232,7 +1232,7 @@
       "15 */4 * * *",
       "GCP_SHEETS_SA_KEY_JSON, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET",
       "موتور همگام‌سازی زنده ۱۶ تب گوگل‌شیت مرکزی با تم Navy-Teal، نمودارهای SHOW_ALL و بازخوانی متادیتا",
-      "2026-12-27T09:19:20Z",
+      "2026-12-27T09:33:12Z",
       "HEALTHY (16/16 tabs governed, 6/6 SHOW_ALL charts)",
       "Every 4h + post-merge sync (HB-03 <= 8h)",
       "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
@@ -1248,7 +1248,7 @@
       "15 */4 * * *",
       "GCP_APPS_SCRIPT_OAUTH_JSON, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET",
       "همگام‌سازی ۸ اسکوپی کدهای Apps Script و پایش خطاهای Cloud Logging با فیلتر زمانی پس از بوت‌استرپ",
-      "2026-12-27T09:19:20Z",
+      "2026-12-27T09:33:12Z",
       "HEALTHY (8 OAuth scopes; 0 post-epoch GAS incidents)",
       "Fault-isolated HB-03 collector on every sheet sync",
       "MR-GOV-SHEETS-WAVES-MERGE-01"
@@ -1376,11 +1376,11 @@
       "5,35 * * * *",
       "COMMITTED_LEDGERS + LOCAL_REPO_SNAPSHOTS",
       "تحلیلگر پیش‌پرواز بدون پرامپت دستی (Auto-RCA) با تجمیع سیگنال‌های GitHub/Cloudflare/Google/CitizenAPI و کارت BOT-1001",
-      "2026-12-27T09:19:20Z",
+      "2026-12-27T09:33:12Z",
       "HEALTHY (GitHub:41repos/13hub-wf/conflictPRs=3 | Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(1-prompts) | Google:16TabSheets+AppsScript(9.gs,inc=0)+CloudLog(>=08:05Z)",
       "Compiled deterministically into 16-tab manifest",
       "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     ]
   ],
-  "sha256": "f9bc39ab1c6962728c77d056c9df5988e11808f63563bf37457bd192cb4674a2"
+  "sha256": "52b83ff53a98c02a63ddb3adffef52f54153fbe837f4e800a72f2220fea4dbf7"
 }
