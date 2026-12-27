@@ -9,6 +9,7 @@ from typing import Any
 from sheets_compiler.dao_prompt_votes_tab import build_dao_prompt_votes_rows
 from sheets_compiler.extended_tabs import build_incident_lesson_rows
 from sheets_compiler.operational_tabs import normalize_fleet_text
+from sheets_compiler.page1_hover_and_i18n import build_page1_row1, upgrade_page1_bilingual_row
 from sheets_compiler.workbook_tab_formulas import apply_grid_formulas
 
 _HUB_ROOT = Path(__file__).resolve().parents[2]
@@ -168,7 +169,7 @@ def compute_tab_matrix(tab_spec: dict[str, Any], payload: dict[str, Any], live_r
         return apply_grid_formulas(tid, grid if was_legacy else preserve_formulas(grid, live_rows))
 
     if strategy == "TWO_TIER_DASHBOARD_V3":
-        return [["metric_key", "metric_value", "notes", "", "", "", "", ""]] + [(list(sr) + [""] * 8)[:8] for sr in src_rows]
+        return [build_page1_row1(live_rows)] + [upgrade_page1_bilingual_row((list(sr) + [""] * 8)[:8]) for sr in src_rows]
 
     if len(live_rows) < 2:
         return [headers] + src_rows

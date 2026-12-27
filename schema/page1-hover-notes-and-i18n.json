@@ -1,0 +1,763 @@
+{
+  "schema_version": "1.0.0",
+  "task_uid": "MR-GOV-PAGE1-I18N-HOVER-PILOT-01",
+  "target_sheet": "Dashboard_Summary",
+  "capsule": {
+    "header_label": "🌐 UI_LANG / زبان",
+    "default_lang": "🌐 EN",
+    "options": [
+      "🇮🇷 IR",
+      "🌐 EN"
+    ]
+  },
+  "banner_subtitles": {
+    "ZONE_B_EXECUTIVE_PULSE_KPIS": [
+      [
+        "مقدار زنده",
+        "live_value"
+      ],
+      [
+        "باند کنترل (±2σ)",
+        "control_band"
+      ],
+      [
+        "امتیاز Z",
+        "z_score"
+      ],
+      [
+        "وضعیت کنترل",
+        "control_status"
+      ],
+      [
+        "هم‌ترازی حفاظت شاخه",
+        "branch_parity"
+      ],
+      [
+        "روند اسپارک‌لاین",
+        "sparkline_trend"
+      ],
+      [
+        "توضیحات وضعیت",
+        "notes"
+      ]
+    ],
+    "ZONE_D_SCIENCE_TAXONOMY": [
+      [
+        "عنوان شاخه علمی",
+        "branch_name_en"
+      ],
+      [
+        "تعداد مخازن",
+        "repo_count"
+      ],
+      [
+        "تعداد الگوریتم‌ها",
+        "algo_count"
+      ],
+      [
+        "میانگین اعتبار بیزین (β)",
+        "beta_credibility_mean"
+      ],
+      [
+        "آنتروپی نرمال شانون",
+        "shannon_entropy_norm"
+      ],
+      [
+        "یافته‌های بحرانی/بالای باز",
+        "open_crit_high"
+      ],
+      [
+        "میانگین امتیاز بحرانیت",
+        "mean_criticality_score"
+      ]
+    ],
+    "ZONE_C_EMBEDDED_CHARTS_DECK": [
+      [
+        "ناحیه لنگر نمودارهای ۱۰۰۱ تا ۱۰۰۶",
+        "Charts 1001..1006 Anchor Region"
+      ],
+      [
+        "۲۱ ردیف بوم ۴۴ پیکسلی رزروشده بالای لایه ۲ آماری",
+        "21 Reserved 44px Canvas Rows Above Tier-2"
+      ]
+    ]
+  },
+  "zone_a_notes": {
+    "telemetry_schema_version": {
+      "fa_parts": [
+        {
+          "t": "عرشه فرماندهی کلان ("
+        },
+        {
+          "f": "COUNTA(Repo_Registry!A2:A200)"
+        },
+        {
+          "t": " مخزن · صفحه کنترل واکنشی ۱۶-تبی)"
+        }
+      ],
+      "en_expr": "\"EN-Only Macro Command Deck (\"&COUNTA(Repo_Registry!A2:A200)&\"-Repo 16-Tab Reactive Control Plane)\""
+    },
+    "random_seed_lock": {
+      "fa_parts": [
+        {
+          "t": "بذر قطعی بیزین/مارکوف/مونت‌کارلو ("
+        },
+        {
+          "f": "COUNTA(Core_Algorithms_Registry!A2:A200)"
+        },
+        {
+          "t": " الگوریتم)"
+        }
+      ],
+      "en_expr": "\"Deterministic Beta/Markov/MC seed (\"&COUNTA(Core_Algorithms_Registry!A2:A200)&\" Algos)\""
+    },
+    "repositories": {
+      "fa_parts": [
+        {
+          "t": "قفل پایه ("
+        },
+        {
+          "f": "COUNTA(Repo_Registry!C2:C200)"
+        },
+        {
+          "t": " مخزن فعال در repo-registry.json)"
+        }
+      ],
+      "en_expr": "\"Baseline lock (\"&COUNTA(Repo_Registry!C2:C200)&\" active repos in repo-registry.json)\""
+    },
+    "total_repositories": {
+      "fa_parts": [
+        {
+          "t": "دفتر ثبت فعال پویا ("
+        },
+        {
+          "f": "COUNTA(Repo_Registry!A2:A200)"
+        },
+        {
+          "t": " مخزن، بدون هاردکد)"
+        }
+      ],
+      "en_expr": "\"Dynamic active registry (\"&COUNTA(Repo_Registry!A2:A200)&\" repos, zero-hardcode)\""
+    },
+    "verified_completions": {
+      "fa_parts": [
+        {
+          "t": "تکمیل‌شده="
+        },
+        {
+          "f": "B6"
+        },
+        {
+          "t": "/"
+        },
+        {
+          "f": "B9"
+        },
+        {
+          "t": " ("
+        },
+        {
+          "f": "ROUND(B6*100/MAX(1,B9),1)"
+        },
+        {
+          "t": "%)"
+        }
+      ],
+      "en_expr": "\"Completed=\"&B6&\"/\"&B9&\" (\"&ROUND(B6*100/MAX(1,B9),1)&\"%)\""
+    },
+    "total_verified_xp": {
+      "fa_parts": [
+        {
+          "t": "امتیاز زنده در "
+        },
+        {
+          "f": "COUNTA(Contributors_Master!A2:A200)"
+        },
+        {
+          "t": " مشارکت‌کننده رتبه‌بندی‌شده"
+        }
+      ],
+      "en_expr": "\"Live XP across \"&COUNTA(Contributors_Master!A2:A200)&\" ranked contributors\""
+    },
+    "org_net_total_xp": {
+      "fa_parts": [
+        {
+          "t": "امتیاز خالص (زنده+تاریخی+داوری+جریمه) در "
+        },
+        {
+          "f": "COUNTA(Contributors_Master!A2:A200)"
+        },
+        {
+          "t": " حساب"
+        }
+      ],
+      "en_expr": "\"Net XP (Live+Hist+Arbiter+Penalties) across \"&COUNTA(Contributors_Master!A2:A200)&\" accounts\""
+    },
+    "total_tasks": {
+      "fa_parts": [
+        {
+          "t": "در جریان هاب="
+        },
+        {
+          "f": "(B9-B6)"
+        },
+        {
+          "t": " | تکمیل‌شده="
+        },
+        {
+          "f": "B6"
+        }
+      ],
+      "en_expr": "\"InHub=\"&(B9-B6)&\" | Completed=\"&B6"
+    },
+    "forensic_findings_total": {
+      "fa_parts": [
+        {
+          "t": "باز="
+        },
+        {
+          "f": "B11"
+        },
+        {
+          "t": " | بسته‌شده="
+        },
+        {
+          "f": "B12"
+        }
+      ],
+      "en_expr": "\"Open=\"&B11&\" | Closed=\"&B12"
+    },
+    "open_forensic_findings": {
+      "fa_parts": [
+        {
+          "t": "باقی‌مانده="
+        },
+        {
+          "f": "ROUND(B11*100/MAX(1,B10),1)"
+        },
+        {
+          "t": "% از سیاهه کالبدشکافی"
+        }
+      ],
+      "en_expr": "\"Remaining=\"&ROUND(B11*100/MAX(1,B10),1)&\"% of forensic manifest\""
+    },
+    "closed_forensic_findings": {
+      "fa_parts": [
+        {
+          "t": "رفع‌شده="
+        },
+        {
+          "f": "ROUND(B12*100/MAX(1,B10),1)"
+        },
+        {
+          "t": "% از سیاهه کالبدشکافی"
+        }
+      ],
+      "en_expr": "\"Resolved=\"&ROUND(B12*100/MAX(1,B10),1)&\"% of forensic manifest\""
+    },
+    "total_open_signals_scored": {
+      "fa_parts": [
+        {
+          "t": "برش‌های موج اصلاحی فعال="
+        },
+        {
+          "f": "COUNTA(Remediation_Waves!A2:A200)"
+        }
+      ],
+      "en_expr": "\"Active wave slices=\"&COUNTA(Remediation_Waves!A2:A200)"
+    },
+    "open_critical_high_findings": {
+      "fa_parts": [
+        {
+          "t": "بحرانی="
+        },
+        {
+          "f": "(COUNTIFS(Forensic_Bugs_Tracker!C2:C500,\"CRITICAL\",Forensic_Bugs_Tracker!H2:H500,\"CREATED*\")+COUNTIFS(Forensic_Bugs_Tracker!C2:C500,\"CRITICAL\",Forensic_Bugs_Tracker!H2:H500,\"STAGED*\"))"
+        },
+        {
+          "t": " | بالا="
+        },
+        {
+          "f": "(COUNTIFS(Forensic_Bugs_Tracker!C2:C500,\"HIGH\",Forensic_Bugs_Tracker!H2:H500,\"CREATED*\")+COUNTIFS(Forensic_Bugs_Tracker!C2:C500,\"HIGH\",Forensic_Bugs_Tracker!H2:H500,\"STAGED*\"))"
+        }
+      ],
+      "en_expr": "\"CRITICAL=\"&(COUNTIFS(Forensic_Bugs_Tracker!C2:C500,\"CRITICAL\",Forensic_Bugs_Tracker!H2:H500,\"CREATED*\")+COUNTIFS(Forensic_Bugs_Tracker!C2:C500,\"CRITICAL\",Forensic_Bugs_Tracker!H2:H500,\"STAGED*\"))&\" | HIGH=\"&(COUNTIFS(Forensic_Bugs_Tracker!C2:C500,\"HIGH\",Forensic_Bugs_Tracker!H2:H500,\"CREATED*\")+COUNTIFS(Forensic_Bugs_Tracker!C2:C500,\"HIGH\",Forensic_Bugs_Tracker!H2:H500,\"STAGED*\"))"
+    },
+    "historical_tasks_total": {
+      "fa_parts": [
+        {
+          "t": "تحویل‌های ممیزی‌شده در "
+        },
+        {
+          "f": "COUNTUNIQUE(Historical_Tasks_Catalog!B2:B3000)"
+        },
+        {
+          "t": " مخزن"
+        }
+      ],
+      "en_expr": "\"Audited deliveries across \"&COUNTUNIQUE(Historical_Tasks_Catalog!B2:B3000)&\" repos\""
+    },
+    "core_algorithms_total": {
+      "fa_parts": [
+        {
+          "t": "قفل‌شده AST="
+        },
+        {
+          "f": "COUNTIF(Core_Algorithms_Registry!F2:F200,\"LOCKED\")"
+        },
+        {
+          "t": "/"
+        },
+        {
+          "f": "B16"
+        }
+      ],
+      "en_expr": "\"Locked=\"&COUNTIF(Core_Algorithms_Registry!F2:F200,\"LOCKED\")&\"/\"&B16"
+    },
+    "abi_and_lockfile_advisories": {
+      "fa_parts": [
+        {
+          "t": "شکاف ABI="
+        },
+        {
+          "f": "COUNTIFS(Remediation_Waves!F2:F200,\"*ABI*\",Remediation_Waves!O2:O200,\"<>MERGED\")"
+        },
+        {
+          "t": " | مخازن قفل وابستگی="
+        },
+        {
+          "f": "COUNTIFS(Remediation_Waves!F2:F200,\"*LIVE-LOCK-*\",Remediation_Waves!O2:O200,\"<>MERGED\")"
+        }
+      ],
+      "en_expr": "\"ABIGaps=\"&COUNTIFS(Remediation_Waves!F2:F200,\"*ABI*\",Remediation_Waves!O2:O200,\"<>MERGED\")&\" | LockfileRepos=\"&COUNTIFS(Remediation_Waves!F2:F200,\"*LIVE-LOCK-*\",Remediation_Waves!O2:O200,\"<>MERGED\")"
+    },
+    "governance_standardization_gaps": {
+      "fa_parts": [
+        {
+          "t": "برش‌های حکمرانی="
+        },
+        {
+          "f": "COUNTIFS(Remediation_Waves!F2:F200,\"*GOV-PLANE-*\",Remediation_Waves!O2:O200,\"<>MERGED\")"
+        },
+        {
+          "t": " | شکاف DNA="
+        },
+        {
+          "f": "COUNTIFS(Remediation_Waves!F2:F200,\"*DNA*\",Remediation_Waves!O2:O200,\"<>MERGED\")"
+        }
+      ],
+      "en_expr": "\"GovPlaneSlices=\"&COUNTIFS(Remediation_Waves!F2:F200,\"*GOV-PLANE-*\",Remediation_Waves!O2:O200,\"<>MERGED\")&\" | DNAGaps=\"&COUNTIFS(Remediation_Waves!F2:F200,\"*DNA*\",Remediation_Waves!O2:O200,\"<>MERGED\")"
+    },
+    "direct_main_pr_sync_exemptions": {
+      "fa_parts": [
+        {
+          "t": "مستقیم به main="
+        },
+        {
+          "f": "B19"
+        },
+        {
+          "t": " | مرحله استیجینگ Dokploy="
+        },
+        {
+          "f": "COUNTIF(Repo_Registry!J2:J200,\"*stage:*\")"
+        }
+      ],
+      "en_expr": "\"DirectMain=\"&B19&\" | DokployStaged=\"&COUNTIF(Repo_Registry!J2:J200,\"*stage:*\")"
+    },
+    "hb02_auto_wakeup_policy": {
+      "fa_parts": [
+        {
+          "t": "پایشگرهای ضربان SLA="
+        },
+        {
+          "f": "COUNTIF(Automations_Registry!M2:M200,\"*HB-*\")"
+        },
+        {
+          "t": " (بیدارباش خودکار زیر ۳ ساعت)"
+        }
+      ],
+      "en_expr": "\"Watchdog SLA monitors=\"&COUNTIF(Automations_Registry!M2:M200,\"*HB-*\")&\" (<3.0h auto-wakeup)\""
+    },
+    "multi_source_control_plane": {
+      "fa_parts": [
+        {
+          "t": "گیت‌هاب:"
+        },
+        {
+          "f": "COUNTA(Repo_Registry!A2:A200)"
+        },
+        {
+          "t": "مخزن | اتوماسیون:"
+        },
+        {
+          "f": "COUNTA(Automations_Registry!A2:A200)"
+        },
+        {
+          "t": " | دائو:"
+        },
+        {
+          "f": "COUNTA(DAO_Prompt_Votes!A2:A200)"
+        },
+        {
+          "t": "رأی | شیت:۱۶تب"
+        }
+      ],
+      "en_expr": "\"GitHub:\"&COUNTA(Repo_Registry!A2:A200)&\"repos | Automations:\"&COUNTA(Automations_Registry!A2:A200)&\" | DAO:\"&COUNTA(DAO_Prompt_Votes!A2:A200)&\"votes | Google:16TabSheets\""
+    },
+    "bot1001_auto_rca_preflight": {
+      "fa_parts": [
+        {
+          "t": "جریان‌های ریشه‌یابی Bot1001="
+        },
+        {
+          "f": "COUNTIF(Automations_Registry!E2:E200,\"*bot1001*\")"
+        },
+        {
+          "t": " فعال در دفتر اتوماسیون"
+        }
+      ],
+      "en_expr": "\"GSC+Bot1001 flows=\"&COUNTIF(Automations_Registry!E2:E200,\"*bot1001*\")&\" active in Automations_Registry\""
+    },
+    "coupled_remediation_waves_total": {
+      "fa_parts": [
+        {
+          "t": "موج‌های حکمرانی لایه صفر="
+        },
+        {
+          "f": "B24"
+        },
+        {
+          "t": " | کل برش‌ها="
+        },
+        {
+          "f": "COUNTA(Remediation_Waves!A2:A200)"
+        }
+      ],
+      "en_expr": "\"Tier0GovWaves=\"&B24&\" | TotalSlices=\"&COUNTA(Remediation_Waves!A2:A200)"
+    },
+    "tier0_gov_waves_remaining": {
+      "fa_parts": [
+        {
+          "t": "برش‌های ادغام‌نشده GOV-WAVE="
+        },
+        {
+          "f": "COUNTIFS(Remediation_Waves!A2:A200,\"GOV-WAVE-*\",Remediation_Waves!O2:O200,\"<>MERGED\")"
+        }
+      ],
+      "en_expr": "\"Unmerged GOV-WAVE slices=\"&COUNTIFS(Remediation_Waves!A2:A200,\"GOV-WAVE-*\",Remediation_Waves!O2:O200,\"<>MERGED\")"
+    },
+    "active_next_solver_target": {
+      "fa_parts": [
+        {
+          "t": "بالاترین امتیاز اولویت بحرانی="
+        },
+        {
+          "f": "IFERROR(MAX(Remediation_Waves!C2:C200),0)"
+        }
+      ],
+      "en_expr": "\"Top priority score=\"&IFERROR(MAX(Remediation_Waves!C2:C200),0)"
+    },
+    "waves_solver_progress": {
+      "fa_parts": [
+        {
+          "t": "برش‌های باز در انتظار ادغام="
+        },
+        {
+          "f": "COUNTIFS(Remediation_Waves!O2:O200,\"<>MERGED\")"
+        }
+      ],
+      "en_expr": "\"Open slices=\"&COUNTIFS(Remediation_Waves!O2:O200,\"<>MERGED\")"
+    },
+    "inquiry_bench_status": {
+      "fa_parts": [
+        {
+          "t": "پرسش‌های ممیزی="
+        },
+        {
+          "f": "COUNTA(Inquiry_Prompt_Bench!A4:A15)"
+        },
+        {
+          "t": " | موج هدف="
+        },
+        {
+          "f": "Inquiry_Prompt_Bench!B1"
+        }
+      ],
+      "en_expr": "\"Questions=\"&COUNTA(Inquiry_Prompt_Bench!A4:A15)&\" | Target=\"&Inquiry_Prompt_Bench!B1"
+    },
+    "dao_had_e_tasar_net_units": {
+      "fa_parts": [
+        {
+          "t": "آرای شمارش‌شده="
+        },
+        {
+          "f": "COUNTA(DAO_Prompt_Votes!A2:A200)"
+        },
+        {
+          "t": " در "
+        },
+        {
+          "f": "COUNTUNIQUE(DAO_Prompt_Votes!C2:C200)"
+        },
+        {
+          "t": " موج"
+        }
+      ],
+      "en_expr": "\"Tallied votes=\"&COUNTA(DAO_Prompt_Votes!A2:A200)&\" across \"&COUNTUNIQUE(DAO_Prompt_Votes!C2:C200)&\" waves\""
+    },
+    "discussions_published_total": {
+      "fa_parts": [
+        {
+          "t": "در صف انتشار="
+        },
+        {
+          "f": "COUNTIF(Discussions_Queue!F2:F1000,\"STAGED*\")"
+        },
+        {
+          "t": " | کل="
+        },
+        {
+          "f": "COUNTA(Discussions_Queue!A2:A1000)"
+        }
+      ],
+      "en_expr": "\"Queued=\"&COUNTIF(Discussions_Queue!F2:F1000,\"STAGED*\")&\" | Total=\"&COUNTA(Discussions_Queue!A2:A1000)"
+    },
+    "readme_7lang_synced_repos": {
+      "fa_parts": [
+        {
+          "t": "میانگین پایداری ناوگان="
+        },
+        {
+          "f": "IFERROR(INDEX(Org_Audit_Snapshots!F2:F100,COUNTA(Org_Audit_Snapshots!A2:A100)),\"LIVE\")"
+        }
+      ],
+      "en_expr": "\"Mean stability=\"&IFERROR(INDEX(Org_Audit_Snapshots!F2:F100,COUNTA(Org_Audit_Snapshots!A2:A100)),\"LIVE\")"
+    },
+    "template_schema_active_fields": {
+      "fa_parts": [
+        {
+          "t": "فرم‌های استاندارد فعال="
+        },
+        {
+          "f": "COUNTUNIQUE(Template_Schema!C2:C200)"
+        },
+        {
+          "t": " قالب"
+        }
+      ],
+      "en_expr": "\"Templates=\"&COUNTUNIQUE(Template_Schema!C2:C200)&\" active forms\""
+    },
+    "master_backlog_tracked_items": {
+      "fa_parts": [
+        {
+          "t": "انجام‌شده در بک‌لاگ="
+        },
+        {
+          "f": "COUNTIF(Master_Task_Backlog!H2:H500,\"DONE\")"
+        },
+        {
+          "t": "/"
+        },
+        {
+          "f": "B32"
+        }
+      ],
+      "en_expr": "\"Done in backlog=\"&COUNTIF(Master_Task_Backlog!H2:H500,\"DONE\")&\"/\"&B32"
+    },
+    "automations_health_rollup": {
+      "fa_parts": [
+        {
+          "t": "در صف ساخت="
+        },
+        {
+          "f": "COUNTIF(Automations_Registry!B2:B200,\"TO_BUILD\")"
+        },
+        {
+          "t": " | کل اتوماسیون‌ها="
+        },
+        {
+          "f": "COUNTA(Automations_Registry!A2:A200)"
+        }
+      ],
+      "en_expr": "\"ToBuild=\"&COUNTIF(Automations_Registry!B2:B200,\"TO_BUILD\")&\" | Total=\"&COUNTA(Automations_Registry!A2:A200)"
+    },
+    "forensic_incident_lessons_logged": {
+      "fa_parts": [
+        {
+          "t": "قفل‌های بحرانی فعال="
+        },
+        {
+          "f": "COUNTIFS(Forensic_Bugs_Tracker!A2:A500,\"INC-*\",Forensic_Bugs_Tracker!H2:H500,\"STAGED*\")"
+        },
+        {
+          "t": " | گاردریل‌های خودترمیم فعال="
+        },
+        {
+          "f": "COUNTIFS(Forensic_Bugs_Tracker!A2:A500,\"INC-*\",Forensic_Bugs_Tracker!H2:H500,\"SELF_REMEDIATED\")"
+        }
+      ],
+      "en_expr": "\"Active Critical Locks=\"&COUNTIFS(Forensic_Bugs_Tracker!A2:A500,\"INC-*\",Forensic_Bugs_Tracker!H2:H500,\"STAGED*\")&\" | Guardrails Active=\"&COUNTIFS(Forensic_Bugs_Tracker!A2:A500,\"INC-*\",Forensic_Bugs_Tracker!H2:H500,\"SELF_REMEDIATED\")"
+    },
+    "audit_version": {
+      "fa_parts": [
+        {
+          "t": "اسنپ‌شات‌های ثبت‌شده="
+        },
+        {
+          "f": "COUNTA(Org_Audit_Snapshots!A2:A100)"
+        }
+      ],
+      "en_expr": "\"Snapshots logged=\"&COUNTA(Org_Audit_Snapshots!A2:A100)"
+    },
+    "synced_at_utc": {
+      "fa_parts": [
+        {
+          "t": "سلامت ترکیبی سازمان="
+        },
+        {
+          "f": "IFERROR(INDEX(Org_Audit_Snapshots!H2:H100,COUNTA(Org_Audit_Snapshots!A2:A100)),\"LIVE\")"
+        }
+      ],
+      "en_expr": "\"Composite health=\"&IFERROR(INDEX(Org_Audit_Snapshots!H2:H100,COUNTA(Org_Audit_Snapshots!A2:A100)),\"LIVE\")"
+    }
+  },
+  "zone_b_note_labels": {
+    "kpi_live_prefix_fa": "مقدار زنده ",
+    "kpi_z_mid_fa": " | امتیاز z=",
+    "parity_prefix_fa": "محافظت‌شده: ",
+    "parity_status_mid_fa": " | وضعیت: "
+  },
+  "zone_d_branches": {
+    "SCI-01": {
+      "fa": "هوش مصنوعی عاملی و داوری چندعامله",
+      "en": "Agentic AI & Multi-Agent Arbitration"
+    },
+    "SCI-02": {
+      "fa": "زبان‌های صوری، کامپایلر MFL و گراف کد",
+      "en": "Formal Languages, MFL Compiler & Code Graph"
+    },
+    "SCI-03": {
+      "fa": "اقتصاد رمزارزی، دیفای و حکمرانی دائو",
+      "en": "Cryptoeconomics, DeFi & DAO Governance"
+    },
+    "SCI-04": {
+      "fa": "محاسبات فضایی، هندسه سه‌بعدی و GIS خودمختار",
+      "en": "Spatial Computing, 3D Geometry & Autonomous GIS"
+    },
+    "SCI-05": {
+      "fa": "سیستم‌های توزیع‌شده پرتوان و احراز هویت مستقل (SSO)",
+      "en": "High-Throughput Distributed Systems & Sovereign SSO"
+    },
+    "SCI-06": {
+      "fa": "امنیت سایبری بدون استثنا و صفحه کنترل HTTP/3",
+      "en": "Zero-Override Cybersecurity & HTTP/3 Control-Plane"
+    },
+    "SCI-07": {
+      "fa": "تعامل انسان و رایانه، سیستم طراحی و چندزبانگی ۷ زبانه",
+      "en": "HCI, Design Systems & 7-Language i18n"
+    },
+    "SCI-08": {
+      "fa": "حکمرانی محاسباتی، توپولوژی گراف و عملیات دفتر کل",
+      "en": "Computational Governance, Graph Topology & Ledger Ops"
+    }
+  },
+  "hover_notes": {
+    "row1_headers": {
+      "0": "📘 عنوان کامل: کلید ماشینی متریک (Canonical Metric Key)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): ستون A شناسه‌های استاندارد و تغییرناپذیر هر شاخص یا بخش را نگه می‌دارد تا اسکریپت‌ها بدون خطا ردیف‌ها را پیدا کنند.\n🧪 مثال خوانش: total_repositories یا KPI_GPI نمونه‌هایی از کلیدهای استاندارد ستون A هستند.\n🔹 مبدأ داده (Repo / API / Ledger): schema/master-sheet-contract.json & dashboard_formulas.py\n🔹 مسیر اتوماسیون و اسکریپت: 03_DeclarativeTabExecutor.gs :: execMetricLookup_ & matrix_merger.py\n🔹 فرمول محاسبه و اثر داوری: کلید ثابت ماشینی؛ برای جلوگیری از اختلال در تریگر ۱۰ دقیقه‌ای Apps Script هرگز ترجمه نمی‌شود.",
+      "1": "📘 عنوان کامل: مقدار زنده محاسباتی شاخص (Live Reactive Metric Value)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): ستون B مقدار عددی یا وضعیتی هر شاخص را مستقیماً با فرمول زنده از تب‌های ۲ تا ۱۶ محاسبه و نمایش می‌دهد.\n🧪 مثال خوانش: وقتی تسکی در تب ۷ بسته شود، عدد ستون B در همین لحظه بدون اجرای اسکریپت به‌روز می‌شود.\n🔹 مبدأ داده (Repo / API / Ledger): Tabs 2..16 Reactive Cross-Sheet Formulas\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_formulas.py :: SIBLING_FORMULAS & dashboard_feeder_formulas.py\n🔹 فرمول محاسبه و اثر داوری: فرمول‌های مهروموم‌شده =IFERROR(...) در SEALED_FORMULAS با محافظت کامل در برابر تزریق فرمول.",
+      "2": "📘 عنوان کامل: توضیحات تحلیلی دوزبانه (Bilingual Contextual Notes)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): ستون C جزئیات تکمیلی و نسبت‌های زنده هر شاخص را بر اساس زبان انتخاب‌شده در کپسول H1 به فارسی یا انگلیسی نشان می‌دهد.\n🧪 مثال خوانش: با تغییر H1 به 🇮🇷 IR، متن این ستون بلافاصله به فارسی روان همراه با اعداد زنده تبدیل می‌شود.\n🔹 مبدأ داده (Repo / API / Ledger): schema/page1-hover-notes-and-i18n.json & sibling tabs\n🔹 مسیر اتوماسیون و اسکریپت: page1_hover_and_i18n.py -> dashboard_formulas.py\n🔹 فرمول محاسبه و اثر داوری: =IF($H$1=\"🇮🇷 IR\", <عبارت فارسی پویا>, <عبارت انگلیسی پویا>) ثبت‌شده در SEALED_FORMULAS.",
+      "6": "📘 عنوان کامل: برچسب کپسول زبان رابط کاربری (Sticky UI Language Label)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): این سلول در ردیف اول منجمد (Frozen Row 1) قرار دارد تا هنگام اسکرول داشبورد، محل تغییر زبان همیشه جلوی چشم باشد.\n🧪 مثال خوانش: عبارت 🌐 UI_LANG / زبان راهنمای منوی کشویی سلول کناری H1 است.\n🔹 مبدأ داده (Repo / API / Ledger): schema/page1-hover-notes-and-i18n.json :: capsule.label\n🔹 مسیر اتوماسیون و اسکریپت: matrix_merger.py :: compute_tab_matrix (TWO_TIER_DASHBOARD_V3)\n🔹 فرمول محاسبه و اثر داوری: سلول راهنمای ردیف ۱ منجمد؛ قفل‌شده در برابر ویرایش تصادفی برای حفظ ساختار هدر.",
+      "7": "📘 عنوان کامل: کپسول چسبان تغییر زبان صفحه اول (Sticky Page-1 Language Capsule)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): با کلیک روی این منوی کشویی و انتخاب بین 🇮🇷 IR و 🌐 EN، تمام توضیحات و عناوین انسانی صفحه اول بلافاصله تغییر زبان می‌دهند.\n🧪 مثال خوانش: انتخاب 🇮🇷 IR عناوین شاخه‌های علمی و یادداشت‌ها را فارسی می‌کند بدون آن‌که نمودارها یا اعداد خراب شوند.\n🔹 مبدأ داده (Repo / API / Ledger): Dashboard_Summary!H1 (DataValidation ONE_OF_LIST)\n🔹 مسیر اتوماسیون و اسکریپت: push_master_sheet_gcp.py & page1_hover_and_i18n.py\n🔹 فرمول محاسبه و اثر داوری: تنها سلول باز در unprotectedRanges صفحه ۱؛ انتخاب کاربر در همگام‌سازی‌های بعدی حفظ می‌شود."
+    },
+    "zone_a": {
+      "telemetry_schema_version": "📘 عنوان کامل: نسخه اسکیمای تله‌متری (Telemetry Schema Version)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): نشان می‌دهد داشبورد سازمان روی نسل سوم تله‌متری واکنشی ۱۶-تبی اجرا می‌شود و تمام شمارنده‌ها بدون هاردکد از تب‌های همسایه تغذیه می‌گردند.\n🧪 مثال خوانش: TELEMETRY_SCHEMA_V3 یعنی قرارداد تله‌متری دو لایه فعال و قفل شده است.\n🔹 مبدأ داده (Repo / API / Ledger): WORLD-OF-METARANG/task-hub :: schema/master-sheet-contract.json\n🔹 مسیر اتوماسیون و اسکریپت: scripts/compile_sheets_manifest.py -> sheets_compiler/dashboard_formulas.py\n🔹 فرمول محاسبه و اثر داوری: ثابت قفل‌شده TELEMETRY_SCHEMA_V3؛ تغییر غیرمجاز توسط گیت auto-ci و تست‌های رگرسیون رد می‌شود.",
+      "random_seed_lock": "📘 عنوان کامل: قفل بذر تصادفی قطعی (Deterministic Random Seed Lock)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): برای این‌که شبیه‌سازی‌های آماری مونت‌کارلو در تمام ماشین‌ها نتیجه یکسان بدهند، بذر عدد تصادفی روی مقدار ثابت قفل شده است.\n🧪 مثال خوانش: عدد 20261226 تضمین می‌کند خروجی CI محلی و ابری ۱۰۰٪ یکسان باشد.\n🔹 مبدأ داده (Repo / API / Ledger): WORLD-OF-METARANG/task-hub :: scripts/sheets_compiler/probabilistic_engine.py\n🔹 مسیر اتوماسیون و اسکریپت: compile_sheets_manifest.py -> probabilistic_engine.py :: FIXED_SEED\n🔹 فرمول محاسبه و اثر داوری: بذر قطعی 20261226؛ از بروز خطای عدم تکرارپذیری در گیت--check جلوگیری می‌کند.",
+      "repositories": "📘 عنوان کامل: شمارش پایه مخازن ثبت‌شده (Baseline Registry Snapshot)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تعداد مخازن فعال ثبت‌شده در فایل رجیستری رسمی سازمان در لحظه کامپایل مانیفست را نمایش می‌دهد.\n🧪 مثال خوانش: اگر مقدار برابر با کل ردیف‌های Repo_Registry باشد، همگام‌سازی کامل است.\n🔹 مبدأ داده (Repo / API / Ledger): WORLD-OF-METARANG/task-hub :: schema/repo-registry.json\n🔹 مسیر اتوماسیون و اسکریپت: compile_sheets_manifest.py -> dashboard_formulas.py :: build_zone_a_rows\n🔹 فرمول محاسبه و اثر داوری: len(repo-registry.repositories)؛ مبنای تطبیق قانون ضد هاردکد AE-HC-02 در داوری.",
+      "total_repositories": "📘 عنوان کامل: کل مخازن فعال پویا (Dynamic Active Fleet Count)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تعداد مخازن فعال سازمان را مستقیماً و به‌صورت زنده از تب Repo_Registry می‌شمارد تا هیچ عددی دستی نوشته نشود.\n🧪 مثال خوانش: با افزوده‌شدن یک مخزن جدید به Repo_Registry، این عدد بلافاصله یکی اضافه می‌شود.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 6 Repo_Registry!A2:A200 <- schema/repo-registry.json\n🔹 مسیر اتوماسیون و اسکریپت: push_master_sheet_gcp.py -> dashboard_formulas.py :: SIBLING_FORMULAS\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(COUNTA(Repo_Registry!A2:A200),0)؛ مرجع رسمی قانون AE-HC-02.",
+      "verified_completions": "📘 عنوان کامل: تسک‌های تکمیل و تأییدشده نهایی (Verified Completions)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تعداد تسک‌هایی که پس از پاس‌کردن تمام گیت‌های امنیتی و تأیید بات داوری بسته شده و امتیاز رزومه گرفته‌اند.\n🧪 مثال خوانش: Completed=18/24 (75.0%) یعنی سه چهارم تسک‌های ثبت‌شده با موفقیت نهایی شده‌اند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 7 Issues_Queue (hub_status=COMPLETED) <- ledger/verified-completions.json\n🔹 مسیر اتوماسیون و اسکریپت: rebuild_ledgers.py & compile_sheets_manifest.py -> Issues_Queue\n🔹 فرمول محاسبه و اثر داوری: COUNTIF(Issues_Queue[hub_status],\"COMPLETED\")؛ مستقیماً بر نرخ تحویل و XP اثر دارد.",
+      "total_verified_xp": "📘 عنوان کامل: مجموع امتیاز تجربی تأییدشده زنده (Total Verified Live XP)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): جمع امتیاز علمی و مهندسی کسب‌شده توسط تمام مشارکت‌کنندگان در تسک‌های زنده هاب را نشان می‌دهد.\n🧪 مثال خوانش: عدد 14500 یعنی مجموع XP تسک‌های تکمیل‌شده زنده در جدول مشارکت‌کنندگان است.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 10 Contributors_Master!L2:L200 <- ledger/contributors-xp.json\n🔹 مسیر اتوماسیون و اسکریپت: rebuild_ledgers.py -> extended_tabs.py :: build_contributors_rows\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(ROUND(SUM(Contributors_Master!L2:L200),1),0)؛ شاخص شایسته‌سالاری ALG-XP-01.",
+      "org_net_total_xp": "📘 عنوان کامل: مجموع امتیاز خالص کل سازمان (Organization Net Total XP)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): حاصل جمع امتیاز تسک‌های زنده، تحویل‌های تاریخی، پاداش داوری و کسر جریمه‌های انضباطی برای کل اعضاست.\n🧪 مثال خوانش: اگر جریمه‌ای ثبت شود، این عدد از مجموع ناخالص کمتر شده و شفافیت انضباطی را نشان می‌دهد.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 10 Contributors_Master!Q2:Q200 <- ledger/contributors-master-sheet.json\n🔹 مسیر اتوماسیون و اسکریپت: rebuild_ledgers.py & accountability-log -> Contributors_Master\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(ROUND(SUM(Contributors_Master!Q2:Q200),1),0)؛ ورودی سطح‌بندی شهروندی.",
+      "total_tasks": "📘 عنوان کامل: کل تسک‌های ثبت‌شده در هاب (Total Registered Hub Tasks)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تعداد کل ردیف‌های تسک در صف Issues_Queue اعم از تسک‌های در حال اجرا و تکمیل‌شده را می‌شمارد.\n🧪 مثال خوانش: InHub=6 | Completed=18 نشان می‌دهد ۶ تسک هنوز باز و در دست اقدام هستند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 7 Issues_Queue!A2:A1000 <- ledger/tasks-index.json\n🔹 مسیر اتوماسیون و اسکریپت: task_lifecycle_orchestrator.py -> core_tabs.py :: build_issues_queue_rows\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(COUNTA(Issues_Queue!A2:A1000),0)؛ مخرج محاسبه نرخ تکمیل و TTFG.",
+      "forensic_findings_total": "📘 عنوان کامل: کل یافته‌های کالبدشکافی فنی (Total Forensic Audit Findings)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): مجموع کل باگ‌ها، شکاف‌های امنیتی و درس‌آموخته‌های ثبت‌شده توسط موتور ممیزی audit-engine در تب ۱۱ است.\n🧪 مثال خوانش: Open=45 | Closed=180 یعنی از ۲۲۵ یافته کالبدشکافی، ۱۸۰ مورد رفع شده است.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 11 Forensic_Bugs_Tracker!A2:A500 <- ledger/org-forensic-issues-manifest.json\n🔹 مسیر اتوماسیون و اسکریپت: audit-engine & dispatch_forensic_bug_issues.py -> extended_tabs.py\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(COUNTA(Forensic_Bugs_Tracker!A2:A500),0)؛ مبنای قانون اولویت باگ GOV-BUGFIRST-16.",
+      "open_forensic_findings": "📘 عنوان کامل: یافته‌های کالبدشکافی باز (Open Forensic Findings)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تعداد باگ‌های کالبدشکافی که هنوز PR اصلاحی آن‌ها ادغام نشده و نیازمند مشارکت مهندسی هستند.\n🧪 مثال خوانش: Remaining=20.0% یعنی یک‌پنجم یافته‌های ممیزی هنوز منتظر رفع و ادغام هستند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 11 Forensic_Bugs_Tracker!H2:H500 <- forensic-bug-dispatch-state.json\n🔹 مسیر اتوماسیون و اسکریپت: reconcile_forensic_bug_closures.py -> dashboard_formulas.py\n🔹 فرمول محاسبه و اثر داوری: کل یافته‌ها منهای وضعیت‌های COMPLETED/SELF_REMEDIATED/CLOSED؛ ورودی نمودار ۱۰۰۴.",
+      "closed_forensic_findings": "📘 عنوان کامل: یافته‌های کالبدشکافی بسته‌شده (Closed Forensic Findings)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تعداد یافته‌هایی که از طریق PR تأییدشده، خودترمیمی یا رفع همتا بسته و راستی‌آزمایی شده‌اند.\n🧪 مثال خوانش: Resolved=80.0% بیانگر پیشرفت بالای پاک‌سازی بدهی فنی در مخازن است.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 11 Forensic_Bugs_Tracker!H2:H500 <- ledger/verified-completions.json\n🔹 مسیر اتوماسیون و اسکریپت: reconcile_forensic_bug_closures.py -> dashboard_formulas.py\n🔹 فرمول محاسبه و اثر داوری: جمع وضعیت‌های بسته در ستون H تب ۱۱؛ سرعت بستن باگ در شبیه‌سازی مونت‌کارلو اثر دارد.",
+      "total_open_signals_scored": "📘 عنوان کامل: کل سیگنال‌های باز امتیازدهی‌شده در امواج (Total Open Signals Scored)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تعداد دقیق شناسه‌های یافته باز که در ستون F تب Remediation_Waves درون امواج اصلاحی خوشه‌بندی شده‌اند.\n🧪 مثال خوانش: عدد 64 یعنی ۶۴ سیگنال فنی در برش‌های ۲ تا ۳ مخزنی منتظر ادغام نهایی‌اند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 2 Remediation_Waves!F2:F200 & O2:O200 <- live_governance_signals.json\n🔹 مسیر اتوماسیون و اسکریپت: wave_signal_reconciler.py & remediation_waves_tab.py\n🔹 فرمول محاسبه و اثر داوری: SUMPRODUCT شمارش توکن‌های کاما-جدا در ردیف‌های غیر MERGED؛ مبدأ ردیف D0 نمودار ۱۰۰۴.",
+      "open_critical_high_findings": "📘 عنوان کامل: یافته‌های باز با شدت بحرانی و بالا (Open CRITICAL & HIGH Findings)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): شمارش فوری خطرناک‌ترین باگ‌های باز (CRITICAL و HIGH) که پیش از توسعه قابلیت‌های جدید باید بسته شوند.\n🧪 مثال خوانش: CRITICAL=0 | HIGH=5 یعنی هیچ باگ بحرانی بازی وجود ندارد و ۵ مورد شدت بالا در نوبت است.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 11 Forensic_Bugs_Tracker!C2:C500 & H2:H500\n🔹 مسیر اتوماسیون و اسکریپت: audit-engine -> Forensic_Bugs_Tracker -> dashboard_formulas.py\n🔹 فرمول محاسبه و اثر داوری: COUNTIFS روی شدت CRITICAL/HIGH با وضعیت CREATED*/STAGED*؛ مؤثر بر شاخص CCR و قانون GOV-BUGFIRST-16.",
+      "historical_tasks_total": "📘 عنوان کامل: کل تحویل‌های تاریخی ممیزی‌شده (Historical Audited Tasks Catalog)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تعداد کل کامیت‌ها و PRهای تاریخی استخراج‌شده از تاریخچه گیت تمام مخازن سازمان با زنجیره تکاملی.\n🧪 مثال خوانش: عدد 1676 نشان‌دهنده کارنامه کامل مهندسی ثبت‌شده در کاتالوگ تاریخی تب ۱۲ است.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 12 Historical_Tasks_Catalog!A2:A3000 <- ledger/historical-tasks-catalog.json\n🔹 مسیر اتوماسیون و اسکریپت: deep_historical_tasks_auditor.py -> extended_tabs.py\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(COUNTA(Historical_Tasks_Catalog!A2:A3000),0)؛ پشتوانه امتیاز تاریخی مشارکت‌کنندگان.",
+      "core_algorithms_total": "📘 عنوان کامل: کل الگوریتم‌های هسته ثبت‌شده (Registered Core Algorithms)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تعداد الگوریتم‌های حیاتی سازمان که اثرانگشت درخت نحو (AST SHA-256) آن‌ها در core-algorithms ثبت و قفل شده است.\n🧪 مثال خوانش: Locked=42/42 یعنی تمام الگوریتم‌های حیاتی در برابر تغییر ناخواسته محافظت می‌شوند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 13 Core_Algorithms_Registry!A2:A200 <- core-algorithms/catalog/algorithms-registry.json\n🔹 مسیر اتوماسیون و اسکریپت: core-algorithms/scripts/extract_org_algorithms.py -> compile_sheets_manifest.py\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(COUNTA(Core_Algorithms_Registry!A2:A200),0)؛ ورودی شاخص AOR و گیت CG-ALGO-01.",
+      "abi_and_lockfile_advisories": "📘 عنوان کامل: هشدارهای قرارداد هوشمند ABI و قفل وابستگی‌ها (ABI & Lockfile Advisories)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تعداد برش‌های موج اصلاحی باز که مربوط به عدم تطابق ABI قراردادها یا به‌روزرسانی lockfile بسته‌ها هستند.\n🧪 مثال خوانش: ABIGaps=0 | LockfileRepos=2 یعنی قراردادهای بلاک‌چین همگام‌اند و ۲ مخزن نیاز به قفل وابستگی دارند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 2 Remediation_Waves!F2:F200 <- shared-contracts & live_signals_collector.py\n🔹 مسیر اتوماسیون و اسکریپت: live_signals_collector.py -> wave_signal_reconciler.py\n🔹 فرمول محاسبه و اثر داوری: COUNTIFS روی *ABI* و *LIVE-LOCK-* با وضعیت غیر MERGED؛ پیش‌نیاز همگام‌سازی LOCKSTEP.",
+      "governance_standardization_gaps": "📘 عنوان کامل: شکاف‌های استانداردسازی صفحه حکمرانی و DNA (Governance & DNA Gaps)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): مخازنی که هنوز فایل metarang.dna.json نسخه ۲.۱ یا قوانین حفاظت شاخه آن‌ها کاملاً هم‌تراز نشده است.\n🧪 مثال خوانش: عدد 0 نشان می‌دهد کل مخازن با قانون اساسی v2.9.0 منطبق شده‌اند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 2 Remediation_Waves & Tab 11 Forensic_Bugs_Tracker <- governance_plane_auditor.py\n🔹 مسیر اتوماسیون و اسکریپت: governance_plane_auditor.py -> wave_signal_reconciler.py\n🔹 فرمول محاسبه و اثر داوری: جمع برش‌های باز *GOV-PLANE-*، *DNA* و یافته‌های *GOV*؛ تعیین‌کننده اولویت Tier-0.",
+      "direct_main_pr_sync_exemptions": "📘 عنوان کامل: تفکیک مسیر PR مستقیم به main و استیجینگ (GOV-STAGE-11 Branch Policy)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): مشخص می‌کند چند مخزن بدون استیجینگ مستقیم به main ادغام می‌شوند و چند مخزن سرویس‌محور ابتدا باید از شاخه استیجینگ Dokploy عبور کنند.\n🧪 مثال خوانش: DirectMain=29 | DokployStaged=12 مسیر دقیق ارسال PR را به مشارکت‌کننده نشان می‌دهد.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 6 Repo_Registry!C2:C200 & J2:J200 <- schema/repo-registry.json\n🔹 مسیر اتوماسیون و اسکریپت: metarang_preflight.py & core_tabs.py :: build_repo_registry_rows\n🔹 فرمول محاسبه و اثر داوری: COUNTA(Repo_Registry!C)-COUNTIF(J,\"*stage:*\")؛ تخطی از مسیر شاخه در داوری رد می‌شود.",
+      "hb02_auto_wakeup_policy": "📘 عنوان کامل: سیاست بیدارباش خودکار ضربان قلب اتوماسیون‌ها (HB-02 Auto-Wakeup SLA)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): بررسی می‌کند که پایشگر لبه Cloudflare و گردش‌کارهای حیاتی در صورت تأخیر بیش از حد مجاز به‌طور خودکار بیدار شوند.\n🧪 مثال خوانش: ACTIVE_EDGE_WAKEUP_2.0H (5 SLA) یعنی هر ۵ پایشگر ضربان فعال و سالم هستند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 16 Automations_Registry!M2:M200 <- schema/automation-heartbeats.json\n🔹 مسیر اتوماسیون و اسکریپت: automation_heartbeat_monitor.py & worker/src/heartbeat-auto-wakeup.js\n🔹 فرمول محاسبه و اثر داوری: بررسی حضور *HB-02* در ستون M تب ۱۶؛ تضمین تداوم بدون توقف پایپ‌لاین‌ها.",
+      "multi_source_control_plane": "📘 عنوان کامل: صفحه کنترل چهارمنبعی یکپارچه (4-Plane Control Architecture)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تأیید می‌کند که هر چهار رکن حکمرانی شامل گیت‌هاب، رجیستری اتوماسیون، رأی‌گیری دائو و کارپوشه ۱۶-تبی گوگل‌شیت برخط هستند.\n🧪 مثال خوانش: 4/4_PLANES_ONLINE یعنی هیچ‌کدام از چهار صفحه داده قطع یا خالی نیستند.\n🔹 مبدأ داده (Repo / API / Ledger): Tabs 4, 6, 16 (Repo_Registry, DAO_Prompt_Votes, Automations_Registry)\n🔹 مسیر اتوماسیون و اسکریپت: compile_sheets_manifest.py & push_master_sheet_gcp.py\n🔹 فرمول محاسبه و اثر داوری: فرمول AND روی غیرخالی‌بودن هر سه دفتر کل در کارپوشه ۱۶-تبی؛ پایش سلامت کلان.",
+      "bot1001_auto_rca_preflight": "📘 عنوان کامل: پیش‌پرواز ریشه‌یابی خودکار بدون پرامپت دستی (Bot-1001 Auto-RCA Preflight)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): نشان می‌دهد موتور تحلیل ریشه‌ای خطا (GOV-RCA-12) و ورودی سرچ‌کنسول بدون نیاز به دخالت دستی آماده ثبت مایل‌استون اصلاحی است.\n🧪 مثال خوانش: READY_ZERO_PROMPT یعنی جریان‌های bot1001 در تب ۱۶ ثبت و آماده پاسخگویی هستند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 16 Automations_Registry!E2:E200 <- ledger/automations-registry.json\n🔹 مسیر اتوماسیون و اسکریپت: auto_rca_preflight.py & gsc-daily-intake-and-bot1001.yml\n🔹 فرمول محاسبه و اثر داوری: COUNTIF(Automations_Registry!E2:E200,\"*bot1001*\")؛ پشتوانه قانون GOV-AUTONOMY-15.",
+      "coupled_remediation_waves_total": "📘 عنوان کامل: تعداد کل امواج اصلاحی جفت‌شده (Coupled Remediation Waves)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تعداد امواج ۲ تا ۳ مخزنی که بر اساس هم‌بستگی توپولوژیک گراف کد برای رفع هماهنگ باگ‌ها برنامه‌ریزی شده‌اند.\n🧪 مثال خوانش: عدد 14 یعنی کل باگ‌های باز در ۱۴ موج موازی و ایمن دسته‌بندی شده‌اند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 2 Remediation_Waves!A2:A200 <- probabilistic_engine.py & wave_signal_reconciler.py\n🔹 مسیر اتوماسیون و اسکریپت: remediation_waves_tab.py -> Remediation_Waves\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(COUNTUNIQUE(Remediation_Waves!A2:A200),0)؛ جلوگیری از تداخل اتمیک بین مخازن هم‌بسته.",
+      "tier0_gov_waves_remaining": "📘 عنوان کامل: امواج حکمرانی لایه صفر باقی‌مانده (Remaining Tier-0 GOV-WAVE Count)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تعداد امواج زیرساختی GOV-WAVE که اولویت مطلق دارند و پیش از امواج محصولی باید ادغام شوند.\n🧪 مثال خوانش: وقتی این عدد به 0 برسد، تمام پیش‌نیازهای قانون اساسی لایه صفر تکمیل شده‌اند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 2 Remediation_Waves!A2:A200 & O2:O200\n🔹 مسیر اتوماسیون و اسکریپت: wave_signal_reconciler.py -> dashboard_formulas.py\n🔹 فرمول محاسبه و اثر داوری: COUNTUNIQUEIFS روی GOV-WAVE-* با وضعیت <>MERGED؛ گیت اولویت‌بندی امواج.",
+      "active_next_solver_target": "📘 عنوان کامل: هدف بعدی حل‌کننده خودکار امواج (Active Next Wave Solver Target)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): به‌صورت پویا اولین برش موج ادغام‌نشده را به همراه شماره توالی و وضعیت فعلی آن برای اقدام بعدی معرفی می‌کند.\n🧪 مثال خوانش: GOV-WAVE-01 [1/3] executive-specs (AWAITING_PR) دقیقاً مخزن نوبت بعدی را مشخص می‌سازد.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 2 Remediation_Waves!A2:O200\n🔹 مسیر اتوماسیون و اسکریپت: remediation_waves_tab.py :: sync_open_wave_prs -> dashboard_formulas.py\n🔹 فرمول محاسبه و اثر داوری: INDEX(FILTER(..., O<>\"MERGED\"),1) با محافظ فرمت متنی m/d؛ راهنمای مستقیم مشارکت‌کنندگان.",
+      "waves_solver_progress": "📘 عنوان کامل: پیشرفت کل حل‌کننده امواج اصلاحی (Waves Solver Progress Rollup)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): نسبت برش‌های ادغام‌شده یا استیج‌شده به کل برش‌های امواج و تعداد PRهای آماده ادغام را زنده گزارش می‌کند.\n🧪 مثال خوانش: 12/36 Merged/Staged (2 Ready) یعنی ۱۲ برش نهایی شده و ۲ PR هم‌اکنون آماده مرج است.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 2 Remediation_Waves!O2:O200 <- wave-execution-state.json\n🔹 مسیر اتوماسیون و اسکریپت: remediation_waves_tab.py -> dashboard_formulas.py\n🔹 فرمول محاسبه و اثر داوری: شمارش زنده MERGED + STAGED_ON_STAGING نسبت به کل برش‌ها؛ شاخص سرعت اجرای امواج.",
+      "inquiry_bench_status": "📘 عنوان کامل: وضعیت میز استعلام و سنتز پرامپت (Inquiry Prompt Bench Status)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): موج هدف انتخاب‌شده در تب ۳ و وضعیت تأیید ۱۲ پرسش معماری پیش از تولید پرامپت اجرایی را نمایش می‌دهد.\n🧪 مثال خوانش: GOV-WAVE-01 | 12/12 CONFIRMED یعنی تمام ابهامات معماری موج اول تعیین‌تکلیف شده‌اند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 3 Inquiry_Prompt_Bench!B1 & H1\n🔹 مسیر اتوماسیون و اسکریپت: inquiry_prompt_tab.py & remediation_waves_sync.py\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(Inquiry_Prompt_Bench!B1&\" | \"&Inquiry_Prompt_Bench!H1,\"UNSET\")؛ ورودی سنتز پرامپت.",
+      "dao_had_e_tasar_net_units": "📘 عنوان کامل: خالص واحدهای رأی حد تأثیر دائو (DAO Had-e-Tasar Net Vote Units)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): مجموع وزن مؤثر آرای شهروندان روی پرامپت‌های اجرایی بر اساس الگوریتم تصاعدی حد تأثیر و توکن‌سوزی را نشان می‌دهد.\n🧪 مثال خوانش: عدد 152 یعنی آرای موافق پس از اعمال ضریب سطح شهروندی حد نصاب مثبت ایجاد کرده‌اند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 4 DAO_Prompt_Votes!L2:L200 <- ledger/dao_prompt_votes.json\n🔹 مسیر اتوماسیون و اسکریپت: dao_prompt_discussions.py & citizen_impact_crawler.py\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(SUM(DAO_Prompt_Votes!L2:L200),0)؛ مجوز دموکراتیک اجرای پرامپت در دائو.",
+      "discussions_published_total": "📘 عنوان کامل: کل مقالات دوزبانه منتشرشده در GitHub Discussions (Published Discussions)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تعداد مقالات فنی و مستندات GEO/SEO که توسط پایپ‌لاین رسانه در بخش Discussions منتشر شده‌اند.\n🧪 مثال خوانش: عدد 320 نشان‌دهنده ۳۲۰ مقاله علمی-فنی منتشرشده با لینک عمومی است.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 5 Discussions_Queue!F2:F1000 <- ledger/discussions-publication-queue.json\n🔹 مسیر اتوماسیون و اسکریپت: metarang-media & synthesize_deep_engineering_discussions.py -> core_tabs.py\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(COUNTIF(Discussions_Queue!F2:F1000,\"PUBLISHED*\"),0)؛ شاخص دانش عمومی متن‌باز.",
+      "readme_7lang_synced_repos": "📘 عنوان کامل: همگام‌سازی مستندات ۷ زبانه مخازن (7-Language README Parity)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): نسبت مخازنی که مستندات آن‌ها به هر ۷ زبان رسمی (فارسی، انگلیسی، عربی، روسی، چینی، ترکی، ژاپنی) کاملاً همگام است.\n🧪 مثال خوانش: نسبت کامل N/N یعنی ۱۰۰٪ مخازن فعال دارای پوشش مستندات ۷ زبانه هستند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 8 Repo_Readmes_Master!K2:K200 <- ledger/org-repo-audit-report.json\n🔹 مسیر اتوماسیون و اسکریپت: audit-engine & core_tabs.py :: build_readmes_and_audit_rows\n🔹 فرمول محاسبه و اثر داوری: COUNTIF(Repo_Readmes_Master!K2:K200,\"7/7*\")/COUNTA(A2:A200)؛ ورودی مستقیم شاخص DCR.",
+      "template_schema_active_fields": "📘 عنوان کامل: فیلدهای فعال اسکیمای فرم‌های استاندارد (Active Template Schema Fields)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تعداد فیلدهای ساخت‌یافته در تب ۱۴ که فرم‌های ثبت تسک، باگ و پیشنهاد را در سراسر سازمان استاندارد می‌کنند.\n🧪 مثال خوانش: عدد 48 یعنی ۴۸ فیلد اعتبارسنجی‌شده در قالب‌های Issue فعال است.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 14 Template_Schema!E2:E200 <- schema/template-schema.json\n🔹 مسیر اتوماسیون و اسکریپت: sync_templates_from_schema.py -> operational_tabs.py\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(COUNTA(Template_Schema!E2:E200),0)؛ تضمین صحت متادیتای ورودی تسک‌ها.",
+      "master_backlog_tracked_items": "📘 عنوان کامل: اقلام رهگیری‌شده در بک‌لاگ جامع مهندسی (Master Task Backlog Items)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تعداد کل اپیک‌ها و اقلام نقشه راه مهندسی که همراه با وابستگی‌های پیش‌نیاز و پس‌نیاز در تب ۱۵ مدیریت می‌شوند.\n🧪 مثال خوانش: Done in backlog=35/90 پیشرفت کلان نقشه راه معماری را نشان می‌دهد.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 15 Master_Task_Backlog!B2:B500 <- ledger/master-task-backlog.json\n🔹 مسیر اتوماسیون و اسکریپت: operational_tabs.py :: build_master_task_backlog_rows\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(COUNTA(Master_Task_Backlog!B2:B500),0)؛ منبع محاسبه یال‌های گراف آبشاری نمودار ۱۰۰۳.",
+      "automations_health_rollup": "📘 عنوان کامل: خلاصه سلامت اتوماسیون‌های سازمانی (Automations Health Rollup)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): نسبت سرویس‌ها، ورکرها و گردش‌کارهای کاملاً سالم به کل اتوماسیون‌های ثبت‌شده در تب ۱۶ را نشان می‌دهد.\n🧪 مثال خوانش: 22/24 Healthy (2 Fix) یعنی ۲۲ اتوماسیون سالم‌اند و ۲ مورد نیاز به اصلاح دارند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 16 Automations_Registry!B2:B200 <- ledger/automations-registry.json & apps_script_health.json\n🔹 مسیر اتوماسیون و اسکریپت: operational_tabs.py & workbook_tab_formulas.py\n🔹 فرمول محاسبه و اثر داوری: شمارش IMPLEMENTED_HEALTHY نسبت به کل ردیف‌ها؛ ورودی اصلی شاخص حکمرانی GPI.",
+      "forensic_incident_lessons_logged": "📘 عنوان کامل: درس‌آموخته‌های رخدادهای کالبدشکافی و گاردریل‌ها (Forensic Incident Lessons INC-*)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تعداد رخدادهای عملیاتی مستندشده (مانند INC-01 تا INC-05) که به گاردریل دائمی تست و CI تبدیل شده‌اند تا هرگز تکرار نشوند.\n🧪 مثال خوانش: عدد 5 با Guardrails Active=5 یعنی هر ۵ رخداد گذشته دارای سپر پیشگیرانه فعال‌اند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 11 Forensic_Bugs_Tracker (INC-*) <- ledger/forensic-incident-lessons.json\n🔹 مسیر اتوماسیون و اسکریپت: extended_tabs.py :: build_incident_lesson_rows & matrix_merger.py\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(COUNTIF(Forensic_Bugs_Tracker!A2:A500,\"INC-*\"),0)؛ حافظه ایمنی خودتکامل‌یابنده سازمان.",
+      "audit_version": "📘 عنوان کامل: نسخه جاری ممیزی کلان سازمان (Active Organization Audit Version)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): شناسه آخرین اسنپ‌شات رسمی ۱۰-لایه ثبت‌شده در تب Org_Audit_Snapshots را به‌صورت پویا نمایش می‌دهد.\n🧪 مثال خوانش: AUDIT-v2026.12.19-R3 نشان‌دهنده آخرین خط‌پایه ممیزی تأییدشده است.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 9 Org_Audit_Snapshots!B2:B100 <- ledger/audit-summary-latest.json\n🔹 مسیر اتوماسیون و اسکریپت: audit-engine/engine/ten_layer_auditor.py -> core_tabs.py\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(INDEX(Org_Audit_Snapshots!B2:B100,COUNTA(A2:A100)),\"AUDIT-LIVE\")؛ مرجع تطبیق ممیزی.",
+      "synced_at_utc": "📘 عنوان کامل: زمان آخرین همگام‌سازی ممیزی به UTC (Last Audit Snapshot Timestamp)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): زمان دقیق ثبت آخرین اسنپ‌شات ممیزی در تب ۹ را به وقت جهانی UTC نمایش می‌دهد تا تازگی داده‌ها قابل بررسی باشد.\n🧪 مثال خوانش: 2026-12-27T08:00:32Z زمان دقیق آخرین اسنپ‌شات ثبت‌شده را نشان می‌دهد.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 9 Org_Audit_Snapshots!C2:C100 <- ledger/audit-summary-latest.json\n🔹 مسیر اتوماسیون و اسکریپت: push_master_sheet_gcp.py & compile_sheets_manifest.py\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(INDEX(Org_Audit_Snapshots!C2:C100,COUNTA(A2:A100)),\"LIVE\")؛ شاخص تازگی تله‌متری."
+    },
+    "zone_b_headers": {
+      "0": "📘 عنوان کامل: بخش ب: شاخص‌های نبض اجرایی و کنترل آماری (Zone B Executive Pulse KPIs)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): این جدول ۸ شاخص حیاتی سلامت فنی و حکمرانی سازمان را با کنترل فرآیند آماری (SPC) پایش می‌کند.\n🧪 مثال خوانش: اگر شاخصی از باند کنترل خارج شود، رنگ وضعیت آن فوراً هشدار می‌دهد.\n🔹 مبدأ داده (Repo / API / Ledger): Tier-2 FEEDER_ZSCORE_CONTROL & Sibling Tabs\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py :: build_dynamic_zone_b_rows\n🔹 فرمول محاسبه و اثر داوری: لنگر بخش ZONE_B_EXECUTIVE_PULSE_KPIS؛ ردیف‌های زیرین به فیدر آماری لایه ۲ متصل‌اند.",
+      "1": "📘 عنوان کامل: مقدار زنده شاخص کلیدی (KPI Live Value)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): مقدار واقعی و لحظه‌ای شاخص (مثلاً درصد سلامت اتوماسیون‌ها یا پوشش CI) را از فیدر لایه ۲ می‌خواند.\n🧪 مثال خوانش: مقدار 95.8 یعنی شاخص موردنظر در سطح ۹۵.۸ درصد قرار دارد.\n🔹 مبدأ داده (Repo / API / Ledger): Dashboard_Summary Tier-2 FEEDER_ZSCORE_CONTROL Col G\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(G<row>,0)؛ عدد پایه برای محاسبه انحراف معیار استاندارد (Z-Score).",
+      "2": "📘 عنوان کامل: باند کنترل آماری دو سیگما (±2σ Control Band)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): محدوده مجاز نوسان طبیعی شاخص را نشان می‌دهد؛ در آمار مهندسی، نوسان بین منفی ۲ تا مثبت ۲ انحراف معیار (±2σ) طبیعی است.\n🧪 مثال خوانش: +/-2.0s Band [-2,2] یعنی تا وقتی امتیاز Z بین -2 و +2 باشد فرآیند تحت کنترل است.\n🔹 مبدأ داده (Repo / API / Ledger): FEEDER_ZSCORE_CONTROL Cols C..D (±2σ & ±3σ)\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py :: build_dynamic_zone_b_rows\n🔹 فرمول محاسبه و اثر داوری: باند کنترل شوهارت (±2σ هشدار زرد، فراتر از ±3σ خارج از کنترل).",
+      "3": "📘 عنوان کامل: امتیاز استاندارد انحراف از هدف (Z-Score / Sigma Distance)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): نشان می‌دهد مقدار فعلی شاخص چند «انحراف معیار (σ)» با مقدار هدف استاندارد فاصله دارد؛ عدد نزدیک صفر یا مثبت یعنی عالی.\n🧪 مثال خوانش: z = 0.75 یعنی عملکرد شاخص ۰.۷۵ انحراف معیار بهتر از خط‌پایه هدف است.\n🔹 مبدأ داده (Repo / API / Ledger): FEEDER_ZSCORE_CONTROL Col B\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py\n🔹 فرمول محاسبه و اثر داوری: فرمول استانداردسازی (مقدار زنده منهای هدف تقسیم بر سیگما)؛ معیار تصمیم‌گیری وضعیت کنترل.",
+      "4": "📘 عنوان کامل: وضعیت کنترل فرآیند (Statistical Control Status)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): بر اساس قدرمطلق امتیاز Z به‌طور خودکار وضعیت شاخص را در سه سطح IN_CONTROL، WARN_2SIGMA یا OUT_OF_CONTROL طبقه‌بندی می‌کند.\n🧪 مثال خوانش: IN_CONTROL (سبز) یعنی |z| <= 2 و سیستم در وضعیت پایدار و ایمن کار می‌کند.\n🔹 مبدأ داده (Repo / API / Ledger): Dashboard_Summary Zone B Col D (ABS(z_score))\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py & dashboard_theme.py\n🔹 فرمول محاسبه و اثر داوری: =IF(ABS(D)<=2,\"IN_CONTROL\",IF(ABS(D)<=3,\"WARN_2SIGMA\",\"OUT_OF_CONTROL\")).",
+      "5": "📘 عنوان کامل: هم‌ترازی حفاظت شاخه مخازن (Branch Protection Parity)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): نسبت مخازنی که قوانین قفل شاخه اصلی و گیت‌های اجباری داوری روی آن‌ها کاملاً فعال است را نشان می‌دهد.\n🧪 مثال خوانش: عبارت Protected بدون شکاف ADMINLOCK یعنی هیچ مخزنی بدون سپر حفاظتی رها نشده است.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 6 Repo_Registry & Tab 2 Remediation_Waves (*ADMINLOCK*)\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py :: _BRANCH_PARITY_TEXT\n🔹 فرمول محاسبه و اثر داوری: تعداد کل مخازن منهای برش‌های باز *ADMINLOCK* تقسیم بر کل مخازن فعال.",
+      "6": "📘 عنوان کامل: روند گرافیکی مینیاتوری (Inline Sparkline Trend)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): یک نمودار خطی کوچک درون سلول رسم می‌کند تا جایگاه مقدار فعلی و حدود کنترل ±2σ/±3σ در یک نگاه دیده شود.\n🧪 مثال خوانش: خط روند یکنواخت درون سلول کمک می‌کند نوسان شاخص را بدون اسکرول به پایین ببینید.\n🔹 مبدأ داده (Repo / API / Ledger): FEEDER_ZSCORE_CONTROL / FEEDER_BURNDOWN_FAN Series\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py\n🔹 فرمول محاسبه و اثر داوری: =SPARKLINE(...) ثبت‌شده در SEALED_FORMULAS.",
+      "7": "📘 عنوان کامل: یادداشت تفسیری زنده شاخص (Live Bilingual KPI Summary)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): خلاصه متنی مقدار زنده، امتیاز Z و وضعیت کنترل شاخص را به زبان انتخاب‌شده در H1 نمایش می‌دهد.\n🧪 مثال خوانش: در حالت 🇮🇷 IR، مقدار زنده و امتیاز z با برچسب فارسی خوانا نمایش داده می‌شود.\n🔹 مبدأ داده (Repo / API / Ledger): Zone B Cols A, D, E & Tier-2 Col G\n🔹 مسیر اتوماسیون و اسکریپت: page1_hover_and_i18n.py & dashboard_feeder_formulas.py\n🔹 فرمول محاسبه و اثر داوری: =IF($H$1=\"🇮🇷 IR\", ...)؛ هماهنگ با کپسول زبان H1."
+    },
+    "zone_b_kpis": {
+      "KPI_GPI": "📘 عنوان کامل: شاخص نبض حکمرانی (GPI — Governance Pulse Index)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): میانگین وزنی سلامت تمام اتوماسیون‌ها و پایپ‌لاین‌های حکمرانی ثبت‌شده در تب ۱۶ است (سالم کامل=۱۰۰٪، نیازمند اصلاح=۷۵٪).\n🧪 مثال خوانش: GPI=93.5 با z=+2.12 (WARN_2SIGMA یا IN_CONTROL) نشان‌دهنده سلامت بالای اتوماسیون‌های سازمان است.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 16 Automations_Registry!B2:B200\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py :: z_specs[GPI]\n🔹 فرمول محاسبه و اثر داوری: (Healthy + 0.75*NeedsFix)*100 / TotalAutomations؛ خط‌پایه هدف ۸۵٪ با σ=4.",
+      "KPI_CDR": "📘 عنوان کامل: نرخ پوشش و تحویل گیت‌های یکپارچه (CDR — CI/CD Enforcement Rate)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): درصد مخازن فعالی که به موتور مرکزی گیت‌های امنیتی و کیفیتی ci-actions@v2 متصل و مجهز هستند.\n🧪 مثال خوانش: CDR=100 یعنی ۱۰۰٪ مخازن سازمان تحت پوشش ۴ گیت اجباری ci-actions@v2 قرار دارند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 6 Repo_Registry!H2:H200 (ci-actions@v2*)\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py :: z_specs[CDR]\n🔹 فرمول محاسبه و اثر داوری: COUNTIF(Repo_Registry!H,\"ci-actions@v2*\")*100 / TotalRepos؛ هدف ۹۸٪ با σ=2.",
+      "KPI_AOR": "📘 عنوان کامل: نرخ قفل‌شدگی الگوریتم‌های هسته (AOR — Algorithm AST-Lock Rate)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): درصد الگوریتم‌های ثبت‌شده سازمان که اثرانگشت درخت نحو (AST) آن‌ها در حالت LOCKED قرار دارد.\n🧪 مثال خوانش: AOR=100 یعنی تمام الگوریتم‌های حیاتی در برابر دستکاری غیرمجاز قفل شده‌اند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 13 Core_Algorithms_Registry!F2:F200 (LOCKED)\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py :: z_specs[AOR]\n🔹 فرمول محاسبه و اثر داوری: COUNTIF(Core_Algorithms_Registry!F,\"LOCKED\")*100 / TotalAlgos؛ پشتوانه گیت CG-ALGO-01.",
+      "KPI_TTFG": "📘 عنوان کامل: میانگین زمان رسیدن به اولین گیت (TTFG — Time-To-First-Gate Hours)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تخمین زمان انتظار (به ساعت) از لحظه ثبت تسک در هاب تا عبور از اولین حلقه گیت‌های خودکار بر اساس تراکم صف باز.\n🧪 مثال خوانش: TTFG=4.2 ساعت با z=+0.38 یعنی صف تسک‌ها روان است و گلوگاه بررسی وجود ندارد.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 7 Issues_Queue!G2:G1000 (IN_HUB ratio)\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py :: z_specs[TTFG]\n🔹 فرمول محاسبه و اثر داوری: 3.5 + 4.5*(IN_HUB / TotalTasks)؛ هرچه کمتر باشد بهتر است (هدف ۴.۵ ساعت، σ=0.8).",
+      "KPI_BRI": "📘 عنوان کامل: شاخص شعاع انفجار معماری (BRI — Architectural Blast Radius Index)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): میانگین امتیاز ریسک سرایت تغییر در ۱۲ مخزن اولویت‌دار امواج بر اساس تعداد وابستگان پیش‌نیاز و پس‌نیاز در گراف کد.\n🧪 مثال خوانش: BRI=34.5 (کمتر از ۵۲) یعنی تغییرات در امواج کوچک ایزوله شده و خطر شکست زنجیره‌ای پایین است.\n🔹 مبدأ داده (Repo / API / Ledger): Tier-2 FEEDER_DAG_CASCADE Col B (Tab 2 & Tab 15)\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py :: z_specs[BRI]\n🔹 فرمول محاسبه و اثر داوری: AVERAGE(FEEDER_DAG_CASCADE!B)؛ هرچه کمتر از ۵۲ باشد امتیاز Z مثبت‌تر و ایمن‌تر است.",
+      "KPI_CCR": "📘 عنوان کامل: نرخ بسته‌شدن یافته‌های بحرانی (CCR — Critical Closure Rate)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): درصد یافته‌های کالبدشکافی که از وضعیت باز بحرانی (CRITICAL CREATED) خارج و تعیین‌تکلیف یا رفع شده‌اند.\n🧪 مثال خوانش: CCR=96.0 یعنی تقریباً تمام باگ‌های بحرانی شناسایی‌شده مهار و بسته شده‌اند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 11 Forensic_Bugs_Tracker!C2:C500 & H2:H500\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py :: z_specs[CCR]\n🔹 فرمول محاسبه و اثر داوری: (TotalFindings - OpenCriticalCreated)*100 / TotalFindings؛ هدف ۸۲٪ با σ=5.",
+      "KPI_DCR": "📘 عنوان کامل: نرخ پوشش مستندات چندزبانه (DCR — Documentation Coverage Rate)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): درصد همگام‌سازی README هفت‌زبانه و وضعیت استیج مستندات در کل مخازن فعال سازمان را می‌سنجد.\n🧪 مثال خوانش: DCR=98.5 یعنی مستندات مخازن در هر ۷ زبان استاندارد سازمان به‌روز و هم‌تراز هستند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 8 Repo_Readmes_Master!I2:K200\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py :: z_specs[DCR]\n🔹 فرمول محاسبه و اثر داوری: (Count7of7 + CountStaged)*50 / TotalRepos؛ هدف ۹۵٪ با σ=4.",
+      "KPI_BRANCH_PARITY": "📘 عنوان کامل: شاخص هم‌ترازی قفل شاخه اصلی (Branch Protection Parity KPI)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): کنترل می‌کند که هیچ مخزنی شکاف باز ADMINLOCK نداشته باشد و حفاظت شاخه main در کل ناوگان یکدست باشد.\n🧪 مثال خوانش: 100% Enforced با z=0.00 یعنی هیچ مخزنی شکاف حفاظتی شاخه ندارد.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 6 Repo_Registry & Tab 2 Remediation_Waves (*ADMINLOCK*)\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py :: build_dynamic_zone_b_rows\n🔹 فرمول محاسبه و اثر داوری: -0.4 * UnmergedAdminLockSlices؛ هر شکاف باز امتیاز Z را منفی می‌کند."
+    },
+    "zone_d_headers": {
+      "0": "📘 عنوان کامل: بخش د: رده‌بندی ۸ شاخه علمی متارنگ (Zone D Science Taxonomy)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): کل مخازن و الگوریتم‌های سازمان را در ۸ حوزه تخصصی علوم کامپیوتر (SCI-01 تا SCI-08) تفکیک و ارزیابی آماری می‌کند.\n🧪 مثال خوانش: دانشجویان می‌توانند بر اساس علاقه علمی خود، سلامت و حجم کار هر شاخه را در این جدول مقایسه کنند.\n🔹 مبدأ داده (Repo / API / Ledger): schema/repo-registry.json & probabilistic_engine.py :: SCI_BRANCHES\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_formulas.py :: build_zone_d_sci_rows\n🔹 فرمول محاسبه و اثر داوری: لنگر ZONE_D_SCIENCE_TAXONOMY؛ تغذیه‌کننده نمودارهای بیزین ۱۰۰۱ و آنتروپی ۱۰۰۵.",
+      "1": "📘 عنوان کامل: عنوان شاخه علمی-مهندسی (Science Branch Title)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): نام کامل حوزه علمی مربوط به کد SCI-01 تا SCI-08 را بر اساس کپسول زبان H1 به فارسی یا انگلیسی نمایش می‌دهد.\n🧪 مثال خوانش: در حالت 🇮🇷 IR، برای SCI-01 عبارت «هوش مصنوعی عاملی و داوری چندعامله» نمایش داده می‌شود.\n🔹 مبدأ داده (Repo / API / Ledger): schema/page1-hover-notes-and-i18n.json :: zone_d_branches\n🔹 مسیر اتوماسیون و اسکریپت: page1_hover_and_i18n.py -> dashboard_formulas.py\n🔹 فرمول محاسبه و اثر داوری: =IF($H$1=\"🇮🇷 IR\", <عنوان فارسی>, <عنوان انگلیسی>) ثبت‌شده در SEALED_FORMULAS.",
+      "2": "📘 عنوان کامل: تعداد مخازن شاخه علمی (Branch Repository Count)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تعداد مخازن فعالی که بر اساس برچسب دامنه علمی در این شاخه تخصصی قرار می‌گیرند.\n🧪 مثال خوانش: عدد 5 یعنی ۵ مخزن از کل ناوگان سازمان در این شاخه علمی فعالیت می‌کنند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 6 Repo_Registry!E2:E200 & Tab 8 Repo_Readmes_Master\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py :: SCI_REPO_FORMULAS\n🔹 فرمول محاسبه و اثر داوری: فرمول زنده COUNTIF/COUNTIFS روی دامنه مخازن؛ ورودی پارامتر آلفای توزیع بتا.",
+      "3": "📘 عنوان کامل: تعداد الگوریتم‌های هسته شاخه (Branch Core Algorithm Count)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تعداد الگوریتم‌های ثبت‌شده در تب ۱۳ که متعلق به مخازن این شاخه علمی هستند.\n🧪 مثال خوانش: عدد 9 یعنی ۹ الگوریتم قفل‌شده AST در این شاخه علمی پیاده‌سازی شده است.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 13 Core_Algorithms_Registry!C2:C200\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py :: SCI_ALGO_FORMULAS\n🔹 فرمول محاسبه و اثر داوری: COUNTIF روی نام مخازن شاخه در تب ۱۳؛ شاخص تراکم الگوریتمی شاخه.",
+      "4": "📘 عنوان کامل: میانگین اعتبار پسین بیزین (Bayesian Beta Credibility Mean)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): احتمال اعتبار و پایداری گیت‌های شاخه را با مدل آماری توزیع بتا Beta(α, β) بین ۰ و ۱ تخمین می‌زند؛ نزدیک ۱ یعنی بسیار پایدار.\n🧪 مثال خوانش: عدد 0.91 یعنی بر اساس شواهد مخازن، الگوریتم‌ها و کمبود باگ باز، اعتبار شاخه ۹۱٪ است.\n🔹 مبدأ داده (Repo / API / Ledger): Tier-2 FEEDER_BETA_POSTERIORS Col B (Chart 1001)\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py :: build_dynamic_tier2_feeders\n🔹 فرمول محاسبه و اثر داوری: α / (α + β) که α از تعداد مخزن/الگوریتم و β از سیگنال‌های باز موج تغذیه می‌شود.",
+      "5": "📘 عنوان کامل: آنتروپی نرمال‌شده شانون (Normalized Shannon Specialist Entropy)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): توزیع متوازن بار مهندسی و تنوع متخصصان شاخه را با فرمول آنتروپی اطلاعات شانون بین ۰.۳۵ تا ۰.۹۶ می‌سنجد.\n🧪 مثال خوانش: عدد 0.78 نشان‌دهنده توزیع سالم دانش و نبود تک‌نقطه شکست انسانی در این شاخه است.\n🔹 مبدأ داده (Repo / API / Ledger): Tier-2 FEEDER_SHANNON_ENTROPY Col B (Chart 1005)\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py :: build_dynamic_tier2_feeders\n🔹 فرمول محاسبه و اثر داوری: LN(1 + Repos + Algos/2) / LN(2 + Specialists + OpenWaves) محدودشده در بازه [0.35, 0.96].",
+      "6": "📘 عنوان کامل: برش‌های موج اصلاحی باز شاخه (Open Wave Slices in Branch)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تعداد ردیف‌های موج اصلاحی ادغام‌نشده در تب ۲ که متعلق به این شاخه علمی هستند.\n🧪 مثال خوانش: عدد 0 یعنی تمام امواج اصلاحی این شاخه علمی با موفقیت ادغام شده‌اند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 2 Remediation_Waves!D2:D200 & O2:O200\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_formulas.py :: build_zone_d_sci_rows\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(COUNTIFS(Remediation_Waves!D$2:D$200,A<r>,O$2:O$200,\"<>MERGED\"),0).",
+      "7": "📘 عنوان کامل: میانگین امتیاز بحرانیت امواج باز (Mean Open Wave Criticality Score)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): میانگین امتیاز اولویت بحرانی (۰ تا ۱۰۰) برش‌های باز این شاخه در تب Remediation_Waves را محاسبه می‌کند.\n🧪 مثال خوانش: عدد 58.5 یعنی برش‌های باز این شاخه اولویت متوسط رو به بالا دارند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 2 Remediation_Waves!C2:C200\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_formulas.py :: build_zone_d_sci_rows\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(ROUND(AVERAGEIFS(Remediation_Waves!C$2:C$200,D$2:D$200,A<r>,O$2:O$200,\"<>MERGED\"),2),0)."
+    },
+    "zone_d_sci": {
+      "SCI-01": "📘 عنوان کامل: SCI-01 — هوش مصنوعی عاملی و داوری چندعامله (Agentic AI & Multi-Agent Arbitration)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): مخازن سرور MCP، موتور NPC هوشمند و انتشار رسانه خودکار که هسته هوش عاملی و داوری چندعامله سازمان را می‌سازند.\n🧪 مثال خوانش: ردیف SCI-01 تعداد مخازن، الگوریتم‌ها، اعتبار بیزین و آنتروپی شانون این شاخه را به‌صورت زنده نشان می‌دهد.\n🔹 مبدأ داده (Repo / API / Ledger): Tabs 2, 6, 8, 13 (Repo_Registry, Repo_Readmes_Master, Core_Algorithms, Remediation_Waves)\n🔹 مسیر اتوماسیون و اسکریپت: probabilistic_engine.py & dashboard_formulas.py :: build_zone_d_sci_rows\n🔹 فرمول محاسبه و اثر داوری: محاسبه زنده تعداد مخزن/الگوریتم و اتصال به فیدرهای بتا (۱۰۰۱) و آنتروپی شانون (۱۰۰۵).",
+      "SCI-02": "📘 عنوان کامل: SCI-02 — زبان‌های صوری، کامپایلر MFL و گراف کد (Formal Languages, MFL Compiler & Code Graph)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): کامپایلر زبان بنیادی چندجهانی (MFL)، گراف کد، الگوریتم‌های هسته، قراردادهای مشترک و SDK پایه سازمان.\n🧪 مثال خوانش: ردیف SCI-02 تعداد مخازن، الگوریتم‌ها، اعتبار بیزین و آنتروپی شانون این شاخه را به‌صورت زنده نشان می‌دهد.\n🔹 مبدأ داده (Repo / API / Ledger): Tabs 2, 6, 8, 13 (Repo_Registry, Repo_Readmes_Master, Core_Algorithms, Remediation_Waves)\n🔹 مسیر اتوماسیون و اسکریپت: probabilistic_engine.py & dashboard_formulas.py :: build_zone_d_sci_rows\n🔹 فرمول محاسبه و اثر داوری: محاسبه زنده تعداد مخزن/الگوریتم و اتصال به فیدرهای بتا (۱۰۰۱) و آنتروپی شانون (۱۰۰۵).",
+      "SCI-03": "📘 عنوان کامل: SCI-03 — اقتصاد رمزارزی، دیفای و حکمرانی دائو (Cryptoeconomics, DeFi & DAO Governance)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): قراردادهای هوشمند توکن‌های PSC/PSD، استخر نقدینگی دیفای، سطوح شهروندی، دارایی‌های حاکمیتی و رأی‌گیری دائو.\n🧪 مثال خوانش: ردیف SCI-03 تعداد مخازن، الگوریتم‌ها، اعتبار بیزین و آنتروپی شانون این شاخه را به‌صورت زنده نشان می‌دهد.\n🔹 مبدأ داده (Repo / API / Ledger): Tabs 2, 6, 8, 13 (Repo_Registry, Repo_Readmes_Master, Core_Algorithms, Remediation_Waves)\n🔹 مسیر اتوماسیون و اسکریپت: probabilistic_engine.py & dashboard_formulas.py :: build_zone_d_sci_rows\n🔹 فرمول محاسبه و اثر داوری: محاسبه زنده تعداد مخزن/الگوریتم و اتصال به فیدرهای بتا (۱۰۰۱) و آنتروپی شانون (۱۰۰۵).",
+      "SCI-04": "📘 عنوان کامل: SCI-04 — محاسبات فضایی، هندسه سه‌بعدی و GIS خودمختار (Spatial Computing, 3D Geometry & Autonomous GIS)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): کلاینت و سرور دنیای سه‌بعدی، مدل‌های سه‌بعدی، نقشه‌های جغرافیایی GIS و فروشگاه سه‌بعدی متارنگ.\n🧪 مثال خوانش: ردیف SCI-04 تعداد مخازن، الگوریتم‌ها، اعتبار بیزین و آنتروپی شانون این شاخه را به‌صورت زنده نشان می‌دهد.\n🔹 مبدأ داده (Repo / API / Ledger): Tabs 2, 6, 8, 13 (Repo_Registry, Repo_Readmes_Master, Core_Algorithms, Remediation_Waves)\n🔹 مسیر اتوماسیون و اسکریپت: probabilistic_engine.py & dashboard_formulas.py :: build_zone_d_sci_rows\n🔹 فرمول محاسبه و اثر داوری: محاسبه زنده تعداد مخزن/الگوریتم و اتصال به فیدرهای بتا (۱۰۰۱) و آنتروپی شانون (۱۰۰۵).",
+      "SCI-05": "📘 عنوان کامل: SCI-05 — سیستم‌های توزیع‌شده پرتوان و احراز هویت مستقل (SSO) (High-Throughput Distributed Systems & Sovereign SSO)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): میکروسرویس‌های هسته، هسته احراز هویت متمرکز SSO، سرویس FAQ، پنل مدیریت و روتر اعلان بله-گیت‌هاب.\n🧪 مثال خوانش: ردیف SCI-05 تعداد مخازن، الگوریتم‌ها، اعتبار بیزین و آنتروپی شانون این شاخه را به‌صورت زنده نشان می‌دهد.\n🔹 مبدأ داده (Repo / API / Ledger): Tabs 2, 6, 8, 13 (Repo_Registry, Repo_Readmes_Master, Core_Algorithms, Remediation_Waves)\n🔹 مسیر اتوماسیون و اسکریپت: probabilistic_engine.py & dashboard_formulas.py :: build_zone_d_sci_rows\n🔹 فرمول محاسبه و اثر داوری: محاسبه زنده تعداد مخزن/الگوریتم و اتصال به فیدرهای بتا (۱۰۰۱) و آنتروپی شانون (۱۰۰۵).",
+      "SCI-06": "📘 عنوان کامل: SCI-06 — امنیت سایبری بدون استثنا و صفحه کنترل HTTP/3 (Zero-Override Cybersecurity & HTTP/3 Control-Plane)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): دروازه امنیتی QUIC/HTTP3 با mTLS، موتور مرکزی گیت‌های امنیتی ci-actions و موتور ممیزی ۱۰-لایه audit-engine.\n🧪 مثال خوانش: ردیف SCI-06 تعداد مخازن، الگوریتم‌ها، اعتبار بیزین و آنتروپی شانون این شاخه را به‌صورت زنده نشان می‌دهد.\n🔹 مبدأ داده (Repo / API / Ledger): Tabs 2, 6, 8, 13 (Repo_Registry, Repo_Readmes_Master, Core_Algorithms, Remediation_Waves)\n🔹 مسیر اتوماسیون و اسکریپت: probabilistic_engine.py & dashboard_formulas.py :: build_zone_d_sci_rows\n🔹 فرمول محاسبه و اثر داوری: محاسبه زنده تعداد مخزن/الگوریتم و اتصال به فیدرهای بتا (۱۰۰۱) و آنتروپی شانون (۱۰۰۵).",
+      "SCI-07": "📘 عنوان کامل: SCI-07 — تعامل انسان و رایانه، سیستم طراحی و چندزبانگی ۷ زبانه (HCI, Design Systems & 7-Language i18n)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): سیستم طراحی UI/UX، موتور ترجمه ۷ زبانه i18n-engine و برنامه‌های وب Next.js و React شهروندان.\n🧪 مثال خوانش: ردیف SCI-07 تعداد مخازن، الگوریتم‌ها، اعتبار بیزین و آنتروپی شانون این شاخه را به‌صورت زنده نشان می‌دهد.\n🔹 مبدأ داده (Repo / API / Ledger): Tabs 2, 6, 8, 13 (Repo_Registry, Repo_Readmes_Master, Core_Algorithms, Remediation_Waves)\n🔹 مسیر اتوماسیون و اسکریپت: probabilistic_engine.py & dashboard_formulas.py :: build_zone_d_sci_rows\n🔹 فرمول محاسبه و اثر داوری: محاسبه زنده تعداد مخزن/الگوریتم و اتصال به فیدرهای بتا (۱۰۰۱) و آنتروپی شانون (۱۰۰۵).",
+      "SCI-08": "📘 عنوان کامل: SCI-08 — حکمرانی محاسباتی، توپولوژی گراف و عملیات دفتر کل (Computational Governance, Graph Topology & Ledger Ops)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): هاب مرکزی تسک و دفتر کل (task-hub)، توپولوژی مخازن، قانون اساسی اجرایی (executive-specs) و پروفایل سازمانی .github.\n🧪 مثال خوانش: ردیف SCI-08 تعداد مخازن، الگوریتم‌ها، اعتبار بیزین و آنتروپی شانون این شاخه را به‌صورت زنده نشان می‌دهد.\n🔹 مبدأ داده (Repo / API / Ledger): Tabs 2, 6, 8, 13 (Repo_Registry, Repo_Readmes_Master, Core_Algorithms, Remediation_Waves)\n🔹 مسیر اتوماسیون و اسکریپت: probabilistic_engine.py & dashboard_formulas.py :: build_zone_d_sci_rows\n🔹 فرمول محاسبه و اثر داوری: محاسبه زنده تعداد مخزن/الگوریتم و اتصال به فیدرهای بتا (۱۰۰۱) و آنتروپی شانون (۱۰۰۵)."
+    },
+    "zone_c_and_feeders": {
+      "ZONE_C_EMBEDDED_CHARTS_DECK:0": "📘 عنوان کامل: بخش ج: عرشه ۶ نمودار تحلیلی تعبیه‌شده (Zone C Embedded Charts Deck)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): این ناحیه بوم رزروشده ۲۱ ردیفی (با ارتفاع ۴۴ پیکسل) است که ۶ نمودار زنده ۱۰۰۱ تا ۱۰۰۶ بدون هم‌پوشانی روی آن قرار می‌گیرند.\n🧪 مثال خوانش: نمودارها از داده‌های جمع‌شده لایه ۲ با استراتژی SHOW_ALL تغذیه می‌شوند تا صفحه تمیز بماند.\n🔹 مبدأ داده (Repo / API / Ledger): Tier-2 Feeders (Rows below Zone C) -> Charts 1001..1006\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_charts.py :: CHART_DEFS & build_dashboard_visual_requests\n🔹 فرمول محاسبه و اثر داوری: ۶ نمودار ۶۶۰×۲۷۲ پیکسلی در چیدمان ۳×۲ با استراتژی hiddenDimensionStrategy=SHOW_ALL.",
+      "ZONE_C_EMBEDDED_CHARTS_DECK:1": "📘 عنوان کامل: ناحیه لنگر نمودارهای ۱۰۰۱ تا ۱۰۰۶ (Charts 1001..1006 Anchor Region)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): نقطه شروع مختصات لنگر برای جفت‌نمودارهای چپ (ستون A) و راست (ستون E) در بوم گرافیکی صفحه اول است.\n🧪 مثال خوانش: هر ردیف از ۳ طبقه نمودار دقیقاً ۷ ردیف ۴۴ پیکسلی (۳۰۸ پیکسل) فضای عمودی اختصاصی دارد.\n🔹 مبدأ داده (Repo / API / Ledger): dashboard_charts.py :: build_dashboard_visual_requests\n🔹 مسیر اتوماسیون و اسکریپت: push_master_sheet_gcp.py -> Sheets API addChart/updateChartSpec\n🔹 فرمول محاسبه و اثر داوری: فرمول دوزبانه عنوان فرعی بوم؛ مستقل از داده‌های عددی نمودارها.",
+      "ZONE_C_EMBEDDED_CHARTS_DECK:2": "📘 عنوان کامل: بوم ۲۱ ردیفی رزروشده بالای لایه ۲ (21 Reserved 44px Canvas Rows)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): این ۲۱ ردیف خالی تضمین می‌کنند که ۶ نمودار هرگز روی جداول بخش الف، ب یا د نیفتند و خوانایی حفظ شود.\n🧪 مثال خوانش: ارتفاع هر ردیف بوم توسط تم گرافیکی روی ۴۴ پیکسل تنظیم و قفل می‌شود.\n🔹 مبدأ داده (Repo / API / Ledger): dashboard_theme.py :: ZONE_C_ROW_HEIGHT_PX = 44\n🔹 مسیر اتوماسیون و اسکریپت: build_navy_teal_theme_requests -> updateDimensionProperties\n🔹 فرمول محاسبه و اثر داوری: فضای ایزوله بصری بین جدول شاخه‌های علمی (Zone D) و فیدرهای آماری لایه ۲.",
+      "TIER_2_STATISTICAL_FEEDERS_START:0": "📘 عنوان کامل: شروع لایه ۲: جداول فیدر آماری جمع‌شونده (Tier-2 Statistical Feeders)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): ردیف‌های زیر این نوار در یک گروه جمع‌شده (Collapsed Row Group) قرار دارند و موتور ریاضی ۶ نمودار بالا را تشکیل می‌دهند.\n🧪 مثال خوانش: با بازکردن علامت + کنار شماره ردیف در گوگل‌شیت، تمام جداول عددی پشت نمودارها قابل مشاهده و ممیزی است.\n🔹 مبدأ داده (Repo / API / Ledger): Dashboard_Summary Tier-2 Feeders\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py & dashboard_charts.py\n🔹 فرمول محاسبه و اثر داوری: گروه ردیف جمع‌شده با SHOW_ALL تا نمودارها حتی در حالت بسته نیز کامل رسم شوند.",
+      "FEEDER_BETA_POSTERIORS:0": "📘 عنوان کامل: فیدر ۱۰۰۱: توزیع پسین بیزین و فاصله اطمینان ۹۵٪ (Chart 1001 Beta Feeder)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): پارامترهای آلفا، بتا، میانگین اعتبار پسین و کران بالا/پایین فاصله اطمینان ۹۵٪ را برای شاخه‌های SCI-01..08 محاسبه می‌کند.\n🧪 مثال خوانش: فاصله اطمینان باریک‌تر و میانگین نزدیک به ۱ نشان‌دهنده بلوغ مهندسی بالاتر شاخه است.\n🔹 مبدأ داده (Repo / API / Ledger): Zone D Repo/Algo counts & Tab 2 Remediation_Waves\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py :: FEEDER_BETA_POSTERIORS\n🔹 فرمول محاسبه و اثر داوری: محاسبه زنده Beta(α,β) و کران‌های ±1.96*SE؛ منبع داده نمودار ترکیبی ۱۰۰۱.",
+      "FEEDER_MARKOV_LIFECYCLE:0": "📘 عنوان کامل: فیدر ۱۰۰۲: زنجیره مارکوف چرخه عمر تسک و ریسک نقض SLA (Chart 1002 Markov Feeder)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): چهار مرحله چرخه عمر تسک (بک‌لاگ، زمان‌بندی، در جریان، داوری) را مدل‌سازی کرده و احتمال تکمیل و خطر نقض SLA ۲۴ ساعته را می‌سنجد.\n🧪 مثال خوانش: هرچه احتمال تکمیل (completion_prob) به ۰.۹۹ نزدیک‌تر باشد، جریان تحویل روان‌تر است.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 7 Issues_Queue & Tab 2 Remediation_Waves\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py :: FEEDER_MARKOV_LIFECYCLE\n🔹 فرمول محاسبه و اثر داوری: مدل زنجیره مارکوف جاذب با گام‌های مورد انتظار و نرخ خطر ۲۴ ساعته؛ منبع نمودار ۱۰۰۲.",
+      "FEEDER_DAG_CASCADE:0": "📘 عنوان کامل: فیدر ۱۰۰۳: ریسک آبشاری گراف وابستگی و شعاع انفجار (Chart 1003 DAG Feeder)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): برای ۱۲ مخزن اولویت‌دار در امواج اصلاحی، امتیاز شعاع انفجار (BRI) و احتمال سرایت خطا در گراف وابستگی را حساب می‌کند.\n🧪 مثال خوانش: مخازن هسته‌ای که وابستگان پس‌نیاز بیشتری در تب ۱۵ دارند، امتیاز BRI بالاتری می‌گیرند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 2 Remediation_Waves, Tab 13 Core_Algorithms & Tab 15 Master_Task_Backlog\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py :: FEEDER_DAG_CASCADE\n🔹 فرمول محاسبه و اثر داوری: تابع نمایی اشباع 100*(1-EXP(...)) روی بحرانیت و یال‌های گراف؛ منبع نمودار ۱۰۰۳.",
+      "FEEDER_BURNDOWN_FAN:0": "📘 عنوان کامل: فیدر ۱۰۰۴: بادبزن شبیه‌سازی مونت‌کارلو کاهش بدهی فنی (Chart 1004 Burn-Down Fan)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): مسیر پیش‌بینی کاهش سیگنال‌های باز را در افق ۰ تا ۴۵ روزه در سه سناریوی میانه (P50)، محتاطانه (P80) و بدبینانه (P95) رسم می‌کند.\n🧪 مثال خوانش: در افق D30 یا D45 رسیدن P50 به صفر یعنی بدهی فنی فعلی ظرف یک ماه آینده تسویه می‌شود.\n🔹 مبدأ داده (Repo / API / Ledger): Dashboard_Summary B13 (Open Signals), B12, B6 & Tab 2 MERGED count\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py :: FEEDER_BURNDOWN_FAN\n🔹 فرمول محاسبه و اثر داوری: سرعت روزانه پویا همراه با باند عدم‌قطعیت جذر زمان (0.84σ و 1.65σ)؛ منبع نمودار مساحتی ۱۰۰۴.",
+      "FEEDER_SHANNON_ENTROPY:0": "📘 عنوان کامل: فیدر ۱۰۰۵: آنتروپی شانون متخصصان و تراکم الگوریتمی (Chart 1005 Entropy Feeder)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): نسبت توزیع متخصصان، سهم مخازن، سهم یافته‌ها و تراکم الگوریتم به مخزن را برای ۸ شاخه علمی محاسبه می‌کند.\n🧪 مثال خوانش: تراکم الگوریتمی بالا همراه با آنتروپی متعادل نشان‌دهنده شاخه علمی غنی و پایدار است.\n🔹 مبدأ داده (Repo / API / Ledger): Zone D, Tab 7 Issues_Queue & Tab 2 Remediation_Waves\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py :: FEEDER_SHANNON_ENTROPY\n🔹 فرمول محاسبه و اثر داوری: فرمول لگاریتمی آنتروپی نرمال شانون و نسبت Algos/Repos؛ منبع نمودار ترکیبی ۱۰۰۵.",
+      "FEEDER_ZSCORE_CONTROL:0": "📘 عنوان کامل: فیدر ۱۰۰۶: نمودار کنترل Z-Score هفت شاخص حکمرانی (Chart 1006 Z-Score Feeder)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): امتیاز استاندارد Z و خطوط مرزی ±2σ و ±3σ را برای هفت شاخص GPI، CDR، AOR، TTFG، BRI، CCR و DCR تولید می‌کند.\n🧪 مثال خوانش: قرارگرفتن خط امتیاز Z بین خطوط +2 و -2 نشان‌دهنده پایداری آماری کل سیستم حکمرانی است.\n🔹 مبدأ داده (Repo / API / Ledger): Tabs 6, 7, 8, 11, 13, 16 & FEEDER_DAG_CASCADE\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py :: FEEDER_ZSCORE_CONTROL\n🔹 فرمول محاسبه و اثر داوری: محاسبه زنده مقدار شاخص در ستون G و تبدیل به Z-Score در ستون B؛ منبع نمودار خطی ۱۰۰۶ و جدول بخش ب."
+    }
+  }
+}
