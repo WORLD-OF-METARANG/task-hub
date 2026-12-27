@@ -13,7 +13,6 @@ from typing import Any
 from sheets_compiler.gcp_auth import parse_a1_unprotected_range, sheets_api_request
 from sheets_compiler.inquiry_prompt_tab import DECISION_ENUM, FORMULA_B16, FORMULA_D1, FORMULA_F1, FORMULA_H1, LAST_Q_ROW_1IDX, PROMPT_ROW_1IDX
 
-
 def allocate_next_sheet_id(used_ids: set[int]) -> int:
     small = [s for s in used_ids if 0 <= s < 10000]
     cand = (max(1010, max(small, default=1010)) + 1) if any(s >= 10000 for s in used_ids) else (max(used_ids, default=1000) + 1)
@@ -21,7 +20,6 @@ def allocate_next_sheet_id(used_ids: set[int]) -> int:
         cand += 1
     used_ids.add(cand)
     return cand
-
 
 def build_multi_range_protection(tab_spec: dict[str, Any], sheet_id: int, editors: list[str], max_rows: int = 2000) -> dict[str, Any]:
     prot: dict[str, Any] = {"range": {"sheetId": int(sheet_id)}, "description": f"WORLD-OF-METARANG Dual-Whitelist Lock [{tab_spec['sheet_name']}]", "warningOnly": False, "editors": {"users": [e for e in editors if e]}}
@@ -115,7 +113,8 @@ def sync_inquiry_prompt_bench_tab(spreadsheet_id: str, sheet_id: int, token: str
     wst, _ = req_fn("PUT", spreadsheet_id, f"/values/{urllib.parse.quote(f'Inquiry_Prompt_Bench!A1:H{len(grid)}')}?valueInputOption=RAW", token, {"range": f"Inquiry_Prompt_Bench!A1:H{len(grid)}", "majorDimension": "ROWS", "values": grid})
     if wst != 200:
         return wst
-    req_fn("POST", spreadsheet_id, "/values:batchUpdate", token, {"valueInputOption": "USER_ENTERED", "data": [{"range": "Inquiry_Prompt_Bench!D1", "values": [[FORMULA_D1]]}, {"range": "Inquiry_Prompt_Bench!F1", "values": [[FORMULA_F1]]}, {"range": "Inquiry_Prompt_Bench!H1", "values": [[f_h1]]}, {"range": f"Inquiry_Prompt_Bench!B{p_row_1idx}", "values": [[f_prompt]]}]})
+    f_data = [{"range": "Inquiry_Prompt_Bench!D1", "values": [[FORMULA_D1]]}, {"range": "Inquiry_Prompt_Bench!F1", "values": [[FORMULA_F1]]}, {"range": "Inquiry_Prompt_Bench!H1", "values": [[f_h1]]}, {"range": f"Inquiry_Prompt_Bench!B{p_row_1idx}", "values": [[f_prompt]]}, {"range": f"Inquiry_Prompt_Bench!F4:F{q_end}", "values": [[str(grid[r][5])] for r in range(3, min(q_end, len(grid)))]}] + ([{"range": f"Inquiry_Prompt_Bench!A{p_row_1idx+3}:H{p_row_1idx+4}", "values": [grid[p_row_1idx + 2], grid[p_row_1idx + 3]]}] if len(grid) >= p_row_1idx + 4 else [])
+    req_fn("POST", spreadsheet_id, "/values:batchUpdate", token, {"valueInputOption": "USER_ENTERED", "data": f_data})
     w_vals, d_vals = [{"userEnteredValue": w} for w in (wave_ids or ["WAVE-01"])], [{"userEnteredValue": d} for d in DECISION_ENUM]
     reqs: list[dict[str, Any]] = [{"unmergeCells": {"range": m}} for m in (merges or [])] + [
         {"updateSheetProperties": {"properties": {"sheetId": sheet_id, "gridProperties": {"frozenRowCount": 3}}, "fields": "gridProperties.frozenRowCount"}},

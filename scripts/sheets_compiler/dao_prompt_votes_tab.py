@@ -32,7 +32,8 @@ def build_dao_prompt_votes_rows(dao_votes_doc: dict[str, Any], reconciled: dict[
     waves = (reconciled or {}).get("waves") or []
     top_wid = _safe_text((waves[0] if waves else {}).get("wave_id") or "WAVE-01", "WAVE-01")
     rows: list[list[Any]] = []
-    for wid in sorted(prompts_map.keys()):
+    wids = [top_wid] if (top_wid in prompts_map and (prompts_map.get(top_wid) or {}).get("votes")) else sorted(prompts_map.keys())
+    for wid in wids:
         p = prompts_map.get(wid) or {}
         p_votes = [v for v in (p.get("votes") or []) if isinstance(v, dict)]
         for v in p_votes:

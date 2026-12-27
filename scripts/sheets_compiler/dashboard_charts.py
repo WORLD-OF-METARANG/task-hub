@@ -1,18 +1,33 @@
-"""EN-Only Uncluttered Two-Tier Dashboard_Summary Builder & SHOW_ALL 6-Chart Sheets Specs (<= 130 LOC)."""
+"""EN-Only Uncluttered Two-Tier Dashboard_Summary Builder & SHOW_ALL 6-Chart Sheets Specs (<= 110 LOC)."""
 from __future__ import annotations
 
 from typing import Any
 
-from sheets_compiler.dashboard_formulas import SIBLING_FORMULAS, build_zone_a_rows, build_zone_d_sci_rows, sealed_formula_set
+from sheets_compiler.dashboard_feeder_formulas import build_dynamic_tier2_feeders, build_dynamic_zone_b_rows
+from sheets_compiler.dashboard_formulas import SIBLING_FORMULAS, ZONE_A_NOTE_FORMULAS, build_zone_a_rows, build_zone_d_sci_rows, sealed_formula_set
 from sheets_compiler.dashboard_theme import CHART_SERIES_PALETTE, NAVY, WHITE, build_navy_teal_theme_requests
+from sheets_compiler.inquiry_prompt_tab import INQUIRY_SEALED_FORMULAS
 
 DASH_COLS = 8
-_SEALED_FORMULAS: frozenset[str] = (
-    frozenset(SIBLING_FORMULAS.values())
-    | frozenset({"=SPARKLINE(B10:G10)"})
-    | frozenset(f"=SPARKLINE(B{r}:{c}{r2})" for r in range(40, 220) for c, r2 in (("G", r), ("B", r + 5)))
-    | sealed_formula_set([r for r0 in range(25, 75) for cnt in range(1, 20) for r in build_zone_d_sci_rows([["SCI-01", "", cnt, 0, 0, 0, 0, 0]], r0)])
-)
+_SCI_CODES = [f"SCI-0{i}" for i in range(1, 9)]
+_Z_METRICS = ["GPI", "CDR", "AOR", "TTFG", "BRI", "CCR", "DCR"]
+
+
+def _precompute_sealed_formulas() -> frozenset[str]:
+    rows: list[list[Any]] = []
+    for t1_n in (32, 33, 34):
+        zb_r0 = 3 + t1_n
+        zd_r0 = zb_r0 + len(_Z_METRICS) + 2
+        t2_r0 = zd_r0 + len(_SCI_CODES) + 22
+        t2, rmap = build_dynamic_tier2_feeders(_SCI_CODES, zd_r0, t2_r0)
+        zb = build_dynamic_zone_b_rows(_Z_METRICS, zb_r0, rmap["zscore"], rmap["fan"])
+        zd = build_zone_d_sci_rows([[c, ""] for c in _SCI_CODES], zd_r0, rmap["beta"], rmap["entropy"])
+        rows.extend(t2 + zb + zd)
+    sparks = frozenset({"=SPARKLINE(B10:G10)"}) | frozenset(f"=SPARKLINE(B{r}:{c}{r2})" for r in range(40, 220) for c, r2 in (("G", r), ("B", r + 5)))
+    return sealed_formula_set(rows) | frozenset(SIBLING_FORMULAS.values()) | frozenset(ZONE_A_NOTE_FORMULAS.values()) | INQUIRY_SEALED_FORMULAS | sparks
+
+
+_SEALED_FORMULAS: frozenset[str] = _precompute_sealed_formulas()
 CHART_DEFS: list[tuple[int, str, str, str, str, str, list[tuple[int, str]]]] = [
     (1001, "FEEDER_BETA_POSTERIORS", "SCI-01..08 Bayesian Gate Credibility & 95% CI", "COMBO", "Science Branch", "Credibility", [(1, "COLUMN"), (2, "LINE"), (3, "LINE")]),
     (1002, "FEEDER_MARKOV_LIFECYCLE", "Absorbing Markov Lifecycle & 24h SLA Breach Hazard", "COLUMN", "Lifecycle State", "Probability", [(2, "COLUMN"), (3, "COLUMN")]),
@@ -44,26 +59,14 @@ def build_dashboard_v3_rows(
 ) -> list[list[Any]]:
     _ = (comp_doc, tasks_doc, audit_doc, forensic_count, historical_count, algo_count)
     t1 = build_zone_a_rows(len(reg_doc.get("repositories") or []), signals, now_iso)
-    t2: list[list[Any]] = [["TIER_2_STATISTICAL_FEEDERS_START", "COLLAPSED_GROUP", "Machine-readable statistical feeders driving Charts 1001..1006"]]
-    for tag, hdr, f_rows in [
-        ("FEEDER_BETA_POSTERIORS", ["sci_branch", "posterior_mean", "ci95_low", "ci95_high", "alpha_param", "beta_param", "algo_density"], telemetry["beta_rows"]),
-        ("FEEDER_MARKOV_LIFECYCLE", ["lifecycle_state", "expected_steps", "completion_prob", "sla_breach_hazard_24h", "active_tasks", "dwell_hours", "hazard_pct"], telemetry["markov_rows"]),
-        ("FEEDER_DAG_CASCADE", ["repo_slug", "bri_blast_radius", "dag_cascade_prob_pct", "criticality_score", "open_findings", "ancestors", "descendants"], telemetry["dag_rows"]),
-        ("FEEDER_BURNDOWN_FAN", ["horizon_label", "p50_median_open", "p80_upper_open", "p95_worst_open", "deterministic_target", "daily_velocity", "horizon_day"], telemetry["fan_rows"]),
-        ("FEEDER_SHANNON_ENTROPY", ["sci_branch", "shannon_entropy_norm", "algo_density", "repo_share_pct", "finding_share_pct", "specialists", "health_index"], telemetry["entropy_rows"]),
-        ("FEEDER_ZSCORE_CONTROL", ["governance_metric", "z_score", "upper_2sigma", "lower_2sigma", "upper_3sigma", "lower_3sigma", "live_value"], telemetry["z_rows"]),
-    ]:
-        t2.extend([[tag, len(f_rows), "Statistical feeder block"], hdr, *f_rows])
-    z_rows, sci_src = telemetry["z_rows"], telemetry["sci_rows"]
-    t2_row1 = 2 + len(t1) + (len(z_rows) + 2) + (len(sci_src) + 1) + 22
-    z_off = next(i for i, r in enumerate(t2) if r and r[0] == "FEEDER_ZSCORE_CONTROL") + 2
-    fan_r1 = t2_row1 + next(i for i, r in enumerate(t2) if r and r[0] == "FEEDER_BURNDOWN_FAN") + 2
-    zb = [["ZONE_B_EXECUTIVE_PULSE_KPIS", "live_value", "control_band", "z_score", "control_status", "branch_parity", "sparkline_trend", "notes"]]
-    for idx, zr in enumerate(z_rows):
-        sr = t2_row1 + z_off + idx
-        zb.append([f"KPI_{zr[0]}", zr[6], "2.0s Control Band", zr[1], "IN_CONTROL" if abs(zr[1]) <= 2.0 else "WARN_2SIGMA", "55/55 Protected", f"=SPARKLINE(B{sr}:G{sr})", f"Standardized Z-score for {zr[0]}"])
-    zb.append(["KPI_BRANCH_PARITY", "55/55", "100% Enforced", 0.0, "IN_CONTROL", "55/55 Protected", f"=SPARKLINE(B{fan_r1}:B{fan_r1+5})", "Protected branches across active mesh"])
-    zd = [["ZONE_D_SCIENCE_TAXONOMY", "branch_name_en", "repo_count", "algo_count", "beta_credibility_mean", "shannon_entropy_norm", "open_crit_high", "mean_criticality_score"], *build_zone_d_sci_rows(sci_src, first_sci_row1=3 + len(t1) + len(zb))]
+    sci_src = telemetry["sci_rows"]
+    z_metrics = [str(zr[0]) for zr in telemetry["z_rows"]] or _Z_METRICS
+    zb_r0 = 3 + len(t1)
+    zd_r0 = zb_r0 + len(z_metrics) + 2
+    t2_r0 = zd_r0 + len(sci_src) + 22
+    t2, rmap = build_dynamic_tier2_feeders([str(r[0]) for r in sci_src], zd_r0, t2_r0)
+    zb = build_dynamic_zone_b_rows(z_metrics, zb_r0, rmap["zscore"], rmap["fan"])
+    zd = [["ZONE_D_SCIENCE_TAXONOMY", "branch_name_en", "repo_count", "algo_count", "beta_credibility_mean", "shannon_entropy_norm", "open_crit_high", "mean_criticality_score"], *build_zone_d_sci_rows(sci_src, zd_r0, rmap["beta"], rmap["entropy"])]
     zc = [["ZONE_C_EMBEDDED_CHARTS_DECK", "Charts 1001..1006 Anchor Region", "21 Reserved 44px Canvas Rows Above Tier-2"], *[["", "", ""] for _ in range(21)]]
     return [_pad(r) for r in (t1 + zb + zd + zc + t2)]
 

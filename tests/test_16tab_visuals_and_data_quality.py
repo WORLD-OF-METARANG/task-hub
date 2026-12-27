@@ -65,7 +65,7 @@ class Test16TabVisualsAndDataQuality(unittest.TestCase):
             self.assertTrue(pos["widthPixels"] < 750 and pos["heightPixels"] < 308)
             dom = ch["spec"]["basicChart"]["domains"][0]["domain"]["sourceRange"]["sources"][0]
             for r_i in range(dom["startRowIndex"] + 1, dom["endRowIndex"]):
-                self.assertIsInstance(matrix[r_i][1], (int, float))
+                self.assertTrue(str(matrix[r_i][1]).startswith("="))
 
     def test_invariant_3_and_4_historical_authors_anchors_zero_stale_39_40_and_mergers(self):
         contract = json.loads((HUB_ROOT / "schema/master-sheet-contract.json").read_text(encoding="utf-8"))
