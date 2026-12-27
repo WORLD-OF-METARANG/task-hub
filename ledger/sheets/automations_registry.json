@@ -640,7 +640,7 @@
       "15 */4 * * *",
       "GCP_SHEETS_SA_KEY_JSON, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:MASTER_SHEET_PUBLIC_URL",
       "همگام‌ساز ۴ساعته گوگل‌شیت مرکزی با سرویس‌اکانت GCP؛ قرارداد فعلی روی ۱۰ تب مانده و ۱۴ باگ ناهمگام دارد",
-      "2026-12-27T15:14:51Z",
+      "2026-12-27T20:36:09Z",
       "HEALTHY (16-tab unified contract v1.4.0 active)",
       "[HB-03] <= 8.0h | Every 4h (15 */4 * * *; Max delay 6h)",
       "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -1382,5 +1382,5 @@
       "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     ]
   ],
-  "sha256": "f1430cae104fc606950b548dd4c19db212208b3ce70dfab91de0b5eebacf6079"
+  "sha256": "c7c9fa5c00aa1116d4a9597d5eeb5be495b1056d03bf7bde346d64dbd9241251"
 }
