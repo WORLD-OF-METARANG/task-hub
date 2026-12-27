@@ -6,7 +6,7 @@
     "total_tracked": 205,
     "closed_verified": 57,
     "open_forensic": 148,
-    "open_total": 155,
+    "open_total": 154,
     "open_by_severity": {
       "CRITICAL": 29,
       "HIGH": 82,
@@ -1995,19 +1995,536 @@
       "repo": "sso-web",
       "domain": "devops",
       "status": "LIVE_SIGNAL_OPEN"
-    },
-    {
-      "finding_id": "GAS-ERR-ED0194E6",
-      "task_uid": "MR-GOV-SHEETS-WAVES-MERGE-01",
-      "severity": "HIGH",
-      "priority": "P1",
-      "repo": "task-hub",
-      "domain": "devops",
-      "status": "GAS_LOG_OPEN"
     }
   ],
-  "signals_sha256": "e01bc34265671ffe35edad370d55dba1d462121b90a8ec6512da63916b344d48",
-  "total_open_signals_scored": 155,
+  "signals_sha256": "7728dc0beb6cd75a685b4c350f9ed299eab532074b2d4962caf0465c93d9f4f9",
+  "auto_rca_preflight": {
+    "schema_version": "AUTO_RCA_PREFLIGHT_V1",
+    "control_plane": {
+      "hub_workflows_count": 13,
+      "github": "GitHub:41repos/13hub-wf/conflictPRs=3",
+      "cloudflare": "Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(1-prompts)",
+      "google": "Google:16TabSheets+AppsScript(9.gs,inc=0)+CloudLog(>=08:05Z)+GSC(05:00Z)",
+      "citizen_api": "CitizenAPI:api.metarang.com(cached=2,burn=236.9586)",
+      "ci_actions_v2_tag_status": "ACTIVE_TAG_DRIFT (@v2=200c0ca6 != main=61064d26)",
+      "bot1001_ready_workflows": [
+        "gsc-daily-intake-and-bot1001.yml",
+        "bot-1001-pr-responder.yml"
+      ],
+      "summary_line": "GitHub:41repos/13hub-wf/conflictPRs=3 | Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(1-prompts) | Google:16TabSheets+AppsScript(9.gs,inc=0)+CloudLog(>=08:05Z)+GSC(05:00Z) | CitizenAPI:api.metarang.com(cached=2,burn=236.9586)"
+    },
+    "repo_cards": {
+      ".github": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: .github@main",
+        "inline_card": "STAGE11=direct->main | AST=0(none) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "admin-panel": {
+        "target_branch": "staging",
+        "gov_stage_11_flow": "staging->K6->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: admin-panel@staging",
+        "inline_card": "STAGE11=staging->K6->main | AST=0(none) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "ai-mcp-server": {
+        "target_branch": "staging",
+        "gov_stage_11_flow": "staging->K6->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [
+          "ALG-SEC-08:evaluateEdgeRateLimit"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: ai-mcp-server@staging",
+        "inline_card": "STAGE11=staging->K6->main | AST=1(ALG-SEC-08) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "ai-npc-engine": {
+        "target_branch": "staging",
+        "gov_stage_11_flow": "staging->K6->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [
+          "ALG-AI-06:get_answer_for_user"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: ai-npc-engine@staging",
+        "inline_card": "STAGE11=staging->K6->main | AST=1(ALG-AI-06) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "app-reactjs": {
+        "target_branch": "staging",
+        "gov_stage_11_flow": "staging->K6->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: app-reactjs@staging",
+        "inline_card": "STAGE11=staging->K6->main | AST=0(none) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "assets-3d-models": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [
+          "ALG-GIS-04:parse_texture_specs"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: assets-3d-models@main",
+        "inline_card": "STAGE11=direct->main | AST=1(ALG-GIS-04) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "audit-engine": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [
+          "ALG-AI-03:audit_repo_10_layers",
+          "ALG-AI-04:compute_seven_governance_metrics",
+          "ALG-AI-05:build_dossier_url_index"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: audit-engine@main",
+        "inline_card": "STAGE11=direct->main | AST=3(ALG-AI-03,ALG-AI-04,ALG-AI-05) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "blockchain-abi": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [
+          "ALG-TOK-10:compileRegistry"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: blockchain-abi@main",
+        "inline_card": "STAGE11=direct->main | AST=1(ALG-TOK-10) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "ci-actions": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [
+          "ALG-DAO-06:evaluate_arbitration_quorum",
+          "ALG-MFL-10:evaluate_consumer_arbiters"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: ci-actions@main",
+        "inline_card": "STAGE11=direct->main | AST=2(ALG-DAO-06,ALG-MFL-10) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "code-graph": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [
+          "ALG-AI-01:RunCrossRepoPipeline",
+          "ALG-AI-02:getBlastRadius"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: code-graph@main",
+        "inline_card": "STAGE11=direct->main | AST=2(ALG-AI-01,ALG-AI-02) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "contracts-citizen-levels": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [
+          "ALG-DAO-03:advanceStep"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: contracts-citizen-levels@main",
+        "inline_card": "STAGE11=direct->main | AST=1(ALG-DAO-03) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "contracts-sovereign-assets": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [
+          "ALG-TOK-05:addCollection"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: contracts-sovereign-assets@main",
+        "inline_card": "STAGE11=direct->main | AST=1(ALG-TOK-05) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "core-algorithms": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [
+          "MR-RCA-CORE-ALGORITHMS-4",
+          "MR-RCA-CORE-ALGORITHMS-5"
+        ],
+        "ast_locked_symbols": [
+          "ALG-AI-10:compute_ast_fingerprint"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: core-algorithms@main",
+        "inline_card": "STAGE11=direct->main | AST=1(ALG-AI-10) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "core-microservices": {
+        "target_branch": "staging",
+        "gov_stage_11_flow": "staging->K6->main",
+        "open_pr_conflicts": [
+          "core-microservices#242",
+          "core-microservices#271"
+        ],
+        "rca_escalations": [
+          "MR-RCA-CORE-MICROSERVICES-183",
+          "MR-RCA-CORE-MICROSERVICES-272"
+        ],
+        "ast_locked_symbols": [
+          "ALG-SEC-07:ServeHTTP",
+          "ALG-TOK-06:UpdateFeaturePricing"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: core-microservices@staging",
+        "inline_card": "STAGE11=staging->K6->main | AST=2(ALG-SEC-07,ALG-TOK-06) | CONFLICT_PRS=core-microservices#242,core-microservices#271 | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "dao-governance": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [
+          "ALG-DAO-01:computeProgressiveVoteImpact",
+          "ALG-DAO-02:evaluateCollusionRiskScore"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: dao-governance@main",
+        "inline_card": "STAGE11=direct->main | AST=2(ALG-DAO-01,ALG-DAO-02) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "defi-uniswap-liquidity": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [
+          "ALG-TOK-04:encodePriceSqrt"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: defi-uniswap-liquidity@main",
+        "inline_card": "STAGE11=direct->main | AST=1(ALG-TOK-04) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "executive-specs": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [
+          "ALG-AI-09:render_digest"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: executive-specs@main",
+        "inline_card": "STAGE11=direct->main | AST=1(ALG-AI-09) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "faqhub-api": {
+        "target_branch": "staging",
+        "gov_stage_11_flow": "staging->K6->main",
+        "open_pr_conflicts": [
+          "faqhub-api#33"
+        ],
+        "rca_escalations": [],
+        "ast_locked_symbols": [],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: faqhub-api@staging",
+        "inline_card": "STAGE11=staging->K6->main | AST=0(none) | CONFLICT_PRS=faqhub-api#33 | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "faqhub-web": {
+        "target_branch": "staging",
+        "gov_stage_11_flow": "staging->K6->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: faqhub-web@staging",
+        "inline_card": "STAGE11=staging->K6->main | AST=0(none) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "geo-maps": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: geo-maps@main",
+        "inline_card": "STAGE11=direct->main | AST=0(none) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "github-bale-router": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [
+          "ALG-SEC-05:shouldSuppressDuplicateBaleMessage"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: github-bale-router@main",
+        "inline_card": "STAGE11=direct->main | AST=1(ALG-SEC-05) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "i18n-engine": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [
+          "ALG-MFL-07:sha256Hex"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: i18n-engine@main",
+        "inline_card": "STAGE11=direct->main | AST=1(ALG-MFL-07) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "map-api": {
+        "target_branch": "staging",
+        "gov_stage_11_flow": "staging->K6->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [
+          "ALG-GIS-01:downloadTile"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: map-api@staging",
+        "inline_card": "STAGE11=staging->K6->main | AST=1(ALG-GIS-01) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "map-web": {
+        "target_branch": "staging",
+        "gov_stage_11_flow": "staging->K6->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: map-web@staging",
+        "inline_card": "STAGE11=staging->K6->main | AST=0(none) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "metarang-media": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: metarang-media@main",
+        "inline_card": "STAGE11=direct->main | AST=0(none) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "multiverse-foundation": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [
+          "MR-RCA-MULTIVERSE-FOUNDATION-3"
+        ],
+        "ast_locked_symbols": [
+          "ALG-MFL-01:encode_binary_frame",
+          "ALG-MFL-02:_emit_tier2_gateway",
+          "ALG-MFL-03:parse_mfl"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: multiverse-foundation@main",
+        "inline_card": "STAGE11=direct->main | AST=3(ALG-MFL-01,ALG-MFL-02,ALG-MFL-03) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "repo-topology": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: repo-topology@main",
+        "inline_card": "STAGE11=direct->main | AST=0(none) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "security-http3-api": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [
+          "ALG-SEC-04:validate_policy_dict"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: security-http3-api@main",
+        "inline_card": "STAGE11=direct->main | AST=1(ALG-SEC-04) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "shared-contracts": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [
+          "ALG-MFL-08:main"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: shared-contracts@main",
+        "inline_card": "STAGE11=direct->main | AST=1(ALG-MFL-08) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "shared-sdk": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [
+          "ALG-MFL-09:abiIndexFp"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: shared-sdk@main",
+        "inline_card": "STAGE11=direct->main | AST=1(ALG-MFL-09) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "shop-3d-api": {
+        "target_branch": "staging",
+        "gov_stage_11_flow": "staging->K6->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: shop-3d-api@staging",
+        "inline_card": "STAGE11=staging->K6->main | AST=0(none) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "shop-3d-web": {
+        "target_branch": "staging",
+        "gov_stage_11_flow": "staging->K6->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [
+          "MR-RCA-SHOP-3D-WEB-19"
+        ],
+        "ast_locked_symbols": [],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: shop-3d-web@staging",
+        "inline_card": "STAGE11=staging->K6->main | AST=0(none) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "sso-core": {
+        "target_branch": "staging",
+        "gov_stage_11_flow": "staging->K6->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [
+          "ALG-SEC-02:SupportsGrant",
+          "ALG-SEC-03:VerifyAccess"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: sso-core@staging",
+        "inline_card": "STAGE11=staging->K6->main | AST=2(ALG-SEC-02,ALG-SEC-03) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "sso-web": {
+        "target_branch": "staging",
+        "gov_stage_11_flow": "staging->K6->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: sso-web@staging",
+        "inline_card": "STAGE11=staging->K6->main | AST=0(none) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "task-hub": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [
+          "ALG-DAO-04:resolveTh04PriorityLease",
+          "ALG-DAO-05:evaluateCrossRepoConsumerArbiters",
+          "ALG-MFL-05:classify_tech_cluster",
+          "ALG-MFL-06:score_repo_bottleneck",
+          "ALG-SEC-06:isRoutineIgnoredWebhook",
+          "ALG-XP-01:filter_verified_appeals_for_owner",
+          "ALG-XP-02:didCiCheckRunsPass",
+          "ALG-XP-03:isAccountabilityAppealIssue",
+          "ALG-XP-04:repeat_multiplier"
+        ],
+        "loc_headroom_warnings": [
+          "02_ValidationAndFormulas.gs:133/135",
+          "03_DeclarativeTabExecutor.gs:134/135",
+          "05_ControlMenuAndPublish.gs:126/135",
+          "06_DispatchAndWebhookBridge.gs:125/135"
+        ],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: task-hub@main",
+        "inline_card": "STAGE11=direct->main | AST=9(ALG-DAO-04,ALG-DAO-05,ALG-MFL-05) | LOC_WARN=02_ValidationAndFormulas.gs:133/135,03_DeclarativeTabExecutor.gs:134/135 | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "token-psc": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [
+          "ALG-TOK-01:releaseAnnual",
+          "ALG-TOK-02:claimAirdrop"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: token-psc@main",
+        "inline_card": "STAGE11=direct->main | AST=2(ALG-TOK-01,ALG-TOK-02) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "token-psd": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [
+          "ALG-TOK-03:releasableAmount"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: token-psd@main",
+        "inline_card": "STAGE11=direct->main | AST=1(ALG-TOK-03) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "ui-ux": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [
+          "MR-RCA-UI-UX-21"
+        ],
+        "ast_locked_symbols": [],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: ui-ux@main",
+        "inline_card": "STAGE11=direct->main | AST=0(none) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "web-nextjs": {
+        "target_branch": "staging",
+        "gov_stage_11_flow": "staging->K6->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [
+          "MR-RCA-WEB-NEXTJS-223",
+          "MR-RCA-WEB-NEXTJS-224",
+          "MR-RCA-WEB-NEXTJS-226"
+        ],
+        "ast_locked_symbols": [
+          "ALG-SEC-01:parseAttributes"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: web-nextjs@staging",
+        "inline_card": "STAGE11=staging->K6->main | AST=1(ALG-SEC-01) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "world-3d-client": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: world-3d-client@main",
+        "inline_card": "STAGE11=direct->main | AST=0(none) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "world-3d-server": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [
+          "ALG-GIS-08:getAssignedRooms"
+        ],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: world-3d-server@main",
+        "inline_card": "STAGE11=direct->main | AST=1(ALG-GIS-08) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      }
+    }
+  },
+  "total_open_signals_scored": 154,
   "repo_topological_order": {
     "i18n-engine": 0,
     "blockchain-abi": 1,

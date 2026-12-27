@@ -61,19 +61,26 @@ FORMULA_H1, FORMULA_LIVE_PROMPT, LAST_Q_ROW_1IDX, PROMPT_ROW_1IDX = build_inquir
 FORMULA_B16 = FORMULA_LIVE_PROMPT  # Backward-compatible export alias (REV-05)
 
 
-def _compile_baseline_prompt(top_wave: dict[str, Any], wave_rows: list[list[Any]], questions: list[tuple[str, str, str, str, str]]) -> str:
+def _compile_baseline_prompt(top_wave: dict[str, Any], wave_rows: list[list[Any]], questions: list[tuple[str, str, str, str, str]], preflight: dict[str, Any] | None = None) -> str:
     wid, repos, score = str(top_wave.get("wave_id") or "WAVE-01"), ", ".join(top_wave.get("repos") or []), top_wave.get("max_criticality_score", 0)
-    slice_lines = [f"  {r[1]} | {r[4]} | findings=[{r[5]}] | uids=[{r[6]}]" for r in wave_rows if r and r[0] == wid]
+    cp = str(((preflight or {}).get("control_plane") or {}).get("summary_line") or "4-Plane Telemetry Active")
+    cards = ((preflight or {}).get("repo_cards") or {})
+    slice_lines = [f"  {r[1]} | {r[4]} | findings=[{r[5]}] | uids=[{r[6]}] | {((cards.get(str(r[4])) or {}).get('inline_card') or 'BOT-1001:ready')}" for r in wave_rows if r and r[0] == wid]
     q_lines = [f"  {qid} [{stg}] ({laws}): ENFORCE" for qid, stg, laws, _, _ in questions]
     return "\n".join([
         "ROLE: Decentralized Wave Remediation Architect (Constitution v2.9.0)",
         f"BASELINE_TARGET_WAVE: {wid} | COUPLED_REPOS: {repos} | MAX_PRIORITY_SCORE: {score}",
+        f"MULTI_SOURCE_CONTROL_PLANE: {cp}",
+        "BOT1001_AUTONOMOUS_DISPATCH: workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | pr_responder: bot-1001-pr-responder.yml",
         "TOPOLOGICAL_PR_PLAN (1 PR PER REPO, ZERO --admin, STRICT MERGE_SEQ):", *slice_lines,
         f"MANDATORY_{len(questions)}_STEP_GATES:", *q_lines,
     ])
 
 
-def build_inquiry_prompt_bench_rows(reconciled: dict[str, Any], wave_rows: list[list[Any]], dao_votes_doc: dict[str, Any] | None = None, hub_root: Path | None = None) -> list[list[Any]]:
+def build_inquiry_prompt_bench_rows(
+    reconciled: dict[str, Any], wave_rows: list[list[Any]], dao_votes_doc: dict[str, Any] | None = None,
+    hub_root: Path | None = None, preflight: dict[str, Any] | None = None,
+) -> list[list[Any]]:
     questions = load_inquiry_questions(hub_root)
     f_h1, f_prompt, _, _ = build_inquiry_formulas(len(questions))
     waves, leases = (reconciled.get("waves") or []), (reconciled.get("active_leases_by_repo") or {})
@@ -82,19 +89,23 @@ def build_inquiry_prompt_bench_rows(reconciled: dict[str, Any], wave_rows: list[
     lease_ctx = ", ".join(f"{r}:{','.join(leases[r])}" for r in top_repos if r in leases) or "none"
     dao_p = (((dao_votes_doc or {}).get("prompts") or {}).get(str(top["wave_id"])) or {}) if isinstance((dao_votes_doc or {}).get("prompts"), dict) else {}
     dao_verdict = str(dao_p.get("verdict") or "PENDING_24H_DAO_VOTE")
+    cards = ((preflight or {}).get("repo_cards") or {})
+    cp_line = str(((preflight or {}).get("control_plane") or {}).get("summary_line") or "GitHub+Cloudflare+Google+CitizenAPI")
+    st11_ctx = ", ".join(f"{r}->{(cards.get(r) or {}).get('gov_stage_11_flow', 'direct->main')}" for r in top_repos) or "direct->main"
+    ast_ctx = "; ".join(f"{r}:{','.join((cards.get(r) or {}).get('ast_locked_symbols', [])[:2]) or '0-locks'}" for r in top_repos) or "9 task-hub + org AST locks"
     base_ctxs = [
-        f"{top['wave_id']} ({len(top_repos)} repos): {' -> '.join(top_repos)} ({len(waves)} total waves)",
+        f"{top['wave_id']} ({len(top_repos)} repos): {' -> '.join(top_repos)} ({len(waves)} waves) | {cp_line}",
         f"{top['open_findings_count']} open signals; Task-UIDs: {', '.join((top.get('official_task_uids') or [])[:5])}",
         f"Active TH-04 leases in {top['wave_id']}: {lease_ctx}",
-        "9 task-hub + org cataloged AST locks; strict AE-MOD-01 per-dir LOC caps",
+        f"AST locks ({ast_ctx}); strict AE-MOD-01 per-dir LOC caps enforced",
         f"Provider->Consumer DAG order locked for {', '.join(top_repos)}",
-        "GOV-STAGE-11 branch targets + canonical task-hub forms enforced",
-        "Isolated /tmp determinism + AUD-04 negative tests + 0 Semgrep/Gitleaks",
+        f"GOV-STAGE-11 targets ({st11_ctx}) | workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch",
+        "Isolated /tmp 16-tab determinism + AUD-04 negative tests + 0 Semgrep/Gitleaks",
         "Acyclic [skip ci] commits + 0 telemetry workflow dispatches + HB-03 safe",
         "Live 5-Vault + Consumer arbiters + 5 gates + mergeable_state=='clean'",
         "Upstream main 0 failed checks + reconcile_forensic_bug_closures.py rescore",
-        f"TH-04 & open PR conflict check ({lease_ctx}; core-microservices#183/#242/#271, faqhub-api#33)",
-        f"GOV-STAGE-11 staging->K6->main & 24h DAO verdict={dao_verdict}",
+        f"TH-04 & open PR conflict check ({lease_ctx}; core-microservices#242,#271, faqhub-api#33)",
+        f"GOV-STAGE-11 ({st11_ctx}) & 24h DAO verdict={dao_verdict}",
     ]
     grid: list[list[Any]] = [["ACTIVE_TARGET_WAVE", str(top["wave_id"]), "COUPLED_REPOS", FORMULA_D1, "MAX_PRIORITY_SCORE", FORMULA_F1, "INQUIRY_READINESS", f_h1], [""] * 8, INQUIRY_TABLE_HEADERS[:]]
     for idx, (qid, stg, laws, q_en, q_fa) in enumerate(questions):
@@ -103,7 +114,7 @@ def build_inquiry_prompt_bench_rows(reconciled: dict[str, Any], wave_rows: list[
         [""] * 8,
         ["GENERATED_EXECUTION_PROMPT_BELOW_INQUIRY", "LIVE_STEP_BY_STEP_ANTIGRAVITY_PROMPT", f"SYNTHESIZED_FROM_B1_AND_Q01_Q{len(questions):02d}", "", "", "", "", ""],
         ["LIVE_SYNTHESIZED_PROMPT", f_prompt, "", "", "", "", "", ""],
-        ["BASELINE_WAVE01_PROMPT", _compile_baseline_prompt(top, wave_rows, questions), "", "", "", "", "", ""],
+        ["BASELINE_WAVE01_PROMPT", _compile_baseline_prompt(top, wave_rows, questions, preflight=preflight), "", "", "", "", "", ""],
         [""] * 8,
         ["DAO_24H_PROMPT_VOTING_CARD", f"PROMPT-{top['wave_id']}", "DAO_VERDICT", dao_verdict, "DEV_PLUS_NET_UNITS", int(dao_p.get("developer_plus_net_units") or 0), "TOTAL_NET_UNITS", int(dao_p.get("total_net_units") or 0)],
         ["DAO_DISCUSSION_URL", str(dao_p.get("discussion_url") or "AWAITING_DISCUSSION_PUBLISH"), "EXPIRES_AT_UTC", str(dao_p.get("expires_at_utc") or "PENDING_24H_WINDOW"), "PROMPT_SHA256", str(dao_p.get("prompt_sha256") or "PENDING_SHA256"), "VOTER_COUNT", int(dao_p.get("voter_count") or 0)],

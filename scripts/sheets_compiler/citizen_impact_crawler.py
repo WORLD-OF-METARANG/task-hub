@@ -31,11 +31,14 @@ def tier_slug_to_level(tier_slug: str) -> int:
     return TIER_PREFIX_MAP.get(str(tier_slug or "").strip().upper().split("_", 1)[0], 1)
 
 def compute_progressive_vote_impact(raw_amount: float, voter_level: int, target_level: int = 13) -> dict[str, float]:
+    raw = float(raw_amount)
     if voter_level <= target_level:
-        return {"effective_vote": round(float(raw_amount), 4), "burned_amount": 0.0}
-    delta = voter_level - target_level
-    burned = float(raw_amount) * (1.0 - (0.85 ** delta))
-    return {"effective_vote": round((float(raw_amount) - burned) / (2 ** (delta // 2)), 4), "burned_amount": round(burned, 4)}
+        return {"effective_vote": round(raw, 4), "burned_amount": 0.0}
+    delta_l = voter_level - target_level
+    burn_ratio = 1.0 - (0.85 ** delta_l)
+    burned = raw * burn_ratio
+    eff = (raw - burned) / (2 ** (delta_l // 2))
+    return {"effective_vote": round(eff, 4), "burned_amount": round(burned, 4)}
 
 def _https_get_citizen(host: str, path: str, timeout: int = 6) -> tuple[int, dict[str, Any]]:
     if host not in ALLOWED_CITIZEN_HOSTS:

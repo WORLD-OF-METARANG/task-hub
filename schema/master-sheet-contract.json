@@ -1,8 +1,8 @@
 {
-  "schema_version": "1.3.0",
-  "contract_id": "METARANG-MASTER-SHEET-13TAB-CONTRACT",
+  "schema_version": "1.4.0",
+  "contract_id": "METARANG-MASTER-SHEET-16TAB-CONTRACT",
   "organization": "WORLD-OF-METARANG",
-  "task_uid": "MR-GOV-DAO-PROMPT-VOTING-01",
+  "task_uid": "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01",
   "dynamic_repo_source": "schema/repo-registry.json",
   "manifest_path": "ledger/sheets/manifest.json",
   "public_links_path": "ledger/sheets/public-tab-links.json",
@@ -162,11 +162,12 @@
       "visual_index": 7,
       "tab_id": "repo_readmes_master",
       "sheet_name": "Repo_Readmes_Master",
-      "strategy": "UPSERT_BY_KEY",
+      "strategy": "MIRROR_PRESERVE_COLS",
       "key_column": "repo_slug",
       "data_path": "ledger/sheets/repo_readmes_master.json",
       "protection_mode": "DUAL_WHITELIST_LOCK",
-      "preserve_formulas": true,
+      "preserve_cols": [],
+      "preserve_formulas": false,
       "headers": [
         "repo_id", "repo_slug", "full_name", "science_branch", "ci_profile",
         "audit_version", "stability_score_pct", "forensic_stage", "dossier_status",
@@ -264,6 +265,65 @@
         "invariant_locked", "time_complexity", "space_complexity",
         "test_coverage_status", "permalink", "sha256_ast_fingerprint",
         "verified_at_utc"
+      ]
+    },
+    {
+      "tab_order": 14,
+      "visual_index": 13,
+      "tab_id": "template_schema",
+      "sheet_name": "Template_Schema",
+      "strategy": "MIRROR_PRESERVE_COLS",
+      "key_column": "template_id",
+      "data_path": "ledger/sheets/template_schema.json",
+      "protection_mode": "DUAL_WHITELIST_LOCK",
+      "preserve_cols": [],
+      "preserve_formulas": false,
+      "headers": [
+        "active", "schema_version", "template_id", "template_name",
+        "field_key", "parser_key", "field_level", "field_type",
+        "field_label", "placeholder", "options", "required"
+      ]
+    },
+    {
+      "tab_order": 15,
+      "visual_index": 14,
+      "tab_id": "master_task_backlog",
+      "sheet_name": "Master_Task_Backlog",
+      "strategy": "MIRROR_PRESERVE_COLS",
+      "key_column": "queue_order",
+      "data_path": "ledger/sheets/master_task_backlog.json",
+      "protection_mode": "DUAL_WHITELIST_LOCK",
+      "preserve_cols": [],
+      "preserve_formulas": false,
+      "headers": [
+        "queue_order", "task_uid", "epic_uid", "origin_era",
+        "lifecycle_status_tag", "refactor_action_mode", "execution_wave",
+        "critical_path", "time_slot_bucket", "estimated_days",
+        "window_day_range", "depends_on", "unmet_deps", "downstream_unlocks",
+        "target_repo", "shared_repos", "hub_template_id", "tier",
+        "base_score", "verified_xp", "title", "evidence_links",
+        "ceo_intake_notes", "publish_vault_gate", "xp_award_policy",
+        "dependency_root_cause", "handoff_io_doc_contract",
+        "threejs_repo_light_zone", "live_merge_sync_targets"
+      ]
+    },
+    {
+      "tab_order": 16,
+      "visual_index": 15,
+      "tab_id": "automations_registry",
+      "sheet_name": "Automations_Registry",
+      "strategy": "MIRROR_PRESERVE_COLS",
+      "key_column": "auto_id",
+      "data_path": "ledger/sheets/automations_registry.json",
+      "protection_mode": "DUAL_WHITELIST_LOCK",
+      "preserve_cols": [],
+      "preserve_formulas": false,
+      "headers": [
+        "auto_id", "status_class", "platform_layer", "host_repo",
+        "artifact_path", "loc_or_modules", "trigger_events",
+        "cron_schedule_utc", "secrets_and_bindings", "process_details_fa",
+        "last_verified_run_utc", "live_health_status", "heartbeat_sla_rule",
+        "linked_task_uid"
       ]
     }
   ]

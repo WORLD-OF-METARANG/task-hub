@@ -94,7 +94,7 @@ class TestRefreshSheetsManifestWorkflow(unittest.TestCase):
         self.assertIn("scripts/dao_prompt_discussions.py --publish-and-tally", script)
         self.assertIn("scripts/apps_script_ops.py --collect-logs", script)
         self.assertIn("scripts/compile_sheets_manifest.py", script)
-        self.assertIn("m == 13", script)
+        self.assertIn("m == 16", script)
         self.assertIn('[skip ci]', script)
         self.assertIn("scripts/sync_master_google_sheet.py", script)
 

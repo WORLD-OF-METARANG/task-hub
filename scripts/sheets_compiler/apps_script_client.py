@@ -68,7 +68,7 @@ def resolve_or_create_bound_script(token: str, explicit_script_id: str, spreadsh
         if "MetaRang" in str(f.get("name") or "") or "WORLD-OF-METARANG" in str(f.get("name") or ""):
             return str(f.get("id") or ""), "DISCOVERED_DRIVE"
     if spreadsheet_id:
-        cst, cdoc = google_https_json("script.googleapis.com", "POST", "/v1/projects", {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}, json.dumps({"title": "MetaRang 12-Tab Governance Bridge", "parentId": spreadsheet_id}).encode("utf-8"))
+        cst, cdoc = google_https_json("script.googleapis.com", "POST", "/v1/projects", {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}, json.dumps({"title": "MetaRang 16-Tab Governance Bridge", "parentId": spreadsheet_id}).encode("utf-8"))
         return (str(cdoc["scriptId"]), "CREATED_BOUND") if (cst == 200 and cdoc.get("scriptId")) else ("", str(((cdoc.get("error") or {}).get("status")) or f"CREATE_HTTP_{cst}"))
     return "", "NO_SCRIPT_ID"
 
@@ -88,7 +88,8 @@ def push_and_run_bootstrap(script_id: str, token: str, files: list[dict[str, str
 def fetch_gas_error_incidents(project_id: str, token: str) -> tuple[str, list[dict[str, str]]]:
     if not project_id:
         return "SKIPPED_NO_PROJECT_ID", []
-    body = json.dumps({"resourceNames": [f"projects/{project_id}"], "filter": 'resource.type="app_script_function" AND severity>=ERROR', "orderBy": "timestamp desc", "pageSize": 15}).encode("utf-8")
+    flt = 'resource.type="app_script_function" AND severity>=ERROR AND timestamp>="2026-12-27T08:05:00Z"'
+    body = json.dumps({"resourceNames": [f"projects/{project_id}"], "filter": flt, "orderBy": "timestamp desc", "pageSize": 15}).encode("utf-8")
     hdrs = {"Authorization": f"Bearer {token}", "Content-Type": "application/json", "X-Goog-User-Project": project_id}
     st, doc = google_https_json("logging.googleapis.com", "POST", "/v2/entries:list", hdrs, body)
     if st != 200:

@@ -1,10 +1,15 @@
-name: Sync 12-Tab Master Google Sheet & Apps Script Bridge (GCP Service Account)
+name: Sync 16-Tab Master Google Sheet & Apps Script Bridge (GCP Service Account)
 
 on:
   workflow_dispatch:
     inputs:
       dry_run:
         description: "Compile manifest and validate without writing to Google Sheets"
+        required: false
+        type: boolean
+        default: false
+      force:
+        description: "Force full 16-tab and Navy-Teal visual rewrite even if manifest SHA is unchanged"
         required: false
         type: boolean
         default: false
@@ -16,6 +21,7 @@ on:
     paths:
       - 'schema/master-sheet-contract.json'
       - 'schema/repo-registry.json'
+      - 'schema/template-schema.json'
       - 'scripts/compile_sheets_manifest.py'
       - 'scripts/push_master_sheet_gcp.py'
       - 'scripts/apps_script_ops.py'
@@ -24,6 +30,8 @@ on:
       - 'scripts/sheets-modules/**'
       - 'ledger/verified-completions.json'
       - 'ledger/forensic-bug-dispatch-state.json'
+      - 'ledger/master-task-backlog.json'
+      - 'ledger/automations-registry.json'
 
 concurrency:
   group: task-hub-master-google-sheet-sync
@@ -34,7 +42,7 @@ permissions: {}
 jobs:
   sync-master-google-sheet:
     if: "github.event_name != 'push' || (!contains(github.event.head_commit.message, 'chore(media-queue):') && !contains(github.event.head_commit.message, 'chore(sheets):') && !contains(github.event.head_commit.message, 'chore(hub):') && !contains(github.event.head_commit.message, 'chore(sla):'))"
-    name: "Compile 12-Tab Manifest, Sync Apps Script Bridge & Push Master Google Sheet"
+    name: "Compile 16-Tab Manifest, Sync Apps Script Bridge & Push Master Google Sheet"
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -59,7 +67,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Reconcile Closed Forensic Bugs, Tally DAO Votes, Sync 8-Scope Apps Script & Compile 13-Tab Manifest
+      - name: Reconcile Closed Forensic Bugs, Tally DAO Votes, Sync 8-Scope Apps Script & Compile 16-Tab Manifest
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
           GCP_APPS_SCRIPT_OAUTH_JSON: ${{ secrets.GCP_APPS_SCRIPT_OAUTH_JSON }}
@@ -80,7 +88,7 @@ jobs:
           fi
           python3 -B scripts/compile_sheets_manifest.py
 
-      - name: Push 13-Tab Manifest via GCP Service Account
+      - name: Push 16-Tab Manifest via GCP Service Account
         id: gcp-sync
         env:
           GCP_SHEETS_SA_KEY_JSON: ${{ secrets.GCP_SHEETS_SA_KEY_JSON }}
@@ -88,6 +96,7 @@ jobs:
           XP_AWARD_HMAC_SECRET: ${{ secrets.XP_AWARD_HMAC_SECRET }}
           BALE_ROUTER_XP_URL: ${{ vars.BALE_ROUTER_XP_WEBHOOK_URL }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_FORCE: ${{ inputs.force }}
         run: |
           set -euo pipefail
           if [ -n "${BALE_ROUTER_XP_URL:-}" ]; then
@@ -96,6 +105,9 @@ jobs:
           ARGS=()
           if [ "${INPUT_DRY_RUN:-false}" = "true" ]; then
             ARGS+=(--dry-run)
+          fi
+          if [ "${INPUT_FORCE:-false}" = "true" ]; then
+            ARGS+=(--force)
           fi
           python3 -B scripts/push_master_sheet_gcp.py "${ARGS[@]}" | tee /tmp/gcp-sheets-sync-summary.json
           cat /tmp/gcp-sheets-sync-summary.json >> "${GITHUB_STEP_SUMMARY}"
@@ -111,12 +123,12 @@ jobs:
           if [ -f ledger/sheets/public-tab-links.json ]; then
             cp ledger/sheets/public-tab-links.json /tmp/public-tab-links.json
           fi
-          git add ledger/sheets/ ledger/live_governance_signals.json ledger/apps_script_health.json ledger/forensic-bug-dispatch-state.json ledger/tasks-index.json ledger/dao_prompt_votes.json ledger/citizen_impact_cache.json
+          git add ledger/sheets/ ledger/live_governance_signals.json ledger/apps_script_health.json ledger/forensic-bug-dispatch-state.json ledger/tasks-index.json ledger/dao_prompt_votes.json ledger/citizen_impact_cache.json ledger/master-task-backlog.json ledger/automations-registry.json
           if git diff --cached --quiet; then
             echo "No sheet manifest or public tab link changes to commit."
             exit 0
           fi
-          git commit -s -m "chore(sheets): persist 13-tab manifest & public #gid deep-links [skip ci]"
+          git commit -s -m "chore(sheets): persist 16-tab manifest & public #gid deep-links [skip ci]"
           for attempt in 1 2 3; do
             if ! (git fetch origin main && git rebase origin/main); then
               git rebase --abort 2>/dev/null || true
@@ -127,11 +139,11 @@ jobs:
               if [ -f /tmp/public-tab-links.json ]; then
                 cp /tmp/public-tab-links.json ledger/sheets/public-tab-links.json
               fi
-              git add ledger/sheets/ ledger/live_governance_signals.json ledger/apps_script_health.json ledger/forensic-bug-dispatch-state.json ledger/tasks-index.json ledger/dao_prompt_votes.json ledger/citizen_impact_cache.json
+              git add ledger/sheets/ ledger/live_governance_signals.json ledger/apps_script_health.json ledger/forensic-bug-dispatch-state.json ledger/tasks-index.json ledger/dao_prompt_votes.json ledger/citizen_impact_cache.json ledger/master-task-backlog.json ledger/automations-registry.json
               if git diff --cached --quiet; then
                 exit 0
               fi
-              git commit -s -m "chore(sheets): persist 13-tab manifest & public #gid deep-links [skip ci]"
+              git commit -s -m "chore(sheets): persist 16-tab manifest & public #gid deep-links [skip ci]"
             fi
             set +e
             PUSH_OUT=$(git push origin HEAD:main 2>&1)
@@ -148,9 +160,9 @@ jobs:
               EXISTING=$(gh pr list --repo "${GITHUB_REPOSITORY}" --head "${BRANCH}" --base main --state open --json number --jq '.[0].number // empty')
               if [ -z "${EXISTING}" ]; then
                 PR_BODY=$(cat <<'EOF'
-          - **Task-UID:** `MR-GOV-SHEETS-WAVES-MERGE-01`
+          - **Task-UID:** `MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01`
           - **Citizen-ID:** `HM-2000001`
-          - Refs WORLD-OF-METARANG/task-hub#209
+          - Refs WORLD-OF-METARANG/task-hub#215
 
           Automated `sync-master-google-sheet.yml` fallback PR triggered because direct push to `main` was declined by `GH006` branch protection.
 
@@ -159,10 +171,10 @@ jobs:
           EOF
                 )
                 gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
-                  --title "chore(sheets): persist 12-tab manifest & public #gid deep-links" \
+                  --title "chore(sheets): persist 16-tab manifest & public #gid deep-links" \
                   --body "${PR_BODY}" \
                   --label "automation:auto-merge" || gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
-                  --title "chore(sheets): persist 12-tab manifest & public #gid deep-links" \
+                  --title "chore(sheets): persist 16-tab manifest & public #gid deep-links" \
                   --body "${PR_BODY}"
               fi
               exit 0

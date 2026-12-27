@@ -50,10 +50,13 @@ def record_wave_merge_from_env(hub_root: Path) -> bool:
     return True
 
 
-def build_remediation_waves_rows(reconciled: dict[str, Any], exec_state: dict[str, Any], now_iso: str) -> list[list[Any]]:
+def build_remediation_waves_rows(
+    reconciled: dict[str, Any], exec_state: dict[str, Any], now_iso: str, preflight: dict[str, Any] | None = None,
+) -> list[list[Any]]:
     waves, by_repo = reconciled.get("waves") or [], reconciled.get("by_repo") or {}
     r_max, leases = reconciled.get("repo_max_score") or {}, reconciled.get("active_leases_by_repo") or {}
     execs = (exec_state or {}).get("executions") or {}
+    cards = ((preflight or {}).get("repo_cards") or {})
     rows: list[list[Any]] = []
     for w in waves:
         wid, w_repos = str(w["wave_id"]), list(w["repos"])
@@ -78,9 +81,11 @@ def build_remediation_waves_rows(reconciled: dict[str, Any], exec_state: dict[st
                 op_st, ci_r, gov_v, ready_st, log_txt = "PENDING_PR", "AWAITING_PR", "AWAITING_QUORUM", "AWAITING_PR", ""
             prev_all_merged = prev_all_merged and is_merged
             lease_note = f"; TH-04={','.join(sorted(leases[repo]))}" if repo in leases else ""
+            rca_card = str((cards.get(repo) or {}).get("inline_card") or "")
+            op_sum = f"{len(f_ids)} findings ({'/'.join(sevs)}){lease_note}" + (f" | {rca_card}" if rca_card else "")
             rows.append([
                 wid, f"{idx}/{len(w_repos)}", round(float(r_max.get(repo, 0.0)), 2), classify_sci_branch(repo), repo,
-                ", ".join(f_ids), ", ".join(t_uids), stage, op_st, f"{len(f_ids)} findings ({'/'.join(sevs)}){lease_note}",
+                ", ".join(f_ids), ", ".join(t_uids), stage, op_st, op_sum,
                 ci_r, gov_v, pr_url, head_sha, ready_st, False, log_txt, now_iso,
             ])
     return rows

@@ -96,15 +96,15 @@ jobs:
             fi
             PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/apps_script_ops.py --collect-logs
             PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/compile_sheets_manifest.py
-            if ! python3 -c 'import json,sys; a=json.load(open("ledger/sheets/core_algorithms_registry.json",encoding="utf-8")).get("row_count",0); b=json.load(open("ledger/sheets/forensic_bugs_tracker.json",encoding="utf-8")).get("row_count",0); m=json.load(open("ledger/sheets/manifest.json",encoding="utf-8")).get("tab_count",0); sys.exit(0 if (a >= 65 and b >= 205 and m == 13) else 1)'; then
-              echo "::error::Fail-closed integrity guard: expected 13 tabs, core_algorithms_registry >= 65, forensic_bugs_tracker >= 205."
+            if ! python3 -c 'import json,sys; a=json.load(open("ledger/sheets/core_algorithms_registry.json",encoding="utf-8")).get("row_count",0); b=json.load(open("ledger/sheets/forensic_bugs_tracker.json",encoding="utf-8")).get("row_count",0); m=json.load(open("ledger/sheets/manifest.json",encoding="utf-8")).get("tab_count",0); sys.exit(0 if (a >= 65 and b >= 205 and m == 16) else 1)'; then
+              echo "::error::Fail-closed integrity guard: expected 16 tabs, core_algorithms_registry >= 65, forensic_bugs_tracker >= 205."
               exit 1
             fi
-            git add ledger/sheets/ ledger/live_governance_signals.json ledger/wave_execution_state.json ledger/apps_script_health.json ledger/forensic-bug-dispatch-state.json ledger/tasks-index.json ledger/dao_prompt_votes.json ledger/citizen_impact_cache.json
+            git add ledger/sheets/ ledger/live_governance_signals.json ledger/wave_execution_state.json ledger/apps_script_health.json ledger/forensic-bug-dispatch-state.json ledger/tasks-index.json ledger/dao_prompt_votes.json ledger/citizen_impact_cache.json ledger/master-task-backlog.json ledger/automations-registry.json
             if [ -z "$(git status --porcelain)" ]; then
               PUSHED=1; break
             fi
-            git commit -s -m "chore(sheets): auto-refresh 13-tab manifest after wave/media update [skip ci]"
+            git commit -s -m "chore(sheets): auto-refresh 16-tab manifest after wave/media update [skip ci]"
             if git push origin HEAD:main; then
               PUSHED=1; break
             fi

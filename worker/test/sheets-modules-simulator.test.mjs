@@ -438,9 +438,9 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
 
     const summary = env.ctx.syncAllMasterTabsDeclarative(false);
     assert.equal(summary.ok, true);
-    assert.equal(summary.total_tabs, 13);
-    assert.equal(summary.ok_tabs, 13);
-    assert.equal(env.getFlushCount(), 13);
+    assert.equal(summary.total_tabs, 16);
+    assert.equal(summary.ok_tabs, 16);
+    assert.equal(env.getFlushCount(), 16);
 
     // Verify P2:U preserved on Discussions_Queue
     const dq = env.sheets.get("Discussions_Queue");
@@ -458,7 +458,7 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     assert.equal(iq.grid[1][5], "=500*1");
     assert.ok(iq.dvs[1][2].getCriteriaValues()[0].includes("WORLD-OF-METARANG/multiverse-foundation"));
 
-    // Verify Remediation_Waves, Inquiry_Prompt_Bench, DAO_Prompt_Votes, and Tabs 8..13 created with live compiled rows
+    // Verify Remediation_Waves, Inquiry_Prompt_Bench, DAO_Prompt_Votes, and Tabs 8..16 created with live compiled rows
     assert.ok(env.sheets.get("Remediation_Waves").grid.length >= 10);
     assert.equal(env.sheets.get("Inquiry_Prompt_Bench").grid.length, 22);
     assert.equal(env.sheets.get("DAO_Prompt_Votes").grid.length, 2);
@@ -466,6 +466,9 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     assert.equal(env.sheets.get("Forensic_Bugs_Tracker").grid.length, 206);
     assert.equal(env.sheets.get("Historical_Tasks_Catalog").grid.length, 1677);
     assert.equal(env.sheets.get("Core_Algorithms_Registry").grid.length, 66);
+    assert.ok(env.sheets.get("Template_Schema").grid.length >= 64);
+    assert.equal(env.sheets.get("Master_Task_Backlog").grid.length, 200);
+    assert.equal(env.sheets.get("Automations_Registry").grid.length, 86);
 
     // Verify remoteBootstrapWaveMerge and handleRemediationWaveEditTrigger
     const boot = env.ctx.remoteBootstrapWaveMerge("mock-sheet-id", "mock-hmac", "https://worker.metarang.com");
@@ -482,10 +485,10 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     assert.equal(rw.grid[1][15], false);
     assert.match(String(rw.grid[1][16]), /^MERGED @ .*squash_sha=deadbeef/);
 
-    // Second run with same SHA-256 digests skips all 13 tabs cleanly
+    // Second run with same SHA-256 digests skips all 16 tabs cleanly
     const second = env.ctx.syncAllMasterTabsDeclarative(false);
     assert.equal(second.ok, true);
-    assert.equal(second.results.filter((r) => r.skipped).length, 13);
+    assert.equal(second.results.filter((r) => r.skipped).length, 16);
   });
 
   it("enforces Dual-Whitelist protection (owner + SA) and reports per-tab failures to /api/sheets-health", () => {
@@ -501,7 +504,7 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
 
     const lockRes = env.ctx.authorizeServiceAccountAndLockAllTabs();
     assert.equal(lockRes.ok, true);
-    assert.equal(lockRes.lockedCount, 13);
+    assert.equal(lockRes.lockedCount, 16);
     const dqProt = env.sheets.get("Discussions_Queue").protections[0];
     assert.equal(dqProt.unprotectedRanges[0].a1, "P2:U20");
     const editors = dqProt.getEditors().map((e) => e.getEmail());
@@ -513,7 +516,7 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     const runRes = env.ctx.syncAllMasterTabsDeclarative(true);
     assert.equal(runRes.ok, false);
     assert.equal(runRes.status, "DEGRADED");
-    assert.equal(runRes.ok_tabs, 12);
+    assert.equal(runRes.ok_tabs, 15);
     assert.equal(runRes.failed_tabs.length, 1);
     assert.equal(runRes.failed_tabs[0].tab, "Repo_Registry");
     assert.equal(env.healthPosts.length, 1);
