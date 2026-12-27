@@ -57,7 +57,7 @@
       "data_path": "ledger/sheets/dashboard_summary.json",
       "row_count": 119,
       "col_count": 3,
-      "sha256": "2ef0dbc82cdc912a715ac34d4aae536a148c3379d24ee5c71ccff493cb32283d"
+      "sha256": "ba280286577a2b09b201fa7f7ebb665a38042f7dd16052f80cdc9041b7e9cbd7"
     },
     {
       "tab_order": 2,
@@ -67,7 +67,7 @@
       "data_path": "ledger/sheets/remediation_waves.json",
       "row_count": 38,
       "col_count": 18,
-      "sha256": "4dc84a2f8a99571e8d583ddf51194c3205b6b24a8f4d33cd565476753404127a"
+      "sha256": "e83f73c134d8fdfbd3e7d075c11daf8cd11d007d737ba3bbfc614bc540a7d421"
     },
     {
       "tab_order": 3,
@@ -77,7 +77,7 @@
       "data_path": "ledger/sheets/inquiry_prompt_bench.json",
       "row_count": 22,
       "col_count": 8,
-      "sha256": "5c399e50b1160fd154cb81b5ab854e93de28161dab6df6b46ff9a77f0115a515"
+      "sha256": "a96ced41e2f052bcc4c7a2839868bbde643f13abf9fe226e6c2f6aeeca052667"
     },
     {
       "tab_order": 4,
@@ -85,9 +85,9 @@
       "sheet_name": "DAO_Prompt_Votes",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/dao_prompt_votes.json",
-      "row_count": 1,
+      "row_count": 2,
       "col_count": 13,
-      "sha256": "9b0a49bb053513c0644f8be5309a4edcc436417aa9ae3b4700a99d1a2b5ee4d3"
+      "sha256": "f641dcdac4e60c73aff78d824c5ffacf1a20f907821e5fe92c2b7fe06097ec43"
     },
     {
       "tab_order": 5,
@@ -207,8 +207,8 @@
       "data_path": "ledger/sheets/automations_registry.json",
       "row_count": 85,
       "col_count": 14,
-      "sha256": "19cbfe8c1cb8b877ffecd8beb01e21a2c707442c30d45185d62e02b6226ad786"
+      "sha256": "f4862e736abc6845911c411b7192e7dcf444e9385a1098f996e4b5e7fd5bd73b"
     }
   ],
-  "manifest_sha256": "09d471c54f382def5c596e7450724120407792007361056dcfe9bdec980ba347"
+  "manifest_sha256": "6a875274e9ae1d6226f24edfd3d70e0800bc20f48d3b1c73a8c3d57154cd86f9"
 }

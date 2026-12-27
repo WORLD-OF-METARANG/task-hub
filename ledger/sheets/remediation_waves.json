@@ -48,14 +48,14 @@
     [
       "GOV-WAVE-01",
       "2/3",
-      32.0,
+      64.0,
       "SCI-06",
       "ci-actions",
-      "GOV-PLANE-MONOLITH-CIACTIONS",
+      "GOV-PLANE-V2DRIFT-CIACTIONS, GOV-PLANE-MONOLITH-CIACTIONS",
       "MR-AUTO-MONOLITH-SLICER-AE-MOD-01",
       "WAVE_QUEUED",
       "PENDING_PR",
-      "1 findings (MEDIUM) | STAGE11=direct->main | AST=2(ALG-DAO-06,ALG-MFL-10) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch",
+      "2 findings (CRITICAL/MEDIUM) | STAGE11=direct->main | AST=2(ALG-DAO-06,ALG-MFL-10) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch",
       "AWAITING_PR",
       "AWAITING_QUORUM",
       "",
@@ -786,5 +786,5 @@
       "2026-12-27T14:16:38Z"
     ]
   ],
-  "sha256": "4dc84a2f8a99571e8d583ddf51194c3205b6b24a8f4d33cd565476753404127a"
+  "sha256": "e83f73c134d8fdfbd3e7d075c11daf8cd11d007d737ba3bbfc614bc540a7d421"
 }
