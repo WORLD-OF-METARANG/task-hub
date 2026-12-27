@@ -1,7 +1,7 @@
 {
   "schema_version": "1.2.0",
-  "generated_at_utc": "2026-12-27T08:00:21Z",
-  "manifest_sha256": "793cc6455aee1892dd84f2365099400bd58a1a2025084af475770f967d7dea3e",
+  "generated_at_utc": "2026-12-27T08:03:27Z",
+  "manifest_sha256": "ebc2fd7f65f18ef758ea2b83e49c0d0cfc2694ef5411032f0588163cb10f9457",
   "tab_count": 13,
   "tabs": {
     "Dashboard_Summary": {
