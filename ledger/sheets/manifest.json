@@ -67,7 +67,7 @@
       "data_path": "ledger/sheets/remediation_waves.json",
       "row_count": 38,
       "col_count": 18,
-      "sha256": "765e85d3c24e6b563f926e8f5166d178a1b0750edacebbb725e600167eab62ea"
+      "sha256": "53e30352d59632318ca2387b48c1841816685c272b0b5e96efc251dabe8a2b8d"
     },
     {
       "tab_order": 3,
@@ -207,8 +207,8 @@
       "data_path": "ledger/sheets/automations_registry.json",
       "row_count": 85,
       "col_count": 14,
-      "sha256": "b30900b80c9db50c7d3e2c8ef74b3ecf63838d20227100459bb8e4015524a63a"
+      "sha256": "7e5073c0f0330c6644b750dfd7b02019f21b2049aecbf0eedfe43d127507ce66"
     }
   ],
-  "manifest_sha256": "1d7e091afa7c99100dbd50cb4e19f25e1f12f4d2ab5da6b6ba61b266c8e0c28d"
+  "manifest_sha256": "2eb10a135e9448babb93e1c1a4830022e3cb949b4080acd9e1f44593cb91cb71"
 }
