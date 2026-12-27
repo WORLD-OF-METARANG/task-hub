@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-26T22:32:18.841Z",
+  "updated_at": "2026-12-27T07:59:52.937Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -7536,6 +7536,28 @@
       "multi_repo_count": 2,
       "multi_repo_multiplier": 1.05,
       "task_total_xp": 1620.9
+    },
+    {
+      "task_uid": "MR-GOV-DAO-PROMPT-VOTING-01",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/214",
+      "merged_at": "2026-12-27T07:59:48Z",
+      "base_score": 1250,
+      "gamma_multiplier": 1,
+      "q_exec": 1.22,
+      "final_score": 1525,
+      "reliability_100": 94.4,
+      "review_rounds": 2,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-GOV-DAO-PROMPT-VOTING-01.md",
+      "raw_base_score": 1250,
+      "multi_repo_count": 1,
+      "multi_repo_multiplier": 1,
+      "task_total_xp": 1525
     }
   ]
 }
