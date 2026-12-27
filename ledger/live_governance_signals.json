@@ -1,7 +1,7 @@
 {
   "schema_version": "TELEMETRY_SCHEMA_V3",
   "active_repositories_count": 41,
-  "snapshot_at_utc": "2026-12-27T14:16:38Z",
+  "snapshot_at_utc": "2026-12-27T14:43:59Z",
   "forensic_summary": {
     "total_tracked": 205,
     "closed_verified": 57,
@@ -2192,7 +2192,7 @@
       "fix_blueprint": "Enable enforce_admins on main ruleset via configure_repo_standards.py"
     }
   ],
-  "signals_sha256": "4ffb23cf2bee738e18a61df62fe2cad77b5f663f658c477ec804099b1fe0c687",
+  "signals_sha256": "2e5dd3e0673433f07205b3e44925a58e2090854396dd64a8b8493f793210e8a6",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
