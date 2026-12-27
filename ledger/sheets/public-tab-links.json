@@ -1,8 +1,8 @@
 {
-  "schema_version": "1.2.0",
-  "generated_at_utc": "2026-12-27T08:03:27Z",
-  "manifest_sha256": "ebc2fd7f65f18ef758ea2b83e49c0d0cfc2694ef5411032f0588163cb10f9457",
-  "tab_count": 13,
+  "schema_version": "1.4.0",
+  "generated_at_utc": "2026-12-27T13:29:06Z",
+  "manifest_sha256": "e3fdd3710a11a6947dca46278c56aa72267c4723ef9cd310b0729badb1171974",
+  "tab_count": 16,
   "tabs": {
     "Dashboard_Summary": {
       "tab_order": 1,
@@ -94,6 +94,27 @@
       "sheet_id": 1804485187,
       "gid": 1804485187,
       "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1804485187#gid=1804485187"
+    },
+    "Template_Schema": {
+      "tab_order": 14,
+      "tab_id": "template_schema",
+      "sheet_id": 978497584,
+      "gid": 978497584,
+      "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=978497584#gid=978497584"
+    },
+    "Master_Task_Backlog": {
+      "tab_order": 15,
+      "tab_id": "master_task_backlog",
+      "sheet_id": 1004,
+      "gid": 1004,
+      "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1004#gid=1004"
+    },
+    "Automations_Registry": {
+      "tab_order": 16,
+      "tab_id": "automations_registry",
+      "sheet_id": 1006,
+      "gid": 1006,
+      "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1006#gid=1006"
     }
   }
 }
