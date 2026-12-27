@@ -57,7 +57,7 @@
       "data_path": "ledger/sheets/dashboard_summary.json",
       "row_count": 131,
       "col_count": 3,
-      "sha256": "00cc416e2868f5478871672f390aacdd1aa2deefcf4071bfdc5f7fd7b48b7cea"
+      "sha256": "16b52bfb76a74a03215f73027a3214984c54adbb1e2012741ba6fe9d2b6fa737"
     },
     {
       "tab_order": 2,
@@ -77,7 +77,7 @@
       "data_path": "ledger/sheets/inquiry_prompt_bench.json",
       "row_count": 22,
       "col_count": 8,
-      "sha256": "72562e3df786268e27c52a12e7754d112cad4465dcccda3d56b06facf492249f"
+      "sha256": "e80a1d915e262b22a9b4f74fc799e2a7c26d0f7cb2cb0978318ef3c15e82e21c"
     },
     {
       "tab_order": 4,
@@ -85,9 +85,9 @@
       "sheet_name": "DAO_Prompt_Votes",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/dao_prompt_votes.json",
-      "row_count": 2,
+      "row_count": 1,
       "col_count": 13,
-      "sha256": "fc8e64ef7e184f7ebb5de350a53a75786413d6c5d9ce122ee4a0e9f2900461a1"
+      "sha256": "14da9f7b01f214f8a7a7959091e8831e92c4fdfd71942c70344bac42f64c7380"
     },
     {
       "tab_order": 5,
@@ -97,7 +97,7 @@
       "data_path": "ledger/sheets/discussions_queue.json",
       "row_count": 331,
       "col_count": 22,
-      "sha256": "9c7683ffc9159871810a3278678c8f85ce99a2b5b82826e5ac7eb304970065aa"
+      "sha256": "eff5b1cfca7c2fa71c578b2471e5e2c0bec9826715214aa58bb43f21aaa8d6e5"
     },
     {
       "tab_order": 6,
@@ -210,5 +210,5 @@
       "sha256": "bf5f7f8362dd1d8ebee5a88b02281d9bb06985639c20f9f78e3f39dbf211b016"
     }
   ],
-  "manifest_sha256": "061f120763f52fc200049b9eb3b3b7841ac723be76c68e83f5e169de3ef32494"
+  "manifest_sha256": "505ce9df0f935d1b0748959740a7702aa331133128b88f4bf01d901c26a84fd0"
 }

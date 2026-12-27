@@ -66,7 +66,7 @@ class TestDynamicDashboardAndWaveSolver(unittest.TestCase):
             for ser in ch["spec"]["basicChart"]["series"]:
                 src = ser["series"]["sourceRange"]["sources"][0]
                 for r_i in range(src["startRowIndex"] + 1, src["endRowIndex"]):
-                    self.assertIsInstance(matrix[r_i][src["startColumnIndex"]], (int, float))
+                    self.assertTrue(str(matrix[r_i][src["startColumnIndex"]]).startswith("="))
 
     def test_wave_solver_5_state_transitions_tmp_check_and_ae_sim_04(self):
         rec = {
