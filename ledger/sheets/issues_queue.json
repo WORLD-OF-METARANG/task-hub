@@ -21,7 +21,7 @@
     "depends_on",
     "source"
   ],
-  "row_count": 77,
+  "row_count": 78,
   "col_count": 17,
   "rows": [
     [
@@ -1469,6 +1469,25 @@
       "google-sheets"
     ],
     [
+      "MR-GOV-DYNAMIC-DASHBOARD-FORMULAS-01",
+      "EP-ORG-AUDIT-00",
+      "WORLD-OF-METARANG/task-hub",
+      "governance-task-ledger",
+      "L4-architect",
+      1250,
+      "IN_HUB",
+      "DISPATCHED_MIRRORED",
+      "hosseinqadiri",
+      "devops",
+      "HM-2000001",
+      "https://github.com/WORLD-OF-METARANG/task-hub/issues/220",
+      "[MR-GOV-DYNAMIC-DASHBOARD-FORMULAS-01]",
+      "2026-12-30T18:00:00Z",
+      "v2.3.0",
+      "",
+      "google-sheets"
+    ],
+    [
       "MR-RCA-SHOP-3D-WEB-19",
       "EP-INFRA-00",
       "WORLD-OF-METARANG/shop-3d-web",
@@ -1488,5 +1507,5 @@
       "rca-engine"
     ]
   ],
-  "sha256": "3f40cd86d946f844ada06e107dc74d4f517edbdc346dd9138c244b192202865a"
+  "sha256": "cb1f6d2cafe304473aeb0a39e62c9368ee49a66f8fe2a861d272d354c43b3877"
 }
