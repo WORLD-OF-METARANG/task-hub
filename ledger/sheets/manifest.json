@@ -46,7 +46,7 @@
     "WORLD-OF-METARANG/audit-engine",
     "WORLD-OF-METARANG/multiverse-foundation"
   ],
-  "compiled_at_utc": "2026-12-27T09:41:03Z",
+  "compiled_at_utc": "2026-12-27T09:41:39Z",
   "tab_count": 16,
   "tabs": [
     {
@@ -57,7 +57,7 @@
       "data_path": "ledger/sheets/dashboard_summary.json",
       "row_count": 121,
       "col_count": 3,
-      "sha256": "3b5abc019137bcb3d90b5bc281607e43165a58e120965aa7deb414a9cb6a7769"
+      "sha256": "6304a53a1e060b110d1869f375e16009ed27a88dbc414a9ad292ac0f61c8e0ed"
     },
     {
       "tab_order": 2,
@@ -67,7 +67,7 @@
       "data_path": "ledger/sheets/remediation_waves.json",
       "row_count": 33,
       "col_count": 18,
-      "sha256": "cccfd53b0ddebc519235bddc9dcc9715777c9523f9cae12f7ea23bc63e8b1889"
+      "sha256": "265c2eccd07e8dacf49dc267ccb3ef7b16c44a3c5708b959ae36ad3edcb1b012"
     },
     {
       "tab_order": 3,
@@ -97,7 +97,7 @@
       "data_path": "ledger/sheets/discussions_queue.json",
       "row_count": 328,
       "col_count": 22,
-      "sha256": "71d5e3f1d2b4310af0066359f2c7d3418624656989576838eb0010a259d82863"
+      "sha256": "5846a9502272472c1ae7b1b65e9110bf0fc5c3bbbb9e5d9108f1cb8b92cef614"
     },
     {
       "tab_order": 6,
@@ -127,7 +127,7 @@
       "data_path": "ledger/sheets/repo_readmes_master.json",
       "row_count": 41,
       "col_count": 14,
-      "sha256": "d5a40df0e6af04f2838203811eda8e1c089e915607d7498422f84b20cb7bec87"
+      "sha256": "0222c4c795d89c7212232d5249ae3bf1cd1c659a310699d799d038870154bdff"
     },
     {
       "tab_order": 9,
@@ -137,7 +137,7 @@
       "data_path": "ledger/sheets/org_audit_snapshots.json",
       "row_count": 1,
       "col_count": 12,
-      "sha256": "c8dbde3d03b13f2d31fafa9e79a74c84ca98609afd58ac5d80288d5e5a5983e0"
+      "sha256": "2686ab53b90c34238335bc74ba10bbb43f220bc8bc493e2921245e414bcb1103"
     },
     {
       "tab_order": 10,
@@ -147,7 +147,7 @@
       "data_path": "ledger/sheets/contributors_master.json",
       "row_count": 26,
       "col_count": 19,
-      "sha256": "cddfb58b9674911277a5ec066a8905a0738c7aafb8d42a622ac99f0a09afeba1"
+      "sha256": "e212cb5e841a4be42112a4e978c07a434c11125952c09b4983271d4003efa4f9"
     },
     {
       "tab_order": 11,
@@ -207,8 +207,8 @@
       "data_path": "ledger/sheets/automations_registry.json",
       "row_count": 85,
       "col_count": 14,
-      "sha256": "8928268f944e69268f8990c754ae13170300d0da62179628507fab7a6c9b50ea"
+      "sha256": "83bf2db3a3f6deabcce40371f08dc7b9f0fccc77daf1a139a2c912a352564512"
     }
   ],
-  "manifest_sha256": "d63564e07377e523df90b251d3ef47e42de271459475a17ce2b051c5c8caf4c3"
+  "manifest_sha256": "91a454c908017244d4bfa7871853b3b4eff0987e279d7acd70d47700bcffd4fd"
 }
