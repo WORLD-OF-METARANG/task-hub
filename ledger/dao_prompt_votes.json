@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "task_uid": "MR-GOV-DAO-PROMPT-VOTING-01",
-  "content_sha256": "ec877d1582d783f2260376f8ee14d1e2c7af2b71c0bf7fb6565b7bef55dc42e5",
+  "content_sha256": "93a344e19108abe2f2933c13570b1604b2cd33dfc5e8856134cc1a4d7f515062",
   "prompts": {
     "WAVE-01": {
       "prompt_id": "PROMPT-WAVE-01",
@@ -27,7 +27,7 @@
           "discussion_url": "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/13",
           "github_voter": "hosseinqadiri",
           "citizen_id": "HM-2000001",
-          "api_verify_status": "LIVE_VERIFIED:api.metarang.com",
+          "api_verify_status": "CACHED_LIVE_VERIFIED",
           "crawled_citizen_score": 41899,
           "citizen_level_role": "L6 (Merchant)",
           "had_e_tasar_capacity": 76,
@@ -62,7 +62,7 @@
           "discussion_url": "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/15",
           "github_voter": "hosseinqadiri",
           "citizen_id": "HM-2000001",
-          "api_verify_status": "LIVE_VERIFIED:api.metarang.com",
+          "api_verify_status": "CACHED_LIVE_VERIFIED",
           "crawled_citizen_score": 41899,
           "citizen_level_role": "L6 (Merchant)",
           "had_e_tasar_capacity": 76,

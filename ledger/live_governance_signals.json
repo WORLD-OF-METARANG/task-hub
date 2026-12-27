@@ -2191,7 +2191,7 @@
       "fix_blueprint": "Enable enforce_admins on main ruleset via configure_repo_standards.py"
     }
   ],
-  "signals_sha256": "63f1a90b7a2702a9f328ecaf5563d13c52b01be5ba51d627a95fe0b3de425a9a",
+  "signals_sha256": "e8ec940e01152fe406649a5ace2c0151e8393392055afec96457f2fb8b7ad5c3",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
@@ -2864,12 +2864,12 @@
           "updated_at": "2026-12-27T15:12:48Z"
         },
         "pages-build-deployment": {
-          "conclusion": "cancelled",
-          "updated_at": "2026-12-27T15:13:57Z"
+          "conclusion": "success",
+          "updated_at": "2026-12-27T15:15:41Z"
         },
         "metarang-core.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-27T15:13:52Z"
+          "updated_at": "2026-12-27T15:14:27Z"
         },
         "build-science-resume.yml": {
           "conclusion": "success",
@@ -2877,7 +2877,7 @@
         },
         "sync-master-google-sheet.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-27T15:13:48Z"
+          "updated_at": "2026-12-27T15:14:51Z"
         }
       }
     },
@@ -3095,7 +3095,7 @@
         "fix_blueprint": "Enable enforce_admins on main ruleset via configure_repo_standards.py"
       }
     ],
-    "audit_sha256": "343403e1e2d7e486f792fe30432c91e13f239a53b5ca3a7beb1a112ded2fb0da"
+    "audit_sha256": "62fc1a98e4878328bd9229849504f5c07b676f77d25a43df3e3a4ae5ee0c285b"
   },
   "total_open_signals_scored": 169,
   "repo_topological_order": {
