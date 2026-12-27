@@ -223,7 +223,8 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
             cols_n = max((len(r) for r in matrix), default=1)
             end_col = _col_letter(cols_n)
             write_rng = urllib.parse.quote(f"'{title}'!A1:{end_col}{len(matrix)}")
-            put_body = {"range": f"'{title}'!A1:{end_col}{len(matrix)}", "majorDimension": "ROWS", "values": matrix}
+            safe_vals = [[f"'{c}" if isinstance(c, str) and c.startswith(("+", "@")) else c for c in r] for r in matrix]
+            put_body = {"range": f"'{title}'!A1:{end_col}{len(matrix)}", "majorDimension": "ROWS", "values": safe_vals}
             wst, wbody = sheets_api_request("PUT", spreadsheet_id, f"/values/{write_rng}?valueInputOption=USER_ENTERED", token, put_body)
             if wst == 400:
                 eff_tok = owner_tok or token
