@@ -21,7 +21,7 @@
     "depends_on",
     "source"
   ],
-  "row_count": 76,
+  "row_count": 77,
   "col_count": 17,
   "rows": [
     [
@@ -1450,6 +1450,25 @@
       "google-sheets"
     ],
     [
+      "MR-GOV-CONTROL-PLANE-FIRST-AUDIT-01",
+      "EP-ORG-AUDIT-00",
+      "WORLD-OF-METARANG/task-hub",
+      "governance-task-ledger",
+      "L4-architect",
+      1250,
+      "IN_HUB",
+      "DISPATCHED_MIRRORED",
+      "hosseinqadiri",
+      "devops",
+      "HM-2000001",
+      "https://github.com/WORLD-OF-METARANG/task-hub/issues/218",
+      "[MR-GOV-CONTROL-PLANE-FIRST-AUDIT-01]",
+      "2026-12-30T18:00:00Z",
+      "v2.3.0",
+      "",
+      "google-sheets"
+    ],
+    [
       "MR-RCA-SHOP-3D-WEB-19",
       "EP-INFRA-00",
       "WORLD-OF-METARANG/shop-3d-web",
@@ -1469,5 +1488,5 @@
       "rca-engine"
     ]
   ],
-  "sha256": "2b36a76a0ee04683dca1d2b28d0e381d6148370d14017d5e0bd19c5332df48e5"
+  "sha256": "4058e564d3c5e447f3c051c6abde776407af8aa36d8d422480f2e2c7e4143f0d"
 }

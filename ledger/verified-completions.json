@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-27T13:28:17.525Z",
+  "updated_at": "2026-12-27T13:28:38Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -7568,18 +7568,18 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/216",
       "merged_at": "2026-12-27T09:32:49Z",
       "base_score": 1250,
-      "gamma_multiplier": 1,
+      "gamma_multiplier": 1.05,
       "q_exec": 1.22,
-      "final_score": 1525,
+      "final_score": 803.9,
       "reliability_100": 94,
       "review_rounds": 2,
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01.md",
       "raw_base_score": 1250,
-      "multi_repo_count": 1,
-      "multi_repo_multiplier": 1,
-      "task_total_xp": 1525
+      "multi_repo_count": 2,
+      "multi_repo_multiplier": 1.05,
+      "task_total_xp": 1607.8
     },
     {
       "task_uid": "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01",
@@ -7592,7 +7592,7 @@
       "base_score": 1250,
       "gamma_multiplier": 1.05,
       "q_exec": 1.23,
-      "final_score": 82.8,
+      "final_score": 803.9,
       "reliability_100": 96.3,
       "review_rounds": 1,
       "has_regression_test": true,
