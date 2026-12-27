@@ -55,9 +55,9 @@
       "sheet_name": "Dashboard_Summary",
       "strategy": "METRIC_KEY_LOOKUP",
       "data_path": "ledger/sheets/dashboard_summary.json",
-      "row_count": 121,
+      "row_count": 119,
       "col_count": 3,
-      "sha256": "6304a53a1e060b110d1869f375e16009ed27a88dbc414a9ad292ac0f61c8e0ed"
+      "sha256": "8de05eb3ef06970dd41449868b330e09a862835a5a71941e9ddf50d73e8ea653"
     },
     {
       "tab_order": 2,
@@ -210,5 +210,5 @@
       "sha256": "83bf2db3a3f6deabcce40371f08dc7b9f0fccc77daf1a139a2c912a352564512"
     }
   ],
-  "manifest_sha256": "91a454c908017244d4bfa7871853b3b4eff0987e279d7acd70d47700bcffd4fd"
+  "manifest_sha256": "33af90b6b0424c4a4a67b32efee8cede2b35848193baf78c00096c4937901029"
 }

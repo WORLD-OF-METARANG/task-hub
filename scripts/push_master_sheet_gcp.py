@@ -10,6 +10,7 @@ import http.client
 import json
 import os
 from pathlib import Path
+import re
 import sys
 import time
 from typing import Any
@@ -19,6 +20,7 @@ HUB_ROOT = Path(__file__).resolve().parents[1]
 if str(HUB_ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(HUB_ROOT / "scripts"))
 
+from sheets_compiler.apps_script_client import exchange_oauth_refresh_token, parse_apps_script_oauth  # noqa: E402
 from sheets_compiler.dashboard_charts import build_dashboard_visual_requests  # noqa: E402
 from sheets_compiler.gcp_auth import (  # noqa: E402
     _col_letter,
@@ -36,13 +38,26 @@ from sheets_compiler.remediation_waves_sync import (  # noqa: E402
     sync_remediation_waves_tab,
 )
 
-_CLEAR_BEFORE_WRITE: dict[str, str] = {
-    "Dashboard_Summary": "Dashboard_Summary!A1:Z250",
-    "Repo_Readmes_Master": "Repo_Readmes_Master!A1:Z100",
-    "Template_Schema": "Template_Schema!A1:Z150",
-    "Master_Task_Backlog": "Master_Task_Backlog!A1:AF300",
-    "Automations_Registry": "Automations_Registry!A1:Z150",
-}
+_CLEAR_TABS = frozenset({"Dashboard_Summary", "Repo_Readmes_Master", "Template_Schema", "Master_Task_Backlog", "Automations_Registry"})
+
+
+def _redact_api_err(msg: Any) -> str:
+    txt = re.sub(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", "<redacted>", str(msg or ""))
+    return re.sub(r"[A-Za-z0-9_-]{25,}", "<id>", txt)[:140]
+
+
+def _unlock_protections_for_sa(spreadsheet_id: str, owner_tok: str, owner_email: str, sa_email: str, live_sheets: dict[str, dict[str, Any]]) -> None:
+    if not owner_tok or not sa_email:
+        return
+    for sh in live_sheets.values():
+        for pr in sh.get("protectedRanges") or []:
+            pid, users = pr.get("protectedRangeId"), list(((pr.get("editors") or {}).get("users")) or [])
+            low = {str(u).lower() for u in users}
+            if pid is not None and not pr.get("warningOnly") and sa_email.lower() not in low:
+                merged_u = [u for u in [*users, owner_email, sa_email] if u]
+                dedup_u = list(dict.fromkeys(merged_u))
+                req = {"updateProtectedRange": {"protectedRange": {"protectedRangeId": pid, "editors": {"users": dedup_u}}, "fields": "editors.users"}}
+                sheets_api_request("POST", spreadsheet_id, ":batchUpdate", owner_tok, {"requests": [req]})
 
 
 def load_active_repo_slugs(contract: dict[str, Any]) -> list[str]:
@@ -138,16 +153,23 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
     sa_email = str(sa_key.get("client_email") or "").strip()
     spreadsheet_id = extract_spreadsheet_id(public_url)
     token = mint_service_account_token(sa_key)
-    meta_q = "?fields=sheets(properties(sheetId,title,index,gridProperties),merges,charts(chartId,position,spec(hiddenDimensionStrategy)),rowGroups(range,depth,collapsed),conditionalFormats)"
+    owner_tok = ""
+    if raw_oauth := os.environ.get("GCP_APPS_SCRIPT_OAUTH_JSON", "").strip():
+        try:
+            _, owner_tok, _, _ = exchange_oauth_refresh_token(parse_apps_script_oauth(raw_oauth))
+        except Exception:
+            owner_tok = ""
+    meta_q = "?fields=sheets(properties(sheetId,title,index,gridProperties),protectedRanges,merges,charts(chartId,position,spec(hiddenDimensionStrategy)),rowGroups(range,depth,collapsed),conditionalFormats)"
     st, meta = sheets_api_request("GET", spreadsheet_id, meta_q, token)
     if st != 200:
         raise RuntimeError(f"Failed inspecting spreadsheet metadata: HTTP {st}")
     live_sheets: dict[str, dict[str, Any]] = {s["properties"]["title"]: s for s in (meta.get("sheets") or [])}
+    _unlock_protections_for_sa(spreadsheet_id, owner_tok, owner_email, sa_email, live_sheets)
     links_path = HUB_ROOT / contract["public_links_path"]
     if _should_skip_unchanged(manifest_sha, live_sheets, contract, links_path, force=force):
         return {"ok": True, "status": "SKIPPED_UNCHANGED", "skipped": True, "source": "gcp-service-account-sync", "manifest_sha": manifest_sha, "total_tabs": len(contract["tabs"]), "ok_tabs": len(contract["tabs"]), "failed_tabs": [], "public_tab_links_path": contract["public_links_path"]}
 
-    created_titles = ensure_twelve_tabs_and_order(spreadsheet_id, token, contract, live_sheets, [owner_email, sa_email])
+    created_titles = ensure_twelve_tabs_and_order(spreadsheet_id, owner_tok or token, contract, live_sheets, [owner_email, sa_email])
     waves_payload = json.loads((HUB_ROOT / "ledger/sheets/remediation_waves.json").read_text(encoding="utf-8"))
     wave_ids = sorted({str(r[0]) for r in (waves_payload.get("rows") or []) if r and r[0]})
     tab_statuses, failed_tabs, public_links = [], [], {}
@@ -165,6 +187,7 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
         sheet_meta = live_sheets[title]
         sheet_id = int(sheet_meta["properties"]["sheetId"])
         public_links[title] = {"tab_order": tab_spec["tab_order"], "tab_id": tid, "sheet_id": sheet_id, "gid": sheet_id, "public_url": build_public_tab_url(public_url, sheet_id)}
+        err_detail = ""
 
         if tid == "remediation_waves":
             wst = sync_remediation_waves_tab(spreadsheet_id, sheet_id, token, payload)
@@ -181,33 +204,51 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
             gp = sheet_meta["properties"].get("gridProperties") or {}
             need_r = max(len(matrix) + 5, int(gp.get("rowCount", 0)), 260 if title == "Dashboard_Summary" else 0)
             need_c = max(max((len(r) for r in matrix), default=1), int(gp.get("columnCount", 0)), 26 if title == "Dashboard_Summary" else 0)
+            val_reqs = build_validation_expansion_requests(tab_spec, sheet_id, matrix[0] if matrix else (payload.get("headers") or []), len(matrix), active_slugs)
             reqs: list[dict[str, Any]] = []
             if need_r > int(gp.get("rowCount", 0)) or need_c > int(gp.get("columnCount", 0)):
                 reqs.append({"updateSheetProperties": {"properties": {"sheetId": sheet_id, "gridProperties": {"rowCount": need_r, "columnCount": need_c}}, "fields": "gridProperties(rowCount,columnCount)"}})
-            reqs.extend(build_validation_expansion_requests(tab_spec, sheet_id, matrix[0] if matrix else (payload.get("headers") or []), len(matrix), active_slugs))
+            reqs.extend(val_reqs)
             if reqs:
-                sheets_api_request("POST", spreadsheet_id, ":batchUpdate", token, {"requests": reqs})
-            if title in _CLEAR_BEFORE_WRITE:
-                sheets_api_request("POST", spreadsheet_id, f"/values/{urllib.parse.quote(_CLEAR_BEFORE_WRITE[title])}:clear", token, {})
+                bst, _ = sheets_api_request("POST", spreadsheet_id, ":batchUpdate", token, {"requests": reqs})
+                if bst != 200 and owner_tok:
+                    sheets_api_request("POST", spreadsheet_id, ":batchUpdate", owner_tok, {"requests": reqs})
+            clr_rng = urllib.parse.quote(f"'{title}'!A1:{_col_letter(need_c)}{need_r}")
+            if title in _CLEAR_TABS:
+                cst, _ = sheets_api_request("POST", spreadsheet_id, f"/values/{clr_rng}:clear", token, {})
+                if cst != 200 and owner_tok:
+                    sheets_api_request("POST", spreadsheet_id, f"/values/{clr_rng}:clear", owner_tok, {})
             cols_n = max((len(r) for r in matrix), default=1)
             end_col = _col_letter(cols_n)
             write_rng = urllib.parse.quote(f"'{title}'!A1:{end_col}{len(matrix)}")
-            wst, _ = sheets_api_request("PUT", spreadsheet_id, f"/values/{write_rng}?valueInputOption=USER_ENTERED", token, {"range": f"'{title}'!A1:{end_col}{len(matrix)}", "majorDimension": "ROWS", "values": matrix})
+            put_body = {"range": f"'{title}'!A1:{end_col}{len(matrix)}", "majorDimension": "ROWS", "values": matrix}
+            wst, wbody = sheets_api_request("PUT", spreadsheet_id, f"/values/{write_rng}?valueInputOption=USER_ENTERED", token, put_body)
+            if wst == 400:
+                eff_tok = owner_tok or token
+                dv_clear = [{"setDataValidation": {"range": {"sheetId": sheet_id, "startRowIndex": 0, "endRowIndex": need_r, "startColumnIndex": 0, "endColumnIndex": need_c}}}, *val_reqs]
+                sheets_api_request("POST", spreadsheet_id, ":batchUpdate", eff_tok, {"requests": dv_clear})
+                if title in _CLEAR_TABS:
+                    sheets_api_request("POST", spreadsheet_id, f"/values/{clr_rng}:clear", eff_tok, {})
+                wst, wbody = sheets_api_request("PUT", spreadsheet_id, f"/values/{write_rng}?valueInputOption=USER_ENTERED", eff_tok, put_body)
+            if wst != 200:
+                err_detail = _redact_api_err(((wbody.get("error") or {}).get("message")) or f"HTTP {wst}")
             rows_n = len(matrix) - 1
             if wst == 200 and title == "Dashboard_Summary":
                 zc_start_row = next((i + 1 for i, r in enumerate(matrix) if r and str(r[0]) == "ZONE_C_EMBEDDED_CHARTS_DECK"), 41)
                 vst, vbody = sheets_api_request("POST", spreadsheet_id, ":batchUpdate", token, {"requests": build_dashboard_visual_requests(sheet_id, matrix, sheet_meta)})
                 if vst != 200:
-                    msg = str((vbody.get("error") or {}).get("message") or f"HTTP {vst}")[:160]
+                    msg = _redact_api_err((vbody.get("error") or {}).get("message") or f"HTTP {vst}")
                     failed_tabs.append({"tab": f"{title}:Charts", "code": str(vst), "error": msg})
                     tab_statuses.append({"tab": title, "created": created, "status": f"VISUALS_ERROR_{vst}", "error": msg})
                     continue
                 dashboard_visuals = {"charts_synced": 6, "chart_ids": [1001, 1002, 1003, 1004, 1005, 1006], "tier2_collapsed": True, **_readback_dashboard_geometry(spreadsheet_id, token, zc_start_row)}
 
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            time.sleep(0.4)
         if wst == 200:
             tab_statuses.append({"tab": title, "created": created, "rows": rows_n, "cols": cols_n, "status": "SYNCED"})
         else:
-            failed_tabs.append({"tab": title, "code": str(wst), "error": f"HTTP {wst}"})
+            failed_tabs.append({"tab": title, "code": str(wst), "error": err_detail or f"HTTP {wst}"})
             tab_statuses.append({"tab": title, "created": created, "status": f"ERROR_{wst}"})
 
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

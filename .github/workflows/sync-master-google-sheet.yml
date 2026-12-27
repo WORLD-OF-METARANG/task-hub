@@ -92,6 +92,7 @@ jobs:
         id: gcp-sync
         env:
           GCP_SHEETS_SA_KEY_JSON: ${{ secrets.GCP_SHEETS_SA_KEY_JSON }}
+          GCP_APPS_SCRIPT_OAUTH_JSON: ${{ secrets.GCP_APPS_SCRIPT_OAUTH_JSON }}
           MASTER_SHEET_PUBLIC_URL: ${{ vars.MASTER_SHEET_PUBLIC_URL || secrets.MASTER_SHEET_PUBLIC_URL }}
           XP_AWARD_HMAC_SECRET: ${{ secrets.XP_AWARD_HMAC_SECRET }}
           BALE_ROUTER_XP_URL: ${{ vars.BALE_ROUTER_XP_WEBHOOK_URL }}
