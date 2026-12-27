@@ -78,7 +78,7 @@
       "cron_schedule_utc": "5,35 * * * *",
       "secrets_and_bindings": "BALE_ROUTER_XP_WEBHOOK_URL, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL",
       "process_details_fa": "بازسازی نیم‌ساعته صفحات علمی، رزومه دوزبانه متخصصان، تالار افتخارات XP و انتشار GitHub Pages",
-      "last_verified_run_utc": "2026-12-27T20:46:29Z",
+      "last_verified_run_utc": "2026-12-27T22:35:40Z",
       "live_health_status": "HEALTHY (Pages deployed 20:10Z)",
       "heartbeat_sla_rule": "Every 30m (5,35 * * * *; Max delay 60m)",
       "linked_task_uid": "MR-AUTO-MONOLITH-SLICER-AE-MOD-01"
@@ -158,8 +158,8 @@
       "cron_schedule_utc": "30 3 * * *",
       "secrets_and_bindings": "GITHUB_TOKEN (default)",
       "process_details_fa": "حلقه بازرسی روزانه ۱۰لایه ۴۱ مخزن و ۸ کاوشگر عملیاتی؛ شکست دو روز پیاپی به دلیل نبود سکرت توکن در YAML",
-      "last_verified_run_utc": "2026-12-27T13:44:07Z",
-      "live_health_status": "RUN_GREEN_STALE_REPORT (run=2026-12-27T13:44:07Z; report=2026-12-21)",
+      "last_verified_run_utc": "2026-12-27T22:30:59Z",
+      "live_health_status": "RUN_GREEN_STALE_REPORT (run=2026-12-27T22:30:59Z; report=2026-12-21)",
       "heartbeat_sla_rule": "Daily 03:30 UTC (Alert immediately on failure)",
       "linked_task_uid": "MR-AUTO-FIX-CYCLIC-AUDIT-AND-K6"
     },
@@ -638,7 +638,7 @@
       "cron_schedule_utc": "15 */4 * * *",
       "secrets_and_bindings": "GCP_SHEETS_SA_KEY_JSON, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:MASTER_SHEET_PUBLIC_URL",
       "process_details_fa": "همگام‌ساز ۴ساعته گوگل‌شیت مرکزی با سرویس‌اکانت GCP؛ قرارداد فعلی روی ۱۰ تب مانده و ۱۴ باگ ناهمگام دارد",
-      "last_verified_run_utc": "2026-12-27T20:46:22Z",
+      "last_verified_run_utc": "2026-12-27T22:36:09Z",
       "live_health_status": "HEALTHY (16-tab unified contract v1.4.0 active)",
       "heartbeat_sla_rule": "Every 4h (15 */4 * * *; Max delay 6h)",
       "linked_task_uid": "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -654,7 +654,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY",
       "process_details_fa": "ممیزی اسکیمای ایشوها و ارکستراتور چرخه حیات تسک (دارای SHA متفاوت github-script)",
-      "last_verified_run_utc": "2026-12-27T20:45:40Z",
+      "last_verified_run_utc": "2026-12-27T22:35:19Z",
       "live_health_status": "HEALTHY (Needs SHA unification & modular slice)",
       "heartbeat_sla_rule": "On every issue event in task-hub",
       "linked_task_uid": "MR-AUTO-MONOLITH-SLICER-AE-MOD-01"
@@ -1118,7 +1118,7 @@
       "cron_schedule_utc": "30 3 * * *",
       "secrets_and_bindings": "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, STAGE_AUTH_BEARER_TOKEN",
       "process_details_fa": "رفع شکست روزانه حلقه ممیزی ۱۰لایه با تزریق توکن اپ حاکمیت، حذف امتیاز ثابت ۹۳٪ و افزودن پیش‌پرواز بیلد ۷زبانه داک‌پلی پیش از تست k6",
-      "last_verified_run_utc": "2026-12-27T13:44:07Z",
+      "last_verified_run_utc": "2026-12-27T22:30:59Z",
       "live_health_status": "QUEUED_IN_BACKLOG",
       "heartbeat_sla_rule": "Tracked via linked M0/M4 Task-UID",
       "linked_task_uid": "MR-AUTO-FIX-CYCLIC-AUDIT-AND-K6"
@@ -1380,5 +1380,5 @@
       "linked_task_uid": "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     }
   ],
-  "content_sha256": "c3eb48ed7914f8443c8c0a573ef1d44c0a67a68c783e01312b79ad74ced60346"
+  "content_sha256": "13337efa4cc049c5e4b3f5825e41c302ba66fe7019170268f734a15c40c6aecc"
 }

@@ -207,8 +207,8 @@
       "data_path": "ledger/sheets/automations_registry.json",
       "row_count": 85,
       "col_count": 14,
-      "sha256": "2f794f36eafe5a2f665b7793ebe9247f920709e6a9c563cc179992352c171f3f"
+      "sha256": "b30900b80c9db50c7d3e2c8ef74b3ecf63838d20227100459bb8e4015524a63a"
     }
   ],
-  "manifest_sha256": "721c02f3ffff4f824b2f3e2ea9db8ddc6a2a32ecafb24b024add2672b6a088ed"
+  "manifest_sha256": "b3a0eafc9fddab982bd5b59e81a8db6f11c8e7ecab17974a030bbeef79c7143c"
 }
