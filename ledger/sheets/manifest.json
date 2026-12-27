@@ -55,9 +55,9 @@
       "sheet_name": "Dashboard_Summary",
       "strategy": "METRIC_KEY_LOOKUP",
       "data_path": "ledger/sheets/dashboard_summary.json",
-      "row_count": 119,
+      "row_count": 131,
       "col_count": 3,
-      "sha256": "04c97bc9c97aa087ccfe32f1a1f7d54492ccad0692bc19009edba0524f085b86"
+      "sha256": "669eeb75787a34cb7b07d7caab06dfe0615c0ea025404cd538957af142b51440"
     },
     {
       "tab_order": 2,
@@ -85,9 +85,9 @@
       "sheet_name": "DAO_Prompt_Votes",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/dao_prompt_votes.json",
-      "row_count": 2,
+      "row_count": 1,
       "col_count": 13,
-      "sha256": "f641dcdac4e60c73aff78d824c5ffacf1a20f907821e5fe92c2b7fe06097ec43"
+      "sha256": "632f0325f8b486a9ca89c53c6ec512ff4f5bc9579764469f94ff75b044daf734"
     },
     {
       "tab_order": 5,
@@ -97,7 +97,7 @@
       "data_path": "ledger/sheets/discussions_queue.json",
       "row_count": 330,
       "col_count": 22,
-      "sha256": "649fcd91dfa896fd619084d1662f0a74b138caeb2233b9f1f4abc29a5eeafcdc"
+      "sha256": "4ce1a06e663f0508990fc245cac5ecc73eb5940e7845189b90a9ebc5022c1221"
     },
     {
       "tab_order": 6,
@@ -210,5 +210,5 @@
       "sha256": "f4862e736abc6845911c411b7192e7dcf444e9385a1098f996e4b5e7fd5bd73b"
     }
   ],
-  "manifest_sha256": "47cc5f5bf079a90c6ef5ce3ca5a64ac35741ec1fef8c37bf96f9c50a16a716c4"
+  "manifest_sha256": "44e675c61602787ba12200256ee9e981e7e7b732559aa48c36fb30315396e26f"
 }
