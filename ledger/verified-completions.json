@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-27T20:33:54.145Z",
+  "updated_at": "2026-12-27T20:34:15Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -2981,16 +2981,16 @@
       "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/134",
       "merged_at": "2026-12-21T09:38:14Z",
       "base_score": 1550,
-      "gamma_multiplier": 1,
+      "gamma_multiplier": 1.05,
       "q_exec": 1.24,
-      "final_score": 1922,
+      "final_score": 1009.0,
       "reliability_100": 98.2,
       "review_rounds": 0,
       "evaluation_path": "contributors/evaluations/HM-2000001/EP-ORG-AUDIT-00.md",
       "raw_base_score": 1550,
-      "multi_repo_count": 1,
-      "multi_repo_multiplier": 1,
-      "task_total_xp": 1922
+      "multi_repo_count": 2,
+      "multi_repo_multiplier": 1.05,
+      "task_total_xp": 2018.1
     },
     {
       "task_uid": "MR-DEEP-HISTORICAL-TASKS-AND-PROFILES-41REPOS",
@@ -7702,7 +7702,7 @@
       "base_score": 1550,
       "gamma_multiplier": 1.05,
       "q_exec": 1.24,
-      "final_score": 96.1,
+      "final_score": 1009.1,
       "reliability_100": 98.8,
       "review_rounds": 0,
       "has_regression_test": true,

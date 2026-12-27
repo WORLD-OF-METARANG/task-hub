@@ -1513,8 +1513,8 @@
       "governance-task-ledger",
       "L4-architect",
       "=IF(AND(ISNUMBER(M80),M80>0),ROUND(M80*(1+N80+O80+P80),0),1250)",
-      "IN_HUB",
-      "DISPATCHED_MIRRORED",
+      "COMPLETED",
+      "COMPLETED",
       "hosseinqadiri",
       "devops",
       "HM-2000001",
@@ -1545,5 +1545,5 @@
       "rca-engine"
     ]
   ],
-  "sha256": "54769e9c91768feebe0b67d70946341e0d16fe7a57a08eecfdc1ad8447d0639e"
+  "sha256": "edf35682e44298f84f799bfb0b19ff6c67542c0185c80898ab77b2a362adf6a3"
 }
