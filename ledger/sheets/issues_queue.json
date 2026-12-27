@@ -21,7 +21,7 @@
     "depends_on",
     "source"
   ],
-  "row_count": 79,
+  "row_count": 80,
   "col_count": 17,
   "rows": [
     [
@@ -1507,6 +1507,25 @@
       "google-sheets"
     ],
     [
+      "MR-GOV-WORKBOOK-16TAB-FULL-DYNAMIC-01",
+      "EP-ORG-AUDIT-00",
+      "WORLD-OF-METARANG/task-hub",
+      "governance-task-ledger",
+      "L4-architect",
+      1250,
+      "IN_HUB",
+      "DISPATCHED_MIRRORED",
+      "hosseinqadiri",
+      "devops",
+      "HM-2000001",
+      "https://github.com/WORLD-OF-METARANG/task-hub/issues/225",
+      "[MR-GOV-WORKBOOK-16TAB-FULL-DYNAMIC-01]",
+      "2026-12-30T18:00:00Z",
+      "v2.3.0",
+      "",
+      "google-sheets"
+    ],
+    [
       "MR-RCA-SHOP-3D-WEB-19",
       "EP-INFRA-00",
       "WORLD-OF-METARANG/shop-3d-web",
@@ -1526,5 +1545,5 @@
       "rca-engine"
     ]
   ],
-  "sha256": "83b97df878278a21f96f64608494b77c565652f26c442b3a5b625cdd8a8db3ee"
+  "sha256": "6f720a43083c1b6f4635a3e9bcdbc2875fc613de1227f04c6c29176d02017929"
 }
