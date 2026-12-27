@@ -1607,7 +1607,7 @@
       "WORLD-OF-METARANG/task-hub",
       "governance-task-ledger",
       "L3-advanced",
-      "=IF(AND(ISNUMBER(M85),M85>0),ROUND(M85*(1+N85+O85+P85),0),800)",
+      "=IF(AND(ISNUMBER(M85),M85>0),ROUND(M85*(1+N85+O85+P85),0),700)",
       "IN_HUB",
       "DISPATCHED_MIRRORED",
       "hosseinqadiri",
@@ -1678,5 +1678,5 @@
       "rca-engine"
     ]
   ],
-  "sha256": "481fd2313b5dffa5c32f32e1948bb78b3ee68cfad9da84d74aa4605dbf0304f4"
+  "sha256": "fd764d6587c4796db14e4d12d792e043e2c0da06bb29fa29d1273dee703d2f04"
 }
