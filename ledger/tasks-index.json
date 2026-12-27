@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-27T22:46:25.636Z",
+  "updated_at": "2026-12-27T22:46:28.948Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -6297,6 +6297,21 @@
       "depends_on": [],
       "issue_number": 231,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/231",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-BUG-TH-HUBMETA-PREFLIGHT-01",
+      "epic_uid": "EP-ORG-AUDIT-00",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "tier": "L4-architect",
+      "base_score": 1400,
+      "template_version": "v2.3.0",
+      "stage": "backlog",
+      "sla_due": "",
+      "depends_on": [],
+      "issue_number": 232,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/232",
       "source": "google-sheets"
     }
   ]
