@@ -62,6 +62,17 @@
       "mistake": "Commit 91b57514 used Refs: WORLD-OF-METARANG/task-hub#225 while PR #226 body declared Closes WORLD-OF-METARANG/task-hub#225, splitting commit and PR issue-closing metadata.",
       "lesson": "Commit trailers and PR body metadata must carry identical Task-UID, Citizen-ID, Closes WORLD-OF-METARANG/task-hub#<issue>, and DCO Signed-off-by lines for deterministic issue completion.",
       "guardrail": "Require exact trailer alignment (Task-UID: MR-GOV-WORKBOOK-16TAB-FULL-DYNAMIC-01, Citizen-ID: HM-2000001, Closes WORLD-OF-METARANG/task-hub#225, Signed-off-by) before pushing."
+    },
+    {
+      "incident_id": "INC-06",
+      "title": "Missing Offline HUB-META & DCO/License Checkbox Preflight Check Before PR Open (PR #229 Run 52177865406)",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-PAGE1-I18N-HOVER-PILOT-01",
+      "pr_ref": "WORLD-OF-METARANG/task-hub#229",
+      "mistake": "Initial PR #229 body failed governance check run 52177865406 because checked [x] DCO Sign-Off and License Agreement lines were not pre-verified offline prior to opening the PR.",
+      "lesson": "PR titles and bodies must be validated locally against reusable-pr-governance.yml rules (Conventional Commit prefix, Citizen-ID roster match, Task-UID, #issue reference, and [x] DCO/License checkboxes) before gh pr create.",
+      "guardrail": "Registered BUG-TH-HUBMETA-PREFLIGHT-01 (task-hub#232) under GOV-BUGFIRST-16 and enforce local HUB-META + DCO/License checkbox preflight assertion before opening any PR."
     }
   ]
 }

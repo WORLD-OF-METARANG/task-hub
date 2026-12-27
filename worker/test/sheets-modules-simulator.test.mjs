@@ -463,7 +463,7 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     assert.equal(env.sheets.get("Inquiry_Prompt_Bench").grid.length, 22);
     assert.equal(env.sheets.get("DAO_Prompt_Votes").grid.length, 2);
     assert.equal(env.sheets.get("Contributors_Master").grid.length, 27);
-    assert.equal(env.sheets.get("Forensic_Bugs_Tracker").grid.length, 206);
+    assert.equal(env.sheets.get("Forensic_Bugs_Tracker").grid.length, JSON.parse(fs.readFileSync(new URL("../../ledger/sheets/forensic_bugs_tracker.json", import.meta.url), "utf8")).row_count + 1);
     assert.equal(env.sheets.get("Historical_Tasks_Catalog").grid.length, 1677);
     assert.equal(env.sheets.get("Core_Algorithms_Registry").grid.length, 66);
     assert.ok(env.sheets.get("Template_Schema").grid.length >= 64);

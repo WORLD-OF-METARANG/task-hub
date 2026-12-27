@@ -46,5 +46,19 @@ class TestGovAutonomy15AndGsc(unittest.TestCase):
         self.assertEqual(clusters[0]["sample_count"], 2)
 
 
+    def test_post_batch_issue_rca_idempotent(self):
+        bp = REPO_ROOT / "ledger" / "bot1001-rca-blueprints.json"
+        self.assertTrue(bp.is_file())
+        calls = []
+        def fake_req(url, tok, method="GET", payload=None):
+            calls.append((method, url))
+            if method == "GET":
+                return [{"id": 91, "html_url": "https://github.com/x", "body": "<!-- METARANG-BOT1001-RCA:BUG-TH-FBT-ROWREF-01 -->"}] if "issues/231/" in url else []
+            return {"id": 99, "html_url": "https://github.com/y"}
+        res = gsc.post_batch_issue_rca(bp, token="test-tok", req_fn=fake_req)
+        self.assertTrue(res["ok"])
+        exp_n = len(json.loads(bp.read_text(encoding="utf-8"))["blueprints"])
+        self.assertEqual((res["total"], res["skipped_count"], res["posted_count"]), (exp_n, 1, exp_n - 1))
+
 if __name__ == "__main__":
     unittest.main()

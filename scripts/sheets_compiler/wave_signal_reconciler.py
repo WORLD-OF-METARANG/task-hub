@@ -75,8 +75,15 @@ def reconcile_signals_and_waves(
         iid = str(inc.get("incident_id") or "").strip()
         if iid.startswith("GAS-ERR-"):
             raw_f.append({"finding_id": iid, "task_uid": "MR-GOV-SHEETS-WAVES-MERGE-01", "severity": str(inc.get("severity") or "HIGH"), "priority": "P1", "repo": hub_root.name, "domain": "devops", "status": "GAS_LOG_OPEN"})
-    dedup = {(str(f.get("finding_id") or ""), str(f.get("repo") or "")): f for f in reversed(raw_f) if f.get("finding_id") and f.get("repo")}
-    scored = list(reversed(list(dedup.values())))
+    m_by_fid = {str(x["finding_id"]): x for x in (_rj(hub_root / "ledger/forensic-bug-manifest.json").get("issues") or []) if x.get("finding_id")}
+    dedup: dict[str, dict[str, Any]] = {}
+    for f in raw_f:
+        fid = str(f.get("finding_id") or "").strip()
+        if not fid or not f.get("repo"): continue
+        m = m_by_fid.get(fid) or {}
+        merged = {**dedup.get(fid, {}), **f, **({"task_uid": m["task_uid"], "repo": m.get("target_repo") or f["repo"], "severity": m.get("severity") or f.get("severity"), "priority": m.get("priority") or f.get("priority"), "domain": m.get("domain") or f.get("domain"), "issue_url": m.get("issue_url", "")} if m.get("task_uid") else {})}
+        if fid not in dedup or m.get("task_uid"): dedup[fid] = merged
+    scored = list(dedup.values())
     cg = (_rj(hub_root / "schema/repo-domain-metadata.json").get("cross_repo_consumer_arbiter") or {}).get("default_consumer_graph") or {}
     topo = compute_repo_topological_order(repos, sib.get("topology_edges") or [], cg) if any((org_root / r / "topology/edges.json").is_file() for r in gov_ranks) else (persisted.get("repo_topological_order") or compute_repo_topological_order(repos, sib.get("topology_edges") or [], cg))
     leases: dict[str, list[str]] = {}
