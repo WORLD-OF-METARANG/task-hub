@@ -1551,8 +1551,8 @@
       "governance-task-ledger",
       "L4-architect",
       "=IF(AND(ISNUMBER(M82),M82>0),ROUND(M82*(1+N82+O82+P82),0),1400)",
-      "IN_HUB",
-      "DISPATCHED_MIRRORED",
+      "COMPLETED",
+      "COMPLETED",
       "hosseinqadiri",
       "devops",
       "HM-2000001",
@@ -1906,5 +1906,5 @@
       "forensic-bug-manifest"
     ]
   ],
-  "sha256": "adc8e5f381f95cea5b3b1e11fbf36e94a253aa56818c1a9e99597e3f0de78ba3"
+  "sha256": "2f7827a4e9372aa53ef027c9a89d45747fa18681f5d5ce3b05f227d0b3be0b88"
 }

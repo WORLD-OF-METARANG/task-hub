@@ -1,7 +1,7 @@
 {
   "schema_version": "TELEMETRY_SCHEMA_V3",
   "active_repositories_count": 41,
-  "snapshot_at_utc": "2026-12-27T23:02:52Z",
+  "snapshot_at_utc": "2026-12-27T23:10:04Z",
   "forensic_summary": {
     "total_tracked": 222,
     "closed_verified": 57,
@@ -34,7 +34,6 @@
       "map-web",
       "shop-3d-web",
       "sso-web",
-      "task-hub",
       "ui-ux",
       "web-nextjs"
     ]
@@ -2227,7 +2226,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "cd57288e3c0904361c353bbda5a423489d2ec29eb184c587176dbe162956a418",
+  "signals_sha256": "76439bff381bffd0d46dc21b96c3cde4a70da85576b01b6e34a8269c359c08a4",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
