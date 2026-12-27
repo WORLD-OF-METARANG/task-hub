@@ -47,7 +47,9 @@ def compile_sheets_manifest(org_root: Path | None = None, allow_network: bool = 
     queue_doc, tasks_doc = _load_json(HUB_ROOT / "ledger/discussions-publication-queue.json"), _load_json(HUB_ROOT / "ledger/tasks-index.json")
     comp_doc, org_audit_doc = _load_json(HUB_ROOT / "ledger/verified-completions.json"), _load_json(HUB_ROOT / "ledger/org-repo-audit-report.json")
     audit_summary_doc, contrib_doc = _load_json(HUB_ROOT / "ledger/audit-summary-latest.json"), _load_json(HUB_ROOT / "ledger/contributors-master-sheet.json")
-    forensic_doc, dispatch_doc = _load_json(HUB_ROOT / "ledger/org-forensic-issues-manifest.json"), _load_json(HUB_ROOT / "ledger/forensic-bug-dispatch-state.json")
+    base_f, extra_f, dispatch_doc = _load_json(HUB_ROOT / "ledger/org-forensic-issues-manifest.json"), _load_json(HUB_ROOT / "ledger/forensic-bug-manifest.json"), _load_json(HUB_ROOT / "ledger/forensic-bug-dispatch-state.json")
+    f_by_id = {str(x.get("finding_id")): x for x in (base_f.get("issues") or []) if x.get("finding_id")}; f_by_id.update({str(x.get("finding_id")): x for x in (extra_f.get("issues") or []) if x.get("finding_id")})
+    forensic_doc, dispatch_doc = {**base_f, "issues": list(f_by_id.values())}, {**dispatch_doc, "dispatched": {**(dispatch_doc.get("dispatched") or {}), **(dispatch_doc.get("gov_bug_intake_dispatched") or {})}}
     accountability_doc, rca_doc = _load_json(HUB_ROOT / "ledger/accountability-log.json"), _load_json(HUB_ROOT / "ledger/rca-triage-ledger.json")
     hist_doc, dao_votes_doc = _load_json(HUB_ROOT / "ledger/historical-tasks-catalog.json"), _load_json(HUB_ROOT / "ledger/dao_prompt_votes.json")
     backlog_doc, auto_reg_doc = _load_json(HUB_ROOT / "ledger/master-task-backlog.json"), _load_json(HUB_ROOT / "ledger/automations-registry.json")
@@ -78,7 +80,7 @@ def compile_sheets_manifest(org_root: Path | None = None, allow_network: bool = 
         "dashboard_summary": build_dashboard_v3_rows(reg_doc, comp_doc, tasks_doc, audit_summary_doc, signals, telemetry, len(forensic_rows), len(hist_rows), len(algo_rows), now_iso),
         "remediation_waves": wave_rows, "inquiry_prompt_bench": inquiry_rows, "dao_prompt_votes": dao_vote_rows,
         "discussions_queue": build_discussions_rows(queue_doc, now_iso, tasks_doc=tasks_doc, n_repos=n_repos),
-        "repo_registry": build_repo_registry_rows(reg_doc), "issues_queue": build_issues_queue_rows(tasks_doc, comp_doc, rca_doc, allowed_domains, n_repos=n_repos),
+        "repo_registry": build_repo_registry_rows(reg_doc), "issues_queue": build_issues_queue_rows(tasks_doc, comp_doc, rca_doc, allowed_domains, n_repos=n_repos, forensic_doc=forensic_doc, dispatch_doc=dispatch_doc),
         "repo_readmes_master": readme_rows, "org_audit_snapshots": snap_rows, "contributors_master": build_contributors_rows(contrib_doc, now_iso),
         "forensic_bugs_tracker": forensic_rows, "historical_tasks_catalog": hist_rows, "core_algorithms_registry": algo_rows,
         "template_schema": build_template_schema_rows(tpl_schema_doc, n_repos),

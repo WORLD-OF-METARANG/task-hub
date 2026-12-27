@@ -109,10 +109,14 @@ def publish_and_tally_dao_prompts(hub_root: Path = HUB_ROOT, token: str = "", wa
                 pub_s, exp_s = now_u.strftime("%Y-%m-%dT%H:%M:%SZ"), (now_u + timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
                 cst, cdoc = call_gql(CREATE_M, {"repoId": repo_id, "catId": cat_id, "title": f"[DAO-PROMPT-VOTE] {pid} — Decentralized Remediation {wid} (24h Had-e-Tasar Vote)", "body": build_discussion_markdown(wid, psha, pub_s, exp_s, questions, synth, spec)})
                 hit = (((cdoc.get("data") or {}).get("createDiscussion") or {}).get("discussion")) if cst == 200 else None
-            elif hit and not tally_only and spec["coupled_repos"] and ((om := PROMPT_SHA_RE.search(str(hit.get("body") or ""))) is None or om.group(1).lower() != psha.lower()):
+            prev_p = prompts.get(wid) if isinstance(prompts.get(wid), dict) else {}
+            if hit and prev_p.get("published_at_utc"): hit = {**hit, "createdAt": str(prev_p["published_at_utc"])}
+            if hit and not tally_only and spec["coupled_repos"] and ((om := PROMPT_SHA_RE.search(str(hit.get("body") or ""))) is None or om.group(1).lower() != psha.lower()):
                 pdt = datetime.fromisoformat(str(hit.get("createdAt") or "2026-12-27T00:00:00Z").replace("Z", "+00:00")).astimezone(timezone.utc)
                 call_gql(UPDATE_M, {"id": hit["id"], "body": build_discussion_markdown(wid, psha, pdt.strftime("%Y-%m-%dT%H:%M:%SZ"), (pdt + timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ"), questions, synth, spec)})
-            if hit: prompts[wid] = tally_discussion_votes(wid, hit, psha, hub_root, repo_name=repo_name, category_slug=cat_slug, allow_network=(gql_fn is None))
+            if hit:
+                tallied = tally_discussion_votes(wid, hit, psha, hub_root, repo_name=repo_name, category_slug=cat_slug, allow_network=(gql_fn is None))
+                prompts[wid] = {**tallied, "votes": prev_p["votes"], "voter_count": prev_p["voter_count"], "developer_plus_net_units": prev_p["developer_plus_net_units"], "total_net_units": prev_p["total_net_units"], "verdict": prev_p["verdict"]} if (not tallied["votes"] and prev_p.get("votes")) else tallied
         break
     digest = hashlib.sha256(json.dumps(prompts, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
     new_doc = {"schema_version": "1.0.0", "task_uid": "MR-GOV-DAO-PROMPT-VOTING-01", "content_sha256": digest, "prompts": prompts}

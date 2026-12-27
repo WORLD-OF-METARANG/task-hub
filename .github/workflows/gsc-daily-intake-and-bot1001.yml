@@ -101,7 +101,8 @@ jobs:
     if: >-
       vars.AUTONOMY_KILL_SWITCH != 'true' &&
       github.event_name == 'workflow_dispatch' &&
-      inputs.mode == 'bot1001_dispatch'
+      inputs.mode == 'bot1001_dispatch' &&
+      inputs.bot1001_action_mode != 'post_batch_issue_rca'
     uses: WORLD-OF-METARANG/ci-actions/.github/workflows/reusable-bot-1001-executor.yml@v2
     with:
       action_mode: ${{ inputs.bot1001_action_mode || 'verify_identity' }}
@@ -116,3 +117,32 @@ jobs:
     secrets:
       BOT_1001_APP_ID: ${{ secrets.BOT_1001_APP_ID }}
       BOT_1001_APP_PRIVATE_KEY: ${{ secrets.BOT_1001_APP_PRIVATE_KEY }}
+
+  bot-1001-batch-rca:
+    name: "Execute metarang-bot-1001[bot] Batch Issue RCA"
+    runs-on: ubuntu-latest
+    if: >-
+      vars.AUTONOMY_KILL_SWITCH != 'true' &&
+      github.event_name == 'workflow_dispatch' &&
+      inputs.mode == 'bot1001_dispatch' &&
+      inputs.bot1001_action_mode == 'post_batch_issue_rca'
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout task-hub
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install cryptography
+        run: python3 -m pip install --quiet cryptography
+
+      - name: Post Idempotent Batch BOT-1001 RCA Blueprints
+        env:
+          AUTONOMY_KILL_SWITCH: ${{ vars.AUTONOMY_KILL_SWITCH || 'false' }}
+          BOT_1001_APP_ID: ${{ secrets.BOT_1001_APP_ID }}
+          BOT_1001_APP_PRIVATE_KEY: ${{ secrets.BOT_1001_APP_PRIVATE_KEY }}
+        run: python3 scripts/gsc_service_account_intake.py --action-mode post_batch_issue_rca --blueprints ledger/bot1001-rca-blueprints.json

@@ -9,13 +9,11 @@ from sheets_compiler.operational_tabs import normalize_fleet_text
 ORG_NAME = "WORLD-OF-METARANG"
 _TIER_FALLBACK_XP = {"L4": 1000, "L3": 500, "L2": 250, "L1": 100}
 
-
 def strip_org(ref: Any) -> str:
     txt = str(ref or "").strip()
     txt = re.sub(r"^https?://github\.com/WORLD-OF-METARANG/", "", txt, flags=re.IGNORECASE)
     txt = re.sub(r"^WORLD-OF-METARANG/", "", txt, flags=re.IGNORECASE)
     return txt.strip("/")
-
 
 def normalize_domain(raw_domain: str, science_branch: str, allowed: list[str]) -> str:
     cleaned = re.sub(r"^domain:", "", str(raw_domain or "").strip().lower())
@@ -154,6 +152,8 @@ def build_issues_queue_rows(
     rca_doc: dict[str, Any],
     allowed_domains: list[str],
     n_repos: int = 0,
+    forensic_doc: dict[str, Any] | None = None,
+    dispatch_doc: dict[str, Any] | None = None,
 ) -> list[list[Any]]:
     comp_by_uid: dict[str, list[dict[str, Any]]] = {}
     for c in comp_doc.get("completions") or []:
@@ -202,6 +202,26 @@ def build_issues_queue_rows(
             700, "IN_HUB", "DISPATCHED_MIRRORED", "hosseinqadiri", "devops", "HM-2000001",
             rec.get("master_issue_url") or "", f"[{uid}] RCA Escalation ({rec.get('source_issue', '')})",
             rec.get("sla_due_on") or "", "v2.3.0", "", "rca-engine",
+        ])
+        seen_uids.add(uid)
+    disp_map = (dispatch_doc or {}).get("dispatched") or {}
+    for bug in (forensic_doc or {}).get("issues") or []:
+        fid, uid = str(bug.get("finding_id") or "").strip(), str(bug.get("task_uid") or "").strip().upper()
+        if not uid or uid in seen_uids or not fid.startswith(("GOV-PLANE-", "BUG-")):
+            continue
+        d_rec = disp_map.get(uid) or disp_map.get(str(bug.get("task_uid") or "")) or {}
+        if str(d_rec.get("github_issue_state") or "").upper() == "CLOSED" or uid in comp_by_uid:
+            continue
+        seen_uids.add(uid)
+        slug = strip_org(bug.get("target_repo") or bug.get("sub_repo") or "task-hub")
+        dom = normalize_domain(str(bug.get("domain") or "devops"), "", allowed_domains)
+        i_url = str(bug.get("issue_url") or d_rec.get("sub_issue_url") or f"https://github.com/{ORG_NAME}/{slug}/issues")
+        rows.append([
+            uid, str(bug.get("epic_uid") or "EP-ORG-AUDIT-00"), f"{ORG_NAME}/{slug}", f"{dom}-governance",
+            str(bug.get("tier") or "L3-advanced"), int(bug.get("base_score") or 700), "IN_HUB", "DISPATCHED_MIRRORED",
+            "hosseinqadiri", dom, "HM-2000001", i_url,
+            normalize_fleet_text(str(bug.get("title") or f"[BUG] [{uid}] {fid}"), n_repos),
+            "", "v2.3.0", "", "forensic-bug-manifest",
         ])
     return rows
 

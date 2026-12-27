@@ -114,13 +114,13 @@ class TestFullSheetDynamicFormulasAndCharts(unittest.TestCase):
             self.assertIn("16 tabs verified", chk.stdout)
         fbt_spec = next(t for t in json.loads((HUB_ROOT / "schema/master-sheet-contract.json").read_text(encoding="utf-8"))["tabs"] if t["tab_id"] == "forensic_bugs_tracker")
         inc_rows = {r[0]: r for r in compute_tab_matrix(fbt_spec, json.loads((HUB_ROOT / "ledger/sheets/forensic_bugs_tracker.json").read_text(encoding="utf-8")), [], [])[1:] if str(r[0]).startswith("INC-")}
-        self.assertEqual(set(inc_rows), {f"INC-0{i}" for i in range(1, 6)})
+        self.assertEqual(set(inc_rows), {x["incident_id"] for x in json.loads((HUB_ROOT / "ledger/forensic-incident-lessons.json").read_text(encoding="utf-8"))["incidents"]})
         self.assertTrue(all(r[7] == "SELF_REMEDIATED" and str(r[8]).startswith("=IF(") and str(r[11]).startswith("=IFERROR(") for r in inc_rows.values()))
         d_map = {str(r[0]): r for r in json.loads((HUB_ROOT / "ledger/sheets/dashboard_summary.json").read_text(encoding="utf-8"))["rows"] if r}
         self.assertEqual(d_map["forensic_incident_lessons_logged"][1], '=IFERROR(COUNTIF(Forensic_Bugs_Tracker!A2:A500,"INC-*"),0)')
         self.assertIn("Guardrails Active=", str(d_map["forensic_incident_lessons_logged"][2]))
         snaps = json.loads((HUB_ROOT / "ledger/sheets/org_audit_snapshots.json").read_text(encoding="utf-8"))["rows"]
-        self.assertTrue(len(snaps) == 1 and "INC_Guardrails=5/5 ACTIVE" in str(snaps[0][11]))
+        self.assertTrue(len(snaps) == 1 and f"INC_Guardrails={len(inc_rows)}/{len(inc_rows)} ACTIVE" in str(snaps[0][11]))
         sim = subprocess.run(["node", "--test", "worker/test/sheets-modules-simulator.test.mjs"], cwd=HUB_ROOT, capture_output=True, text=True, check=False)
         self.assertEqual(sim.returncode, 0, sim.stdout + sim.stderr)
 
