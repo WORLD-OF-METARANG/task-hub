@@ -1,7 +1,7 @@
 {
   "schema_version": "TELEMETRY_SCHEMA_V3",
   "active_repositories_count": 41,
-  "snapshot_at_utc": "2026-12-27T08:51:20Z",
+  "snapshot_at_utc": "2026-12-27T09:19:20Z",
   "forensic_summary": {
     "total_tracked": 205,
     "closed_verified": 57,
@@ -2006,7 +2006,7 @@
       "status": "GAS_LOG_OPEN"
     }
   ],
-  "signals_sha256": "bc4fa84eab97261c97580477e26405627cd761e3cbc6777628fae750175a5437",
+  "signals_sha256": "e01bc34265671ffe35edad370d55dba1d462121b90a8ec6512da63916b344d48",
   "total_open_signals_scored": 155,
   "repo_topological_order": {
     "i18n-engine": 0,
