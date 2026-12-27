@@ -122,7 +122,7 @@ def compute_tab_matrix(
                 if not k:
                     continue
                 saved[k] = {
-                    ci: r[ci] for ci in p_cols
+                    ci: normalize_fleet_text(r[ci], n_repos) for ci in p_cols
                     if ci < len(r) and str(r[ci]).strip() and not re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:", str(r[ci]).strip())
                 }
         out = [headers]

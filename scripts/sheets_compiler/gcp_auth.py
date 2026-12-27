@@ -101,7 +101,7 @@ def sheets_api_request(
     access_token: str,
     payload: dict[str, Any] | None = None,
     timeout: int = 60,
-    max_attempts: int = 4,
+    max_attempts: int = 6,
 ) -> tuple[int, dict[str, Any]]:
     url = f"{SHEETS_API_BASE}/{spreadsheet_id}{suffix}"
     data = json.dumps(payload, ensure_ascii=False).encode("utf-8") if payload is not None else None
@@ -125,7 +125,8 @@ def sheets_api_request(
                 parsed = {"error": {"message": raw[:400]}}
             if err.code in RETRYABLE_HTTP_CODES and attempt < max_attempts:
                 ra = (err.headers.get("Retry-After") if err.headers else None) or ""
-                delay = min(int(ra), 15) if ra.isdigit() else min(2 ** (attempt - 1), 8)
+                base_wait = min(5 * attempt, 25) if err.code == 429 else min(2 ** (attempt - 1), 8)
+                delay = min(int(ra), 25) if ra.isdigit() else base_wait
                 time.sleep(delay)
                 continue
             return err.code, parsed

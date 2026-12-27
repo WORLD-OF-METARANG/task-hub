@@ -106,6 +106,18 @@ class Test16TabVisualsAndDataQuality(unittest.TestCase):
             p = subprocess.run([sys.executable, "-B", "scripts/compile_sheets_manifest.py", "--check", "--offline"], cwd=iso, capture_output=True, text=True, check=False)
             self.assertEqual(p.returncode, 0, p.stderr)
             self.assertIn("16 tabs verified", p.stdout)
+        dash_doc = json.loads((HUB_ROOT / "ledger/sheets/dashboard_summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(dash_doc["rows"]) + 1, 120)
+        contract = json.loads((HUB_ROOT / "schema/master-sheet-contract.json").read_text(encoding="utf-8"))
+        dq_spec = next(t for t in contract["tabs"] if t["tab_id"] == "discussions_queue")
+        dq_live = [dq_spec["headers"], ["D-1"] + [""] * 15 + ["39-repository mesh | ۳۹ مخزنی"] * 5 + ["QUEUED"]]
+        dq_merged = compute_tab_matrix(dq_spec, {"headers": dq_spec["headers"], "rows": [["D-1"] + [""] * 21]}, dq_live, [], active_repo_count=41)
+        self.assertEqual(dq_merged[1][16], "41-repository mesh | ۴۱ مخزنی")
+        import push_master_sheet_gcp as pms
+        calls: list[dict] = []
+        with mock.patch.object(pms, "sheets_api_request", side_effect=lambda m, sid, suf, tok, body=None: (calls.append(body) or (200, {}))):
+            pms._unlock_protections_for_sa("sid1", "own_tok", "own@x.io", "sa@x.io", {"Template_Schema": {"protectedRanges": [{"protectedRangeId": 77, "editors": {"users": ["own@x.io"]}}]}})
+        self.assertEqual(calls[0]["requests"][0]["updateProtectedRange"]["protectedRange"]["editors"]["users"], ["own@x.io", "sa@x.io"])
 
 
 if __name__ == "__main__":
