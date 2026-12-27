@@ -5,21 +5,17 @@ import re
 from typing import Any
 
 from sheets_compiler.dashboard_formulas import build_zone_a_rows, build_zone_d_sci_rows
-from sheets_compiler.dashboard_theme import (
-    CHART_SERIES_PALETTE,
-    NAVY,
-    WHITE,
-    build_navy_teal_theme_requests,
-)
+from sheets_compiler.dashboard_theme import CHART_SERIES_PALETTE, NAVY, WHITE, build_navy_teal_theme_requests
 
 DASH_COLS = 8
-_SAFE_FORMULA_RE = re.compile(
-    r"^=(?:SPARKLINE|IFERROR|IF|COUNTA|COUNTIF|COUNTIFS|SUM|SUMIF|SUMIFS|AVERAGEIF|AVERAGEIFS|ROUND|INDEX|MATCH|UNIQUE|FILTER|LEFT|LEN|MAX|MIN)\("
-)
-_BLOCKED_FORMULA_RE = re.compile(
-    r"(?:IMPORT|WEBSERVICE|HYPERLINK|GOOGLEFINANCE|CMD|DDE|HTTP://|HTTPS://)",
-    re.IGNORECASE,
-)
+_ALLOWED_FUNCS = frozenset({
+    "SPARKLINE", "IFERROR", "IF", "COUNTA", "COUNTIF", "COUNTIFS", "SUM", "SUMIF", "SUMIFS",
+    "AVERAGEIF", "AVERAGEIFS", "ROUND", "INDEX", "MATCH", "UNIQUE", "FILTER", "LEFT", "LEN", "MAX", "MIN",
+})
+_BLOCKED_TOKENS_RE = re.compile(r"(?:IMPORT|WEBSERVICE|HYPERLINK|GOOGLEFINANCE|INDIRECT|CMD|DDE|HTTP://|HTTPS://)", re.IGNORECASE)
+_OUTER_CALL_RE = re.compile(r"^=([A-Z]+)\(")
+_ANY_CALL_RE = re.compile(r"([A-Za-z_][A-Za-z0-9_.]*)\s*\(")
+_ALLOWED_UNQUOTED_RE = re.compile(r"^[A-Za-z0-9_!:$,.<>=+*&/ ()-]+$")
 CHART_DEFS: list[tuple[int, str, str, str, str, str, list[tuple[int, str]]]] = [
     (1001, "FEEDER_BETA_POSTERIORS", "SCI-01..08 Bayesian Gate Credibility & 95% CI", "COMBO", "Science Branch", "Credibility", [(1, "COLUMN"), (2, "LINE"), (3, "LINE")]),
     (1002, "FEEDER_MARKOV_LIFECYCLE", "Absorbing Markov Lifecycle & 24h SLA Breach Hazard", "COLUMN", "Lifecycle State", "Probability", [(2, "COLUMN"), (3, "COLUMN")]),
@@ -30,15 +26,48 @@ CHART_DEFS: list[tuple[int, str, str, str, str, str, list[tuple[int, str]]]] = [
 ]
 
 
+def _is_trusted_internal_formula(txt: str) -> bool:
+    if any(ord(c) < 32 for c in txt) or _BLOCKED_TOKENS_RE.search(txt):
+        return False
+    m0 = _OUTER_CALL_RE.match(txt)
+    if not m0 or m0.group(1) not in _ALLOWED_FUNCS:
+        return False
+    unquoted: list[str] = []
+    in_q, i, n = False, 1, len(txt)
+    while i < n:
+        ch = txt[i]
+        if ch == '"':
+            if in_q and i + 1 < n and txt[i + 1] == '"':
+                i += 2; continue
+            in_q = not in_q
+        elif not in_q:
+            unquoted.append(ch)
+        i += 1
+    if in_q:
+        return False
+    body = "".join(unquoted)
+    if not _ALLOWED_UNQUOTED_RE.fullmatch(body):
+        return False
+    depth = 0
+    for ch in body:
+        depth += (1 if ch == "(" else (-1 if ch == ")" else 0))
+        if depth < 0:
+            return False
+    if depth != 0:
+        return False
+    calls = _ANY_CALL_RE.findall(body)
+    return bool(calls) and all(fn.upper() in _ALLOWED_FUNCS for fn in calls)
+
+
 def sanitize_sheet_cell(val: Any) -> Any:
     if isinstance(val, (int, float)) and not isinstance(val, bool):
         return val
     if val is None:
         return ""
     txt = str(val).replace("\r\n", "\n").replace("\r", "\n")
-    if _SAFE_FORMULA_RE.match(txt) and not _BLOCKED_FORMULA_RE.search(txt) and "\n" not in txt and txt.count("(") == txt.count(")"):
+    if txt.startswith("=") and _is_trusted_internal_formula(txt):
         return txt
-    return f"'{txt}" if txt.startswith(("=", "+", "-", "@")) else txt
+    return f"'{txt}" if txt.startswith(("=", "+", "-", "@", "\t")) else txt
 
 
 def _pad(row: list[Any]) -> list[Any]:
@@ -61,7 +90,6 @@ def build_dashboard_v3_rows(
         ("FEEDER_ZSCORE_CONTROL", ["governance_metric", "z_score", "upper_2sigma", "lower_2sigma", "upper_3sigma", "lower_3sigma", "live_value"], telemetry["z_rows"]),
     ]:
         t2.extend([[tag, len(f_rows), "Statistical feeder block"], hdr, *f_rows])
-
     z_rows, sci_src = telemetry["z_rows"], telemetry["sci_rows"]
     t2_row1 = 2 + len(t1) + (len(z_rows) + 2) + (len(sci_src) + 1) + 22
     z_off = next(i for i, r in enumerate(t2) if r and r[0] == "FEEDER_ZSCORE_CONTROL") + 2
@@ -71,8 +99,7 @@ def build_dashboard_v3_rows(
         sr = t2_row1 + z_off + idx
         zb.append([f"KPI_{zr[0]}", zr[6], "2.0s Control Band", zr[1], "IN_CONTROL" if abs(zr[1]) <= 2.0 else "WARN_2SIGMA", "55/55 Protected", f"=SPARKLINE(B{sr}:G{sr})", f"Standardized Z-score for {zr[0]}"])
     zb.append(["KPI_BRANCH_PARITY", "55/55", "100% Enforced", 0.0, "IN_CONTROL", "55/55 Protected", f"=SPARKLINE(B{fan_r1}:B{fan_r1+5})", "Protected branches across active mesh"])
-    zd_rows = build_zone_d_sci_rows(sci_src, first_sci_row1=3 + len(t1) + len(zb))
-    zd = [["ZONE_D_SCIENCE_TAXONOMY", "branch_name_en", "repo_count", "algo_count", "beta_credibility_mean", "shannon_entropy_norm", "open_crit_high", "mean_criticality_score"], *zd_rows]
+    zd = [["ZONE_D_SCIENCE_TAXONOMY", "branch_name_en", "repo_count", "algo_count", "beta_credibility_mean", "shannon_entropy_norm", "open_crit_high", "mean_criticality_score"], *build_zone_d_sci_rows(sci_src, first_sci_row1=3 + len(t1) + len(zb))]
     zc = [["ZONE_C_EMBEDDED_CHARTS_DECK", "Charts 1001..1006 Anchor Region", "21 Reserved 44px Canvas Rows Above Tier-2"], *[["", "", ""] for _ in range(21)]]
     return [_pad(r) for r in (t1 + zb + zd + zc + t2)]
 
@@ -92,9 +119,5 @@ def build_dashboard_visual_requests(sheet_id: int, matrix: list[list[Any]], shee
         ser = [{"series": {"sourceRange": {"sources": [{"sheetId": sheet_id, "startRowIndex": sr, "endRowIndex": er, "startColumnIndex": ci, "endColumnIndex": ci + 1}]}}, "targetAxis": "LEFT_AXIS", "colorStyle": {"rgbColor": CHART_SERIES_PALETTE[si % len(CHART_SERIES_PALETTE)]}, **({"type": st} if ctype == "COMBO" else {})} for si, (ci, st) in enumerate(cols)]
         spec = {"title": title, "hiddenDimensionStrategy": "SHOW_ALL", "backgroundColorStyle": {"rgbColor": WHITE}, "titleTextFormat": {"foregroundColorStyle": {"rgbColor": NAVY}, "bold": True, "fontSize": 10}, "basicChart": {"chartType": ctype, "legendPosition": "BOTTOM_LEGEND", "headerCount": 1, "axis": [{"position": "BOTTOM_AXIS", "title": x_l}, {"position": "LEFT_AXIS", "title": y_l}], "domains": [{"domain": {"sourceRange": {"sources": [{"sheetId": sheet_id, "startRowIndex": sr, "endRowIndex": er, "startColumnIndex": 0, "endColumnIndex": 1}]}}}], "series": ser}}
         pos = {"overlayPosition": {"anchorCell": {"sheetId": sheet_id, "rowIndex": zc_r + (p_i // 2) * 7, "columnIndex": (p_i % 2) * 4}, "offsetXPixels": 12, "offsetYPixels": 10, "widthPixels": 660, "heightPixels": 272}}
-        if cid in cids:
-            reqs.append({"updateChartSpec": {"chartId": cid, "spec": spec}})
-            reqs.append({"updateEmbeddedObjectPosition": {"objectId": cid, "newPosition": pos, "fields": "*"}})
-        else:
-            reqs.append({"addChart": {"chart": {"chartId": cid, "spec": spec, "position": pos}}})
+        reqs.extend([{"updateChartSpec": {"chartId": cid, "spec": spec}}, {"updateEmbeddedObjectPosition": {"objectId": cid, "newPosition": pos, "fields": "*"}}] if cid in cids else [{"addChart": {"chart": {"chartId": cid, "spec": spec, "position": pos}}}])
     return reqs

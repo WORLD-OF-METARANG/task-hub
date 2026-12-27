@@ -36,6 +36,10 @@ class TestDynamicDashboardAndWaveSolver(unittest.TestCase):
             '=HYPERLINK("http://evil.example","click")',
             "=CMD|' /C calc'!A0",
             "=DDE(\"cmd\",\"/C calc\",\"!A0\")",
+            "=IFERROR(INDIRECT(\"A1\"),0)",
+            "=IFERROR(IMAGE(\"//evil.example/a.png\"),0)",
+            "=IFERROR(1,0)+CALL(\"kernel32\")",
+            "=IFERROR)(",
         ):
             self.assertTrue(str(sanitize_sheet_cell(bad)).startswith("'="), f"Unblocked injection: {bad}")
 

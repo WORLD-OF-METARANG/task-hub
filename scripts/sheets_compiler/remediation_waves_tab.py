@@ -56,8 +56,9 @@ def sync_open_wave_prs(hub_root: Path, token: str = "", gh_get_fn=None) -> bool:
         if not hit:
             if str(prev.get("ready_state") or prev.get("status") or "").upper() in ("PR_OPEN_CI_RUNNING", "READY_TO_MERGE", "PR_OPEN"): execs.pop(repo, None)
             continue
-        pr_n, sha = int(hit.get("number") or 0), str((hit.get("head") or {}).get("sha") or "")
-        pr_url = str(hit.get("html_url") or f"https://github.com/WORLD-OF-METARANG/{repo}/pull/{pr_n}")
+        pr_n, raw_sha = int(hit.get("number") or 0), str((hit.get("head") or {}).get("sha") or "").strip()
+        if pr_n <= 0 or not re.fullmatch(r"[0-9a-fA-F]{7,40}", raw_sha): continue
+        sha, pr_url = raw_sha, f"https://github.com/WORLD-OF-METARANG/{repo}/pull/{pr_n}"
         cst, cdoc = fetch(f"/repos/WORLD-OF-METARANG/{repo}/commits/{sha}/check-runs?per_page=100") if sha else (503, {})
         rst, rdoc = fetch(f"/repos/WORLD-OF-METARANG/{repo}/pulls/{pr_n}/reviews?per_page=100") if pr_n else (503, [])
         cks = (cdoc.get("check_runs") or []) if cst == 200 and isinstance(cdoc, dict) else []
