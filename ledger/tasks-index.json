@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-27T22:46:39.496Z",
+  "updated_at": "2026-12-27T22:46:41.225Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -6342,6 +6342,21 @@
       "depends_on": [],
       "issue_number": 234,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/234",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-BUG-GOV-MONOLITH-TASKHUB",
+      "epic_uid": "EP-ORG-AUDIT-00",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "tier": "L3-advanced",
+      "base_score": 700,
+      "template_version": "v2.3.0",
+      "stage": "backlog",
+      "sla_due": "",
+      "depends_on": [],
+      "issue_number": 235,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/235",
       "source": "google-sheets"
     }
   ]
