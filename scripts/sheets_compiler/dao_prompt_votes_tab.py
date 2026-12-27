@@ -35,8 +35,6 @@ def build_dao_prompt_votes_rows(dao_votes_doc: dict[str, Any], reconciled: dict[
     for wid in sorted(prompts_map.keys()):
         p = prompts_map.get(wid) or {}
         p_votes = [v for v in (p.get("votes") or []) if isinstance(v, dict)]
-        if not p_votes and p.get("discussion_url"):
-            rows.append(_genesis_row(_safe_text(wid, top_wid), p, now_iso)); continue
         for v in p_votes:
             voter = str(v.get("github_voter") or "").strip()
             safe_voter = voter if _SAFE_LOGIN_RE.fullmatch(voter) else _safe_text(voter, "INVALID_LOGIN")

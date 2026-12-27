@@ -34,6 +34,7 @@
       "map-web",
       "shop-3d-web",
       "sso-web",
+      "task-hub",
       "ui-ux",
       "web-nextjs"
     ]
@@ -2191,7 +2192,7 @@
       "fix_blueprint": "Enable enforce_admins on main ruleset via configure_repo_standards.py"
     }
   ],
-  "signals_sha256": "d953795b059bbd2b5b697b3b0c669309592b8e28adc6555709cd3e27a6c080c7",
+  "signals_sha256": "4ffb23cf2bee738e18a61df62fe2cad77b5f663f658c477ec804099b1fe0c687",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
