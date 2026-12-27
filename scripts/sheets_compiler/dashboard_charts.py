@@ -7,6 +7,7 @@ from sheets_compiler.dashboard_feeder_formulas import build_dynamic_tier2_feeder
 from sheets_compiler.dashboard_formulas import SIBLING_FORMULAS, ZONE_A_NOTE_FORMULAS, build_zone_a_rows, build_zone_d_sci_rows, sealed_formula_set
 from sheets_compiler.dashboard_theme import CHART_SERIES_PALETTE, NAVY, WHITE, build_navy_teal_theme_requests
 from sheets_compiler.inquiry_prompt_tab import INQUIRY_SEALED_FORMULAS
+from sheets_compiler.workbook_tab_formulas import WORKBOOK_SEALED_FORMULAS
 
 DASH_COLS = 8
 _SCI_CODES = [f"SCI-0{i}" for i in range(1, 9)]
@@ -15,7 +16,7 @@ _Z_METRICS = ["GPI", "CDR", "AOR", "TTFG", "BRI", "CCR", "DCR"]
 
 def _precompute_sealed_formulas() -> frozenset[str]:
     rows: list[list[Any]] = []
-    for t1_n in (32, 33, 34):
+    for t1_n in (32, 33, 34, 35):
         zb_r0 = 3 + t1_n
         zd_r0 = zb_r0 + len(_Z_METRICS) + 2
         t2_r0 = zd_r0 + len(_SCI_CODES) + 22
@@ -24,10 +25,11 @@ def _precompute_sealed_formulas() -> frozenset[str]:
         zd = build_zone_d_sci_rows([[c, ""] for c in _SCI_CODES], zd_r0, rmap["beta"], rmap["entropy"])
         rows.extend(t2 + zb + zd)
     sparks = frozenset({"=SPARKLINE(B10:G10)"}) | frozenset(f"=SPARKLINE(B{r}:{c}{r2})" for r in range(40, 220) for c, r2 in (("G", r), ("B", r + 5)))
-    return sealed_formula_set(rows) | frozenset(SIBLING_FORMULAS.values()) | frozenset(ZONE_A_NOTE_FORMULAS.values()) | INQUIRY_SEALED_FORMULAS | sparks
+    return sealed_formula_set(rows) | frozenset(SIBLING_FORMULAS.values()) | frozenset(ZONE_A_NOTE_FORMULAS.values()) | INQUIRY_SEALED_FORMULAS | WORKBOOK_SEALED_FORMULAS | sparks
 
 
-_SEALED_FORMULAS: frozenset[str] = _precompute_sealed_formulas()
+SEALED_CONSTANT_FROZENSET: frozenset[str] = _precompute_sealed_formulas()
+_SEALED_FORMULAS: frozenset[str] = SEALED_CONSTANT_FROZENSET
 CHART_DEFS: list[tuple[int, str, str, str, str, str, list[tuple[int, str]]]] = [
     (1001, "FEEDER_BETA_POSTERIORS", "SCI-01..08 Bayesian Gate Credibility & 95% CI", "COMBO", "Science Branch", "Credibility", [(1, "COLUMN"), (2, "LINE"), (3, "LINE")]),
     (1002, "FEEDER_MARKOV_LIFECYCLE", "Absorbing Markov Lifecycle & 24h SLA Breach Hazard", "COLUMN", "Lifecycle State", "Probability", [(2, "COLUMN"), (3, "COLUMN")]),
@@ -44,7 +46,7 @@ def sanitize_sheet_cell(val: Any) -> Any:
     if val is None:
         return ""
     txt = str(val).replace("\r\n", "\n").replace("\r", "\n")
-    if txt in _SEALED_FORMULAS:
+    if txt in SEALED_CONSTANT_FROZENSET:
         return txt
     return f"'{txt}" if txt.startswith(("=", "+", "-", "@", "\t")) else txt
 
@@ -80,9 +82,10 @@ def build_dashboard_visual_requests(sheet_id: int, matrix: list[list[Any]], shee
         reqs.extend([{"addDimensionGroup": {"range": gr}}, {"updateDimensionGroup": {"dimensionGroup": {"range": gr, "depth": 1, "collapsed": True}, "fields": "collapsed"}}])
     cids = {int(c["chartId"]) for c in (sheet_meta.get("charts") or []) if "chartId" in c}
     zc_r = idx_map.get("ZONE_C_EMBEDDED_CHARTS_DECK", 30) + 1
+    f_bounds = sorted(idx_map[t] for _, t, *_ in CHART_DEFS if t in idx_map) + [len(matrix)]
     for p_i, (cid, tag, title, ctype, x_l, y_l, cols) in enumerate(CHART_DEFS):
         tr, sr = idx_map[tag], idx_map[tag] + 1
-        er = tr + 2 + int(matrix[tr][1])
+        er = next(x for x in f_bounds if x > tr)
         ser = [{"series": {"sourceRange": {"sources": [{"sheetId": sheet_id, "startRowIndex": sr, "endRowIndex": er, "startColumnIndex": ci, "endColumnIndex": ci + 1}]}}, "targetAxis": "LEFT_AXIS", "colorStyle": {"rgbColor": CHART_SERIES_PALETTE[si % len(CHART_SERIES_PALETTE)]}, **({"type": st} if ctype == "COMBO" else {})} for si, (ci, st) in enumerate(cols)]
         spec = {"title": title, "hiddenDimensionStrategy": "SHOW_ALL", "backgroundColorStyle": {"rgbColor": WHITE}, "titleTextFormat": {"foregroundColorStyle": {"rgbColor": NAVY}, "bold": True, "fontSize": 10}, "basicChart": {"chartType": ctype, "legendPosition": "BOTTOM_LEGEND", "headerCount": 1, "axis": [{"position": "BOTTOM_AXIS", "title": x_l}, {"position": "LEFT_AXIS", "title": y_l}], "domains": [{"domain": {"sourceRange": {"sources": [{"sheetId": sheet_id, "startRowIndex": sr, "endRowIndex": er, "startColumnIndex": 0, "endColumnIndex": 1}]}}}], "series": ser}}
         pos = {"overlayPosition": {"anchorCell": {"sheetId": sheet_id, "rowIndex": zc_r + (p_i // 2) * 7, "columnIndex": (p_i % 2) * 4}, "offsetXPixels": 12, "offsetYPixels": 10, "widthPixels": 660, "heightPixels": 272}}

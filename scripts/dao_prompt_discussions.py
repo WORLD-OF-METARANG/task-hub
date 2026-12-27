@@ -93,9 +93,9 @@ def publish_and_tally_dao_prompts(hub_root: Path = HUB_ROOT, token: str = "", wa
     if gql_fn is None:
         for cid, slug in sorted(load_contributor_bindings(hub_root)[2].items()): crawl_citizen_profile(cid, hub_root, fallback_tier_slug=slug, allow_network=True, persist_cache=True)
     call_gql, qids, prompts = (gql_fn or (lambda q, v: github_graphql(token, q, v))), [str(q["question_id"]) for q in questions], dict(prev_doc.get("prompts") or {})
-    top_synth, now_u = next((str(r[1]) for r in ipb_rows if len(r) > 1 and str(r[0]) == "BASELINE_WAVE01_PROMPT"), f"TARGET_WAVE: {primary_wid}"), datetime.now(timezone.utc)
-    active_prev = [w for w, p in prompts.items() if isinstance(p, dict) and w != primary_wid and str(p.get("expires_at_utc") or "9999") >= now_u.strftime("%Y-%m-%dT%H:%M:%SZ")]
-    target_wids = [w for w in ([primary_wid, *active_prev] if not tally_only else list(prompts.keys())) if w]
+    top_synth, now_u = next((str(r[1]) for r in ipb_rows if len(r) > 1 and str(r[0]) == "BASELINE_WAVE01_PROMPT" and not str(r[1]).startswith("=")), f"TARGET_WAVE: {primary_wid}"), datetime.now(timezone.utc)
+    prev_all = [w for w, p in prompts.items() if isinstance(p, dict) and w != primary_wid]
+    target_wids = list(dict.fromkeys([w for w in ([primary_wid, *prev_all] if not tally_only else list(prompts.keys())) if w]))
     for repo_name, repo_id, cat_id, cat_slug in DAO_TARGETS:
         st, doc = call_gql(LIST_Q, {"owner": ORG_OWNER, "name": repo_name, "cat": cat_id})
         nodes = (((doc.get("data") or {}).get("repository") or {}).get("discussions") or {}).get("nodes")

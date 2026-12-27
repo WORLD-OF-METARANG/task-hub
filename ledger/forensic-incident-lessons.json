@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "ledger_id": "METARANG-FORENSIC-INCIDENT-LESSONS-V1",
+  "task_uid": "MR-GOV-WORKBOOK-16TAB-FULL-DYNAMIC-01",
+  "pr_ref": "WORLD-OF-METARANG/task-hub#226",
+  "issue_ref": "WORLD-OF-METARANG/task-hub#225",
+  "recorded_by_citizen_id": "HM-2000001",
+  "recorded_at_utc": "2026-12-27T20:10:00Z",
+  "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+  "incidents": [
+    {
+      "incident_id": "INC-01",
+      "title": "Pre-Push Base Branch Drift & Single-Line JSON Conflict Race on PR #226",
+      "severity": "CRITICAL",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-WORKBOOK-16TAB-FULL-DYNAMIC-01",
+      "pr_ref": "WORLD-OF-METARANG/task-hub#226",
+      "mistake": "Pushed commit 91b57514 onto PR #226 from stale base 0ed282e while concurrent automated commits advanced origin/main across single-line ledger/sheets/*.json payloads, leaving PR #226 CONFLICTING/DIRTY.",
+      "lesson": "Hub automation commits frequently to main; pushing compiled 16-tab manifests without an immediate pre-push fetch and clean overlay onto latest origin/main causes single-line JSON merge conflicts.",
+      "guardrail": "Overlay code changes onto latest origin/main, recompile all 16 sheet artifacts, and run git fetch origin main immediately before git push --force-with-lease so parent equals origin/main HEAD."
+    },
+    {
+      "incident_id": "INC-02",
+      "title": "Zero pull_request CI Check-Runs & Missing APPROVED Bot Review Under Conflict State",
+      "severity": "CRITICAL",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-WORKBOOK-16TAB-FULL-DYNAMIC-01",
+      "pr_ref": "WORLD-OF-METARANG/task-hub#226",
+      "mistake": "Failed to verify non-empty statusCheckRollup after pushing 91b57514; because PR #226 was CONFLICTING, GitHub skipped pull_request workflows (0 check-runs) and governance-app review remained COMMENTED.",
+      "lesson": "GitHub cannot synthesize refs/pull/<n>/merge when a PR is CONFLICTING, resulting in zero pull_request check-runs and preventing merge-clearing governance review approval.",
+      "guardrail": "Enforce fail-closed PR polling requiring mergeable==MERGEABLE, mergeStateStatus==CLEAN, non-empty statusCheckRollup with all required ci-actions@v2 checks COMPLETED+SUCCESS, and bot APPROVED review on headRefOid."
+    },
+    {
+      "incident_id": "INC-03",
+      "title": "Read-Only Source Ledger Invariant During Manifest Compilation & Hub Rebuild",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-WORKBOOK-16TAB-FULL-DYNAMIC-01",
+      "pr_ref": "WORLD-OF-METARANG/task-hub#226",
+      "mistake": "Risked mutating committed source ledgers or producing unstaged tracked changes during compile_sheets_manifest.py runs, which breaks build-science-resume.yml when workflow STAGE_PATHS are immutable.",
+      "lesson": "Committed governance ledgers such as ledger/forensic-incident-lessons.json must be strictly read-only inputs to the manifest compiler so CI rebuild workflows never encounter unstaged file drift.",
+      "guardrail": "Read ledger/forensic-incident-lessons.json without mutation in compile_sheets_manifest.py and extended_tabs.py, emit zero untracked/unstaged side effects, and verify isolated /tmp --check parity."
+    },
+    {
+      "incident_id": "INC-04",
+      "title": "Sealed Formula Frozenset Offset Parity, Snapshot Row-Count Lock & Local Main Reset",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-WORKBOOK-16TAB-FULL-DYNAMIC-01",
+      "pr_ref": "WORLD-OF-METARANG/task-hub#226",
+      "mistake": "Adding Zone A rows or snapshot telemetry without precomputing shifted Zone B/D/Tier-2 row indices in SEALED_CONSTANT_FROZENSET or appending extra rows to Org_Audit_Snapshots breaks formula sealing and COUNTA alignment.",
+      "lesson": "Every formula across all 13 computable tabs must be pre-registered in SEALED_CONSTANT_FROZENSET (0 regex validators), SNAP-004 must remain the final snapshot row, and local clones must reset to main post-push.",
+      "guardrail": "Precompute t1_n=35 and forensic_incident_lessons_logged formulas in SEALED_CONSTANT_FROZENSET, append guardrail counts inside SNAP-004 Col L notes only, enforce strict LOC caps, and checkout main post-push."
+    },
+    {
+      "incident_id": "INC-05",
+      "title": "Commit Trailer vs Pull Request Issue-Closing Directive Alignment (Closes #225)",
+      "severity": "MEDIUM",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-WORKBOOK-16TAB-FULL-DYNAMIC-01",
+      "pr_ref": "WORLD-OF-METARANG/task-hub#226",
+      "mistake": "Commit 91b57514 used Refs: WORLD-OF-METARANG/task-hub#225 while PR #226 body declared Closes WORLD-OF-METARANG/task-hub#225, splitting commit and PR issue-closing metadata.",
+      "lesson": "Commit trailers and PR body metadata must carry identical Task-UID, Citizen-ID, Closes WORLD-OF-METARANG/task-hub#<issue>, and DCO Signed-off-by lines for deterministic issue completion.",
+      "guardrail": "Require exact trailer alignment (Task-UID: MR-GOV-WORKBOOK-16TAB-FULL-DYNAMIC-01, Citizen-ID: HM-2000001, Closes WORLD-OF-METARANG/task-hub#225, Signed-off-by) before pushing."
+    }
+  ]
+}

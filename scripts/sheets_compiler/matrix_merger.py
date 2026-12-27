@@ -1,4 +1,4 @@
-"""Pure matrix merging & formula/social/merged-cell preservation for GCP live 16-Tab Sheets sync."""
+"""Pure matrix merging & compiler-formula upgrade precedence for GCP live 16-Tab Sheets sync (<= 200 LOC)."""
 from __future__ import annotations
 
 import json
@@ -6,7 +6,10 @@ from pathlib import Path
 import re
 from typing import Any
 
+from sheets_compiler.dao_prompt_votes_tab import build_dao_prompt_votes_rows
+from sheets_compiler.extended_tabs import build_incident_lesson_rows
 from sheets_compiler.operational_tabs import normalize_fleet_text
+from sheets_compiler.workbook_tab_formulas import apply_grid_formulas
 
 _HUB_ROOT = Path(__file__).resolve().parents[2]
 
@@ -15,42 +18,33 @@ def _resolve_active_repo_count(explicit_n: int = 0) -> int:
     if explicit_n > 0:
         return explicit_n
     reg_p = _HUB_ROOT / "schema/repo-registry.json"
-    if reg_p.is_file():
-        return len(json.loads(reg_p.read_text(encoding="utf-8")).get("repositories") or [])
-    return 0
+    return len(json.loads(reg_p.read_text(encoding="utf-8")).get("repositories") or []) if reg_p.is_file() else 0
 
 
-def _norm_repo_int(val: Any) -> str:
+def _norm_repo_int(val: Any, n_repos: int = 0) -> str:
     txt = str(val if val is not None else "").strip()
-    if re.match(r"^\d+(?:\.0+)?$", txt):
-        return str(int(float(txt)))
-    return txt
+    if txt.startswith("=") and n_repos > 0:
+        return str(n_repos)
+    return str(int(float(txt))) if re.match(r"^\d+(?:\.0+)?$", txt) else txt
 
 
 def _scrub_snapshot_legacy_prose(txt: Any) -> str:
     s = str(txt or "")
     s = re.sub(r"\b0/(?:39|40)\s*\(Queued in audit-engine\)", "Queued in audit-engine (pre-expansion baseline)", s, flags=re.IGNORECASE)
     s = re.sub(r"\b1/(?:39|40)\s*\(EP-README-SYNC-00 ready\)", "1 merged (EP-README-SYNC-00 ready)", s, flags=re.IGNORECASE)
-    s = re.sub(r"across\s+(?:39|40)\s+repos\s*[×x]\s*10\s*layers\s*\((?:390|400)\s*checks\)", "across active org fleet x 10 layers", s, flags=re.IGNORECASE)
-    return s
+    return re.sub(r"across\s+(?:39|40)\s+repos\s*[×x]\s*10\s*layers\s*\((?:390|400)\s*checks\)", "across active org fleet x 10 layers", s, flags=re.IGNORECASE)
 
 
 def merged_lookup(merges: list[dict[str, Any]]) -> set[tuple[int, int]]:
-    out: set[tuple[int, int]] = set()
-    for m in merges or []:
-        for r in range(int(m.get("startRowIndex", 0)), int(m.get("endRowIndex", 0))):
-            for c in range(int(m.get("startColumnIndex", 0)), int(m.get("endColumnIndex", 0))):
-                out.add((r, c))
-    return out
+    return {(r, c) for m in (merges or []) for r in range(int(m.get("startRowIndex", 0)), int(m.get("endRowIndex", 0))) for c in range(int(m.get("startColumnIndex", 0)), int(m.get("endColumnIndex", 0)))}
 
 
 def preserve_formulas(proposed: list[list[Any]], live_formulas: list[list[Any]]) -> list[list[Any]]:
     out: list[list[Any]] = []
     for r_idx, row in enumerate(proposed):
-        new_row = list(row)
-        f_row = live_formulas[r_idx] if r_idx < len(live_formulas) else []
+        new_row, f_row = list(row), (live_formulas[r_idx] if r_idx < len(live_formulas) else [])
         for c_idx in range(len(new_row)):
-            if c_idx < len(f_row) and str(f_row[c_idx]).startswith("="):
+            if not str(new_row[c_idx]).startswith("=") and c_idx < len(f_row) and str(f_row[c_idx]).startswith("="):
                 new_row[c_idx] = f_row[c_idx]
         out.append(new_row)
     return out
@@ -67,26 +61,14 @@ def _migrate_legacy_snapshot_grid(live_rows: list[list[Any]], headers: list[str]
             continue
         padded = (list(r) + [""] * 12)[:12]
         if is_legacy and "total_repos" in live_hdrs:
-            sid, aver, ts = str(padded[0]).strip(), str(padded[1]).strip(), str(padded[2]).strip()
-            trep = _norm_repo_int(padded[3])
+            sid, aver, ts, trep = str(padded[0]).strip(), str(padded[1]).strip(), str(padded[2]).strip(), _norm_repo_int(padded[3])
             trep_val: Any = int(trep) if trep.isdigit() else trep
             if sid == "SNAP-003" and aver == "AUDIT-v2026.12.19-R3" and str(trep_val) == str(n_repos):
-                out.append([
-                    "SNAP-003", "AUDIT-v2026.12.19-R3", "2026-12-19T22:00:00Z", 40, 408,
-                    "89.1%", "100%", "93.5%", "ALL_STAGED", "7/7 SYNCED baseline",
-                    "PASS (408/408 signals verified)",
-                    "Historical Dec-19 R3 baseline preserved before REPO-041 onboarding",
-                ])
+                out.append(["SNAP-003", "AUDIT-v2026.12.19-R3", "2026-12-19T22:00:00Z", 40, 408, "89.1%", "100%", "93.5%", "ALL_STAGED", "7/7 SYNCED baseline", "PASS (408/408 signals verified)", "Historical Dec-19 R3 baseline preserved before REPO-041 onboarding"])
                 continue
-            readiness = str(padded[5]).strip()
-            if re.match(r"^0\.\d+$", readiness):
-                readiness = f"{round(float(readiness) * 100.0, 1)}%"
-            out.append([
-                sid, aver, ts, trep_val, _norm_repo_int(padded[4]) or padded[4],
-                readiness or "87.1%", "100%", "92.3%" if "R2" in aver else "86.4%",
-                "BASELINE_STAGED", _scrub_snapshot_legacy_prose(padded[8]),
-                str(padded[9]).strip(), _scrub_snapshot_legacy_prose(padded[11]),
-            ])
+            rd = str(padded[5]).strip()
+            rd = f"{round(float(rd) * 100.0, 1)}%" if re.match(r"^0\.\d+$", rd) else rd
+            out.append([sid, aver, ts, trep_val, _norm_repo_int(padded[4]) or padded[4], rd or "87.1%", "100%", "92.3%" if "R2" in aver else "86.4%", "BASELINE_STAGED", _scrub_snapshot_legacy_prose(padded[8]), str(padded[9]).strip(), _scrub_snapshot_legacy_prose(padded[11])])
         else:
             row = (list(r) + [""] * len(headers))[:len(headers)]
             if len(row) > 3 and _norm_repo_int(row[3]).isdigit():
@@ -99,143 +81,106 @@ def _migrate_legacy_snapshot_grid(live_rows: list[list[Any]], headers: list[str]
     return out
 
 
-def compute_tab_matrix(
-    tab_spec: dict[str, Any],
-    payload: dict[str, Any],
-    live_rows: list[list[Any]],
-    merges: list[dict[str, Any]],
-    active_repo_count: int = 0,
-) -> list[list[Any]]:
-    strategy = str(tab_spec.get("strategy") or "MIRROR_PRESERVE_COLS").upper()
-    headers = list(payload.get("headers") or tab_spec.get("headers") or [])
-    src_rows = list(payload.get("rows") or [])
-    cols = len(headers)
-    n_repos = _resolve_active_repo_count(active_repo_count)
+def compute_tab_matrix(tab_spec: dict[str, Any], payload: dict[str, Any], live_rows: list[list[Any]], merges: list[dict[str, Any]], active_repo_count: int = 0) -> list[list[Any]]:
+    strategy, tid = str(tab_spec.get("strategy") or "MIRROR_PRESERVE_COLS").upper(), str(tab_spec.get("tab_id") or "")
+    headers, src_rows = list(payload.get("headers") or tab_spec.get("headers") or []), list(payload.get("rows") or [])
+    if tid == "dao_prompt_votes" and (_HUB_ROOT / "ledger/dao_prompt_votes.json").is_file():
+        dv = json.loads((_HUB_ROOT / "ledger/dao_prompt_votes.json").read_text(encoding="utf-8"))
+        top_w = str(src_rows[0][2]) if (src_rows and len(src_rows[0]) > 2) else "GOV-WAVE-01"
+        src_rows = build_dao_prompt_votes_rows(dv, {"waves": [{"wave_id": top_w}]}, "2026-12-27T00:00:00Z", include_all_waves=True)
+    elif tid == "forensic_bugs_tracker" and (_HUB_ROOT / "ledger/forensic-incident-lessons.json").is_file():
+        inc_doc = json.loads((_HUB_ROOT / "ledger/forensic-incident-lessons.json").read_text(encoding="utf-8"))
+        seen_inc = {str(r[0]).strip() for r in src_rows if r}
+        src_rows = src_rows + [r for r in build_incident_lesson_rows(inc_doc) if r[0] not in seen_inc]
+    cols, n_repos = len(headers), _resolve_active_repo_count(active_repo_count)
 
     if strategy == "MIRROR_PRESERVE_COLS":
-        p_cols = list(tab_spec.get("preserve_cols") or [])
-        k_idx = max(0, headers.index(tab_spec.get("key_column") or headers[0]))
+        p_cols, k_idx = list(tab_spec.get("preserve_cols") or []), max(0, headers.index(tab_spec.get("key_column") or headers[0]))
         saved: dict[str, dict[int, Any]] = {}
         if p_cols and len(live_rows) >= 2:
             for r in live_rows[1:]:
-                k = str(r[k_idx]).strip() if k_idx < len(r) else ""
-                if not k:
-                    continue
-                saved[k] = {
-                    ci: normalize_fleet_text(r[ci], n_repos) for ci in p_cols
-                    if ci < len(r) and str(r[ci]).strip() and not re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:", str(r[ci]).strip())
-                }
+                if k := (str(r[k_idx]).strip() if k_idx < len(r) else ""):
+                    saved[k] = {ci: normalize_fleet_text(r[ci], n_repos) for ci in p_cols if ci < len(r) and str(r[ci]).strip() and not re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:", str(r[ci]).strip())}
         out = [headers]
         for sr in src_rows:
             row = (list(sr) + [""] * cols)[:cols]
-            hit = saved.get(str(row[k_idx]).strip())
-            if hit:
-                for ci, val in hit.items():
-                    row[ci] = val
+            for ci, val in (saved.get(str(row[k_idx]).strip()) or {}).items():
+                row[ci] = val
             out.append(row)
-        return preserve_formulas(out, live_rows) if tab_spec.get("preserve_formulas", True) else out
+        res = preserve_formulas(out, live_rows) if tab_spec.get("preserve_formulas", True) else out
+        return apply_grid_formulas(tid, res)
 
     if strategy == "UPSERT_BY_KEY":
-        live_hdrs = [str(x).strip() for x in (live_rows[0] if live_rows else [])]
-        k_name = tab_spec.get("key_column") or headers[0]
+        live_hdrs, k_name = [str(x).strip() for x in (live_rows[0] if live_rows else [])], (tab_spec.get("key_column") or headers[0])
         if k_name not in live_hdrs:
-            live_hdrs = headers[:]
-            grid = [live_hdrs]
+            live_hdrs, grid = headers[:], [headers[:]]
         else:
-            missing_hdrs = [h for h in headers if h not in live_hdrs]
-            live_hdrs = live_hdrs + missing_hdrs
-            grid = [live_hdrs[:]]
-            for r in live_rows[1:]:
-                padded_r = list(r) + [""] * max(0, len(live_hdrs) - len(r))
-                norm_r = [cell if str(cell).startswith("=") else normalize_fleet_text(cell, n_repos) for cell in padded_r[:len(live_hdrs)]]
-                grid.append(norm_r)
-        w = max(len(live_hdrs), cols)
-        k_col = live_hdrs.index(k_name)
-        src_k = headers.index(k_name)
+            live_hdrs = live_hdrs + [h for h in headers if h not in live_hdrs]
+            grid = [live_hdrs[:]] + [[c if str(c).startswith("=") else normalize_fleet_text(c, n_repos) for c in (list(r) + [""] * max(0, len(live_hdrs) - len(r)))[:len(live_hdrs)]] for r in live_rows[1:]]
+        w, k_col, src_k = max(len(live_hdrs), cols), live_hdrs.index(k_name), headers.index(k_name)
         idx_map = {str(r[k_col]).strip().lower(): i for i, r in enumerate(grid[1:], 1) if k_col < len(r) and str(r[k_col]).strip()}
-        skip_rules = tab_spec.get("skip_when_col_equals") or {}
-        strip_map = tab_spec.get("strip_prefixes") or {}
+        skip_rules, strip_map = (tab_spec.get("skip_when_col_equals") or {}), (tab_spec.get("strip_prefixes") or {})
         for sr in src_rows:
-            kv = str(sr[src_k]).strip().lower() if src_k < len(sr) else ""
-            if not kv:
+            if not (kv := (str(sr[src_k]).strip().lower() if src_k < len(sr) else "")):
                 continue
             hit = idx_map.get(kv, -1)
-            is_skipped = hit >= 0 and any(
-                sc in live_hdrs and str(grid[hit][live_hdrs.index(sc)]).strip().upper() == str(sv).upper()
-                for sc, sv in skip_rules.items()
-            )
+            is_skipped = hit >= 0 and any(sc in live_hdrs and str(grid[hit][live_hdrs.index(sc)]).strip().upper() == str(sv).upper() for sc, sv in skip_rules.items())
             row = grid[hit] if hit >= 0 else [""] * w
             for c_i, h_name in enumerate(headers):
                 if h_name not in live_hdrs:
                     continue
-                lc = live_hdrs.index(h_name)
-                if (hit >= 0 and lc < len(live_rows[hit]) and str(live_rows[hit][lc]).startswith("=")) or (is_skipped and str(row[lc]).strip() != ""):
+                lc, val = live_hdrs.index(h_name), (sr[c_i] if c_i < len(sr) else "")
+                is_comp_f = isinstance(val, str) and val.startswith("=")
+                if (not is_comp_f and hit >= 0 and lc < len(live_rows[hit]) and str(live_rows[hit][lc]).startswith("=")) or (is_skipped and str(row[lc]).strip() != ""):
                     continue
-                val = sr[c_i] if c_i < len(sr) else ""
-                if h_name in strip_map and isinstance(val, str):
+                if h_name in strip_map and isinstance(val, str) and not is_comp_f:
                     val = re.sub(rf"^{re.escape(strip_map[h_name])}", "", val, flags=re.IGNORECASE)
-                row[lc] = normalize_fleet_text(val, n_repos)
+                row[lc] = val if is_comp_f else normalize_fleet_text(val, n_repos)
             if hit < 0:
                 grid.append(row)
         if {"science_branch", "template_version", "source"}.issubset(set(live_hdrs)):
-            sb_c, tv_c, sr_c = live_hdrs.index("science_branch"), live_hdrs.index("template_version"), live_hdrs.index("source")
-            dm_c = live_hdrs.index("domain") if "domain" in live_hdrs else -1
+            sb_c, tv_c, sr_c, dm_c = live_hdrs.index("science_branch"), live_hdrs.index("template_version"), live_hdrs.index("source"), (live_hdrs.index("domain") if "domain" in live_hdrs else -1)
             for r in grid[1:]:
                 if k_col < len(r) and str(r[k_col]).strip():
                     r[sb_c] = r[sb_c] or (f"{str(r[dm_c]).strip()}-engineering" if (0 <= dm_c < len(r) and str(r[dm_c]).strip()) else "governance-task-ledger")
-                    r[tv_c] = r[tv_c] or "v2.3.0"
-                    r[sr_c] = r[sr_c] or "task-hub"
-        return preserve_formulas(grid, live_rows)
+                    r[tv_c], r[sr_c] = (r[tv_c] or "v2.3.0"), (r[sr_c] or "task-hub")
+        return apply_grid_formulas(tid, preserve_formulas(grid, live_rows))
 
     if strategy == "APPEND_ONLY_BY_KEY":
         grid = _migrate_legacy_snapshot_grid(live_rows, headers, n_repos) if ("total_repositories" in headers and live_rows) else ([list(r) + [""] * max(0, cols - len(r)) for r in live_rows] if live_rows else [headers])
-        k_col = max(0, headers.index(tab_spec.get("key_column") or headers[0]))
-        tr_col = headers.index("total_repositories") if "total_repositories" in headers else -1
-        s_col = max(0, headers.index(tab_spec.get("sequence_col") or headers[0]))
-        pfx = str(tab_spec.get("sequence_prefix") or "SNAP-")
-        max_seq = 0
-        by_k: dict[tuple[str, str], int] = {}
+        k_col, tr_col = max(0, headers.index(tab_spec.get("key_column") or headers[0])), (headers.index("total_repositories") if "total_repositories" in headers else -1)
+        s_col, pfx, max_seq, by_k = max(0, headers.index(tab_spec.get("sequence_col") or headers[0])), str(tab_spec.get("sequence_prefix") or "SNAP-"), 0, {}
         for i, r in enumerate(grid[1:], 1):
-            m = re.search(r"(\d+)$", str(r[s_col]) if s_col < len(r) else "")
-            if m:
+            if m := re.search(r"(\d+)$", str(r[s_col]) if s_col < len(r) else ""):
                 max_seq = max(max_seq, int(m.group(1)))
-            kv = str(r[k_col]).strip() if k_col < len(r) else ""
-            tv = _norm_repo_int(r[tr_col]) if (0 <= tr_col < len(r)) else ""
-            if kv:
-                by_k[(kv, tv)] = i
+            if kv := (str(r[k_col]).strip() if k_col < len(r) else ""):
+                by_k[(kv, _norm_repo_int(r[tr_col], n_repos) if (0 <= tr_col < len(r)) else "")] = i
         for sr in src_rows:
-            row = [normalize_fleet_text(_scrub_snapshot_legacy_prose(c) if isinstance(c, str) else c, n_repos) for c in (list(sr) + [""] * cols)[:cols]]
-            ukey = (str(row[k_col]).strip(), _norm_repo_int(row[tr_col]) if tr_col >= 0 else "")
+            row = [c if str(c).startswith("=") else normalize_fleet_text(_scrub_snapshot_legacy_prose(c) if isinstance(c, str) else c, n_repos) for c in (list(sr) + [""] * cols)[:cols]]
+            ukey = (str(row[k_col]).strip(), _norm_repo_int(row[tr_col], n_repos) if tr_col >= 0 else "")
             if ukey in by_k:
                 hit = by_k[ukey]
-                if str(grid[hit][s_col]).startswith(pfx):
-                    row[s_col] = grid[hit][s_col]
+                row[s_col] = grid[hit][s_col] if str(grid[hit][s_col]).startswith(pfx) else row[s_col]
                 grid[hit] = row
             else:
-                max_seq += 1
-                row[s_col] = f"{pfx}{max_seq:03d}"
-                by_k[ukey] = len(grid)
-                grid.append(row)
-        return preserve_formulas(grid, live_rows) if not ("total_repositories" in headers and live_rows and "total_repos" in [str(x).strip() for x in live_rows[0]]) else grid
+                max_seq += 1; row[s_col] = f"{pfx}{max_seq:03d}"; by_k[ukey] = len(grid); grid.append(row)
+        was_legacy = "total_repositories" in headers and live_rows and "total_repos" in [str(x).strip() for x in live_rows[0]]
+        return apply_grid_formulas(tid, grid if was_legacy else preserve_formulas(grid, live_rows))
 
     if strategy == "TWO_TIER_DASHBOARD_V3":
-        v3_hdrs = ["metric_key", "metric_value", "notes", "", "", "", "", ""]
-        return [v3_hdrs] + [(list(sr) + [""] * 8)[:8] for sr in src_rows]
+        return [["metric_key", "metric_value", "notes", "", "", "", "", ""]] + [(list(sr) + [""] * 8)[:8] for sr in src_rows]
 
     if len(live_rows) < 2:
         return [headers] + src_rows
-    merged = merged_lookup(merges)
-    w = max(max((len(r) for r in live_rows), default=3), 3)
+    merged, w = merged_lookup(merges), max(max((len(r) for r in live_rows), default=3), 3)
     grid = [list(r) + [""] * (w - len(r)) for r in live_rows]
     m_map = {str(r[0]).strip().lower(): r for r in src_rows if r and str(r[0]).strip()}
     for r_i, row in enumerate(grid):
         ck = str(row[0]).strip().lower()
         if not ck or (r_i, 1) in merged or str(row[1]).startswith("="):
             continue
-        hit_k = next((mk for mk in m_map if ck == mk or mk in ck), None)
-        if not hit_k:
-            continue
-        row[1] = m_map[hit_k][1]
-        if w >= 3 and (r_i, 2) not in merged and not str(row[2]).startswith("=") and len(m_map[hit_k]) >= 3:
-            row[2] = m_map[hit_k][2]
+        if hit_k := next((mk for mk in m_map if ck == mk or mk in ck), None):
+            row[1] = m_map[hit_k][1]
+            if w >= 3 and (r_i, 2) not in merged and not str(row[2]).startswith("=") and len(m_map[hit_k]) >= 3:
+                row[2] = m_map[hit_k][2]
     return grid

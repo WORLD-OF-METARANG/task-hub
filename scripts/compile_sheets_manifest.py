@@ -25,6 +25,7 @@ from sheets_compiler.operational_tabs import build_automations_registry_rows, bu
 from sheets_compiler.probabilistic_engine import run_probabilistic_telemetry  # noqa: E402
 from sheets_compiler.remediation_waves_tab import build_remediation_waves_rows, load_wave_execution_state  # noqa: E402
 from sheets_compiler.wave_signal_reconciler import reconcile_signals_and_waves  # noqa: E402
+from sheets_compiler.workbook_tab_formulas import apply_compiled_workbook_formulas  # noqa: E402
 
 ORG_NAME = "WORLD-OF-METARANG"
 _PRETTY_TABS = ("forensic_bugs_tracker", "remediation_waves", "inquiry_prompt_bench", "dao_prompt_votes", "discussions_queue", "issues_queue", "master_task_backlog", "automations_registry")
@@ -50,7 +51,7 @@ def compile_sheets_manifest(org_root: Path | None = None, allow_network: bool = 
     accountability_doc, rca_doc = _load_json(HUB_ROOT / "ledger/accountability-log.json"), _load_json(HUB_ROOT / "ledger/rca-triage-ledger.json")
     hist_doc, dao_votes_doc = _load_json(HUB_ROOT / "ledger/historical-tasks-catalog.json"), _load_json(HUB_ROOT / "ledger/dao_prompt_votes.json")
     backlog_doc, auto_reg_doc = _load_json(HUB_ROOT / "ledger/master-task-backlog.json"), _load_json(HUB_ROOT / "ledger/automations-registry.json")
-    gas_health_doc = _load_json(HUB_ROOT / "ledger/apps_script_health.json")
+    gas_health_doc, incidents_doc = _load_json(HUB_ROOT / "ledger/apps_script_health.json"), _load_json(HUB_ROOT / "ledger/forensic-incident-lessons.json")
     algo_doc, dossier_index = _load_json(root / "core-algorithms/catalog/algorithms-registry.json"), _load_json(root / "audit-engine/catalog/dossier-url-index.json")
     if not dossier_index.get("repositories"):
         prev_fbt = _load_json(HUB_ROOT / "ledger/sheets/forensic_bugs_tracker.json")
@@ -61,7 +62,7 @@ def compile_sheets_manifest(org_root: Path | None = None, allow_network: bool = 
     active_repos = [f"{ORG_NAME}/{r['name']}" for r in (reg_doc.get("repositories") or []) if isinstance(r, dict) and r.get("name")]
     n_repos = len(active_repos)
 
-    readme_rows, snap_rows = build_readmes_and_audit_rows(org_audit_doc, audit_summary_doc, n_repos, now_iso)
+    readme_rows, snap_rows = build_readmes_and_audit_rows(org_audit_doc, audit_summary_doc, n_repos, now_iso, incidents_doc=incidents_doc)
     forensic_rows = build_forensic_bugs_rows(forensic_doc, dispatch_doc, accountability_doc, rca_doc, dossier_index, comp_doc=comp_doc, tasks_doc=tasks_doc)
     hist_rows = build_historical_tasks_rows(hist_doc)
     algo_rows = build_core_algorithms_rows(algo_doc, org_root=root) if algo_doc.get("algorithms") else list(_load_json(HUB_ROOT / "ledger/sheets/core_algorithms_registry.json").get("rows") or [])
@@ -84,6 +85,7 @@ def compile_sheets_manifest(org_root: Path | None = None, allow_network: bool = 
         "master_task_backlog": build_master_task_backlog_rows(backlog_doc, tasks_doc, comp_doc, n_repos),
         "automations_registry": build_automations_registry_rows(auto_reg_doc, hb_spec, gas_health_doc, preflight, n_repos, now_iso),
     }
+    apply_compiled_workbook_formulas(rows_by_tab, {t['tab_id']: list(t['headers']) for t in (contract.get('tabs') or [])})
     if not check_only:
         (HUB_ROOT / "ledger/sheets").mkdir(parents=True, exist_ok=True)
     manifest_tabs: list[dict[str, Any]] = []
