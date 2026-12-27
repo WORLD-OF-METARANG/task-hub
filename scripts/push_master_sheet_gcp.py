@@ -208,6 +208,8 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
             reqs: list[dict[str, Any]] = []
             if need_r > int(gp.get("rowCount", 0)) or need_c > int(gp.get("columnCount", 0)):
                 reqs.append({"updateSheetProperties": {"properties": {"sheetId": sheet_id, "gridProperties": {"rowCount": need_r, "columnCount": need_c}}, "fields": "gridProperties(rowCount,columnCount)"}})
+            if title == "Master_Task_Backlog":
+                reqs.append({"repeatCell": {"range": {"sheetId": sheet_id, "startRowIndex": 1, "endRowIndex": need_r, "startColumnIndex": 9, "endColumnIndex": 20}, "cell": {}, "fields": "userEnteredFormat.numberFormat"}})
             reqs.extend(val_reqs)
             if reqs:
                 bst, _ = sheets_api_request("POST", spreadsheet_id, ":batchUpdate", token, {"requests": reqs})

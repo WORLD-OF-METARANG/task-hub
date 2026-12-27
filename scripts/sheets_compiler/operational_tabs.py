@@ -88,7 +88,7 @@ def build_master_task_backlog_rows(backlog_doc: dict[str, Any], tasks_doc: dict[
         row: list[Any] = []
         for h in BACKLOG_HEADERS:
             v = normalize_fleet_text(rec.get(h, ""), n_repos)
-            if h in ("estimated_days", "base_score", "verified_xp") and isinstance(v, str) and re.match(r"^[\d,]+(?:\.\d+)?$", v.strip()):
+            if h in ("estimated_days", "base_score", "verified_xp") and isinstance(v, str) and re.match(r"^[\d,]+(?:\.\d*)?$", v.strip()):
                 fv = float(v.strip().replace(",", ""))
                 v = int(fv) if fv.is_integer() else round(fv, 2)
             row.append(v)
@@ -114,10 +114,10 @@ def build_automations_registry_rows(
         if aid in ("AUTO-001", "AUTO-006") and v2_parity:
             rec["live_health_status"] = v2_parity
         elif aid == "AUTO-077":
-            rec["live_health_status"], rec["last_verified_run_utc"] = f"HEALTHY (8 OAuth scopes; {gas_inc_n} post-epoch GAS incidents)", now_iso
+            rec["live_health_status"], rec["last_verified_run_utc"] = f"HEALTHY (8 OAuth scopes; {gas_inc_n} post-epoch GAS incidents)", (rec.get("last_verified_run_utc") or now_iso)
         elif aid in ("AUTO-076", "AUTO-085"):
             if aid == "AUTO-085" and cp_short:
                 rec["live_health_status"] = f"HEALTHY ({cp_short})"[:180]
-            rec["last_verified_run_utc"] = now_iso
+            rec["last_verified_run_utc"] = rec.get("last_verified_run_utc") or now_iso
         rows.append([rec.get(h, "") for h in AUTOMATIONS_HEADERS])
     return rows

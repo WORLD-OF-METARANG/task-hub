@@ -6,11 +6,11 @@
     "total_tracked": 205,
     "closed_verified": 57,
     "open_forensic": 148,
-    "open_total": 154,
+    "open_total": 168,
     "open_by_severity": {
       "CRITICAL": 29,
-      "HIGH": 82,
-      "MEDIUM": 41,
+      "HIGH": 93,
+      "MEDIUM": 44,
       "LOW": 2
     }
   },
@@ -1995,9 +1995,191 @@
       "repo": "sso-web",
       "domain": "devops",
       "status": "LIVE_SIGNAL_OPEN"
+    },
+    {
+      "finding_id": "GOV-PLANE-ADMINLOCK-EXECUTIVES",
+      "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-A",
+      "severity": "HIGH",
+      "priority": "P1",
+      "repo": "executive-specs",
+      "domain": "devops",
+      "status": "GOV_PLANE_OPEN",
+      "file": ".github/workflows/metarang-core.yml",
+      "line": 1,
+      "root_cause": "Branch protection on main has enforce_admins=false",
+      "fix_blueprint": "Enable enforce_admins on main ruleset via configure_repo_standards.py"
+    },
+    {
+      "finding_id": "GOV-PLANE-MONOLITH-CIACTIONS",
+      "task_uid": "MR-AUTO-MONOLITH-SLICER-AE-MOD-01",
+      "severity": "MEDIUM",
+      "priority": "P1",
+      "repo": "ci-actions",
+      "domain": "devops",
+      "status": "GOV_PLANE_OPEN",
+      "file": "scripts/arbitration_quorum_gate.py",
+      "line": 1,
+      "root_cause": "scripts/arbitration_quorum_gate.py is 1407 LOC (> 300 LOC AE-MOD-01 target)",
+      "fix_blueprint": "Slice monolith into <= 135 LOC single-responsibility modules preserving AST exports"
+    },
+    {
+      "finding_id": "GOV-PLANE-ADMINLOCK-TASKHUB",
+      "task_uid": "MR-AUTO-MONOLITH-SLICER-AE-MOD-01",
+      "severity": "HIGH",
+      "priority": "P1",
+      "repo": "task-hub",
+      "domain": "devops",
+      "status": "GOV_PLANE_OPEN",
+      "file": ".github/workflows/metarang-core.yml",
+      "line": 1,
+      "root_cause": "Branch protection on main has enforce_admins=false",
+      "fix_blueprint": "Enable enforce_admins on main ruleset via configure_repo_standards.py"
+    },
+    {
+      "finding_id": "GOV-PLANE-STD-TASKHUB",
+      "task_uid": "MR-AUTO-MONOLITH-SLICER-AE-MOD-01",
+      "severity": "HIGH",
+      "priority": "P1",
+      "repo": "task-hub",
+      "domain": "devops",
+      "status": "GOV_PLANE_OPEN",
+      "file": "metarang.dna.json",
+      "line": 1,
+      "root_cause": "Control-plane standardization gaps: DNA!=2.1.0, missing_root_permissions_empty",
+      "fix_blueprint": "Align metarang.dna.json to 2.1.0, add AGENTS.md Sec0 preflight, and enforce root permissions: {}"
+    },
+    {
+      "finding_id": "GOV-PLANE-MONOLITH-TASKHUB",
+      "task_uid": "MR-AUTO-MONOLITH-SLICER-AE-MOD-01",
+      "severity": "MEDIUM",
+      "priority": "P1",
+      "repo": "task-hub",
+      "domain": "devops",
+      "status": "GOV_PLANE_OPEN",
+      "file": "scripts/deep_historical_tasks_auditor.py",
+      "line": 1,
+      "root_cause": "scripts/deep_historical_tasks_auditor.py is 2831 LOC (> 300 LOC AE-MOD-01 target)",
+      "fix_blueprint": "Slice monolith into <= 135 LOC single-responsibility modules preserving AST exports"
+    },
+    {
+      "finding_id": "GOV-PLANE-STALERPT-AUDITENGIN",
+      "task_uid": "MR-AUTO-FIX-CYCLIC-AUDIT-AND-K6",
+      "severity": "HIGH",
+      "priority": "P1",
+      "repo": "audit-engine",
+      "domain": "devops",
+      "status": "GOV_PLANE_OPEN",
+      "file": "audits/latest-audit-report.json",
+      "line": 2,
+      "root_cause": "Stale audit report (2026-12-21T07:42:00Z) not persisted by cyclic-audit-loop.yml",
+      "fix_blueprint": "Wire GOVERNANCE_APP token in cyclic-audit-loop.yml to commit refreshed audits/latest-audit-report.json"
+    },
+    {
+      "finding_id": "GOV-PLANE-ADMINLOCK-COREALGORI",
+      "task_uid": "MR-FIX-COREAL-SEC-CA-01",
+      "severity": "HIGH",
+      "priority": "P1",
+      "repo": "core-algorithms",
+      "domain": "devops",
+      "status": "GOV_PLANE_OPEN",
+      "file": ".github/workflows/metarang-core.yml",
+      "line": 1,
+      "root_cause": "Branch protection on main has enforce_admins=false",
+      "fix_blueprint": "Enable enforce_admins on main ruleset via configure_repo_standards.py"
+    },
+    {
+      "finding_id": "GOV-PLANE-STD-CODEGRAPH",
+      "task_uid": "MR-FIX-CODEGR-SEC-CG-01",
+      "severity": "HIGH",
+      "priority": "P1",
+      "repo": "code-graph",
+      "domain": "devops",
+      "status": "GOV_PLANE_OPEN",
+      "file": "metarang.dna.json",
+      "line": 1,
+      "root_cause": "Control-plane standardization gaps: DNA!=2.1.0, missing_AGENTS_Sec0, missing_root_permissions_empty",
+      "fix_blueprint": "Align metarang.dna.json to 2.1.0, add AGENTS.md Sec0 preflight, and enforce root permissions: {}"
+    },
+    {
+      "finding_id": "GOV-PLANE-STD-MULTIVERSE",
+      "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-A",
+      "severity": "MEDIUM",
+      "priority": "P1",
+      "repo": "multiverse-foundation",
+      "domain": "ai-mcp",
+      "status": "GOV_PLANE_OPEN",
+      "file": "metarang.dna.json",
+      "line": 1,
+      "root_cause": "Control-plane standardization gaps: DNA!=2.1.0, missing_AGENTS_Sec0",
+      "fix_blueprint": "Align metarang.dna.json to 2.1.0, add AGENTS.md Sec0 preflight, and enforce root permissions: {}"
+    },
+    {
+      "finding_id": "GOV-PLANE-STD-DAOGOVERNA",
+      "task_uid": "MR-FIX-DAOGOV-SEC-DAO-02",
+      "severity": "HIGH",
+      "priority": "P1",
+      "repo": "dao-governance",
+      "domain": "devops",
+      "status": "GOV_PLANE_OPEN",
+      "file": "metarang.dna.json",
+      "line": 1,
+      "root_cause": "Control-plane standardization gaps: DNA!=2.1.0, missing_AGENTS_Sec0, missing_root_permissions_empty",
+      "fix_blueprint": "Align metarang.dna.json to 2.1.0, add AGENTS.md Sec0 preflight, and enforce root permissions: {}"
+    },
+    {
+      "finding_id": "GOV-PLANE-LEGACYORG-DAOGOVERNA",
+      "task_uid": "MR-FIX-DAOGOV-SEC-DAO-02",
+      "severity": "HIGH",
+      "priority": "P1",
+      "repo": "dao-governance",
+      "domain": "devops",
+      "status": "GOV_PLANE_OPEN",
+      "file": "wrangler.toml",
+      "line": 21,
+      "root_cause": "Stale legacy iranpsc organization target in wrangler.toml:21",
+      "fix_blueprint": "Replace legacy iranpsc targets with WORLD-OF-METARANG slugs in wrangler.toml"
+    },
+    {
+      "finding_id": "GOV-PLANE-ALGTEST-DAOGOVERNA",
+      "task_uid": "MR-FIX-DAOGOV-SEC-DAO-02",
+      "severity": "HIGH",
+      "priority": "P1",
+      "repo": "dao-governance",
+      "domain": "devops",
+      "status": "GOV_PLANE_OPEN",
+      "file": "workers/index.ts",
+      "line": 1,
+      "root_cause": "Missing cataloged ALG-DAO-01 AST unit-test suite in dao-governance",
+      "fix_blueprint": "Add deterministic ALG-DAO-01 Had-e-Tasar unit tests and register AST SHA-256 fingerprint"
+    },
+    {
+      "finding_id": "GOV-PLANE-STD-GITHUBBALE",
+      "task_uid": "MR-FIX-GITHUB-SEC-BR-03",
+      "severity": "HIGH",
+      "priority": "P1",
+      "repo": "github-bale-router",
+      "domain": "devops",
+      "status": "GOV_PLANE_OPEN",
+      "file": "metarang.dna.json",
+      "line": 1,
+      "root_cause": "Control-plane standardization gaps: DNA!=2.1.0, missing_AGENTS_Sec0, missing_root_permissions_empty",
+      "fix_blueprint": "Align metarang.dna.json to 2.1.0, add AGENTS.md Sec0 preflight, and enforce root permissions: {}"
+    },
+    {
+      "finding_id": "GOV-PLANE-ADMINLOCK-METARANGME",
+      "task_uid": "MR-FIX-METARA-SEC-MED-01",
+      "severity": "HIGH",
+      "priority": "P1",
+      "repo": "metarang-media",
+      "domain": "devops",
+      "status": "GOV_PLANE_OPEN",
+      "file": ".github/workflows/metarang-core.yml",
+      "line": 1,
+      "root_cause": "Branch protection on main has enforce_admins=false",
+      "fix_blueprint": "Enable enforce_admins on main ruleset via configure_repo_standards.py"
     }
   ],
-  "signals_sha256": "0bc0aaa6f50521be3c1dbb28625323cf2fc3f78e2cc8772ba97e01d2377499ec",
+  "signals_sha256": "7eb594285751350c5c05fcff9d8bedc0697463d2b4a5b718013a0480c37cd2db",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
@@ -2524,7 +2706,373 @@
       }
     }
   },
-  "total_open_signals_scored": 154,
+  "governance_plane_audit": {
+    "schema_version": "GOV_PLANE_AUDIT_V1",
+    "control_plane_repo_count": 13,
+    "ci_actions_v2_parity": {
+      "v2_sha": "61064d2652cc",
+      "main_sha": "61064d2652cc",
+      "in_sync": true
+    },
+    "branch_protection_enforce_admins": {
+      ".github": true,
+      "audit-engine": true,
+      "ci-actions": true,
+      "code-graph": true,
+      "core-algorithms": false,
+      "dao-governance": true,
+      "executive-specs": false,
+      "github-bale-router": true,
+      "metarang-media": false,
+      "multiverse-foundation": true,
+      "repo-topology": true,
+      "shared-contracts": true,
+      "task-hub": false
+    },
+    "workflow_runs_by_repo": {
+      ".github": {
+        "metarang-core.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-26T08:21:22Z"
+        }
+      },
+      "audit-engine": {
+        "cyclic-audit-loop.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-27T06:08:14Z"
+        },
+        "metarang-core.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-26T11:51:53Z"
+        },
+        "stage-k6-auth-audit.yml": {
+          "conclusion": "failure",
+          "updated_at": "2026-12-23T17:30:27Z"
+        }
+      },
+      "ci-actions": {
+        "daily-matrix-audit.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-27T10:54:11Z"
+        },
+        "ci-and-floating-tag.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-26T16:14:10Z"
+        },
+        "metarang-core.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-26T16:14:17Z"
+        }
+      },
+      "code-graph": {
+        "nightly-self-heal.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-27T08:31:57Z"
+        },
+        "metarang-core.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-22T20:37:20Z"
+        },
+        "deploy-worker.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-22T20:37:01Z"
+        },
+        "pr-blast-radius-gate.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-22T20:32:49Z"
+        }
+      },
+      "core-algorithms": {
+        "auto-sync-algorithms.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-27T08:00:13Z"
+        },
+        "metarang-core.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-26T05:24:56Z"
+        }
+      },
+      "dao-governance": {
+        "metarang-core.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-22T13:42:26Z"
+        }
+      },
+      "executive-specs": {
+        "refresh-constitution-digest.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-26T16:24:21Z"
+        },
+        "metarang-core.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-25T09:46:45Z"
+        }
+      },
+      "github-bale-router": {
+        "metarang-core.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-23T06:59:50Z"
+        },
+        "deploy-worker.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-23T06:59:38Z"
+        }
+      },
+      "metarang-media": {
+        "metarang-core.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-26T05:54:38Z"
+        }
+      },
+      "multiverse-foundation": {
+        "metarang-core.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-26T06:59:42Z"
+        }
+      },
+      "repo-topology": {
+        "metarang-core.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-26T16:58:40Z"
+        }
+      },
+      "shared-contracts": {
+        "metarang-core.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-26T17:00:25Z"
+        },
+        "contract-breaking-gate.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-26T16:59:58Z"
+        }
+      },
+      "task-hub": {
+        "validate-task-schema.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-27T13:31:06Z"
+        },
+        "pages-build-deployment": {
+          "conclusion": "success",
+          "updated_at": "2026-12-27T13:31:11Z"
+        },
+        "metarang-core.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-27T13:29:23Z"
+        },
+        "build-science-resume.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-27T13:29:11Z"
+        },
+        "sync-master-google-sheet.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-27T13:30:25Z"
+        }
+      }
+    },
+    "repos_with_open_gov_plane_signals": [
+      "audit-engine",
+      "ci-actions",
+      "code-graph",
+      "core-algorithms",
+      "dao-governance",
+      "executive-specs",
+      "github-bale-router",
+      "metarang-media",
+      "multiverse-foundation",
+      "task-hub"
+    ],
+    "healthy_zero_signal_gov_repos": [
+      ".github",
+      "repo-topology",
+      "shared-contracts"
+    ],
+    "findings": [
+      {
+        "finding_id": "GOV-PLANE-ADMINLOCK-EXECUTIVES",
+        "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-A",
+        "severity": "HIGH",
+        "priority": "P1",
+        "repo": "executive-specs",
+        "domain": "devops",
+        "status": "GOV_PLANE_OPEN",
+        "file": ".github/workflows/metarang-core.yml",
+        "line": 1,
+        "root_cause": "Branch protection on main has enforce_admins=false",
+        "fix_blueprint": "Enable enforce_admins on main ruleset via configure_repo_standards.py"
+      },
+      {
+        "finding_id": "GOV-PLANE-MONOLITH-CIACTIONS",
+        "task_uid": "MR-AUTO-MONOLITH-SLICER-AE-MOD-01",
+        "severity": "MEDIUM",
+        "priority": "P1",
+        "repo": "ci-actions",
+        "domain": "devops",
+        "status": "GOV_PLANE_OPEN",
+        "file": "scripts/arbitration_quorum_gate.py",
+        "line": 1,
+        "root_cause": "scripts/arbitration_quorum_gate.py is 1407 LOC (> 300 LOC AE-MOD-01 target)",
+        "fix_blueprint": "Slice monolith into <= 135 LOC single-responsibility modules preserving AST exports"
+      },
+      {
+        "finding_id": "GOV-PLANE-ADMINLOCK-TASKHUB",
+        "task_uid": "MR-AUTO-MONOLITH-SLICER-AE-MOD-01",
+        "severity": "HIGH",
+        "priority": "P1",
+        "repo": "task-hub",
+        "domain": "devops",
+        "status": "GOV_PLANE_OPEN",
+        "file": ".github/workflows/metarang-core.yml",
+        "line": 1,
+        "root_cause": "Branch protection on main has enforce_admins=false",
+        "fix_blueprint": "Enable enforce_admins on main ruleset via configure_repo_standards.py"
+      },
+      {
+        "finding_id": "GOV-PLANE-STD-TASKHUB",
+        "task_uid": "MR-AUTO-MONOLITH-SLICER-AE-MOD-01",
+        "severity": "HIGH",
+        "priority": "P1",
+        "repo": "task-hub",
+        "domain": "devops",
+        "status": "GOV_PLANE_OPEN",
+        "file": "metarang.dna.json",
+        "line": 1,
+        "root_cause": "Control-plane standardization gaps: DNA!=2.1.0, missing_root_permissions_empty",
+        "fix_blueprint": "Align metarang.dna.json to 2.1.0, add AGENTS.md Sec0 preflight, and enforce root permissions: {}"
+      },
+      {
+        "finding_id": "GOV-PLANE-MONOLITH-TASKHUB",
+        "task_uid": "MR-AUTO-MONOLITH-SLICER-AE-MOD-01",
+        "severity": "MEDIUM",
+        "priority": "P1",
+        "repo": "task-hub",
+        "domain": "devops",
+        "status": "GOV_PLANE_OPEN",
+        "file": "scripts/deep_historical_tasks_auditor.py",
+        "line": 1,
+        "root_cause": "scripts/deep_historical_tasks_auditor.py is 2831 LOC (> 300 LOC AE-MOD-01 target)",
+        "fix_blueprint": "Slice monolith into <= 135 LOC single-responsibility modules preserving AST exports"
+      },
+      {
+        "finding_id": "GOV-PLANE-STALERPT-AUDITENGIN",
+        "task_uid": "MR-AUTO-FIX-CYCLIC-AUDIT-AND-K6",
+        "severity": "HIGH",
+        "priority": "P1",
+        "repo": "audit-engine",
+        "domain": "devops",
+        "status": "GOV_PLANE_OPEN",
+        "file": "audits/latest-audit-report.json",
+        "line": 2,
+        "root_cause": "Stale audit report (2026-12-21T07:42:00Z) not persisted by cyclic-audit-loop.yml",
+        "fix_blueprint": "Wire GOVERNANCE_APP token in cyclic-audit-loop.yml to commit refreshed audits/latest-audit-report.json"
+      },
+      {
+        "finding_id": "GOV-PLANE-ADMINLOCK-COREALGORI",
+        "task_uid": "MR-FIX-COREAL-SEC-CA-01",
+        "severity": "HIGH",
+        "priority": "P1",
+        "repo": "core-algorithms",
+        "domain": "devops",
+        "status": "GOV_PLANE_OPEN",
+        "file": ".github/workflows/metarang-core.yml",
+        "line": 1,
+        "root_cause": "Branch protection on main has enforce_admins=false",
+        "fix_blueprint": "Enable enforce_admins on main ruleset via configure_repo_standards.py"
+      },
+      {
+        "finding_id": "GOV-PLANE-STD-CODEGRAPH",
+        "task_uid": "MR-FIX-CODEGR-SEC-CG-01",
+        "severity": "HIGH",
+        "priority": "P1",
+        "repo": "code-graph",
+        "domain": "devops",
+        "status": "GOV_PLANE_OPEN",
+        "file": "metarang.dna.json",
+        "line": 1,
+        "root_cause": "Control-plane standardization gaps: DNA!=2.1.0, missing_AGENTS_Sec0, missing_root_permissions_empty",
+        "fix_blueprint": "Align metarang.dna.json to 2.1.0, add AGENTS.md Sec0 preflight, and enforce root permissions: {}"
+      },
+      {
+        "finding_id": "GOV-PLANE-STD-MULTIVERSE",
+        "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-A",
+        "severity": "MEDIUM",
+        "priority": "P1",
+        "repo": "multiverse-foundation",
+        "domain": "ai-mcp",
+        "status": "GOV_PLANE_OPEN",
+        "file": "metarang.dna.json",
+        "line": 1,
+        "root_cause": "Control-plane standardization gaps: DNA!=2.1.0, missing_AGENTS_Sec0",
+        "fix_blueprint": "Align metarang.dna.json to 2.1.0, add AGENTS.md Sec0 preflight, and enforce root permissions: {}"
+      },
+      {
+        "finding_id": "GOV-PLANE-STD-DAOGOVERNA",
+        "task_uid": "MR-FIX-DAOGOV-SEC-DAO-02",
+        "severity": "HIGH",
+        "priority": "P1",
+        "repo": "dao-governance",
+        "domain": "devops",
+        "status": "GOV_PLANE_OPEN",
+        "file": "metarang.dna.json",
+        "line": 1,
+        "root_cause": "Control-plane standardization gaps: DNA!=2.1.0, missing_AGENTS_Sec0, missing_root_permissions_empty",
+        "fix_blueprint": "Align metarang.dna.json to 2.1.0, add AGENTS.md Sec0 preflight, and enforce root permissions: {}"
+      },
+      {
+        "finding_id": "GOV-PLANE-LEGACYORG-DAOGOVERNA",
+        "task_uid": "MR-FIX-DAOGOV-SEC-DAO-02",
+        "severity": "HIGH",
+        "priority": "P1",
+        "repo": "dao-governance",
+        "domain": "devops",
+        "status": "GOV_PLANE_OPEN",
+        "file": "wrangler.toml",
+        "line": 21,
+        "root_cause": "Stale legacy iranpsc organization target in wrangler.toml:21",
+        "fix_blueprint": "Replace legacy iranpsc targets with WORLD-OF-METARANG slugs in wrangler.toml"
+      },
+      {
+        "finding_id": "GOV-PLANE-ALGTEST-DAOGOVERNA",
+        "task_uid": "MR-FIX-DAOGOV-SEC-DAO-02",
+        "severity": "HIGH",
+        "priority": "P1",
+        "repo": "dao-governance",
+        "domain": "devops",
+        "status": "GOV_PLANE_OPEN",
+        "file": "workers/index.ts",
+        "line": 1,
+        "root_cause": "Missing cataloged ALG-DAO-01 AST unit-test suite in dao-governance",
+        "fix_blueprint": "Add deterministic ALG-DAO-01 Had-e-Tasar unit tests and register AST SHA-256 fingerprint"
+      },
+      {
+        "finding_id": "GOV-PLANE-STD-GITHUBBALE",
+        "task_uid": "MR-FIX-GITHUB-SEC-BR-03",
+        "severity": "HIGH",
+        "priority": "P1",
+        "repo": "github-bale-router",
+        "domain": "devops",
+        "status": "GOV_PLANE_OPEN",
+        "file": "metarang.dna.json",
+        "line": 1,
+        "root_cause": "Control-plane standardization gaps: DNA!=2.1.0, missing_AGENTS_Sec0, missing_root_permissions_empty",
+        "fix_blueprint": "Align metarang.dna.json to 2.1.0, add AGENTS.md Sec0 preflight, and enforce root permissions: {}"
+      },
+      {
+        "finding_id": "GOV-PLANE-ADMINLOCK-METARANGME",
+        "task_uid": "MR-FIX-METARA-SEC-MED-01",
+        "severity": "HIGH",
+        "priority": "P1",
+        "repo": "metarang-media",
+        "domain": "devops",
+        "status": "GOV_PLANE_OPEN",
+        "file": ".github/workflows/metarang-core.yml",
+        "line": 1,
+        "root_cause": "Branch protection on main has enforce_admins=false",
+        "fix_blueprint": "Enable enforce_admins on main ruleset via configure_repo_standards.py"
+      }
+    ],
+    "audit_sha256": "7771f5bb94174da7b9753e318b4a86060089ef322f0cb0c277f1b43a5db52a3b"
+  },
+  "total_open_signals_scored": 168,
   "repo_topological_order": {
     "i18n-engine": 0,
     "blockchain-abi": 1,

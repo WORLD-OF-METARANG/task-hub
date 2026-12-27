@@ -31,7 +31,6 @@ def build_multi_range_protection(tab_spec: dict[str, Any], sheet_id: int, editor
         prot["unprotectedRanges"] = unprot
     return {"addProtectedRange": {"protectedRange": prot}}
 
-
 def ensure_twelve_tabs_and_order(spreadsheet_id: str, token: str, contract: dict[str, Any], live_sheets: dict[str, dict[str, Any]], editors: list[str], req_fn=sheets_api_request) -> set[str]:
     created: set[str] = set()
     used_ids = {int(s["properties"]["sheetId"]) for s in live_sheets.values() if "sheetId" in (s.get("properties") or {})}
@@ -69,7 +68,6 @@ def _try_auto_dispatch_checked_row(row: list[Any], all_live: list[list[Any]]) ->
     except Exception:
         return False, "", ""
 
-
 def sync_remediation_waves_tab(spreadsheet_id: str, sheet_id: int, token: str, payload: dict[str, Any], req_fn=sheets_api_request) -> int:
     rst, rbody = req_fn("GET", spreadsheet_id, f"/values/{urllib.parse.quote('Remediation_Waves!A2:R200')}?valueRenderOption=FORMATTED_VALUE", token)
     live_rows = (rbody.get("values") or []) if rst == 200 else []
@@ -105,8 +103,9 @@ def sync_inquiry_prompt_bench_tab(spreadsheet_id: str, sheet_id: int, token: str
     p_row_1idx = next((i + 1 for i, r in enumerate(grid) if r and str(r[0]) == "LIVE_SYNTHESIZED_PROMPT"), PROMPT_ROW_1IDX)
     f_h1 = str(grid[0][7]) if (grid and len(grid[0]) > 7 and str(grid[0][7]).startswith("=")) else FORMULA_H1
     f_prompt = str(grid[p_row_1idx - 1][1]) if (p_row_1idx - 1 < len(grid) and len(grid[p_row_1idx - 1]) > 1 and str(grid[p_row_1idx - 1][1]).startswith("=")) else FORMULA_B16
-    if live and len(live[0]) > 1 and str(live[0][1]).strip() in wave_ids:
-        grid[0][1] = str(live[0][1]).strip()
+    l_b1, l_card = (str(live[0][1]).strip() if live and len(live[0]) > 1 else ""), (str(live[20][1]).strip() if len(live) > 20 and len(live[20]) > 1 else "")
+    if l_b1 in wave_ids and not (str(grid[0][1]).startswith("GOV-WAVE-") and l_b1 == "WAVE-01" and l_card in ("", "PROMPT-WAVE-01")):
+        grid[0][1] = l_b1
     for r_i in range(3, min(q_end, len(grid))):
         if r_i < len(live) and len(live[r_i]) > 6 and str(live[r_i][6]).strip() in DECISION_ENUM:
             grid[r_i][6] = str(live[r_i][6]).strip()

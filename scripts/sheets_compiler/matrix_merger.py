@@ -160,17 +160,16 @@ def compute_tab_matrix(
             if not kv:
                 continue
             hit = idx_map.get(kv, -1)
-            if hit >= 0 and any(
+            is_skipped = hit >= 0 and any(
                 sc in live_hdrs and str(grid[hit][live_hdrs.index(sc)]).strip().upper() == str(sv).upper()
                 for sc, sv in skip_rules.items()
-            ):
-                continue
+            )
             row = grid[hit] if hit >= 0 else [""] * w
             for c_i, h_name in enumerate(headers):
                 if h_name not in live_hdrs:
                     continue
                 lc = live_hdrs.index(h_name)
-                if hit >= 0 and lc < len(live_rows[hit]) and str(live_rows[hit][lc]).startswith("="):
+                if (hit >= 0 and lc < len(live_rows[hit]) and str(live_rows[hit][lc]).startswith("=")) or (is_skipped and str(row[lc]).strip() != ""):
                     continue
                 val = sr[c_i] if c_i < len(sr) else ""
                 if h_name in strip_map and isinstance(val, str):
@@ -178,6 +177,14 @@ def compute_tab_matrix(
                 row[lc] = normalize_fleet_text(val, n_repos)
             if hit < 0:
                 grid.append(row)
+        if {"science_branch", "template_version", "source"}.issubset(set(live_hdrs)):
+            sb_c, tv_c, sr_c = live_hdrs.index("science_branch"), live_hdrs.index("template_version"), live_hdrs.index("source")
+            dm_c = live_hdrs.index("domain") if "domain" in live_hdrs else -1
+            for r in grid[1:]:
+                if k_col < len(r) and str(r[k_col]).strip():
+                    r[sb_c] = r[sb_c] or (f"{str(r[dm_c]).strip()}-engineering" if (0 <= dm_c < len(r) and str(r[dm_c]).strip()) else "governance-task-ledger")
+                    r[tv_c] = r[tv_c] or "v2.3.0"
+                    r[sr_c] = r[sr_c] or "task-hub"
         return preserve_formulas(grid, live_rows)
 
     if strategy == "APPEND_ONLY_BY_KEY":

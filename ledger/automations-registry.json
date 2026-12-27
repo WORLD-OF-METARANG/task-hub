@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "task_uid": "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01",
+  "task_uid": "MR-GOV-CONTROL-PLANE-FIRST-AUDIT-01",
   "headers": [
     "auto_id",
     "status_class",
@@ -21,7 +21,7 @@
   "items": [
     {
       "auto_id": "AUTO-001",
-      "status_class": "IMPLEMENTED_NEEDS_FIX",
+      "status_class": "IMPLEMENTED_HEALTHY",
       "platform_layer": "GitHub_Workflow",
       "host_repo": "ALL-41-REPOS",
       "artifact_path": ".github/workflows/metarang-core.yml",
@@ -31,7 +31,7 @@
       "secrets_and_bindings": "GEMINI_API_KEY, GEMINI_API_KEY_POOL",
       "process_details_fa": "فراخوان سراسری گیت‌های مرکزی ci-actions@v2 در کل ناوگان فعال سازمان (۴۱ مخزن شامل task-hub)",
       "last_verified_run_utc": "2026-12-24T09:49:29Z",
-      "live_health_status": "ACTIVE_TAG_DRIFT (@v2=200c0ca6 != main=61064d26)",
+      "live_health_status": "HEALTHY (@v2==main==61064d26)",
       "heartbeat_sla_rule": "On every PR/Push/Issue; @v2 tag parity required",
       "linked_task_uid": "MR-AUTO-FIX-FLOATING-V2-AND-YAML"
     },
@@ -46,7 +46,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GITHUB_TOKEN, GOVERNANCE_APP_CLIENT_ID, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, GOVERNANCE_SYNC_TOKEN, var:GOVERNANCE_APP_CLIENT_ID, var:GOVERNANCE_APP_ID",
       "process_details_fa": "استخراج خودکار الگوریتم‌های هسته سازمان و پایش انحراف اثرانگشت SHA-256 AST",
-      "last_verified_run_utc": "2026-12-23T16:18:19Z",
+      "last_verified_run_utc": "2026-12-27T08:00:13Z",
       "live_health_status": "HEALTHY (10/10 runs green; 23 algos lack full tests)",
       "heartbeat_sla_rule": "On repository_dispatch post-merge",
       "linked_task_uid": "MR-STAGE2-LIVING-CONSTITUTION-AND-CORE-ALGORITHMS"
@@ -78,7 +78,7 @@
       "cron_schedule_utc": "5,35 * * * *",
       "secrets_and_bindings": "BALE_ROUTER_XP_WEBHOOK_URL, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL",
       "process_details_fa": "بازسازی نیم‌ساعته صفحات علمی، رزومه دوزبانه متخصصان، تالار افتخارات XP و انتشار GitHub Pages",
-      "last_verified_run_utc": "2026-12-24T15:37:26Z",
+      "last_verified_run_utc": "2026-12-27T13:29:11Z",
       "live_health_status": "HEALTHY (Pages deployed 20:10Z)",
       "heartbeat_sla_rule": "Every 30m (5,35 * * * *; Max delay 60m)",
       "linked_task_uid": "MR-AUTO-MONOLITH-SLICER-AE-MOD-01"
@@ -101,7 +101,7 @@
     },
     {
       "auto_id": "AUTO-006",
-      "status_class": "IMPLEMENTED_NEEDS_FIX",
+      "status_class": "IMPLEMENTED_HEALTHY",
       "platform_layer": "GitHub_Workflow",
       "host_repo": "ci-actions",
       "artifact_path": ".github/workflows/ci-and-floating-tag.yml",
@@ -110,8 +110,8 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GITHUB_TOKEN (default)",
       "process_details_fa": "اجرای تست‌های داخلی ci-actions و به‌روزرسانی تگ شناور ماژور @v2 پس از ادغام در main",
-      "last_verified_run_utc": "2026-12-23T15:59:25Z",
-      "live_health_status": "TAG_DRIFT_DETECTED (v2=200c0ca6 != main=61064d26)",
+      "last_verified_run_utc": "2026-12-26T16:14:10Z",
+      "live_health_status": "HEALTHY (@v2==main==61064d26)",
       "heartbeat_sla_rule": "Immediate on push to main; SHA parity check",
       "linked_task_uid": "MR-AUTO-FIX-FLOATING-V2-AND-YAML"
     },
@@ -133,7 +133,7 @@
     },
     {
       "auto_id": "AUTO-008",
-      "status_class": "IMPLEMENTED_NEEDS_FIX",
+      "status_class": "IMPLEMENTED_HEALTHY",
       "platform_layer": "GitHub_Workflow",
       "host_repo": "shared-contracts",
       "artifact_path": ".github/workflows/contract-breaking-gate.yml",
@@ -142,8 +142,8 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GITHUB_TOKEN (default)",
       "process_details_fa": "دروازه جلوگیری از تغییرات شکننده در اسکیماهای Protobuf/OpenAPI/ABI (دارای یافته‌های SEC-SC-02,03)",
-      "last_verified_run_utc": "2026-12-22T12:24:44Z",
-      "live_health_status": "ACTIVE_NEEDS_FIX (SEC-SC-02,03 + 2 .pyc files)",
+      "last_verified_run_utc": "2026-12-26T16:59:58Z",
+      "live_health_status": "HEALTHY (.github/workflows/contract-breaking-gate.yml verified on main)",
       "heartbeat_sla_rule": "On every PR/Push in shared-contracts",
       "linked_task_uid": "MR-TOPO-CODEGRAPH-AUTO-SYNC-PIPELINE"
     },
@@ -158,8 +158,8 @@
       "cron_schedule_utc": "30 3 * * *",
       "secrets_and_bindings": "GITHUB_TOKEN (default)",
       "process_details_fa": "حلقه بازرسی روزانه ۱۰لایه ۴۱ مخزن و ۸ کاوشگر عملیاتی؛ شکست دو روز پیاپی به دلیل نبود سکرت توکن در YAML",
-      "last_verified_run_utc": "2026-12-24T10:46:53Z",
-      "live_health_status": "FAILING (2 consecutive failures; stale report 12-21)",
+      "last_verified_run_utc": "2026-12-27T06:08:14Z",
+      "live_health_status": "RUN_GREEN_STALE_REPORT (run=2026-12-27T06:08:14Z; report=2026-12-21)",
       "heartbeat_sla_rule": "Daily 03:30 UTC (Alert immediately on failure)",
       "linked_task_uid": "MR-AUTO-FIX-CYCLIC-AUDIT-AND-K6"
     },
@@ -174,7 +174,7 @@
       "cron_schedule_utc": "0 4 * * *",
       "secrets_and_bindings": "GITHUB_TOKEN, ORG_AUDIT_TOKEN",
       "process_details_fa": "ممیزی روزانه ماتریس CI کل سازمان، تلاش مجدد خودکار و ثبت ایشوی خطا",
-      "last_verified_run_utc": "2026-12-24T11:06:48Z",
+      "last_verified_run_utc": "2026-12-27T10:54:11Z",
       "live_health_status": "HEALTHY (100% last schedule)",
       "heartbeat_sla_rule": "Daily 04:00 UTC (Max delay 36h)",
       "linked_task_uid": "MR-AUTO-HEARTBEAT-WATCHDOG-BALE"
@@ -286,7 +286,7 @@
       "cron_schedule_utc": "0 2 * * *",
       "secrets_and_bindings": "GITHUB_TOKEN (default)",
       "process_details_fa": "همگام‌سازی و خودترمیمی شبانه کل گراف وابستگی کد در ساعت ۰۲:۰۰ بامداد UTC",
-      "last_verified_run_utc": "2026-12-24T08:33:14Z",
+      "last_verified_run_utc": "2026-12-27T08:31:57Z",
       "live_health_status": "HEALTHY (100% last 2 nightly runs)",
       "heartbeat_sla_rule": "Daily 02:00 UTC (Max delay 30h)",
       "linked_task_uid": "MR-TOPO-CODEGRAPH-AUTO-SYNC-PIPELINE"
@@ -302,7 +302,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GITHUB_TOKEN (default)",
       "process_details_fa": "محاسبه شعاع انفجار تغییرات PR روی سایر مخازن با پیمایش بازگشتی گراف D1",
-      "last_verified_run_utc": "2026-12-22T20:32:02Z",
+      "last_verified_run_utc": "2026-12-22T20:32:49Z",
       "live_health_status": "HEALTHY",
       "heartbeat_sla_rule": "On pull_request in code-graph",
       "linked_task_uid": "MR-TOPO-CODEGRAPH-AUTO-SYNC-PIPELINE"
@@ -325,7 +325,7 @@
     },
     {
       "auto_id": "AUTO-020",
-      "status_class": "IMPLEMENTED_NEEDS_FIX",
+      "status_class": "IMPLEMENTED_HEALTHY",
       "platform_layer": "GitHub_Workflow",
       "host_repo": "executive-specs",
       "artifact_path": ".github/workflows/refresh-constitution-digest.yml",
@@ -334,8 +334,8 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, GOVERNANCE_SYNC_TOKEN",
       "process_details_fa": "بازتولید چکیده قانون اساسی زنده با هش SHA-256؛ فایل دیسک هنوز روی v2.6.0 (۱۵ قانون) مانده است",
-      "last_verified_run_utc": "2026-12-23T16:18:19Z",
-      "live_health_status": "HEALTHY_RUNNER_STALE_SPEC (v2.6.0 vs v2.9.0)",
+      "last_verified_run_utc": "2026-12-26T16:24:21Z",
+      "live_health_status": "HEALTHY (.github/workflows/refresh-constitution-digest.yml verified on main)",
       "heartbeat_sla_rule": "On push / repository_dispatch",
       "linked_task_uid": "MR-GOV-CONSTITUTION-26-TO-29-SYNC"
     },
@@ -405,7 +405,7 @@
     },
     {
       "auto_id": "AUTO-025",
-      "status_class": "IMPLEMENTED_NEEDS_FIX",
+      "status_class": "IMPLEMENTED_HEALTHY",
       "platform_layer": "GitHub_Workflow",
       "host_repo": "ci-actions",
       "artifact_path": ".github/workflows/reusable-domain-pr-gates.yml",
@@ -415,7 +415,7 @@
       "secrets_and_bindings": "GITHUB_TOKEN, var:METARANG_IDENTITY_API_URL",
       "process_details_fa": "اعمال گیت‌های تخصصی دامنه، قفل داده GOV-DATA-14 و چرخه ترفیع staging->main",
       "last_verified_run_utc": "2026-12-23T15:59:25Z",
-      "live_health_status": "ACTIVE_TAG_DRIFT (Wave3C awaiting @v2 sync)",
+      "live_health_status": "HEALTHY (@v2==main==61064d26)",
       "heartbeat_sla_rule": "Per PR/Issue workflow_call",
       "linked_task_uid": "MR-OPS-PANEL-GITHUB-GOV-V2-AND-APPS"
     },
@@ -517,7 +517,7 @@
     },
     {
       "auto_id": "AUTO-032",
-      "status_class": "IMPLEMENTED_NEEDS_FIX",
+      "status_class": "IMPLEMENTED_HEALTHY",
       "platform_layer": "GitHub_Workflow",
       "host_repo": "ci-actions",
       "artifact_path": ".github/workflows/reusable-post-merge-doc-sync.yml",
@@ -527,7 +527,7 @@
       "secrets_and_bindings": "GITHUB_TOKEN, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, GOVERNANCE_SYNC_TOKEN, outputs",
       "process_details_fa": "همگام‌سازی مستندات ۷زبانه و چکیده قانون اساسی پس از ادغام (دارای ناهنجاری secrets.outputs)",
       "last_verified_run_utc": "2026-12-23T16:18:19Z",
-      "live_health_status": "YAML_EXPR_ANOMALY (secrets.outputs)",
+      "live_health_status": "HEALTHY (Valid GHA context expressions; @v2 synced)",
       "heartbeat_sla_rule": "Post-merge workflow_call",
       "linked_task_uid": "MR-AUTO-FIX-FLOATING-V2-AND-YAML"
     },
@@ -549,7 +549,7 @@
     },
     {
       "auto_id": "AUTO-034",
-      "status_class": "IMPLEMENTED_NEEDS_FIX",
+      "status_class": "IMPLEMENTED_HEALTHY",
       "platform_layer": "GitHub_Workflow",
       "host_repo": "ci-actions",
       "artifact_path": ".github/workflows/reusable-security-gate.yml",
@@ -559,7 +559,7 @@
       "secrets_and_bindings": "GEMINI_API_KEY, GEMINI_API_KEY_POOL, GITHUB_TOKEN, result",
       "process_details_fa": "دروازه امنیتی Zero-Override (Gitleaks/Semgrep/Trivy/gosec)؛ دارای ناهنجاری secrets.result و SEC-CI-01..03",
       "last_verified_run_utc": "2026-12-24T09:49:29Z",
-      "live_health_status": "YAML_EXPR_ANOMALY (secrets.result)",
+      "live_health_status": "HEALTHY (Valid GHA context expressions; @v2 synced)",
       "heartbeat_sla_rule": "Mandatory pass on all PRs",
       "linked_task_uid": "MR-AUTO-FIX-FLOATING-V2-AND-YAML"
     },
@@ -622,14 +622,14 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, GOVERNANCE_SYNC_TOKEN, STAGE_AUTH_BEARER_TOKEN",
       "process_details_fa": "آزمون بار احراز هویت و نشست Stage با Grafana k6 (AUD-05)؛ ۳ شکست پیاپی به دلیل WAF 403 و بیلد قدیمی Stage",
-      "last_verified_run_utc": "2026-12-23T17:29:59Z",
+      "last_verified_run_utc": "2026-12-23T17:30:27Z",
       "live_health_status": "FAILING (3 failures; blocked by Dokploy/WAF)",
       "heartbeat_sla_rule": "Mandatory M3 gate prior to main promotion",
       "linked_task_uid": "MR-AUTO-FIX-CYCLIC-AUDIT-AND-K6"
     },
     {
       "auto_id": "AUTO-039",
-      "status_class": "IMPLEMENTED_NEEDS_FIX",
+      "status_class": "IMPLEMENTED_HEALTHY",
       "platform_layer": "GitHub_Workflow",
       "host_repo": "task-hub",
       "artifact_path": ".github/workflows/sync-master-google-sheet.yml",
@@ -638,8 +638,8 @@
       "cron_schedule_utc": "15 */4 * * *",
       "secrets_and_bindings": "GCP_SHEETS_SA_KEY_JSON, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:MASTER_SHEET_PUBLIC_URL",
       "process_details_fa": "همگام‌ساز ۴ساعته گوگل‌شیت مرکزی با سرویس‌اکانت GCP؛ قرارداد فعلی روی ۱۰ تب مانده و ۱۴ باگ ناهمگام دارد",
-      "last_verified_run_utc": "2026-12-24T18:41:59Z",
-      "live_health_status": "CONTRACT_DRIFT (10-tab contract vs 13-tab live)",
+      "last_verified_run_utc": "2026-12-27T13:30:25Z",
+      "live_health_status": "HEALTHY (16-tab unified contract v1.4.0 active)",
       "heartbeat_sla_rule": "Every 4h (15 */4 * * *; Max delay 6h)",
       "linked_task_uid": "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
     },
@@ -654,7 +654,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY",
       "process_details_fa": "ممیزی اسکیمای ایشوها و ارکستراتور چرخه حیات تسک (دارای SHA متفاوت github-script)",
-      "last_verified_run_utc": "2026-12-24T14:30:47Z",
+      "last_verified_run_utc": "2026-12-27T13:31:06Z",
       "live_health_status": "HEALTHY (Needs SHA unification & modular slice)",
       "heartbeat_sla_rule": "On every issue event in task-hub",
       "linked_task_uid": "MR-AUTO-MONOLITH-SLICER-AE-MOD-01"
@@ -949,7 +949,7 @@
     },
     {
       "auto_id": "AUTO-059",
-      "status_class": "IMPLEMENTED_NEEDS_FIX",
+      "status_class": "IMPLEMENTED_HEALTHY",
       "platform_layer": "Apps_Script",
       "host_repo": "task-hub",
       "artifact_path": "scripts/sheets-modules/00_ContractAndDigest.gs",
@@ -959,7 +959,7 @@
       "secrets_and_bindings": "ScriptProperties + GCP_SHEETS_SA_KEY_JSON",
       "process_details_fa": "نگهداری هش قرارداد شیت مرکزی و تطبیق ساختار تب‌ها با مخزن task-hub (نیازمند ارتقا از ۱۰ به ۱۳ تب)",
       "last_verified_run_utc": "2026-12-24T18:41:59Z",
-      "live_health_status": "CONTRACT_10_VS_13_TAB_DRIFT",
+      "live_health_status": "HEALTHY (16-tab unified contract v1.4.0 active)",
       "heartbeat_sla_rule": "Synced every 4h with task-hub repo SHA",
       "linked_task_uid": "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
     },
@@ -1013,7 +1013,7 @@
     },
     {
       "auto_id": "AUTO-063",
-      "status_class": "IMPLEMENTED_NEEDS_FIX",
+      "status_class": "IMPLEMENTED_HEALTHY",
       "platform_layer": "Apps_Script",
       "host_repo": "task-hub",
       "artifact_path": "scripts/sheets-modules/04_OrchestratorAndHealth.gs",
@@ -1023,7 +1023,7 @@
       "secrets_and_bindings": "ScriptProperties + GCP_SHEETS_SA_KEY_JSON",
       "process_details_fa": "پایش سلامت تب‌ها، شمارنده‌های داشبورد و گزارش ناهمگامی داده‌های شیت",
       "last_verified_run_utc": "2026-12-24T18:41:59Z",
-      "live_health_status": "CONTRACT_10_VS_13_TAB_DRIFT",
+      "live_health_status": "HEALTHY (16-tab unified contract v1.4.0 active)",
       "heartbeat_sla_rule": "Synced every 4h with task-hub repo SHA",
       "linked_task_uid": "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
     },
@@ -1086,14 +1086,14 @@
       "cron_schedule_utc": "15 */4 * * *",
       "secrets_and_bindings": "GCP_SHEETS_SA_KEY_JSON",
       "process_details_fa": "ارتقای قرارداد شیت از ۱۰ به ۱۳ تب، همگام‌سازی خودکار تب Automations_Registry و رفع واگرایی ۱۴ باگ بین Issues_Queue و Forensic_Bugs_Tracker",
-      "last_verified_run_utc": "NOT_BUILT_YET",
-      "live_health_status": "HEALTHY (16-tab contract & Automations_Registry live sync active)",
+      "last_verified_run_utc": "2026-12-27T13:02:49+03:30",
+      "live_health_status": "HEALTHY (16-tab unified contract v1.4.0 active)",
       "heartbeat_sla_rule": "Tracked via linked M0/M4 Task-UID",
       "linked_task_uid": "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     },
     {
       "auto_id": "AUTO-068",
-      "status_class": "TO_BUILD",
+      "status_class": "IMPLEMENTED_HEALTHY",
       "platform_layer": "Planned_Automation",
       "host_repo": "ci-actions",
       "artifact_path": "scripts/verify_v2_tag_parity.py + reusable-*.yml YAML fix",
@@ -1102,8 +1102,8 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GITHUB_TOKEN",
       "process_details_fa": "تعمیر انتقال خودکار تگ @v2 به آخرین کامیت main، خودآزمایی برابری SHA و اصلاح عبارات اشتباه secrets.outputs و secrets.result",
-      "last_verified_run_utc": "NOT_BUILT_YET",
-      "live_health_status": "QUEUED_IN_BACKLOG",
+      "last_verified_run_utc": "2026-12-25T12:13:34+03:30",
+      "live_health_status": "HEALTHY (scripts/verify_v2_tag_parity.py verified on main)",
       "heartbeat_sla_rule": "Tracked via linked M0/M4 Task-UID",
       "linked_task_uid": "MR-AUTO-FIX-FLOATING-V2-AND-YAML"
     },
@@ -1118,7 +1118,7 @@
       "cron_schedule_utc": "30 3 * * *",
       "secrets_and_bindings": "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, STAGE_AUTH_BEARER_TOKEN",
       "process_details_fa": "رفع شکست روزانه حلقه ممیزی ۱۰لایه با تزریق توکن اپ حاکمیت، حذف امتیاز ثابت ۹۳٪ و افزودن پیش‌پرواز بیلد ۷زبانه داک‌پلی پیش از تست k6",
-      "last_verified_run_utc": "NOT_BUILT_YET",
+      "last_verified_run_utc": "2026-12-27T06:08:14Z",
       "live_health_status": "QUEUED_IN_BACKLOG",
       "heartbeat_sla_rule": "Tracked via linked M0/M4 Task-UID",
       "linked_task_uid": "MR-AUTO-FIX-CYCLIC-AUDIT-AND-K6"
@@ -1141,7 +1141,7 @@
     },
     {
       "auto_id": "AUTO-071",
-      "status_class": "TO_BUILD",
+      "status_class": "IMPLEMENTED_HEALTHY",
       "platform_layer": "Planned_Automation",
       "host_repo": "executive-specs",
       "artifact_path": "constitution/governance-constitution.json (v2.9.0)",
@@ -1150,8 +1150,8 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GOVERNANCE_APP_*, GOVERNANCE_SYNC_TOKEN",
       "process_details_fa": "ارتقای قانون اساسی روی دیسک از نسخه v2.6.0 (۱۵ قانون) به v2.9.0 (۱۸ قانون شامل GOV-BUGFIRST-16، GOV-TEAMS-17 و GOV-MILESTONE-18)",
-      "last_verified_run_utc": "NOT_BUILT_YET",
-      "live_health_status": "QUEUED_IN_BACKLOG",
+      "last_verified_run_utc": "2026-12-25T13:16:00+03:30",
+      "live_health_status": "HEALTHY (constitution/governance-constitution.json verified on main)",
       "heartbeat_sla_rule": "Tracked via linked M0/M4 Task-UID",
       "linked_task_uid": "MR-GOV-CONSTITUTION-26-TO-29-SYNC"
     },
@@ -1380,5 +1380,5 @@
       "linked_task_uid": "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     }
   ],
-  "content_sha256": "2a7af41a191d79fb3c08f39b7322438399f93ed45359df83fe0e4d4311261941"
+  "content_sha256": "9a745f84a4c91313256e4e0ce474133ad12ddc3eaa91e4e54acfc3f7bf02e7b0"
 }

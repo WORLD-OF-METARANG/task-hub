@@ -17,7 +17,7 @@
   "rows": [
     [
       "ACTIVE_TARGET_WAVE",
-      "WAVE-01",
+      "GOV-WAVE-01",
       "COUPLED_REPOS",
       "=IFERROR(TEXTJOIN(\", \",TRUE,FILTER(Remediation_Waves!E2:E200,Remediation_Waves!A2:A200=B1)),\"NONE\")",
       "MAX_PRIORITY_SCORE",
@@ -51,7 +51,7 @@
       "AE-HC-02 · TOPO-DAG",
       "Are the 2-3 coupled wave repositories and upstream-to-downstream topological MERGE_SEQ (1/3..3/3) confirmed?",
       "آیا دامنه موج ۲ تا ۳ مخزنی و ترتیب ادغام توپولوژیک از بالادست به پایین‌دست (MERGE_SEQ) تایید است؟",
-      "WAVE-01 (3 repos): core-microservices -> sso-core -> faqhub-api (11 waves) | GitHub:41repos/13hub-wf/conflictPRs=3 | Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(1-prompts) | Google:16TabSheets+AppsScript(9.gs,inc=0)+CloudLog(>=08:05Z)+GSC(05:00Z) | CitizenAPI:api.metarang.com(cached=2,burn=236.9586)",
+      "GOV-WAVE-01 (3 repos): executive-specs -> ci-actions -> task-hub (14 waves) | GitHub:41repos/13hub-wf/conflictPRs=3 | Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(1-prompts) | Google:16TabSheets+AppsScript(9.gs,inc=0)+CloudLog(>=08:05Z)+GSC(05:00Z) | CitizenAPI:api.metarang.com(cached=2,burn=236.9586)",
       "PENDING_HUMAN_REVIEW",
       ""
     ],
@@ -61,7 +61,7 @@
       "GOV-BUGFIRST-16 · TH-01",
       "Does every finding map 1:1 to a registered Task-UID & Closes #<issue> without prematurely closing multi-finding umbrellas?",
       "آیا هر یافته نگاشت ۱:۱ به Task-UID و Closes #<issue> دارد بدون آنکه ایشوهای چتری زودهنگام بسته شوند؟",
-      "18 open signals; Task-UIDs: MR-AUTH-OAUTH-REDIRECT-AND-SEC-HARDENING-242, MR-FIX-COREMI-SEC-CORE-01, MR-FIX-COREMI-SEC-CORE-02, MR-FIX-COREMI-SEC-CORE-03, MR-FIX-COREMI-SEC-CORE-04",
+      "5 open signals; Task-UIDs: MR-AUTO-MONOLITH-SLICER-AE-MOD-01, MR-PATH1-GOV-CLOSURE-WAVE-A",
       "PENDING_HUMAN_REVIEW",
       ""
     ],
@@ -71,7 +71,7 @@
       "ALG-DAO-04 · TH-04 · GOV-MILESTONE-18",
       "Are active TH-04 MR-RCA-* priority leases and MILE-* milestone locks reconciled cleanly across target repos?",
       "آیا اجاره‌های اولویت‌دار فعال TH-04 (MR-RCA-*) و قفل‌های مایلستون MILE-* تعیین‌تکلیف شده‌اند؟",
-      "Active TH-04 leases in WAVE-01: core-microservices:MR-RCA-CORE-MICROSERVICES-183,MR-AUTH-OAUTH-REDIRECT-AND-SEC-HARDENING-242,MR-RCA-CORE-MICROSERVICES-272",
+      "Active TH-04 leases in GOV-WAVE-01: none",
       "PENDING_HUMAN_REVIEW",
       ""
     ],
@@ -81,7 +81,7 @@
       "CG-ALGO-01 · AE-MOD-01",
       "Are all cataloged AST-locked functions preserved untouched and per-directory LOC caps enforced?",
       "آیا تمام توابع قفل‌شده AST دست‌نخورده مانده و سقف خطوط کد دایرکتوری (AE-MOD-01) رعایت می‌شود؟",
-      "AST locks (core-microservices:ALG-SEC-07:ServeHTTP,ALG-TOK-06:UpdateFeaturePricing; sso-core:ALG-SEC-02:SupportsGrant,ALG-SEC-03:VerifyAccess; faqhub-api:0-locks); strict AE-MOD-01 per-dir LOC caps enforced",
+      "AST locks (executive-specs:ALG-AI-09:render_digest; ci-actions:ALG-DAO-06:evaluate_arbitration_quorum,ALG-MFL-10:evaluate_consumer_arbiters; task-hub:ALG-DAO-04:resolveTh04PriorityLease,ALG-DAO-05:evaluateCrossRepoConsumerArbiters); strict AE-MOD-01 per-dir LOC caps enforced",
       "PENDING_HUMAN_REVIEW",
       ""
     ],
@@ -91,7 +91,7 @@
       "ALG-DAO-05 · CONS-01",
       "Are downstream consumer contracts (ABI/Proto/OpenAPI/SDK/DTO) backward-compatible or paired with LOCKSTEP_READY PRs?",
       "آیا قراردادهای مصرف‌کنندگان پایین‌دست سازگار با قبل هستند یا با PRهای همگام LOCKSTEP_READY جفت شده‌اند؟",
-      "Provider->Consumer DAG order locked for core-microservices, sso-core, faqhub-api",
+      "Provider->Consumer DAG order locked for executive-specs, ci-actions, task-hub",
       "PENDING_HUMAN_REVIEW",
       ""
     ],
@@ -101,7 +101,7 @@
       "GOV-TEAMS-17 · GOV-STAGE-11",
       "Are domain specialist gates, branch targets (main vs staging), and canonical task-hub issue/PR forms aligned?",
       "آیا گیت‌های تخصصی دامنه، شاخه مقصد (GOV-STAGE-11) و فرم‌های استاندارد task-hub هم‌تراز هستند؟",
-      "GOV-STAGE-11 targets (core-microservices->staging->K6->main, sso-core->staging->K6->main, faqhub-api->staging->K6->main) | workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch",
+      "GOV-STAGE-11 targets (executive-specs->direct->main, ci-actions->direct->main, task-hub->direct->main) | workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch",
       "PENDING_HUMAN_REVIEW",
       ""
     ],
@@ -151,7 +151,7 @@
       "ALG-DAO-04 · TH-04 · PR-CONFLICT",
       "Are active TH-04 leases and conflicting open PRs (core-microservices#183/#242/#271, faqhub-api#33) audited and sequenced cleanly?",
       "آیا اجاره‌های فعال TH-04 و PRهای باز متداخل (core-microservices#183/#242/#271 و faqhub-api#33) بدون تداخل تعیین‌تکلیف شده‌اند؟",
-      "TH-04 & open PR conflict check (core-microservices:MR-RCA-CORE-MICROSERVICES-183,MR-AUTH-OAUTH-REDIRECT-AND-SEC-HARDENING-242,MR-RCA-CORE-MICROSERVICES-272; core-microservices#242,#271, faqhub-api#33)",
+      "TH-04 & open PR conflict check (none; core-microservices#242,#271, faqhub-api#33)",
       "PENDING_HUMAN_REVIEW",
       ""
     ],
@@ -161,7 +161,7 @@
       "GOV-STAGE-11 · AUD-05 · GOV-DAO-24H",
       "Is 2-stage GOV-STAGE-11 promotion (staging -> trusted-bot METARANG-STAGE-K6-EVIDENCE -> main) and 24h DAO PROMPT_SHA256 vote verified?",
       "آیا ارتقای دو مرحله‌ای GOV-STAGE-11 (staging -> شواهد METARANG-STAGE-K6-EVIDENCE -> main) و رای ۲۴ساعته DAO احراز شده است؟",
-      "GOV-STAGE-11 (core-microservices->staging->K6->main, sso-core->staging->K6->main, faqhub-api->staging->K6->main) & 24h DAO verdict=PENDING_24H_DAO_VOTE",
+      "GOV-STAGE-11 (executive-specs->direct->main, ci-actions->direct->main, task-hub->direct->main) & 24h DAO verdict=PENDING_24H_DAO_VOTE",
       "PENDING_HUMAN_REVIEW",
       ""
     ],
@@ -197,7 +197,7 @@
     ],
     [
       "BASELINE_WAVE01_PROMPT",
-      "ROLE: Decentralized Wave Remediation Architect (Constitution v2.9.0)\nBASELINE_TARGET_WAVE: WAVE-01 | COUPLED_REPOS: core-microservices, sso-core, faqhub-api | MAX_PRIORITY_SCORE: 78.69\nMULTI_SOURCE_CONTROL_PLANE: GitHub:41repos/13hub-wf/conflictPRs=3 | Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(1-prompts) | Google:16TabSheets+AppsScript(9.gs,inc=0)+CloudLog(>=08:05Z)+GSC(05:00Z) | CitizenAPI:api.metarang.com(cached=2,burn=236.9586)\nBOT1001_AUTONOMOUS_DISPATCH: workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | pr_responder: bot-1001-pr-responder.yml\nTOPOLOGICAL_PR_PLAN (1 PR PER REPO, ZERO --admin, STRICT MERGE_SEQ):\n  1/3 | core-microservices | findings=[SEC-CORE-01, SEC-CORE-02, SEC-CORE-03, SEC-CORE-04, SEC-CORE-05, SEC-CORE-06, SEC-CORE-07] | uids=[MR-AUTH-OAUTH-REDIRECT-AND-SEC-HARDENING-242, MR-FIX-COREMI-SEC-CORE-01, MR-FIX-COREMI-SEC-CORE-02, MR-FIX-COREMI-SEC-CORE-03, MR-FIX-COREMI-SEC-CORE-04, MR-FIX-COREMI-SEC-CORE-05, MR-FIX-COREMI-SEC-CORE-06, MR-FIX-COREMI-SEC-CORE-07, MR-RCA-CORE-MICROSERVICES-183, MR-RCA-CORE-MICROSERVICES-272] | STAGE11=staging->K6->main | AST=2(ALG-SEC-07,ALG-TOK-06) | CONFLICT_PRS=core-microservices#242,core-microservices#271 | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch\n  2/3 | sso-core | findings=[SEC-SSO-02, SEC-SSO-03, SEC-SSO-04, SEC-SSO-06] | uids=[MR-FIX-SSOCOR-SEC-SSO-02, MR-FIX-SSOCOR-SEC-SSO-03, MR-FIX-SSOCOR-SEC-SSO-04, MR-FIX-SSOCOR-SEC-SSO-06] | STAGE11=staging->K6->main | AST=2(ALG-SEC-02,ALG-SEC-03) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch\n  3/3 | faqhub-api | findings=[SEC-FHA-01, SEC-FHA-02, SEC-FHA-03, SEC-FHA-04, SEC-FHA-05, SEC-FHA-06, SEC-FHA-07] | uids=[MR-FIX-FAQHUB-SEC-FHA-01, MR-FIX-FAQHUB-SEC-FHA-02, MR-FIX-FAQHUB-SEC-FHA-03, MR-FIX-FAQHUB-SEC-FHA-04, MR-FIX-FAQHUB-SEC-FHA-05, MR-FIX-FAQHUB-SEC-FHA-06, MR-FIX-FAQHUB-SEC-FHA-07] | STAGE11=staging->K6->main | AST=0(none) | CONFLICT_PRS=faqhub-api#33 | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch\nMANDATORY_12_STEP_GATES:\n  Q-01 [01_WAVE_SCOPE] (AE-HC-02 · TOPO-DAG): ENFORCE\n  Q-02 [02_BUGFIRST_UIDS] (GOV-BUGFIRST-16 · TH-01): ENFORCE\n  Q-03 [03_LEASES_MILESTONES] (ALG-DAO-04 · TH-04 · GOV-MILESTONE-18): ENFORCE\n  Q-04 [04_AST_MODULAR_CAPS] (CG-ALGO-01 · AE-MOD-01): ENFORCE\n  Q-05 [05_CONSUMER_ARBITER] (ALG-DAO-05 · CONS-01): ENFORCE\n  Q-06 [06_DOMAIN_GATES_TPL] (GOV-TEAMS-17 · GOV-STAGE-11): ENFORCE\n  Q-07 [07_ISOLATED_SAST] (AUD-01 · AUD-04 · SEC-SAST): ENFORCE\n  Q-08 [08_ACYCLIC_HB03] (HB-03 · GOV-EDGE-08): ENFORCE\n  Q-09 [09_FIVE_VAULT_MERGE] (5-VAULT · ALG-XP-02): ENFORCE\n  Q-10 [10_POSTMERGE_RESCORE] (RCA-INV-04 · GAP-GOV-03): ENFORCE\n  Q-11 [11_TH04_OPEN_PR_CONFLICTS] (ALG-DAO-04 · TH-04 · PR-CONFLICT): ENFORCE\n  Q-12 [12_STAGE11_AND_DAO_VOTE] (GOV-STAGE-11 · AUD-05 · GOV-DAO-24H): ENFORCE",
+      "ROLE: Decentralized Wave Remediation Architect (Constitution v2.9.0)\nBASELINE_TARGET_WAVE: GOV-WAVE-01 | COUPLED_REPOS: executive-specs, ci-actions, task-hub | MAX_PRIORITY_SCORE: 46.0\nMULTI_SOURCE_CONTROL_PLANE: GitHub:41repos/13hub-wf/conflictPRs=3 | Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(1-prompts) | Google:16TabSheets+AppsScript(9.gs,inc=0)+CloudLog(>=08:05Z)+GSC(05:00Z) | CitizenAPI:api.metarang.com(cached=2,burn=236.9586)\nBOT1001_AUTONOMOUS_DISPATCH: workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | pr_responder: bot-1001-pr-responder.yml\nTOPOLOGICAL_PR_PLAN (1 PR PER REPO, ZERO --admin, STRICT MERGE_SEQ):\n  1/3 | executive-specs | findings=[GOV-PLANE-ADMINLOCK-EXECUTIVES] | uids=[MR-PATH1-GOV-CLOSURE-WAVE-A] | STAGE11=direct->main | AST=1(ALG-AI-09) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch\n  2/3 | ci-actions | findings=[GOV-PLANE-MONOLITH-CIACTIONS] | uids=[MR-AUTO-MONOLITH-SLICER-AE-MOD-01] | STAGE11=direct->main | AST=2(ALG-DAO-06,ALG-MFL-10) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch\n  3/3 | task-hub | findings=[GOV-PLANE-ADMINLOCK-TASKHUB, GOV-PLANE-STD-TASKHUB, GOV-PLANE-MONOLITH-TASKHUB] | uids=[MR-AUTO-MONOLITH-SLICER-AE-MOD-01] | STAGE11=direct->main | AST=9(ALG-DAO-04,ALG-DAO-05,ALG-MFL-05) | LOC_WARN=02_ValidationAndFormulas.gs:133/135,03_DeclarativeTabExecutor.gs:134/135 | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch\nMANDATORY_12_STEP_GATES:\n  Q-01 [01_WAVE_SCOPE] (AE-HC-02 · TOPO-DAG): ENFORCE\n  Q-02 [02_BUGFIRST_UIDS] (GOV-BUGFIRST-16 · TH-01): ENFORCE\n  Q-03 [03_LEASES_MILESTONES] (ALG-DAO-04 · TH-04 · GOV-MILESTONE-18): ENFORCE\n  Q-04 [04_AST_MODULAR_CAPS] (CG-ALGO-01 · AE-MOD-01): ENFORCE\n  Q-05 [05_CONSUMER_ARBITER] (ALG-DAO-05 · CONS-01): ENFORCE\n  Q-06 [06_DOMAIN_GATES_TPL] (GOV-TEAMS-17 · GOV-STAGE-11): ENFORCE\n  Q-07 [07_ISOLATED_SAST] (AUD-01 · AUD-04 · SEC-SAST): ENFORCE\n  Q-08 [08_ACYCLIC_HB03] (HB-03 · GOV-EDGE-08): ENFORCE\n  Q-09 [09_FIVE_VAULT_MERGE] (5-VAULT · ALG-XP-02): ENFORCE\n  Q-10 [10_POSTMERGE_RESCORE] (RCA-INV-04 · GAP-GOV-03): ENFORCE\n  Q-11 [11_TH04_OPEN_PR_CONFLICTS] (ALG-DAO-04 · TH-04 · PR-CONFLICT): ENFORCE\n  Q-12 [12_STAGE11_AND_DAO_VOTE] (GOV-STAGE-11 · AUD-05 · GOV-DAO-24H): ENFORCE",
       "",
       "",
       "",
@@ -217,7 +217,7 @@
     ],
     [
       "DAO_24H_PROMPT_VOTING_CARD",
-      "PROMPT-WAVE-01",
+      "PROMPT-GOV-WAVE-01",
       "DAO_VERDICT",
       "PENDING_24H_DAO_VOTE",
       "DEV_PLUS_NET_UNITS",
@@ -227,14 +227,14 @@
     ],
     [
       "DAO_DISCUSSION_URL",
-      "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/13",
+      "AWAITING_DISCUSSION_PUBLISH",
       "EXPIRES_AT_UTC",
-      "2026-12-28T08:00:04Z",
+      "PENDING_24H_WINDOW",
       "PROMPT_SHA256",
-      "ec73b09704d5206d47bd3102bbe6b9bd36c64cc00c30f283bb79dc5e9f667f08",
+      "PENDING_SHA256",
       "VOTER_COUNT",
       0
     ]
   ],
-  "sha256": "94a5a16e426fc37da5f5779c48890363f76f1bacf6dbec3baefc999c90debf4b"
+  "sha256": "5c399e50b1160fd154cb81b5ab854e93de28161dab6df6b46ff9a77f0115a515"
 }
