@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "task_uid": "MR-GOV-CONTROL-PLANE-FIRST-AUDIT-01",
+  "tier": "Tier-0-Governance-Control-Plane",
+  "layers": ["L0_CONSTITUTION_CI", "L1_AUDIT_TOPOLOGY_AST", "L2_DAO_ROUTER_MEDIA"],
+  "repositories": [
+    {"slug": ".github", "layer": "L0_CONSTITUTION_CI", "layer_rank": 1, "domain": "devops", "default_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-A"},
+    {"slug": "executive-specs", "layer": "L0_CONSTITUTION_CI", "layer_rank": 2, "domain": "devops", "default_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-A"},
+    {"slug": "ci-actions", "layer": "L0_CONSTITUTION_CI", "layer_rank": 3, "domain": "devops", "default_task_uid": "MR-AUTO-MONOLITH-SLICER-AE-MOD-01", "check_v2_tag": true, "monolith_scan_dir": "scripts"},
+    {"slug": "task-hub", "layer": "L0_CONSTITUTION_CI", "layer_rank": 4, "domain": "devops", "default_task_uid": "MR-AUTO-MONOLITH-SLICER-AE-MOD-01", "monolith_scan_dir": "scripts"},
+    {"slug": "shared-contracts", "layer": "L0_CONSTITUTION_CI", "layer_rank": 5, "domain": "devops", "default_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-A"},
+    {"slug": "audit-engine", "layer": "L1_AUDIT_TOPOLOGY_AST", "layer_rank": 6, "domain": "devops", "default_task_uid": "MR-AUTO-FIX-CYCLIC-AUDIT-AND-K6", "check_audit_freshness": "audits/latest-audit-report.json"},
+    {"slug": "repo-topology", "layer": "L1_AUDIT_TOPOLOGY_AST", "layer_rank": 7, "domain": "devops", "default_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-A"},
+    {"slug": "core-algorithms", "layer": "L1_AUDIT_TOPOLOGY_AST", "layer_rank": 8, "domain": "devops", "default_task_uid": "MR-FIX-COREAL-SEC-CA-01", "alg_catalog_path": "catalog/algorithms-registry.json"},
+    {"slug": "code-graph", "layer": "L1_AUDIT_TOPOLOGY_AST", "layer_rank": 9, "domain": "devops", "default_task_uid": "MR-FIX-CODEGR-SEC-CG-01"},
+    {"slug": "multiverse-foundation", "layer": "L1_AUDIT_TOPOLOGY_AST", "layer_rank": 10, "domain": "ai-mcp", "default_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-A"},
+    {"slug": "dao-governance", "layer": "L2_DAO_ROUTER_MEDIA", "layer_rank": 11, "domain": "devops", "default_task_uid": "MR-FIX-DAOGOV-SEC-DAO-02", "legacy_org_files": ["wrangler.toml", ".github/DISCUSSION_TEMPLATE/public-decisions.yml"], "require_alg_prefix": "ALG-DAO-01"},
+    {"slug": "github-bale-router", "layer": "L2_DAO_ROUTER_MEDIA", "layer_rank": 12, "domain": "devops", "default_task_uid": "MR-FIX-GITHUB-SEC-BR-03"},
+    {"slug": "metarang-media", "layer": "L2_DAO_ROUTER_MEDIA", "layer_rank": 13, "domain": "devops", "default_task_uid": "MR-FIX-METARA-SEC-MED-01"}
+  ]
+}
