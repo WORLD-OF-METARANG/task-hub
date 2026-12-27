@@ -88,7 +88,7 @@ class TestFullSheetDynamicFormulasAndCharts(unittest.TestCase):
 
     def test_merger_formula_precedence_46025_guard_multi_wave_dao_152_and_tmp_check(self):
         self.assertEqual(preserve_formulas([["h"], ["=NEW(A2)"]], [["h"], ["=STALE(A99)"]])[1][0], "=NEW(A2)")
-        self.assertEqual(preserve_formulas([["h"], ["plain"]], [["h"], ["=USER_F(A2)"]])[1][0], "=USER_F(A2)")
+        self.assertEqual((preserve_formulas([["h"], ["plain"]], [["h"], ["=USER_F(A2)"]])[1][0], preserve_formulas([["h"], ["+500 XP"]], [["h"], ["=+500 XP"]])[1][0]), ("=USER_F(A2)", "+500 XP"))
         up_spec = {"strategy": "UPSERT_BY_KEY", "key_column": "id", "headers": ["id", "f"]}
         self.assertEqual(compute_tab_matrix(up_spec, {"headers": ["id", "f"], "rows": [["k1", "=FRESH(B2)"]]}, [["id", "f"], ["k1", "=OLD(B9)"]], [])[1][1], "=FRESH(B2)")
         dao_spec = next(t for t in json.loads((HUB_ROOT / "schema/master-sheet-contract.json").read_text(encoding="utf-8"))["tabs"] if t["tab_id"] == "dao_prompt_votes")
