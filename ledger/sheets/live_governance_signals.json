@@ -1,11 +1,11 @@
 {
   "schema_version": "TELEMETRY_SCHEMA_V3",
   "active_repositories_count": 41,
-  "snapshot_at_utc": "2026-12-28T00:52:42Z",
+  "snapshot_at_utc": "2026-12-28T05:30:08Z",
   "forensic_summary": {
     "total_tracked": 222,
-    "closed_verified": 57,
-    "open_forensic": 165,
+    "closed_verified": 58,
+    "open_forensic": 164,
     "open_total": 171,
     "open_by_severity": {
       "CRITICAL": 30,
@@ -1965,20 +1965,6 @@
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/232"
     },
     {
-      "finding_id": "GOV-PLANE-ADMINLOCK-EXECUTIVES",
-      "task_uid": "MR-BUG-GOV-ADMINLOCK-EXECUTIVES",
-      "severity": "HIGH",
-      "priority": "P1",
-      "repo": "executive-specs",
-      "domain": "devops",
-      "status": "GOV_PLANE_OPEN",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/executive-specs/issues/34",
-      "file": ".github/workflows/metarang-core.yml",
-      "line": 1,
-      "root_cause": "Branch protection on main has enforce_admins=false",
-      "fix_blueprint": "Enable enforce_admins on main ruleset via configure_repo_standards.py"
-    },
-    {
       "finding_id": "GOV-PLANE-V2DRIFT-CIACTIONS",
       "task_uid": "MR-BUG-GOV-V2DRIFT-CIACTIONS",
       "severity": "CRITICAL",
@@ -2227,9 +2213,23 @@
       "repo": "sso-web",
       "domain": "devops",
       "status": "LIVE_SIGNAL_OPEN"
+    },
+    {
+      "finding_id": "GOV-PLANE-ADMINLOCK-EXECUTIVES",
+      "task_uid": "MR-BUG-GOV-ADMINLOCK-EXECUTIVES",
+      "severity": "HIGH",
+      "priority": "P1",
+      "repo": "executive-specs",
+      "domain": "devops",
+      "status": "GOV_PLANE_OPEN",
+      "file": ".github/workflows/metarang-core.yml",
+      "line": 1,
+      "root_cause": "Branch protection on main has enforce_admins=false",
+      "fix_blueprint": "Enable enforce_admins on main ruleset via configure_repo_standards.py",
+      "issue_url": "https://github.com/WORLD-OF-METARANG/executive-specs/issues/34"
     }
   ],
-  "signals_sha256": "ddc074b9db1c32ed5d2a5aeeb59416083c9da73c9b0119021fed42f913ea7863",
+  "signals_sha256": "07cf4182ff18b0f3c1816c6bdfb11bec1c719d8355fa5364165b63f4bd68a036",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {

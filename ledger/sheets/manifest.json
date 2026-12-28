@@ -46,7 +46,7 @@
     "WORLD-OF-METARANG/audit-engine",
     "WORLD-OF-METARANG/multiverse-foundation"
   ],
-  "compiled_at_utc": "2026-12-28T00:52:42Z",
+  "compiled_at_utc": "2026-12-28T05:30:08Z",
   "tab_count": 16,
   "tabs": [
     {
@@ -67,7 +67,7 @@
       "data_path": "ledger/sheets/remediation_waves.json",
       "row_count": 38,
       "col_count": 18,
-      "sha256": "9e07db68a1acd23170877d54602fcfbf53d2d8e864e4fd103f30c5d501b7b618"
+      "sha256": "a091e3b1e0e223d77ab22840b1d994f78593653f998c887523182a887b6128bd"
     },
     {
       "tab_order": 3,
@@ -95,9 +95,9 @@
       "sheet_name": "Discussions_Queue",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/discussions_queue.json",
-      "row_count": 339,
+      "row_count": 340,
       "col_count": 22,
-      "sha256": "02031367d54a2b24d394a4bdbb1c50a059c06cf1ef53878cde7c8064ca4ab13f"
+      "sha256": "355050f66610ef729036abd77bc68ae7f23e32564ead576d3fecd9a5c9f8d33b"
     },
     {
       "tab_order": 6,
@@ -115,9 +115,9 @@
       "sheet_name": "Issues_Queue",
       "strategy": "UPSERT_BY_KEY",
       "data_path": "ledger/sheets/issues_queue.json",
-      "row_count": 99,
+      "row_count": 98,
       "col_count": 17,
-      "sha256": "2f7827a4e9372aa53ef027c9a89d45747fa18681f5d5ce3b05f227d0b3be0b88"
+      "sha256": "094bfe8406ae288e3e01c19d6099c7993144cc505643e4bf0809f06adee1fa77"
     },
     {
       "tab_order": 8,
@@ -127,7 +127,7 @@
       "data_path": "ledger/sheets/repo_readmes_master.json",
       "row_count": 41,
       "col_count": 14,
-      "sha256": "b90510566389b1088e0654f82180124161a08c08cc858acec85dfa048d12d19c"
+      "sha256": "bbba8e7dfd3613d945a3aa3046d5941525e83685bb2938fe340d789fe907ffb3"
     },
     {
       "tab_order": 9,
@@ -137,7 +137,7 @@
       "data_path": "ledger/sheets/org_audit_snapshots.json",
       "row_count": 1,
       "col_count": 12,
-      "sha256": "4d47f72e3c22a928a58872bec07ebd5b02b445528fe0c94d40faf8e992a96be5"
+      "sha256": "5a78aeaaf3c2e415c6f393d29d4e991f162a4620603a2d135917244e39697443"
     },
     {
       "tab_order": 10,
@@ -147,7 +147,7 @@
       "data_path": "ledger/sheets/contributors_master.json",
       "row_count": 26,
       "col_count": 19,
-      "sha256": "c140c1ad8e14e5bf37b42c62d7b8b84106abf3717229cb4f10c3fa15405778e8"
+      "sha256": "93d8259e7ede23c007b8c21cd40dda5d34f25a274fad93303d0f4fba13261870"
     },
     {
       "tab_order": 11,
@@ -157,7 +157,7 @@
       "data_path": "ledger/sheets/forensic_bugs_tracker.json",
       "row_count": 222,
       "col_count": 14,
-      "sha256": "4392f895c4f5535a50e0397d59c280707539d383578a3575597795dee80ade9b"
+      "sha256": "dfc7d6b1aaaa99f39294855513430633226a5f289e6d1eaca756b8623e5690f5"
     },
     {
       "tab_order": 12,
@@ -210,5 +210,5 @@
       "sha256": "7e5073c0f0330c6644b750dfd7b02019f21b2049aecbf0eedfe43d127507ce66"
     }
   ],
-  "manifest_sha256": "6c42e5f9b4c0fabb2b32c25c1ad614827b3aed8eb15ea9b805348c6e710b067b"
+  "manifest_sha256": "34e42bb6b1d7d8e3fa1a3f447171316ba513fd2d5c3e96c8a3d6985ff293c96b"
 }
