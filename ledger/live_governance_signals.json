@@ -1,7 +1,7 @@
 {
   "schema_version": "TELEMETRY_SCHEMA_V3",
   "active_repositories_count": 41,
-  "snapshot_at_utc": "2026-12-28T05:30:08Z",
+  "snapshot_at_utc": "2026-12-28T05:30:41Z",
   "forensic_summary": {
     "total_tracked": 222,
     "closed_verified": 58,
@@ -2229,7 +2229,7 @@
       "issue_url": "https://github.com/WORLD-OF-METARANG/executive-specs/issues/34"
     }
   ],
-  "signals_sha256": "07cf4182ff18b0f3c1816c6bdfb11bec1c719d8355fa5364165b63f4bd68a036",
+  "signals_sha256": "18dfa4da908949ddefc8f860b9512a3124143446469b8d38e1d552fd902d43db",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
