@@ -103,6 +103,9 @@ class TestAppsScriptOpsAndSastHygiene(unittest.TestCase):
             rec = reconcile_signals_and_waves(t_hub, t_hub, {"repositories": [{"name": "task-hub"}, {"name": "sso-core"}]}, {"open_findings": [{"finding_id": "SEC-SSO-02", "task_uid": "MR-FIX-SSOCOR-SEC-SSO-02", "severity": "HIGH", "repo": "sso-core", "domain": "devops"}]}, {"critical_issues_leaderboard": []}, {"tasks": []}, check_only=True)
             self.assertEqual(rec["total_open_signals_scored"], 2)
             self.assertEqual(sum(w["open_findings_count"] for w in rec["waves"]), 2)
+        with mock.patch.object(asc, "google_https_json", return_value=(200, {"entries": [{"textPayload": "We're sorry, the JavaScript engine reported an unexpected error. Error code INTERNAL."}, {"textPayload": "ReferenceError: foo is not defined"}]})):
+            st_g, inc_g = asc.fetch_gas_error_incidents("proj-1", "tok-1")
+            self.assertEqual((st_g, len(inc_g), inc_g[0]["summary"]), ("OK", 1, "ReferenceError: foo is not defined"))
 
 
 if __name__ == "__main__":
