@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 import re
+import subprocess
 from typing import Any
 
 from .core_tabs import strip_org
@@ -223,6 +225,11 @@ def _locate_live_symbol_span(source_text: str, symbol_anchor: str) -> tuple[int,
 
 def build_core_algorithms_rows(algo_doc: dict[str, Any], org_root: Path | None = None) -> list[list[Any]]:
     spec_anchors: dict[str, str] = {}
+    cg_ts = ""
+    if org_root and (org_root / "core-algorithms/.git").exists():
+        raw_ts = subprocess.run(["git", "-C", str(org_root / "core-algorithms"), "log", "-1", "--format=%cI", "--", "catalog/algorithms-registry.json"], capture_output=True, text=True, check=False, timeout=4).stdout.strip()
+        if raw_ts:
+            cg_ts = datetime.fromisoformat(raw_ts).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     if org_root and (org_root / "core-algorithms/scripts/algorithm_specs.json").is_file():
         sdoc = json.loads((org_root / "core-algorithms/scripts/algorithm_specs.json").read_text(encoding="utf-8"))
         spec_anchors = {str(s["algo_id"]): str(s.get("symbol_anchor") or "") for s in (sdoc.get("algorithms") or []) if s.get("algo_id")}
@@ -249,6 +256,6 @@ def build_core_algorithms_rows(algo_doc: dict[str, Any], org_root: Path | None =
             str(a.get("test_coverage_status") or "unknown"),
             perm,
             str(a.get("sha256_ast_fingerprint") or ""),
-            str(a.get("verified_at_utc") or ""),
+            str(cg_ts or a.get("verified_at_utc") or ""),
         ])
     return rows

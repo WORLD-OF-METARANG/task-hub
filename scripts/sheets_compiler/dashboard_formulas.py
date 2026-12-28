@@ -52,25 +52,25 @@ ZONE_A_NOTE_FORMULAS: dict[str, str] = {
     "telemetry_schema_version": '="EN-Only Macro Command Deck ("&COUNTA(Repo_Registry!A2:A200)&"-Repo 16-Tab Reactive Control Plane)"',
     "random_seed_lock": '="Deterministic Beta/Markov/MC seed ("&COUNTA(Core_Algorithms_Registry!A2:A200)&" Algos)"',
     "repositories": '="Baseline lock ("&COUNTA(Repo_Registry!C2:C200)&" active repos in repo-registry.json)"',
-    "direct_main_pr_sync_exemptions": '="DirectMain="&B19&" | DokployStaged="&COUNTIF(Repo_Registry!J2:J200,"*stage:*")',
+    "direct_main_pr_sync_exemptions": '="DirectMain="&B18&" | DokployStaged="&COUNTIF(Repo_Registry!J2:J200,"*stage:*")',
     "total_repositories": '="Dynamic active registry ("&COUNTA(Repo_Registry!A2:A200)&" repos, zero-hardcode)"',
-    "verified_completions": '="Completed="&B6&"/"&B9&" ("&ROUND(B6*100/MAX(1,B9),1)&"%)"',
+    "verified_completions": '="Completed="&B5&"/"&B8&" ("&ROUND(B5*100/MAX(1,B8),1)&"%)"',
     "total_verified_xp": '="Live XP across "&COUNTA(Contributors_Master!A2:A200)&" ranked contributors"',
     "org_net_total_xp": '="Net XP (Live+Hist+Arbiter+Penalties) across "&COUNTA(Contributors_Master!A2:A200)&" accounts"',
-    "total_tasks": '="InHub="&(B9-B6)&" | Completed="&B6',
-    "forensic_findings_total": '="Open="&B11&" | Closed="&B12',
-    "open_forensic_findings": '="Remaining="&ROUND(B11*100/MAX(1,B10),1)&"% of forensic manifest"',
-    "closed_forensic_findings": '="Resolved="&ROUND(B12*100/MAX(1,B10),1)&"% of forensic manifest"',
+    "total_tasks": '="InHub="&(B8-B5)&" | Completed="&B5',
+    "forensic_findings_total": '="Open="&B10&" | Closed="&B11',
+    "open_forensic_findings": '="Remaining="&ROUND(B10*100/MAX(1,B9),1)&"% of forensic manifest"',
+    "closed_forensic_findings": '="Resolved="&ROUND(B11*100/MAX(1,B9),1)&"% of forensic manifest"',
     "total_open_signals_scored": '="Active wave slices="&COUNTA(Remediation_Waves!A2:A200)',
     "open_critical_high_findings": '="CRITICAL="&(COUNTIFS(Forensic_Bugs_Tracker!C2:C500,"CRITICAL",Forensic_Bugs_Tracker!H2:H500,"CREATED*")+COUNTIFS(Forensic_Bugs_Tracker!C2:C500,"CRITICAL",Forensic_Bugs_Tracker!H2:H500,"STAGED*"))&" | HIGH="&(COUNTIFS(Forensic_Bugs_Tracker!C2:C500,"HIGH",Forensic_Bugs_Tracker!H2:H500,"CREATED*")+COUNTIFS(Forensic_Bugs_Tracker!C2:C500,"HIGH",Forensic_Bugs_Tracker!H2:H500,"STAGED*"))',
     "historical_tasks_total": '="Audited deliveries across "&COUNTUNIQUE(Historical_Tasks_Catalog!B2:B3000)&" repos"',
-    "core_algorithms_total": '="Locked="&COUNTIF(Core_Algorithms_Registry!F2:F200,"LOCKED")&"/"&B16',
+    "core_algorithms_total": '="Locked="&COUNTIF(Core_Algorithms_Registry!F2:F200,"LOCKED")&"/"&B15',
     "abi_and_lockfile_advisories": '="ABIGaps="&COUNTIFS(Remediation_Waves!F2:F200,"*ABI*",Remediation_Waves!O2:O200,"<>MERGED")&" | LockfileRepos="&COUNTIFS(Remediation_Waves!F2:F200,"*LIVE-LOCK-*",Remediation_Waves!O2:O200,"<>MERGED")',
     "governance_standardization_gaps": '="GovPlaneSlices="&COUNTIFS(Remediation_Waves!F2:F200,"*GOV-PLANE-*",Remediation_Waves!O2:O200,"<>MERGED")&" | DNAGaps="&COUNTIFS(Remediation_Waves!F2:F200,"*DNA*",Remediation_Waves!O2:O200,"<>MERGED")',
     "hb02_auto_wakeup_policy": '="Watchdog SLA monitors="&COUNTIF(Automations_Registry!M2:M200,"*HB-*")&" (<3.0h auto-wakeup)"',
     "multi_source_control_plane": '="GitHub:"&COUNTA(Repo_Registry!A2:A200)&"repos | Automations:"&COUNTA(Automations_Registry!A2:A200)&" | DAO:"&COUNTA(DAO_Prompt_Votes!A2:A200)&"votes | Google:16TabSheets"',
     "bot1001_auto_rca_preflight": '="GSC+Bot1001 flows="&COUNTIF(Automations_Registry!E2:E200,"*bot1001*")&" active in Automations_Registry"',
-    "coupled_remediation_waves_total": '="Tier0GovWaves="&B24&" | TotalSlices="&COUNTA(Remediation_Waves!A2:A200)',
+    "coupled_remediation_waves_total": '="Tier0GovWaves="&B23&" | TotalSlices="&COUNTA(Remediation_Waves!A2:A200)',
     "tier0_gov_waves_remaining": '="Unmerged GOV-WAVE slices="&COUNTIFS(Remediation_Waves!A2:A200,"GOV-WAVE-*",Remediation_Waves!O2:O200,"<>MERGED")',
     "active_next_solver_target": '="Top priority score="&IFERROR(MAX(Remediation_Waves!C2:C200),0)',
     "waves_solver_progress": '="Open slices="&COUNTIFS(Remediation_Waves!O2:O200,"<>MERGED")',
@@ -79,7 +79,7 @@ ZONE_A_NOTE_FORMULAS: dict[str, str] = {
     "discussions_published_total": '="Queued="&COUNTIF(Discussions_Queue!F2:F1000,"STAGED*")&" | Total="&COUNTA(Discussions_Queue!A2:A1000)',
     "readme_7lang_synced_repos": '="Mean stability="&IFERROR(INDEX(Org_Audit_Snapshots!F2:F100,COUNTA(Org_Audit_Snapshots!A2:A100)),"LIVE")',
     "template_schema_active_fields": '="Templates="&COUNTUNIQUE(Template_Schema!C2:C200)&" active forms"',
-    "master_backlog_tracked_items": '="Done in backlog="&COUNTIF(Master_Task_Backlog!H2:H500,"DONE")&"/"&B32',
+    "master_backlog_tracked_items": '="Done in backlog="&COUNTIF(Master_Task_Backlog!H2:H500,"DONE")&"/"&B31',
     "automations_health_rollup": '="ToBuild="&COUNTIF(Automations_Registry!B2:B200,"TO_BUILD")&" | Total="&COUNTA(Automations_Registry!A2:A200)',
     "forensic_incident_lessons_logged": '="Active Critical Locks="&COUNTIFS(Forensic_Bugs_Tracker!A2:A500,"INC-*",Forensic_Bugs_Tracker!H2:H500,"STAGED*")&" | Guardrails Active="&COUNTIFS(Forensic_Bugs_Tracker!A2:A500,"INC-*",Forensic_Bugs_Tracker!H2:H500,"SELF_REMEDIATED")',
     "audit_version": '="Snapshots logged="&COUNTA(Org_Audit_Snapshots!A2:A100)',
@@ -100,7 +100,8 @@ _ZA_ORDER: tuple[str, ...] = (
 def build_zone_a_rows(n_repos: int, signals: dict[str, Any], now_iso: str) -> list[list[Any]]:
     _ = (signals, now_iso)
     sf, nf = SIBLING_FORMULAS, ZONE_A_BILINGUAL_NOTES
-    return [["telemetry_schema_version", "TELEMETRY_SCHEMA_V3", nf["telemetry_schema_version"]], ["random_seed_lock", 20261226, nf["random_seed_lock"]], ["repositories", n_repos, nf["repositories"]], *[[k, sf[k], nf[k]] for k in _ZA_ORDER]]
+    _ = n_repos
+    return [["telemetry_schema_version", "TELEMETRY_SCHEMA_V3", nf["telemetry_schema_version"]], ["random_seed_lock", 20261226, nf["random_seed_lock"]], *[[k, sf[k], nf[k]] for k in _ZA_ORDER]]
 
 
 def build_zone_d_sci_rows(sci_rows: list[list[Any]], first_sci_row1: int, beta_row1: int = 78, entropy_row1: int = 116) -> list[list[Any]]:

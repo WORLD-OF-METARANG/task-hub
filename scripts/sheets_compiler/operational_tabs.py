@@ -92,7 +92,8 @@ def build_master_task_backlog_rows(backlog_doc: dict[str, Any], tasks_doc: dict[
                 fv = float(v.strip().replace(",", ""))
                 v = int(fv) if fv.is_integer() else round(fv, 2)
             row.append(v)
-        rows.append(row)
+        if any(str(x).strip() for x in row):
+            rows.append(row)
     return rows
 
 
@@ -108,6 +109,8 @@ def build_automations_registry_rows(
         aid, host, art = str(rec.get("auto_id") or ""), str(rec.get("host_repo") or ""), str(rec.get("artifact_path") or "")
         if host.startswith("ALL-"):
             rec["host_repo"] = f"ALL-{n_repos}-REPOS"
+        if aid == "AUTO-001" and n_repos > 0:
+            rec["loc_or_modules"] = f"{n_repos} callers ({n_repos}x8-gate)"
         wf_name = Path(art.split("+")[0].strip()).name if ".yml" in art else ""
         if (mon := hb_by_wf.get(f"{host}/{wf_name}")) and f"[{mon['id']}]" not in str(rec.get("heartbeat_sla_rule") or ""):
             rec["heartbeat_sla_rule"] = f"[{mon['id']}] <= {mon.get('max_age_hours')}h | {rec.get('heartbeat_sla_rule', '')}".strip(" |")

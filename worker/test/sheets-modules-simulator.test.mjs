@@ -405,17 +405,17 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
         Issues_Queue: {
           values: [
             issHeaders,
-            ["MR-DRAFT-LOCAL-01", "EP-01", "WORLD-OF-METARANG/task-hub", "devops", "L3", 500, "DRAFT", "DRAFT", "hosseinqadiri", "domain:devops", "HM-2000001", "", "Keep Draft", "", "v2.3.0", "", "sheet"],
+            issHeaders.map((h) => ({ task_uid: "MR-DRAFT-LOCAL-01", epic_uid: "EP-01", target_repo: "WORLD-OF-METARANG/task-hub", science_branch: "devops", tier: "L3", base_score: 500, hub_status: "DRAFT", dispatch_status: "DRAFT", assignee_github: "hosseinqadiri", domain: "domain:devops", citizen_id: "HM-2000001", title: "Keep Draft", template_version: "v2.3.0", source: "sheet" }[h] ?? "")),
           ],
           formulas: [
-            new Array(17).fill(""),
-            ["", "", "", "", "", "=500*1", "", "", "", "", "", "", "", "", "", "", ""],
+            new Array(issHeaders.length).fill(""),
+            issHeaders.map((h) => (h === "base_score" ? "=500*1" : "")),
           ],
           validations: [
-            new Array(17).fill(null),
-            [null, null, listRule, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+            new Array(issHeaders.length).fill(null),
+            issHeaders.map((h) => (h === "target_repo" ? listRule : null)),
           ],
-          maxCols: 17,
+          maxCols: issHeaders.length,
         },
         Dashboard_Summary: {
           values: [
@@ -449,14 +449,14 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
 
     // Verify Dashboard_Summary updated dynamic N, kept formula, skipped merged cell
     const ds = env.sheets.get("Dashboard_Summary");
-    assert.equal(ds.grid[1][1], 41);
+    assert.equal(ds.grid[1][1], "=IFERROR(COUNTA(Repo_Registry!A2:A200),0)");
     assert.equal(ds.grid[2][1], "=COUNTA(A:A)");
     assert.equal(ds.grid[3][1], "MERGED_BANNER");
 
     // Verify Issues_Queue expanded VALUE_IN_LIST dynamically to all 41 repos & kept DRAFT/formula
     const iq = env.sheets.get("Issues_Queue");
-    assert.equal(iq.grid[1][5], "=500*1");
-    assert.ok(iq.dvs[1][2].getCriteriaValues()[0].includes("WORLD-OF-METARANG/multiverse-foundation"));
+    assert.equal(iq.grid[1][issHeaders.indexOf("base_score")], "=500*1");
+    assert.ok(iq.dvs[1][issHeaders.indexOf("target_repo")].getCriteriaValues()[0].includes("WORLD-OF-METARANG/multiverse-foundation"));
 
     // Verify Remediation_Waves, Inquiry_Prompt_Bench, DAO_Prompt_Votes, and Tabs 8..16 created with live compiled rows
     assert.ok(env.sheets.get("Remediation_Waves").grid.length >= 10);
@@ -604,7 +604,7 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     assert.equal(syncRes.ok, true);
     assert.notEqual(dq.grid[1][15], "AWAITING_10MIN_GITHUB_PUBLISH");
     assert.equal(dq.grid[1][16], "https://medium.com/keep");
-    assert.equal(env.sheets.get("Dashboard_Summary").grid[1][2], 41);
+    assert.equal(env.sheets.get("Dashboard_Summary").grid[1][2], "=IFERROR(COUNTA(Repo_Registry!A2:A200),0)");
 
     // 4. Modules 05 & 06: onOpen menu, publishReadyTasks, dispatchDueTasks, and doPost cascade unlock
     env.ctx.onOpen();

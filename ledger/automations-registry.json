@@ -25,15 +25,15 @@
       "platform_layer": "GitHub_Workflow",
       "host_repo": "ALL-41-REPOS",
       "artifact_path": ".github/workflows/metarang-core.yml",
-      "loc_or_modules": "41 callers (40x8-gate, 1x7-gate)",
+      "loc_or_modules": "41 callers (41x8-gate)",
       "trigger_events": "issues, pull_request, push",
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GEMINI_API_KEY, GEMINI_API_KEY_POOL",
       "process_details_fa": "فراخوان سراسری گیت‌های مرکزی ci-actions@v2 در کل ناوگان فعال سازمان (۴۱ مخزن شامل task-hub)",
-      "last_verified_run_utc": "2026-12-24T09:49:29Z",
+      "last_verified_run_utc": "2026-12-28T05:46:42Z",
       "live_health_status": "HEALTHY (@v2==main==9f184be8)",
       "heartbeat_sla_rule": "On every PR/Push/Issue; @v2 tag parity required",
-      "linked_task_uid": "MR-AUTO-FIX-FLOATING-V2-AND-YAML"
+      "linked_task_uid": "MR-BUG-GOV-V2DRIFT-CIACTIONS"
     },
     {
       "auto_id": "AUTO-002",
@@ -62,7 +62,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "BOT_1001_APP_ID, BOT_1001_APP_PRIVATE_KEY, GEMINI_API_KEY, GEMINI_API_KEY_POOL, var:AUTONOMY_KILL_SWITCH",
       "process_details_fa": "پاسخ‌گویی و اعمال اصلاحیه خودکار BOT-1001 به نظرات داوران روی PRهای باز",
-      "last_verified_run_utc": "2026-12-23T16:18:10Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY",
       "heartbeat_sla_rule": "On PR review dispatch",
       "linked_task_uid": "MR-OPS-PANEL-GITHUB-GOV-V2-AND-APPS"
@@ -81,7 +81,7 @@
       "last_verified_run_utc": "2026-12-28T05:47:56Z",
       "live_health_status": "HEALTHY (Pages deployed 20:10Z)",
       "heartbeat_sla_rule": "Every 30m (5,35 * * * *; Max delay 60m)",
-      "linked_task_uid": "MR-AUTO-MONOLITH-SLICER-AE-MOD-01"
+      "linked_task_uid": "MR-BUG-GOV-MONOLITH-TASKHUB"
     },
     {
       "auto_id": "AUTO-005",
@@ -94,7 +94,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY",
       "process_details_fa": "تولید و ثبت پیش‌نمایش بصری دارایی‌ها و گراف‌های سه‌بعدی مخزن task-hub",
-      "last_verified_run_utc": "2026-12-23T16:18:10Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY",
       "heartbeat_sla_rule": "On push / manual dispatch",
       "linked_task_uid": "MR-INFRA-01-HUB"
@@ -113,7 +113,7 @@
       "last_verified_run_utc": "2026-12-28T05:47:11Z",
       "live_health_status": "HEALTHY (@v2==main==9f184be8)",
       "heartbeat_sla_rule": "Immediate on push to main; SHA parity check",
-      "linked_task_uid": "MR-AUTO-FIX-FLOATING-V2-AND-YAML"
+      "linked_task_uid": "MR-BUG-GOV-V2DRIFT-CIACTIONS"
     },
     {
       "auto_id": "AUTO-007",
@@ -126,7 +126,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GEMINI_API_KEY, GEMINI_API_KEY_POOL, GEMINI_FORENSIC_API_KEY, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY",
       "process_details_fa": "ترجمه و همگام‌سازی ابری ۷زبانه README مخازن و میکرودیتای اسکیما (دارای یافته‌های SEC-AE-01,04)",
-      "last_verified_run_utc": "2026-12-22T20:38:09Z",
+      "last_verified_run_utc": "2026-12-25T09:21:20Z",
       "live_health_status": "ACTIVE_NEEDS_HARDENING (SEC-AE-01,04)",
       "heartbeat_sla_rule": "On dispatch / post-merge doc change",
       "linked_task_uid": "MR-README-02-WAVE2"
@@ -161,7 +161,7 @@
       "last_verified_run_utc": "2026-12-27T22:30:59Z",
       "live_health_status": "RUN_GREEN_STALE_REPORT (run=2026-12-27T22:30:59Z; report=2026-12-21)",
       "heartbeat_sla_rule": "Daily 03:30 UTC (Alert immediately on failure)",
-      "linked_task_uid": "MR-AUTO-FIX-CYCLIC-AUDIT-AND-K6"
+      "linked_task_uid": "MR-BUG-GOV-STALERPT-AUDITENGIN"
     },
     {
       "auto_id": "AUTO-010",
@@ -206,7 +206,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "ADMIN_SYNC_TOKEN, BALE_ROUTER_XP_WEBHOOK_URL, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, ROUTER_WORKER_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:ROUTER_WORKER_URL",
       "process_details_fa": "استقرار خودکار ورکرهای کلادفلر، همگام‌سازی KV و مهاجرت دیتابیس D1 پس از ادغام در main",
-      "last_verified_run_utc": "2026-12-23T06:59:11Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY (100% last deploys)",
       "heartbeat_sla_rule": "On push to main affecting worker/",
       "linked_task_uid": "MR-OPS-PANEL-CLOUDFLARE-BALE-AUDIT"
@@ -302,7 +302,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GITHUB_TOKEN (default)",
       "process_details_fa": "محاسبه شعاع انفجار تغییرات PR روی سایر مخازن با پیمایش بازگشتی گراف D1",
-      "last_verified_run_utc": "2026-12-22T20:32:49Z",
+      "last_verified_run_utc": "2026-12-22T20:36:30Z",
       "live_health_status": "HEALTHY",
       "heartbeat_sla_rule": "On pull_request in code-graph",
       "linked_task_uid": "MR-TOPO-CODEGRAPH-AUTO-SYNC-PIPELINE"
@@ -318,7 +318,7 @@
       "cron_schedule_utc": "*/30 * * * *",
       "secrets_and_bindings": "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY",
       "process_details_fa": "تبدیل نیم‌ساعته کامنت‌های ریشه‌یابی خطا (RCA) به مایلستون و ثبت در دفترکل حاکمیت",
-      "last_verified_run_utc": "2026-12-24T20:09:47Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY (Verified 20:09Z)",
       "heartbeat_sla_rule": "Every 30m (*/30 * * * *; Max delay 60m)",
       "linked_task_uid": "MR-PATH1-STEP2-RCA-COMMENT-TO-MILESTONE-ENGINE"
@@ -350,7 +350,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GEMINI_API_KEY, GEMINI_API_KEY_FALLBACK, GEMINI_API_KEY_POOL",
       "process_details_fa": "ممیزی انطباق کد PR با مشخصات تسک و قوانین حاکمیتی توسط استخر کلیدهای Gemini",
-      "last_verified_run_utc": "2026-12-23T15:59:25Z",
+      "last_verified_run_utc": "2026-12-26T11:46:08Z",
       "live_health_status": "HEALTHY (Via @v2)",
       "heartbeat_sla_rule": "Per PR workflow_call (<10m)",
       "linked_task_uid": "MR-INFRA-03-CI"
@@ -366,10 +366,10 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GITHUB_TOKEN (default)",
       "process_details_fa": "بررسی حدنصاب شورای داوری ۵گاوصندوقی، اجاره اولویت TH-04 و داور الگوریتم CG-ALGO-01",
-      "last_verified_run_utc": "2026-12-23T15:59:25Z",
+      "last_verified_run_utc": "2026-12-26T11:46:08Z",
       "live_health_status": "ACTIVE_MONOLITH (>140 LOC + @v2 lag)",
       "heartbeat_sla_rule": "Per PR workflow_call",
-      "linked_task_uid": "MR-AUTO-MONOLITH-SLICER-AE-MOD-01"
+      "linked_task_uid": "MR-BUG-GOV-MONOLITH-TASKHUB"
     },
     {
       "auto_id": "AUTO-023",
@@ -382,7 +382,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GITHUB_TOKEN (default)",
       "process_details_fa": "تشخیص خودکار پشته فنی (Go/Node/Python/PHP/Foundry) و اجرای بیلد و تست استاندارد",
-      "last_verified_run_utc": "2026-12-23T15:59:25Z",
+      "last_verified_run_utc": "2026-12-26T11:46:08Z",
       "live_health_status": "HEALTHY",
       "heartbeat_sla_rule": "Per PR/Push workflow_call",
       "linked_task_uid": "MR-INFRA-03-CI"
@@ -398,7 +398,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "BOT_1001_APP_ID, BOT_1001_APP_PRIVATE_KEY, var:AUTONOMY_KILL_SWITCH",
       "process_details_fa": "مجری ایزوله ایجنت خودمختار BOT-1001 با بررسی متغیر AUTONOMY_KILL_SWITCH",
-      "last_verified_run_utc": "2026-12-23T16:18:10Z",
+      "last_verified_run_utc": "2026-12-26T11:46:08Z",
       "live_health_status": "HEALTHY",
       "heartbeat_sla_rule": "On dispatch / schedule when kill-switch=false",
       "linked_task_uid": "MR-HUB-BOT1001-QUOTA-LEASE-SLA-ENGINE"
@@ -414,7 +414,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GITHUB_TOKEN, var:METARANG_IDENTITY_API_URL",
       "process_details_fa": "اعمال گیت‌های تخصصی دامنه، قفل داده GOV-DATA-14 و چرخه ترفیع staging->main",
-      "last_verified_run_utc": "2026-12-23T15:59:25Z",
+      "last_verified_run_utc": "2026-12-26T11:46:08Z",
       "live_health_status": "HEALTHY (@v2==main==9f184be8)",
       "heartbeat_sla_rule": "Per PR/Issue workflow_call",
       "linked_task_uid": "MR-OPS-PANEL-GITHUB-GOV-V2-AND-APPS"
@@ -430,7 +430,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GITHUB_TOKEN (default)",
       "process_details_fa": "قفل ساخت ایشوی فیچر آزاد روی مخازن فرزند ناوگان (۴۱ مخزن فعال؛ صرفاً مجاز برای گزارش باگ استاندارد)",
-      "last_verified_run_utc": "2026-12-24T09:49:29Z",
+      "last_verified_run_utc": "2026-12-26T11:46:08Z",
       "live_health_status": "HEALTHY",
       "heartbeat_sla_rule": "On every issue event across 40 child repos",
       "linked_task_uid": "MR-INFRA-01-HUB"
@@ -446,7 +446,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GITHUB_TOKEN (default)",
       "process_details_fa": "کنترل کیفیت کد، تایپ‌اسکریپت و قواعد ESLint/SEO در مخزن web-nextjs",
-      "last_verified_run_utc": "2026-12-24T12:35:52Z",
+      "last_verified_run_utc": "2026-12-26T11:46:08Z",
       "live_health_status": "HEALTHY",
       "heartbeat_sla_rule": "Per web-nextjs PR/Push",
       "linked_task_uid": "MR-NEXT-QA-02B"
@@ -462,7 +462,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GSC_SERVICE_ACCOUNT_JSON",
       "process_details_fa": "اعتبارسنجی اسکیماهای JSON-LD و نتایج غنی گوگل با سرویس‌اکانت سرچ کنسول",
-      "last_verified_run_utc": "2026-12-23T17:05:49Z",
+      "last_verified_run_utc": "2026-12-26T11:46:08Z",
       "live_health_status": "HEALTHY",
       "heartbeat_sla_rule": "Weekly Monday 05:23 UTC & PR call",
       "linked_task_uid": "MR-NEXT-QA-02A"
@@ -478,7 +478,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GITHUB_TOKEN (default)",
       "process_details_fa": "اجرای تست‌های واحد، یکپارچگی MSW، اسکیما بیکن و خزشگر چندزبانه Playwright",
-      "last_verified_run_utc": "2026-12-24T12:35:52Z",
+      "last_verified_run_utc": "2026-12-26T11:46:08Z",
       "live_health_status": "FAILING_ON_SEO_BRANCHES (web-nextjs#266)",
       "heartbeat_sla_rule": "Must pass 100% prior to staging->main merge",
       "linked_task_uid": "MR-OPS-GIT-MAIN-STAGING-RECONCILE"
@@ -494,7 +494,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GITHUB_TOKEN (default)",
       "process_details_fa": "ممیزی عملکرد، دسترس‌پذیری و سئو با Lighthouse CI در ۳۰ آرکتایپ RTL/LTR",
-      "last_verified_run_utc": "2026-12-24T12:35:52Z",
+      "last_verified_run_utc": "2026-12-26T11:46:08Z",
       "live_health_status": "FAILING_ON_SEO_BRANCHES (web-nextjs#266)",
       "heartbeat_sla_rule": "Must pass thresholds prior to main promotion",
       "linked_task_uid": "MR-OPS-GIT-MAIN-STAGING-RECONCILE"
@@ -510,7 +510,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GOVERNANCE_SYNC_TOKEN",
       "process_details_fa": "ارسال رویداد همگام‌سازی خودکار رجیستری الگوریتم‌ها پس از ادغام در مخازن",
-      "last_verified_run_utc": "2026-12-23T16:18:19Z",
+      "last_verified_run_utc": "2026-12-26T11:46:08Z",
       "live_health_status": "HEALTHY",
       "heartbeat_sla_rule": "Post-merge repository_dispatch",
       "linked_task_uid": "MR-STAGE2-LIVING-CONSTITUTION-AND-CORE-ALGORITHMS"
@@ -526,10 +526,10 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GITHUB_TOKEN, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, GOVERNANCE_SYNC_TOKEN, outputs",
       "process_details_fa": "همگام‌سازی مستندات ۷زبانه و چکیده قانون اساسی پس از ادغام (دارای ناهنجاری secrets.outputs)",
-      "last_verified_run_utc": "2026-12-23T16:18:19Z",
+      "last_verified_run_utc": "2026-12-26T11:46:08Z",
       "live_health_status": "HEALTHY (Valid GHA context expressions; @v2 synced)",
       "heartbeat_sla_rule": "Post-merge workflow_call",
-      "linked_task_uid": "MR-AUTO-FIX-FLOATING-V2-AND-YAML"
+      "linked_task_uid": "MR-BUG-GOV-V2DRIFT-CIACTIONS"
     },
     {
       "auto_id": "AUTO-033",
@@ -542,7 +542,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GITHUB_TOKEN (default)",
       "process_details_fa": "اعتبارسنجی عنوان Conventional، شناسه شهروندی HM-*، امضای DCO و متادیتای Task-UID",
-      "last_verified_run_utc": "2026-12-24T09:49:29Z",
+      "last_verified_run_utc": "2026-12-26T11:46:08Z",
       "live_health_status": "HEALTHY",
       "heartbeat_sla_rule": "On every PR open/synchronize/edit",
       "linked_task_uid": "MR-CI-MILESTONE-PREREQ-MAIN-GATE"
@@ -558,10 +558,10 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GEMINI_API_KEY, GEMINI_API_KEY_POOL, GITHUB_TOKEN, result",
       "process_details_fa": "دروازه امنیتی Zero-Override (Gitleaks/Semgrep/Trivy/gosec)؛ دارای ناهنجاری secrets.result و SEC-CI-01..03",
-      "last_verified_run_utc": "2026-12-24T09:49:29Z",
+      "last_verified_run_utc": "2026-12-26T11:46:08Z",
       "live_health_status": "HEALTHY (Valid GHA context expressions; @v2 synced)",
       "heartbeat_sla_rule": "Mandatory pass on all PRs",
-      "linked_task_uid": "MR-AUTO-FIX-FLOATING-V2-AND-YAML"
+      "linked_task_uid": "MR-BUG-GOV-V2DRIFT-CIACTIONS"
     },
     {
       "auto_id": "AUTO-035",
@@ -574,7 +574,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GITHUB_TOKEN",
       "process_details_fa": "تولید خودکار نسخه معنایی، تگ ریلیز و CHANGELOG پس از ادغام در main",
-      "last_verified_run_utc": "2026-12-23T15:59:25Z",
+      "last_verified_run_utc": "2026-12-28T05:46:42Z",
       "live_health_status": "HEALTHY",
       "heartbeat_sla_rule": "On push/merge to main",
       "linked_task_uid": "MR-INFRA-03-CI"
@@ -590,7 +590,7 @@
       "cron_schedule_utc": "40 */6 * * *",
       "secrets_and_bindings": "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY",
       "process_details_fa": "پایش ۶ساعته مهلت انجام تسک‌ها (sla_due)، هشدار تاخیر و اعمال قواعد SLA",
-      "last_verified_run_utc": "2026-12-24T18:40:00Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY",
       "heartbeat_sla_rule": "Every 6h (40 */6 * * *; Max delay 9h)",
       "linked_task_uid": "MR-HUB-BOT1001-QUOTA-LEASE-SLA-ENGINE"
@@ -606,7 +606,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GITHUB_TOKEN (default)",
       "process_details_fa": "اجرای ۳۸ پروب واقعی HTTP/SEO بدون کش روی dev-nextjs و dev-api (کاشف ۲۱ خطای بیلد داک‌پلی)",
-      "last_verified_run_utc": "2026-12-23T17:24:12Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY_DETECTOR (17/38 PASS on stale stage)",
       "heartbeat_sla_rule": "Mandatory before staging->main promotion",
       "linked_task_uid": "MR-OPS-PANEL-DOKPLOY-STAGE-7LOCALE"
@@ -622,10 +622,10 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, GOVERNANCE_SYNC_TOKEN, STAGE_AUTH_BEARER_TOKEN",
       "process_details_fa": "آزمون بار احراز هویت و نشست Stage با Grafana k6 (AUD-05)؛ ۳ شکست پیاپی به دلیل WAF 403 و بیلد قدیمی Stage",
-      "last_verified_run_utc": "2026-12-23T17:30:27Z",
+      "last_verified_run_utc": "2026-12-26T11:51:13Z",
       "live_health_status": "FAILING (3 failures; blocked by Dokploy/WAF)",
       "heartbeat_sla_rule": "Mandatory M3 gate prior to main promotion",
-      "linked_task_uid": "MR-AUTO-FIX-CYCLIC-AUDIT-AND-K6"
+      "linked_task_uid": "MR-BUG-GOV-STALERPT-AUDITENGIN"
     },
     {
       "auto_id": "AUTO-039",
@@ -638,7 +638,7 @@
       "cron_schedule_utc": "15 */4 * * *",
       "secrets_and_bindings": "GCP_SHEETS_SA_KEY_JSON, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:MASTER_SHEET_PUBLIC_URL",
       "process_details_fa": "همگام‌ساز ۴ساعته گوگل‌شیت مرکزی با سرویس‌اکانت GCP؛ قرارداد فعلی روی ۱۰ تب مانده و ۱۴ باگ ناهمگام دارد",
-      "last_verified_run_utc": "2026-12-28T06:14:11Z",
+      "last_verified_run_utc": "2026-12-28T06:43:56Z",
       "live_health_status": "HEALTHY (16-tab unified contract v1.4.0 active)",
       "heartbeat_sla_rule": "Every 4h (15 */4 * * *; Max delay 6h)",
       "linked_task_uid": "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -654,10 +654,10 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY",
       "process_details_fa": "ممیزی اسکیمای ایشوها و ارکستراتور چرخه حیات تسک (دارای SHA متفاوت github-script)",
-      "last_verified_run_utc": "2026-12-27T22:35:19Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY (Needs SHA unification & modular slice)",
       "heartbeat_sla_rule": "On every issue event in task-hub",
-      "linked_task_uid": "MR-AUTO-MONOLITH-SLICER-AE-MOD-01"
+      "linked_task_uid": "MR-BUG-GOV-MONOLITH-TASKHUB"
     },
     {
       "auto_id": "AUTO-041",
@@ -670,7 +670,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "Inherited from caller workflow",
       "process_details_fa": "تشخیص خودکار زبان و فریم‌ورک مخزن برای انتخاب زنجیره تست و امنیت",
-      "last_verified_run_utc": "2026-12-24T09:49:29Z",
+      "last_verified_run_utc": "2026-12-26T11:46:08Z",
       "live_health_status": "HEALTHY",
       "heartbeat_sla_rule": "Executed inside CI security/auto gates",
       "linked_task_uid": "MR-INFRA-03-CI"
@@ -702,7 +702,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "Inherited from caller workflow",
       "process_details_fa": "اسکن نشت کلیدها و توکن‌ها با Gitleaks (دارای یافته باز SEC-CI-01,02)",
-      "last_verified_run_utc": "2026-12-24T09:49:29Z",
+      "last_verified_run_utc": "2026-12-25T08:43:34Z",
       "live_health_status": "NEEDS_HARDENING (SEC-CI-01,02)",
       "heartbeat_sla_rule": "Executed inside CI security/auto gates",
       "linked_task_uid": "MR-FIX-CIACTI-SEC-CI-01"
@@ -814,7 +814,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "Inherited from caller workflow",
       "process_details_fa": "اجرای تست، لینت و ممیزی امنیتی مخازن Node.js، React، Next.js و ورکرها",
-      "last_verified_run_utc": "2026-12-24T09:49:29Z",
+      "last_verified_run_utc": "2026-12-26T11:46:08Z",
       "live_health_status": "HEALTHY",
       "heartbeat_sla_rule": "Executed inside CI security/auto gates",
       "linked_task_uid": "MR-INFRA-03-CI"
@@ -862,7 +862,7 @@
       "cron_schedule_utc": "*/10 * * * *",
       "secrets_and_bindings": "binding:BALE_ROUTER",
       "process_details_fa": "ورکر مرکزی حاکمیت: توزیع ساب‌ایشو، داوری ۵گاوصندوقی، نگهبان هویت BOT-1001، تسویه XP، خودترمیمی ۷۵٪ و صف ۱۰دقیقه‌ای رسانه",
-      "last_verified_run_utc": "2026-12-24T20:10:00Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY (Cron */10m active)",
       "heartbeat_sla_rule": "Every 10m cron + webhook <5s",
       "linked_task_uid": "MR-HUB-MILESTONE-PRETASK-ORCHESTRATOR"
@@ -942,7 +942,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "ScriptProperties + GCP_SHEETS_SA_KEY_JSON",
       "process_details_fa": "نقطه ورود پایه اسکریپت متصل به گوگل‌شیت مرکزی Task Hub V2",
-      "last_verified_run_utc": "2026-12-24T18:41:59Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY (<=140 LOC compliant)",
       "heartbeat_sla_rule": "Synced every 4h with task-hub repo SHA",
       "linked_task_uid": "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -958,7 +958,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "ScriptProperties + GCP_SHEETS_SA_KEY_JSON",
       "process_details_fa": "نگهداری هش قرارداد شیت مرکزی و تطبیق ساختار تب‌ها با مخزن task-hub (نیازمند ارتقا از ۱۰ به ۱۳ تب)",
-      "last_verified_run_utc": "2026-12-24T18:41:59Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY (16-tab unified contract v1.4.0 active)",
       "heartbeat_sla_rule": "Synced every 4h with task-hub repo SHA",
       "linked_task_uid": "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -974,7 +974,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "ScriptProperties + GCP_SHEETS_SA_KEY_JSON",
       "process_details_fa": "اعمال قفل حفاظتی محدوده‌ها و ستون‌های دفترکل برای جلوگیری از ویرایش دستی غیرمجاز",
-      "last_verified_run_utc": "2026-12-24T18:41:59Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY (<=140 LOC compliant)",
       "heartbeat_sla_rule": "Synced every 4h with task-hub repo SHA",
       "linked_task_uid": "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -990,7 +990,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "ScriptProperties + GCP_SHEETS_SA_KEY_JSON",
       "process_details_fa": "تزریق قواعد Data Validation و فرمول‌های استاندارد امتیازدهی XP در تب‌های شیت",
-      "last_verified_run_utc": "2026-12-24T18:41:59Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY (<=140 LOC compliant)",
       "heartbeat_sla_rule": "Synced every 4h with task-hub repo SHA",
       "linked_task_uid": "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -1006,7 +1006,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "ScriptProperties + GCP_SHEETS_SA_KEY_JSON",
       "process_details_fa": "مجری اعلانی ساخت، قالب‌بندی و هم‌ترازی ستون‌های تب‌های شیت از روی اسکیمای JSON",
-      "last_verified_run_utc": "2026-12-24T18:41:59Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY (<=140 LOC compliant)",
       "heartbeat_sla_rule": "Synced every 4h with task-hub repo SHA",
       "linked_task_uid": "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -1022,7 +1022,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "ScriptProperties + GCP_SHEETS_SA_KEY_JSON",
       "process_details_fa": "پایش سلامت تب‌ها، شمارنده‌های داشبورد و گزارش ناهمگامی داده‌های شیت",
-      "last_verified_run_utc": "2026-12-24T18:41:59Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY (16-tab unified contract v1.4.0 active)",
       "heartbeat_sla_rule": "Synced every 4h with task-hub repo SHA",
       "linked_task_uid": "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -1038,7 +1038,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "ScriptProperties + GCP_SHEETS_SA_KEY_JSON",
       "process_details_fa": "منوی کنترلی مدیریت در رابط گوگل‌شیت و دروازه تایید انتشار تسک‌ها",
-      "last_verified_run_utc": "2026-12-24T18:41:59Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY (<=140 LOC compliant)",
       "heartbeat_sla_rule": "Synced every 4h with task-hub repo SHA",
       "linked_task_uid": "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -1054,7 +1054,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "ScriptProperties + GCP_SHEETS_SA_KEY_JSON",
       "process_details_fa": "پل ارسال وب‌هوک امضاشده از گوگل‌شیت به ورکر حاکمیتی و گیت‌هاب",
-      "last_verified_run_utc": "2026-12-24T18:41:59Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY (<=140 LOC compliant)",
       "heartbeat_sla_rule": "Synced every 4h with task-hub repo SHA",
       "linked_task_uid": "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -1086,7 +1086,7 @@
       "cron_schedule_utc": "15 */4 * * *",
       "secrets_and_bindings": "GCP_SHEETS_SA_KEY_JSON",
       "process_details_fa": "ارتقای قرارداد شیت از ۱۰ به ۱۳ تب، همگام‌سازی خودکار تب Automations_Registry و رفع واگرایی ۱۴ باگ بین Issues_Queue و Forensic_Bugs_Tracker",
-      "last_verified_run_utc": "2026-12-27T13:02:49+03:30",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY (16-tab unified contract v1.4.0 active)",
       "heartbeat_sla_rule": "Tracked via linked M0/M4 Task-UID",
       "linked_task_uid": "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
@@ -1102,10 +1102,10 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GITHUB_TOKEN",
       "process_details_fa": "تعمیر انتقال خودکار تگ @v2 به آخرین کامیت main، خودآزمایی برابری SHA و اصلاح عبارات اشتباه secrets.outputs و secrets.result",
-      "last_verified_run_utc": "2026-12-25T12:13:34+03:30",
+      "last_verified_run_utc": "2026-12-28T05:46:42Z",
       "live_health_status": "HEALTHY (scripts/verify_v2_tag_parity.py verified on main)",
       "heartbeat_sla_rule": "Tracked via linked M0/M4 Task-UID",
-      "linked_task_uid": "MR-AUTO-FIX-FLOATING-V2-AND-YAML"
+      "linked_task_uid": "MR-BUG-GOV-V2DRIFT-CIACTIONS"
     },
     {
       "auto_id": "AUTO-069",
@@ -1121,7 +1121,7 @@
       "last_verified_run_utc": "2026-12-27T22:30:59Z",
       "live_health_status": "QUEUED_IN_BACKLOG",
       "heartbeat_sla_rule": "Tracked via linked M0/M4 Task-UID",
-      "linked_task_uid": "MR-AUTO-FIX-CYCLIC-AUDIT-AND-K6"
+      "linked_task_uid": "MR-BUG-GOV-STALERPT-AUDITENGIN"
     },
     {
       "auto_id": "AUTO-070",
@@ -1169,7 +1169,7 @@
       "last_verified_run_utc": "NOT_BUILT_YET",
       "live_health_status": "QUEUED_IN_BACKLOG",
       "heartbeat_sla_rule": "Tracked via linked M0/M4 Task-UID",
-      "linked_task_uid": "MR-AUTO-MONOLITH-SLICER-AE-MOD-01"
+      "linked_task_uid": "MR-BUG-GOV-MONOLITH-TASKHUB"
     },
     {
       "auto_id": "AUTO-073",
@@ -1230,7 +1230,7 @@
       "cron_schedule_utc": "15 */4 * * *",
       "secrets_and_bindings": "GCP_SHEETS_SA_KEY_JSON, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET",
       "process_details_fa": "موتور همگام‌سازی زنده ۱۶ تب گوگل‌شیت مرکزی با تم Navy-Teal، نمودارهای SHOW_ALL و بازخوانی متادیتا",
-      "last_verified_run_utc": "2026-12-27T08:45:00Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY (16/16 tabs governed, 6/6 SHOW_ALL charts)",
       "heartbeat_sla_rule": "Every 4h + post-merge sync (HB-03 <= 8h)",
       "linked_task_uid": "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
@@ -1246,7 +1246,7 @@
       "cron_schedule_utc": "15 */4 * * *",
       "secrets_and_bindings": "GCP_APPS_SCRIPT_OAUTH_JSON, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET",
       "process_details_fa": "همگام‌سازی ۸ اسکوپی کدهای Apps Script و پایش خطاهای Cloud Logging با فیلتر زمانی پس از بوت‌استرپ",
-      "last_verified_run_utc": "2026-12-27T08:45:00Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY (8 OAuth scopes active; 0 post-epoch GAS-ERR incidents)",
       "heartbeat_sla_rule": "Fault-isolated HB-03 collector on every sheet sync",
       "linked_task_uid": "MR-GOV-SHEETS-WAVES-MERGE-01"
@@ -1262,7 +1262,7 @@
       "cron_schedule_utc": "EVENT_DRIVEN",
       "secrets_and_bindings": "ScriptProperties: WORKER_MERGE_BASE_URL, XP_AWARD_HMAC_SECRET",
       "process_details_fa": "پل تریگر چک‌باکس MERGE_TRIGGER در تب Remediation_Waves با امضای HMAC-SHA256 به ورکر کلادفلر",
-      "last_verified_run_utc": "2026-12-27T08:45:00Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY (AE-SIM-04 16-tab vm simulator verified)",
       "heartbeat_sla_rule": "Immediate onEdit checkbox dispatch",
       "linked_task_uid": "MR-GOV-SHEETS-WAVES-MERGE-01"
@@ -1278,7 +1278,7 @@
       "cron_schedule_utc": "EVENT_DRIVEN",
       "secrets_and_bindings": "XP_AWARD_HMAC_SECRET, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY",
       "process_details_fa": "موتور ادغام غیرمتمرکز ۵ داور (5-Vault) + داور مصرف‌کننده + رای DAO بدون استفاده از --admin",
-      "last_verified_run_utc": "2026-12-27T08:45:00Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY (5-Vault + Consumer + DAO quorum active)",
       "heartbeat_sla_rule": "Fail-closed HMAC + 5/5 CI gates on merge",
       "linked_task_uid": "MR-GOV-SHEETS-WAVES-MERGE-01"
@@ -1294,7 +1294,7 @@
       "cron_schedule_utc": "15 */4 * * *",
       "secrets_and_bindings": "GH_TOKEN, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY",
       "process_details_fa": "انتشار خودکار پرامپت موج‌ها در دیسکاشن DAO و شمارش ۲۴ساعته آرای حد اثر ۱۳ سطحی شهروندان",
-      "last_verified_run_utc": "2026-12-27T08:45:00Z",
+      "last_verified_run_utc": "2026-12-28T06:43:56Z",
       "live_health_status": "HEALTHY (24h Had-e-Tasar tally & Developer+ veto active)",
       "heartbeat_sla_rule": "Synced every 4h & post-merge rescore",
       "linked_task_uid": "MR-GOV-DAO-PROMPT-VOTING-01"
@@ -1310,7 +1310,7 @@
       "cron_schedule_utc": "15 */4 * * *",
       "secrets_and_bindings": "PUBLIC_HTTPS (api.metarang.com, api.rgb.irpsc.com)",
       "process_details_fa": "خزشگر ضدجعل هویت شهروندی از api.metarang.com و محاسبه دقیق سوخت تصاعدی رای هم‌تراز با dao-governance",
-      "last_verified_run_utc": "2026-12-27T08:45:00Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY (Burn parity 236.9586 verified)",
       "heartbeat_sla_rule": "Content-addressed citizen_impact_cache.json fallback",
       "linked_task_uid": "MR-GOV-DAO-PROMPT-VOTING-01"
@@ -1326,7 +1326,7 @@
       "cron_schedule_utc": "EVENT_DRIVEN",
       "secrets_and_bindings": "BOT_1001_APP_ID, BOT_1001_APP_PRIVATE_KEY, GEMINI_API_KEY_POOL, var:AUTONOMY_KILL_SWITCH",
       "process_details_fa": "پاسخ‌گویی خودکار ایجنت BOT-1001 به کامنت‌های ممیزی PR و رعایت سقف بودجه GOV-AUTONOMY-15",
-      "last_verified_run_utc": "2026-12-27T08:45:00Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY (Kill-switch & treasury budget guarded)",
       "heartbeat_sla_rule": "On PR review / wave preflight dispatch",
       "linked_task_uid": "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
@@ -1358,7 +1358,7 @@
       "cron_schedule_utc": "45 4 * * *",
       "secrets_and_bindings": "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, STAGE_PROBE_TARGETS",
       "process_details_fa": "ممیزی روزانه HTTP/SEO/Headers محیط‌های Stage داکپلوی تحت قانون دو مرحله‌ای GOV-STAGE-11",
-      "last_verified_run_utc": "2026-12-27T04:45:00Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY (GOV-STAGE-11 stage probes active)",
       "heartbeat_sla_rule": "Daily 04:45 UTC before staging->main promotion",
       "linked_task_uid": "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
@@ -1374,11 +1374,11 @@
       "cron_schedule_utc": "5,35 * * * *",
       "secrets_and_bindings": "COMMITTED_LEDGERS + LOCAL_REPO_SNAPSHOTS",
       "process_details_fa": "تحلیلگر پیش‌پرواز بدون پرامپت دستی (Auto-RCA) با تجمیع سیگنال‌های GitHub/Cloudflare/Google/CitizenAPI و کارت BOT-1001",
-      "last_verified_run_utc": "2026-12-27T08:45:00Z",
+      "last_verified_run_utc": "2026-12-27T22:46:45Z",
       "live_health_status": "HEALTHY (4-plane telemetry + BOT-1001 descriptors active)",
       "heartbeat_sla_rule": "Compiled deterministically into 16-tab manifest",
       "linked_task_uid": "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     }
   ],
-  "content_sha256": "3ce7f3fb7afa718ffcd0aad5a3a8f6593b57868db3af3a94405e83a3b8591c37"
+  "content_sha256": "a731e8e374b61a39e9765614caf4408b3bd954c6c66cd65736976a45b1da817b"
 }

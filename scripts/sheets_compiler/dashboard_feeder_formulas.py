@@ -52,10 +52,10 @@ def build_dynamic_tier2_feeders(sci_codes: list[str], zd_r0: int, t2_r0: int) ->
 
     m0 = t2_r0 + len(t2) + 2
     mk_specs = [
-        ("BACKLOG", "3.4", '=IFERROR(COUNTIF(Issues_Queue!G$2:G$1000,"IN_HUB")+COUNTIF(Remediation_Waves!O$2:O$200,"AWAITING_PR"),1)'),
-        ("SCHEDULED", "2.9", '=IFERROR(COUNTIF(Remediation_Waves!O$2:O$200,"AWAITING_PR")+COUNTIF(Issues_Queue!H$2:H$1000,"DISPATCHED*"),1)'),
-        ("IN_PROGRESS", "2.2", '=IFERROR(MAX(1,COUNTIF(Remediation_Waves!O$2:O$200,"PR_OPEN_CI_RUNNING")+COUNTIF(Issues_Queue!G$2:G$1000,"IN_HUB")),1)'),
-        ("ARBITRATION_REVIEW", "1.3", '=IFERROR(MAX(1,COUNTIF(Remediation_Waves!O$2:O$200,"READY_TO_MERGE")+COUNTIF(Remediation_Waves!O$2:O$200,"STAGED_ON_STAGING")+COUNTIF(Remediation_Waves!O$2:O$200,"MERGED")+ROUND(COUNTIF(Issues_Queue!G$2:G$1000,"COMPLETED")/10,0)),1)'),
+        ("BACKLOG", "3.4", '=IFERROR(COUNTIF(Issues_Queue!E$2:E$1000,"IN_HUB")+COUNTIF(Remediation_Waves!O$2:O$200,"AWAITING_PR"),1)'),
+        ("SCHEDULED", "2.9", '=IFERROR(COUNTIF(Remediation_Waves!O$2:O$200,"AWAITING_PR")+COUNTIF(Issues_Queue!F$2:F$1000,"DISPATCHED*"),1)'),
+        ("IN_PROGRESS", "2.2", '=IFERROR(MAX(1,COUNTIF(Remediation_Waves!O$2:O$200,"PR_OPEN_CI_RUNNING")+COUNTIF(Issues_Queue!E$2:E$1000,"IN_HUB")),1)'),
+        ("ARBITRATION_REVIEW", "1.3", '=IFERROR(MAX(1,COUNTIF(Remediation_Waves!O$2:O$200,"READY_TO_MERGE")+COUNTIF(Remediation_Waves!O$2:O$200,"STAGED_ON_STAGING")+COUNTIF(Remediation_Waves!O$2:O$200,"MERGED")+ROUND(COUNTIF(Issues_Queue!E$2:E$1000,"COMPLETED")/10,0)),1)'),
     ]
     markov = [[st, f"=IFERROR(ROUND({bs}+E{m0+i}/MAX(1,SUM(E${m0}:E${m0+3})),4),{bs})", f"=IFERROR(ROUND(MIN(0.99,MAX(0.65,0.98-0.03*B{m0+i})),4),0.85)", f"=IFERROR(ROUND(1-C{m0+i},4),0.15)", af, f"=IFERROR(ROUND(B{m0+i}*5.5,2),10)", f"=IFERROR(ROUND(D{m0+i}*100,2),15)"] for i, (st, bs, af) in enumerate(mk_specs)]
     _add("markov", "FEEDER_MARKOV_LIFECYCLE", ["lifecycle_state", "expected_steps", "completion_prob", "sla_breach_hazard_24h", "active_tasks", "dwell_hours", "hazard_pct"], markov)
@@ -67,18 +67,18 @@ def build_dynamic_tier2_feeders(sci_codes: list[str], zd_r0: int, t2_r0: int) ->
         f"=IFERROR(ROUND(100*(1-EXP(-(D{d0+k-1}*0.014+E{d0+k-1}*0.12+G{d0+k-1}*0.02))),2),0)",
         f"=IFERROR(ROUND(INDEX(Remediation_Waves!C$2:C$200,MATCH(A{d0+k-1},Remediation_Waves!E$2:E$200,0)),2),0)",
         f'=IFERROR(IF(INDEX(Remediation_Waves!O$2:O$200,MATCH(A{d0+k-1},Remediation_Waves!E$2:E$200,0))="MERGED",0,IF(LEN(TRIM(INDEX(Remediation_Waves!F$2:F$200,MATCH(A{d0+k-1},Remediation_Waves!E$2:E$200,0))))=0,0,LEN(INDEX(Remediation_Waves!F$2:F$200,MATCH(A{d0+k-1},Remediation_Waves!E$2:E$200,0)))-LEN(SUBSTITUTE(INDEX(Remediation_Waves!F$2:F$200,MATCH(A{d0+k-1},Remediation_Waves!E$2:E$200,0)),",",""))+1)),0)',
-        f'=IFERROR(COUNTIF(Master_Task_Backlog!P$2:P$300,"*"&A{d0+k-1}&"*")+COUNTIF(Core_Algorithms_Registry!C$2:C$200,A{d0+k-1}),0)',
-        f'=IFERROR(SUMIF(Master_Task_Backlog!O$2:O$300,A{d0+k-1},Master_Task_Backlog!N$2:N$300)+SUMIF(Master_Task_Backlog!O$2:O$300,"WORLD-OF-METARANG/"&A{d0+k-1},Master_Task_Backlog!N$2:N$300),0)',
+        f'=IFERROR(COUNTIF(Master_Task_Backlog!P$2:P$500,"*"&A{d0+k-1}&"*")+COUNTIF(Core_Algorithms_Registry!C$2:C$200,A{d0+k-1}),0)',
+        f'=IFERROR(SUMIF(Master_Task_Backlog!O$2:O$500,A{d0+k-1},Master_Task_Backlog!N$2:N$500)+SUMIF(Master_Task_Backlog!O$2:O$500,"WORLD-OF-METARANG/"&A{d0+k-1},Master_Task_Backlog!N$2:N$500),0)',
     ] for k in range(1, 13)]
     _add("dag", "FEEDER_DAG_CASCADE", ["repo_slug", "bri_blast_radius", "dag_cascade_prob_pct", "criticality_score", "open_findings", "ancestors", "descendants"], dag)
 
     f0 = t2_r0 + len(t2) + 2
-    vel_f = '=IFERROR(ROUND(MAX(2.5,(B$12+COUNTIF(Remediation_Waves!O$2:O$200,"MERGED")*3+B$6)/30),2),4.5)'
-    fan = [[f"D{hd}", "=IFERROR(ROUND(B$13,0),0)" if i == 0 else f"=IFERROR(ROUND(MAX(0,B${f0}-F{f0+i}*G{f0+i}*0.96),0),0)", "=IFERROR(ROUND(B$13,0),0)" if i == 0 else f"=IFERROR(ROUND(MAX(0,B{f0+i}+0.84*SQRT(MAX(1,F{f0+i}*G{f0+i}))),0),0)", "=IFERROR(ROUND(B$13,0),0)" if i == 0 else f"=IFERROR(ROUND(MAX(0,B{f0+i}+1.65*SQRT(MAX(1,F{f0+i}*G{f0+i}))),0),0)", "=IFERROR(ROUND(B$13,2),0)" if i == 0 else f"=IFERROR(ROUND(MAX(0,E${f0}-F{f0+i}*G{f0+i}),2),0)", vel_f, f"=IFERROR(VALUE(MID(A{f0+i},2,9)),{hd})"] for i, hd in enumerate((0, 7, 14, 21, 30, 45))]
+    vel_f = '=IFERROR(ROUND(MAX(2.5,(B$11+COUNTIF(Remediation_Waves!O$2:O$200,"MERGED")*3+B$5)/30),2),4.5)'
+    fan = [[f"D{hd}", "=IFERROR(ROUND(B$12,0),0)" if i == 0 else f"=IFERROR(ROUND(MAX(0,B${f0}-F{f0+i}*G{f0+i}*0.96),0),0)", "=IFERROR(ROUND(B$12,0),0)" if i == 0 else f"=IFERROR(ROUND(MAX(0,B{f0+i}+0.84*SQRT(MAX(1,F{f0+i}*G{f0+i}))),0),0)", "=IFERROR(ROUND(B$12,0),0)" if i == 0 else f"=IFERROR(ROUND(MAX(0,B{f0+i}+1.65*SQRT(MAX(1,F{f0+i}*G{f0+i}))),0),0)", "=IFERROR(ROUND(B$12,2),0)" if i == 0 else f"=IFERROR(ROUND(MAX(0,E${f0}-F{f0+i}*G{f0+i}),2),0)", vel_f, f"=IFERROR(VALUE(MID(A{f0+i},2,9)),{hd})"] for i, hd in enumerate((0, 7, 14, 21, 30, 45))]
     _add("fan", "FEEDER_BURNDOWN_FAN", ["horizon_label", "p50_median_open", "p80_upper_open", "p95_worst_open", "deterministic_target", "daily_velocity", "horizon_day"], fan)
 
     e0 = t2_r0 + len(t2) + 2
-    ent = [[c, f"=IFERROR(ROUND(MIN(0.96,MAX(0.35,LN(1+C{zd_r0+i}+D{zd_r0+i}/2)/LN(2+F{e0+i}+G{zd_r0+i}))),4),0.5)", f"=IFERROR(ROUND(D{zd_r0+i}/MAX(1,C{zd_r0+i}),4),0)", f"=IFERROR(ROUND(C{zd_r0+i}*100/MAX(1,B$5),2),0)", f"=IFERROR(ROUND({_sci_wave_tokens(e0+i)}*100/MAX(1,B$13),2),0)", f"=IFERROR(MAX(2,C{zd_r0+i}+ROUND(D{zd_r0+i}/2,0)+ROUND(COUNTA(Issues_Queue!A$2:A$1000)*C{zd_r0+i}/MAX(1,B$5*3),0)),2)", f"=IFERROR(ROUND((0.6*B{e0+i}+0.4*B{b0+i})*100,2),50)"] for i, c in enumerate(sci_codes)]
+    ent = [[c, f"=IFERROR(ROUND(MIN(0.96,MAX(0.35,LN(1+C{zd_r0+i}+D{zd_r0+i}/2)/LN(2+F{e0+i}+G{zd_r0+i}))),4),0.5)", f"=IFERROR(ROUND(D{zd_r0+i}/MAX(1,C{zd_r0+i}),4),0)", f"=IFERROR(ROUND(C{zd_r0+i}*100/MAX(1,B$4),2),0)", f"=IFERROR(ROUND({_sci_wave_tokens(e0+i)}*100/MAX(1,B$12),2),0)", f"=IFERROR(MAX(2,C{zd_r0+i}+ROUND(D{zd_r0+i}/2,0)+ROUND(COUNTA(Issues_Queue!A$2:A$1000)*C{zd_r0+i}/MAX(1,B$4*3),0)),2)", f"=IFERROR(ROUND((0.6*B{e0+i}+0.4*B{b0+i})*100,2),50)"] for i, c in enumerate(sci_codes)]
     _add("entropy", "FEEDER_SHANNON_ENTROPY", ["sci_branch", "shannon_entropy_norm", "algo_density", "repo_share_pct", "finding_share_pct", "specialists", "health_index"], ent)
 
     z0 = t2_r0 + len(t2) + 2
@@ -86,7 +86,7 @@ def build_dynamic_tier2_feeders(sci_codes: list[str], zd_r0: int, t2_r0: int) ->
         ("GPI", lambda r: f"=IFERROR(ROUND((G{r}-85)/4,4),0)", '=IFERROR(ROUND((COUNTIF(Automations_Registry!B$2:B$200,"IMPLEMENTED_HEALTHY")+COUNTIF(Automations_Registry!B$2:B$200,"IMPLEMENTED_NEEDS_FIX")*0.75)*100/MAX(1,COUNTA(Automations_Registry!A$2:A$200)),2),91)'),
         ("CDR", lambda r: f"=IFERROR(ROUND((G{r}-98)/2,4),0)", '=IFERROR(ROUND(COUNTIF(Repo_Registry!H$2:H$200,"ci-actions@v2*")*100/MAX(1,COUNTA(Repo_Registry!A$2:A$200)),2),98)'),
         ("AOR", lambda r: f"=IFERROR(ROUND((G{r}-68)/6,4),0)", '=IFERROR(ROUND(COUNTIF(Core_Algorithms_Registry!F$2:F$200,"LOCKED")*100/MAX(1,COUNTA(Core_Algorithms_Registry!A$2:A$200)),2),68)'),
-        ("TTFG", lambda r: f"=IFERROR(ROUND((4.5-G{r})/0.8,4),0)", '=IFERROR(ROUND(3.5+COUNTIF(Issues_Queue!G$2:G$1000,"IN_HUB")*4.5/MAX(1,COUNTA(Issues_Queue!A$2:A$1000)),2),4.5)'),
+        ("TTFG", lambda r: f"=IFERROR(ROUND((4.5-G{r})/0.8,4),0)", '=IFERROR(ROUND(3.5+COUNTIF(Issues_Queue!E$2:E$1000,"IN_HUB")*4.5/MAX(1,COUNTA(Issues_Queue!A$2:A$1000)),2),4.5)'),
         ("BRI", lambda r: f"=IFERROR(ROUND((52-G{r})/10,4),0)", f"=IFERROR(ROUND(AVERAGE(B{d0}:B{d0+11}),2),38)"),
         ("CCR", lambda r: f"=IFERROR(ROUND((G{r}-82)/5,4),0)", '=IFERROR(ROUND((COUNTA(Forensic_Bugs_Tracker!A$2:A$500)-COUNTIFS(Forensic_Bugs_Tracker!C$2:C$500,"CRITICAL",Forensic_Bugs_Tracker!H$2:H$500,"CREATED*"))*100/MAX(1,COUNTA(Forensic_Bugs_Tracker!A$2:A$500)),2),85)'),
         ("DCR", lambda r: f"=IFERROR(ROUND((G{r}-95)/4,4),0)", '=IFERROR(ROUND((COUNTIF(Repo_Readmes_Master!K$2:K$200,"7/7*")+COUNTIF(Repo_Readmes_Master!I$2:I$200,"STAGED*"))*50/MAX(1,COUNTA(Repo_Readmes_Master!A$2:A$200)),2),93)'),

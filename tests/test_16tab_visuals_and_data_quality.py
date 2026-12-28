@@ -107,7 +107,7 @@ class Test16TabVisualsAndDataQuality(unittest.TestCase):
             self.assertEqual(p.returncode, 0, p.stderr)
             self.assertIn("16 tabs verified", p.stdout)
         dash_doc = json.loads((HUB_ROOT / "ledger/sheets/dashboard_summary.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(dash_doc["rows"]) + 1, 134)
+        self.assertEqual(len(dash_doc["rows"]) + 1, 133)
         contract = json.loads((HUB_ROOT / "schema/master-sheet-contract.json").read_text(encoding="utf-8"))
         dq_spec = next(t for t in contract["tabs"] if t["tab_id"] == "discussions_queue")
         dq_live = [dq_spec["headers"], ["D-1"] + [""] * 15 + ["39-repository mesh | ۳۹ مخزنی"] * 5 + ["QUEUED"]]

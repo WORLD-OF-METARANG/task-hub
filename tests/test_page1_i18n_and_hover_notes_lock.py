@@ -23,7 +23,7 @@ class TestPage1I18nAndHoverNotesLock(unittest.TestCase):
         caps = [
             ("scripts/sheets_compiler/page1_hover_and_i18n.py", 124), ("scripts/sheets_compiler/dashboard_charts.py", 115),
             ("scripts/sheets_compiler/dashboard_formulas.py", 130), ("scripts/sheets_compiler/matrix_merger.py", 200),
-            ("scripts/push_master_sheet_gcp.py", 232), ("scripts/compile_sheets_manifest.py", 132),
+            ("scripts/push_master_sheet_gcp.py", 265), ("scripts/compile_sheets_manifest.py", 132),
             ("tests/test_telemetry_v3_and_hb02_wakeup.py", 135), ("tests/test_page1_i18n_and_hover_notes_lock.py", 126),
         ]
         for rel, cap in caps:

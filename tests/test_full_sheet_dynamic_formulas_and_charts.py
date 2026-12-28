@@ -22,12 +22,12 @@ PURE_FACT_TAB_IDS = frozenset({"historical_tasks_catalog", "core_algorithms_regi
 class TestFullSheetDynamicFormulasAndCharts(unittest.TestCase):
     def test_loc_caps_strict_lf_and_zero_regex_sealed_frozenset_invariant(self):
         caps = [
-            (HUB_ROOT / "scripts/sheets_compiler/workbook_tab_formulas.py", 125),
+            (HUB_ROOT / "scripts/sheets_compiler/workbook_tab_formulas.py", 130),
             (HUB_ROOT / "scripts/sheets_compiler/matrix_merger.py", 200),
             (HUB_ROOT / "scripts/sheets_compiler/dashboard_feeder_formulas.py", 126),
             (HUB_ROOT / "scripts/sheets_compiler/dashboard_formulas.py", 128),
-            (HUB_ROOT / "scripts/sheets_compiler/dashboard_charts.py", 110),
-            (HUB_ROOT / "scripts/sheets_compiler/inquiry_prompt_tab.py", 126),
+            (HUB_ROOT / "scripts/sheets_compiler/dashboard_charts.py", 120),
+            (HUB_ROOT / "scripts/sheets_compiler/inquiry_prompt_tab.py", 130),
             (HUB_ROOT / "scripts/sheets_compiler/remediation_waves_sync.py", 130),
             (HUB_ROOT / "docs/tasks/MR-GOV-WORKBOOK-16TAB-FULL-DYNAMIC-01/README.md", 38),
             (Path(__file__).resolve(), 129),

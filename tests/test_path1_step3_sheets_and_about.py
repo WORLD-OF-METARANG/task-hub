@@ -57,7 +57,7 @@ class TestPath1Step3SheetsAndAbout(unittest.TestCase):
         self.assertEqual(by_name["DAO_Prompt_Votes"]["col_count"], 13)
         self.assertEqual(by_name["Discussions_Queue"]["col_count"], 22)
         self.assertEqual(by_name["Repo_Registry"]["col_count"], 11)
-        self.assertEqual(by_name["Issues_Queue"]["col_count"], 17)
+        self.assertEqual(by_name["Issues_Queue"]["col_count"], 35)
         self.assertEqual(by_name["Repo_Readmes_Master"]["col_count"], 14)
         self.assertEqual(by_name["Org_Audit_Snapshots"]["col_count"], 12)
         self.assertEqual(by_name["Contributors_Master"]["col_count"], 19)

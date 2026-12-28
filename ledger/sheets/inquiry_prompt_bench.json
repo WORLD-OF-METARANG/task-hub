@@ -23,10 +23,10 @@
       "MAX_PRIORITY_SCORE",
       "=IFERROR(MAX(FILTER(Remediation_Waves!C2:C200,Remediation_Waves!A2:A200=B1)),0)",
       "INQUIRY_READINESS",
-      "=IF(COUNTIF(G4:G15,\"HOLD_WAVE\")>0,\"HELD_BY_ARCHITECT\",IF(COUNTIF(G4:G15,\"CONFIRMED\")=12,\"READY_FOR_EXECUTION\",\"AWAITING_STEP_REVIEW\"))"
+      "=IF(COUNTIF(G4:G15,\"HOLD_WAVE\")>0,\"HELD_BY_ARCHITECT\",IF(IFERROR(SUMIFS(DAO_Prompt_Votes!L$2:L$200,DAO_Prompt_Votes!C$2:C$200,B1),0)<0,\"BLOCKED_BY_DAO_VETO\",IF(COUNTIF(G4:G15,\"CONFIRMED\")=12,\"READY_FOR_EXECUTION\",IF(IFERROR(SUMIFS(DAO_Prompt_Votes!L$2:L$200,DAO_Prompt_Votes!C$2:C$200,B1),0)>=18,\"READY_DAO_FAST_TRACK\",\"AWAITING_STEP_REVIEW\"))))"
     ],
     [
-      "",
+      "=IF(Dashboard_Summary!$H$1=\"🇮🇷 IR\",\"میز داوری ۱۲گانه پیش‌پرواز موج (\"&B$1&\") — وضعیت آمادگی: \"&H$1&\" | تغییر زبان از سلول H1 صفحه اول\",\"12-Step Wave Preflight Inquiry Workbench (\"&B$1&\") — Readiness: \"&H$1&\" | Toggle language via Page-1 H1\")",
       "",
       "",
       "",
@@ -178,7 +178,7 @@
     [
       "GENERATED_EXECUTION_PROMPT_BELOW_INQUIRY",
       "LIVE_STEP_BY_STEP_ANTIGRAVITY_PROMPT",
-      "=\"SYNTHESIZED_FROM_\"&B$1&\"_AND_Q01_Q\"&COUNTA(A4:A15)",
+      "=IF(Dashboard_Summary!$H$1=\"🇮🇷 IR\",\"سنتزشده از \"&B$1&\" و گیت‌های Q-01..Q-\"&COUNTA(A4:A15)&\" | آمادگی: \"&H$1,\"SYNTHESIZED_FROM_\"&B$1&\"_AND_Q01_Q\"&COUNTA(A4:A15)&\" | READINESS=\"&H$1)",
       "",
       "",
       "",
@@ -236,5 +236,5 @@
       "=IFERROR(COUNTIFS(DAO_Prompt_Votes!C$2:C$200,B$1,DAO_Prompt_Votes!K$2:K$200,\"<>AWAITING_VOTES\"),0)"
     ]
   ],
-  "sha256": "c2172420ab63cc76765b928ccc01aaf3f6a6232634f07d868f524e4c08261f38"
+  "sha256": "641b745ce5af7db1c754f1faf5646678fd6eb0a7122e044490fc157fd8cbe1b6"
 }

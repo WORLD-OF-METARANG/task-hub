@@ -2,7 +2,7 @@
   "schema_version": "2.4.0",
   "producer_repo": "WORLD-OF-METARANG/audit-engine",
   "infra_audit_bale_group_id": "6129972728",
-  "audit_version": "AUDIT-v2026.12.19-R3",
+  "audit_version": "AUDIT-v2026.12.28-R4",
   "generated_at": "2026-12-28T05:30:41Z",
   "total_repositories": 41,
   "total_combined_signals": 418,

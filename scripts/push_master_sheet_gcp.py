@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WORLD-OF-METARANG GCP Service Account Live 16-Tab Master Sheet Sync & Visual Readback Engine (<= 232 LOC)."""
+"""WORLD-OF-METARANG GCP Service Account Live 16-Tab Master Sheet Sync & Visual Readback Engine (<= 260 LOC)."""
 from __future__ import annotations
 
 import argparse
@@ -18,10 +18,11 @@ from sheets_compiler.gcp_auth import _col_letter, build_protection_request, buil
 from sheets_compiler.matrix_merger import compute_tab_matrix  # noqa: E402
 from sheets_compiler.page1_hover_and_i18n import build_page1_h1_protection_requests  # noqa: E402
 from sheets_compiler.remediation_waves_sync import ensure_twelve_tabs_and_order, sync_inquiry_prompt_bench_tab, sync_remediation_waves_tab  # noqa: E402
+from sheets_compiler.workbook_hover_notes import build_workbook_single_batch_ux_requests  # noqa: E402
 
 _ = build_protection_request
 _CLEAR_TABS = frozenset({"Dashboard_Summary", "Repo_Readmes_Master", "Template_Schema", "Master_Task_Backlog", "Automations_Registry"})
-META_FIELDS_QUERY = "?fields=sheets(properties(sheetId,title,index,gridProperties),protectedRanges(protectedRangeId,range,description,warningOnly,editors,unprotectedRanges),merges,charts(chartId,position,spec(hiddenDimensionStrategy)),rowGroups(range,depth,collapsed),conditionalFormats)"
+META_FIELDS_QUERY = "?fields=sheets(properties(sheetId,title,index,gridProperties(rowCount,columnCount,hideGridlines,frozenRowCount)),protectedRanges(protectedRangeId,range,description,warningOnly,editors,unprotectedRanges),merges,charts(chartId,position,spec(hiddenDimensionStrategy)),rowGroups(range,depth,collapsed),conditionalFormats)"
 
 
 def _redact_api_err(msg: Any) -> str:
@@ -125,7 +126,7 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
     created_titles = ensure_twelve_tabs_and_order(spreadsheet_id, owner_tok or token, contract, live_sheets, [owner_email, sa_email])
     waves_payload = json.loads((HUB_ROOT / "ledger/sheets/remediation_waves.json").read_text(encoding="utf-8"))
     wave_ids = sorted({str(r[0]) for r in (waves_payload.get("rows") or []) if r and r[0]})
-    tab_statuses, failed_tabs, public_links = [], [], {}
+    tab_statuses, failed_tabs, public_links, tab_dims, inq_rows = [], [], {}, {}, []
     dashboard_visuals: dict[str, Any] = {"charts_synced": 0, "tier2_collapsed": False}
     for tab_spec in contract["tabs"]:
         title, tid = tab_spec["sheet_name"], tab_spec["tab_id"]
@@ -141,7 +142,8 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
         if tid == "remediation_waves":
             wst, rows_n, cols_n = sync_remediation_waves_tab(spreadsheet_id, sheet_id, token, payload), len(payload.get("rows") or []), len(payload.get("headers") or [])
         elif tid == "inquiry_prompt_bench":
-            wst, rows_n, cols_n = sync_inquiry_prompt_bench_tab(spreadsheet_id, sheet_id, token, payload, wave_ids, sheet_meta.get("merges") or []), len(payload.get("rows") or []), len(payload.get("headers") or [])
+            inq_rows = list(payload.get("rows") or [])
+            wst, rows_n, cols_n = sync_inquiry_prompt_bench_tab(spreadsheet_id, sheet_id, token, payload, wave_ids, sheet_meta.get("merges") or []), len(inq_rows), len(payload.get("headers") or [])
         else:
             rst, rbody = sheets_api_request("GET", spreadsheet_id, f"/values/{urllib.parse.quote(chr(39) + title + chr(39) + '!A1:ZZ')}?valueRenderOption=FORMULA", token)
             live_rows = rbody.get("values") or [] if rst == 200 else []
@@ -149,7 +151,7 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
             matrix = compute_tab_matrix(eff_spec, payload, live_rows, sheet_meta.get("merges") or [], active_repo_count=len(active_slugs))
             gp = sheet_meta["properties"].get("gridProperties") or {}
             need_r = max(len(matrix) + 5, int(gp.get("rowCount", 0)), 260 if title == "Dashboard_Summary" else 0)
-            need_c = max(max((len(r) for r in matrix), default=1), int(gp.get("columnCount", 0)), 26 if title == "Dashboard_Summary" else 0)
+            need_c = max(max((len(r) for r in matrix), default=1), int(gp.get("columnCount", 0)))
             val_reqs = build_validation_expansion_requests(tab_spec, sheet_id, matrix[0] if matrix else (payload.get("headers") or []), len(matrix), active_slugs)
             reqs: list[dict[str, Any]] = []
             if need_r > int(gp.get("rowCount", 0)) or need_c > int(gp.get("columnCount", 0)):
@@ -169,7 +171,7 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
             cols_n = max((len(r) for r in matrix), default=1)
             end_col = _col_letter(cols_n)
             write_rng = urllib.parse.quote(f"'{title}'!A1:{end_col}{len(matrix)}")
-            safe_vals = [[f"'{c}" if isinstance(c, str) and c.startswith(("+", "@")) else c for c in r] for r in matrix]
+            safe_vals = [[f"'{c}" if isinstance(c, str) and (c.startswith(("+", "@")) or (c.startswith("-") and not re.match(r"^-\d+(?:\.\d+)?$", c))) else c for c in r] for r in matrix]
             put_body = {"range": f"'{title}'!A1:{end_col}{len(matrix)}", "majorDimension": "ROWS", "values": safe_vals}
             wst, wbody = sheets_api_request("PUT", spreadsheet_id, f"/values/{write_rng}?valueInputOption=USER_ENTERED", token, put_body)
             if wst == 400:
@@ -198,10 +200,17 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
         if os.environ.get("GITHUB_ACTIONS") == "true":
             time.sleep(0.4)
         if wst == 200:
+            tab_dims[title] = (rows_n + (0 if tid == "inquiry_prompt_bench" else 1), 8 if tid == "dashboard_summary" else cols_n)
             tab_statuses.append({"tab": title, "created": created, "rows": rows_n, "cols": cols_n, "status": "SYNCED"})
         else:
             failed_tabs.append({"tab": title, "code": str(wst), "error": err_detail or f"HTTP {wst}"})
             tab_statuses.append({"tab": title, "created": created, "status": f"ERROR_{wst}"})
+    if ux_reqs := build_workbook_single_batch_ux_requests(contract, live_sheets, tab_dims, inquiry_rows=inq_rows):
+        ust, ubody = sheets_api_request("POST", spreadsheet_id, ":batchUpdate", token, {"requests": ux_reqs})
+        if ust != 200 and owner_tok:
+            ust, ubody = sheets_api_request("POST", spreadsheet_id, ":batchUpdate", owner_tok, {"requests": ux_reqs})
+        if ust != 200:
+            failed_tabs.append({"tab": "Workbook_UX_Notes", "code": str(ust), "error": _redact_api_err((ubody.get("error") or {}).get("message") or f"HTTP {ust}")})
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     links_path.parent.mkdir(parents=True, exist_ok=True)
     links_path.write_text(json.dumps({"schema_version": "1.4.0", "generated_at_utc": now_iso, "manifest_sha256": manifest_sha, "tab_count": len(public_links), "tabs": public_links}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
