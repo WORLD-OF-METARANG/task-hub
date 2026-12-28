@@ -73,6 +73,138 @@
       "mistake": "Initial PR #229 body failed governance check run 52177865406 because checked [x] DCO Sign-Off and License Agreement lines were not pre-verified offline prior to opening the PR.",
       "lesson": "PR titles and bodies must be validated locally against reusable-pr-governance.yml rules (Conventional Commit prefix, Citizen-ID roster match, Task-UID, #issue reference, and [x] DCO/License checkboxes) before gh pr create.",
       "guardrail": "Registered BUG-TH-HUBMETA-PREFLIGHT-01 (task-hub#232) under GOV-BUGFIRST-16 and enforce local HUB-META + DCO/License checkbox preflight assertion before opening any PR."
+    },
+    {
+      "incident_id": "INC-07",
+      "title": "Sheets API 60 Writes/Min HTTP 429 Quota Trap on Per-Tab Hover Notes",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-SHEET-HARDENING-INTAKE-01",
+      "pr_ref": "M05_GOV24_PREFLIGHT_REVIEW",
+      "mistake": "Issuing per-tab or per-header `:batchUpdate` write requests across 16 tabs (~260 column headers) exhausts Google Sheets API's 60 writes/min per-user quota and triggers mid-sync HTTP 429 errors.",
+      "lesson": "All `repeatCell` / `updateCells` hover note attachments (`fields: \"note\"`) across Tabs 1..16 and `Q-01..Q-12` must be coalesced into one atomic workbook-wide `:batchUpdate` request.",
+      "guardrail": "Enforce a single workbook-wide `:batchUpdate` (`+1` write call total) for all 16-tab hover `Cell Notes` in `MR-BUG-SH-16TAB-HOVER-UX-01`."
+    },
+    {
+      "incident_id": "INC-08",
+      "title": "Remediation_Waves!C Formula String Under RAW Write Breaking float() & MAX/AVERAGEIFS",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-SHEET-HARDENING-INTAKE-01",
+      "pr_ref": "M05_GOV24_PREFLIGHT_REVIEW",
+      "mistake": "Writing a formula string into `Remediation_Waves!C` (`PRIORITY_SCORE`) under `RAW` valueInputOption or string serialization breaks Python `float()` parsers and downstream `MAX` / `AVERAGEIFS` chart feeder aggregations.",
+      "lesson": "`Remediation_Waves!C` must always store pure JSON numeric floats (`int`/`float`) rather than stringified formulas.",
+      "guardrail": "Enforce pure numeric float `PRIORITY_SCORE` emission and float-type unit test assertions in `MR-BUG-SH-WAVES-SCORE-SNAP-01`."
+    },
+    {
+      "incident_id": "INC-09",
+      "title": "+100 Tier-0 Priority Score Overflowing Chart 1003 0-100 Axis",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-SHEET-HARDENING-INTAKE-01",
+      "pr_ref": "M05_GOV24_PREFLIGHT_REVIEW",
+      "mistake": "Adding a raw `+100` Tier-0 offset pushes `GOV-WAVE-*` `PRIORITY_SCORE` values above `100.0`, clipping bars on Page-1 Chart `1003` (`0..100` domain axis).",
+      "lesson": "Tier-0 `GOV-WAVE-*` scores must sort strictly above Tier-1 product waves (`> 78.69`) while remaining bounded within `[88.00..99.50]` (`<= 100.0`).",
+      "guardrail": "Normalize Tier-0 `GOV-WAVE-*` `PRIORITY_SCORE` floats deterministically into `[88.00..99.50]` in `MR-BUG-SH-WAVES-SCORE-SNAP-01`."
+    },
+    {
+      "incident_id": "INC-10",
+      "title": "Row deleteDimension Breaking A1:H145 Note Ranges & Shrinking A2:A200 Formulas",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-SHEET-HARDENING-INTAKE-01",
+      "pr_ref": "M05_GOV24_PREFLIGHT_REVIEW",
+      "mistake": "Executing row `deleteDimension` below `Dashboard_Summary` data rows mutates Google Sheets formula references (`A2:A200`) and breaks `A1:H145` hover-note geometry checks.",
+      "lesson": "Grid cleanup on `Dashboard_Summary` must trim only unused trailing columns (`I..Z`) while keeping row capacity `>= 150` rows intact.",
+      "guardrail": "Forbid row `deleteDimension` below row 150 on `Dashboard_Summary` and restrict grid trim to trailing columns `I..Z` in `MR-BUG-SH-PAGE1-DEDUP-GRID-01`."
+    },
+    {
+      "incident_id": "INC-11",
+      "title": "00_ContractAndDigest.gs 135-LOC AE-MOD-01 Breach on 35-Col Header Expansion",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-SHEET-HARDENING-INTAKE-01",
+      "pr_ref": "M05_GOV24_PREFLIGHT_REVIEW",
+      "mistake": "Multi-line pretty-printed 35-column header arrays or verbose validators inside `scripts/sheets-modules/00_ContractAndDigest.gs` push the file past the hard `135 LOC` `AE-MOD-01` ceiling enforced by `test_apps_script_ops.py` and `sheets-modules-simulator.test.mjs`.",
+      "lesson": "Apps Script `.gs` modules are strictly locked to `<= 135 LOC`; contract headers must remain fetched from `schema/master-sheet-contract.json` or serialized on compact single lines.",
+      "guardrail": "Enforce compact single-line header/contract handling keeping `00_ContractAndDigest.gs` `<= 135 LOC` in `MR-BUG-SH-ISSUES-35COL-PARITY-01`."
+    },
+    {
+      "incident_id": "INC-12",
+      "title": "10-Min Apps Script Trigger Overwriting Python-Only Formulas and Hover Cell Notes",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-SHEET-HARDENING-INTAKE-01",
+      "pr_ref": "M05_GOV24_PREFLIGHT_REVIEW",
+      "mistake": "If dynamic formulas exist only in Python sync scripts or if Apps Script calls `.clear()` instead of `.clearContent()`, the 10-minute GAS trigger (`03_DeclarativeTabExecutor.gs`, currently 134 LOC) wipes live formulas and cell hover notes.",
+      "lesson": "Compiled JSON payloads must carry canonical `=` formulas, `schema/master-sheet-contract.json` must declare `preserve_formulas: true`, and `03_DeclarativeTabExecutor.gs` (`<= 135 LOC`) must use note-safe `clearContent()`.",
+      "guardrail": "Lock `preserve_formulas` + `clearContent()` note/formula preservation across compiled JSONs and `03_DeclarativeTabExecutor.gs` in `MR-BUG-SH-WAVES-SCORE-SNAP-01`."
+    },
+    {
+      "incident_id": "INC-13",
+      "title": "Blind Deletion of No-UID Rows in Master_Task_Backlog Destroying Summary/Vault Rows",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-SHEET-HARDENING-INTAKE-01",
+      "pr_ref": "M05_GOV24_PREFLIGHT_REVIEW",
+      "mistake": "Filtering `Master_Task_Backlog` solely by `row[1] == \"\"` (`task_uid` empty) blindly deletes 105 populated `SHEET_DRAFT_VAULT` rows (`IN-030..IN-134`) and any summary/formula rows.",
+      "lesson": "Row pruning in `Master_Task_Backlog` must inspect all cells/formulas in the row and prune ONLY truly all-blank rows while explicitly preserving non-empty vault/summary/formula rows.",
+      "guardrail": "Enforce all-cell blank verification before pruning any `Master_Task_Backlog` row in `MR-BUG-SH-BACKLOG-AUTO-FRESH-01`."
+    },
+    {
+      "incident_id": "INC-14",
+      "title": "enforce_admins: true Blocking BEHIND PR Merges on Concurrent Bot Commits",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-SHEET-HARDENING-INTAKE-01",
+      "pr_ref": "M05_GOV24_PREFLIGHT_REVIEW",
+      "mistake": "With strict branch protection (`enforce_admins: true` and `strict: true` up-to-date checks), concurrent `media-queue` or `refresh-sheets-manifest` commits on `main` turn open PRs `BEHIND`, causing `gh pr merge` to fail.",
+      "lesson": "Wait quietly after issue creation for initial bot commits to settle, check `origin/main` before pushing, and auto-reoverlay/merge `origin/main` whenever `mergeStateStatus == \"BEHIND\"` without ever passing `--admin`.",
+      "guardrail": "Enforce 25s post-issue quiet-wait plus automated `BEHIND` re-overlay in CI pollers across `M05_GOV24A` and `M05_GOV24B`."
+    },
+    {
+      "incident_id": "INC-15",
+      "title": "O(N^2) Context Token Burn from Multi-PR Intake-Plus-Code Sessions",
+      "severity": "MEDIUM",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-SHEET-HARDENING-INTAKE-01",
+      "pr_ref": "M05_GOV24_PREFLIGHT_REVIEW",
+      "mistake": "Combining forensic diagnostics, 6-issue creation, `BOT-1001` RCA dispatch, and multi-module `.py`/`.gs`/test refactoring inside one conversation causes `O(N^2)` prompt-cache token growth and mid-wave context exhaustion.",
+      "lesson": "Split large governance waves into Prompt 1 (`<= 20` tool calls: diagnostics, ledger logging, issue scoring, `BOT-1001` batch RCA) and Prompt 2 (clean-context code remediation consuming the persisted diagnostics JSON).",
+      "guardrail": "Enforce two-phase `GOV-BUGFIRST-16` intake (`M05_GOV24A`) -> clean-context code execution (`M05_GOV24B`) split with persisted `preflight_diagnostics_for_gov24b`."
+    },
+    {
+      "incident_id": "INC-16",
+      "title": "Positional Issues_Queue Test Breakage on 17->35 Column Upgrade",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-SHEET-HARDENING-INTAKE-01",
+      "pr_ref": "M05_GOV24_PREFLIGHT_REVIEW",
+      "mistake": "Expanding `Issues_Queue` from 17 to 35 columns without auditing existing tests breaks hardcoded `col_count == 17` (`test_path1_step3_sheets_and_about.py:60`) and positional column fixtures (`sheets-modules-simulator.test.mjs`).",
+      "lesson": "Before changing any tab's column count or order, extract all positional index and `col_count` assertions across `tests/*.py` and `worker/test/*.mjs`.",
+      "guardrail": "Catalog all positional `Issues_Queue` test assertions in `preflight_diagnostics_for_gov24b` and update them atomically in `MR-BUG-SH-ISSUES-35COL-PARITY-01`."
+    },
+    {
+      "incident_id": "INC-17",
+      "title": "Single-Language ChartSpec.title Lag on Browser H1 Language Toggle",
+      "severity": "MEDIUM",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-SHEET-HARDENING-INTAKE-01",
+      "pr_ref": "M05_GOV24_PREFLIGHT_REVIEW",
+      "mistake": "Google Sheets native `BasicChartSpec.title` is static API text and cannot evaluate `=IF($H$1=...)` formulas, leaving chart titles stuck in one language when a viewer toggles `Dashboard_Summary!H1` in the browser.",
+      "lesson": "Pair `ChartSpec.title` (English) with `ChartSpec.subtitle` (Persian) so all 6 Page-1 charts remain immediately readable in both languages without requiring a Python/GAS API round-trip.",
+      "guardrail": "Enforce bilingual `ChartSpec.title` + `ChartSpec.subtitle` pairing across Charts `1001..1006` in `MR-BUG-SH-PAGE1-DEDUP-GRID-01`."
+    },
+    {
+      "incident_id": "INC-18",
+      "title": "Row-0 Boolean Validation Error on Template_Schema Headers & Page-1 Row Shift",
+      "severity": "MEDIUM",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-SHEET-HARDENING-INTAKE-01",
+      "pr_ref": "M05_GOV24_PREFLIGHT_REVIEW",
+      "mistake": "Applying `BOOLEAN` checkbox or dropdown `setDataValidation` with `startRowIndex: 0` flags Row-1 header strings on `Template_Schema` as invalid data, while hardcoded row indices shift Page-1 hover notes when duplicate Row-4 `repositories` is removed.",
+      "lesson": "All column data validations must start at `startRowIndex: 1` (skipping header Row 0), and Page-1 hover notes must resolve target rows dynamically by `metric_key`.",
+      "guardrail": "Enforce `startRowIndex: 1` data validation on `Template_Schema` and `metric_key`-anchored hover notes in `MR-BUG-SH-16TAB-HOVER-UX-01` and `MR-BUG-SH-PAGE1-DEDUP-GRID-01`."
     }
   ]
 }

@@ -3364,10 +3364,10 @@
     }
   },
   "gov_bug_intake_summary": {
-    "task_uid": "MR-GOV-BUG-INTAKE-BOT1001-RCA-01",
-    "total_intake_items": 17,
+    "task_uid": "MR-GOV-SHEET-HARDENING-INTAKE-01",
+    "total_intake_items": 22,
     "status_counts": {
-      "CREATED_AND_ATTACHED": 17
+      "CREATED_AND_ATTACHED": 22
     }
   },
   "gov_bug_intake_dispatched": {
@@ -3701,6 +3701,101 @@
       "sub_issue_number": 407,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/metarang-media/issues/407",
       "dispatched_at_utc": "2026-12-27T22:47:00Z"
+    },
+    "MR-BUG-SH-PAGE1-DEDUP-GRID-01": {
+      "task_uid": "MR-BUG-SH-PAGE1-DEDUP-GRID-01",
+      "finding_id": "BUG-SH-PAGE1-DEDUP-GRID-01",
+      "severity": "HIGH",
+      "priority": "P1",
+      "target_repo": "task-hub",
+      "domain": "devops",
+      "tier": "L4-architect",
+      "b_level": 1000,
+      "w_tech": 0.0,
+      "w_platform": 0.4,
+      "w_cross": 0.0,
+      "base_score": 1400,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "OPEN",
+      "sub_issue_number": 245,
+      "sub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/245",
+      "dispatched_at_utc": "2026-12-28T07:39:00Z"
+    },
+    "MR-BUG-SH-ISSUES-35COL-PARITY-01": {
+      "task_uid": "MR-BUG-SH-ISSUES-35COL-PARITY-01",
+      "finding_id": "BUG-SH-ISSUES-35COL-PARITY-01",
+      "severity": "HIGH",
+      "priority": "P1",
+      "target_repo": "task-hub",
+      "domain": "devops",
+      "tier": "L4-architect",
+      "b_level": 1000,
+      "w_tech": 0.1,
+      "w_platform": 0.4,
+      "w_cross": 0.0,
+      "base_score": 1500,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "OPEN",
+      "sub_issue_number": 246,
+      "sub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/246",
+      "dispatched_at_utc": "2026-12-28T07:39:00Z"
+    },
+    "MR-BUG-SH-BACKLOG-AUTO-FRESH-01": {
+      "task_uid": "MR-BUG-SH-BACKLOG-AUTO-FRESH-01",
+      "finding_id": "BUG-SH-BACKLOG-AUTO-FRESH-01",
+      "severity": "HIGH",
+      "priority": "P1",
+      "target_repo": "task-hub",
+      "domain": "devops",
+      "tier": "L4-architect",
+      "b_level": 1000,
+      "w_tech": 0.0,
+      "w_platform": 0.4,
+      "w_cross": 0.0,
+      "base_score": 1400,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "OPEN",
+      "sub_issue_number": 247,
+      "sub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/247",
+      "dispatched_at_utc": "2026-12-28T07:39:00Z"
+    },
+    "MR-BUG-SH-WAVES-SCORE-SNAP-01": {
+      "task_uid": "MR-BUG-SH-WAVES-SCORE-SNAP-01",
+      "finding_id": "BUG-SH-WAVES-SCORE-SNAP-01",
+      "severity": "HIGH",
+      "priority": "P1",
+      "target_repo": "task-hub",
+      "domain": "devops",
+      "tier": "L4-architect",
+      "b_level": 1000,
+      "w_tech": 0.0,
+      "w_platform": 0.4,
+      "w_cross": 0.0,
+      "base_score": 1400,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "OPEN",
+      "sub_issue_number": 248,
+      "sub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/248",
+      "dispatched_at_utc": "2026-12-28T07:39:00Z"
+    },
+    "MR-BUG-SH-16TAB-HOVER-UX-01": {
+      "task_uid": "MR-BUG-SH-16TAB-HOVER-UX-01",
+      "finding_id": "BUG-SH-16TAB-HOVER-UX-01",
+      "severity": "MEDIUM",
+      "priority": "P1",
+      "target_repo": "task-hub",
+      "domain": "devops",
+      "tier": "L3-advanced",
+      "b_level": 500,
+      "w_tech": 0.2,
+      "w_platform": 0.4,
+      "w_cross": 0.3,
+      "base_score": 950,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "OPEN",
+      "sub_issue_number": 249,
+      "sub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/249",
+      "dispatched_at_utc": "2026-12-28T07:39:00Z"
     }
   }
 }

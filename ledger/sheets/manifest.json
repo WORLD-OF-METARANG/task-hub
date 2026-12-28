@@ -65,9 +65,9 @@
       "sheet_name": "Remediation_Waves",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/remediation_waves.json",
-      "row_count": 35,
+      "row_count": 36,
       "col_count": 18,
-      "sha256": "0f17eb241b9a848f529f65de7dcf9cc9255028cee7d00eaeb7905344944bfb02"
+      "sha256": "5929353ab24bed6a6223a1c65653ca93d1b4943cb5a5f8f579fc042a750ebc62"
     },
     {
       "tab_order": 3,
@@ -77,7 +77,7 @@
       "data_path": "ledger/sheets/inquiry_prompt_bench.json",
       "row_count": 22,
       "col_count": 8,
-      "sha256": "9c44b29805ca29e914c8c59a55278e10967539ed902f5e084140fed9217cb730"
+      "sha256": "c2172420ab63cc76765b928ccc01aaf3f6a6232634f07d868f524e4c08261f38"
     },
     {
       "tab_order": 4,
@@ -115,9 +115,9 @@
       "sheet_name": "Issues_Queue",
       "strategy": "UPSERT_BY_KEY",
       "data_path": "ledger/sheets/issues_queue.json",
-      "row_count": 96,
+      "row_count": 101,
       "col_count": 17,
-      "sha256": "f8d7f759045e68932aaf23aed8b09f3a29507d37e85e77ddfeaa791240d74174"
+      "sha256": "e96cf932eaa43e0ca0324c2b6d8c1594200e69232f9335740fff240a7a77b01e"
     },
     {
       "tab_order": 8,
@@ -137,7 +137,7 @@
       "data_path": "ledger/sheets/org_audit_snapshots.json",
       "row_count": 1,
       "col_count": 12,
-      "sha256": "ad3a5b40135611670deaaebd283c598eb0cea944fbcb7d344daa5ca9c9baf89c"
+      "sha256": "d2c411c5513758bd5b28f8fd162fa287a360835974449830b258adacca2c9921"
     },
     {
       "tab_order": 10,
@@ -155,9 +155,9 @@
       "sheet_name": "Forensic_Bugs_Tracker",
       "strategy": "UPSERT_BY_KEY",
       "data_path": "ledger/sheets/forensic_bugs_tracker.json",
-      "row_count": 228,
+      "row_count": 245,
       "col_count": 14,
-      "sha256": "e0d2f8823c03c8261df9eeb0ec52e28f8b27900bb85f0dba64b7b91ff01d0544"
+      "sha256": "bcfba6919febafb06a46b7364a91da9c2f967c0bf03cace82b65a5d605edab1a"
     },
     {
       "tab_order": 12,
@@ -210,5 +210,5 @@
       "sha256": "addfaee1c568658ecb325420921aa5b9ec087366e658702ef67edb7b6fc3def0"
     }
   ],
-  "manifest_sha256": "d3c1a58484a6f6c061c1eb78a73f56e9a0750f3bcff621ce3b0504aa78d6dbe0"
+  "manifest_sha256": "76160d8b45a87408e4d7aa2e569c8944f8c7d687dc330ba2c1c411ea8f7a5768"
 }
