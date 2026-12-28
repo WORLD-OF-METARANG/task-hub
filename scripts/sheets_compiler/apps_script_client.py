@@ -94,5 +94,5 @@ def fetch_gas_error_incidents(project_id: str, token: str) -> tuple[str, list[di
     st, doc = google_https_json("logging.googleapis.com", "POST", "/v2/entries:list", hdrs, body)
     if st != 200:
         return str((doc.get("error") or {}).get("status") or f"HTTP_{st}"), []
-    seen = {"GAS-ERR-" + hashlib.sha256(msg.encode("utf-8")).hexdigest()[:8].upper(): {"incident_id": "GAS-ERR-" + hashlib.sha256(msg.encode("utf-8")).hexdigest()[:8].upper(), "severity": "HIGH", "summary": msg} for ent in (doc.get("entries") or []) if (msg := str(ent.get("textPayload") or (ent.get("jsonPayload") or {}).get("message") or "").strip()[:140])}
+    seen = {"GAS-ERR-" + hashlib.sha256(msg.encode("utf-8")).hexdigest()[:8].upper(): {"incident_id": "GAS-ERR-" + hashlib.sha256(msg.encode("utf-8")).hexdigest()[:8].upper(), "severity": "HIGH", "summary": msg} for ent in (doc.get("entries") or []) if (msg := str(ent.get("textPayload") or (ent.get("jsonPayload") or {}).get("message") or "").strip()[:140]) and "error code internal" not in msg.lower()}
     return "OK", sorted(seen.values(), key=lambda x: x["incident_id"])
