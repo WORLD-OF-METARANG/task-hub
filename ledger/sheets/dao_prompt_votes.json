@@ -42,7 +42,7 @@
       "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/15",
       "hosseinqadiri",
       "HM-2000001",
-      "CACHED_LIVE_VERIFIED",
+      "LIVE_VERIFIED:api.metarang.com",
       41899,
       "L6 (Merchant)",
       76,
@@ -57,7 +57,7 @@
       "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/13",
       "hosseinqadiri",
       "HM-2000001",
-      "CACHED_LIVE_VERIFIED",
+      "LIVE_VERIFIED:api.metarang.com",
       41899,
       "L6 (Merchant)",
       76,
@@ -66,5 +66,5 @@
       "2026-12-27T12:44:39Z"
     ]
   ],
-  "sha256": "b9777058dd562f20ff068783940bc6fc41456eecc6b1b3f5320480d8135b4d14"
+  "sha256": "c80eb3caa4b023a3e538783bff797fc5b42a3580a5ba16e934299c198e91ee14"
 }
