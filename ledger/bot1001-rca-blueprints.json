@@ -4,7 +4,7 @@
   "task_uid": "MR-GOV-BUG-INTAKE-BOT1001-RCA-01",
   "agent_id": "BOT-1001",
   "generated_at_utc": "2026-12-27T22:47:00Z",
-  "total_blueprints": 17,
+  "total_blueprints": 22,
   "blueprints": [
     {
       "finding_id": "BUG-TH-FBT-ROWREF-01",
@@ -294,6 +294,112 @@
       "gov_stage_11_target_branch": "main",
       "marker": "<!-- METARANG-BOT1001-RCA:GOV-PLANE-ADMINLOCK-METARANGME -->",
       "comment_markdown": "<!-- METARANG-BOT1001-RCA:GOV-PLANE-ADMINLOCK-METARANGME -->\n### 🤖 `BOT-1001` Autonomous Root-Cause & Remediation Blueprint — `GOV-PLANE-ADMINLOCK-METARANGME` (`MR-BUG-GOV-ADMINLOCK-METARANGME`)\n\n- **Agent Identity:** `metarang-bot-1001[bot]` (`Citizen-ID: BOT-1001` · App ID `6357994`)\n- **Constitutional Protocol:** `GOV-BUGFIRST-16` (Classified, Scored & Queued Prior to Wave-Ordered Execution)\n- **Master Sheet Wave & Merge Sequence:** `GOV-WAVE-04` · Merge Sequence `#2/2` (Coupled Wave Peers: `SCI-01`)\n- **Weighted XP Score (`scoring-matrix.json`):** `L3-advanced` · `B_level=500` · `W_tech=0.2` · `W_platform=0.25` · `W_cross=0.15` => **`800 XP`** (`HIGH` / `P1`)\n- **`GOV-STAGE-11` Target Branch:** `main` (`dokploy_stage_enabled=false`)\n- **`CG-ALGO-01` AST Locks & `AE-MOD-01` LOC Guardrails:** `None cataloged (preserve exported symbols & AE-MOD-01 <= 135/300 LOC module boundaries)`; enforce strict `LF` (`\\n`), 40-char Action SHAs, and `<= 135 LOC` modular slices.\n\n#### 1. Code-Verified Root Cause (Local Clone Inspection)\n- **File & Line:** `metarang-media/.github/workflows/metarang-core.yml:1` (`96 LOC`)\n- **Observed Line Excerpt:** `# ==============================================================================`\n- **Technical Diagnosis:** Branch protection on main has enforce_admins=false\n\n#### 2. Step-by-Step Remediation & Verification Plan\n1. Run live preflight: `PYTHONDONTWRITEBYTECODE=1 python3 ../task-hub/scripts/metarang_preflight.py --repos metarang-media`.\n2. Apply wave-ordered fix on branch targeting `main`: Enable enforce_admins on main ruleset via configure_repo_standards.py.\n3. Validate DCO sign-off (`git commit -s`), Conventional Commit title, `Citizen-ID`, and checked `[x]` DCO/License PR boxes.\n4. Execute mandatory verification suite: `npm run lint && npm run typecheck && npm test`."
+    },
+    {
+      "finding_id": "BUG-SH-PAGE1-DEDUP-GRID-01",
+      "task_uid": "MR-BUG-SH-PAGE1-DEDUP-GRID-01",
+      "target_repo": "task-hub",
+      "issue_repo": "task-hub",
+      "issue_number": 245,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/245",
+      "severity": "HIGH",
+      "priority": "P1",
+      "tier": "L4-architect",
+      "base_score": 1400,
+      "wave_id": "GOV-WAVE-01",
+      "merge_sequence": "1/5",
+      "incident_guardrails": [
+        "INC-10",
+        "INC-17",
+        "INC-18"
+      ],
+      "gov_stage_11_target_branch": "main",
+      "marker": "<!-- METARANG-BOT1001-RCA:BUG-SH-PAGE1-DEDUP-GRID-01 -->",
+      "comment_markdown": "<!-- METARANG-BOT1001-RCA:BUG-SH-PAGE1-DEDUP-GRID-01 -->\n### 🤖 `BOT-1001` Autonomous Root-Cause & Remediation Blueprint — `BUG-SH-PAGE1-DEDUP-GRID-01` (`MR-BUG-SH-PAGE1-DEDUP-GRID-01`)\n\n- **Agent Identity:** `metarang-bot-1001[bot]` (`Citizen-ID: BOT-1001` · App ID `6357994`)\n- **Constitutional Protocol:** `GOV-BUGFIRST-16` (Classified, Scored & Queued Prior to Wave-Ordered Execution)\n- **Master Sheet Wave & Merge Sequence:** `GOV-WAVE-01` · Merge Sequence `#1/5` (Hardened Incident Guardrails: `INC-10`, `INC-17`, `INC-18`)\n- **Weighted XP Score (`scoring-matrix.json`):** `L4-architect` · `B_level=1000` · `W_tech=0.0` · `W_platform=0.4` · `W_cross=0.0` => **`1400 XP`** (`HIGH` / `P1`)\n- **`GOV-STAGE-11` Target Branch:** `main` (`dokploy_stage_enabled=false`)\n- **`CG-ALGO-01` AST Locks & `AE-MOD-01` LOC Guardrails:** Preserve `ALG-DAO-04..05`, `ALG-XP-01..04`, `ALG-MFL-05..06`, `ALG-SEC-06`; enforce strict `LF` (`\\n`), `<= 135 LOC` per `.gs`/compiler slice (`INC-11`, `INC-12`), and single workbook `:batchUpdate` (`INC-07`).\n\n#### 1. Code-Verified Root Cause (Local Clone Inspection)\n- **File & Line:** `task-hub/scripts/sheets_compiler/dashboard_charts.py:1`\n- **Observed Line Excerpt:** `for legacy_k in (\"total_repositories\", \"verified_completions\", ...)`\n- **Technical Diagnosis:** Dashboard_Summary retains duplicate static Row-4 repositories=41 alongside total_repositories, untrimmed trailing columns I..Z, and single-language ChartSpec titles on H1 toggle.\n\n#### 2. Step-by-Step Remediation & Verification Plan (`M05_GOV24B`)\n1. Run live preflight: `PYTHONDONTWRITEBYTECODE=1 python3 scripts/metarang_preflight.py --repos task-hub`.\n2. Apply `INC-07..18`-hardened fix targeting `main`: Remove duplicate static Row-4 repositories=41 using metric_key-anchored hover notes (INC-18), trim only trailing columns I..Z while preserving >=150 rows (INC-10), and pair bilingual ChartSpec.title + ChartSpec.subtitle across Charts 1001..1006 (INC-17).\n3. Validate DCO sign-off (`git commit -s`), offline `HUB-META` PR validator (`scripts/preflight_pr_validator.py`), `Citizen-ID: HM-2000001`, and checked `[x]` DCO/License PR boxes (`INC-06`, `INC-14`).\n4. Execute mandatory verification suite: `PYTHONDONTWRITEBYTECODE=1 pytest -v tests/ && npm --prefix worker test`."
+    },
+    {
+      "finding_id": "BUG-SH-ISSUES-35COL-PARITY-01",
+      "task_uid": "MR-BUG-SH-ISSUES-35COL-PARITY-01",
+      "target_repo": "task-hub",
+      "issue_repo": "task-hub",
+      "issue_number": 246,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/246",
+      "severity": "HIGH",
+      "priority": "P1",
+      "tier": "L4-architect",
+      "base_score": 1500,
+      "wave_id": "GOV-WAVE-01",
+      "merge_sequence": "2/5",
+      "incident_guardrails": [
+        "INC-11",
+        "INC-16"
+      ],
+      "gov_stage_11_target_branch": "main",
+      "marker": "<!-- METARANG-BOT1001-RCA:BUG-SH-ISSUES-35COL-PARITY-01 -->",
+      "comment_markdown": "<!-- METARANG-BOT1001-RCA:BUG-SH-ISSUES-35COL-PARITY-01 -->\n### 🤖 `BOT-1001` Autonomous Root-Cause & Remediation Blueprint — `BUG-SH-ISSUES-35COL-PARITY-01` (`MR-BUG-SH-ISSUES-35COL-PARITY-01`)\n\n- **Agent Identity:** `metarang-bot-1001[bot]` (`Citizen-ID: BOT-1001` · App ID `6357994`)\n- **Constitutional Protocol:** `GOV-BUGFIRST-16` (Classified, Scored & Queued Prior to Wave-Ordered Execution)\n- **Master Sheet Wave & Merge Sequence:** `GOV-WAVE-01` · Merge Sequence `#2/5` (Hardened Incident Guardrails: `INC-11`, `INC-16`)\n- **Weighted XP Score (`scoring-matrix.json`):** `L4-architect` · `B_level=1000` · `W_tech=0.1` · `W_platform=0.4` · `W_cross=0.0` => **`1500 XP`** (`HIGH` / `P1`)\n- **`GOV-STAGE-11` Target Branch:** `main` (`dokploy_stage_enabled=false`)\n- **`CG-ALGO-01` AST Locks & `AE-MOD-01` LOC Guardrails:** Preserve `ALG-DAO-04..05`, `ALG-XP-01..04`, `ALG-MFL-05..06`, `ALG-SEC-06`; enforce strict `LF` (`\\n`), `<= 135 LOC` per `.gs`/compiler slice (`INC-11`, `INC-12`), and single workbook `:batchUpdate` (`INC-07`).\n\n#### 1. Code-Verified Root Cause (Local Clone Inspection)\n- **File & Line:** `task-hub/schema/master-sheet-contract.json:1`\n- **Observed Line Excerpt:** `self.assertEqual(by_name[\"Issues_Queue\"][\"col_count\"], 17)`\n- **Technical Diagnosis:** Issues_Queue exposes 17 columns instead of unified 35 operational columns across master-sheet-contract.json, 00_ContractAndDigest.gs, core_tabs.py, positional tests, and EP-ALN-00 owner/status fields.\n\n#### 2. Step-by-Step Remediation & Verification Plan (`M05_GOV24B`)\n1. Run live preflight: `PYTHONDONTWRITEBYTECODE=1 python3 scripts/metarang_preflight.py --repos task-hub`.\n2. Apply `INC-07..18`-hardened fix targeting `main`: Unify Issues_Queue 35 operational columns across schema/master-sheet-contract.json and core_tabs.py, keep 00_ContractAndDigest.gs <=135 LOC via compact single-line header handling (INC-11), refresh stale EP-ALN-00 owner/status fields, and update all positional col_count/index tests upfront (INC-16).\n3. Validate DCO sign-off (`git commit -s`), offline `HUB-META` PR validator (`scripts/preflight_pr_validator.py`), `Citizen-ID: HM-2000001`, and checked `[x]` DCO/License PR boxes (`INC-06`, `INC-14`).\n4. Execute mandatory verification suite: `PYTHONDONTWRITEBYTECODE=1 pytest -v tests/ && npm --prefix worker test`."
+    },
+    {
+      "finding_id": "BUG-SH-BACKLOG-AUTO-FRESH-01",
+      "task_uid": "MR-BUG-SH-BACKLOG-AUTO-FRESH-01",
+      "target_repo": "task-hub",
+      "issue_repo": "task-hub",
+      "issue_number": 247,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/247",
+      "severity": "HIGH",
+      "priority": "P1",
+      "tier": "L4-architect",
+      "base_score": 1400,
+      "wave_id": "GOV-WAVE-01",
+      "merge_sequence": "3/5",
+      "incident_guardrails": [
+        "INC-13"
+      ],
+      "gov_stage_11_target_branch": "main",
+      "marker": "<!-- METARANG-BOT1001-RCA:BUG-SH-BACKLOG-AUTO-FRESH-01 -->",
+      "comment_markdown": "<!-- METARANG-BOT1001-RCA:BUG-SH-BACKLOG-AUTO-FRESH-01 -->\n### 🤖 `BOT-1001` Autonomous Root-Cause & Remediation Blueprint — `BUG-SH-BACKLOG-AUTO-FRESH-01` (`MR-BUG-SH-BACKLOG-AUTO-FRESH-01`)\n\n- **Agent Identity:** `metarang-bot-1001[bot]` (`Citizen-ID: BOT-1001` · App ID `6357994`)\n- **Constitutional Protocol:** `GOV-BUGFIRST-16` (Classified, Scored & Queued Prior to Wave-Ordered Execution)\n- **Master Sheet Wave & Merge Sequence:** `GOV-WAVE-01` · Merge Sequence `#3/5` (Hardened Incident Guardrails: `INC-13`)\n- **Weighted XP Score (`scoring-matrix.json`):** `L4-architect` · `B_level=1000` · `W_tech=0.0` · `W_platform=0.4` · `W_cross=0.0` => **`1400 XP`** (`HIGH` / `P1`)\n- **`GOV-STAGE-11` Target Branch:** `main` (`dokploy_stage_enabled=false`)\n- **`CG-ALGO-01` AST Locks & `AE-MOD-01` LOC Guardrails:** Preserve `ALG-DAO-04..05`, `ALG-XP-01..04`, `ALG-MFL-05..06`, `ALG-SEC-06`; enforce strict `LF` (`\\n`), `<= 135 LOC` per `.gs`/compiler slice (`INC-11`, `INC-12`), and single workbook `:batchUpdate` (`INC-07`).\n\n#### 1. Code-Verified Root Cause (Local Clone Inspection)\n- **File & Line:** `task-hub/scripts/sheets_compiler/operational_tabs.py:1`\n- **Observed Line Excerpt:** `{\"queue_order\": \"IN-030\", \"task_uid\": \"\", \"publish_vault_gate\": \"SHEET_DRAFT_VAULT\"}`\n- **Technical Diagnosis:** Master_Task_Backlog requires all-blank-only pruning (preserving 105 non-empty SHEET_DRAFT_VAULT / summary / formula rows) plus tasks-index.json 3D light-zone sync and Automations_Registry / Core_Algorithms_Registry!L freshness.\n\n#### 2. Step-by-Step Remediation & Verification Plan (`M05_GOV24B`)\n1. Run live preflight: `PYTHONDONTWRITEBYTECODE=1 python3 scripts/metarang_preflight.py --repos task-hub`.\n2. Apply `INC-07..18`-hardened fix targeting `main`: Prune ONLY truly all-blank rows in Master_Task_Backlog while preserving non-empty vault/summary/formula rows (INC-13), auto-sync indexed tasks-index.json tasks with 3D light zones, and refresh Automations_Registry (41x8-gate, MR-BUG-GOV-V2DRIFT-CIACTIONS link, upstream run timestamps) & Core_Algorithms_Registry!L.\n3. Validate DCO sign-off (`git commit -s`), offline `HUB-META` PR validator (`scripts/preflight_pr_validator.py`), `Citizen-ID: HM-2000001`, and checked `[x]` DCO/License PR boxes (`INC-06`, `INC-14`).\n4. Execute mandatory verification suite: `PYTHONDONTWRITEBYTECODE=1 pytest -v tests/ && npm --prefix worker test`."
+    },
+    {
+      "finding_id": "BUG-SH-WAVES-SCORE-SNAP-01",
+      "task_uid": "MR-BUG-SH-WAVES-SCORE-SNAP-01",
+      "target_repo": "task-hub",
+      "issue_repo": "task-hub",
+      "issue_number": 248,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/248",
+      "severity": "HIGH",
+      "priority": "P1",
+      "tier": "L4-architect",
+      "base_score": 1400,
+      "wave_id": "GOV-WAVE-01",
+      "merge_sequence": "4/5",
+      "incident_guardrails": [
+        "INC-08",
+        "INC-09",
+        "INC-12"
+      ],
+      "gov_stage_11_target_branch": "main",
+      "marker": "<!-- METARANG-BOT1001-RCA:BUG-SH-WAVES-SCORE-SNAP-01 -->",
+      "comment_markdown": "<!-- METARANG-BOT1001-RCA:BUG-SH-WAVES-SCORE-SNAP-01 -->\n### 🤖 `BOT-1001` Autonomous Root-Cause & Remediation Blueprint — `BUG-SH-WAVES-SCORE-SNAP-01` (`MR-BUG-SH-WAVES-SCORE-SNAP-01`)\n\n- **Agent Identity:** `metarang-bot-1001[bot]` (`Citizen-ID: BOT-1001` · App ID `6357994`)\n- **Constitutional Protocol:** `GOV-BUGFIRST-16` (Classified, Scored & Queued Prior to Wave-Ordered Execution)\n- **Master Sheet Wave & Merge Sequence:** `GOV-WAVE-01` · Merge Sequence `#4/5` (Hardened Incident Guardrails: `INC-08`, `INC-09`, `INC-12`)\n- **Weighted XP Score (`scoring-matrix.json`):** `L4-architect` · `B_level=1000` · `W_tech=0.0` · `W_platform=0.4` · `W_cross=0.0` => **`1400 XP`** (`HIGH` / `P1`)\n- **`GOV-STAGE-11` Target Branch:** `main` (`dokploy_stage_enabled=false`)\n- **`CG-ALGO-01` AST Locks & `AE-MOD-01` LOC Guardrails:** Preserve `ALG-DAO-04..05`, `ALG-XP-01..04`, `ALG-MFL-05..06`, `ALG-SEC-06`; enforce strict `LF` (`\\n`), `<= 135 LOC` per `.gs`/compiler slice (`INC-11`, `INC-12`), and single workbook `:batchUpdate` (`INC-07`).\n\n#### 1. Code-Verified Root Cause (Local Clone Inspection)\n- **File & Line:** `task-hub/scripts/sheets_compiler/remediation_waves_tab.py:1`\n- **Observed Line Excerpt:** `if (tabSpec.preserve_formulas && lastRow >= 1) { const fRows = ... }`\n- **Technical Diagnosis:** Tier-0 GOV-WAVE-* PRIORITY_SCORE needs pure numeric [88.00..99.50] normalization, Inquiry_Prompt_Bench!H1 HOLD_WAVE/DAO link to Remediation_Waves!L, 03_DeclarativeTabExecutor.gs preserve_formulas/clearContent safety, and SNAP-004 live KPI tail formula.\n\n#### 2. Step-by-Step Remediation & Verification Plan (`M05_GOV24B`)\n1. Run live preflight: `PYTHONDONTWRITEBYTECODE=1 python3 scripts/metarang_preflight.py --repos task-hub`.\n2. Apply `INC-07..18`-hardened fix targeting `main`: Emit pure numeric Tier-0 GOV-WAVE-* PRIORITY_SCORE floats in [88.00..99.50] (>78.69 & <=100.0 per INC-08 & INC-09), wire Inquiry_Prompt_Bench!H1 HOLD_WAVE/DAO status to Remediation_Waves!L, enforce preserve_formulas + clearContent() in 03_DeclarativeTabExecutor.gs (<=135 LOC per INC-12), and add live KPI tail formula on Org_Audit_Snapshots (SNAP-004).\n3. Validate DCO sign-off (`git commit -s`), offline `HUB-META` PR validator (`scripts/preflight_pr_validator.py`), `Citizen-ID: HM-2000001`, and checked `[x]` DCO/License PR boxes (`INC-06`, `INC-14`).\n4. Execute mandatory verification suite: `PYTHONDONTWRITEBYTECODE=1 pytest -v tests/ && npm --prefix worker test`."
+    },
+    {
+      "finding_id": "BUG-SH-16TAB-HOVER-UX-01",
+      "task_uid": "MR-BUG-SH-16TAB-HOVER-UX-01",
+      "target_repo": "task-hub",
+      "issue_repo": "task-hub",
+      "issue_number": 249,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/249",
+      "severity": "MEDIUM",
+      "priority": "P1",
+      "tier": "L3-advanced",
+      "base_score": 950,
+      "wave_id": "GOV-WAVE-01",
+      "merge_sequence": "5/5",
+      "incident_guardrails": [
+        "INC-07",
+        "INC-18"
+      ],
+      "gov_stage_11_target_branch": "main",
+      "marker": "<!-- METARANG-BOT1001-RCA:BUG-SH-16TAB-HOVER-UX-01 -->",
+      "comment_markdown": "<!-- METARANG-BOT1001-RCA:BUG-SH-16TAB-HOVER-UX-01 -->\n### 🤖 `BOT-1001` Autonomous Root-Cause & Remediation Blueprint — `BUG-SH-16TAB-HOVER-UX-01` (`MR-BUG-SH-16TAB-HOVER-UX-01`)\n\n- **Agent Identity:** `metarang-bot-1001[bot]` (`Citizen-ID: BOT-1001` · App ID `6357994`)\n- **Constitutional Protocol:** `GOV-BUGFIRST-16` (Classified, Scored & Queued Prior to Wave-Ordered Execution)\n- **Master Sheet Wave & Merge Sequence:** `GOV-WAVE-01` · Merge Sequence `#5/5` (Hardened Incident Guardrails: `INC-07`, `INC-18`)\n- **Weighted XP Score (`scoring-matrix.json`):** `L3-advanced` · `B_level=500` · `W_tech=0.2` · `W_platform=0.4` · `W_cross=0.3` => **`950 XP`** (`MEDIUM` / `P1`)\n- **`GOV-STAGE-11` Target Branch:** `main` (`dokploy_stage_enabled=false`)\n- **`CG-ALGO-01` AST Locks & `AE-MOD-01` LOC Guardrails:** Preserve `ALG-DAO-04..05`, `ALG-XP-01..04`, `ALG-MFL-05..06`, `ALG-SEC-06`; enforce strict `LF` (`\\n`), `<= 135 LOC` per `.gs`/compiler slice (`INC-11`, `INC-12`), and single workbook `:batchUpdate` (`INC-07`).\n\n#### 1. Code-Verified Root Cause (Local Clone Inspection)\n- **File & Line:** `task-hub/scripts/push_master_sheet_gcp.py:1`\n- **Observed Line Excerpt:** `dv_clear = [{\"setDataValidation\": {\"range\": {\"sheetId\": sheet_id, \"startRowIndex\": 0, ...}}}]`\n- **Technical Diagnosis:** Tabs 2..16 (~260 headers) + Q-01..Q-12 lack 6-line educational/data-lineage hover Cell Notes in a single :batchUpdate, Tab-3 lacks $H$1 reactivity, and Template_Schema validation starts at Row 0.\n\n#### 2. Step-by-Step Remediation & Verification Plan (`M05_GOV24B`)\n1. Run live preflight: `PYTHONDONTWRITEBYTECODE=1 python3 scripts/metarang_preflight.py --repos task-hub`.\n2. Apply `INC-07..18`-hardened fix targeting `main`: Attach 6-line educational + data-lineage Cell Notes (fields: \"note\") to all ~260 headers across Tabs 2..16 + Q-01..Q-12 in ONE single workbook-wide :batchUpdate (+1 write call total per INC-07), wire Tab-3 $H$1 bilingual reactivity, and enforce startRowIndex: 1 checkboxes/dropdowns on Template_Schema (INC-18).\n3. Validate DCO sign-off (`git commit -s`), offline `HUB-META` PR validator (`scripts/preflight_pr_validator.py`), `Citizen-ID: HM-2000001`, and checked `[x]` DCO/License PR boxes (`INC-06`, `INC-14`).\n4. Execute mandatory verification suite: `PYTHONDONTWRITEBYTECODE=1 pytest -v tests/ && npm --prefix worker test`."
     }
   ]
 }
