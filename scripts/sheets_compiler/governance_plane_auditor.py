@@ -98,6 +98,7 @@ def _reconcile_automations_registry(hub_root: Path, org_root: Path, wf_runs: dic
         aid, host, art = str(rec.get("auto_id") or ""), str(rec.get("host_repo") or "").split(",")[0].strip(), str(rec.get("artifact_path") or "")
         wrun = (wf_runs.get(host) or {}).get(Path(art.split("+")[0].strip()).name if ".yml" in art else "") or {}
         if wrun.get("updated_at"): rec["last_verified_run_utc"] = wrun["updated_at"]
+        if aid == "AUTO-001": rec["loc_or_modules"], rec["linked_task_uid"] = f"{len(_rj(hub_root / 'schema/repo-registry.json').get('repositories') or [])} callers ({len(_rj(hub_root / 'schema/repo-registry.json').get('repositories') or [])}x8-gate)", "MR-BUG-GOV-V2DRIFT-CIACTIONS"
         if aid in ("AUTO-001", "AUTO-006", "AUTO-025") and v2_ok: rec["status_class"], rec["live_health_status"] = "IMPLEMENTED_HEALTHY", v2_lbl
         elif aid in ("AUTO-032", "AUTO-034") and v2_ok: rec["status_class"], rec["live_health_status"] = "IMPLEMENTED_HEALTHY", "HEALTHY (Valid GHA context expressions; @v2 synced)"
         elif aid in ("AUTO-039", "AUTO-059", "AUTO-063", "AUTO-067"):

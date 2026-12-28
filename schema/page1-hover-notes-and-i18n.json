@@ -145,25 +145,25 @@
           "t": "تکمیل‌شده="
         },
         {
-          "f": "B6"
+          "f": "B5"
         },
         {
           "t": "/"
         },
         {
-          "f": "B9"
+          "f": "B8"
         },
         {
           "t": " ("
         },
         {
-          "f": "ROUND(B6*100/MAX(1,B9),1)"
+          "f": "ROUND(B5*100/MAX(1,B8),1)"
         },
         {
           "t": "%)"
         }
       ],
-      "en_expr": "\"Completed=\"&B6&\"/\"&B9&\" (\"&ROUND(B6*100/MAX(1,B9),1)&\"%)\""
+      "en_expr": "\"Completed=\"&B5&\"/\"&B8&\" (\"&ROUND(B5*100/MAX(1,B8),1)&\"%)\""
     },
     "total_verified_xp": {
       "fa_parts": [
@@ -199,16 +199,16 @@
           "t": "در جریان هاب="
         },
         {
-          "f": "(B9-B6)"
+          "f": "(B8-B5)"
         },
         {
           "t": " | تکمیل‌شده="
         },
         {
-          "f": "B6"
+          "f": "B5"
         }
       ],
-      "en_expr": "\"InHub=\"&(B9-B6)&\" | Completed=\"&B6"
+      "en_expr": "\"InHub=\"&(B8-B5)&\" | Completed=\"&B5"
     },
     "forensic_findings_total": {
       "fa_parts": [
@@ -216,16 +216,16 @@
           "t": "باز="
         },
         {
-          "f": "B11"
+          "f": "B10"
         },
         {
           "t": " | بسته‌شده="
         },
         {
-          "f": "B12"
+          "f": "B11"
         }
       ],
-      "en_expr": "\"Open=\"&B11&\" | Closed=\"&B12"
+      "en_expr": "\"Open=\"&B10&\" | Closed=\"&B11"
     },
     "open_forensic_findings": {
       "fa_parts": [
@@ -233,13 +233,13 @@
           "t": "باقی‌مانده="
         },
         {
-          "f": "ROUND(B11*100/MAX(1,B10),1)"
+          "f": "ROUND(B10*100/MAX(1,B9),1)"
         },
         {
           "t": "% از سیاهه کالبدشکافی"
         }
       ],
-      "en_expr": "\"Remaining=\"&ROUND(B11*100/MAX(1,B10),1)&\"% of forensic manifest\""
+      "en_expr": "\"Remaining=\"&ROUND(B10*100/MAX(1,B9),1)&\"% of forensic manifest\""
     },
     "closed_forensic_findings": {
       "fa_parts": [
@@ -247,13 +247,13 @@
           "t": "رفع‌شده="
         },
         {
-          "f": "ROUND(B12*100/MAX(1,B10),1)"
+          "f": "ROUND(B11*100/MAX(1,B9),1)"
         },
         {
           "t": "% از سیاهه کالبدشکافی"
         }
       ],
-      "en_expr": "\"Resolved=\"&ROUND(B12*100/MAX(1,B10),1)&\"% of forensic manifest\""
+      "en_expr": "\"Resolved=\"&ROUND(B11*100/MAX(1,B9),1)&\"% of forensic manifest\""
     },
     "total_open_signals_scored": {
       "fa_parts": [
@@ -309,10 +309,10 @@
           "t": "/"
         },
         {
-          "f": "B16"
+          "f": "B15"
         }
       ],
-      "en_expr": "\"Locked=\"&COUNTIF(Core_Algorithms_Registry!F2:F200,\"LOCKED\")&\"/\"&B16"
+      "en_expr": "\"Locked=\"&COUNTIF(Core_Algorithms_Registry!F2:F200,\"LOCKED\")&\"/\"&B15"
     },
     "abi_and_lockfile_advisories": {
       "fa_parts": [
@@ -354,7 +354,7 @@
           "t": "مستقیم به main="
         },
         {
-          "f": "B19"
+          "f": "B18"
         },
         {
           "t": " | مرحله استیجینگ Dokploy="
@@ -363,7 +363,7 @@
           "f": "COUNTIF(Repo_Registry!J2:J200,\"*stage:*\")"
         }
       ],
-      "en_expr": "\"DirectMain=\"&B19&\" | DokployStaged=\"&COUNTIF(Repo_Registry!J2:J200,\"*stage:*\")"
+      "en_expr": "\"DirectMain=\"&B18&\" | DokployStaged=\"&COUNTIF(Repo_Registry!J2:J200,\"*stage:*\")"
     },
     "hb02_auto_wakeup_policy": {
       "fa_parts": [
@@ -425,7 +425,7 @@
           "t": "موج‌های حکمرانی لایه صفر="
         },
         {
-          "f": "B24"
+          "f": "B23"
         },
         {
           "t": " | کل برش‌ها="
@@ -434,7 +434,7 @@
           "f": "COUNTA(Remediation_Waves!A2:A200)"
         }
       ],
-      "en_expr": "\"Tier0GovWaves=\"&B24&\" | TotalSlices=\"&COUNTA(Remediation_Waves!A2:A200)"
+      "en_expr": "\"Tier0GovWaves=\"&B23&\" | TotalSlices=\"&COUNTA(Remediation_Waves!A2:A200)"
     },
     "tier0_gov_waves_remaining": {
       "fa_parts": [
@@ -560,10 +560,10 @@
           "t": "/"
         },
         {
-          "f": "B32"
+          "f": "B31"
         }
       ],
-      "en_expr": "\"Done in backlog=\"&COUNTIF(Master_Task_Backlog!H2:H500,\"DONE\")&\"/\"&B32"
+      "en_expr": "\"Done in backlog=\"&COUNTIF(Master_Task_Backlog!H2:H500,\"DONE\")&\"/\"&B31"
     },
     "automations_health_rollup": {
       "fa_parts": [

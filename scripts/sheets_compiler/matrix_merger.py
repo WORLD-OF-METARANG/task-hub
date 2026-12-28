@@ -125,7 +125,8 @@ def compute_tab_matrix(tab_spec: dict[str, Any], payload: dict[str, Any], live_r
             if not (kv := (str(sr[src_k]).strip().lower() if src_k < len(sr) else "")):
                 continue
             hit = idx_map.get(kv, -1)
-            is_skipped = hit >= 0 and any(sc in live_hdrs and str(grid[hit][live_hdrs.index(sc)]).strip().upper() == str(sv).upper() for sc, sv in skip_rules.items())
+            is_aln = kv == "ep-aln-00" or ("epic_uid" in headers and str(sr[headers.index("epic_uid")]).strip().upper() == "EP-ALN-00")
+            is_skipped = (not is_aln) and hit >= 0 and any(sc in live_hdrs and str(grid[hit][live_hdrs.index(sc)]).strip().upper() == str(sv).upper() for sc, sv in skip_rules.items())
             row = grid[hit] if hit >= 0 else [""] * w
             for c_i, h_name in enumerate(headers):
                 if h_name not in live_hdrs:

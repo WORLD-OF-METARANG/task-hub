@@ -40,7 +40,11 @@
       "scan_cols": 3,
       "preserve_formulas": true,
       "skip_merged": true,
-      "headers": ["metric_key", "metric_value", "notes"]
+      "headers": [
+        "metric_key",
+        "metric_value",
+        "notes"
+      ]
     },
     {
       "tab_order": 2,
@@ -53,13 +57,26 @@
       "protection_mode": "WAVE_MERGE_TRIGGER_EXCEPTION",
       "unprotected_a1": "P2:P",
       "preserve_cols": [],
-      "preserve_formulas": false,
+      "preserve_formulas": true,
       "headers": [
-        "WAVE_ID", "MERGE_SEQ", "PRIORITY_SCORE", "SCIENCE_BRANCH",
-        "TARGET_REPO", "TARGET_FINDINGS", "REGISTERED_TASK_UIDS", "WAVE_STAGE",
-        "OP_TEST_STATUS", "OP_TEST_SUMMARY", "CI_CHECKS_ROLLUP", "GOV_GATES_VERDICT",
-        "PR_REVIEW_LINK", "EXPECTED_HEAD_SHA", "MERGE_READY_STATE", "MERGE_TRIGGER",
-        "MERGE_EXECUTION_LOG", "LAST_SYNC_UTC"
+        "WAVE_ID",
+        "MERGE_SEQ",
+        "PRIORITY_SCORE",
+        "SCIENCE_BRANCH",
+        "TARGET_REPO",
+        "TARGET_FINDINGS",
+        "REGISTERED_TASK_UIDS",
+        "WAVE_STAGE",
+        "OP_TEST_STATUS",
+        "OP_TEST_SUMMARY",
+        "CI_CHECKS_ROLLUP",
+        "GOV_GATES_VERDICT",
+        "PR_REVIEW_LINK",
+        "EXPECTED_HEAD_SHA",
+        "MERGE_READY_STATE",
+        "MERGE_TRIGGER",
+        "MERGE_EXECUTION_LOG",
+        "LAST_SYNC_UTC"
       ]
     },
     {
@@ -72,12 +89,20 @@
       "data_path": "ledger/sheets/inquiry_prompt_bench.json",
       "protection_mode": "INQUIRY_WORKBENCH_EXCEPTION",
       "unprotected_a1": "B1:B1,G4:H15",
-      "preserve_cols": [6, 7],
+      "preserve_cols": [
+        6,
+        7
+      ],
       "preserve_formulas": true,
       "headers": [
-        "QUESTION_ID", "STEP_STAGE", "ARBITER_AND_LAW_CODES",
-        "HIGH_VALUE_QUESTION_EN", "HIGH_VALUE_QUESTION_FA",
-        "AUTO_WAVE_SIGNAL_CONTEXT", "HUMAN_DECISION", "ARCHITECT_CONSTRAINT_NOTES"
+        "QUESTION_ID",
+        "STEP_STAGE",
+        "ARBITER_AND_LAW_CODES",
+        "HIGH_VALUE_QUESTION_EN",
+        "HIGH_VALUE_QUESTION_FA",
+        "AUTO_WAVE_SIGNAL_CONTEXT",
+        "HUMAN_DECISION",
+        "ARCHITECT_CONSTRAINT_NOTES"
       ]
     },
     {
@@ -92,10 +117,19 @@
       "preserve_cols": [],
       "preserve_formulas": false,
       "headers": [
-        "VOTE_ID", "PROMPT_ID", "WAVE_ID", "DISCUSSION_URL",
-        "GITHUB_VOTER", "CITIZEN_ID", "API_VERIFY_STATUS",
-        "CRAWLED_CITIZEN_SCORE", "CITIZEN_LEVEL_ROLE", "HAD_E_TASAR_CAPACITY",
-        "VOTE_DIRECTION", "EFFECTIVE_VOTE_UNITS", "VOTED_AT_UTC"
+        "VOTE_ID",
+        "PROMPT_ID",
+        "WAVE_ID",
+        "DISCUSSION_URL",
+        "GITHUB_VOTER",
+        "CITIZEN_ID",
+        "API_VERIFY_STATUS",
+        "CRAWLED_CITIZEN_SCORE",
+        "CITIZEN_LEVEL_ROLE",
+        "HAD_E_TASAR_CAPACITY",
+        "VOTE_DIRECTION",
+        "EFFECTIVE_VOTE_UNITS",
+        "VOTED_AT_UTC"
       ]
     },
     {
@@ -109,16 +143,38 @@
       "protection_mode": "SOCIAL_6COL_EXCEPTION",
       "unprotected_a1": "P2:U",
       "publish_lock": "SHEET_PUBLISH_LOCKED",
-      "preserve_cols": [15, 16, 17, 18, 19, 20],
+      "preserve_cols": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
       "preserve_formulas": true,
       "headers": [
-        "canonical_id", "discussion_number", "category_slug", "target_repo",
-        "publish_pipeline_mode", "github_publish_status", "discussion_url",
-        "specialist_citizen_id", "verified_xp_and_sla", "words_en_fa_read_time",
-        "title_en", "title_fa", "full_prose_en", "full_prose_fa",
-        "source_pr_or_issue_url", "linkedin_status_url", "medium_substack_url",
-        "instagram_status_url", "portal_news_url", "youtube_status_url",
-        "metaverse_university_url", "synced_at_utc"
+        "canonical_id",
+        "discussion_number",
+        "category_slug",
+        "target_repo",
+        "publish_pipeline_mode",
+        "github_publish_status",
+        "discussion_url",
+        "specialist_citizen_id",
+        "verified_xp_and_sla",
+        "words_en_fa_read_time",
+        "title_en",
+        "title_fa",
+        "full_prose_en",
+        "full_prose_fa",
+        "source_pr_or_issue_url",
+        "linkedin_status_url",
+        "medium_substack_url",
+        "instagram_status_url",
+        "portal_news_url",
+        "youtube_status_url",
+        "metaverse_university_url",
+        "synced_at_utc"
       ]
     },
     {
@@ -132,9 +188,17 @@
       "protection_mode": "DUAL_WHITELIST_LOCK",
       "preserve_formulas": true,
       "headers": [
-        "repo_id", "org_name", "repo_slug", "full_name", "domain_category",
-        "primary_stack", "governance_mode", "ci_actions_version",
-        "issue_guard_status", "status", "schema_version"
+        "repo_id",
+        "org_name",
+        "repo_slug",
+        "full_name",
+        "domain_category",
+        "primary_stack",
+        "governance_mode",
+        "ci_actions_version",
+        "issue_guard_status",
+        "status",
+        "schema_version"
       ]
     },
     {
@@ -147,14 +211,51 @@
       "data_path": "ledger/sheets/issues_queue.json",
       "protection_mode": "DUAL_WHITELIST_LOCK",
       "preserve_formulas": true,
-      "skip_when_col_equals": { "dispatch_status": "DRAFT" },
-      "strip_prefixes": { "domain": "domain:" },
-      "expand_validation_cols": ["target_repo"],
+      "skip_when_col_equals": {
+        "dispatch_status": "DRAFT"
+      },
+      "strip_prefixes": {
+        "domain": "domain:"
+      },
+      "expand_validation_cols": [
+        "target_repo"
+      ],
       "headers": [
-        "task_uid", "epic_uid", "target_repo", "science_branch", "tier",
-        "base_score", "hub_status", "dispatch_status", "assignee_github",
-        "domain", "citizen_id", "hub_issue_url", "title", "sla_due",
-        "template_version", "depends_on", "source"
+        "task_uid",
+        "epic_uid",
+        "depends_on",
+        "handoff_artifact",
+        "hub_status",
+        "dispatch_status",
+        "dispatch_at",
+        "target_repo",
+        "shared_repos",
+        "domain",
+        "tier",
+        "tech_status",
+        "b_level",
+        "w_tech",
+        "w_platform",
+        "w_cross",
+        "base_score",
+        "skills_tags",
+        "title",
+        "arch_microdata_json",
+        "body_markdown",
+        "fanout_mode",
+        "progress_ratio",
+        "target_directory",
+        "directory_rationale",
+        "estimated_days",
+        "sla_due",
+        "assignee_github",
+        "citizen_id",
+        "hub_issue_url",
+        "target_issue_url",
+        "error_log",
+        "science_branch",
+        "template_version",
+        "source"
       ]
     },
     {
@@ -167,11 +268,21 @@
       "data_path": "ledger/sheets/repo_readmes_master.json",
       "protection_mode": "DUAL_WHITELIST_LOCK",
       "preserve_cols": [],
-      "preserve_formulas": false,
+      "preserve_formulas": true,
       "headers": [
-        "repo_id", "repo_slug", "full_name", "science_branch", "ci_profile",
-        "audit_version", "stability_score_pct", "forensic_stage", "dossier_status",
-        "readme_pr_status", "locales_synced", "microdata_schema", "readme_url",
+        "repo_id",
+        "repo_slug",
+        "full_name",
+        "science_branch",
+        "ci_profile",
+        "audit_version",
+        "stability_score_pct",
+        "forensic_stage",
+        "dossier_status",
+        "readme_pr_status",
+        "locales_synced",
+        "microdata_schema",
+        "readme_url",
         "synced_at_utc"
       ]
     },
@@ -188,10 +299,18 @@
       "protection_mode": "DUAL_WHITELIST_LOCK",
       "preserve_formulas": true,
       "headers": [
-        "snapshot_id", "audit_version", "executed_at_utc", "total_repositories",
-        "total_layer_checks", "org_mean_readiness_pct", "operational_flows_health_pct",
-        "composite_org_health_pct", "forensic_dossiers_staged", "readme_7lang_progress",
-        "k6_perf_module_status", "notes"
+        "snapshot_id",
+        "audit_version",
+        "executed_at_utc",
+        "total_repositories",
+        "total_layer_checks",
+        "org_mean_readiness_pct",
+        "operational_flows_health_pct",
+        "composite_org_health_pct",
+        "forensic_dossiers_staged",
+        "readme_7lang_progress",
+        "k6_perf_module_status",
+        "notes"
       ]
     },
     {
@@ -206,12 +325,25 @@
       "preserve_cols": [],
       "preserve_formulas": true,
       "headers": [
-        "rank", "profile_id_or_login", "citizen_id_status", "github_login",
-        "career_tier", "repos_contributed_count", "live_tasks_count",
-        "live_prs_count", "historical_tasks_count", "kpi_type", "kpi_score_100",
-        "live_xp", "historical_verified_xp", "supervisor_arbiter_xp",
-        "active_penalties_xp", "appeal_status", "net_total_xp",
-        "profile_github_url", "updated_at_utc"
+        "rank",
+        "profile_id_or_login",
+        "citizen_id_status",
+        "github_login",
+        "career_tier",
+        "repos_contributed_count",
+        "live_tasks_count",
+        "live_prs_count",
+        "historical_tasks_count",
+        "kpi_type",
+        "kpi_score_100",
+        "live_xp",
+        "historical_verified_xp",
+        "supervisor_arbiter_xp",
+        "active_penalties_xp",
+        "appeal_status",
+        "net_total_xp",
+        "profile_github_url",
+        "updated_at_utc"
       ]
     },
     {
@@ -225,10 +357,20 @@
       "protection_mode": "DUAL_WHITELIST_LOCK",
       "preserve_formulas": true,
       "headers": [
-        "finding_id", "task_uid", "severity", "priority", "target_repo",
-        "domain", "tier", "status", "self_remediation_state",
-        "attributed_author", "xp_penalty_label", "rca_escalation_link",
-        "forensic_dossier_url", "location"
+        "finding_id",
+        "task_uid",
+        "severity",
+        "priority",
+        "target_repo",
+        "domain",
+        "tier",
+        "status",
+        "self_remediation_state",
+        "attributed_author",
+        "xp_penalty_label",
+        "rca_escalation_link",
+        "forensic_dossier_url",
+        "location"
       ]
     },
     {
@@ -243,9 +385,18 @@
       "preserve_cols": [],
       "preserve_formulas": true,
       "headers": [
-        "historical_task_uid", "repo_slug", "science_branch", "capability_domain",
-        "feature_module", "tier", "delivery_type", "title_en", "title_fa",
-        "proportional_authors", "effective_pool_xp", "evolves_from_anchor",
+        "historical_task_uid",
+        "repo_slug",
+        "science_branch",
+        "capability_domain",
+        "feature_module",
+        "tier",
+        "delivery_type",
+        "title_en",
+        "title_fa",
+        "proportional_authors",
+        "effective_pool_xp",
+        "evolves_from_anchor",
         "completed_at_utc"
       ]
     },
@@ -261,9 +412,17 @@
       "preserve_cols": [],
       "preserve_formulas": true,
       "headers": [
-        "algo_id", "category", "source_repo", "title_en", "symbol_name",
-        "invariant_locked", "time_complexity", "space_complexity",
-        "test_coverage_status", "permalink", "sha256_ast_fingerprint",
+        "algo_id",
+        "category",
+        "source_repo",
+        "title_en",
+        "symbol_name",
+        "invariant_locked",
+        "time_complexity",
+        "space_complexity",
+        "test_coverage_status",
+        "permalink",
+        "sha256_ast_fingerprint",
         "verified_at_utc"
       ]
     },
@@ -279,9 +438,18 @@
       "preserve_cols": [],
       "preserve_formulas": false,
       "headers": [
-        "active", "schema_version", "template_id", "template_name",
-        "field_key", "parser_key", "field_level", "field_type",
-        "field_label", "placeholder", "options", "required"
+        "active",
+        "schema_version",
+        "template_id",
+        "template_name",
+        "field_key",
+        "parser_key",
+        "field_level",
+        "field_type",
+        "field_label",
+        "placeholder",
+        "options",
+        "required"
       ]
     },
     {
@@ -294,17 +462,37 @@
       "data_path": "ledger/sheets/master_task_backlog.json",
       "protection_mode": "DUAL_WHITELIST_LOCK",
       "preserve_cols": [],
-      "preserve_formulas": false,
+      "preserve_formulas": true,
       "headers": [
-        "queue_order", "task_uid", "epic_uid", "origin_era",
-        "lifecycle_status_tag", "refactor_action_mode", "execution_wave",
-        "critical_path", "time_slot_bucket", "estimated_days",
-        "window_day_range", "depends_on", "unmet_deps", "downstream_unlocks",
-        "target_repo", "shared_repos", "hub_template_id", "tier",
-        "base_score", "verified_xp", "title", "evidence_links",
-        "ceo_intake_notes", "publish_vault_gate", "xp_award_policy",
-        "dependency_root_cause", "handoff_io_doc_contract",
-        "threejs_repo_light_zone", "live_merge_sync_targets"
+        "queue_order",
+        "task_uid",
+        "epic_uid",
+        "origin_era",
+        "lifecycle_status_tag",
+        "refactor_action_mode",
+        "execution_wave",
+        "critical_path",
+        "time_slot_bucket",
+        "estimated_days",
+        "window_day_range",
+        "depends_on",
+        "unmet_deps",
+        "downstream_unlocks",
+        "target_repo",
+        "shared_repos",
+        "hub_template_id",
+        "tier",
+        "base_score",
+        "verified_xp",
+        "title",
+        "evidence_links",
+        "ceo_intake_notes",
+        "publish_vault_gate",
+        "xp_award_policy",
+        "dependency_root_cause",
+        "handoff_io_doc_contract",
+        "threejs_repo_light_zone",
+        "live_merge_sync_targets"
       ]
     },
     {
@@ -317,12 +505,21 @@
       "data_path": "ledger/sheets/automations_registry.json",
       "protection_mode": "DUAL_WHITELIST_LOCK",
       "preserve_cols": [],
-      "preserve_formulas": false,
+      "preserve_formulas": true,
       "headers": [
-        "auto_id", "status_class", "platform_layer", "host_repo",
-        "artifact_path", "loc_or_modules", "trigger_events",
-        "cron_schedule_utc", "secrets_and_bindings", "process_details_fa",
-        "last_verified_run_utc", "live_health_status", "heartbeat_sla_rule",
+        "auto_id",
+        "status_class",
+        "platform_layer",
+        "host_repo",
+        "artifact_path",
+        "loc_or_modules",
+        "trigger_events",
+        "cron_schedule_utc",
+        "secrets_and_bindings",
+        "process_details_fa",
+        "last_verified_run_utc",
+        "live_health_status",
+        "heartbeat_sla_rule",
         "linked_task_uid"
       ]
     }

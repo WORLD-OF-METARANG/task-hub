@@ -1,13 +1,13 @@
-"""EN-Only Uncluttered Two-Tier Dashboard_Summary Builder & SHOW_ALL 6-Chart Sheets Specs (<= 110 LOC)."""
+"""Two-Tier Dashboard_Summary Builder & Bilingual SHOW_ALL 6-Chart Sheets Specs (<= 115 LOC)."""
 from __future__ import annotations
 
 from typing import Any
 
 from sheets_compiler.dashboard_feeder_formulas import build_dynamic_tier2_feeders, build_dynamic_zone_b_rows
 from sheets_compiler.dashboard_formulas import SIBLING_FORMULAS, ZONE_A_NOTE_FORMULAS, build_zone_a_rows, build_zone_d_sci_rows, sealed_formula_set
-from sheets_compiler.dashboard_theme import CHART_SERIES_PALETTE, NAVY, WHITE, build_navy_teal_theme_requests
+from sheets_compiler.dashboard_theme import CHART_SERIES_PALETTE, NAVY, TEAL, WHITE, build_navy_teal_theme_requests
 from sheets_compiler.inquiry_prompt_tab import INQUIRY_SEALED_FORMULAS
-from sheets_compiler.page1_hover_and_i18n import ASCII_TO_UTF8_MAP, BANNER_BILINGUAL_SUBTITLES, PAGE1_SEALED_FORMULAS, build_h1_capsule_and_hover_requests
+from sheets_compiler.page1_hover_and_i18n import ASCII_TO_UTF8_MAP, BANNER_BILINGUAL_SUBTITLES, LANG_IR, PAGE1_SEALED_FORMULAS, build_h1_capsule_and_hover_requests
 from sheets_compiler.workbook_tab_formulas import WORKBOOK_SEALED_FORMULAS
 
 DASH_COLS = 8
@@ -32,13 +32,13 @@ def _precompute_sealed_formulas() -> frozenset[str]:
 SEALED_CONSTANT_FROZENSET: frozenset[str] = _precompute_sealed_formulas()
 SEALED_FORMULAS: frozenset[str] = SEALED_CONSTANT_FROZENSET
 _SEALED_FORMULAS: frozenset[str] = SEALED_CONSTANT_FROZENSET
-CHART_DEFS: list[tuple[int, str, str, str, str, str, list[tuple[int, str]]]] = [
-    (1001, "FEEDER_BETA_POSTERIORS", "SCI-01..08 Bayesian Gate Credibility & 95% CI", "COMBO", "Science Branch", "Credibility", [(1, "COLUMN"), (2, "LINE"), (3, "LINE")]),
-    (1002, "FEEDER_MARKOV_LIFECYCLE", "Absorbing Markov Lifecycle & 24h SLA Breach Hazard", "COLUMN", "Lifecycle State", "Probability", [(2, "COLUMN"), (3, "COLUMN")]),
-    (1003, "FEEDER_DAG_CASCADE", "DAG Cascade Risk vs Architectural Blast Radius (BRI)", "COMBO", "Repository", "Risk Score (0-100)", [(1, "COLUMN"), (2, "COLUMN"), (3, "LINE")]),
-    (1004, "FEEDER_BURNDOWN_FAN", "Monte-Carlo Technical Debt Burn-Down Fan (P50/P80/P95)", "AREA", "Horizon", "Open Findings", [(1, "AREA"), (2, "AREA"), (3, "AREA"), (4, "AREA")]),
-    (1005, "FEEDER_SHANNON_ENTROPY", "Shannon Specialist Entropy & Algorithmic Density", "COMBO", "Science Branch", "Entropy / Density", [(1, "COLUMN"), (2, "LINE")]),
-    (1006, "FEEDER_ZSCORE_CONTROL", "7-Metric Governance Z-Score Control (+/-2s & +/-3s)", "LINE", "Governance Metric", "Z-Score (Sigma)", [(1, "LINE"), (2, "LINE"), (3, "LINE"), (4, "LINE"), (5, "LINE")]),
+CHART_DEFS: list[tuple[int, str, str, str, str, str, str, list[tuple[int, str]]]] = [
+    (1001, "FEEDER_BETA_POSTERIORS", "SCI-01..08 Bayesian Gate Credibility & 95% CI", "اعتبار بیزی شاخه‌های علمی SCI-01..08 و بازه اطمینان ۹۵٪", "COMBO", "شاخه علمی / Science Branch", "اعتبار / Credibility", [(1, "COLUMN"), (2, "LINE"), (3, "LINE")]),
+    (1002, "FEEDER_MARKOV_LIFECYCLE", "Absorbing Markov Lifecycle & 24h SLA Breach Hazard", "چرخه مارکوف جذب‌کننده و نرخ خطر نقض SLA در ۲۴ ساعت", "COLUMN", "وضعیت چرخه / Lifecycle State", "احتمال / Probability", [(2, "COLUMN"), (3, "COLUMN")]),
+    (1003, "FEEDER_DAG_CASCADE", "DAG Cascade Risk vs Architectural Blast Radius (BRI)", "ریسک آبشاری گراف وابستگی در برابر شعاع اثر معماری (BRI)", "COMBO", "مخزن / Repository", "امتیاز ریسک / Risk Score (0-100)", [(1, "COLUMN"), (2, "COLUMN"), (3, "LINE")]),
+    (1004, "FEEDER_BURNDOWN_FAN", "Monte-Carlo Technical Debt Burn-Down Fan (P50/P80/P95)", "پیش‌بینی مونت‌کارلو فرونشست بدهی فنی (P50/P80/P95)", "AREA", "افق زمانی / Horizon", "یافته‌های باز / Open Findings", [(1, "AREA"), (2, "AREA"), (3, "AREA"), (4, "AREA")]),
+    (1005, "FEEDER_SHANNON_ENTROPY", "Shannon Specialist Entropy & Algorithmic Density", "آنتروپی شانون متخصصان و تراکم الگوریتم‌های قفل‌شده", "COMBO", "شاخه علمی / Science Branch", "آنتروپی و تراکم / Entropy & Density", [(1, "COLUMN"), (2, "LINE")]),
+    (1006, "FEEDER_ZSCORE_CONTROL", "7-Metric Governance Z-Score Control (+/-2s & +/-3s)", "نمودار کنترل امتیاز Z هفت شاخص حاکمیتی (±2σ و ±3σ)", "LINE", "شاخص حاکمیت / Governance Metric", "انحراف معیار / Z-Score (Sigma)", [(1, "LINE"), (2, "LINE"), (3, "LINE"), (4, "LINE"), (5, "LINE")]),
 ]
 
 
@@ -77,6 +77,7 @@ def build_dashboard_v3_rows(
 
 def build_dashboard_visual_requests(sheet_id: int, matrix: list[list[Any]], sheet_meta: dict[str, Any]) -> list[dict[str, Any]]:
     idx_map = {str(r[0]): i for i, r in enumerate(matrix) if r and str(r[0])}
+    is_ir = bool(matrix and len(matrix[0]) > 7 and str(matrix[0][7]).strip() == LANG_IR)
     reqs = build_navy_teal_theme_requests(sheet_id, matrix, sheet_meta)
     t2_s = idx_map.get("TIER_2_STATISTICAL_FEEDERS_START", 0)
     if t2_s > 0 and len(matrix) > t2_s:
@@ -85,11 +86,12 @@ def build_dashboard_visual_requests(sheet_id: int, matrix: list[list[Any]], shee
     cids = {int(c["chartId"]) for c in (sheet_meta.get("charts") or []) if "chartId" in c}
     zc_r = idx_map.get("ZONE_C_EMBEDDED_CHARTS_DECK", 30) + 1
     f_bounds = sorted(idx_map[t] for _, t, *_ in CHART_DEFS if t in idx_map) + [len(matrix)]
-    for p_i, (cid, tag, title, ctype, x_l, y_l, cols) in enumerate(CHART_DEFS):
+    for p_i, (cid, tag, en_t, fa_t, ctype, x_l, y_l, cols) in enumerate(CHART_DEFS):
         tr, sr = idx_map[tag], idx_map[tag] + 1
         er = next(x for x in f_bounds if x > tr)
         ser = [{"series": {"sourceRange": {"sources": [{"sheetId": sheet_id, "startRowIndex": sr, "endRowIndex": er, "startColumnIndex": ci, "endColumnIndex": ci + 1}]}}, "targetAxis": "LEFT_AXIS", "colorStyle": {"rgbColor": CHART_SERIES_PALETTE[si % len(CHART_SERIES_PALETTE)]}, **({"type": st} if ctype == "COMBO" else {})} for si, (ci, st) in enumerate(cols)]
-        spec = {"title": title, "hiddenDimensionStrategy": "SHOW_ALL", "backgroundColorStyle": {"rgbColor": WHITE}, "titleTextFormat": {"foregroundColorStyle": {"rgbColor": NAVY}, "bold": True, "fontSize": 10}, "basicChart": {"chartType": ctype, "legendPosition": "BOTTOM_LEGEND", "headerCount": 1, "axis": [{"position": "BOTTOM_AXIS", "title": x_l}, {"position": "LEFT_AXIS", "title": y_l}], "domains": [{"domain": {"sourceRange": {"sources": [{"sheetId": sheet_id, "startRowIndex": sr, "endRowIndex": er, "startColumnIndex": 0, "endColumnIndex": 1}]}}}], "series": ser}}
+        pri_t, sub_t = (fa_t, en_t) if is_ir else (en_t, fa_t)
+        spec = {"title": pri_t, "subtitle": sub_t, "hiddenDimensionStrategy": "SHOW_ALL", "backgroundColorStyle": {"rgbColor": WHITE}, "titleTextFormat": {"foregroundColorStyle": {"rgbColor": NAVY}, "bold": True, "fontSize": 10}, "subtitleTextFormat": {"foregroundColorStyle": {"rgbColor": TEAL}, "bold": False, "fontSize": 9}, "basicChart": {"chartType": ctype, "legendPosition": "BOTTOM_LEGEND", "headerCount": 1, "axis": [{"position": "BOTTOM_AXIS", "title": x_l}, {"position": "LEFT_AXIS", "title": y_l}], "domains": [{"domain": {"sourceRange": {"sources": [{"sheetId": sheet_id, "startRowIndex": sr, "endRowIndex": er, "startColumnIndex": 0, "endColumnIndex": 1}]}}}], "series": ser}}
         pos = {"overlayPosition": {"anchorCell": {"sheetId": sheet_id, "rowIndex": zc_r + (p_i // 2) * 7, "columnIndex": (p_i % 2) * 4}, "offsetXPixels": 12, "offsetYPixels": 10, "widthPixels": 660, "heightPixels": 272}}
         reqs.extend([{"updateChartSpec": {"chartId": cid, "spec": spec}}, {"updateEmbeddedObjectPosition": {"objectId": cid, "newPosition": pos, "fields": "*"}}] if cid in cids else [{"addChart": {"chart": {"chartId": cid, "spec": spec, "position": pos}}}])
     reqs.extend(build_h1_capsule_and_hover_requests(sheet_id, matrix, sheet_meta))

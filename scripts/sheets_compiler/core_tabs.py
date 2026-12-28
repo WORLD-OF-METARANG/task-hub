@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from sheets_compiler.issues_queue_35col import build_issues_queue_35col_rows
 from sheets_compiler.operational_tabs import normalize_fleet_text
 
 ORG_NAME = "WORLD-OF-METARANG"
@@ -147,83 +148,10 @@ def build_repo_registry_rows(reg_doc: dict[str, Any]) -> list[list[Any]]:
 
 
 def build_issues_queue_rows(
-    tasks_doc: dict[str, Any],
-    comp_doc: dict[str, Any],
-    rca_doc: dict[str, Any],
-    allowed_domains: list[str],
-    n_repos: int = 0,
-    forensic_doc: dict[str, Any] | None = None,
-    dispatch_doc: dict[str, Any] | None = None,
+    tasks_doc: dict[str, Any], comp_doc: dict[str, Any], rca_doc: dict[str, Any], allowed_domains: list[str],
+    n_repos: int = 0, forensic_doc: dict[str, Any] | None = None, dispatch_doc: dict[str, Any] | None = None,
 ) -> list[list[Any]]:
-    comp_by_uid: dict[str, list[dict[str, Any]]] = {}
-    for c in comp_doc.get("completions") or []:
-        u = str(c.get("task_uid") or "").strip().upper()
-        if u:
-            comp_by_uid.setdefault(u, []).append(c)
-
-    seen_uids: set[str] = set()
-    rows: list[list[Any]] = []
-    for t in tasks_doc.get("tasks") or []:
-        uid = str(t.get("task_uid") or "").strip().upper()
-        issue_num = int(t.get("issue_number") or 0)
-        if not uid or (issue_num < 74 and not uid.startswith("MR-RCA-")):
-            continue
-        seen_uids.add(uid)
-        comps = comp_by_uid.get(uid) or []
-        done = str(t.get("stage") or "").lower() == "completed" or str(t.get("hub_status") or "").upper() == "COMPLETED" or bool(comps)
-        slug = strip_org(t.get("target_repo") or "task-hub")
-        rows.append([
-            uid,
-            t.get("epic_uid") or "",
-            f"{ORG_NAME}/{slug}",
-            t.get("science_branch") or "",
-            t.get("tier") or "L4-architect",
-            t.get("base_score") or 1000,
-            "COMPLETED" if done else (t.get("hub_status") or "IN_HUB"),
-            "COMPLETED" if done else "DISPATCHED_MIRRORED",
-            t.get("assignee_github") or (comps[0].get("github") if comps else "hosseinqadiri"),
-            normalize_domain(str(t.get("domain") or ""), str(t.get("science_branch") or ""), allowed_domains),
-            t.get("citizen_id") or (comps[0].get("citizen_id") if comps else "HM-2000001"),
-            t.get("issue_url") or "",
-            normalize_fleet_text(str(t.get("title") or f"[{uid}]"), n_repos),
-            t.get("sla_due") or "",
-            t.get("template_version") or "v2.3.0",
-            ", ".join(t.get("depends_on") or []) if isinstance(t.get("depends_on"), list) else str(t.get("depends_on") or ""),
-            t.get("source") or "task-hub",
-        ])
-
-    for rec in (rca_doc.get("records") or {}).values():
-        uid = str(rec.get("task_uid") or "").strip().upper()
-        if not uid or uid in seen_uids:
-            continue
-        slug = strip_org(str(rec.get("source_issue") or "task-hub").split("#")[0])
-        rows.append([
-            uid, "EP-INFRA-00", f"{ORG_NAME}/{slug}", "devops-cybersecurity", "L3-advanced",
-            700, "IN_HUB", "DISPATCHED_MIRRORED", "hosseinqadiri", "devops", "HM-2000001",
-            rec.get("master_issue_url") or "", f"[{uid}] RCA Escalation ({rec.get('source_issue', '')})",
-            rec.get("sla_due_on") or "", "v2.3.0", "", "rca-engine",
-        ])
-        seen_uids.add(uid)
-    disp_map = (dispatch_doc or {}).get("dispatched") or {}
-    for bug in (forensic_doc or {}).get("issues") or []:
-        fid, uid = str(bug.get("finding_id") or "").strip(), str(bug.get("task_uid") or "").strip().upper()
-        if not uid or uid in seen_uids or not fid.startswith(("GOV-PLANE-", "BUG-")):
-            continue
-        d_rec = disp_map.get(uid) or disp_map.get(str(bug.get("task_uid") or "")) or {}
-        if str(d_rec.get("github_issue_state") or "").upper() == "CLOSED" or uid in comp_by_uid:
-            continue
-        seen_uids.add(uid)
-        slug = strip_org(bug.get("target_repo") or bug.get("sub_repo") or "task-hub")
-        dom = normalize_domain(str(bug.get("domain") or "devops"), "", allowed_domains)
-        i_url = str(bug.get("issue_url") or d_rec.get("sub_issue_url") or f"https://github.com/{ORG_NAME}/{slug}/issues")
-        rows.append([
-            uid, str(bug.get("epic_uid") or "EP-ORG-AUDIT-00"), f"{ORG_NAME}/{slug}", f"{dom}-governance",
-            str(bug.get("tier") or "L3-advanced"), int(bug.get("base_score") or 700), "IN_HUB", "DISPATCHED_MIRRORED",
-            "hosseinqadiri", dom, "HM-2000001", i_url,
-            normalize_fleet_text(str(bug.get("title") or f"[BUG] [{uid}] {fid}"), n_repos),
-            "", "v2.3.0", "", "forensic-bug-manifest",
-        ])
-    return rows
+    return build_issues_queue_35col_rows(tasks_doc, comp_doc, rca_doc, allowed_domains, n_repos=n_repos, forensic_doc=forensic_doc, dispatch_doc=dispatch_doc)
 
 
 def build_readmes_and_audit_rows(

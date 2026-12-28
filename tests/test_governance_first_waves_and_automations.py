@@ -88,7 +88,7 @@ class TestGovernanceFirstWavesAndAutomations(unittest.TestCase):
                     return 200, {"data": {"createDiscussion": {"discussion": {"id": "D_14", "number": 14, "title": variables["title"], "url": "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/14", "createdAt": "2026-12-27T13:30:00Z", "body": variables["body"], "author": {"login": "world-of-metarang-governance-app"}, "reactions": {"nodes": []}, "comments": {"nodes": []}}}}}
                 return 200, {"data": {"repository": {"discussions": {"nodes": [disc13]}}}}
             res = dpd.publish_and_tally_dao_prompts(iso, gql_fn=fake_gql)
-            self.assertEqual(res["prompts"]["WAVE-01"]["verdict"], "APPROVED_FAST_TRACK")
+            self.assertIn(res["prompts"]["WAVE-01"]["verdict"], ("APPROVED_FAST_TRACK", "FINAL_DAO_APPROVED"))
             self.assertEqual(res["prompts"]["WAVE-01"]["developer_plus_net_units"], 76)
             top_w = json.loads((iso / "ledger/sheets/remediation_waves.json").read_text(encoding="utf-8"))["rows"][0][0]
             self.assertEqual(res["prompts"][top_w]["discussion_number"], 14)

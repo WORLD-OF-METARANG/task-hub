@@ -36,7 +36,7 @@ def load_inquiry_questions(hub_root: Path | None = None) -> list[tuple[str, str,
 
 def build_inquiry_formulas(q_count: int) -> tuple[str, str, int, int]:
     last_q, p_row = 3 + max(1, q_count), 6 + max(1, q_count)
-    f_h1 = f'=IF(COUNTIF(G4:G{last_q},"HOLD_WAVE")>0,"HELD_BY_ARCHITECT",IF(COUNTIF(G4:G{last_q},"CONFIRMED")={q_count},"READY_FOR_EXECUTION","AWAITING_STEP_REVIEW"))'
+    f_h1 = f'=IF(COUNTIF(G4:G{last_q},"HOLD_WAVE")>0,"HELD_BY_ARCHITECT",IF(IFERROR(SUMIFS(DAO_Prompt_Votes!L$2:L$200,DAO_Prompt_Votes!C$2:C$200,B1),0)<0,"BLOCKED_BY_DAO_VETO",IF(COUNTIF(G4:G{last_q},"CONFIRMED")={q_count},"READY_FOR_EXECUTION",IF(IFERROR(SUMIFS(DAO_Prompt_Votes!L$2:L$200,DAO_Prompt_Votes!C$2:C$200,B1),0)>=18,"READY_DAO_FAST_TRACK","AWAITING_STEP_REVIEW"))))'
     f_prompt = (
         f'=IF(COUNTIF(G4:G{last_q},"HOLD_WAVE")>0,"[WAVE HELD BY ARCHITECT] Resolve HOLD_WAVE items in G4:H{last_q} for "&B1&" ("&D1&") before execution.",'
         'TEXTJOIN(CHAR(10),TRUE,"ROLE: Decentralized Wave Remediation Architect (Constitution v2.9.0)","TARGET_WAVE: "&B1&" | COUPLED_REPOS: "&D1&" | MAX_PRIORITY_SCORE: "&F1&" | READINESS: "&H1,'
@@ -47,7 +47,7 @@ def build_inquiry_formulas(q_count: int) -> tuple[str, str, int, int]:
 
 
 def build_banner_and_baseline_formulas(last_q: int, c_r1: int) -> tuple[str, str]:
-    f_c17 = f'="SYNTHESIZED_FROM_"&B$1&"_AND_Q01_Q"&COUNTA(A4:A{last_q})'
+    f_c17 = f'=IF(Dashboard_Summary!$H$1="🇮🇷 IR","سنتزشده از "&B$1&" و گیت‌های Q-01..Q-"&COUNTA(A4:A{last_q})&" | آمادگی: "&H$1,"SYNTHESIZED_FROM_"&B$1&"_AND_Q01_Q"&COUNTA(A4:A{last_q})&" | READINESS="&H$1)'
     f_b19 = (
         '=TEXTJOIN(CHAR(10),TRUE,"ROLE: Decentralized Wave Remediation Architect (Constitution v2.9.0)",'
         f'"BASELINE_TARGET_WAVE: "&B$1&" | COUPLED_REPOS: "&D$1&" | MAX_PRIORITY_SCORE: "&F$1&" | DAO_VERDICT: "&D${c_r1}&" (units="&H${c_r1}&")",'
@@ -79,13 +79,14 @@ def build_reactive_context_and_dao_formulas(c_r1: int = 21, c_r2: int = 22) -> t
 
 
 _DEFAULT_QS = load_inquiry_questions()
+FORMULA_A2_BANNER = '=IF(Dashboard_Summary!$H$1="🇮🇷 IR","میز داوری ۱۲گانه پیش‌پرواز موج ("&B$1&") — وضعیت آمادگی: "&H$1&" | تغییر زبان از سلول H1 صفحه اول","12-Step Wave Preflight Inquiry Workbench ("&B$1&") — Readiness: "&H$1&" | Toggle language via Page-1 H1")'
 FORMULA_D1 = '=IFERROR(TEXTJOIN(", ",TRUE,FILTER(Remediation_Waves!E2:E200,Remediation_Waves!A2:A200=B1)),"NONE")'
 FORMULA_F1 = "=IFERROR(MAX(FILTER(Remediation_Waves!C2:C200,Remediation_Waves!A2:A200=B1)),0)"
 FORMULA_H1, FORMULA_LIVE_PROMPT, LAST_Q_ROW_1IDX, PROMPT_ROW_1IDX = build_inquiry_formulas(len(_DEFAULT_QS))
 FORMULA_B16 = FORMULA_LIVE_PROMPT
 FORMULA_C17, FORMULA_B19 = build_banner_and_baseline_formulas(LAST_Q_ROW_1IDX, PROMPT_ROW_1IDX + 3)
 _DEF_COL_F, _DEF_DAO_R1, _DEF_DAO_R2 = build_reactive_context_and_dao_formulas(PROMPT_ROW_1IDX + 3, PROMPT_ROW_1IDX + 4)
-INQUIRY_SEALED_FORMULAS: frozenset[str] = frozenset({FORMULA_D1, FORMULA_F1, FORMULA_H1, FORMULA_LIVE_PROMPT, FORMULA_C17, FORMULA_B19, *_DEF_COL_F} | {str(x) for x in (_DEF_DAO_R1 + _DEF_DAO_R2) if str(x).startswith("=")})
+INQUIRY_SEALED_FORMULAS: frozenset[str] = frozenset({FORMULA_A2_BANNER, FORMULA_D1, FORMULA_F1, FORMULA_H1, FORMULA_LIVE_PROMPT, FORMULA_C17, FORMULA_B19, *_DEF_COL_F} | {str(x) for x in (_DEF_DAO_R1 + _DEF_DAO_R2) if str(x).startswith("=")})
 
 
 def build_inquiry_prompt_bench_rows(
@@ -99,7 +100,7 @@ def build_inquiry_prompt_bench_rows(
     col_f, dao_r1, dao_r2 = build_reactive_context_and_dao_formulas(p_row + 3, p_row + 4)
     waves = reconciled.get("waves") or []
     top = waves[0] if waves else {"wave_id": "WAVE-01"}
-    grid: list[list[Any]] = [["ACTIVE_TARGET_WAVE", str(top["wave_id"]), "COUPLED_REPOS", FORMULA_D1, "MAX_PRIORITY_SCORE", FORMULA_F1, "INQUIRY_READINESS", f_h1], [""] * 8, INQUIRY_TABLE_HEADERS[:]]
+    grid: list[list[Any]] = [["ACTIVE_TARGET_WAVE", str(top["wave_id"]), "COUPLED_REPOS", FORMULA_D1, "MAX_PRIORITY_SCORE", FORMULA_F1, "INQUIRY_READINESS", f_h1], [FORMULA_A2_BANNER, *[""] * 7], INQUIRY_TABLE_HEADERS[:]]
     for idx, (qid, stg, laws, q_en, q_fa) in enumerate(questions):
         grid.append([qid, stg, laws, q_en, q_fa, col_f[idx] if idx < len(col_f) else col_f[-1], "PENDING_HUMAN_REVIEW", ""])
     grid.extend([[""] * 8, ["GENERATED_EXECUTION_PROMPT_BELOW_INQUIRY", "LIVE_STEP_BY_STEP_ANTIGRAVITY_PROMPT", f_c17, "", "", "", "", ""], ["LIVE_SYNTHESIZED_PROMPT", f_prompt, "", "", "", "", "", ""], ["BASELINE_WAVE01_PROMPT", f_b19, "", "", "", "", "", ""], [""] * 8, dao_r1, dao_r2])

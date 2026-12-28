@@ -1,11 +1,12 @@
 """16-Tab Title-Resolved Sheet Sync, TEXT-Formatted Remediation_Waves & Dynamic Inquiry_Prompt_Bench (<= 130 LOC)."""
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import hashlib, hmac, http.client, json, os, time, urllib.parse
 from typing import Any
 
 from sheets_compiler.gcp_auth import parse_a1_unprotected_range, sheets_api_request
-from sheets_compiler.inquiry_prompt_tab import DECISION_ENUM, FORMULA_B16, FORMULA_B19, FORMULA_C17, FORMULA_D1, FORMULA_F1, FORMULA_H1, LAST_Q_ROW_1IDX, PROMPT_ROW_1IDX
+from sheets_compiler.inquiry_prompt_tab import DECISION_ENUM, FORMULA_A2_BANNER, FORMULA_B16, FORMULA_B19, FORMULA_C17, FORMULA_D1, FORMULA_F1, FORMULA_H1, LAST_Q_ROW_1IDX, PROMPT_ROW_1IDX
 from sheets_compiler.workbook_tab_formulas import rw_formulas
 
 
@@ -79,7 +80,7 @@ def sync_remediation_waves_tab(spreadsheet_id: str, sheet_id: int, token: str, p
                     row[7], row[12], row[13], row[14], row[15], row[16] = new_st, lr[12], lr[13], new_st, False, msg
                 elif msg:
                     row[15], row[16] = False, msg
-        row[15] = False; out_rows.append(row)
+        row[15] = False; row[17] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"); out_rows.append(row)
     matrix = [list(payload["headers"])] + out_rows
     req_fn("POST", spreadsheet_id, f"/values/{urllib.parse.quote('Remediation_Waves!A1:Z250')}:clear", token, {})
     if len(matrix) >= 2:
@@ -113,7 +114,7 @@ def sync_inquiry_prompt_bench_tab(spreadsheet_id: str, sheet_id: int, token: str
     wst, _ = req_fn("PUT", spreadsheet_id, f"/values/{urllib.parse.quote(f'Inquiry_Prompt_Bench!A1:H{len(grid)}')}?valueInputOption=RAW", token, {"range": f"Inquiry_Prompt_Bench!A1:H{len(grid)}", "majorDimension": "ROWS", "values": grid})
     if wst != 200:
         return wst
-    f_data = [{"range": "Inquiry_Prompt_Bench!D1", "values": [[FORMULA_D1]]}, {"range": "Inquiry_Prompt_Bench!F1", "values": [[FORMULA_F1]]}, {"range": "Inquiry_Prompt_Bench!H1", "values": [[f_h1]]}, {"range": f"Inquiry_Prompt_Bench!B{p_row_1idx}", "values": [[f_prompt]]}, {"range": f"Inquiry_Prompt_Bench!C{p_row_1idx-1}", "values": [[f_c17]]}, {"range": f"Inquiry_Prompt_Bench!B{p_row_1idx+1}", "values": [[f_b19]]}, {"range": f"Inquiry_Prompt_Bench!F4:F{q_end}", "values": [[str(grid[r][5])] for r in range(3, min(q_end, len(grid)))]}] + ([{"range": f"Inquiry_Prompt_Bench!A{p_row_1idx+3}:H{p_row_1idx+4}", "values": [grid[p_row_1idx + 2], grid[p_row_1idx + 3]]}] if len(grid) >= p_row_1idx + 4 else [])
+    f_data = [{"range": "Inquiry_Prompt_Bench!D1", "values": [[FORMULA_D1]]}, {"range": "Inquiry_Prompt_Bench!F1", "values": [[FORMULA_F1]]}, {"range": "Inquiry_Prompt_Bench!H1", "values": [[f_h1]]}, {"range": f"Inquiry_Prompt_Bench!B{p_row_1idx}", "values": [[f_prompt]]}, {"range": f"Inquiry_Prompt_Bench!C{p_row_1idx-1}", "values": [[f_c17]]}, {"range": f"Inquiry_Prompt_Bench!B{p_row_1idx+1}", "values": [[f_b19]]}, {"range": f"Inquiry_Prompt_Bench!F4:F{q_end}", "values": [[str(grid[r][5])] for r in range(3, min(q_end, len(grid)))]}] + ([{"range": f"Inquiry_Prompt_Bench!A{p_row_1idx+3}:H{p_row_1idx+4}", "values": [grid[p_row_1idx + 2], grid[p_row_1idx + 3]]}] if len(grid) >= p_row_1idx + 4 else []) + [{"range": "Inquiry_Prompt_Bench!A2", "values": [[str(grid[1][0]) if (len(grid) > 1 and grid[1] and str(grid[1][0]).startswith("=")) else FORMULA_A2_BANNER]]}]
     req_fn("POST", spreadsheet_id, "/values:batchUpdate", token, {"valueInputOption": "USER_ENTERED", "data": f_data})
     w_vals, d_vals = [{"userEnteredValue": w} for w in (wave_ids or ["WAVE-01"])], [{"userEnteredValue": d} for d in DECISION_ENUM]
     reqs: list[dict[str, Any]] = [{"unmergeCells": {"range": m}} for m in (merges or [])] + [{"updateSheetProperties": {"properties": {"sheetId": sheet_id, "gridProperties": {"frozenRowCount": 3}}, "fields": "gridProperties.frozenRowCount"}}, {"repeatCell": {"range": {"sheetId": sheet_id, "startRowIndex": 0, "endRowIndex": len(grid), "startColumnIndex": 0, "endColumnIndex": 8}, "cell": {"userEnteredFormat": {"wrapStrategy": "WRAP"}}, "fields": "userEnteredFormat.wrapStrategy"}}, {"mergeCells": {"range": {"sheetId": sheet_id, "startRowIndex": p_row_1idx - 1, "endRowIndex": p_row_1idx, "startColumnIndex": 1, "endColumnIndex": 8}, "mergeType": "MERGE_ALL"}}, {"mergeCells": {"range": {"sheetId": sheet_id, "startRowIndex": p_row_1idx, "endRowIndex": p_row_1idx + 1, "startColumnIndex": 1, "endColumnIndex": 8}, "mergeType": "MERGE_ALL"}}, {"setDataValidation": {"range": {"sheetId": sheet_id, "startRowIndex": 0, "endRowIndex": 1, "startColumnIndex": 1, "endColumnIndex": 2}, "rule": {"condition": {"type": "ONE_OF_LIST", "values": w_vals}, "strict": True, "showCustomUi": True}}}, {"setDataValidation": {"range": {"sheetId": sheet_id, "startRowIndex": 3, "endRowIndex": q_end, "startColumnIndex": 6, "endColumnIndex": 7}, "rule": {"condition": {"type": "ONE_OF_LIST", "values": d_vals}, "strict": True, "showCustomUi": True}}}]

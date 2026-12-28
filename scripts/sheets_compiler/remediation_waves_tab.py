@@ -114,7 +114,7 @@ def build_remediation_waves_rows(reconciled: dict[str, Any], exec_state: dict[st
             prev_done = prev_done and (ready_st in ("MERGED", "STAGED_ON_STAGING"))
             rca = str((cards.get(repo) or {}).get("inline_card") or "")
             op_sum = f"{'[QUEUED_BEHIND_GOV_WAVES] ' if (is_prod_q and ready_st != 'MERGED') else ''}{len(f_ids)} findings ({'/'.join(sevs)}){f'; TH-04={chr(44).join(sorted(leases[repo]))}' if repo in leases else ''}{f' | {rca}' if rca else ''}"
-            rows.append([wid, f"{idx}/{len(w_repos)}", round(float(r_max.get(repo, 0.0)), 2), classify_sci_branch(repo), repo, ", ".join(f_ids), ", ".join(t_uids), stage, op_st, op_sum, ci_r, gov_v, pr_url, head_sha, ready_st, False, log_txt, now_iso])
+            rows.append([wid, f"{idx}/{len(w_repos)}", (round(min(99.5, 88.0 + float(r_max.get(repo, 0.0)) * 0.14), 2) if wid.startswith("GOV-WAVE-") else round(min(87.5, float(r_max.get(repo, 0.0))), 2)), classify_sci_branch(repo), repo, ", ".join(f_ids), ", ".join(t_uids), stage, op_st, op_sum, ci_r, gov_v, pr_url, head_sha, ready_st, False, log_txt, now_iso])
     return rows
 
 
