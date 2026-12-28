@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "task_uid": "MR-GOV-DAO-PROMPT-VOTING-01",
-  "content_sha256": "d9b2f8b56b4c6dc852f30795ef703630560555e5ff543dc3e86a992e2be3a749",
+  "content_sha256": "f19b30fb49445a1c3df740e3a979c24417eee1d483fee942217ec803071fb0dc",
   "prompts": {
     "WAVE-01": {
       "prompt_id": "PROMPT-WAVE-01",
@@ -15,7 +15,7 @@
       "prompt_sha256": "ec73b09704d5206d47bd3102bbe6b9bd36c64cc00c30f283bb79dc5e9f667f08",
       "published_at_utc": "2026-12-27T08:00:04Z",
       "expires_at_utc": "2026-12-28T08:00:04Z",
-      "verdict": "APPROVED_FAST_TRACK",
+      "verdict": "FINAL_DAO_APPROVED",
       "developer_plus_net_units": 76,
       "total_net_units": 76,
       "voter_count": 1,
@@ -36,6 +36,11 @@
           "voted_at_utc": "2026-12-27T12:44:39Z",
           "developer_plus": true
         }
+      ],
+      "coupled_repos": [
+        "core-microservices",
+        "sso-core",
+        "faqhub-api"
       ]
     },
     "GOV-WAVE-01": {
@@ -71,6 +76,30 @@
           "voted_at_utc": "2026-12-27T14:35:03Z",
           "developer_plus": true
         }
+      ],
+      "coupled_repos": []
+    },
+    "GOV-WAVE-02": {
+      "prompt_id": "PROMPT-GOV-WAVE-02",
+      "wave_id": "GOV-WAVE-02",
+      "repository": "WORLD-OF-METARANG/dao-governance",
+      "category_slug": "public-decisions",
+      "discussion_id": "D_kwDOVN18Ns4AspXI",
+      "discussion_number": 19,
+      "discussion_url": "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/19",
+      "author_login": "world-of-metarang-governance-app",
+      "prompt_sha256": "c0f4dc00881fa28acc844a5ada39a5a1fd847173484f2562aee01044b73ee6e6",
+      "published_at_utc": "2026-12-28T06:44:24Z",
+      "expires_at_utc": "2026-12-29T06:44:24Z",
+      "verdict": "PENDING_24H_DAO_VOTE",
+      "developer_plus_net_units": 0,
+      "total_net_units": 0,
+      "voter_count": 0,
+      "votes": [],
+      "coupled_repos": [
+        "audit-engine",
+        "core-algorithms",
+        "code-graph"
       ]
     }
   }

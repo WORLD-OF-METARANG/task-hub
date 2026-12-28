@@ -17,9 +17,24 @@
     "EFFECTIVE_VOTE_UNITS",
     "VOTED_AT_UTC"
   ],
-  "row_count": 2,
+  "row_count": 3,
   "col_count": 13,
   "rows": [
+    [
+      "GENESIS-GOV-WAVE-02",
+      "PROMPT-GOV-WAVE-02",
+      "GOV-WAVE-02",
+      "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/19",
+      "world-of-metarang-governance-app[bot]",
+      "SYSTEM-DAO",
+      "GENESIS_READY",
+      0,
+      "L13 (LegislatorTarget)",
+      16369,
+      "AWAITING_VOTES",
+      0,
+      "2026-12-28T06:44:24Z"
+    ],
     [
       "VOTE-GOV-WAVE-01-HOSSEINQADIRI",
       "PROMPT-GOV-WAVE-01",
@@ -32,7 +47,7 @@
       "L6 (Merchant)",
       76,
       "APPROVE",
-      "=IF(K2=\"APPROVE\",J2,IF(K2=\"VETO\",-J2,0))",
+      "=IF(K3=\"APPROVE\",J3,IF(K3=\"VETO\",-J3,0))",
       "2026-12-27T14:35:03Z"
     ],
     [
@@ -47,9 +62,9 @@
       "L6 (Merchant)",
       76,
       "APPROVE",
-      "=IF(K3=\"APPROVE\",J3,IF(K3=\"VETO\",-J3,0))",
+      "=IF(K4=\"APPROVE\",J4,IF(K4=\"VETO\",-J4,0))",
       "2026-12-27T12:44:39Z"
     ]
   ],
-  "sha256": "8551cd75bc772f5c0a0acc33d254394d3e11680e28abe7048ec2abe1d88ae5b7"
+  "sha256": "2a55f6e9f0cebec5c288fc1acf7bf452f3192db40066a1a29f379965a0ff3e9a"
 }

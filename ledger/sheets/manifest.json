@@ -65,9 +65,9 @@
       "sheet_name": "Remediation_Waves",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/remediation_waves.json",
-      "row_count": 36,
+      "row_count": 35,
       "col_count": 18,
-      "sha256": "820da2bcd1f0642676cafb768a5436bde36e95cfceb35c1ab2bdc5daa67ecad7"
+      "sha256": "d114316abce519f1bed4a41e3a6b0a1ce43c217e3a75663be1ed11f2386e7517"
     },
     {
       "tab_order": 3,
@@ -77,7 +77,7 @@
       "data_path": "ledger/sheets/inquiry_prompt_bench.json",
       "row_count": 22,
       "col_count": 8,
-      "sha256": "641b745ce5af7db1c754f1faf5646678fd6eb0a7122e044490fc157fd8cbe1b6"
+      "sha256": "a55586f241373bdb5efda41a234f3334d4e96d155b6b5a24f2ec3e66d44f2613"
     },
     {
       "tab_order": 4,
@@ -85,9 +85,9 @@
       "sheet_name": "DAO_Prompt_Votes",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/dao_prompt_votes.json",
-      "row_count": 2,
+      "row_count": 3,
       "col_count": 13,
-      "sha256": "8551cd75bc772f5c0a0acc33d254394d3e11680e28abe7048ec2abe1d88ae5b7"
+      "sha256": "2a55f6e9f0cebec5c288fc1acf7bf452f3192db40066a1a29f379965a0ff3e9a"
     },
     {
       "tab_order": 5,
@@ -115,9 +115,9 @@
       "sheet_name": "Issues_Queue",
       "strategy": "UPSERT_BY_KEY",
       "data_path": "ledger/sheets/issues_queue.json",
-      "row_count": 118,
+      "row_count": 113,
       "col_count": 35,
-      "sha256": "47a9a66b3abc1f1a341dd186aa5078c5e9c9e80264afcb5f861803074463ab98"
+      "sha256": "1428fc053c65c95f4d4a7a788a32765cefc8d26a2433bc4d7ee8ba03aefe82db"
     },
     {
       "tab_order": 8,
@@ -157,7 +157,7 @@
       "data_path": "ledger/sheets/forensic_bugs_tracker.json",
       "row_count": 245,
       "col_count": 14,
-      "sha256": "bcfba6919febafb06a46b7364a91da9c2f967c0bf03cace82b65a5d605edab1a"
+      "sha256": "27d8f1b9485be5fc9daf8495c4e2d684075491d4cad29cadd4010def9477cd59"
     },
     {
       "tab_order": 12,
@@ -207,8 +207,8 @@
       "data_path": "ledger/sheets/automations_registry.json",
       "row_count": 85,
       "col_count": 14,
-      "sha256": "b3f2c8209cfc353ac0c404b6172dd3abd131f141ceade582f5b6cbd408fe7ecc"
+      "sha256": "10304b67db8626672fb2e89c55ec084a853687a76eeb57ff87ed540a8a09c4c7"
     }
   ],
-  "manifest_sha256": "cac860d3de0172f2ea331ef933fd0ef48d9903f2639d05260011340110a9098e"
+  "manifest_sha256": "f7cc82b08cf3f75715eddf5a783f9de4889f8e92f898acfd82d4ccd8de5bd77f"
 }
