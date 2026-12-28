@@ -38,7 +38,7 @@ def compute_repo_topological_order(repos: list[str], edges_list: list[list[str]]
 def _cluster_wave_pool(
     cands: list[str], prefix: str, peers: dict[str, set[str]], r_max: dict[str, float],
     topo: dict[str, int], by_r: dict[str, list[dict[str, Any]]], leases: dict[str, list[str]],
-    rank_map: dict[str, int] | None = None,
+    rank_map: dict[str, int] | None = None, start_idx: int = 1,
 ) -> list[dict[str, Any]]:
     pool, waves = set(cands), []
     while pool:
@@ -52,7 +52,7 @@ def _cluster_wave_pool(
         pool.difference_update(chosen)
         wi = [x for r in chosen for x in by_r[r]]
         uids = sorted({x["task_uid"] for x in wi if x.get("task_uid")} | {u for r in chosen for u in leases.get(r, [])})
-        waves.append({"wave_id": f"{prefix}-{len(waves)+1:02d}", "tier": "TIER_0_GOVERNANCE" if rank_map is not None else "TIER_1_PRODUCT", "repos": chosen, "repo_count": len(chosen), "max_criticality_score": round(max(r_max[c] for c in chosen), 2), "open_findings_count": len(wi), "primary_sci_branch": classify_sci_branch(seed), "root_gap_summary": f"{len(wi)} open signals ({', '.join(chosen)})", "official_task_uids": uids[:8]})
+        waves.append({"wave_id": f"{prefix}-{start_idx+len(waves):02d}", "tier": "TIER_0_GOVERNANCE" if rank_map is not None else "TIER_1_PRODUCT", "repos": chosen, "repo_count": len(chosen), "max_criticality_score": round(max(r_max[c] for c in chosen), 2), "open_findings_count": len(wi), "primary_sci_branch": classify_sci_branch(seed), "root_gap_summary": f"{len(wi)} open signals ({', '.join(chosen)})", "official_task_uids": uids[:8]})
     return waves
 
 
@@ -104,7 +104,10 @@ def reconcile_signals_and_waves(
     r_max = {r: max(float(x["criticality_score"]) for x in items) for r, items in by_r.items()}
     gov_cands = sorted([r for r in r_max if r in gov_ranks], key=lambda r: (gov_ranks[r], topo.get(r, 999), -r_max[r], r))
     prod_cands = [r for r, _ in sorted(((r, sc) for r, sc in r_max.items() if r not in gov_ranks), key=lambda kv: (-kv[1], kv[0]))]
-    waves = _cluster_wave_pool(gov_cands, "GOV-WAVE", peers, r_max, topo, by_r, leases, rank_map=gov_ranks) + _cluster_wave_pool(prod_cands, "WAVE", peers, r_max, topo, by_r, leases)
+    dao_p = _rj(hub_root / "ledger/dao_prompt_votes.json").get("prompts") or {}
+    g_idx = 1
+    while f"GOV-WAVE-{g_idx:02d}" in dao_p and ((cr := (dao_p[f"GOV-WAVE-{g_idx:02d}"] or {}).get("coupled_repos")) and not (set(cr) & set(gov_cands)) or (g_idx == 1 and not cr and gov_cands and min(gov_ranks[r] for r in gov_cands) > 5)): g_idx += 1
+    waves = _cluster_wave_pool(gov_cands, "GOV-WAVE", peers, r_max, topo, by_r, leases, rank_map=gov_ranks, start_idx=g_idx) + _cluster_wave_pool(prod_cands, "WAVE", peers, r_max, topo, by_r, leases)
     signals.update({"open_findings": scored, "total_open_signals_scored": len(scored), "repo_topological_order": topo})
     signals.setdefault("forensic_summary", {})["open_total"] = len(scored)
     signals["forensic_summary"]["open_by_severity"] = {sv: sum(1 for f in scored if f.get("severity") == sv) for sv in ("CRITICAL", "HIGH", "MEDIUM", "LOW")}

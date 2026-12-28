@@ -73,6 +73,8 @@ def reconcile_closures(
     acc_doc = json.loads(acc_path.read_text(encoding="utf-8")) if acc_path.is_file() else {"records": []}
 
     dispatched = disp_doc.setdefault("dispatched", {})
+    gov_dispatched = disp_doc.setdefault("gov_bug_intake_dispatched", {})
+    combined_dispatched = {**dispatched, **gov_dispatched}
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     ledger_done: dict[str, str] = {}
@@ -85,16 +87,17 @@ def reconcile_closures(
         if u and str(rec.get("remediation_status") or "").strip().upper() in ("SELF_REMEDIATED", "REMEDIATED_BY_PEER"):
             ledger_done.setdefault(u, now_iso)
 
-    gh_closed = gh_closed_override if gh_closed_override is not None else (fetch_github_closed_sub_issues(dispatched) if live_github else {})
+    gh_closed = gh_closed_override if gh_closed_override is not None else (fetch_github_closed_sub_issues(combined_dispatched) if live_github else {})
     for u, dt in gh_closed.items():
         ledger_done.setdefault(u.upper(), dt)
 
     updated_dispatch: list[str] = []
-    for uid, rec in dispatched.items():
-        if uid.upper() in ledger_done and str(rec.get("github_issue_state") or "").upper() != "CLOSED":
-            rec["github_issue_state"] = "CLOSED"
-            rec["reconciled_closed_at"] = ledger_done[uid.upper()]
-            updated_dispatch.append(uid)
+    for store in (dispatched, gov_dispatched):
+        for uid, rec in store.items():
+            if uid.upper() in ledger_done and str(rec.get("github_issue_state") or "").upper() != "CLOSED":
+                rec["github_issue_state"] = "CLOSED"
+                rec["reconciled_closed_at"] = ledger_done[uid.upper()]
+                updated_dispatch.append(uid)
 
     updated_tasks: list[str] = []
     for t in ti_doc.get("tasks") or []:

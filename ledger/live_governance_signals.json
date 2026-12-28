@@ -4,13 +4,13 @@
   "snapshot_at_utc": "2026-12-28T05:30:41Z",
   "forensic_summary": {
     "total_tracked": 228,
-    "closed_verified": 66,
-    "open_forensic": 162,
-    "open_total": 168,
+    "closed_verified": 71,
+    "open_forensic": 157,
+    "open_total": 163,
     "open_by_severity": {
       "CRITICAL": 29,
-      "HIGH": 94,
-      "MEDIUM": 43,
+      "HIGH": 90,
+      "MEDIUM": 42,
       "LOW": 2
     }
   },
@@ -1944,56 +1944,6 @@
       "status": "CREATED_AND_ATTACHED"
     },
     {
-      "finding_id": "BUG-TH-FBT-ROWREF-01",
-      "task_uid": "MR-BUG-TH-FBT-ROWREF-01",
-      "severity": "HIGH",
-      "priority": "P1",
-      "repo": "task-hub",
-      "domain": "devops",
-      "status": "CREATED_AND_ATTACHED",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/231"
-    },
-    {
-      "finding_id": "BUG-TH-HUBMETA-PREFLIGHT-01",
-      "task_uid": "MR-BUG-TH-HUBMETA-PREFLIGHT-01",
-      "severity": "HIGH",
-      "priority": "P1",
-      "repo": "task-hub",
-      "domain": "devops",
-      "status": "CREATED_AND_ATTACHED",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/232"
-    },
-    {
-      "finding_id": "GOV-PLANE-ADMINLOCK-TASKHUB",
-      "task_uid": "MR-BUG-GOV-ADMINLOCK-TASKHUB",
-      "severity": "HIGH",
-      "priority": "P1",
-      "repo": "task-hub",
-      "domain": "devops",
-      "status": "CREATED_AND_ATTACHED",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/233"
-    },
-    {
-      "finding_id": "GOV-PLANE-STD-TASKHUB",
-      "task_uid": "MR-BUG-GOV-STD-TASKHUB",
-      "severity": "HIGH",
-      "priority": "P1",
-      "repo": "task-hub",
-      "domain": "devops",
-      "status": "CREATED_AND_ATTACHED",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/234"
-    },
-    {
-      "finding_id": "GOV-PLANE-MONOLITH-TASKHUB",
-      "task_uid": "MR-BUG-GOV-MONOLITH-TASKHUB",
-      "severity": "MEDIUM",
-      "priority": "P1",
-      "repo": "task-hub",
-      "domain": "devops",
-      "status": "CREATED_AND_ATTACHED",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/235"
-    },
-    {
       "finding_id": "GOV-PLANE-STALERPT-AUDITENGIN",
       "task_uid": "MR-BUG-GOV-STALERPT-AUDITENGIN",
       "severity": "HIGH",
@@ -2174,7 +2124,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "fc553af6253f4e93ccdfbc34d5aa82a296152177fd6c5f6c47217dbe4ee721af",
+  "signals_sha256": "8a0171e78db712a43e3027a6177c36c8866efe621c488f62d7fda8fa7fb0dc88",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
@@ -3010,7 +2960,7 @@
     ],
     "audit_sha256": "ca4908b5b603934df11b528b2fa96a7ed7bda1bdfddaa8aa3382d5ebbe042ac7"
   },
-  "total_open_signals_scored": 168,
+  "total_open_signals_scored": 163,
   "repo_topological_order": {
     "i18n-engine": 0,
     "blockchain-abi": 1,

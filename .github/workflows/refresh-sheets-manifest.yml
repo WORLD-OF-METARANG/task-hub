@@ -91,7 +91,7 @@ jobs:
             fi
             PYTHONPATH=scripts PYTHONDONTWRITEBYTECODE=1 python3 -B -m sheets_compiler.remediation_waves_tab --record-env
             if [ -n "${GH_TOKEN:-}" ]; then
-              PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/reconcile_forensic_bug_closures.py --live-github || true
+              PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/reconcile_forensic_bug_closures.py --live-github && PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/compile_sheets_manifest.py || true
               PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/dao_prompt_discussions.py --publish-and-tally || true
             fi
             PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/apps_script_ops.py --collect-logs

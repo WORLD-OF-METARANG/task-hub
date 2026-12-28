@@ -66,7 +66,8 @@ class TestGovernanceFirstWavesAndAutomations(unittest.TestCase):
         open_gov_repos = {f["repo"] for f in sig["open_findings"] if f["repo"] in gov_slugs}
         self.assertEqual({rw[i][4] for i in gov_idxs}, open_gov_repos)
         self.assertEqual(sum(len([x for x in str(r[5]).split(",") if x.strip()]) for r in rw), sig["total_open_signals_scored"])
-        self.assertEqual(ipb[0][1], "GOV-WAVE-01")
+        self.assertTrue(str(rw[0][0]).startswith("GOV-WAVE-"))
+        self.assertEqual(ipb[0][1], rw[0][0])
 
         qids = [str(q["question_id"]) for q in json.loads((HUB_ROOT / "ledger/inquiry_questions_bank.json").read_text(encoding="utf-8"))["questions"]]
         w1_sha, _ = dpd.compute_canonical_prompt_sha256("WAVE-01", rw, qids)
@@ -89,7 +90,8 @@ class TestGovernanceFirstWavesAndAutomations(unittest.TestCase):
             res = dpd.publish_and_tally_dao_prompts(iso, gql_fn=fake_gql)
             self.assertEqual(res["prompts"]["WAVE-01"]["verdict"], "APPROVED_FAST_TRACK")
             self.assertEqual(res["prompts"]["WAVE-01"]["developer_plus_net_units"], 76)
-            self.assertEqual(res["prompts"]["GOV-WAVE-01"]["discussion_number"], 14)
+            top_w = json.loads((iso / "ledger/sheets/remediation_waves.json").read_text(encoding="utf-8"))["rows"][0][0]
+            self.assertEqual(res["prompts"][top_w]["discussion_number"], 14)
 
 
 if __name__ == "__main__":
