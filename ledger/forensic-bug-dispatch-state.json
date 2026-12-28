@@ -3385,10 +3385,11 @@
       "w_cross": 0.0,
       "base_score": 1400,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 231,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/231",
-      "dispatched_at_utc": "2026-12-27T22:47:00Z"
+      "dispatched_at_utc": "2026-12-27T22:47:00Z",
+      "reconciled_closed_at": "2026-12-28T06:27:10Z"
     },
     "MR-BUG-TH-HUBMETA-PREFLIGHT-01": {
       "task_uid": "MR-BUG-TH-HUBMETA-PREFLIGHT-01",
@@ -3404,10 +3405,11 @@
       "w_cross": 0.0,
       "base_score": 1400,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 232,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/232",
-      "dispatched_at_utc": "2026-12-27T22:47:00Z"
+      "dispatched_at_utc": "2026-12-27T22:47:00Z",
+      "reconciled_closed_at": "2026-12-28T06:27:11Z"
     },
     "MR-BUG-GOV-ADMINLOCK-EXECUTIVES": {
       "task_uid": "MR-BUG-GOV-ADMINLOCK-EXECUTIVES",
@@ -3423,10 +3425,11 @@
       "w_cross": 0.15,
       "base_score": 800,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 34,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/executive-specs/issues/34",
-      "dispatched_at_utc": "2026-12-27T22:47:00Z"
+      "dispatched_at_utc": "2026-12-27T22:47:00Z",
+      "reconciled_closed_at": "2026-12-28T05:29:45Z"
     },
     "MR-BUG-GOV-V2DRIFT-CIACTIONS": {
       "task_uid": "MR-BUG-GOV-V2DRIFT-CIACTIONS",
@@ -3442,10 +3445,11 @@
       "w_cross": 0.15,
       "base_score": 1550,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 65,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/ci-actions/issues/65",
-      "dispatched_at_utc": "2026-12-27T22:47:00Z"
+      "dispatched_at_utc": "2026-12-27T22:47:00Z",
+      "reconciled_closed_at": "2026-12-28T05:46:43Z"
     },
     "MR-BUG-GOV-MONOLITH-CIACTIONS": {
       "task_uid": "MR-BUG-GOV-MONOLITH-CIACTIONS",
@@ -3461,10 +3465,11 @@
       "w_cross": 0.0,
       "base_score": 700,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 66,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/ci-actions/issues/66",
-      "dispatched_at_utc": "2026-12-27T22:47:00Z"
+      "dispatched_at_utc": "2026-12-27T22:47:00Z",
+      "reconciled_closed_at": "2026-12-28T05:46:43Z"
     },
     "MR-BUG-GOV-ADMINLOCK-TASKHUB": {
       "task_uid": "MR-BUG-GOV-ADMINLOCK-TASKHUB",
@@ -3480,10 +3485,11 @@
       "w_cross": 0.15,
       "base_score": 800,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 233,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/233",
-      "dispatched_at_utc": "2026-12-27T22:47:00Z"
+      "dispatched_at_utc": "2026-12-27T22:47:00Z",
+      "reconciled_closed_at": "2026-12-28T06:27:11Z"
     },
     "MR-BUG-GOV-STD-TASKHUB": {
       "task_uid": "MR-BUG-GOV-STD-TASKHUB",
@@ -3499,10 +3505,11 @@
       "w_cross": 0.0,
       "base_score": 1400,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 234,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/234",
-      "dispatched_at_utc": "2026-12-27T22:47:00Z"
+      "dispatched_at_utc": "2026-12-27T22:47:00Z",
+      "reconciled_closed_at": "2026-12-28T06:27:12Z"
     },
     "MR-BUG-GOV-MONOLITH-TASKHUB": {
       "task_uid": "MR-BUG-GOV-MONOLITH-TASKHUB",
@@ -3518,10 +3525,11 @@
       "w_cross": 0.0,
       "base_score": 700,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 235,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/235",
-      "dispatched_at_utc": "2026-12-27T22:47:00Z"
+      "dispatched_at_utc": "2026-12-27T22:47:00Z",
+      "reconciled_closed_at": "2026-12-28T06:27:12Z"
     },
     "MR-BUG-GOV-STALERPT-AUDITENGIN": {
       "task_uid": "MR-BUG-GOV-STALERPT-AUDITENGIN",

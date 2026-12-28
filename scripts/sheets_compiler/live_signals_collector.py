@@ -84,7 +84,7 @@ def collect_live_governance_signals(
     prev = _rj(sig_path)
     sib = _scan_siblings(org_root, repos) if has_sib else (prev.get("sibling_snapshot") or _scan_siblings(org_root, repos))
 
-    open_f = [{"finding_id": r[0], "task_uid": r[1], "severity": r[2], "priority": r[3], "repo": r[4], "domain": r[5], "status": r[7]} for r in forensic_rows if str(r[7]) not in CLOSED_STATES]
+    open_f = [{"finding_id": r[0], "task_uid": r[1], "severity": r[2], "priority": r[3], "repo": r[4], "domain": r[5], "status": r[7]} for r in forensic_rows if str(r[7]) not in CLOSED_STATES and not str(r[0]).startswith("INC-")]
     abi_p = sib.get("contract_abi_parity") or {}
     if abi_p.get("shared_sdk_missing_abis") or abi_p.get("abi_bundle_sha_drift"):
         open_f.append({"finding_id": "LIVE-ABI-SDK-PARITY", "task_uid": "MR-FIX-SHARED-SEC-SDK-03", "severity": "CRITICAL", "priority": "P0", "repo": "shared-sdk", "domain": "blockchain", "status": "LIVE_SIGNAL_OPEN"})
@@ -109,7 +109,7 @@ def collect_live_governance_signals(
             (breached if rem_h < 0 else risk_24h if rem_h <= 24.0 else []).append(str(t.get("task_uid") or ""))
 
     mons = hb_spec.get("monitors") or []
-    forensic_open_only = sum(1 for r in forensic_rows if str(r[7]) not in CLOSED_STATES)
+    forensic_open_only = sum(1 for r in forensic_rows if str(r[7]) not in CLOSED_STATES and not str(r[0]).startswith("INC-"))
     doc: dict[str, Any] = {
         "schema_version": "TELEMETRY_SCHEMA_V3", "active_repositories_count": len(repos), "snapshot_at_utc": now_iso,
         "forensic_summary": {"total_tracked": len(forensic_rows), "closed_verified": len(forensic_rows) - forensic_open_only, "open_forensic": forensic_open_only, "open_total": len(open_f), "open_by_severity": sev_c},

@@ -3309,7 +3309,7 @@
       "task-hub",
       "devops",
       "L4-architect",
-      "CREATED_AND_ATTACHED",
+      "COMPLETED",
       "=IF(H207=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H207=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H207=\"COMPLETED\",H207=\"SKIPPED_ALREADY_CLOSED\",H207=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "WORLD-OF-METARANG Governance Audit",
       "0.0 XP (Proactive Gov-Plane Intake)",
@@ -3325,7 +3325,7 @@
       "task-hub",
       "devops",
       "L4-architect",
-      "CREATED_AND_ATTACHED",
+      "COMPLETED",
       "=IF(H208=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H208=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H208=\"COMPLETED\",H208=\"SKIPPED_ALREADY_CLOSED\",H208=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "WORLD-OF-METARANG Governance Audit",
       "0.0 XP (Proactive Gov-Plane Intake)",
@@ -3389,7 +3389,7 @@
       "task-hub",
       "devops",
       "L3-advanced",
-      "CREATED_AND_ATTACHED",
+      "COMPLETED",
       "=IF(H212=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H212=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H212=\"COMPLETED\",H212=\"SKIPPED_ALREADY_CLOSED\",H212=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "WORLD-OF-METARANG Governance Audit",
       "0.0 XP (Proactive Gov-Plane Intake)",
@@ -3405,7 +3405,7 @@
       "task-hub",
       "devops",
       "L4-architect",
-      "CREATED_AND_ATTACHED",
+      "COMPLETED",
       "=IF(H213=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H213=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H213=\"COMPLETED\",H213=\"SKIPPED_ALREADY_CLOSED\",H213=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "WORLD-OF-METARANG Governance Audit",
       "0.0 XP (Proactive Gov-Plane Intake)",
@@ -3421,7 +3421,7 @@
       "task-hub",
       "devops",
       "L3-advanced",
-      "CREATED_AND_ATTACHED",
+      "COMPLETED",
       "=IF(H214=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H214=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H214=\"COMPLETED\",H214=\"SKIPPED_ALREADY_CLOSED\",H214=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "WORLD-OF-METARANG Governance Audit",
       "0.0 XP (Proactive Gov-Plane Intake)",
@@ -3670,5 +3670,5 @@
       "[HALTED-LOCK LESSON] Missing Offline HUB-META & DCO/License Checkbox Preflight Check Before PR Open (PR #229 Run 52177865406) | GUARDRAIL: Registered BUG-TH-HUBMETA-PREFLIGHT-01 (task-hub#232) under G"
     ]
   ],
-  "sha256": "1080391bdfe8a3b7557038f7d57ee9573e6e4d4dda7aff9ddef8d20ebf8b9c68"
+  "sha256": "e0d2f8823c03c8261df9eeb0ec52e28f8b27900bb85f0dba64b7b91ff01d0544"
 }

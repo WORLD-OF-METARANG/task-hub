@@ -116,7 +116,7 @@ def publish_and_tally_dao_prompts(hub_root: Path = HUB_ROOT, token: str = "", wa
                 call_gql(UPDATE_M, {"id": hit["id"], "body": build_discussion_markdown(wid, psha, pdt.strftime("%Y-%m-%dT%H:%M:%SZ"), (pdt + timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ"), questions, synth, spec)})
             if hit:
                 tallied = tally_discussion_votes(wid, hit, psha, hub_root, repo_name=repo_name, category_slug=cat_slug, allow_network=(gql_fn is None))
-                prompts[wid] = {**tallied, "votes": prev_p["votes"], "voter_count": prev_p["voter_count"], "developer_plus_net_units": prev_p["developer_plus_net_units"], "total_net_units": prev_p["total_net_units"], "verdict": prev_p["verdict"]} if (not tallied["votes"] and prev_p.get("votes")) else tallied
+                prompts[wid] = {**( {**tallied, "votes": prev_p["votes"], "voter_count": prev_p["voter_count"], "developer_plus_net_units": prev_p["developer_plus_net_units"], "total_net_units": prev_p["total_net_units"], "verdict": prev_p["verdict"]} if (not tallied["votes"] and prev_p.get("votes")) else tallied ), "coupled_repos": spec["coupled_repos"] or prev_p.get("coupled_repos") or []}
         break
     digest = hashlib.sha256(json.dumps(prompts, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
     new_doc = {"schema_version": "1.0.0", "task_uid": "MR-GOV-DAO-PROMPT-VOTING-01", "content_sha256": digest, "prompts": prompts}
