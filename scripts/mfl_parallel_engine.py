@@ -1,19 +1,5 @@
 #!/usr/bin/env python3
-"""
-MR-GOV-DYNAMIC-N-01 — Technology-Weighted Parallel Extraction Engine (`scripts/mfl_parallel_engine.py`).
-
-Executes concurrently across all N active repositories (40 -> 500+) from `schema/repo-registry.json`,
-grouped by technology cluster weight w_k = (N_k / N) * 100%:
-  1. Records real wall-clock parallel execution telemetry in `ledger/parallel-telemetry-repos.json`
-     (T_parallel(N) vs 10 min/repo sequential baseline, effective ratio R_eff(N) vs inverse target 100/N%,
-      and N=500 horizontal-scaling projection).
-  2. Populates `ledger/historical-deliveries.json` (100% merged PRs, 50% direct pushes with explicit
-     raw vs awarded XP formulas, zero double-counting against `ledger/verified-completions.json`).
-  3. Populates `ledger/accountability-log.json` (`CRITICAL: -800`, `HIGH: -400`, `MEDIUM: -150`,
-     33% Preview Miss shared liability, distinct-feature repeat escalation 1.0x/1.5x/2.25x/3.5x)
-     and `ledger/org-forensic-issues-manifest.json` (100% of discovered forensic bugs across all N repos,
-     held with `governance_hold: true` pending architect sign-off).
-"""
+"""MR-GOV-DYNAMIC-N-01 — Technology-Weighted Parallel Extraction Engine (`scripts/mfl_parallel_engine.py`)."""
 from __future__ import annotations
 
 import argparse
@@ -26,71 +12,9 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
-
-ROOT = Path(__file__).resolve().parents[1]
-ORG_BASE = ROOT.parent
-ORG = "WORLD-OF-METARANG"
-
-
-def _load_mfl_pool_buckets() -> dict[str, Any]:
-    fp = ROOT / "schema" / "repo-domain-metadata.json"
-    return dict(json.loads(fp.read_text(encoding="utf-8")).get("mfl_pool_buckets", {})) if fp.is_file() else {}
-
-
-_MFL_BUCKETS = _load_mfl_pool_buckets()
-
-BOT_LOGINS = {
-    "actions-user",
-    "cursoragent",
-    "dependabot",
-    "dependabot[bot]",
-    "github-actions",
-    "github-actions[bot]",
-    "world-of-metarang-governance-app",
-    "world-of-metarang-governance-app[bot]",
-    "semantic-release-bot",
-    "metarang-bot",
-    "copilot",
-    "web-flow",
-}
-
-SEVERITY_BASE_PENALTY = {"CRITICAL": -800.0, "HIGH": -400.0, "MEDIUM": -150.0}
-TIER_BASE_XP = {"L1": 150.0, "L2": 350.0, "L3": 700.0, "L4": 1200.0}
-PR_NUM_IN_SUBJECT_RE = re.compile(r"\(#(\d+)\)")
-MERGE_PR_SUBJECT_RE = re.compile(r"^Merge pull request #(\d+)\b", re.IGNORECASE)
-FILE_PATH_RE = re.compile(r"([A-Za-z0-9_.\-/]+\.(?:ts|tsx|js|jsx|mjs|cjs|py|go|php|sol|cs|yml|yaml|json|toml|sh|md|proto|sql))")
-VALID_CID_RE = re.compile(r"^HM-\d{4,10}$")
-
-# Canonical technology cluster definitions for w_k = N_k / N * 100%
-TECH_CLUSTER_META = {
-    "frontend-node-ts": "Frontend & Web Portals (Next.js / React / TypeScript / UI-UX)",
-    "governance-ci-specs": "Governance, DevSecOps & Declarative Specs (CI / Audit / Topology / Media)",
-    "web3-solidity-defi": "Blockchain, Smart Contracts, DeFi & DAO (Solidity / Foundry / Hardhat)",
-    "backend-go-php": "Backend Microservices & APIs (Go / gRPC / PHP Laravel)",
-    "spatial-3d-unity-gis": "3D Spatial Worlds, Unity 6 & Geospatial GIS (C# / Node / GeoJSON)",
-    "edge-workers-ai-mcp": "Edge Workers, AI/MCP & Code Intelligence (Cloudflare Workers / Python / Go AST)",
-}
-
-
-def to_persian_digits(text: str) -> str:
-    return str(text).translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹"))
-
-
-def is_bot_actor(login: str, email: str = "", name: str = "") -> bool:
-    low = str(login or "").strip().lower().lstrip("@")
-    em = str(email or "").strip().lower()
-    nm = str(name or "").strip().lower()
-    if not low and not em and not nm:
-        return True
-    if low in BOT_LOGINS or low.endswith("[bot]") or low.endswith("-bot"):
-        return True
-    if "[bot]" in em or "noreply@github.com" in em and ("bot" in em or "action" in em):
-        return True
-    if "governance-app" in nm or "github-actions" in nm or "dependabot" in nm:
-        return True
-    return False
-
-
+from mfl_engine.slice_01 import BOT_LOGINS, FILE_PATH_RE, MERGE_PR_SUBJECT_RE, ORG, ORG_BASE, PRE_AUDIT_WAVE_CUTOFF_ISO, PR_NUM_IN_SUBJECT_RE, ROOT, SEVERITY_BASE_PENALTY, TECH_CLUSTER_META, TIER_BASE_XP, VALID_CID_RE, _MFL_BUCKETS, _load_mfl_pool_buckets, classify_delivery_tier, is_bot_actor, to_persian_digits
+from mfl_engine.slice_02 import EXCLUDED_MIGRATION_BOOTSTRAP_MERGE_RE, PRE_MIGRATION_IMPORT_SUBJECT_RE, SINGLE_WAVE_BOOTSTRAP_SUBJECT_RE, is_excluded_migration_bootstrap_or_merge_commit, is_pre_migration_or_bulk_import_commit, is_single_wave_template_or_bootstrap
+from mfl_engine.slice_03 import find_repo_technical_analysis, gh_api_paged, normalize_finding_category
 def classify_tech_cluster(repo: dict[str, Any]) -> str:
     slug = str(repo.get("name") or repo.get("repo_slug") or "").strip().lower()
     ci_prof = str(repo.get("ci_profile") or "").lower()
@@ -113,7 +37,6 @@ def classify_tech_cluster(repo: dict[str, Any]) -> str:
         return "edge-workers-ai-mcp"
     return "governance-ci-specs"
 
-
 def repeat_multiplier(occ: int) -> float:
     if occ <= 1:
         return 1.0
@@ -122,185 +45,6 @@ def repeat_multiplier(occ: int) -> float:
     if occ == 3:
         return 2.25
     return 3.5
-
-
-def classify_delivery_tier(title: str, commit_count: int = 1, loc_changed: int = 0) -> str:
-    t = str(title or "").lower()
-    if loc_changed >= 1500 or commit_count >= 12 or any(k in t for k in ("architect", "breaking", "feat!", "migration", "rewrite", "v2", "v3", "sso", "multisig", "foundry", "mcp", "audit-engine", "monorepo")):
-        return "L4"
-    if loc_changed >= 400 or commit_count >= 5 or t.startswith(("feat", "security", "sec(", "perf")):
-        return "L3"
-    if loc_changed >= 80 or commit_count >= 2 or t.startswith(("fix", "refactor", "test", "ci", "build")):
-        return "L2"
-    return "L1"
-
-
-PRE_AUDIT_WAVE_CUTOFF_ISO = "2026-12-19T23:59:59Z"
-
-PRE_MIGRATION_IMPORT_SUBJECT_RE = re.compile(
-    r"(?:"
-    r"^initial\s+(?:release|commit)\b|"
-    r"^migrated\s+from\b|"
-    r"^extract\s+unchanged\b|"
-    r"^set\s+up\s+a\s+fresh\b|"
-    r"^base\s+build\b|"
-    r"^add\s+files\s+via\s+upload\b|"
-    r"\bfiles\s+via\s+upload\b|"
-    r"^add\s+new\s+files\b|"
-    r"^add\s+files$|"
-    r"^implement\s+go\s+api\s+and\s+next\.js\s+frontend\s+for\s+sso\b|"
-    r"^update\s+and\s+rename\s+.+\.txt\s+to\s+.+\.sol\b"
-    r")",
-    re.IGNORECASE,
-)
-
-SINGLE_WAVE_BOOTSTRAP_SUBJECT_RE = re.compile(
-    r"(?:"
-    r"\bbootstrap\b|"
-    r"\binitialize\b|"
-    r"^feat\((?:hub|router|org|topology|graph|contracts|sdk|audit-engine|security|i18n|abi|seo-geo)\):|"
-    r"^chore(?:\([a-z0-9_-]+\))?:\s*(?:bootstrap|snapshot|install)\b|"
-    r"^ci\(governance\):\s*install\b|"
-    r"^add\s+(?:core\s+functionality|initial\s+configuration)\b|"
-    r"^revise\s+readme\.md\b"
-    r")",
-    re.IGNORECASE,
-)
-
-
-EXCLUDED_MIGRATION_BOOTSTRAP_MERGE_RE = re.compile(
-    r"(?:"
-    r"^Merge\s+pull\s+request\s+#\d+\b|"
-    r"^Merge\s+(?:branch|remote-tracking\s+branch)\b|"
-    r"^(?:Create|Add|Revise)\s+README\.md\b|"
-    r"\bMR-AUDIT-02-REPO-BOOTSTRAP\b|"
-    r"\bMR-README-00-INTEL-MESH\b|"
-    r"\bMR-INFRA-(?:03-CI|07-CONTRACTS|10-MEDIA-BALE)\b|"
-    r"\b(?:bootstrap|initialize|migrate)\b|"
-    r"\barchive\s+8-branch\b|"
-    r"^Add\s+(?:initial\s+configuration|core\s+functionality)\b|"
-    r"^ci\((?:governance|core)\):\s*(?:install|sync)\b|"
-    r"^(?:chore|feat)\(topology\):\s*(?:snapshot|analyze)\s+first\s+\d+\s+repos\b|"
-    r"^feat\((?:contracts|sdk|graph)\):.*\(#1\)\s*$"
-    r")",
-    re.IGNORECASE,
-)
-
-
-def is_excluded_migration_bootstrap_or_merge_commit(subject: str) -> bool:
-    """GAP-GOV-013: Exclude pure org-migration, initial repo-bootstrap/archive,
-    merge commits, and initial README creation commits from personal author blame penalties.
-    """
-    sub = str(subject or "").strip()
-    if not sub:
-        return False
-    return EXCLUDED_MIGRATION_BOOTSTRAP_MERGE_RE.search(sub) is not None
-
-
-def is_pre_migration_or_bulk_import_commit(subject: str, loc: str = "") -> bool:
-    """Detect wholesale legacy repo migration / initial monorepo import commits.
-
-    Defects present in pre-existing legacy codebases imported during the
-    iranpsc -> WORLD-OF-METARANG transfer are classified as PRE_MIGRATION_BASELINE
-    so the importer is not falsely penalized with personal -XP.
-    """
-    sub = str(subject or "").strip()
-    if not sub:
-        return False
-    return (
-        PRE_MIGRATION_IMPORT_SUBJECT_RE.search(sub) is not None
-        or is_excluded_migration_bootstrap_or_merge_commit(sub)
-    )
-
-
-def is_single_wave_template_or_bootstrap(
-    subject: str, category: str, location: str, authored_at: str
-) -> bool:
-    """Rule 5 Enforcement: detect pre-audit single-wave template or initial scaffold rollouts.
-
-    Identical template rollouts (e.g., metarang-core.yml across 35 repos) or
-    founding bootstrap commits authored prior to AUDIT-v2026.12.19-R3 discovery
-    count as non-escalating (1.0x) single-wave incidents rather than compounding
-    1.5x -> 2.25x -> 3.5x across repositories.
-    """
-    sub = str(subject or "").strip()
-    loc_low = str(location or "").lower()
-    dt = str(authored_at or "").strip()
-    is_pre_audit = (not dt) or (dt <= PRE_AUDIT_WAVE_CUTOFF_ISO)
-    if not is_pre_audit:
-        return False
-    if category == "ci-workflow-governance-defect" or ".github/workflows/" in loc_low or "metarang-core.yml" in loc_low:
-        return True
-    if SINGLE_WAVE_BOOTSTRAP_SUBJECT_RE.search(sub):
-        return True
-    return False
-
-
-def normalize_finding_category(finding: dict[str, Any]) -> str:
-    text = " ".join(
-        str(finding.get(k) or "")
-        for k in ("id", "title", "detail", "summary", "description", "location")
-    ).lower()
-    if any(k in text for k in ("xss", "innerhtml", "dangerouslysetinnerhtml", "script", "html attribute", "stored xss", "microdata")):
-        return "xss-or-html-injection"
-    if any(k in text for k in ("sql", "fts5", "cypher", "command injection", "path traversal", "ssrf", "eval(")):
-        return "injection-or-traversal"
-    if any(k in text for k in ("unauthenticated", "fail-open", "auth", "jwt", "jwks", "bypass", "rbac", "cors", "csrf", "hmac", "constant-time", "timing", "oauth")):
-        return "auth-or-access-control"
-    if any(k in text for k in ("secret", "token", "key", "password", "dump", ".env", "credential", "private key")):
-        return "secret-or-credential-exposure"
-    if any(k in text for k in ("workflow", "metarang-core", "gemini_api_key", "ai-spec-gate", "actions", "permissions", "ci-actions", "codeowners")):
-        return "ci-workflow-governance-defect"
-    if any(k in text for k in ("reentrancy", "overflow", "solidity", "erc20", "erc721", "uniswap", "slippage", "oracle", "dao", "mint", "burn")):
-        return "smart-contract-security"
-    if any(k in text for k in ("rate limit", "dos", "unbounded", "memory", "o(n", "recursive", "cycle", "timeout", "lock", "kv write", "quota")):
-        return "dos-or-resource-exhaustion"
-    if any(k in text for k in ("sha1", "md5", "crypto", "tls", "http://", "mtls", "0-rtt", "hsts", "csp", "caddyfile")):
-        return "cryptography-or-transport-security"
-    if any(k in text for k in ("schema", "contract", "drift", "proto", "abi", "mismatch", "registry", "rpc")):
-        return "contract-or-schema-drift"
-    if any(k in text for k in ("i18n", "rtl", "locale", "translation", "svg", "flag")):
-        return "i18n-or-localization-parity"
-    if any(k in text for k in (".pyc", "unpinned", "dependency", "npm", "composer", "requirements.txt", "lockfile")):
-        return "supply-chain-or-build-hygiene"
-    return "code-quality-or-governance"
-
-
-def gh_api_paged(endpoint: str, max_pages: int = 5) -> list[dict[str, Any]]:
-    items: list[dict[str, Any]] = []
-    sep = "&" if "?" in endpoint else "?"
-    for page in range(1, max_pages + 1):
-        res = subprocess.run(
-            ["gh", "api", f"{endpoint}{sep}per_page=100&page={page}"],
-            capture_output=True,
-            text=True,
-            timeout=30,
-        )
-        if res.returncode != 0 or not res.stdout.strip():
-            break
-        try:
-            batch = json.loads(res.stdout)
-        except Exception:
-            break
-        if not isinstance(batch, list) or not batch:
-            break
-        items.extend(batch)
-        if len(batch) < 100:
-            break
-    return items
-
-
-def find_repo_technical_analysis(slug: str) -> tuple[dict[str, Any] | None, str]:
-    cat_root = ORG_BASE / _MFL_BUCKETS.get("audit_repo", "") / "catalog"
-    for fp in cat_root.rglob("technical-analysis.json"):
-        if fp.parent.name == slug:
-            try:
-                rel_dossier = str((fp.parent / "FORENSIC_DOSSIER.md").relative_to(ORG_BASE / _MFL_BUCKETS.get("audit_repo", "")))
-                return json.loads(fp.read_text(encoding="utf-8")), f"WORLD-OF-METARANG/audit-engine/{rel_dossier}"
-            except Exception:
-                return None, ""
-    return None, ""
-
 
 def extract_single_repo(
     repo_entry: dict[str, Any],
@@ -644,7 +388,6 @@ def extract_single_repo(
         "prs_scanned": len(pr_by_num),
         "commits_scanned": len(gh_commits),
     }
-
 
 def run_parallel_extraction(max_workers: int = 12, offline: bool = False) -> dict[str, Any]:
     wall_start = time.perf_counter()
@@ -1098,7 +841,6 @@ def run_parallel_extraction(max_workers: int = 12, offline: bool = False) -> dic
     )
     return telemetry_doc
 
-
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Execute MFL technology-weighted parallel extraction across all N active repos.")
     parser.add_argument("--workers", type=int, default=12, help="Concurrent worker threads (default: 12)")
@@ -1115,7 +857,6 @@ def main(argv: list[str] | None = None) -> int:
         f"staged_bugs={tel['totals_extracted']['staged_org_forensic_issues']}"
     )
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

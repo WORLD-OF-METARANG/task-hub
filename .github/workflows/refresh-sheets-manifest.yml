@@ -105,11 +105,13 @@ jobs:
               PUSHED=1; break
             fi
             git commit -s -m "chore(sheets): auto-refresh 16-tab manifest after wave/media update [skip ci]"
-            if git push origin HEAD:main; then
+            PUSH_OUT=$(git push origin HEAD:main 2>&1) && { echo "${PUSH_OUT}"; PUSHED=1; break; } || echo "${PUSH_OUT}"
+            BRANCH="chore/auto-sync-master-google-sheet"
+            if [ "${attempt}" -eq 4 ] || echo "${PUSH_OUT}" | grep -qiE "GH006|protected branch|required status checks"; then
+              git push --force origin "HEAD:refs/heads/${BRANCH}" || true
+              [ -z "$(gh pr list --repo "${GITHUB_REPOSITORY}" --head "${BRANCH}" --base main --state open --json number --jq ".[0].number // empty" 2>/dev/null)" ] && gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" --title "chore(sheets): auto-refresh 16-tab manifest after wave/media update" --body "- **Task-UID:** `MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01`"$'\n'"- **Citizen-ID:** `HM-2000001`"$'\n'"- Refs WORLD-OF-METARANG/task-hub#215"$'\n'"- [x] **DCO Sign-Off:** Automated deterministic sheet manifest sync (DCO 1.1)."$'\n'"- [x] **License Agreement:** Contributions are licensed under AGPL-3.0-only." || true
               PUSHED=1; break
             fi
-            BRANCH="chore/auto-sync-master-google-sheet"
-            [ "${attempt}" -eq 4 ] && { git push --force origin "HEAD:refs/heads/${BRANCH}" || true; PUSHED=1; }
             sleep 3
           done
           PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/sync_master_google_sheet.py

@@ -33,7 +33,7 @@
       "GEMINI_API_KEY, GEMINI_API_KEY_POOL",
       "فراخوان سراسری گیت‌های مرکزی ci-actions@v2 در کل ناوگان فعال سازمان (۴۱ مخزن شامل task-hub)",
       "2026-12-24T09:49:29Z",
-      "ACTIVE_TAG_DRIFT (@v2=200c0ca6 != main=61064d26)",
+      "HEALTHY (@v2==main==9f184be8)",
       "On every PR/Push/Issue; @v2 tag parity required",
       "MR-AUTO-FIX-FLOATING-V2-AND-YAML"
     ],
@@ -48,7 +48,7 @@
       "NONE",
       "GITHUB_TOKEN, GOVERNANCE_APP_CLIENT_ID, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, GOVERNANCE_SYNC_TOKEN, var:GOVERNANCE_APP_CLIENT_ID, var:GOVERNANCE_APP_ID",
       "استخراج خودکار الگوریتم‌های هسته سازمان و پایش انحراف اثرانگشت SHA-256 AST",
-      "2026-12-27T08:00:13Z",
+      "2026-12-28T05:47:11Z",
       "HEALTHY (10/10 runs green; 23 algos lack full tests)",
       "On repository_dispatch post-merge",
       "MR-STAGE2-LIVING-CONSTITUTION-AND-CORE-ALGORITHMS"
@@ -80,7 +80,7 @@
       "5,35 * * * *",
       "BALE_ROUTER_XP_WEBHOOK_URL, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL",
       "بازسازی نیم‌ساعته صفحات علمی، رزومه دوزبانه متخصصان، تالار افتخارات XP و انتشار GitHub Pages",
-      "2026-12-27T23:10:55Z",
+      "2026-12-28T05:47:56Z",
       "HEALTHY (Pages deployed 20:10Z)",
       "[HB-01] <= 3.0h | Every 30m (5,35 * * * *; Max delay 60m)",
       "MR-AUTO-MONOLITH-SLICER-AE-MOD-01"
@@ -112,8 +112,8 @@
       "NONE",
       "GITHUB_TOKEN (default)",
       "اجرای تست‌های داخلی ci-actions و به‌روزرسانی تگ شناور ماژور @v2 پس از ادغام در main",
-      "2026-12-26T16:14:10Z",
-      "ACTIVE_TAG_DRIFT (@v2=200c0ca6 != main=61064d26)",
+      "2026-12-28T05:47:11Z",
+      "HEALTHY (@v2==main==9f184be8)",
       "Immediate on push to main; SHA parity check",
       "MR-AUTO-FIX-FLOATING-V2-AND-YAML"
     ],
@@ -336,7 +336,7 @@
       "NONE",
       "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, GOVERNANCE_SYNC_TOKEN",
       "بازتولید چکیده قانون اساسی زنده با هش SHA-256؛ فایل دیسک هنوز روی v2.6.0 (۱۵ قانون) مانده است",
-      "2026-12-26T16:24:21Z",
+      "2026-12-28T05:47:00Z",
       "HEALTHY (.github/workflows/refresh-constitution-digest.yml verified on main)",
       "On push / repository_dispatch",
       "MR-GOV-CONSTITUTION-26-TO-29-SYNC"
@@ -417,7 +417,7 @@
       "GITHUB_TOKEN, var:METARANG_IDENTITY_API_URL",
       "اعمال گیت‌های تخصصی دامنه، قفل داده GOV-DATA-14 و چرخه ترفیع staging->main",
       "2026-12-23T15:59:25Z",
-      "HEALTHY (@v2==main==61064d26)",
+      "HEALTHY (@v2==main==9f184be8)",
       "Per PR/Issue workflow_call",
       "MR-OPS-PANEL-GITHUB-GOV-V2-AND-APPS"
     ],
@@ -640,7 +640,7 @@
       "15 */4 * * *",
       "GCP_SHEETS_SA_KEY_JSON, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:MASTER_SHEET_PUBLIC_URL",
       "همگام‌ساز ۴ساعته گوگل‌شیت مرکزی با سرویس‌اکانت GCP؛ قرارداد فعلی روی ۱۰ تب مانده و ۱۴ باگ ناهمگام دارد",
-      "2026-12-27T23:11:35Z",
+      "2026-12-28T06:14:11Z",
       "HEALTHY (16-tab unified contract v1.4.0 active)",
       "[HB-03] <= 8.0h | Every 4h (15 */4 * * *; Max delay 6h)",
       "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -1382,5 +1382,5 @@
       "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     ]
   ],
-  "sha256": "7e5073c0f0330c6644b750dfd7b02019f21b2049aecbf0eedfe43d127507ce66"
+  "sha256": "addfaee1c568658ecb325420921aa5b9ec087366e658702ef67edb7b6fc3def0"
 }

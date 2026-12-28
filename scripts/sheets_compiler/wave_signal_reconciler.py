@@ -80,9 +80,9 @@ def reconcile_signals_and_waves(
     for f in raw_f:
         fid = str(f.get("finding_id") or "").strip()
         if not fid or not f.get("repo"): continue
-        m = m_by_fid.get(fid) or {}
-        merged = {**dedup.get(fid, {}), **f, **({"task_uid": m["task_uid"], "repo": m.get("target_repo") or f["repo"], "severity": m.get("severity") or f.get("severity"), "priority": m.get("priority") or f.get("priority"), "domain": m.get("domain") or f.get("domain"), "issue_url": m.get("issue_url", "")} if m.get("task_uid") else {})}
-        if fid not in dedup or m.get("task_uid"): dedup[fid] = merged
+        m, prev_d = (m_by_fid.get(fid) or {}), dedup.get(fid, {})
+        best_uid = str(m.get("task_uid") or (prev_d.get("task_uid") if str(prev_d.get("task_uid") or "").startswith("MR-BUG-") else "") or f.get("task_uid") or prev_d.get("task_uid") or "").strip()
+        dedup[fid] = {**prev_d, **f, **({"repo": m.get("target_repo") or f["repo"], "severity": m.get("severity") or f.get("severity"), "priority": m.get("priority") or f.get("priority"), "domain": m.get("domain") or f.get("domain"), "issue_url": m.get("issue_url", "")} if m else {}), "task_uid": best_uid}
     scored = list(dedup.values())
     cg = (_rj(hub_root / "schema/repo-domain-metadata.json").get("cross_repo_consumer_arbiter") or {}).get("default_consumer_graph") or {}
     topo = compute_repo_topological_order(repos, sib.get("topology_edges") or [], cg) if any((org_root / r / "topology/edges.json").is_file() for r in gov_ranks) else (persisted.get("repo_topological_order") or compute_repo_topological_order(repos, sib.get("topology_edges") or [], cg))
@@ -99,7 +99,8 @@ def reconcile_signals_and_waves(
             peers[e[0]].add(e[1]); peers[e[1]].add(e[0])
     by_r: dict[str, list[dict[str, Any]]] = {}
     for s in scored:
-        by_r.setdefault(s["repo"], []).append(lb_map.get((s["finding_id"], s["repo"])) or {"finding_id": s["finding_id"], "repo": s["repo"], "sci_branch": classify_sci_branch(s["repo"], s.get("domain", "")), "severity": s["severity"], "criticality_score": sev_score.get(str(s.get("severity") or "MEDIUM").upper(), 28.0), "task_uid": s["task_uid"]})
+        lb = lb_map.get((s["finding_id"], s["repo"]))
+        by_r.setdefault(s["repo"], []).append({**lb, "task_uid": str(s.get("task_uid") or lb.get("task_uid") or "").strip()} if lb else {"finding_id": s["finding_id"], "repo": s["repo"], "sci_branch": classify_sci_branch(s["repo"], s.get("domain", "")), "severity": s["severity"], "criticality_score": sev_score.get(str(s.get("severity") or "MEDIUM").upper(), 28.0), "task_uid": s["task_uid"]})
     r_max = {r: max(float(x["criticality_score"]) for x in items) for r, items in by_r.items()}
     gov_cands = sorted([r for r in r_max if r in gov_ranks], key=lambda r: (gov_ranks[r], topo.get(r, 999), -r_max[r], r))
     prod_cands = [r for r, _ in sorted(((r, sc) for r, sc in r_max.items() if r not in gov_ranks), key=lambda kv: (-kv[1], kv[0]))]

@@ -383,14 +383,27 @@ def render_markdown_brief(brief: dict[str, Any]) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="WORLD-OF-METARANG Autonomous Governance Preflight Context Extractor")
-    parser.add_argument("--repos", required=True, help="Comma-separated repository slugs (e.g. core-microservices,web-nextjs)")
+    parser.add_argument("--repos", nargs="*", default=[], help="Comma- or space-separated repository slugs")
     parser.add_argument("--format", choices=["json", "markdown"], default="json", help="Output format (default: json)")
     parser.add_argument("--org-root", default=str(HUB_ROOT.parent), help="Workspace directory containing cloned repositories")
     parser.add_argument("--live-leases", action="store_true", help="Query live open PRs via gh CLI for TH-04 lease context")
     parser.add_argument("--offline", action="store_true", help="Disable fallback raw GitHub HTTP fetches")
+    parser.add_argument("--validate-pr-title", default="", help="Validate PR Conventional Commit title offline")
+    parser.add_argument("--validate-pr-body", default="", help="Validate PR HUB-META / Citizen-ID / DCO checkboxes offline")
+    parser.add_argument("--validate-pr-body-file", default="", help="Path to PR body markdown file for offline validation")
+    parser.add_argument("--pr-author", default="", help="GitHub login of PR author for roster anti-spoof verification")
     args = parser.parse_args()
 
-    slugs = [s.strip() for s in args.repos.split(",") if s.strip()]
+    if args.validate_pr_title or args.validate_pr_body or args.validate_pr_body_file:
+        from preflight_pr_validator import validate_pr_governance_metadata
+        body_txt = Path(args.validate_pr_body_file).read_text(encoding="utf-8") if args.validate_pr_body_file else args.validate_pr_body
+        res = validate_pr_governance_metadata(args.validate_pr_title, body_txt, pr_author=args.pr_author)
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return 0 if res["valid"] else 1
+    raw_repos = ",".join(args.repos) if isinstance(args.repos, list) else str(args.repos)
+    slugs = [s.strip() for s in raw_repos.split(",") if s.strip()]
+    if not slugs:
+        parser.error("--repos is required unless --validate-pr-title/--validate-pr-body is specified")
     brief = build_preflight_brief(
         slugs,
         org_root=Path(args.org_root),
