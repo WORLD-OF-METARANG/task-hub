@@ -3716,10 +3716,11 @@
       "w_cross": 0.0,
       "base_score": 1400,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 245,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/245",
-      "dispatched_at_utc": "2026-12-28T07:39:00Z"
+      "dispatched_at_utc": "2026-12-28T07:39:00Z",
+      "reconciled_closed_at": "2026-12-28T08:36:59Z"
     },
     "MR-BUG-SH-ISSUES-35COL-PARITY-01": {
       "task_uid": "MR-BUG-SH-ISSUES-35COL-PARITY-01",
@@ -3735,10 +3736,11 @@
       "w_cross": 0.0,
       "base_score": 1500,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 246,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/246",
-      "dispatched_at_utc": "2026-12-28T07:39:00Z"
+      "dispatched_at_utc": "2026-12-28T07:39:00Z",
+      "reconciled_closed_at": "2026-12-28T08:36:59Z"
     },
     "MR-BUG-SH-BACKLOG-AUTO-FRESH-01": {
       "task_uid": "MR-BUG-SH-BACKLOG-AUTO-FRESH-01",
@@ -3754,10 +3756,11 @@
       "w_cross": 0.0,
       "base_score": 1400,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 247,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/247",
-      "dispatched_at_utc": "2026-12-28T07:39:00Z"
+      "dispatched_at_utc": "2026-12-28T07:39:00Z",
+      "reconciled_closed_at": "2026-12-28T08:37:00Z"
     },
     "MR-BUG-SH-WAVES-SCORE-SNAP-01": {
       "task_uid": "MR-BUG-SH-WAVES-SCORE-SNAP-01",
@@ -3773,10 +3776,11 @@
       "w_cross": 0.0,
       "base_score": 1400,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 248,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/248",
-      "dispatched_at_utc": "2026-12-28T07:39:00Z"
+      "dispatched_at_utc": "2026-12-28T07:39:00Z",
+      "reconciled_closed_at": "2026-12-28T08:37:00Z"
     },
     "MR-BUG-SH-16TAB-HOVER-UX-01": {
       "task_uid": "MR-BUG-SH-16TAB-HOVER-UX-01",
@@ -3792,10 +3796,11 @@
       "w_cross": 0.3,
       "base_score": 950,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 249,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/249",
-      "dispatched_at_utc": "2026-12-28T07:39:00Z"
+      "dispatched_at_utc": "2026-12-28T07:39:00Z",
+      "reconciled_closed_at": "2026-12-28T08:37:00Z"
     }
   }
 }

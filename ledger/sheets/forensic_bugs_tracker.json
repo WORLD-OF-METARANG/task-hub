@@ -3581,7 +3581,7 @@
       "task-hub",
       "devops",
       "L4-architect",
-      "CREATED_AND_ATTACHED",
+      "COMPLETED",
       "=IF(H224=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H224=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H224=\"COMPLETED\",H224=\"SKIPPED_ALREADY_CLOSED\",H224=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "WORLD-OF-METARANG Governance Audit",
       "0.0 XP (Proactive Gov-Plane Intake)",
@@ -3597,7 +3597,7 @@
       "task-hub",
       "devops",
       "L4-architect",
-      "CREATED_AND_ATTACHED",
+      "COMPLETED",
       "=IF(H225=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H225=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H225=\"COMPLETED\",H225=\"SKIPPED_ALREADY_CLOSED\",H225=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "WORLD-OF-METARANG Governance Audit",
       "0.0 XP (Proactive Gov-Plane Intake)",
@@ -3613,7 +3613,7 @@
       "task-hub",
       "devops",
       "L4-architect",
-      "CREATED_AND_ATTACHED",
+      "COMPLETED",
       "=IF(H226=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H226=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H226=\"COMPLETED\",H226=\"SKIPPED_ALREADY_CLOSED\",H226=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "WORLD-OF-METARANG Governance Audit",
       "0.0 XP (Proactive Gov-Plane Intake)",
@@ -3629,7 +3629,7 @@
       "task-hub",
       "devops",
       "L4-architect",
-      "CREATED_AND_ATTACHED",
+      "COMPLETED",
       "=IF(H227=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H227=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H227=\"COMPLETED\",H227=\"SKIPPED_ALREADY_CLOSED\",H227=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "WORLD-OF-METARANG Governance Audit",
       "0.0 XP (Proactive Gov-Plane Intake)",
@@ -3645,7 +3645,7 @@
       "task-hub",
       "devops",
       "L3-advanced",
-      "CREATED_AND_ATTACHED",
+      "COMPLETED",
       "=IF(H228=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H228=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H228=\"COMPLETED\",H228=\"SKIPPED_ALREADY_CLOSED\",H228=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "WORLD-OF-METARANG Governance Audit",
       "0.0 XP (Proactive Gov-Plane Intake)",
@@ -3942,5 +3942,5 @@
       "[HALTED-LOCK LESSON] Row-0 Boolean Validation Error on Template_Schema Headers & Page-1 Row Shift | GUARDRAIL: Enforce `startRowIndex: 1` data validation on `Template_Schema` and `metric_key`-anchored"
     ]
   ],
-  "sha256": "bcfba6919febafb06a46b7364a91da9c2f967c0bf03cace82b65a5d605edab1a"
+  "sha256": "27d8f1b9485be5fc9daf8495c4e2d684075491d4cad29cadd4010def9477cd59"
 }

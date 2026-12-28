@@ -4,13 +4,13 @@
   "snapshot_at_utc": "2026-12-28T05:30:41Z",
   "forensic_summary": {
     "total_tracked": 245,
-    "closed_verified": 83,
-    "open_forensic": 162,
-    "open_total": 168,
+    "closed_verified": 88,
+    "open_forensic": 157,
+    "open_total": 163,
     "open_by_severity": {
       "CRITICAL": 29,
-      "HIGH": 94,
-      "MEDIUM": 43,
+      "HIGH": 90,
+      "MEDIUM": 42,
       "LOW": 2
     }
   },
@@ -2070,56 +2070,6 @@
       "fix_blueprint": "Enable enforce_admins on main ruleset via configure_repo_standards.py"
     },
     {
-      "finding_id": "BUG-SH-PAGE1-DEDUP-GRID-01",
-      "task_uid": "MR-BUG-SH-PAGE1-DEDUP-GRID-01",
-      "severity": "HIGH",
-      "priority": "P1",
-      "repo": "task-hub",
-      "domain": "devops",
-      "status": "CREATED_AND_ATTACHED",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/245"
-    },
-    {
-      "finding_id": "BUG-SH-ISSUES-35COL-PARITY-01",
-      "task_uid": "MR-BUG-SH-ISSUES-35COL-PARITY-01",
-      "severity": "HIGH",
-      "priority": "P1",
-      "repo": "task-hub",
-      "domain": "devops",
-      "status": "CREATED_AND_ATTACHED",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/246"
-    },
-    {
-      "finding_id": "BUG-SH-BACKLOG-AUTO-FRESH-01",
-      "task_uid": "MR-BUG-SH-BACKLOG-AUTO-FRESH-01",
-      "severity": "HIGH",
-      "priority": "P1",
-      "repo": "task-hub",
-      "domain": "devops",
-      "status": "CREATED_AND_ATTACHED",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/247"
-    },
-    {
-      "finding_id": "BUG-SH-WAVES-SCORE-SNAP-01",
-      "task_uid": "MR-BUG-SH-WAVES-SCORE-SNAP-01",
-      "severity": "HIGH",
-      "priority": "P1",
-      "repo": "task-hub",
-      "domain": "devops",
-      "status": "CREATED_AND_ATTACHED",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/248"
-    },
-    {
-      "finding_id": "BUG-SH-16TAB-HOVER-UX-01",
-      "task_uid": "MR-BUG-SH-16TAB-HOVER-UX-01",
-      "severity": "MEDIUM",
-      "priority": "P1",
-      "repo": "task-hub",
-      "domain": "devops",
-      "status": "CREATED_AND_ATTACHED",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/249"
-    },
-    {
       "finding_id": "LIVE-ABI-SDK-PARITY",
       "task_uid": "MR-FIX-SHARED-SEC-SDK-03",
       "severity": "CRITICAL",
@@ -2174,13 +2124,13 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "6363080a69a3c5016e650df399fc56f807c3fd52c9b35c345b8a11644a2fbb03",
+  "signals_sha256": "52ddab34a75368e2b62fc60d78832b31b09b247896439557fa62cd6e4a099a51",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
       "hub_workflows_count": 13,
       "github": "GitHub:41repos/13hub-wf/conflictPRs=3",
-      "cloudflare": "Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(2-prompts)",
+      "cloudflare": "Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(3-prompts)",
       "google": "Google:16TabSheets+AppsScript(9.gs,inc=0)+CloudLog(>=08:05Z)+GSC(05:00Z)",
       "citizen_api": "CitizenAPI:api.metarang.com(cached=2,burn=236.9586)",
       "ci_actions_v2_tag_status": "HEALTHY (@v2==main==9f184be8)",
@@ -2188,7 +2138,7 @@
         "gsc-daily-intake-and-bot1001.yml",
         "bot-1001-pr-responder.yml"
       ],
-      "summary_line": "GitHub:41repos/13hub-wf/conflictPRs=3 | Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(2-prompts) | Google:16TabSheets+AppsScript(9.gs,inc=0)+CloudLog(>=08:05Z)+GSC(05:00Z) | CitizenAPI:api.metarang.com(cached=2,burn=236.9586)"
+      "summary_line": "GitHub:41repos/13hub-wf/conflictPRs=3 | Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(3-prompts) | Google:16TabSheets+AppsScript(9.gs,inc=0)+CloudLog(>=08:05Z)+GSC(05:00Z) | CitizenAPI:api.metarang.com(cached=2,burn=236.9586)"
     },
     "repo_cards": {
       ".github": {
@@ -2734,7 +2684,7 @@
       "audit-engine": {
         "cyclic-audit-loop.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-27T22:30:59Z"
+          "updated_at": "2026-12-28T07:02:57Z"
         },
         "metarang-core.yml": {
           "conclusion": "success",
@@ -2780,7 +2730,7 @@
       "core-algorithms": {
         "auto-sync-algorithms.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-28T05:47:11Z"
+          "updated_at": "2026-12-28T06:27:38Z"
         },
         "metarang-core.yml": {
           "conclusion": "success",
@@ -2844,31 +2794,39 @@
       "task-hub": {
         "validate-task-schema.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-27T22:35:19Z"
+          "updated_at": "2026-12-28T07:39:18Z"
         },
         "pages-build-deployment": {
           "conclusion": "success",
-          "updated_at": "2026-12-28T05:47:52Z"
+          "updated_at": "2026-12-28T08:37:53Z"
         },
         "metarang-core.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-28T05:48:09Z"
+          "updated_at": "2026-12-28T08:37:56Z"
         },
         "build-science-resume.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-28T05:47:56Z"
+          "updated_at": "2026-12-28T08:37:21Z"
         },
         "sync-master-google-sheet.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-28T06:14:11Z"
+          "updated_at": "2026-12-28T08:38:05Z"
         },
         "refresh-sheets-manifest.yml": {
-          "conclusion": "success",
-          "updated_at": "2026-12-27T20:36:25Z"
+          "conclusion": "failure",
+          "updated_at": "2026-12-28T08:38:20Z"
         },
         "gsc-daily-intake-and-bot1001.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-27T23:10:29Z"
+          "updated_at": "2026-12-28T07:48:54Z"
+        },
+        "deploy-worker.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-28T08:37:30Z"
+        },
+        "automation-heartbeat-watchdog.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-28T08:31:42Z"
         }
       }
     },
@@ -3008,9 +2966,9 @@
         "fix_blueprint": "Enable enforce_admins on main ruleset via configure_repo_standards.py"
       }
     ],
-    "audit_sha256": "ca4908b5b603934df11b528b2fa96a7ed7bda1bdfddaa8aa3382d5ebbe042ac7"
+    "audit_sha256": "072565415dd34ed9953ce728fe75169e969b0065d7868bd7861b2416454d1be3"
   },
-  "total_open_signals_scored": 168,
+  "total_open_signals_scored": 163,
   "repo_topological_order": {
     "i18n-engine": 0,
     "blockchain-abi": 1,

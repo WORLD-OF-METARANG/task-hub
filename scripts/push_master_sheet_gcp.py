@@ -205,7 +205,9 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
         else:
             failed_tabs.append({"tab": title, "code": str(wst), "error": err_detail or f"HTTP {wst}"})
             tab_statuses.append({"tab": title, "created": created, "status": f"ERROR_{wst}"})
-    if ux_reqs := build_workbook_single_batch_ux_requests(contract, live_sheets, tab_dims, inquiry_rows=inq_rows):
+    mst2, meta2 = sheets_api_request("GET", spreadsheet_id, META_FIELDS_QUERY, token)
+    fresh_sheets = {s["properties"]["title"]: s for s in (meta2.get("sheets") or [])} if mst2 == 200 else live_sheets
+    if ux_reqs := build_workbook_single_batch_ux_requests(contract, fresh_sheets, tab_dims, inquiry_rows=inq_rows):
         ust, ubody = sheets_api_request("POST", spreadsheet_id, ":batchUpdate", token, {"requests": ux_reqs})
         if ust != 200 and owner_tok:
             ust, ubody = sheets_api_request("POST", spreadsheet_id, ":batchUpdate", owner_tok, {"requests": ux_reqs})
