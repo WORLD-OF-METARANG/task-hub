@@ -82,7 +82,8 @@ def apply_grid_formulas(tab_id: str, grid: list[list[Any]]) -> list[list[Any]]:
         elif tab_id == "contributors_master" and len(row) >= 18:
             row[16], row[0] = f"=ROUND(L{r}+M{r}+N{r}+O{r},1)", f"=RANK(Q{r},Q$2:Q${last_r},0)"
             row[17] = f'=IF(LEFT(B{r},3)="HM-","https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/"&B{r}&".md",IF(LEN(B{r})>0,"https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/"&B{r}&".md",""))'
-        elif tab_id == "forensic_bugs_tracker" and len(row) >= 12 and str(row[0]).strip():
+        elif tab_id == "forensic_bugs_tracker" and len(row) >= 9 and str(row[0]).strip():
+            if len(row) < 14: row.extend([""] * (14 - len(row)))
             row[8] = f'=IF(H{r}="SELF_REMEDIATED","75% Self-Remediated",IF(H{r}="REMEDIATED_BY_PEER","Remediated By Peer (0% Forgiveness)",IF(OR(H{r}="COMPLETED",H{r}="SKIPPED_ALREADY_CLOSED",H{r}="CLOSED_ON_GITHUB"),"Closed / Verified","Eligible (75% Self-Remediated on Verified Fix)")))'
             if not str(row[11]).strip() or str(row[11]).startswith("="):
                 row[11] = f'=IFERROR(INDEX(Issues_Queue!A$2:AI$1000,MATCH(B{r},Issues_Queue!A$2:A$1000,0),MATCH("hub_issue_url",Issues_Queue!A$1:AI$1,0)),"")'
@@ -104,7 +105,7 @@ def apply_compiled_workbook_formulas(rows_by_tab: dict[str, list[list[Any]]], he
 
 def _build_workbook_sealed_set() -> frozenset[str]:
     s: set[str] = {_F_RRM_VER, _F_RR_CI, _F_OAS_D, _F_OAS_F, _F_OAS_G}
-    for t, n in (("remediation_waves", 90), ("dao_prompt_votes", 40), ("discussions_queue", 550), ("repo_registry", 90), ("repo_readmes_master", 90), ("forensic_bugs_tracker", 350), ("automations_registry", 160)):
+    for t, n in (("remediation_waves", 90), ("dao_prompt_votes", 40), ("discussions_queue", 550), ("repo_registry", 90), ("repo_readmes_master", 90), ("forensic_bugs_tracker", 500), ("automations_registry", 160)):
         s.update(c for r in apply_grid_formulas(t, [["h"] * 20, *[["x"] * 11 + [""] + ["x"] * 8 for _ in range(n)]])[1:] for c in r if isinstance(c, str) and c.startswith("="))
     for k in range(1, 25):
         s.update(c for c in apply_grid_formulas("org_audit_snapshots", [["h"] * 12, *[["x"] * 12 for _ in range(k)]])[-1] if isinstance(c, str) and c.startswith("="))

@@ -84,6 +84,7 @@ class TestDynamicDashboardAndWaveSolver(unittest.TestCase):
             chk = subprocess.run([sys.executable, "-B", "scripts/compile_sheets_manifest.py", "--check", "--offline"], cwd=iso, capture_output=True, text=True, check=False)
             self.assertEqual(chk.returncode, 0, chk.stderr)
             self.assertIn("16 tabs verified", chk.stdout)
+            (iso / "ledger/sheets/remediation_waves.json").write_text(json.dumps({"rows": [r0]}), encoding="utf-8")
 
             sha_a = "a" * 40
             sync_open_wave_prs(iso, gh_get_fn=lambda p: (200, [{"number": 91, "html_url": "https://github.com/WORLD-OF-METARANG/executive-specs/pull/91", "title": "fix: MR-PATH1-GOV-CLOSURE-WAVE-A", "body": "", "draft": False, "head": {"sha": sha_a, "ref": "fix/gov"}}]) if "/pulls?" in p else ((200, {"check_runs": [{"status": "in_progress", "conclusion": None}]}) if "/check-runs" in p else (200, [])))

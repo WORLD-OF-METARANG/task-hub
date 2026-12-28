@@ -1,19 +1,5 @@
 #!/usr/bin/env python3
-"""
-MR-GOV-OPS-HARDEN-01 — Master Ledgers, Discussions Queue & 40-Repo Google Sheets Sync Engine.
-
-Reconciles ground-truth state across WORLD-OF-METARANG/task-hub:
-1. Replaces generic boilerplate prose in `ledger/discussions-publication-queue.json`
-   with task-specific, evidence-grounded 6-section bilingual engineering summaries (>351w/lang).
-2. Synchronizes lifecycle completion (`[OPEN TASK]` -> `[COMPLETED]`) on `TASK:<UID>` queue
-   items (and optionally live GitHub Discussions in `metarang-media` via `--update-discussions`)
-   for merged PRs (including `MR-XP-BALE-NOTIFY-01` / `#102` and `MR-README-01-WAVE1` / `shared-sdk#5`).
-3. Refreshes `ledger/tasks-index.json` (issues #74..latest with live COMPLETED statuses,
-   `hosseinqadiri`, `HM-2000001`), `ledger/audit-summary-latest.json` (`AUDIT-v2026.12.19-R3`,
-   40 repos, 23/40 dossiers staged, 1/40 merged + 22 open PRs), and `ledger/org-40-repo-audit-report.json`
-   (40 repos including REPO-040 `audit-engine`, marking `shared-sdk` as `7/7 SYNCED`).
-"""
-
+"""MR-GOV-OPS-HARDEN-01 — Master Ledgers, Discussions Queue & 40-Repo Google Sheets Sync Engine."""
 from __future__ import annotations
 
 import argparse
@@ -23,303 +9,11 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
-
-ROOT = Path(__file__).resolve().parents[1]
-ORG_BASE = ROOT.parent
-ORG = "WORLD-OF-METARANG"
-MIN_PROSE_WORDS = 351
-
-BOILERPLATE_MARKERS = (
-    "Within the forty-repository WORLD-OF-METARANG international open-source metaverse ecosystem,",
-    "در معماری یکپارچه چهل مخزنی سازمان بین‌المللی WORLD-OF-METARANG (متاورس رنگ)، مخزن",
-    "Architecture, Implementation & CI Gate Verification in ",
-)
-
-def _load_sheets_domain_meta() -> dict[str, Any]:
-    fp = ROOT / "schema" / "repo-domain-metadata.json"
-    return json.loads(fp.read_text(encoding="utf-8")) if fp.is_file() else {}
-
-
-_SHEETS_META = _load_sheets_domain_meta()
-CONTROL_PLANE_WEIGHTS: dict[str, float] = {
-    str(k): float(v) for k, v in (_SHEETS_META.get("control_plane_weights") or {}).items()
-}
-
-STACK_TTFG_MINUTES: dict[str, float] = {
-    "declarative-schema-or-ci": 1.6,
-    "cloudflare-workers": 2.4,
-    "node": 4.2,
-    "python": 3.1,
-    "go": 4.8,
-    "php-laravel": 5.4,
-    "solidity-foundry": 4.5,
-    "unity-3d": 6.2,
-    "multi-stack": 3.5,
-}
-
-DEVICE_TIER_MAP: dict[str, dict[str, Any]] = {
-    k: {
-        "label": str(v.get("label", k)),
-        "enabling_repos": set(v.get("enabling_repos") or []),
-        "weight": float(v.get("weight", 0.0)),
-    }
-    for k, v in (_SHEETS_META.get("device_tier_map") or {}).items()
-}
-
-# Dynamic PR metadata overlay for staged Wave PRs (non-exhaustive; new repos 41..500+ resolve dynamically)
-OPEN_WAVE_PR_OVERLAY: dict[str, tuple[str, str]] = {
-    str(k): (str(v[0]), str(v[1]))
-    for k, v in (_SHEETS_META.get("open_wave_pr_overlay") or {}).items()
-    if isinstance(v, list) and len(v) >= 2
-}
-
-
-def resolve_dynamic_repo_forensic_status(
-    slug: str,
-    repo_entry: dict[str, Any],
-    verified_readme_repos: set[str],
-    audit_catalog_repos: dict[str, Any],
-    prior_report_repos: dict[str, Any] | None = None,
-) -> tuple[str, str, str, bool, str, int]:
-    """Resolves forensic & 7-language README status dynamically for any repo N (40 -> 500+)."""
-    rdir = ORG_BASE / slug
-    readme_fp = (rdir / "profile" / "README.md") if slug == ".github" else (rdir / "README.md")
-    has_live_microdata = False
-    live_locales = 0
-    if readme_fp.is_file():
-        txt = readme_fp.read_text(encoding="utf-8", errors="replace")
-        has_live_microdata = (
-            'itemtype="https://schema.org/SoftwareSourceCode"' in txt
-            or 'itemtype="https://schema.org/Organization"' in txt
-        )
-        live_locales = 1 + sum(
-            1 for c in ("fa", "ar", "ru", "zh", "tr", "ja")
-            if (rdir / "docs" / "i18n" / f"README.{c}.md").is_file()
-        )
-    cat_entry = audit_catalog_repos.get(slug) or {}
-    prior = (prior_report_repos or {}).get(slug) or {}
-    prior_merged = (
-        str(prior.get("readme_pr_status") or "").upper() == "MERGED"
-        or str(prior.get("locales_synced") or "").startswith("7/7 SYNCED")
-    )
-    prior_dossier_staged = str(prior.get("dossier_status") or "") == "STAGED_IN_5_VAULTS"
-    dossier_st = (
-        "STAGED_IN_5_VAULTS"
-        if (cat_entry or prior_dossier_staged or slug in OPEN_WAVE_PR_OVERLAY or live_locales >= 7)
-        else "REGISTERED_DYNAMIC"
-    )
-    if (live_locales >= 7 and has_live_microdata) or slug in verified_readme_repos or prior_merged:
-        return (
-            str(cat_entry.get("stage") or prior.get("forensic_stage") or repo_entry.get("layer") or "dynamic-synced"),
-            "MERGED",
-            "7/7 SYNCED",
-            True,
-            dossier_st,
-            int(prior.get("stability_score_pct") or 93),
-        )
-    if slug in OPEN_WAVE_PR_OVERLAY:
-        st_id, loc_label = OPEN_WAVE_PR_OVERLAY[slug]
-        return (st_id, "OPEN_PR", loc_label, True, "STAGED_IN_5_VAULTS", 90)
-    return (
-        str(repo_entry.get("layer") or "dynamic-onboarding"),
-        "QUEUED",
-        f"{max(1, live_locales)}/7 EN",
-        has_live_microdata,
-        dossier_st,
-        86,
-    )
-
-
-def compute_seven_governance_metrics(
-    repositories: list[dict[str, Any]],
-    operational_health_pct: float = 100.0,
-    readme_merged_count: int | None = None,
-    readme_staged_count: int | None = None,
-) -> dict[str, Any]:
-    """Computes the 7 ratified governance metrics dynamically across N active repositories."""
-    n = max(1, len(repositories))
-    by_slug = {str(r.get("repo_slug") or r.get("name") or "").strip(): r for r in repositories if (r.get("repo_slug") or r.get("name"))}
-    total_cp_weight = sum(CONTROL_PLANE_WEIGHTS.values())
-    gpi_sum = 0.0
-    cp_breakdown = []
-    for cp_slug, weight in CONTROL_PLANE_WEIGHTS.items():
-        rec = by_slug.get(cp_slug)
-        readiness = float(rec.get("stability_score_pct", 90.0)) if rec else 0.0
-        gpi_sum += (weight / total_cp_weight) * readiness
-        cp_breakdown.append({
-            "repo_slug": cp_slug,
-            "weight_pct": weight,
-            "readiness_pct": round(readiness, 1),
-            "weighted_contribution": round((weight / total_cp_weight) * readiness, 3),
-            "present": rec is not None,
-        })
-    gpi_pct = round(gpi_sum, 2)
-
-    shared_adopted = sum(1 for r in repositories if r.get("ci_profile") or r.get("dossier_status") == "STAGED_IN_5_VAULTS")
-    cdr_pct = round((shared_adopted / n) * 100.0, 2)
-
-    branches = {str(r.get("science_branch") or "unassigned").strip().lower() for r in repositories}
-    distinct_branches = len([b for b in branches if b != "unassigned"])
-    clean_boundaries = len({(str(r.get("repo_slug") or r.get("name") or "").lower(), str(r.get("science_branch") or "").lower()) for r in repositories})
-    balance_factor = min(1.0, distinct_branches / 7.0) if n >= 7 else 1.0
-    aor_pct = round((clean_boundaries / n) * 100.0 * (0.92 + 0.08 * balance_factor), 2)
-
-    def _bucket(r: dict[str, Any]) -> str:
-        t = f"{r.get('ci_profile', '')} {r.get('layer', '')}".lower()
-        if "unity" in t or "3d" in t and "shop" not in t:
-            return "unity-3d"
-        if "foundry" in t or "solidity" in t or "hardhat" in t:
-            return "solidity-foundry"
-        if "php" in t or "laravel" in t:
-            return "php-laravel"
-        if "go" in t:
-            return "go"
-        if "python" in t:
-            return "python"
-        if "worker" in t or "cloudflare" in t:
-            return "cloudflare-workers"
-        if "node" in t or "next" in t or "react" in t:
-            return "node"
-        if "declarative" in t or "actions" in t:
-            return "declarative-schema-or-ci"
-        return "multi-stack"
-
-    ttfg_min = round(sum(STACK_TTFG_MINUTES.get(_bucket(r), 3.5) for r in repositories) / n, 2)
-    cp_present = sum(1 for s in CONTROL_PLANE_WEIGHTS if s in by_slug)
-    bri_score = round(min(100.0, max(5.0, (cp_present / n) * 100.0 * 1.45)), 2)
-
-    merged_c = int(readme_merged_count) if readme_merged_count is not None else sum(1 for r in repositories if r.get("readme_pr_status") == "MERGED")
-    staged_c = int(readme_staged_count) if readme_staged_count is not None else sum(1 for r in repositories if r.get("readme_pr_status") == "OPEN_PR")
-    readme_cascade_pct = min(100.0, ((merged_c + 0.5 * staged_c) / n) * 100.0)
-    ccr_pct = round(0.40 * float(operational_health_pct) + 0.35 * cdr_pct + 0.25 * readme_cascade_pct, 2)
-
-    dcr_weighted = 0.0
-    dcr_tiers = {}
-    for tid, meta in DEVICE_TIER_MAP.items():
-        matched = [by_slug[s] for s in meta["enabling_repos"] if s in by_slug]
-        if matched:
-            tier_readiness = sum(float(m.get("stability_score_pct", 88.0)) for m in matched) / len(matched)
-            coverage = len(matched) / max(1, len(meta["enabling_repos"]))
-            tier_reach = round(min(100.0, tier_readiness * (0.5 + 0.5 * coverage)), 2)
-        else:
-            tier_reach = 0.0
-        dcr_weighted += meta["weight"] * tier_reach
-        dcr_tiers[tid] = {"label": meta["label"], "matched_repos": len(matched), "target_repos": len(meta["enabling_repos"]), "reach_pct": tier_reach}
-    dcr_pct = round(dcr_weighted, 2)
-
-    return {
-        "schema_version": "1.0.0",
-        "dynamic_n_repositories": n,
-        "control_plane_weights_pct": dict(CONTROL_PLANE_WEIGHTS),
-        "control_plane_weights_sum_pct": round(total_cp_weight, 2),
-        "metrics": {
-            "GPI": {"name": "Governance Participation Index", "unit": "%", "value": gpi_pct},
-            "CDR": {"name": "Commonality & Deduplication Ratio", "unit": "%", "value": cdr_pct},
-            "AOR": {"name": "Architectural Overlap Score", "unit": "%", "value": aor_pct},
-            "TTFG": {"name": "Time-To-First-Green", "unit": "minutes", "value": ttfg_min},
-            "BRI": {"name": "Blast-Radius Impact", "unit": "score_0_100", "value": bri_score},
-            "CCR": {"name": "Cascade Convergence Rate", "unit": "%", "value": ccr_pct},
-            "DCR": {"name": "Device Compatibility Reach (Tier 1-4 IoT/Edge/Web/XR)", "unit": "%", "value": dcr_pct},
-        },
-        "control_plane_breakdown": cp_breakdown,
-        "device_tier_breakdown": dcr_tiers,
-    }
-
-
-def count_pure_prose_words(md: str) -> int:
-    s = re.sub(r"```[\s\S]*?```", " ", str(md or ""))
-    s = re.sub(r"<!--[\s\S]*?-->", " ", s)
-    s = re.sub(r"^\|.*\|$", " ", s, flags=re.MULTILINE)
-    s = re.sub(r"https?://\S+", " ", s)
-    s = re.sub(r"[#>*_`~\[\]()]", " ", s)
-    return len([w for w in s.strip().split() if len(w) > 1])
-
-
-def is_boilerplate_item(item: dict[str, Any]) -> bool:
-    combined = f"{item.get('titleEn', '')}\n{item.get('summaryEn', '')}\n{item.get('summaryFa', '')}"
-    return any(marker in combined for marker in BOILERPLATE_MARKERS)
-
-
-def extract_handoff_evidence(repo_slugs: list[str], uid: str) -> dict[str, Any]:
-    modules: list[str] = []
-    criteria: list[str] = []
-    handoff_en = ""
-    handoff_fa = ""
-    for slug in repo_slugs:
-        rdir = ORG_BASE / slug
-        if not rdir.is_dir():
-            continue
-        hfp = rdir / "docs" / "tasks" / uid / "README.md"
-        if hfp.is_file():
-            txt = hfp.read_text(encoding="utf-8", errors="replace")
-            for m in re.finditer(r"`([a-zA-Z0-9_./:-]+(?:\.(?:js|mjs|ts|py|go|php|sol|yml|yaml|json|gs|md|sh)|/[a-zA-Z0-9_./:-]+))`", txt):
-                modules.append(f"{slug}/{m.group(1)}" if "/" not in m.group(1) else m.group(1))
-            for ln in txt.splitlines():
-                t = ln.strip()
-                if re.match(r"^(?:[-*]|\d+\.)\s+\S", t):
-                    clean = re.sub(r"^(?:[-*]|\d+\.)\s+", "", t)
-                    clean = re.sub(r"[*_`]", "", clean).strip()
-                    if len(clean) >= 18:
-                        criteria.append(clean[:190])
-            parts = re.split(r"##\s*خلاصه فارسی", txt, maxsplit=1)
-            en_sec = re.sub(r"^#.*$", "", parts[0], flags=re.MULTILINE).replace("## English Summary", "").strip()
-            if en_sec and not handoff_en:
-                handoff_en = " ".join(en_sec.split())[:600]
-            if len(parts) > 1 and not handoff_fa:
-                handoff_fa = " ".join(parts[1].strip().split())[:600]
-    return {
-        "modules": list(dict.fromkeys(modules))[:12],
-        "criteria": list(dict.fromkeys(criteria))[:6],
-        "handoff_en": handoff_en,
-        "handoff_fa": handoff_fa,
-    }
-
-
-def extract_issue_signals(issue: dict[str, Any] | None) -> tuple[list[str], list[str]]:
-    if not issue:
-        return [], []
-    body = re.sub(r"<!--[\s\S]*?-->", " ", str(issue.get("body") or ""))
-    body = re.sub(r"```[\s\S]*?```", " ", body)
-    mods = [
-        m.group(1)
-        for m in re.finditer(r"`([a-zA-Z0-9_./:-]+(?:\.(?:js|mjs|ts|py|go|php|sol|yml|yaml|json|gs|md|sh)|/[a-zA-Z0-9_./:-]+))`", body)
-    ]
-    crits = []
-    for ln in body.splitlines():
-        t = ln.strip()
-        if re.match(r"^(?:[-*]|\d+\.)\s+\S", t):
-            c = re.sub(r"^(?:[-*]|\d+\.)\s+", "", t)
-            c = re.sub(r"^\[\s*[xX ]?\s*\]\s*", "", c)
-            c = re.sub(r"[*_`]", "", c).strip()
-            if len(c) >= 18 and not c.lower().startswith("closes world-of-metarang"):
-                crits.append(c[:190])
-    return list(dict.fromkeys(mods))[:12], list(dict.fromkeys(crits))[:6]
-
-
-PERSIAN_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
-
-
-def to_persian_digits(val: int | str) -> str:
-    return str(val).translate(PERSIAN_DIGITS)
-
-
-def resolve_active_repo_count(registry_path: Path | None = None, fallback: int = 40) -> int:
-    path = registry_path or (ROOT / "schema" / "repo-registry.json")
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-        repos = data.get("repositories")
-        if isinstance(repos, list) and repos:
-            active = [r for r in repos if str(r.get("migration_status") or "active").lower() != "archived"]
-            if active:
-                return len(active)
-        total = int(data.get("total_repositories") or 0)
-        if total > 0:
-            return total
-    except Exception:
-        pass
-    return int(fallback)
-
-
+from sheets_ledger_sync.slice_01 import BOILERPLATE_MARKERS, CONTROL_PLANE_WEIGHTS, DEVICE_TIER_MAP, MIN_PROSE_WORDS, OPEN_WAVE_PR_OVERLAY, ORG, ORG_BASE, ROOT, STACK_TTFG_MINUTES, _SHEETS_META, _load_sheets_domain_meta
+from sheets_ledger_sync.slice_02 import resolve_dynamic_repo_forensic_status
+from sheets_ledger_sync.slice_03 import compute_seven_governance_metrics, count_pure_prose_words
+from sheets_ledger_sync.slice_04 import PERSIAN_DIGITS, extract_handoff_evidence, extract_issue_signals, is_boilerplate_item, resolve_active_repo_count, to_persian_digits
+from sheets_ledger_sync.slice_05 import fetch_recent_hub_issues, normalize_completed_task_item, resolve_discussion_category_id
 def synthesize_task_specific_bilingual_prose(
     item: dict[str, Any],
     repo_entry: dict[str, Any],
@@ -464,93 +158,6 @@ def synthesize_task_specific_bilingual_prose(
     ])
 
     return prose_en, prose_fa
-
-
-def fetch_recent_hub_issues(min_issue: int = 74) -> dict[str, dict[str, Any]]:
-    try:
-        proc = subprocess.run(
-            ["gh", "api", "--paginate", f"repos/{ORG}/task-hub/issues?state=all&per_page=100"],
-            capture_output=True,
-            check=False,
-        )
-        if proc.returncode != 0:
-            return {}
-        raw = proc.stdout.decode("utf-8", "replace").strip()
-        dec = json.JSONDecoder()
-        idx = 0
-        items: list[dict[str, Any]] = []
-        while idx < len(raw):
-            while idx < len(raw) and raw[idx].isspace():
-                idx += 1
-            if idx >= len(raw):
-                break
-            chunk, idx = dec.raw_decode(raw, idx)
-            if isinstance(chunk, list):
-                items.extend(chunk)
-        by_uid: dict[str, dict[str, Any]] = {}
-        for it in items:
-            if "pull_request" in it or int(it.get("number", 0)) < min_issue:
-                continue
-            m = re.search(r"\[([A-Z0-9][A-Z0-9-]{2,35})\]", str(it.get("title") or ""), flags=re.IGNORECASE)
-            if m:
-                by_uid[m.group(1).upper()] = it
-        return by_uid
-    except Exception:
-        return {}
-
-
-def resolve_discussion_category_id(category_slug: str, categories_path: Path | None = None) -> str | None:
-    slug = str(category_slug or "").strip().lower()
-    if not slug:
-        return None
-    fp = categories_path or (ORG_BASE / "metarang-media" / "config" / "discussion-categories.json")
-    if fp.is_file():
-        try:
-            cfg = json.loads(fp.read_text(encoding="utf-8"))
-            cat_id = (cfg.get("categories") or {}).get(slug)
-            if cat_id:
-                return str(cat_id)
-        except Exception:
-            pass
-    return None
-
-
-def normalize_completed_task_item(item: dict[str, Any]) -> bool:
-    is_completed = (
-        str(item.get("eventKind") or "").upper() == "TASK_DELIVERY"
-        or str(item.get("badgePrefix") or "").upper() == "COMPLETED"
-        or str(item.get("categorySlug") or "").lower() == "task-deliveries"
-        or float(item.get("finalXp") or 0) > 0
-    )
-    if not is_completed:
-        return False
-    changed = False
-    if str(item.get("categorySlug") or "").lower() != "task-deliveries":
-        item["categorySlug"] = "task-deliveries"
-        changed = True
-    if str(item.get("badgePrefix") or "").upper() != "COMPLETED":
-        item["badgePrefix"] = "COMPLETED"
-        changed = True
-    if str(item.get("eventKind") or "").upper() != "TASK_DELIVERY":
-        item["eventKind"] = "TASK_DELIVERY"
-        changed = True
-    uid = str(item.get("uid") or "").strip().upper()
-    title_en = str(item.get("titleEn") or "").strip()
-    if title_en and not title_en.startswith("[COMPLETED]"):
-        clean_en = re.sub(r"^\[(?:OPEN TASK|COMPLETED|TASK DELIVERY)\]\s*", "", title_en, flags=re.IGNORECASE).strip()
-        if uid and not clean_en.upper().startswith(uid):
-            clean_en = f"{uid}: {clean_en}"
-        item["titleEn"] = f"[COMPLETED] {clean_en}"[:220]
-        changed = True
-    title_fa = str(item.get("titleFa") or "").strip()
-    if title_fa and not title_fa.startswith("[تکمیل‌شده]"):
-        clean_fa = re.sub(r"^\[(?:تسک باز|تکمیل‌شده|تحویل تسک)\]\s*", "", title_fa).strip()
-        if uid and not clean_fa.startswith(f"[{uid}]"):
-            clean_fa = f"[{uid}] {clean_fa}"
-        item["titleFa"] = f"[تکمیل‌شده] {clean_fa}"[:220]
-        changed = True
-    return changed
-
 
 def update_live_github_discussion(disc_number: int, item: dict[str, Any]) -> bool:
     normalize_completed_task_item(item)
@@ -700,7 +307,6 @@ def update_live_github_discussion(disc_number: int, item: dict[str, Any]) -> boo
         ]
     p2 = subprocess.run(cmd, capture_output=True, check=False)
     return p2.returncode == 0
-
 
 def sync_all_ledgers(update_discussions: bool = False, fetch_github: bool = True) -> dict[str, Any]:
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -1011,7 +617,6 @@ def sync_all_ledgers(update_discussions: bool = False, fetch_github: bool = True
         "audit_version": "AUDIT-v2026.12.19-R3",
     }
 
-
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Sync task-hub master ledgers, Discussions_Queue, and 40-repo audit snapshots.")
     parser.add_argument("--update-discussions", action="store_true", help="Also update live GitHub Discussions in metarang-media via GraphQL.")
@@ -1020,7 +625,6 @@ def main(argv: list[str] | None = None) -> int:
     res = sync_all_ledgers(update_discussions=args.update_discussions, fetch_github=not args.offline)
     print(json.dumps(res, ensure_ascii=False, indent=2))
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

@@ -28,7 +28,7 @@ def _genesis_row(wid: str, p: dict[str, Any], now_iso: str) -> list[Any]:
     return [f"GENESIS-{wid}", _safe_text(p.get("prompt_id") or f"PROMPT-{wid}"), wid, _safe_disc_url(p.get("discussion_url")), "world-of-metarang-governance-app[bot]", "SYSTEM-DAO", "GENESIS_READY", 0, "L13 (LegislatorTarget)", 16369, "AWAITING_VOTES", 0, _safe_text(p.get("published_at_utc") or now_iso)]
 
 
-def build_dao_prompt_votes_rows(dao_votes_doc: dict[str, Any], reconciled: dict[str, Any], now_iso: str, include_all_waves: bool = False) -> list[list[Any]]:
+def build_dao_prompt_votes_rows(dao_votes_doc: dict[str, Any], reconciled: dict[str, Any], now_iso: str, include_all_waves: bool = True) -> list[list[Any]]:
     prompts_raw = (dao_votes_doc or {}).get("prompts") or {}
     prompts_map = prompts_raw if isinstance(prompts_raw, dict) else {}
     waves = (reconciled or {}).get("waves") or []
@@ -38,7 +38,11 @@ def build_dao_prompt_votes_rows(dao_votes_doc: dict[str, Any], reconciled: dict[
     rows: list[list[Any]] = []
     for wid in wids:
         p = prompts_map.get(wid) or {}
-        for v in [x for x in (p.get("votes") or []) if isinstance(x, dict)]:
+        w_votes = [x for x in (p.get("votes") or []) if isinstance(x, dict)]
+        if not w_votes and (wid == top_wid or p.get("discussion_url")):
+            rows.append(_genesis_row(wid, p, now_iso))
+            continue
+        for v in w_votes:
             voter = str(v.get("github_voter") or "").strip()
             safe_voter = voter if _SAFE_LOGIN_RE.fullmatch(voter) else _safe_text(voter, "INVALID_LOGIN")
             direction = str(v.get("vote_direction") or "APPROVE").upper()

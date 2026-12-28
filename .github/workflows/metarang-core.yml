@@ -15,7 +15,8 @@ concurrency:
   group: metarang-core-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-# Least-privilege permissions are scoped explicitly per job below.
+# Least-privilege permissions: default-deny at workflow root, scoped explicitly per job below.
+permissions: {}
 
 jobs:
   governance:

@@ -50,9 +50,11 @@ def collect_governance_plane_audit(hub_root: Path, org_root: Path, token: str = 
                 if seen: wf_runs[slug] = {**(wf_runs.get(slug) or {}), **seen}
         if rp.get("check_v2_tag"):
             v_sha, m_sha = _git_out(rdir, ["rev-list", "-n", "1", "v2"])[:12], _git_out(rdir, ["rev-parse", "HEAD"])[:12]
-            if token and (not v_sha or not m_sha):
+            if token:
                 _, td = _gh_get(token, f"/repos/{ORG_OWNER}/{slug}/git/ref/tags/v2"); _, cd = _gh_get(token, f"/repos/{ORG_OWNER}/{slug}/commits/main")
-                v_sha, m_sha = str((td.get("object") or {}).get("sha") or v_sha)[:12], str(cd.get("sha") or m_sha)[:12]
+                tobj = td.get("object") or {}
+                tsha = str((_gh_get(token, f"/repos/{ORG_OWNER}/{slug}/git/tags/{tobj.get('sha')}")[1].get("object") or {}).get("sha") or tobj.get("sha") or "") if tobj.get("type") == "tag" else str(tobj.get("sha") or "")
+                v_sha, m_sha = (tsha or v_sha)[:12], str(cd.get("sha") or m_sha)[:12]
             if v_sha and m_sha: v2_parity = {"v2_sha": v_sha, "main_sha": m_sha, "in_sync": v_sha == m_sha}
             if not v2_parity.get("in_sync", True):
                 findings.append({"finding_id": _fid("V2DRIFT", slug), "task_uid": uid, "severity": "CRITICAL", "priority": "P0", "repo": slug, "domain": dom, "status": "GOV_PLANE_OPEN", "file": ".github/workflows/ci-and-floating-tag.yml", "line": 1, "root_cause": f"Tag @v2 ({v2_parity.get('v2_sha')}) lags main ({v2_parity.get('main_sha')})", "fix_blueprint": "Fast-forward @v2 floating tag after green CI-for-CI tests"})
@@ -79,7 +81,7 @@ def collect_governance_plane_audit(hub_root: Path, org_root: Path, token: str = 
                 if big and big[0][0] > 900:
                     findings.append({"finding_id": _fid("MONOLITH", slug), "task_uid": uid, "severity": "MEDIUM", "priority": "P1", "repo": slug, "domain": dom, "status": "GOV_PLANE_OPEN", "file": big[0][1], "line": 1, "root_cause": f"{big[0][1]} is {big[0][0]} LOC (> 300 LOC AE-MOD-01 target)", "fix_blueprint": "Slice monolith into <= 135 LOC single-responsibility modules preserving AST exports"})
         elif prev_gp.get("findings"):
-            findings.extend([f for f in prev_gp["findings"] if f.get("repo") == slug and f.get("finding_id") not in {x["finding_id"] for x in findings}])
+            findings.extend([f for f in prev_gp["findings"] if f.get("repo") == slug and f.get("finding_id") not in {x["finding_id"] for x in findings} and not (token and str(f.get("finding_id") or "").startswith(("GOV-PLANE-ADMINLOCK-", "GOV-PLANE-V2DRIFT-")))])
     _reconcile_automations_registry(hub_root, org_root, wf_runs, v2_parity)
     open_repos = sorted({f["repo"] for f in findings})
     gp_doc = {"schema_version": "GOV_PLANE_AUDIT_V1", "control_plane_repo_count": len(gov_repos), "ci_actions_v2_parity": v2_parity, "branch_protection_enforce_admins": dict(sorted(bp_map.items())), "workflow_runs_by_repo": dict(sorted(wf_runs.items())), "repos_with_open_gov_plane_signals": open_repos, "healthy_zero_signal_gov_repos": sorted(r["slug"] for r in gov_repos if r["slug"] not in open_repos), "findings": findings}

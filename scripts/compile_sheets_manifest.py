@@ -57,7 +57,7 @@ def compile_sheets_manifest(org_root: Path | None = None, allow_network: bool = 
     algo_doc, dossier_index = _load_json(root / "core-algorithms/catalog/algorithms-registry.json"), _load_json(root / "audit-engine/catalog/dossier-url-index.json")
     if not dossier_index.get("repositories"):
         prev_fbt = _load_json(HUB_ROOT / "ledger/sheets/forensic_bugs_tracker.json")
-        dossier_index = {"repositories": {str(r[4]): {"dossier_url": str(r[12])} for r in (prev_fbt.get("rows") or []) if len(r) > 12 and r[4]}}
+        dossier_index = {"repositories": {str(r[4]): {"dossier_url": str(r[12])} for r in (prev_fbt.get("rows") or []) if len(r) > 12 and r[4] and not str(r[0]).startswith("INC-")}}
 
     now_iso = str(audit_summary_doc.get("generated_at") or contrib_doc.get("updated_at_utc") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     allowed_domains = list(contract.get("allowed_issue_domains") or [])
@@ -65,7 +65,7 @@ def compile_sheets_manifest(org_root: Path | None = None, allow_network: bool = 
     n_repos = len(active_repos)
 
     readme_rows, snap_rows = build_readmes_and_audit_rows(org_audit_doc, audit_summary_doc, n_repos, now_iso, incidents_doc=incidents_doc)
-    forensic_rows = build_forensic_bugs_rows(forensic_doc, dispatch_doc, accountability_doc, rca_doc, dossier_index, comp_doc=comp_doc, tasks_doc=tasks_doc)
+    forensic_rows = build_forensic_bugs_rows(forensic_doc, dispatch_doc, accountability_doc, rca_doc, dossier_index, comp_doc=comp_doc, tasks_doc=tasks_doc, incidents_doc=incidents_doc)
     hist_rows = build_historical_tasks_rows(hist_doc)
     algo_rows = build_core_algorithms_rows(algo_doc, org_root=root) if algo_doc.get("algorithms") else list(_load_json(HUB_ROOT / "ledger/sheets/core_algorithms_registry.json").get("rows") or [])
     signals = collect_live_governance_signals(HUB_ROOT, root, reg_doc, forensic_rows, tasks_doc, hb_spec, now_iso, check_only=True)

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "attestation_id": "GOV-PLANE-ADMINLOCK-TASKHUB",
+  "task_uid": "MR-BUG-GOV-ADMINLOCK-TASKHUB",
+  "repository": "WORLD-OF-METARANG/task-hub",
+  "protected_branch": "main",
+  "enforce_admins": true,
+  "required_status_checks": {
+    "strict": false,
+    "contexts": [
+      "governance / governance-gate",
+      "auto-ci / polyglot-validation",
+      "security-gate / zero-override-security",
+      "arbitration-gate / five-vault-quorum",
+      "ai-spec-gate / gemini-spec-hard-gate"
+    ]
+  },
+  "required_approving_review_count": 1,
+  "bot_continuity_guard": {
+    "refresh_sheets_manifest_workflow": ".github/workflows/refresh-sheets-manifest.yml",
+    "sync_master_google_sheet_workflow": ".github/workflows/sync-master-google-sheet.yml",
+    "build_science_resume_workflow": ".github/workflows/build-science-resume.yml",
+    "gh006_fallback_branch": "chore/auto-sync-master-google-sheet"
+  }
+}

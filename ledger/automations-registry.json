@@ -31,7 +31,7 @@
       "secrets_and_bindings": "GEMINI_API_KEY, GEMINI_API_KEY_POOL",
       "process_details_fa": "فراخوان سراسری گیت‌های مرکزی ci-actions@v2 در کل ناوگان فعال سازمان (۴۱ مخزن شامل task-hub)",
       "last_verified_run_utc": "2026-12-24T09:49:29Z",
-      "live_health_status": "HEALTHY (@v2==main==61064d26)",
+      "live_health_status": "HEALTHY (@v2==main==9f184be8)",
       "heartbeat_sla_rule": "On every PR/Push/Issue; @v2 tag parity required",
       "linked_task_uid": "MR-AUTO-FIX-FLOATING-V2-AND-YAML"
     },
@@ -46,7 +46,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GITHUB_TOKEN, GOVERNANCE_APP_CLIENT_ID, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, GOVERNANCE_SYNC_TOKEN, var:GOVERNANCE_APP_CLIENT_ID, var:GOVERNANCE_APP_ID",
       "process_details_fa": "استخراج خودکار الگوریتم‌های هسته سازمان و پایش انحراف اثرانگشت SHA-256 AST",
-      "last_verified_run_utc": "2026-12-27T08:00:13Z",
+      "last_verified_run_utc": "2026-12-28T05:47:11Z",
       "live_health_status": "HEALTHY (10/10 runs green; 23 algos lack full tests)",
       "heartbeat_sla_rule": "On repository_dispatch post-merge",
       "linked_task_uid": "MR-STAGE2-LIVING-CONSTITUTION-AND-CORE-ALGORITHMS"
@@ -78,7 +78,7 @@
       "cron_schedule_utc": "5,35 * * * *",
       "secrets_and_bindings": "BALE_ROUTER_XP_WEBHOOK_URL, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL",
       "process_details_fa": "بازسازی نیم‌ساعته صفحات علمی، رزومه دوزبانه متخصصان، تالار افتخارات XP و انتشار GitHub Pages",
-      "last_verified_run_utc": "2026-12-27T23:10:55Z",
+      "last_verified_run_utc": "2026-12-28T05:47:56Z",
       "live_health_status": "HEALTHY (Pages deployed 20:10Z)",
       "heartbeat_sla_rule": "Every 30m (5,35 * * * *; Max delay 60m)",
       "linked_task_uid": "MR-AUTO-MONOLITH-SLICER-AE-MOD-01"
@@ -110,8 +110,8 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GITHUB_TOKEN (default)",
       "process_details_fa": "اجرای تست‌های داخلی ci-actions و به‌روزرسانی تگ شناور ماژور @v2 پس از ادغام در main",
-      "last_verified_run_utc": "2026-12-26T16:14:10Z",
-      "live_health_status": "HEALTHY (@v2==main==61064d26)",
+      "last_verified_run_utc": "2026-12-28T05:47:11Z",
+      "live_health_status": "HEALTHY (@v2==main==9f184be8)",
       "heartbeat_sla_rule": "Immediate on push to main; SHA parity check",
       "linked_task_uid": "MR-AUTO-FIX-FLOATING-V2-AND-YAML"
     },
@@ -334,7 +334,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, GOVERNANCE_SYNC_TOKEN",
       "process_details_fa": "بازتولید چکیده قانون اساسی زنده با هش SHA-256؛ فایل دیسک هنوز روی v2.6.0 (۱۵ قانون) مانده است",
-      "last_verified_run_utc": "2026-12-26T16:24:21Z",
+      "last_verified_run_utc": "2026-12-28T05:47:00Z",
       "live_health_status": "HEALTHY (.github/workflows/refresh-constitution-digest.yml verified on main)",
       "heartbeat_sla_rule": "On push / repository_dispatch",
       "linked_task_uid": "MR-GOV-CONSTITUTION-26-TO-29-SYNC"
@@ -415,7 +415,7 @@
       "secrets_and_bindings": "GITHUB_TOKEN, var:METARANG_IDENTITY_API_URL",
       "process_details_fa": "اعمال گیت‌های تخصصی دامنه، قفل داده GOV-DATA-14 و چرخه ترفیع staging->main",
       "last_verified_run_utc": "2026-12-23T15:59:25Z",
-      "live_health_status": "HEALTHY (@v2==main==61064d26)",
+      "live_health_status": "HEALTHY (@v2==main==9f184be8)",
       "heartbeat_sla_rule": "Per PR/Issue workflow_call",
       "linked_task_uid": "MR-OPS-PANEL-GITHUB-GOV-V2-AND-APPS"
     },
@@ -638,7 +638,7 @@
       "cron_schedule_utc": "15 */4 * * *",
       "secrets_and_bindings": "GCP_SHEETS_SA_KEY_JSON, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:MASTER_SHEET_PUBLIC_URL",
       "process_details_fa": "همگام‌ساز ۴ساعته گوگل‌شیت مرکزی با سرویس‌اکانت GCP؛ قرارداد فعلی روی ۱۰ تب مانده و ۱۴ باگ ناهمگام دارد",
-      "last_verified_run_utc": "2026-12-27T23:11:35Z",
+      "last_verified_run_utc": "2026-12-28T06:14:11Z",
       "live_health_status": "HEALTHY (16-tab unified contract v1.4.0 active)",
       "heartbeat_sla_rule": "Every 4h (15 */4 * * *; Max delay 6h)",
       "linked_task_uid": "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -1380,5 +1380,5 @@
       "linked_task_uid": "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     }
   ],
-  "content_sha256": "2981546ddbcf8019da31f939734824237d16dd8eed4fb180de081e1df73b2778"
+  "content_sha256": "3ce7f3fb7afa718ffcd0aad5a3a8f6593b57868db3af3a94405e83a3b8591c37"
 }
