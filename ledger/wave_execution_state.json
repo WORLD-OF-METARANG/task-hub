@@ -17,15 +17,15 @@
     "task-hub": {
       "wave_id": "GOV-WAVE-01",
       "target_repo": "task-hub",
-      "pr_number": 237,
-      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/237",
-      "head_sha": "6c0a455463af9067263c0f13eba776f942cfb2a5",
-      "expected_head_sha": "6c0a455463af9067263c0f13eba776f942cfb2a5",
-      "ci_rollup": "0/0_RUNNING",
-      "gates_verdict": "PENDING_QUORUM",
-      "ready_state": "PR_OPEN_CI_RUNNING",
-      "status": "PR_OPEN_CI_RUNNING"
+      "pr_number": 251,
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/251",
+      "five_vault_verdict": "5/5_APPROVE",
+      "consumer_arbiter_status": "APPROVED",
+      "merge_commit_sha": "db4a2b50f5672b9e8557eedd2b603a12902748b7",
+      "merged_at_utc": "",
+      "ready_state": "MERGED",
+      "status": "MERGED"
     }
   },
-  "content_sha256": "1cf46796845c7104e645211fb1f64650c227babb9043d507cd0ca101a3d28b9d"
+  "content_sha256": "fe82491ee03b5dc30fc214870eae9010e773db691921b69f703ca5213c337901"
 }

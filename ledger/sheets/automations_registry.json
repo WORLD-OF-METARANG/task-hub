@@ -48,7 +48,7 @@
       "NONE",
       "GITHUB_TOKEN, GOVERNANCE_APP_CLIENT_ID, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, GOVERNANCE_SYNC_TOKEN, var:GOVERNANCE_APP_CLIENT_ID, var:GOVERNANCE_APP_ID",
       "استخراج خودکار الگوریتم‌های هسته سازمان و پایش انحراف اثرانگشت SHA-256 AST",
-      "2026-12-28T05:47:11Z",
+      "2026-12-28T06:27:38Z",
       "HEALTHY (10/10 runs green; 23 algos lack full tests)",
       "On repository_dispatch post-merge",
       "MR-STAGE2-LIVING-CONSTITUTION-AND-CORE-ALGORITHMS"
@@ -80,7 +80,7 @@
       "5,35 * * * *",
       "BALE_ROUTER_XP_WEBHOOK_URL, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL",
       "بازسازی نیم‌ساعته صفحات علمی، رزومه دوزبانه متخصصان، تالار افتخارات XP و انتشار GitHub Pages",
-      "2026-12-28T05:47:56Z",
+      "2026-12-28T08:37:21Z",
       "HEALTHY (Pages deployed 20:10Z)",
       "[HB-01] <= 3.0h | Every 30m (5,35 * * * *; Max delay 60m)",
       "MR-BUG-GOV-MONOLITH-TASKHUB"
@@ -160,8 +160,8 @@
       "30 3 * * *",
       "GITHUB_TOKEN (default)",
       "حلقه بازرسی روزانه ۱۰لایه ۴۱ مخزن و ۸ کاوشگر عملیاتی؛ شکست دو روز پیاپی به دلیل نبود سکرت توکن در YAML",
-      "2026-12-27T22:30:59Z",
-      "RUN_GREEN_STALE_REPORT (run=2026-12-27T22:30:59Z; report=2026-12-21)",
+      "2026-12-28T07:02:57Z",
+      "RUN_GREEN_STALE_REPORT (run=2026-12-28T07:02:57Z; report=2026-12-21)",
       "[HB-06] <= 10.0h | Daily 03:30 UTC (Alert immediately on failure)",
       "MR-BUG-GOV-STALERPT-AUDITENGIN"
     ],
@@ -208,7 +208,7 @@
       "NONE",
       "ADMIN_SYNC_TOKEN, BALE_ROUTER_XP_WEBHOOK_URL, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, ROUTER_WORKER_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:ROUTER_WORKER_URL",
       "استقرار خودکار ورکرهای کلادفلر، همگام‌سازی KV و مهاجرت دیتابیس D1 پس از ادغام در main",
-      "2026-12-27T22:46:45Z",
+      "2026-12-28T08:37:30Z",
       "HEALTHY (100% last deploys)",
       "On push to main affecting worker/",
       "MR-OPS-PANEL-CLOUDFLARE-BALE-AUDIT"
@@ -240,7 +240,7 @@
       "0 5 * * *",
       "BOT_1001_APP_ID, BOT_1001_APP_PRIVATE_KEY, GSC_CLIENT_EMAIL, GSC_PRIVATE_KEY, var:AUTONOMY_KILL_SWITCH",
       "دریافت روزانه خوشه‌های خطای سرچ کنسول گوگل با سرویس‌اکانت و تغذیه صف BOT-1001",
-      "2026-12-27T23:10:29Z",
+      "2026-12-28T07:48:54Z",
       "HEALTHY",
       "[HB-05] <= 32.0h | Daily 05:00 UTC (Max delay 30h)",
       "MR-OPS-PANEL-GSC-GCP-SITEMAP-CUTOVER"
@@ -304,7 +304,7 @@
       "NONE",
       "GITHUB_TOKEN (default)",
       "محاسبه شعاع انفجار تغییرات PR روی سایر مخازن با پیمایش بازگشتی گراف D1",
-      "2026-12-22T20:36:30Z",
+      "2026-12-22T20:32:49Z",
       "HEALTHY",
       "On pull_request in code-graph",
       "MR-TOPO-CODEGRAPH-AUTO-SYNC-PIPELINE"
@@ -624,7 +624,7 @@
       "NONE",
       "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, GOVERNANCE_SYNC_TOKEN, STAGE_AUTH_BEARER_TOKEN",
       "آزمون بار احراز هویت و نشست Stage با Grafana k6 (AUD-05)؛ ۳ شکست پیاپی به دلیل WAF 403 و بیلد قدیمی Stage",
-      "2026-12-26T11:51:13Z",
+      "2026-12-23T17:30:27Z",
       "FAILING (3 failures; blocked by Dokploy/WAF)",
       "Mandatory M3 gate prior to main promotion",
       "MR-BUG-GOV-STALERPT-AUDITENGIN"
@@ -640,7 +640,7 @@
       "15 */4 * * *",
       "GCP_SHEETS_SA_KEY_JSON, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:MASTER_SHEET_PUBLIC_URL",
       "همگام‌ساز ۴ساعته گوگل‌شیت مرکزی با سرویس‌اکانت GCP؛ قرارداد فعلی روی ۱۰ تب مانده و ۱۴ باگ ناهمگام دارد",
-      "2026-12-28T06:43:56Z",
+      "2026-12-28T08:38:05Z",
       "HEALTHY (16-tab unified contract v1.4.0 active)",
       "[HB-03] <= 8.0h | Every 4h (15 */4 * * *; Max delay 6h)",
       "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -656,7 +656,7 @@
       "NONE",
       "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY",
       "ممیزی اسکیمای ایشوها و ارکستراتور چرخه حیات تسک (دارای SHA متفاوت github-script)",
-      "2026-12-27T22:46:45Z",
+      "2026-12-28T07:39:18Z",
       "HEALTHY (Needs SHA unification & modular slice)",
       "On every issue event in task-hub",
       "MR-BUG-GOV-MONOLITH-TASKHUB"
@@ -1120,7 +1120,7 @@
       "30 3 * * *",
       "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, STAGE_AUTH_BEARER_TOKEN",
       "رفع شکست روزانه حلقه ممیزی ۱۰لایه با تزریق توکن اپ حاکمیت، حذف امتیاز ثابت ۹۳٪ و افزودن پیش‌پرواز بیلد ۷زبانه داک‌پلی پیش از تست k6",
-      "2026-12-27T22:30:59Z",
+      "2026-12-28T07:02:57Z",
       "QUEUED_IN_BACKLOG",
       "[HB-06] <= 10.0h | Tracked via linked M0/M4 Task-UID",
       "MR-BUG-GOV-STALERPT-AUDITENGIN"
@@ -1344,7 +1344,7 @@
       "0 5 * * *",
       "GSC_CLIENT_EMAIL, GSC_PRIVATE_KEY, BOT_1001_APP_ID, BOT_1001_APP_PRIVATE_KEY",
       "پایش روزانه سرچ کنسول گوگل (GSC) و دیسپچ خودکار تسک‌های اصلاحی به BOT-1001 در حالت bot1001_dispatch",
-      "2026-12-27T23:10:29Z",
+      "2026-12-28T07:48:54Z",
       "HEALTHY (gsc_intake + bot1001_dispatch ready)",
       "[HB-05] <= 32.0h | Daily 05:00 UTC + wave preflight descriptor",
       "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
@@ -1377,10 +1377,10 @@
       "COMMITTED_LEDGERS + LOCAL_REPO_SNAPSHOTS",
       "تحلیلگر پیش‌پرواز بدون پرامپت دستی (Auto-RCA) با تجمیع سیگنال‌های GitHub/Cloudflare/Google/CitizenAPI و کارت BOT-1001",
       "2026-12-27T22:46:45Z",
-      "HEALTHY (GitHub:41repos/13hub-wf/conflictPRs=3 | Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(2-prompts) | Google:16TabSheets+AppsScript(9.gs,inc=0)+CloudLog(>=08:05Z)",
+      "HEALTHY (GitHub:41repos/13hub-wf/conflictPRs=3 | Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(3-prompts) | Google:16TabSheets+AppsScript(9.gs,inc=0)+CloudLog(>=08:05Z)",
       "Compiled deterministically into 16-tab manifest",
       "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     ]
   ],
-  "sha256": "b3f2c8209cfc353ac0c404b6172dd3abd131f141ceade582f5b6cbd408fe7ecc"
+  "sha256": "a0af88a8f9939495ee356df7dbec38741afda1c78740f6034e8e71cbb1ac521e"
 }

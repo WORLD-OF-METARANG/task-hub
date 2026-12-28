@@ -97,6 +97,8 @@ class TestWorkbook16TabCompleteHardening(unittest.TestCase):
         self.assertEqual(tpl_dvs[0]["range"]["endRowIndex"], 1)
         self.assertNotIn("rule", tpl_dvs[0])
         self.assertTrue(all(d["range"]["startRowIndex"] == 1 and "rule" in d for d in tpl_dvs[1:]))
+        live_8col = {**live, "Dashboard_Summary": {"properties": {"sheetId": 1001, "gridProperties": {"rowCount": 260, "columnCount": 8}}}}
+        self.assertFalse(any(r.get("deleteDimension", {}).get("range", {}).get("sheetId") == 1001 for r in build_workbook_single_batch_ux_requests(contract, live_8col, dims, inquiry_rows=ipb)))
         self.assertIn("gridProperties(rowCount,columnCount", pmsg.META_FIELDS_QUERY)
 
 

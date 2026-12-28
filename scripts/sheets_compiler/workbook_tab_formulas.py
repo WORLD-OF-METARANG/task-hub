@@ -60,7 +60,7 @@ def apply_grid_formulas(tab_id: str, grid: list[list[Any]]) -> list[list[Any]]:
             continue
         if tab_id == "remediation_waves" and len(row) >= 15:
             row[8], row[9], row[11] = rw_formulas(r)
-        elif tab_id == "dao_prompt_votes" and len(row) >= 12 and not str(row[0]).startswith("GENESIS-"):
+        elif tab_id == "dao_prompt_votes" and len(row) >= 12:
             row[11] = dao_vote_formula(r)
         elif tab_id == "discussions_queue" and len(row) >= 14:
             row[9] = disc_words_formula(r)
