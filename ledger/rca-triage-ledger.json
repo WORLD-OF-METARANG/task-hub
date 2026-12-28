@@ -3,7 +3,7 @@
   "law_id": "GOV-RCA-12",
   "storage_plane": "git-only-zero-kv",
   "kv_writes_count": 0,
-  "updated_at": "2026-12-28T02:30:39Z",
+  "updated_at": "2026-12-28T21:15:22Z",
   "records": {
     "ebe94d3001522a3f": {
       "rca_id": "ebe94d3001522a3f",
@@ -437,6 +437,36 @@
       "ack_comment_url": "https://github.com/WORLD-OF-METARANG/core-microservices/issues/272#issuecomment-8091046137",
       "supersedes": [],
       "triaged_at": "2026-12-26T10:42:57Z"
+    },
+    "53a43734236e9e80": {
+      "rca_id": "53a43734236e9e80",
+      "task_uid": "MR-RCA-TOKEN-PSC-36",
+      "source_issue": "WORLD-OF-METARANG/token-psc#36",
+      "source_url": "https://github.com/WORLD-OF-METARANG/token-psc/issues/36",
+      "severity": "P2",
+      "sla_due_on": "2026-12-29T00:00:00Z",
+      "master_issue_number": 255,
+      "master_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/255",
+      "hub_milestone": {
+        "repo": "task-hub",
+        "number": 6,
+        "title": "GOV-RCA-12 P2 Remediation (168h SLA)",
+        "due_on": "2026-12-29T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/task-hub/milestone/6",
+        "reused": true
+      },
+      "repo_milestone": {
+        "repo": "token-psc",
+        "number": 1,
+        "title": "GOV-RCA-12 P2 Remediation (168h SLA)",
+        "due_on": "2027-01-04T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/token-psc/milestone/1",
+        "reused": false
+      },
+      "sub_issues": [],
+      "ack_comment_url": "https://github.com/WORLD-OF-METARANG/token-psc/issues/36#issuecomment-8164535677",
+      "supersedes": [],
+      "triaged_at": "2026-12-28T21:15:22Z"
     }
   }
 }
