@@ -78,7 +78,7 @@
       "cron_schedule_utc": "5,35 * * * *",
       "secrets_and_bindings": "BALE_ROUTER_XP_WEBHOOK_URL, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL",
       "process_details_fa": "بازسازی نیم‌ساعته صفحات علمی، رزومه دوزبانه متخصصان، تالار افتخارات XP و انتشار GitHub Pages",
-      "last_verified_run_utc": "2026-12-29T19:13:39Z",
+      "last_verified_run_utc": "2026-12-29T19:35:22Z",
       "live_health_status": "HEALTHY (Pages deployed 20:10Z)",
       "heartbeat_sla_rule": "Every 30m (5,35 * * * *; Max delay 60m)",
       "linked_task_uid": "MR-BUG-GOV-MONOLITH-TASKHUB"
@@ -206,7 +206,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "ADMIN_SYNC_TOKEN, BALE_ROUTER_XP_WEBHOOK_URL, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, ROUTER_WORKER_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:ROUTER_WORKER_URL",
       "process_details_fa": "استقرار خودکار ورکرهای کلادفلر، همگام‌سازی KV و مهاجرت دیتابیس D1 پس از ادغام در main",
-      "last_verified_run_utc": "2026-12-28T08:37:30Z",
+      "last_verified_run_utc": "2026-12-29T19:36:01Z",
       "live_health_status": "HEALTHY (100% last deploys)",
       "heartbeat_sla_rule": "On push to main affecting worker/",
       "linked_task_uid": "MR-OPS-PANEL-CLOUDFLARE-BALE-AUDIT"
@@ -638,7 +638,7 @@
       "cron_schedule_utc": "15 */4 * * *",
       "secrets_and_bindings": "GCP_SHEETS_SA_KEY_JSON, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:MASTER_SHEET_PUBLIC_URL",
       "process_details_fa": "همگام‌ساز ۴ساعته گوگل‌شیت مرکزی با سرویس‌اکانت GCP؛ قرارداد فعلی روی ۱۰ تب مانده و ۱۴ باگ ناهمگام دارد",
-      "last_verified_run_utc": "2026-12-29T19:12:55Z",
+      "last_verified_run_utc": "2026-12-29T19:45:21Z",
       "live_health_status": "HEALTHY (17-tab unified contract v1.5.0 active)",
       "heartbeat_sla_rule": "Every 4h (15 */4 * * *; Max delay 6h)",
       "linked_task_uid": "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -1380,5 +1380,5 @@
       "linked_task_uid": "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     }
   ],
-  "content_sha256": "d5b2fd914887ec1ff668287226e1c51055d83f329f55ff1b4dd6722d9c39ebb9"
+  "content_sha256": "9dd6c7416e6eb34cb952fda2e6d29f904a0bebbd3940c6e532d78546c238deef"
 }

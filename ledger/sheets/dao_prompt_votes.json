@@ -17,7 +17,7 @@
     "EFFECTIVE_VOTE_UNITS",
     "VOTED_AT_UTC"
   ],
-  "row_count": 4,
+  "row_count": 5,
   "col_count": 13,
   "rows": [
     [
@@ -36,18 +36,33 @@
       "=IFERROR(INDEX(M3:M200,1),\"LIVE\")"
     ],
     [
+      "GENESIS-GOV-WAVE-03",
+      "PROMPT-GOV-WAVE-03",
+      "GOV-WAVE-03",
+      "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/20",
+      "world-of-metarang-governance-app[bot]",
+      "SYSTEM-DAO",
+      "GENESIS_READY",
+      0,
+      "L13 (LegislatorTarget)",
+      16369,
+      "AWAITING_VOTES",
+      "=IF(K3=\"APPROVE\",J3,IF(K3=\"VETO\",-J3,0))",
+      "2026-12-29T19:08:58Z"
+    ],
+    [
       "VOTE-GOV-WAVE-01-HOSSEINQADIRI",
       "PROMPT-GOV-WAVE-01",
       "GOV-WAVE-01",
       "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/15",
       "hosseinqadiri",
       "HM-2000001",
-      "LIVE_VERIFIED:api.metarang.com",
+      "CACHED_LIVE_VERIFIED",
       41899,
       "L6 (Merchant)",
       76,
       "APPROVE",
-      "=IF(K3=\"APPROVE\",J3,IF(K3=\"VETO\",-J3,0))",
+      "=IF(K4=\"APPROVE\",J4,IF(K4=\"VETO\",-J4,0))",
       "2026-12-27T14:35:03Z"
     ],
     [
@@ -57,12 +72,12 @@
       "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/19",
       "hosseinqadiri",
       "HM-2000001",
-      "LIVE_VERIFIED:api.metarang.com",
+      "CACHED_LIVE_VERIFIED",
       41899,
       "L6 (Merchant)",
       76,
       "APPROVE",
-      "=IF(K4=\"APPROVE\",J4,IF(K4=\"VETO\",-J4,0))",
+      "=IF(K5=\"APPROVE\",J5,IF(K5=\"VETO\",-J5,0))",
       "2026-12-28T22:44:17Z"
     ],
     [
@@ -72,14 +87,14 @@
       "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/13",
       "hosseinqadiri",
       "HM-2000001",
-      "LIVE_VERIFIED:api.metarang.com",
+      "CACHED_LIVE_VERIFIED",
       41899,
       "L6 (Merchant)",
       76,
       "APPROVE",
-      "=IF(K5=\"APPROVE\",J5,IF(K5=\"VETO\",-J5,0))",
+      "=IF(K6=\"APPROVE\",J6,IF(K6=\"VETO\",-J6,0))",
       "2026-12-27T12:44:39Z"
     ]
   ],
-  "sha256": "cb1d7980b4cee77e9c70d77604ffb945399a4d7735c8379dc8ee7e7e8a5e798b"
+  "sha256": "1acbe0e7faf15bb0b789be7ad2b8cdd184e929427e17be392990f609bbc9c13c"
 }

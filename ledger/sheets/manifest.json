@@ -85,9 +85,9 @@
       "sheet_name": "DAO_Prompt_Votes",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/dao_prompt_votes.json",
-      "row_count": 4,
+      "row_count": 5,
       "col_count": 13,
-      "sha256": "cb1d7980b4cee77e9c70d77604ffb945399a4d7735c8379dc8ee7e7e8a5e798b"
+      "sha256": "1acbe0e7faf15bb0b789be7ad2b8cdd184e929427e17be392990f609bbc9c13c"
     },
     {
       "tab_order": 5,
@@ -207,7 +207,7 @@
       "data_path": "ledger/sheets/automations_registry.json",
       "row_count": 86,
       "col_count": 14,
-      "sha256": "f9802b6799039c460eb927f298d20e3d849cedcc92b8e3e758444d033d877b1e"
+      "sha256": "7296dc35f217ce299e5590b4aef79b60b32d2b792e7c6868e556f138ed0fe208"
     },
     {
       "tab_order": 17,
@@ -220,5 +220,5 @@
       "sha256": "10b649b0d4387dd2186d5f7cd3e5944324afa942b29be3cf90d7d87236009eef"
     }
   ],
-  "manifest_sha256": "ea336f1db8fa5574f28749b7f6ffc93b56151e31b1b19d521d7f602a10d68318"
+  "manifest_sha256": "c60bb42fd5f656a7d9cb37d9a18f5c0c6b2467fe429694ffcd9f48e122565730"
 }
