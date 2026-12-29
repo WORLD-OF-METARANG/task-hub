@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from sheets_compiler.execution_failures_tab import failure_recurrence_formula, failure_structural_alert_formula
 from sheets_compiler.tab_top_monitors import MONITOR_SEALED_FORMULAS, is_monitor_row
 
 _SCORE_BUCKETS: tuple[int, ...] = (100, 150, 200, 250, 300, 350, 400, 500, 600, 700, 750, 800, 875, 1000, 1100, 1200, 1250, 1400, 1500, 1550, 1750, 1800, 1900, 1950, 2000, 2050, 2200, 2500)
@@ -92,6 +93,8 @@ def apply_grid_formulas(tab_id: str, grid: list[list[Any]]) -> list[list[Any]]:
             row[13] = f'=COUNTIF(L$3:L$300,"*"&B{r}&"*")'
             row[7] = f'=IF(OR(ISNUMBER(SEARCH("DONE",E{r})),IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B{r},Issues_Queue!A$3:A$1000,0),MATCH("hub_status",Issues_Queue!A$1:AI$1,0)),"")="COMPLETED"),"DONE","{fb_h}")'
             row[12] = f'=IF(OR(L{r}="NONE",LEN(TRIM(L{r}))=0,H{r}="DONE",IFERROR(INDEX(H$3:H$300,MATCH(TRIM(L{r}),B$3:B$300,0)),"")="DONE"),"NONE",L{r})'
+        elif tab_id == "execution_failures_ledger" and len(row) >= 15:
+            row[12], row[14] = failure_recurrence_formula(r), failure_structural_alert_formula(r)
         elif tab_id == "automations_registry" and len(row) >= 12:
             row[1] = f'=IF(OR(ISNUMBER(SEARCH("TO_BUILD",L{r})),ISNUMBER(SEARCH("QUEUED",L{r}))),"TO_BUILD",IF(OR(ISNUMBER(SEARCH("DRIFT",L{r})),ISNUMBER(SEARCH("FAIL",L{r})),ISNUMBER(SEARCH("ERROR",L{r})),ISNUMBER(SEARCH("NEEDS_FIX",L{r})),ISNUMBER(SEARCH("NEEDS_",L{r})),ISNUMBER(SEARCH("STALE",L{r})),ISNUMBER(SEARCH("DEGRADED",L{r}))),"IMPLEMENTED_NEEDS_FIX","IMPLEMENTED_HEALTHY"))'
     return grid
@@ -101,7 +104,7 @@ def apply_compiled_workbook_formulas(rows_by_tab: dict[str, list[list[Any]]], he
             rows_by_tab[tid] = apply_grid_formulas(tid, [headers_by_tab.get(tid, []), *[list(r) for r in rows]])[1:]
 def _build_workbook_sealed_set() -> frozenset[str]:
     s: set[str] = {_F_RRM_VER, _F_RR_CI, _F_OAS_D, _F_OAS_F, _F_OAS_G, *MONITOR_SEALED_FORMULAS}
-    for t, n in (("remediation_waves", 90), ("dao_prompt_votes", 40), ("discussions_queue", 600), ("repo_registry", 90), ("repo_readmes_master", 90), ("forensic_bugs_tracker", 550), ("automations_registry", 160)):
+    for t, n in (("remediation_waves", 90), ("dao_prompt_votes", 40), ("discussions_queue", 600), ("repo_registry", 90), ("repo_readmes_master", 90), ("forensic_bugs_tracker", 550), ("automations_registry", 160), ("execution_failures_ledger", 300)):
         s.update(c for r in apply_grid_formulas(t, [["h"] * 20, *[["x"] * 11 + [""] + ["x"] * 8 for _ in range(n)]])[1:] for c in r if isinstance(c, str) and c.startswith("="))
     for k in range(1, 35):
         s.update(c for c in apply_grid_formulas("org_audit_snapshots", [["h"] * 12, *[["x"] * 12 for _ in range(k)]])[-1] if isinstance(c, str) and c.startswith("="))

@@ -111,7 +111,7 @@ class TestFullSheetDynamicFormulasAndCharts(unittest.TestCase):
                 shutil.copytree(HUB_ROOT / sub, iso / sub)
             chk = subprocess.run([sys.executable, "-B", "scripts/compile_sheets_manifest.py", "--check", "--offline"], cwd=iso, capture_output=True, text=True, check=False)
             self.assertEqual(chk.returncode, 0, chk.stderr)
-            self.assertIn("16 tabs verified", chk.stdout)
+            self.assertIn("17 tabs verified", chk.stdout)
         fbt_spec = next(t for t in json.loads((HUB_ROOT / "schema/master-sheet-contract.json").read_text(encoding="utf-8"))["tabs"] if t["tab_id"] == "forensic_bugs_tracker")
         inc_rows = {r[0]: r for r in compute_tab_matrix(fbt_spec, json.loads((HUB_ROOT / "ledger/sheets/forensic_bugs_tracker.json").read_text(encoding="utf-8")), [], [])[1:] if str(r[0]).startswith("INC-")}
         self.assertEqual(set(inc_rows), {x["incident_id"] for x in json.loads((HUB_ROOT / "ledger/forensic-incident-lessons.json").read_text(encoding="utf-8"))["incidents"]})

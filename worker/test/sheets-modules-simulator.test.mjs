@@ -438,9 +438,10 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
 
     const summary = env.ctx.syncAllMasterTabsDeclarative(false);
     assert.equal(summary.ok, true);
-    assert.equal(summary.total_tabs, 16);
-    assert.equal(summary.ok_tabs, 16);
-    assert.equal(env.getFlushCount(), 16);
+    assert.equal(summary.total_tabs, 17);
+    assert.equal(summary.ok_tabs, 17);
+    assert.equal(env.getFlushCount(), 17);
+    assert.ok(env.sheets.get("Execution_Failures_Ledger").grid.length >= 13);
 
     // Verify P2:U preserved on Discussions_Queue
     const dq = env.sheets.get("Discussions_Queue");
@@ -488,7 +489,7 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     // Second run with same SHA-256 digests skips all 16 tabs cleanly
     const second = env.ctx.syncAllMasterTabsDeclarative(false);
     assert.equal(second.ok, true);
-    assert.equal(second.results.filter((r) => r.skipped).length, 16);
+    assert.equal(second.results.filter((r) => r.skipped).length, 17);
   });
 
   it("enforces Dual-Whitelist protection (owner + SA) and reports per-tab failures to /api/sheets-health", () => {
@@ -504,7 +505,7 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
 
     const lockRes = env.ctx.authorizeServiceAccountAndLockAllTabs();
     assert.equal(lockRes.ok, true);
-    assert.equal(lockRes.lockedCount, 16);
+    assert.equal(lockRes.lockedCount, 17);
     const dqProt = env.sheets.get("Discussions_Queue").protections[0];
     assert.equal(dqProt.unprotectedRanges[0].a1, "P3:U20");
     const editors = dqProt.getEditors().map((e) => e.getEmail());
@@ -516,7 +517,7 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     const runRes = env.ctx.syncAllMasterTabsDeclarative(true);
     assert.equal(runRes.ok, false);
     assert.equal(runRes.status, "DEGRADED");
-    assert.equal(runRes.ok_tabs, 15);
+    assert.equal(runRes.ok_tabs, 16);
     assert.equal(runRes.failed_tabs.length, 1);
     assert.equal(runRes.failed_tabs[0].tab, "Repo_Registry");
     assert.equal(env.healthPosts.length, 1);

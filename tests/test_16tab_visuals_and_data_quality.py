@@ -69,7 +69,7 @@ class Test16TabVisualsAndDataQuality(unittest.TestCase):
 
     def test_invariant_3_and_4_historical_authors_anchors_zero_stale_39_40_and_mergers(self):
         contract = json.loads((HUB_ROOT / "schema/master-sheet-contract.json").read_text(encoding="utf-8"))
-        self.assertEqual((contract["contract_id"], len(contract["tabs"])), ("METARANG-MASTER-SHEET-16TAB-CONTRACT", 16))
+        self.assertEqual((contract["contract_id"], len(contract["tabs"])), ("METARANG-MASTER-SHEET-17TAB-CONTRACT", 17))
         ht = [r for r in json.loads((HUB_ROOT / "ledger/sheets/historical_tasks_catalog.json").read_text(encoding="utf-8"))["rows"] if not str(r[0]).startswith("📊")]
         self.assertEqual((len(ht), sum(1 for r in ht if "unknown" in str(r[9]).lower()), sum(1 for r in ht if str(r[11]).strip() == f"Evolves-From: {r[0]}")), (1676, 0, 0))
         self.assertEqual(sum(1 for r in ht if r[11] == "GENESIS_ROOT"), len({r[1] for r in ht}))
@@ -105,7 +105,7 @@ class Test16TabVisualsAndDataQuality(unittest.TestCase):
                 shutil.copytree(HUB_ROOT / sub, iso / sub)
             p = subprocess.run([sys.executable, "-B", "scripts/compile_sheets_manifest.py", "--check", "--offline"], cwd=iso, capture_output=True, text=True, check=False)
             self.assertEqual(p.returncode, 0, p.stderr)
-            self.assertIn("16 tabs verified", p.stdout)
+            self.assertIn("17 tabs verified", p.stdout)
         dash_doc = json.loads((HUB_ROOT / "ledger/sheets/dashboard_summary.json").read_text(encoding="utf-8"))
         self.assertEqual(len(dash_doc["rows"]) + 1, 137)
         contract = json.loads((HUB_ROOT / "schema/master-sheet-contract.json").read_text(encoding="utf-8"))

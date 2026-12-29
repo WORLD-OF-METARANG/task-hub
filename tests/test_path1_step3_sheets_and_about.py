@@ -41,7 +41,7 @@ class TestPath1Step3SheetsAndAbout(unittest.TestCase):
 
     def test_10tab_contract_compiled_manifest_and_all_gs_under_140_loc(self):
         contract = json.loads((HUB_ROOT / "schema" / "master-sheet-contract.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(contract["tabs"]), 16)
+        self.assertEqual(len(contract["tabs"]), 17)
         has_local_siblings = (
             (HUB_ROOT.parent / "core-algorithms" / "catalog" / "algorithms-registry.json").is_file()
             and (HUB_ROOT.parent / "audit-engine" / "catalog" / "dossier-url-index.json").is_file()
@@ -49,7 +49,7 @@ class TestPath1Step3SheetsAndAbout(unittest.TestCase):
         manifest = csm.compile_sheets_manifest(HUB_ROOT.parent, allow_network=not has_local_siblings, check_only=True)
         committed = json.loads((HUB_ROOT / "ledger" / "sheets" / "manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["manifest_sha256"], committed["manifest_sha256"])
-        self.assertEqual(committed["tab_count"], 16)
+        self.assertEqual(committed["tab_count"], 17)
 
         by_name = {t["sheet_name"]: t for t in committed["tabs"]}
         self.assertEqual(by_name["Remediation_Waves"]["col_count"], 18)
@@ -100,7 +100,7 @@ class TestPath1Step3SheetsAndAbout(unittest.TestCase):
 
         dry = pmsg.run_live_gcp_sync(dry_run=True)
         self.assertTrue(dry["ok"])
-        self.assertEqual(dry["tab_count"], 16)
+        self.assertEqual(dry["tab_count"], 17)
 
         # Verify P2:U preservation and formula preservation in compute_tab_matrix
         spec = {

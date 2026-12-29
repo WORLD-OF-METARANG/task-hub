@@ -56,13 +56,13 @@ def reconcile_signals_and_waves(
         if iid.startswith("GAS-ERR-"):
             raw_f.append({"finding_id": iid, "task_uid": "MR-GOV-SHEETS-WAVES-MERGE-01", "severity": str(inc.get("severity") or "HIGH"), "priority": "P1", "repo": hub_root.name, "domain": "devops", "status": "GAS_LOG_OPEN"})
     m_by_fid = {str(x["finding_id"]): x for x in (_rj(hub_root / "ledger/forensic-bug-manifest.json").get("issues") or []) if x.get("finding_id")}
-    triage_uids = {str(t.get("task_uid") or "").strip().upper() for t in (tasks_doc.get("tasks") or []) if str(t.get("stage") or "").lower() == "triage"}
+    triage_uids = {str(t.get("task_uid") or "").strip().upper() for t in (tasks_doc.get("tasks") or []) if str(t.get("stage") or "").lower() in ("triage", "completed", "closed") or str(t.get("hub_status") or "").upper() == "COMPLETED"}
     dedup: dict[str, dict[str, Any]] = {}
     for f in raw_f:
         fid = str(f.get("finding_id") or "").strip()
         if not fid or not f.get("repo") or str(f.get("status") or "").upper().startswith("TRIAGE"): continue
         m, prev_d = (m_by_fid.get(fid) or {}), dedup.get(fid, {})
-        if str(m.get("status") or "").upper().startswith("TRIAGE"): continue
+        if str(m.get("status") or "").upper().startswith(("TRIAGE", "COMPLETED", "CLOSED", "SELF_REMEDIATED", "REMEDIATED")): continue
         best_uid = str(m.get("task_uid") or (prev_d.get("task_uid") if str(prev_d.get("task_uid") or "").startswith("MR-BUG-") else "") or f.get("task_uid") or prev_d.get("task_uid") or "").strip()
         if best_uid.upper() in triage_uids: continue
         dedup[fid] = {**prev_d, **f, **({"repo": m.get("target_repo") or f["repo"], "severity": m.get("severity") or f.get("severity"), "priority": m.get("priority") or f.get("priority"), "domain": m.get("domain") or f.get("domain"), "issue_url": m.get("issue_url", "")} if m else {}), "task_uid": best_uid}

@@ -70,7 +70,7 @@ class TestBot1002AndTopMonitors(unittest.TestCase):
         self.assertEqual(run_github_parity_backfill(HUB_ROOT, offline=True)["added_completions"], 0)
         incs = json.loads((HUB_ROOT / "ledger/forensic-incident-lessons.json").read_text(encoding="utf-8"))["incidents"]
         self.assertGreaterEqual(len(incs), 24)
-        self.assertEqual(incs[-1]["incident_id"], "INC-24")
+        self.assertEqual(incs[-1]["incident_id"], "INC-26")
         self.assertEqual(scrub_stale_merged_state({"status": "MERGED", "merge_commit_sha": "abc"}, open_work=True), {})
         rw_doc = json.loads((HUB_ROOT / "ledger/sheets/remediation_waves.json").read_text(encoding="utf-8"))
         iso = verify_wave_isolation_and_anti_stale(HUB_ROOT, rw_doc["rows"])
@@ -101,8 +101,8 @@ class TestBot1002AndTopMonitors(unittest.TestCase):
         self.assertEqual((bot_doc["bot_id"], bot_doc["app_id"], bot_doc["bot_login"], bot_doc["arbiter_rule_id"]), ("BOT-1002", 6447771, "world-of-metarang-bot-1002[bot]", "AE-SHEET-PARITY-05"))
         self.assertEqual((bot_doc["inspection_cadence_minutes"], bot_doc["freshness_sla_minutes"], bot_doc["installation_id"]), (30, 45, 198939110))
         rep = b1002.run_bot1002_inspection(offline=True, persist=False)
-        self.assertEqual((rep["ok"], rep["verdict"], rep["inspector_actor"], rep["app_id"]), (True, "VERIFIED_FRESH (16/16)", "world-of-metarang-bot-1002[bot]", 6447771))
-        seq = [{"ok": False, "max_abs_delta": 1, "formula_error_count": 0}, {"ok": True, "max_abs_delta": 0, "formula_error_count": 0, "verdict": "VERIFIED_FRESH (16/16)"}]
+        self.assertEqual((rep["ok"], rep["verdict"], rep["inspector_actor"], rep["app_id"]), (True, "VERIFIED_FRESH (17/17)", "world-of-metarang-bot-1002[bot]", 6447771))
+        seq = [{"ok": False, "max_abs_delta": 1, "formula_error_count": 0}, {"ok": True, "max_abs_delta": 0, "formula_error_count": 0, "verdict": "VERIFIED_FRESH (17/17)"}]
         with mock.patch("bot1002_sheet_inspector.evaluate_16tab_parity", side_effect=seq), mock.patch("bot1002_sheet_inspector._fetch_github_counts", return_value={"active_repos": len(json.loads((HUB_ROOT / "schema/repo-registry.json").read_text(encoding="utf-8"))["repositories"])}):
             r2 = b1002.run_bot1002_inspection(offline=False, auto_heal=False, persist=False, sleep_fn=lambda _s: None)
         self.assertTrue(r2.get("transient_concurrency_retried") and r2["ok"])

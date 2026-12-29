@@ -107,7 +107,7 @@ def _reconcile_automations_registry(hub_root: Path, org_root: Path, wf_runs: dic
         if aid in ("AUTO-001", "AUTO-006", "AUTO-025") and v2_ok: rec["status_class"], rec["live_health_status"] = "IMPLEMENTED_HEALTHY", v2_lbl
         elif aid in ("AUTO-032", "AUTO-034") and v2_ok: rec["status_class"], rec["live_health_status"] = "IMPLEMENTED_HEALTHY", "HEALTHY (Valid GHA context expressions; @v2 synced)"
         elif aid in ("AUTO-039", "AUTO-059", "AUTO-063", "AUTO-067"):
-            rec["status_class"], rec["live_health_status"] = "IMPLEMENTED_HEALTHY", "HEALTHY (16-tab unified contract v1.4.0 active)"
+            rec["status_class"], rec["live_health_status"] = "IMPLEMENTED_HEALTHY", "HEALTHY (17-tab unified contract v1.5.0 active)"
             if rec.get("last_verified_run_utc") in ("", "NOT_BUILT_YET"): rec["last_verified_run_utc"] = _git_out(hub_root, ["log", "-1", "--format=%cI", "--", "schema/master-sheet-contract.json"]).replace("+00:00", "Z") or "2026-12-27T08:45:00Z"
         elif aid in ("AUTO-008", "AUTO-020", "AUTO-068", "AUTO-071") and (org_root / host / (rc_f := art.split("+")[0].split("(")[0].strip())).is_file():
             rec["status_class"], rec["live_health_status"] = "IMPLEMENTED_HEALTHY", f"HEALTHY ({rc_f} verified on main)"

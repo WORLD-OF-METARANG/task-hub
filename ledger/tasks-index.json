@@ -6765,7 +6765,8 @@
       "depends_on": [],
       "issue_number": 284,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/284",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-BUG-AE-BOT1002-SUPERVISOR-01",

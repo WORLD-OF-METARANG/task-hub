@@ -18,7 +18,7 @@
     "forensic_dossier_url",
     "location"
   ],
-  "row_count": 282,
+  "row_count": 284,
   "col_count": 14,
   "rows": [
     [
@@ -4532,7 +4532,39 @@
       "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B283,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] Cross-Layer Tier-0 Governance Wave Chunking & Stale MERGED Carry-Over on Active Signal Repos | GUARDRAIL: Enforce wave_layer_policy.py sublayer isolation and anti-stale-merge scru"
+    ],
+    [
+      "INC-25",
+      "MR-GOV-TAB17-FAILURE-LEDGER-01",
+      "HIGH",
+      "P1",
+      "task-hub",
+      "devops",
+      "L4-architect",
+      "SELF_REMEDIATED",
+      "=IF(H284=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H284=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H284=\"COMPLETED\",H284=\"SKIPPED_ALREADY_CLOSED\",H284=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "hosseinqadiri",
+      "0 XP (Governance Guardrail)",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B284,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
+      "[HALTED-LOCK LESSON] Silent Shell OR-True Error Masking & Missing Summary Tee Hiding Downstream Sync Failures | GUARDRAIL: Ban shell OR-true error masking across `.github/workflows/*.yml` and `cyclic-"
+    ],
+    [
+      "INC-26",
+      "MR-GOV-TAB17-FAILURE-LEDGER-01",
+      "HIGH",
+      "P1",
+      "task-hub",
+      "devops",
+      "L4-architect",
+      "SELF_REMEDIATED",
+      "=IF(H285=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H285=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H285=\"COMPLETED\",H285=\"SKIPPED_ALREADY_CLOSED\",H285=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "hosseinqadiri",
+      "0 XP (Governance Guardrail)",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B285,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
+      "[HALTED-LOCK LESSON] Raw Zero-Override Scanner Directive Tokens Embedded Inside JSON Ledger & Blueprint Prose | GUARDRAIL: Sanitize all harvested failure descriptions, RCA blueprints, and task handoff"
     ]
   ],
-  "sha256": "8c9cbac3f94cb6c001c13669d4c87f8c0221e4d4b947521a3b048ac8de131573"
+  "sha256": "f28ef66431948348e2811f4790d6859add15608d3a2b271bf26929f1cf654941"
 }
