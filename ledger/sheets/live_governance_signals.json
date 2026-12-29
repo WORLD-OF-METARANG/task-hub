@@ -4,12 +4,12 @@
   "snapshot_at_utc": "2026-12-29T09:58:12Z",
   "forensic_summary": {
     "total_tracked": 283,
-    "closed_verified": 126,
-    "open_forensic": 157,
-    "open_total": 162,
+    "closed_verified": 127,
+    "open_forensic": 156,
+    "open_total": 161,
     "open_by_severity": {
       "CRITICAL": 29,
-      "HIGH": 89,
+      "HIGH": 88,
       "MEDIUM": 42,
       "LOW": 2
     }
@@ -1965,20 +1965,6 @@
       "fix_blueprint": "Activate ~DEFAULT_BRANCH Repository Ruleset with Integration#6097802-only bypass"
     },
     {
-      "finding_id": "GOV-PLANE-STD-CODEGRAPH",
-      "task_uid": "MR-BUG-GOV-STD-CODEGRAPH",
-      "severity": "HIGH",
-      "priority": "P1",
-      "repo": "code-graph",
-      "domain": "devops",
-      "status": "GOV_PLANE_OPEN",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/277",
-      "file": "metarang.dna.json",
-      "line": 1,
-      "root_cause": "Control-plane standardization gaps: DNA!=2.1.0, missing_AGENTS_Sec0, missing_root_permissions_empty",
-      "fix_blueprint": "Align metarang.dna.json to 2.1.0, add AGENTS.md Sec0 preflight, and enforce root permissions: {}"
-    },
-    {
       "finding_id": "GOV-PLANE-STD-MULTIVERSE",
       "task_uid": "MR-BUG-GOV-STD-MULTIVERSE",
       "severity": "MEDIUM",
@@ -2118,7 +2104,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "0a935498728fb91553fee5f62fc84838bd51502718c1a6e9fe79d22a3adca172",
+  "signals_sha256": "eeab88f92d9d3bab4277f8edb9078b49741ca9ddb8baad69eb16823bb2a362d2",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
@@ -2955,7 +2941,7 @@
     ],
     "audit_sha256": "7354e019a7b9adb244882f106cabb31bcb64a9da0fb65d81ef3511535f64fcf3"
   },
-  "total_open_signals_scored": 162,
+  "total_open_signals_scored": 161,
   "repo_topological_order": {
     "i18n-engine": 0,
     "blockchain-abi": 1,

@@ -3588,12 +3588,13 @@
       "w_cross": 0.0,
       "base_score": 1400,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 25,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/code-graph/issues/25",
       "hub_issue_number": 277,
       "hub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/277",
-      "dispatched_at_utc": "2026-12-27T22:47:00Z"
+      "dispatched_at_utc": "2026-12-27T22:47:00Z",
+      "reconciled_closed_at": "2026-12-29T19:08:00Z"
     },
     "MR-BUG-GOV-STD-MULTIVERSE": {
       "task_uid": "MR-BUG-GOV-STD-MULTIVERSE",
