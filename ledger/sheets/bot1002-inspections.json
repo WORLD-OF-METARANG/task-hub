@@ -4,7 +4,7 @@
   "freshness_sla_minutes": 45,
   "latest": {
     "bot_id": "BOT-1002",
-    "inspected_at_utc": "2026-12-29T10:14:03Z",
+    "inspected_at_utc": "2026-12-29T11:49:01Z",
     "freshness_sla_minutes": 45,
     "verdict": "VERIFIED_FRESH (16/16)",
     "ok": true,
@@ -117,8 +117,8 @@
         "tab_id": "discussions_queue",
         "sheet_name": "Discussions_Queue",
         "row2_monitor_ok": true,
-        "expected_rows": 413,
-        "observed_rows": 413,
+        "expected_rows": 414,
+        "observed_rows": 414,
         "delta": 0
       },
       {
@@ -210,7 +210,7 @@
         "delta": 0
       }
     ],
-    "inspection_sha256": "d287555f65ce6113d340eb9ee442500a073385e0a5959d017b17d701ee58d81f"
+    "inspection_sha256": "5f42a52520032b396d9ec3d6e5bef1cabcd5ac82bc007a006cf9bae0764fdf09"
   },
   "history": [
     {
@@ -228,6 +228,14 @@
       "max_abs_delta": 0,
       "formula_error_count": 0,
       "inspection_sha256": "d287555f65ce6113d340eb9ee442500a073385e0a5959d017b17d701ee58d81f"
+    },
+    {
+      "inspected_at_utc": "2026-12-29T11:49:01Z",
+      "verdict": "VERIFIED_FRESH (16/16)",
+      "tabs_verified": "16/16",
+      "max_abs_delta": 0,
+      "formula_error_count": 0,
+      "inspection_sha256": "5f42a52520032b396d9ec3d6e5bef1cabcd5ac82bc007a006cf9bae0764fdf09"
     }
   ]
 }
