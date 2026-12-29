@@ -44,7 +44,7 @@ def preserve_formulas(proposed: list[list[Any]], live_formulas: list[list[Any]])
     for r_idx, row in enumerate(proposed):
         new_row, f_row = list(row), (live_formulas[r_idx] if r_idx < len(live_formulas) else [])
         for c_idx in range(len(new_row)):
-            if not str(new_row[c_idx]).startswith("=") and c_idx < len(f_row) and str(f_row[c_idx]).startswith("=") and not str(f_row[c_idx]).startswith("=+"):
+            if not str(new_row[c_idx]).startswith(("=", "'=")) and c_idx < len(f_row) and str(f_row[c_idx]).startswith("=") and not str(f_row[c_idx]).startswith("=+"):
                 new_row[c_idx] = f_row[c_idx]
         out.append(new_row)
     return out
@@ -141,7 +141,7 @@ def compute_tab_matrix(tab_spec: dict[str, Any], payload: dict[str, Any], live_r
             for c_i, h_name in enumerate(headers):
                 if h_name not in live_hdrs: continue
                 lc, val = live_hdrs.index(h_name), (sr[c_i] if c_i < len(sr) else "")
-                is_comp_f = isinstance(val, str) and val.startswith("=")
+                is_comp_f = isinstance(val, str) and val.startswith(("=", "'="))
                 if (not is_comp_f and hit >= 0 and lc < len(clean_live[hit]) and str(clean_live[hit][lc]).startswith("=") and not str(clean_live[hit][lc]).startswith("=+")) or (is_skipped and str(row[lc]).strip() != ""):
                     continue
                 if h_name in strip_map and isinstance(val, str) and not is_comp_f:
