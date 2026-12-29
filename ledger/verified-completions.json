@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-29T20:51:03.969Z",
+  "updated_at": "2026-12-29T21:14:04.730Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -8812,6 +8812,28 @@
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
       "task_total_xp": 1550
+    },
+    {
+      "task_uid": "MR-FEAT-SH-STAGE1-ALGO18-DYNWAVES-DEDUP",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/294",
+      "merged_at": "2026-12-29T21:13:59Z",
+      "base_score": 1400,
+      "gamma_multiplier": 1,
+      "q_exec": 1.23,
+      "final_score": 1722,
+      "reliability_100": 96.2,
+      "review_rounds": 1,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-FEAT-SH-STAGE1-ALGO18-DYNWAVES-DEDUP.md",
+      "raw_base_score": 1400,
+      "multi_repo_count": 1,
+      "multi_repo_multiplier": 1,
+      "task_total_xp": 1722
     }
   ]
 }
