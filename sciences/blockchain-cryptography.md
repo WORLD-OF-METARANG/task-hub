@@ -52,6 +52,7 @@
 | `MR-FIX-BLOCKC-SEC-ABI-01` | `EP-ORG-AUDIT-00` | `blockchain-abi` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
 | `MR-FIX-BLOCKC-SEC-ABI-03` | `EP-ORG-AUDIT-00` | `blockchain-abi` | `L2-standard` | **350** | `v2.3.0` | `dispatched` |
 | `MR-FIX-DEFIUN-SEC-DEFI-03` | `EP-ORG-AUDIT-00` | `defi-uniswap-liquidity` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
+| `MR-RCA-TOKEN-PSC-36` | `EP-INFRA-00` | `token-psc` | `L3-advanced` | **700** | `2.2.0` | `triage` |
 
 ## برترین مجریان تأییدشده این شاخه
 
