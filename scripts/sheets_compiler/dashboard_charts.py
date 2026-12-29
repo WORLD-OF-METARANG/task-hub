@@ -17,7 +17,7 @@ _Z_METRICS = ["GPI", "CDR", "AOR", "TTFG", "BRI", "CCR", "DCR"]
 
 def _precompute_sealed_formulas() -> frozenset[str]:
     rows: list[list[Any]] = []
-    for t1_n in (32, 33, 34, 35):
+    for t1_n in (32, 33, 34, 35, 38, 39):
         zb_r0 = 3 + t1_n
         zd_r0 = zb_r0 + len(_Z_METRICS) + 2
         t2_r0 = zd_r0 + len(_SCI_CODES) + 22

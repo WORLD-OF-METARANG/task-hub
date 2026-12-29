@@ -48,7 +48,7 @@ class TestGovernanceFirstWavesAndAutomations(unittest.TestCase):
     def test_gov_waves_strictly_above_product_waves_partition_parity_and_wave01_sha(self):
         gov_slugs = {r["slug"] for r in json.loads((HUB_ROOT / "schema/governance-control-plane.json").read_text(encoding="utf-8"))["repositories"]}
         sig = json.loads((HUB_ROOT / "ledger/live_governance_signals.json").read_text(encoding="utf-8"))
-        rw = json.loads((HUB_ROOT / "ledger/sheets/remediation_waves.json").read_text(encoding="utf-8"))["rows"]
+        rw = [r for r in json.loads((HUB_ROOT / "ledger/sheets/remediation_waves.json").read_text(encoding="utf-8"))["rows"] if not str(r[0]).startswith("📊")]
         ipb = json.loads((HUB_ROOT / "ledger/sheets/inquiry_prompt_bench.json").read_text(encoding="utf-8"))["rows"]
         areg = json.loads((HUB_ROOT / "ledger/automations-registry.json").read_text(encoding="utf-8"))
         self.assertEqual(areg["row_count"], 85)
@@ -90,7 +90,7 @@ class TestGovernanceFirstWavesAndAutomations(unittest.TestCase):
             res = dpd.publish_and_tally_dao_prompts(iso, gql_fn=fake_gql)
             self.assertIn(res["prompts"]["WAVE-01"]["verdict"], ("APPROVED_FAST_TRACK", "FINAL_DAO_APPROVED"))
             self.assertEqual(res["prompts"]["WAVE-01"]["developer_plus_net_units"], 76)
-            top_w = json.loads((iso / "ledger/sheets/remediation_waves.json").read_text(encoding="utf-8"))["rows"][0][0]
+            top_w = [r for r in json.loads((iso / "ledger/sheets/remediation_waves.json").read_text(encoding="utf-8"))["rows"] if not str(r[0]).startswith("📊")][0][0]
             self.assertEqual(res["prompts"][top_w]["discussion_number"], 14)
 
 

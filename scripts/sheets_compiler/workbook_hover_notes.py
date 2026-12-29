@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from sheets_compiler.tab_top_monitors import build_row2_monitor_style_requests
+
 GLOSSARY_PATH = Path(__file__).resolve().parents[2] / "schema/workbook-16tab-hover-glossary.json"
 NOTE_PREFIXES_6 = (
     "📘 عنوان کامل:",
@@ -33,15 +35,15 @@ def _note_update_row(sheet_id: int, row_idx: int, start_col: int, notes: list[st
 
 
 def build_template_schema_validation_requests(sheet_id: int, row_count: int) -> list[dict[str, Any]]:
-    end_r = max(2, int(row_count))
+    end_r = max(3, int(row_count))
     bool_rule = {"condition": {"type": "BOOLEAN"}, "strict": True, "showCustomUi": True}
     lvl_rule = {"condition": {"type": "ONE_OF_LIST", "values": [{"userEnteredValue": v} for v in _TPL_LEVELS]}, "strict": True, "showCustomUi": True}
     typ_rule = {"condition": {"type": "ONE_OF_LIST", "values": [{"userEnteredValue": v} for v in _TPL_TYPES]}, "strict": True, "showCustomUi": True}
     reqs: list[dict[str, Any]] = [
-        {"setDataValidation": {"range": {"sheetId": int(sheet_id), "startRowIndex": 0, "endRowIndex": 1, "startColumnIndex": 0, "endColumnIndex": 12}}},
+        {"setDataValidation": {"range": {"sheetId": int(sheet_id), "startRowIndex": 0, "endRowIndex": 2, "startColumnIndex": 0, "endColumnIndex": 12}}},
     ]
     for col_i, rule in ((0, bool_rule), (6, lvl_rule), (7, typ_rule), (11, bool_rule)):
-        reqs.append({"setDataValidation": {"range": {"sheetId": int(sheet_id), "startRowIndex": 1, "endRowIndex": end_r, "startColumnIndex": col_i, "endColumnIndex": col_i + 1}, "rule": rule}})
+        reqs.append({"setDataValidation": {"range": {"sheetId": int(sheet_id), "startRowIndex": 2, "endRowIndex": end_r, "startColumnIndex": col_i, "endColumnIndex": col_i + 1}, "rule": rule}})
     return reqs
 
 
@@ -84,6 +86,7 @@ def build_workbook_single_batch_ux_requests(
                     reqs.append(_note_update_row(sid, r_i, 0, [q_g[qid]]))
         else:
             reqs.append(_note_update_row(sid, 0, 0, [h_map.get(h, "") for h in hdrs]))
+            reqs.extend(build_row2_monitor_style_requests(sid, len(hdrs), title))
         if tid == "template_schema":
             reqs.extend(build_template_schema_validation_requests(sid, exp_r))
     return reqs

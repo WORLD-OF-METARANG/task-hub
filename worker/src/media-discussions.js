@@ -107,6 +107,8 @@ export function isMediaRelevantWebhookEvent(event, payload, env) {
   if (evt === "discussion_comment" && action === "created") return true;
   if (evt === "release" && action === "published") return true;
   if (evt === "issues" && action === "labeled") {
+    const allLabels = (payload?.issue?.labels || []).map((l) => String(l?.name || l || "").toLowerCase());
+    if (allLabels.includes("stage:triage")) return false;
     const labelName = String(payload?.label?.name || "").toLowerCase();
     return labelName.includes("bug") || labelName.includes("feature") || labelName === "status:approved";
   }

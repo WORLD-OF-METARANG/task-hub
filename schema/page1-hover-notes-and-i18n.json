@@ -89,13 +89,13 @@
           "t": "عرشه فرماندهی کلان ("
         },
         {
-          "f": "COUNTA(Repo_Registry!A2:A200)"
+          "f": "COUNTA(Repo_Registry!C3:C200)"
         },
         {
           "t": " مخزن · صفحه کنترل واکنشی ۱۶-تبی)"
         }
       ],
-      "en_expr": "\"EN-Only Macro Command Deck (\"&COUNTA(Repo_Registry!A2:A200)&\"-Repo 16-Tab Reactive Control Plane)\""
+      "en_expr": "\"EN-Only Macro Command Deck (\"&COUNTA(Repo_Registry!C3:C200)&\"-Repo 16-Tab Reactive Control Plane)\""
     },
     "random_seed_lock": {
       "fa_parts": [
@@ -103,13 +103,13 @@
           "t": "بذر قطعی بیزین/مارکوف/مونت‌کارلو ("
         },
         {
-          "f": "COUNTA(Core_Algorithms_Registry!A2:A200)"
+          "f": "COUNTA(Core_Algorithms_Registry!A3:A200)"
         },
         {
           "t": " الگوریتم)"
         }
       ],
-      "en_expr": "\"Deterministic Beta/Markov/MC seed (\"&COUNTA(Core_Algorithms_Registry!A2:A200)&\" Algos)\""
+      "en_expr": "\"Deterministic Beta/Markov/MC seed (\"&COUNTA(Core_Algorithms_Registry!A3:A200)&\" Algos)\""
     },
     "repositories": {
       "fa_parts": [
@@ -117,13 +117,13 @@
           "t": "قفل پایه ("
         },
         {
-          "f": "COUNTA(Repo_Registry!C2:C200)"
+          "f": "COUNTA(Repo_Registry!C3:C200)"
         },
         {
           "t": " مخزن فعال در repo-registry.json)"
         }
       ],
-      "en_expr": "\"Baseline lock (\"&COUNTA(Repo_Registry!C2:C200)&\" active repos in repo-registry.json)\""
+      "en_expr": "\"Baseline lock (\"&COUNTA(Repo_Registry!C3:C200)&\" active repos in repo-registry.json)\""
     },
     "total_repositories": {
       "fa_parts": [
@@ -131,13 +131,13 @@
           "t": "دفتر ثبت فعال پویا ("
         },
         {
-          "f": "COUNTA(Repo_Registry!A2:A200)"
+          "f": "COUNTA(Repo_Registry!C3:C200)"
         },
         {
           "t": " مخزن، بدون هاردکد)"
         }
       ],
-      "en_expr": "\"Dynamic active registry (\"&COUNTA(Repo_Registry!A2:A200)&\" repos, zero-hardcode)\""
+      "en_expr": "\"Dynamic active registry (\"&COUNTA(Repo_Registry!C3:C200)&\" repos, zero-hardcode)\""
     },
     "verified_completions": {
       "fa_parts": [
@@ -145,25 +145,25 @@
           "t": "تکمیل‌شده="
         },
         {
-          "f": "B5"
+          "f": "B9"
         },
         {
           "t": "/"
         },
         {
-          "f": "B8"
+          "f": "B12"
         },
         {
           "t": " ("
         },
         {
-          "f": "ROUND(B5*100/MAX(1,B8),1)"
+          "f": "ROUND(B9*100/MAX(1,B12),1)"
         },
         {
           "t": "%)"
         }
       ],
-      "en_expr": "\"Completed=\"&B5&\"/\"&B8&\" (\"&ROUND(B5*100/MAX(1,B8),1)&\"%)\""
+      "en_expr": "\"Completed=\"&B9&\"/\"&B12&\" (\"&ROUND(B9*100/MAX(1,B12),1)&\"%)\""
     },
     "total_verified_xp": {
       "fa_parts": [
@@ -171,13 +171,13 @@
           "t": "امتیاز زنده در "
         },
         {
-          "f": "COUNTA(Contributors_Master!A2:A200)"
+          "f": "COUNTA(Contributors_Master!D3:D200)"
         },
         {
           "t": " مشارکت‌کننده رتبه‌بندی‌شده"
         }
       ],
-      "en_expr": "\"Live XP across \"&COUNTA(Contributors_Master!A2:A200)&\" ranked contributors\""
+      "en_expr": "\"Live XP across \"&COUNTA(Contributors_Master!D3:D200)&\" ranked contributors\""
     },
     "org_net_total_xp": {
       "fa_parts": [
@@ -185,13 +185,13 @@
           "t": "امتیاز خالص (زنده+تاریخی+داوری+جریمه) در "
         },
         {
-          "f": "COUNTA(Contributors_Master!A2:A200)"
+          "f": "COUNTA(Contributors_Master!D3:D200)"
         },
         {
           "t": " حساب"
         }
       ],
-      "en_expr": "\"Net XP (Live+Hist+Arbiter+Penalties) across \"&COUNTA(Contributors_Master!A2:A200)&\" accounts\""
+      "en_expr": "\"Net XP (Live+Hist+Arbiter+Penalties) across \"&COUNTA(Contributors_Master!D3:D200)&\" accounts\""
     },
     "total_tasks": {
       "fa_parts": [
@@ -199,16 +199,16 @@
           "t": "در جریان هاب="
         },
         {
-          "f": "(B8-B5)"
+          "f": "(B12-B9)"
         },
         {
           "t": " | تکمیل‌شده="
         },
         {
-          "f": "B5"
+          "f": "B9"
         }
       ],
-      "en_expr": "\"InHub=\"&(B8-B5)&\" | Completed=\"&B5"
+      "en_expr": "\"InHub=\"&(B12-B9)&\" | Completed=\"&B9"
     },
     "forensic_findings_total": {
       "fa_parts": [
@@ -216,16 +216,16 @@
           "t": "باز="
         },
         {
-          "f": "B10"
+          "f": "B14"
         },
         {
           "t": " | بسته‌شده="
         },
         {
-          "f": "B11"
+          "f": "B15"
         }
       ],
-      "en_expr": "\"Open=\"&B10&\" | Closed=\"&B11"
+      "en_expr": "\"Open=\"&B14&\" | Closed=\"&B15"
     },
     "open_forensic_findings": {
       "fa_parts": [
@@ -233,13 +233,13 @@
           "t": "باقی‌مانده="
         },
         {
-          "f": "ROUND(B10*100/MAX(1,B9),1)"
+          "f": "ROUND(B14*100/MAX(1,B13),1)"
         },
         {
           "t": "% از سیاهه کالبدشکافی"
         }
       ],
-      "en_expr": "\"Remaining=\"&ROUND(B10*100/MAX(1,B9),1)&\"% of forensic manifest\""
+      "en_expr": "\"Remaining=\"&ROUND(B14*100/MAX(1,B13),1)&\"% of forensic manifest\""
     },
     "closed_forensic_findings": {
       "fa_parts": [
@@ -247,13 +247,13 @@
           "t": "رفع‌شده="
         },
         {
-          "f": "ROUND(B11*100/MAX(1,B9),1)"
+          "f": "ROUND(B15*100/MAX(1,B13),1)"
         },
         {
           "t": "% از سیاهه کالبدشکافی"
         }
       ],
-      "en_expr": "\"Resolved=\"&ROUND(B11*100/MAX(1,B9),1)&\"% of forensic manifest\""
+      "en_expr": "\"Resolved=\"&ROUND(B15*100/MAX(1,B13),1)&\"% of forensic manifest\""
     },
     "total_open_signals_scored": {
       "fa_parts": [
@@ -261,10 +261,10 @@
           "t": "برش‌های موج اصلاحی فعال="
         },
         {
-          "f": "COUNTA(Remediation_Waves!A2:A200)"
+          "f": "COUNTA(Remediation_Waves!A3:A200)"
         }
       ],
-      "en_expr": "\"Active wave slices=\"&COUNTA(Remediation_Waves!A2:A200)"
+      "en_expr": "\"Active wave slices=\"&COUNTA(Remediation_Waves!A3:A200)"
     },
     "open_critical_high_findings": {
       "fa_parts": [
@@ -272,16 +272,16 @@
           "t": "بحرانی="
         },
         {
-          "f": "(COUNTIFS(Forensic_Bugs_Tracker!C2:C500,\"CRITICAL\",Forensic_Bugs_Tracker!H2:H500,\"CREATED*\")+COUNTIFS(Forensic_Bugs_Tracker!C2:C500,\"CRITICAL\",Forensic_Bugs_Tracker!H2:H500,\"STAGED*\"))"
+          "f": "(COUNTIFS(Forensic_Bugs_Tracker!C3:C600,\"CRITICAL\",Forensic_Bugs_Tracker!H3:H600,\"CREATED*\")+COUNTIFS(Forensic_Bugs_Tracker!C3:C600,\"CRITICAL\",Forensic_Bugs_Tracker!H3:H600,\"STAGED*\"))"
         },
         {
           "t": " | بالا="
         },
         {
-          "f": "(COUNTIFS(Forensic_Bugs_Tracker!C2:C500,\"HIGH\",Forensic_Bugs_Tracker!H2:H500,\"CREATED*\")+COUNTIFS(Forensic_Bugs_Tracker!C2:C500,\"HIGH\",Forensic_Bugs_Tracker!H2:H500,\"STAGED*\"))"
+          "f": "(COUNTIFS(Forensic_Bugs_Tracker!C3:C600,\"HIGH\",Forensic_Bugs_Tracker!H3:H600,\"CREATED*\")+COUNTIFS(Forensic_Bugs_Tracker!C3:C600,\"HIGH\",Forensic_Bugs_Tracker!H3:H600,\"STAGED*\"))"
         }
       ],
-      "en_expr": "\"CRITICAL=\"&(COUNTIFS(Forensic_Bugs_Tracker!C2:C500,\"CRITICAL\",Forensic_Bugs_Tracker!H2:H500,\"CREATED*\")+COUNTIFS(Forensic_Bugs_Tracker!C2:C500,\"CRITICAL\",Forensic_Bugs_Tracker!H2:H500,\"STAGED*\"))&\" | HIGH=\"&(COUNTIFS(Forensic_Bugs_Tracker!C2:C500,\"HIGH\",Forensic_Bugs_Tracker!H2:H500,\"CREATED*\")+COUNTIFS(Forensic_Bugs_Tracker!C2:C500,\"HIGH\",Forensic_Bugs_Tracker!H2:H500,\"STAGED*\"))"
+      "en_expr": "\"CRITICAL=\"&(COUNTIFS(Forensic_Bugs_Tracker!C3:C600,\"CRITICAL\",Forensic_Bugs_Tracker!H3:H600,\"CREATED*\")+COUNTIFS(Forensic_Bugs_Tracker!C3:C600,\"CRITICAL\",Forensic_Bugs_Tracker!H3:H600,\"STAGED*\"))&\" | HIGH=\"&(COUNTIFS(Forensic_Bugs_Tracker!C3:C600,\"HIGH\",Forensic_Bugs_Tracker!H3:H600,\"CREATED*\")+COUNTIFS(Forensic_Bugs_Tracker!C3:C600,\"HIGH\",Forensic_Bugs_Tracker!H3:H600,\"STAGED*\"))"
     },
     "historical_tasks_total": {
       "fa_parts": [
@@ -289,13 +289,13 @@
           "t": "تحویل‌های ممیزی‌شده در "
         },
         {
-          "f": "COUNTUNIQUE(Historical_Tasks_Catalog!B2:B3000)"
+          "f": "COUNTUNIQUE(Historical_Tasks_Catalog!B3:B3000)"
         },
         {
           "t": " مخزن"
         }
       ],
-      "en_expr": "\"Audited deliveries across \"&COUNTUNIQUE(Historical_Tasks_Catalog!B2:B3000)&\" repos\""
+      "en_expr": "\"Audited deliveries across \"&COUNTUNIQUE(Historical_Tasks_Catalog!B3:B3000)&\" repos\""
     },
     "core_algorithms_total": {
       "fa_parts": [
@@ -303,16 +303,16 @@
           "t": "قفل‌شده AST="
         },
         {
-          "f": "COUNTIF(Core_Algorithms_Registry!F2:F200,\"LOCKED\")"
+          "f": "COUNTIF(Core_Algorithms_Registry!F3:F200,\"LOCKED\")"
         },
         {
           "t": "/"
         },
         {
-          "f": "B15"
+          "f": "B19"
         }
       ],
-      "en_expr": "\"Locked=\"&COUNTIF(Core_Algorithms_Registry!F2:F200,\"LOCKED\")&\"/\"&B15"
+      "en_expr": "\"Locked=\"&COUNTIF(Core_Algorithms_Registry!F3:F200,\"LOCKED\")&\"/\"&B19"
     },
     "abi_and_lockfile_advisories": {
       "fa_parts": [
@@ -320,16 +320,16 @@
           "t": "شکاف ABI="
         },
         {
-          "f": "COUNTIFS(Remediation_Waves!F2:F200,\"*ABI*\",Remediation_Waves!O2:O200,\"<>MERGED\")"
+          "f": "COUNTIFS(Remediation_Waves!F3:F200,\"*ABI*\",Remediation_Waves!O3:O200,\"<>MERGED\")"
         },
         {
           "t": " | مخازن قفل وابستگی="
         },
         {
-          "f": "COUNTIFS(Remediation_Waves!F2:F200,\"*LIVE-LOCK-*\",Remediation_Waves!O2:O200,\"<>MERGED\")"
+          "f": "COUNTIFS(Remediation_Waves!F3:F200,\"*LIVE-LOCK-*\",Remediation_Waves!O3:O200,\"<>MERGED\")"
         }
       ],
-      "en_expr": "\"ABIGaps=\"&COUNTIFS(Remediation_Waves!F2:F200,\"*ABI*\",Remediation_Waves!O2:O200,\"<>MERGED\")&\" | LockfileRepos=\"&COUNTIFS(Remediation_Waves!F2:F200,\"*LIVE-LOCK-*\",Remediation_Waves!O2:O200,\"<>MERGED\")"
+      "en_expr": "\"ABIGaps=\"&COUNTIFS(Remediation_Waves!F3:F200,\"*ABI*\",Remediation_Waves!O3:O200,\"<>MERGED\")&\" | LockfileRepos=\"&COUNTIFS(Remediation_Waves!F3:F200,\"*LIVE-LOCK-*\",Remediation_Waves!O3:O200,\"<>MERGED\")"
     },
     "governance_standardization_gaps": {
       "fa_parts": [
@@ -337,16 +337,16 @@
           "t": "برش‌های حکمرانی="
         },
         {
-          "f": "COUNTIFS(Remediation_Waves!F2:F200,\"*GOV-PLANE-*\",Remediation_Waves!O2:O200,\"<>MERGED\")"
+          "f": "COUNTIFS(Remediation_Waves!F3:F200,\"*GOV-PLANE-*\",Remediation_Waves!O3:O200,\"<>MERGED\")"
         },
         {
           "t": " | شکاف DNA="
         },
         {
-          "f": "COUNTIFS(Remediation_Waves!F2:F200,\"*DNA*\",Remediation_Waves!O2:O200,\"<>MERGED\")"
+          "f": "COUNTIFS(Remediation_Waves!F3:F200,\"*DNA*\",Remediation_Waves!O3:O200,\"<>MERGED\")"
         }
       ],
-      "en_expr": "\"GovPlaneSlices=\"&COUNTIFS(Remediation_Waves!F2:F200,\"*GOV-PLANE-*\",Remediation_Waves!O2:O200,\"<>MERGED\")&\" | DNAGaps=\"&COUNTIFS(Remediation_Waves!F2:F200,\"*DNA*\",Remediation_Waves!O2:O200,\"<>MERGED\")"
+      "en_expr": "\"GovPlaneSlices=\"&COUNTIFS(Remediation_Waves!F3:F200,\"*GOV-PLANE-*\",Remediation_Waves!O3:O200,\"<>MERGED\")&\" | DNAGaps=\"&COUNTIFS(Remediation_Waves!F3:F200,\"*DNA*\",Remediation_Waves!O3:O200,\"<>MERGED\")"
     },
     "direct_main_pr_sync_exemptions": {
       "fa_parts": [
@@ -354,16 +354,16 @@
           "t": "مستقیم به main="
         },
         {
-          "f": "B18"
+          "f": "B22"
         },
         {
           "t": " | مرحله استیجینگ Dokploy="
         },
         {
-          "f": "COUNTIF(Repo_Registry!J2:J200,\"*stage:*\")"
+          "f": "COUNTIF(Repo_Registry!J3:J200,\"*stage:*\")"
         }
       ],
-      "en_expr": "\"DirectMain=\"&B18&\" | DokployStaged=\"&COUNTIF(Repo_Registry!J2:J200,\"*stage:*\")"
+      "en_expr": "\"DirectMain=\"&B22&\" | DokployStaged=\"&COUNTIF(Repo_Registry!J3:J200,\"*stage:*\")"
     },
     "hb02_auto_wakeup_policy": {
       "fa_parts": [
@@ -371,13 +371,13 @@
           "t": "پایشگرهای ضربان SLA="
         },
         {
-          "f": "COUNTIF(Automations_Registry!M2:M200,\"*HB-*\")"
+          "f": "COUNTIF(Automations_Registry!M3:M200,\"*HB-*\")"
         },
         {
           "t": " (بیدارباش خودکار زیر ۳ ساعت)"
         }
       ],
-      "en_expr": "\"Watchdog SLA monitors=\"&COUNTIF(Automations_Registry!M2:M200,\"*HB-*\")&\" (<3.0h auto-wakeup)\""
+      "en_expr": "\"Watchdog SLA monitors=\"&COUNTIF(Automations_Registry!M3:M200,\"*HB-*\")&\" (<3.0h auto-wakeup)\""
     },
     "multi_source_control_plane": {
       "fa_parts": [
@@ -385,25 +385,25 @@
           "t": "گیت‌هاب:"
         },
         {
-          "f": "COUNTA(Repo_Registry!A2:A200)"
+          "f": "COUNTA(Repo_Registry!C3:C200)"
         },
         {
           "t": "مخزن | اتوماسیون:"
         },
         {
-          "f": "COUNTA(Automations_Registry!A2:A200)"
+          "f": "COUNTA(Automations_Registry!A3:A200)"
         },
         {
           "t": " | دائو:"
         },
         {
-          "f": "COUNTA(DAO_Prompt_Votes!A2:A200)"
+          "f": "COUNTA(DAO_Prompt_Votes!A3:A200)"
         },
         {
           "t": "رأی | شیت:۱۶تب"
         }
       ],
-      "en_expr": "\"GitHub:\"&COUNTA(Repo_Registry!A2:A200)&\"repos | Automations:\"&COUNTA(Automations_Registry!A2:A200)&\" | DAO:\"&COUNTA(DAO_Prompt_Votes!A2:A200)&\"votes | Google:16TabSheets\""
+      "en_expr": "\"GitHub:\"&COUNTA(Repo_Registry!C3:C200)&\"repos | Automations:\"&COUNTA(Automations_Registry!A3:A200)&\" | DAO:\"&COUNTA(DAO_Prompt_Votes!A3:A200)&\"votes | Google:16TabSheets\""
     },
     "bot1001_auto_rca_preflight": {
       "fa_parts": [
@@ -411,13 +411,13 @@
           "t": "جریان‌های ریشه‌یابی Bot1001="
         },
         {
-          "f": "COUNTIF(Automations_Registry!E2:E200,\"*bot1001*\")"
+          "f": "COUNTIF(Automations_Registry!E3:E200,\"*bot1001*\")"
         },
         {
           "t": " فعال در دفتر اتوماسیون"
         }
       ],
-      "en_expr": "\"GSC+Bot1001 flows=\"&COUNTIF(Automations_Registry!E2:E200,\"*bot1001*\")&\" active in Automations_Registry\""
+      "en_expr": "\"GSC+Bot1001 flows=\"&COUNTIF(Automations_Registry!E3:E200,\"*bot1001*\")&\" active in Automations_Registry\""
     },
     "coupled_remediation_waves_total": {
       "fa_parts": [
@@ -425,16 +425,16 @@
           "t": "موج‌های حکمرانی لایه صفر="
         },
         {
-          "f": "B23"
+          "f": "B27"
         },
         {
           "t": " | کل برش‌ها="
         },
         {
-          "f": "COUNTA(Remediation_Waves!A2:A200)"
+          "f": "COUNTA(Remediation_Waves!A3:A200)"
         }
       ],
-      "en_expr": "\"Tier0GovWaves=\"&B23&\" | TotalSlices=\"&COUNTA(Remediation_Waves!A2:A200)"
+      "en_expr": "\"Tier0GovWaves=\"&B27&\" | TotalSlices=\"&COUNTA(Remediation_Waves!A3:A200)"
     },
     "tier0_gov_waves_remaining": {
       "fa_parts": [
@@ -442,10 +442,10 @@
           "t": "برش‌های ادغام‌نشده GOV-WAVE="
         },
         {
-          "f": "COUNTIFS(Remediation_Waves!A2:A200,\"GOV-WAVE-*\",Remediation_Waves!O2:O200,\"<>MERGED\")"
+          "f": "COUNTIFS(Remediation_Waves!A3:A200,\"GOV-WAVE-*\",Remediation_Waves!O3:O200,\"<>MERGED\")"
         }
       ],
-      "en_expr": "\"Unmerged GOV-WAVE slices=\"&COUNTIFS(Remediation_Waves!A2:A200,\"GOV-WAVE-*\",Remediation_Waves!O2:O200,\"<>MERGED\")"
+      "en_expr": "\"Unmerged GOV-WAVE slices=\"&COUNTIFS(Remediation_Waves!A3:A200,\"GOV-WAVE-*\",Remediation_Waves!O3:O200,\"<>MERGED\")"
     },
     "active_next_solver_target": {
       "fa_parts": [
@@ -453,10 +453,10 @@
           "t": "بالاترین امتیاز اولویت بحرانی="
         },
         {
-          "f": "IFERROR(MAX(Remediation_Waves!C2:C200),0)"
+          "f": "IFERROR(MAX(Remediation_Waves!C3:C200),0)"
         }
       ],
-      "en_expr": "\"Top priority score=\"&IFERROR(MAX(Remediation_Waves!C2:C200),0)"
+      "en_expr": "\"Top priority score=\"&IFERROR(MAX(Remediation_Waves!C3:C200),0)"
     },
     "waves_solver_progress": {
       "fa_parts": [
@@ -464,10 +464,10 @@
           "t": "برش‌های باز در انتظار ادغام="
         },
         {
-          "f": "COUNTIFS(Remediation_Waves!O2:O200,\"<>MERGED\")"
+          "f": "COUNTIFS(Remediation_Waves!O3:O200,\"<>MERGED\")"
         }
       ],
-      "en_expr": "\"Open slices=\"&COUNTIFS(Remediation_Waves!O2:O200,\"<>MERGED\")"
+      "en_expr": "\"Open slices=\"&COUNTIFS(Remediation_Waves!O3:O200,\"<>MERGED\")"
     },
     "inquiry_bench_status": {
       "fa_parts": [
@@ -492,19 +492,19 @@
           "t": "آرای شمارش‌شده="
         },
         {
-          "f": "COUNTA(DAO_Prompt_Votes!A2:A200)"
+          "f": "COUNTA(DAO_Prompt_Votes!A3:A200)"
         },
         {
           "t": " در "
         },
         {
-          "f": "COUNTUNIQUE(DAO_Prompt_Votes!C2:C200)"
+          "f": "COUNTUNIQUE(DAO_Prompt_Votes!C3:C200)"
         },
         {
           "t": " موج"
         }
       ],
-      "en_expr": "\"Tallied votes=\"&COUNTA(DAO_Prompt_Votes!A2:A200)&\" across \"&COUNTUNIQUE(DAO_Prompt_Votes!C2:C200)&\" waves\""
+      "en_expr": "\"Tallied votes=\"&COUNTA(DAO_Prompt_Votes!A3:A200)&\" across \"&COUNTUNIQUE(DAO_Prompt_Votes!C3:C200)&\" waves\""
     },
     "discussions_published_total": {
       "fa_parts": [
@@ -512,16 +512,16 @@
           "t": "در صف انتشار="
         },
         {
-          "f": "COUNTIF(Discussions_Queue!F2:F1000,\"STAGED*\")"
+          "f": "COUNTIF(Discussions_Queue!F3:F1000,\"STAGED*\")"
         },
         {
           "t": " | کل="
         },
         {
-          "f": "COUNTA(Discussions_Queue!A2:A1000)"
+          "f": "COUNTA(Discussions_Queue!A3:A1000)"
         }
       ],
-      "en_expr": "\"Queued=\"&COUNTIF(Discussions_Queue!F2:F1000,\"STAGED*\")&\" | Total=\"&COUNTA(Discussions_Queue!A2:A1000)"
+      "en_expr": "\"Queued=\"&COUNTIF(Discussions_Queue!F3:F1000,\"STAGED*\")&\" | Total=\"&COUNTA(Discussions_Queue!A3:A1000)"
     },
     "readme_7lang_synced_repos": {
       "fa_parts": [
@@ -529,10 +529,10 @@
           "t": "میانگین پایداری ناوگان="
         },
         {
-          "f": "IFERROR(INDEX(Org_Audit_Snapshots!F2:F100,COUNTA(Org_Audit_Snapshots!A2:A100)),\"LIVE\")"
+          "f": "IFERROR(INDEX(Org_Audit_Snapshots!F3:F100,COUNTA(Org_Audit_Snapshots!A3:A100)),\"LIVE\")"
         }
       ],
-      "en_expr": "\"Mean stability=\"&IFERROR(INDEX(Org_Audit_Snapshots!F2:F100,COUNTA(Org_Audit_Snapshots!A2:A100)),\"LIVE\")"
+      "en_expr": "\"Mean stability=\"&IFERROR(INDEX(Org_Audit_Snapshots!F3:F100,COUNTA(Org_Audit_Snapshots!A3:A100)),\"LIVE\")"
     },
     "template_schema_active_fields": {
       "fa_parts": [
@@ -540,13 +540,13 @@
           "t": "فرم‌های استاندارد فعال="
         },
         {
-          "f": "COUNTUNIQUE(Template_Schema!C2:C200)"
+          "f": "COUNTUNIQUE(Template_Schema!C3:C200)"
         },
         {
           "t": " قالب"
         }
       ],
-      "en_expr": "\"Templates=\"&COUNTUNIQUE(Template_Schema!C2:C200)&\" active forms\""
+      "en_expr": "\"Templates=\"&COUNTUNIQUE(Template_Schema!C3:C200)&\" active forms\""
     },
     "master_backlog_tracked_items": {
       "fa_parts": [
@@ -554,16 +554,16 @@
           "t": "انجام‌شده در بک‌لاگ="
         },
         {
-          "f": "COUNTIF(Master_Task_Backlog!H2:H500,\"DONE\")"
+          "f": "COUNTIF(Master_Task_Backlog!H3:H500,\"DONE\")"
         },
         {
           "t": "/"
         },
         {
-          "f": "B31"
+          "f": "B35"
         }
       ],
-      "en_expr": "\"Done in backlog=\"&COUNTIF(Master_Task_Backlog!H2:H500,\"DONE\")&\"/\"&B31"
+      "en_expr": "\"Done in backlog=\"&COUNTIF(Master_Task_Backlog!H3:H500,\"DONE\")&\"/\"&B35"
     },
     "automations_health_rollup": {
       "fa_parts": [
@@ -571,16 +571,16 @@
           "t": "در صف ساخت="
         },
         {
-          "f": "COUNTIF(Automations_Registry!B2:B200,\"TO_BUILD\")"
+          "f": "COUNTIF(Automations_Registry!B3:B200,\"TO_BUILD\")"
         },
         {
           "t": " | کل اتوماسیون‌ها="
         },
         {
-          "f": "COUNTA(Automations_Registry!A2:A200)"
+          "f": "COUNTA(Automations_Registry!A3:A200)"
         }
       ],
-      "en_expr": "\"ToBuild=\"&COUNTIF(Automations_Registry!B2:B200,\"TO_BUILD\")&\" | Total=\"&COUNTA(Automations_Registry!A2:A200)"
+      "en_expr": "\"ToBuild=\"&COUNTIF(Automations_Registry!B3:B200,\"TO_BUILD\")&\" | Total=\"&COUNTA(Automations_Registry!A3:A200)"
     },
     "forensic_incident_lessons_logged": {
       "fa_parts": [
@@ -588,16 +588,16 @@
           "t": "قفل‌های بحرانی فعال="
         },
         {
-          "f": "COUNTIFS(Forensic_Bugs_Tracker!A2:A500,\"INC-*\",Forensic_Bugs_Tracker!H2:H500,\"STAGED*\")"
+          "f": "COUNTIFS(Forensic_Bugs_Tracker!A3:A600,\"INC-*\",Forensic_Bugs_Tracker!H3:H600,\"STAGED*\")"
         },
         {
           "t": " | گاردریل‌های خودترمیم فعال="
         },
         {
-          "f": "COUNTIFS(Forensic_Bugs_Tracker!A2:A500,\"INC-*\",Forensic_Bugs_Tracker!H2:H500,\"SELF_REMEDIATED\")"
+          "f": "COUNTIFS(Forensic_Bugs_Tracker!A3:A600,\"INC-*\",Forensic_Bugs_Tracker!H3:H600,\"SELF_REMEDIATED\")"
         }
       ],
-      "en_expr": "\"Active Critical Locks=\"&COUNTIFS(Forensic_Bugs_Tracker!A2:A500,\"INC-*\",Forensic_Bugs_Tracker!H2:H500,\"STAGED*\")&\" | Guardrails Active=\"&COUNTIFS(Forensic_Bugs_Tracker!A2:A500,\"INC-*\",Forensic_Bugs_Tracker!H2:H500,\"SELF_REMEDIATED\")"
+      "en_expr": "\"Active Critical Locks=\"&COUNTIFS(Forensic_Bugs_Tracker!A3:A600,\"INC-*\",Forensic_Bugs_Tracker!H3:H600,\"STAGED*\")&\" | Guardrails Active=\"&COUNTIFS(Forensic_Bugs_Tracker!A3:A600,\"INC-*\",Forensic_Bugs_Tracker!H3:H600,\"SELF_REMEDIATED\")"
     },
     "audit_version": {
       "fa_parts": [
@@ -605,10 +605,10 @@
           "t": "اسنپ‌شات‌های ثبت‌شده="
         },
         {
-          "f": "COUNTA(Org_Audit_Snapshots!A2:A100)"
+          "f": "COUNTA(Org_Audit_Snapshots!A3:A100)"
         }
       ],
-      "en_expr": "\"Snapshots logged=\"&COUNTA(Org_Audit_Snapshots!A2:A100)"
+      "en_expr": "\"Snapshots logged=\"&COUNTA(Org_Audit_Snapshots!A3:A100)"
     },
     "synced_at_utc": {
       "fa_parts": [
@@ -616,10 +616,123 @@
           "t": "سلامت ترکیبی سازمان="
         },
         {
-          "f": "IFERROR(INDEX(Org_Audit_Snapshots!H2:H100,COUNTA(Org_Audit_Snapshots!A2:A100)),\"LIVE\")"
+          "f": "IFERROR(INDEX(Org_Audit_Snapshots!H3:H100,COUNTA(Org_Audit_Snapshots!A3:A100)),\"LIVE\")"
         }
       ],
-      "en_expr": "\"Composite health=\"&IFERROR(INDEX(Org_Audit_Snapshots!H2:H100,COUNTA(Org_Audit_Snapshots!A2:A100)),\"LIVE\")"
+      "en_expr": "\"Composite health=\"&IFERROR(INDEX(Org_Audit_Snapshots!H3:H100,COUNTA(Org_Audit_Snapshots!A3:A100)),\"LIVE\")"
+    },
+    "bot1002_freshness_verdict": {
+      "fa_parts": [
+        {
+          "t": "🤖 بازرس BOT-1002 (چرخه ۳۰دقیقه / SLA ۴۵دقیقه) | وضعیت ۱۶ تب: "
+        },
+        {
+          "f": "B4"
+        },
+        {
+          "t": " | خودترمیمی: فعال"
+        }
+      ],
+      "en_expr": "\"🤖 BOT-1002 Inspector (30m cycle / 45m SLA) | 16-Tab Verdict: \"&B4&\" | Auto-Heal: ACTIVE\""
+    },
+    "bot1002_last_inspection_utc": {
+      "fa_parts": [
+        {
+          "t": "دوره پایش: هر ۳۰ دقیقه و پس از ادغام | استثنای Ruleset فقط اپ ۶۰۹۷۸۰۲ | زمان: "
+        },
+        {
+          "f": "B5"
+        }
+      ],
+      "en_expr": "\"Cadence: */30m + Post-Merge | Ruleset Bypass: Integration#6097802 | UTC: \"&B5"
+    },
+    "bot1002_tab_monitors_parity": {
+      "fa_parts": [
+        {
+          "t": "مخازن="
+        },
+        {
+          "f": "Repo_Registry!B2"
+        },
+        {
+          "t": " | موج="
+        },
+        {
+          "f": "Remediation_Waves!B2"
+        },
+        {
+          "t": " | رای="
+        },
+        {
+          "f": "DAO_Prompt_Votes!B2"
+        },
+        {
+          "t": " | دیسکاشن="
+        },
+        {
+          "f": "Discussions_Queue!B2"
+        },
+        {
+          "t": " | تسک="
+        },
+        {
+          "f": "Issues_Queue!B2"
+        },
+        {
+          "t": " | باگ="
+        },
+        {
+          "f": "Forensic_Bugs_Tracker!B2"
+        },
+        {
+          "t": " | مشارکت="
+        },
+        {
+          "f": "Contributors_Master!B2"
+        },
+        {
+          "t": " | الگوریتم="
+        },
+        {
+          "f": "Core_Algorithms_Registry!B2"
+        },
+        {
+          "t": " | بک‌لاگ="
+        },
+        {
+          "f": "Master_Task_Backlog!B2"
+        },
+        {
+          "t": " | اتوماسیون="
+        },
+        {
+          "f": "Automations_Registry!B2"
+        }
+      ],
+      "en_expr": "\"Repos=\"&Repo_Registry!B2&\" | Waves=\"&Remediation_Waves!B2&\" | Votes=\"&DAO_Prompt_Votes!B2&\" | Disc=\"&Discussions_Queue!B2&\" | Tasks=\"&Issues_Queue!B2&\" | Bugs=\"&Forensic_Bugs_Tracker!B2&\" | Users=\"&Contributors_Master!B2&\" | Algos=\"&Core_Algorithms_Registry!B2&\" | Backlog=\"&Master_Task_Backlog!B2&\" | Autos=\"&Automations_Registry!B2"
+    },
+    "bot1002_periodic_runs_health": {
+      "fa_parts": [
+        {
+          "t": "گاردهای INC="
+        },
+        {
+          "f": "COUNTIF(Forensic_Bugs_Tracker!A3:A600,\"INC-*\")"
+        },
+        {
+          "t": " | موج فعال اول="
+        },
+        {
+          "f": "IFERROR(INDEX(Remediation_Waves!A3:A200,1),\"NONE\")"
+        },
+        {
+          "t": " | سلامت: "
+        },
+        {
+          "f": "B7"
+        }
+      ],
+      "en_expr": "\"INC_Guardrails=\"&COUNTIF(Forensic_Bugs_Tracker!A3:A600,\"INC-*\")&\" | FirstActiveWave=\"&IFERROR(INDEX(Remediation_Waves!A3:A200,1),\"NONE\")&\" | Health: \"&B7"
     }
   },
   "zone_b_note_labels": {
@@ -705,7 +818,11 @@
       "automations_health_rollup": "📘 عنوان کامل: خلاصه سلامت اتوماسیون‌های سازمانی (Automations Health Rollup)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): نسبت سرویس‌ها، ورکرها و گردش‌کارهای کاملاً سالم به کل اتوماسیون‌های ثبت‌شده در تب ۱۶ را نشان می‌دهد.\n🧪 مثال خوانش: 22/24 Healthy (2 Fix) یعنی ۲۲ اتوماسیون سالم‌اند و ۲ مورد نیاز به اصلاح دارند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 16 Automations_Registry!B2:B200 <- ledger/automations-registry.json & apps_script_health.json\n🔹 مسیر اتوماسیون و اسکریپت: operational_tabs.py & workbook_tab_formulas.py\n🔹 فرمول محاسبه و اثر داوری: شمارش IMPLEMENTED_HEALTHY نسبت به کل ردیف‌ها؛ ورودی اصلی شاخص حکمرانی GPI.",
       "forensic_incident_lessons_logged": "📘 عنوان کامل: درس‌آموخته‌های رخدادهای کالبدشکافی و گاردریل‌ها (Forensic Incident Lessons INC-*)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تعداد رخدادهای عملیاتی مستندشده (مانند INC-01 تا INC-05) که به گاردریل دائمی تست و CI تبدیل شده‌اند تا هرگز تکرار نشوند.\n🧪 مثال خوانش: عدد 5 با Guardrails Active=5 یعنی هر ۵ رخداد گذشته دارای سپر پیشگیرانه فعال‌اند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 11 Forensic_Bugs_Tracker (INC-*) <- ledger/forensic-incident-lessons.json\n🔹 مسیر اتوماسیون و اسکریپت: extended_tabs.py :: build_incident_lesson_rows & matrix_merger.py\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(COUNTIF(Forensic_Bugs_Tracker!A2:A500,\"INC-*\"),0)؛ حافظه ایمنی خودتکامل‌یابنده سازمان.",
       "audit_version": "📘 عنوان کامل: نسخه جاری ممیزی کلان سازمان (Active Organization Audit Version)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): شناسه آخرین اسنپ‌شات رسمی ۱۰-لایه ثبت‌شده در تب Org_Audit_Snapshots را به‌صورت پویا نمایش می‌دهد.\n🧪 مثال خوانش: AUDIT-v2026.12.19-R3 نشان‌دهنده آخرین خط‌پایه ممیزی تأییدشده است.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 9 Org_Audit_Snapshots!B2:B100 <- ledger/audit-summary-latest.json\n🔹 مسیر اتوماسیون و اسکریپت: audit-engine/engine/ten_layer_auditor.py -> core_tabs.py\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(INDEX(Org_Audit_Snapshots!B2:B100,COUNTA(A2:A100)),\"AUDIT-LIVE\")؛ مرجع تطبیق ممیزی.",
-      "synced_at_utc": "📘 عنوان کامل: زمان آخرین همگام‌سازی ممیزی به UTC (Last Audit Snapshot Timestamp)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): زمان دقیق ثبت آخرین اسنپ‌شات ممیزی در تب ۹ را به وقت جهانی UTC نمایش می‌دهد تا تازگی داده‌ها قابل بررسی باشد.\n🧪 مثال خوانش: 2026-12-27T08:00:32Z زمان دقیق آخرین اسنپ‌شات ثبت‌شده را نشان می‌دهد.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 9 Org_Audit_Snapshots!C2:C100 <- ledger/audit-summary-latest.json\n🔹 مسیر اتوماسیون و اسکریپت: push_master_sheet_gcp.py & compile_sheets_manifest.py\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(INDEX(Org_Audit_Snapshots!C2:C100,COUNTA(A2:A100)),\"LIVE\")؛ شاخص تازگی تله‌متری."
+      "synced_at_utc": "📘 عنوان کامل: زمان آخرین همگام‌سازی ممیزی به UTC (Last Audit Snapshot Timestamp)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): زمان دقیق ثبت آخرین اسنپ‌شات ممیزی در تب ۹ را به وقت جهانی UTC نمایش می‌دهد تا تازگی داده‌ها قابل بررسی باشد.\n🧪 مثال خوانش: 2026-12-27T08:00:32Z زمان دقیق آخرین اسنپ‌شات ثبت‌شده را نشان می‌دهد.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 9 Org_Audit_Snapshots!C2:C100 <- ledger/audit-summary-latest.json\n🔹 مسیر اتوماسیون و اسکریپت: push_master_sheet_gcp.py & compile_sheets_manifest.py\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(INDEX(Org_Audit_Snapshots!C2:C100,COUNTA(A2:A100)),\"LIVE\")؛ شاخص تازگی تله‌متری.",
+      "bot1002_freshness_verdict": "📘 عنوان کامل: حکم تازگی و هم‌ترازی ۱۶ تبی بازرس خودمختار BOT-1002\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): نشان می‌دهد آیا تمام ۱۶ تب گوگل‌شیت دارای نوار پایش زنده ردیف ۲ بوده و با آمار واقعی گیت‌هاب اختلاف صفر (Δ=0) دارند یا خیر.\n🧪 مثال خوانش: VERIFIED_FRESH (16/16) یعنی هر ۱۶ تب سالم، بدون خطای فرمول و در بازه SLA کمتر از ۴۵ دقیقه تأیید شده‌اند.\n🔹 مبدأ داده (Repo / API / Ledger): schema/bots/BOT-1002.json + نوارهای Row 2 (A2/B2) در تب‌های ۱ تا ۱۶\n🔹 مسیر اتوماسیون و اسکریپت: scripts/bot1002_sheet_inspector.py -> bot1002_parity_engine.py\n🔹 فرمول محاسبه و اثر داوری: بررسی زنده حضور 📊 BOT-1002-MONITOR در تمامی تب‌ها؛ در صورت |Δ|>0 خودترمیمی اجرا می‌شود.",
+      "bot1002_last_inspection_utc": "📘 عنوان کامل: زمان آخرین بازرسی دوره‌ای ۳۰ دقیقه‌ای و پس از ادغام BOT-1002 (UTC)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): مهر زمانی آخرین همگام‌سازی و ممیزی متقابل گیت‌هاب و گوگل‌شیت را به وقت جهانی نمایش می‌دهد.\n🧪 مثال خوانش: 2026-12-29T09:00:00Z یعنی آخرین چرخه پایش در کمتر از ۴۵ دقیقه اخیر با موفقیت ثبت شده است.\n🔹 مبدأ داده (Repo / API / Ledger): Remediation_Waves!R3 + Org_Audit_Snapshots!C3 + ledger/sheets/bot1002-inspections.json\n🔹 مسیر اتوماسیون و اسکریپت: rca-comment-to-milestone.yml (*/30) & sync-master-google-sheet.yml\n🔹 فرمول محاسبه و اثر داوری: INDEX(Remediation_Waves!R3:R200,1)؛ تضمین‌کننده SLA تازگی ۴۵ دقیقه‌ای (INC-23).",
+      "bot1002_tab_monitors_parity": "📘 عنوان کامل: جدول فشرده هم‌ترازی نوارهای پایش ردیف ۲ در ۱۶ تب (BOT-1002 Row-2 Parity)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): مقادیر شمارش زنده سلول B2 تمام تب‌های عملیاتی را مستقیم در صفحه اول تجمیع و راستی‌آزمایی می‌کند.\n🧪 مثال خوانش: 16/16_ROW2_MONITORS_LOCKED (Δ=0) همراه با خلاصه تعداد مخازن، امواج، دیسکاشن‌ها و تسک‌ها.\n🔹 مبدأ داده (Repo / API / Ledger): سلول‌های فرمولی B2/C2 در تب‌های ۲ و ۴ تا ۱۶ + بنر A2 در تب ۳\n🔹 مسیر اتوماسیون و اسکریپت: tab_top_monitors.py -> Dashboard_Summary!B6:C6\n🔹 فرمول محاسبه و اثر داوری: تجمیع واکنشی B2 تب‌ها بدون شمارش مضاعف داده‌های A3+ (گارد INC-20).",
+      "bot1002_periodic_runs_health": "📘 عنوان کامل: سلامت چرخه‌های دوره‌ای، جداسازی لایه‌ای امواج و گاردهای INC-01..24\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): سلامت اتوماسیون‌ها، نبود شکاف ADMINLOCK و قرارگیری موج حاکمیتی فعال در صدر صف را پایش می‌کند.\n🧪 مثال خوانش: HEALTHY_30M_SLA_ACTIVE (85/85 Autos) یعنی تمام اتوماسیون‌ها و قوانین جداسازی لایه‌ای سبز هستند.\n🔹 مبدأ داده (Repo / API / Ledger): Automations_Registry!B3:B200 + Forensic_Bugs_Tracker!A3:A600 + Remediation_Waves!A3:A200\n🔹 مسیر اتوماسیون و اسکریپت: governance_plane_auditor.py & wave_layer_policy.py -> BOT-1002\n🔹 فرمول محاسبه و اثر داوری: کنترل همزمان سلامت اتوماسیون‌ها و قفل Ruleset بدون بای‌پس انسانی (INC-19, INC-24)."
     },
     "zone_b_headers": {
       "0": "📘 عنوان کامل: بخش ب: شاخص‌های نبض اجرایی و کنترل آماری (Zone B Executive Pulse KPIs)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): این جدول ۸ شاخص حیاتی سلامت فنی و حکمرانی سازمان را با کنترل فرآیند آماری (SPC) پایش می‌کند.\n🧪 مثال خوانش: اگر شاخصی از باند کنترل خارج شود، رنگ وضعیت آن فوراً هشدار می‌دهد.\n🔹 مبدأ داده (Repo / API / Ledger): Tier-2 FEEDER_ZSCORE_CONTROL & Sibling Tabs\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py :: build_dynamic_zone_b_rows\n🔹 فرمول محاسبه و اثر داوری: لنگر بخش ZONE_B_EXECUTIVE_PULSE_KPIS؛ ردیف‌های زیرین به فیدر آماری لایه ۲ متصل‌اند.",

@@ -87,7 +87,8 @@ jobs:
           git config user.email "6097802+world-of-metarang-governance-app[bot]@users.noreply.github.com"
           cp ledger/rca-triage-ledger.json /tmp/rca-triage-ledger.json
           cp ledger/rca-triage-cursor.json /tmp/rca-triage-cursor.json
-          git add ledger/rca-triage-ledger.json ledger/rca-triage-cursor.json
+          PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/bot1002_sheet_inspector.py --offline || true
+          git add ledger/rca-triage-ledger.json ledger/rca-triage-cursor.json ledger/sheets/bot1002-inspections.json
           if git diff --cached --quiet; then
             echo "No RCA ledger or cursor changes to commit."
             exit 0
@@ -99,7 +100,8 @@ jobs:
               git reset --hard origin/main
               cp /tmp/rca-triage-ledger.json ledger/rca-triage-ledger.json
               cp /tmp/rca-triage-cursor.json ledger/rca-triage-cursor.json
-              git add ledger/rca-triage-ledger.json ledger/rca-triage-cursor.json
+              PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/bot1002_sheet_inspector.py --offline || true
+          git add ledger/rca-triage-ledger.json ledger/rca-triage-cursor.json ledger/sheets/bot1002-inspections.json
               if git diff --cached --quiet; then
                 echo "No RCA ledger changes remaining after conflict-free rebase onto origin/main."
                 exit 0

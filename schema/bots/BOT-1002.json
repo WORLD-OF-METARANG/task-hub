@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "bot_id": "BOT-1002",
+  "agent_id": "BOT-1002",
+  "entity_type": "AUTONOMOUS_AGENT",
+  "specialist_profile": "CONTINUOUS_SHEET_PARITY_AND_WAVE_ASSURANCE",
+  "github_login": "world-of-metarang-governance-app[bot]",
+  "app_id": 6097802,
+  "client_id": "Iv23litxmTnhYBUBdk0O",
+  "bot_user_id": null,
+  "bot_node_id": "A_kwHOFUHMSs4AXQuK",
+  "installation_id": null,
+  "autonomy_tier": "A2_CONTINUOUS_PARITY_INSPECTOR",
+  "constitution_law": "GOV-AUTONOMY-15",
+  "inspection_cadence_minutes": 30,
+  "freshness_sla_minutes": 45,
+  "auto_heal_on_drift": true,
+  "monitored_tabs_count": 16,
+  "xp_split": {
+    "bot_pct": 64,
+    "human_supervisor_pct": 36,
+    "duplicate_supervisor_bonus_pct": 0
+  },
+  "quarantine_policy": {
+    "domain_quarantine_minutes": 60,
+    "max_faults_in_7d_before_halt": 2,
+    "halt_status": "HALTED_ARCHITECT_REVIEW",
+    "bale_alert_channels": [
+      "5598386950",
+      "task-hub",
+      "target_repo_group"
+    ]
+  },
+  "status": "ACTIVE_CONTINUOUS_ASSURANCE",
+  "quarantined_domains": {},
+  "fault_history_7d": [],
+  "updated_at": "2026-12-29T08:58:00Z"
+}

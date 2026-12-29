@@ -13,19 +13,7 @@
       "gates_verdict": "PENDING_QUORUM",
       "ready_state": "PR_OPEN_CI_RUNNING",
       "status": "PR_OPEN_CI_RUNNING"
-    },
-    "task-hub": {
-      "wave_id": "GOV-WAVE-01",
-      "target_repo": "task-hub",
-      "pr_number": 251,
-      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/251",
-      "five_vault_verdict": "5/5_APPROVE",
-      "consumer_arbiter_status": "APPROVED",
-      "merge_commit_sha": "db4a2b50f5672b9e8557eedd2b603a12902748b7",
-      "merged_at_utc": "",
-      "ready_state": "MERGED",
-      "status": "MERGED"
     }
   },
-  "content_sha256": "fe82491ee03b5dc30fc214870eae9010e773db691921b69f703ca5213c337901"
+  "content_sha256": "2bfaa65c4146d1c1976775b28cc2d8e2a5c27612ce0369f2c1dad7c67b6e598d"
 }

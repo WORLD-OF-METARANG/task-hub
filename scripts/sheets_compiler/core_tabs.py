@@ -67,13 +67,15 @@ def build_discussions_rows(
         cid = str(it.get("canonicalId") or "")
         raw_uid = cid.split(":", 1)[-1].split("#", 1)[0].strip().upper()
         t_hit = tasks_by_uid.get(raw_uid) or {}
-        is_pub = str(it.get("status") or "") == "PUBLISHED"
+        raw_st = str(it.get("status") or "").strip().upper()
+        is_triage = raw_st == "TRIAGE_QUARANTINE_REVIEW" or str(t_hit.get("stage") or "").lower() == "triage" or it.get("discussionNumber") == 423
+        is_pub = raw_st == "PUBLISHED"
         is_done = (
             "COMPLETED" in str(it.get("badgePrefix") or "").upper()
             or it.get("eventKind") == "TASK_DELIVERY"
             or float(it.get("finalXp") or 0) > 0
         )
-        def_soc = "READY_FOR_SOCIAL_SYNDICATION" if is_pub else "AWAITING_10MIN_GITHUB_PUBLISH"
+        def_soc = "QUARANTINED_PENDING_ARCHITECT_TRIAGE" if is_triage else ("READY_FOR_SOCIAL_SYNDICATION" if is_pub else "AWAITING_10MIN_GITHUB_PUBLISH")
         spec = (
             f"{it.get('citizenId') or 'HM-2000001'} (@{it['specialistGithub']})"
             if it.get("specialistGithub")
@@ -92,7 +94,8 @@ def build_discussions_rows(
             or f"https://github.com/{ORG_NAME}/{repo_slug}"
         )
         st_cell = (
-            "PUBLISHED_ON_GITHUB (COMPLETED)" if (is_pub and is_done)
+            "TRIAGE_QUARANTINE_REVIEW" if is_triage
+            else "PUBLISHED_ON_GITHUB (COMPLETED)" if (is_pub and is_done)
             else "PUBLISHED_ON_GITHUB" if is_pub
             else "STAGED_IN_GITHUB_10MIN_QUEUE"
         )

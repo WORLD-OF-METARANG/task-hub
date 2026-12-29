@@ -8,7 +8,7 @@ from typing import Any
 DECISION_ENUM = ["PENDING_HUMAN_REVIEW", "CONFIRMED", "DEEP_AUDIT_REQUIRED", "HOLD_WAVE"]
 INQUIRY_TABLE_HEADERS = ["QUESTION_ID", "STEP_STAGE", "ARBITER_AND_LAW_CODES", "HIGH_VALUE_QUESTION_EN", "HIGH_VALUE_QUESTION_FA", "AUTO_WAVE_SIGNAL_CONTEXT", "HUMAN_DECISION", "ARCHITECT_CONSTRAINT_NOTES"]
 _HUB_ROOT = Path(__file__).resolve().parents[2]
-_SEQ_CLEAN = 'ARRAYFORMULA(IF(ISNUMBER(Remediation_Waves!B$2:B$200),TEXT(Remediation_Waves!B$2:B$200,"m/d"),Remediation_Waves!B$2:B$200))'
+_SEQ_CLEAN = 'ARRAYFORMULA(IF(ISNUMBER(Remediation_Waves!B$3:B$200),TEXT(Remediation_Waves!B$3:B$200,"m/d"),Remediation_Waves!B$3:B$200))'
 
 
 def load_inquiry_questions(hub_root: Path | None = None) -> list[tuple[str, str, str, str, str]]:
@@ -36,11 +36,11 @@ def load_inquiry_questions(hub_root: Path | None = None) -> list[tuple[str, str,
 
 def build_inquiry_formulas(q_count: int) -> tuple[str, str, int, int]:
     last_q, p_row = 3 + max(1, q_count), 6 + max(1, q_count)
-    f_h1 = f'=IF(COUNTIF(G4:G{last_q},"HOLD_WAVE")>0,"HELD_BY_ARCHITECT",IF(IFERROR(SUMIFS(DAO_Prompt_Votes!L$2:L$200,DAO_Prompt_Votes!C$2:C$200,B1),0)<0,"BLOCKED_BY_DAO_VETO",IF(COUNTIF(G4:G{last_q},"CONFIRMED")={q_count},"READY_FOR_EXECUTION",IF(IFERROR(SUMIFS(DAO_Prompt_Votes!L$2:L$200,DAO_Prompt_Votes!C$2:C$200,B1),0)>=18,"READY_DAO_FAST_TRACK","AWAITING_STEP_REVIEW"))))'
+    f_h1 = f'=IF(COUNTIF(G4:G{last_q},"HOLD_WAVE")>0,"HELD_BY_ARCHITECT",IF(IFERROR(SUMIFS(DAO_Prompt_Votes!L$3:L$200,DAO_Prompt_Votes!C$3:C$200,B1),0)<0,"BLOCKED_BY_DAO_VETO",IF(COUNTIF(G4:G{last_q},"CONFIRMED")={q_count},"READY_FOR_EXECUTION",IF(IFERROR(SUMIFS(DAO_Prompt_Votes!L$3:L$200,DAO_Prompt_Votes!C$3:C$200,B1),0)>=18,"READY_DAO_FAST_TRACK","AWAITING_STEP_REVIEW"))))'
     f_prompt = (
         f'=IF(COUNTIF(G4:G{last_q},"HOLD_WAVE")>0,"[WAVE HELD BY ARCHITECT] Resolve HOLD_WAVE items in G4:H{last_q} for "&B1&" ("&D1&") before execution.",'
         'TEXTJOIN(CHAR(10),TRUE,"ROLE: Decentralized Wave Remediation Architect (Constitution v2.9.0)","TARGET_WAVE: "&B1&" | COUPLED_REPOS: "&D1&" | MAX_PRIORITY_SCORE: "&F1&" | READINESS: "&H1,'
-        f'"WAVE_TOPOLOGICAL_PR_LEDGER (SEQ | REPO | FINDINGS | TASK_UIDS):",IFERROR(TEXTJOIN(CHAR(10),TRUE,FILTER({_SEQ_CLEAN}&" | "&Remediation_Waves!E$2:E$200&" | "&Remediation_Waves!F$2:F$200&" | "&Remediation_Waves!G$2:G$200,Remediation_Waves!A$2:A$200=B$1)),"NO_WAVE_ROWS"),'
+        f'"WAVE_TOPOLOGICAL_PR_LEDGER (SEQ | REPO | FINDINGS | TASK_UIDS):",IFERROR(TEXTJOIN(CHAR(10),TRUE,FILTER({_SEQ_CLEAN}&" | "&Remediation_Waves!E$3:E$200&" | "&Remediation_Waves!F$3:F$200&" | "&Remediation_Waves!G$3:G$200,Remediation_Waves!A$3:A$200=B$1)),"NO_WAVE_ROWS"),'
         f'"STEP_BY_STEP_HUMAN_INQUIRY_DECISIONS (Q-01..Q-{q_count:02d}):",TEXTJOIN(CHAR(10),TRUE,ARRAYFORMULA(A4:A{last_q}&" ["&B4:B{last_q}&"] decision="&G4:G{last_q}&IF(LEN(H4:H{last_q})>0," | note="&H4:H{last_q},"")))))'
     )
     return f_h1, f_prompt, last_q, p_row
@@ -52,7 +52,7 @@ def build_banner_and_baseline_formulas(last_q: int, c_r1: int) -> tuple[str, str
         '=TEXTJOIN(CHAR(10),TRUE,"ROLE: Decentralized Wave Remediation Architect (Constitution v2.9.0)",'
         f'"BASELINE_TARGET_WAVE: "&B$1&" | COUPLED_REPOS: "&D$1&" | MAX_PRIORITY_SCORE: "&F$1&" | DAO_VERDICT: "&D${c_r1}&" (units="&H${c_r1}&")",'
         '"BOT1001_AUTONOMOUS_DISPATCH: workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | pr_responder: bot-1001-pr-responder.yml",'
-        f'"TOPOLOGICAL_PR_PLAN (1 PR PER REPO, ZERO --admin, STRICT MERGE_SEQ):",IFERROR(TEXTJOIN(CHAR(10),TRUE,FILTER("  "&{_SEQ_CLEAN}&":"&Remediation_Waves!E$2:E$200&" | findings=["&Remediation_Waves!F$2:F$200&"] | uids=["&Remediation_Waves!G$2:G$200&"] | state="&Remediation_Waves!O$2:O$200,Remediation_Waves!A$2:A$200=B$1)),"  NO_WAVE_ROWS"),'
+        f'"TOPOLOGICAL_PR_PLAN (1 PR PER REPO, ZERO --admin, STRICT MERGE_SEQ):",IFERROR(TEXTJOIN(CHAR(10),TRUE,FILTER("  "&{_SEQ_CLEAN}&":"&Remediation_Waves!E$3:E$200&" | findings=["&Remediation_Waves!F$3:F$200&"] | uids=["&Remediation_Waves!G$3:G$200&"] | state="&Remediation_Waves!O$3:O$200,Remediation_Waves!A$3:A$200=B$1)),"  NO_WAVE_ROWS"),'
         f'"MANDATORY_"&COUNTA(A4:A{last_q})&"_STEP_GATES:",TEXTJOIN(CHAR(10),TRUE,ARRAYFORMULA("  "&A4:A{last_q}&" ["&B4:B{last_q}&"] ("&C4:C{last_q}&"): ENFORCE")))'
     )
     return f_c17, f_b19
@@ -60,28 +60,28 @@ def build_banner_and_baseline_formulas(last_q: int, c_r1: int) -> tuple[str, str
 
 def build_reactive_context_and_dao_formulas(c_r1: int = 21, c_r2: int = 22) -> tuple[list[str], list[Any], list[Any]]:
     col_f = [
-        f'=IFERROR(B$1&" ("&COUNTIF(Remediation_Waves!A$2:A$200,B$1)&" repos): "&TEXTJOIN(" -> ",TRUE,FILTER({_SEQ_CLEAN}&":"&Remediation_Waves!E$2:E$200,Remediation_Waves!A$2:A$200=B$1))&" | fleet="&COUNTA(Repo_Registry!A$2:A$200),"NO_WAVE")',
-        '=IFERROR("Findings: "&TEXTJOIN("; ",TRUE,FILTER(Remediation_Waves!F$2:F$200,Remediation_Waves!A$2:A$200=B$1))&" | UIDs: "&TEXTJOIN(", ",TRUE,FILTER(Remediation_Waves!G$2:G$200,Remediation_Waves!A$2:A$200=B$1)),"NO_FINDINGS")',
-        '=IFERROR("Wave "&B$1&" stages: "&TEXTJOIN(", ",TRUE,FILTER(Remediation_Waves!E$2:E$200&"="&Remediation_Waves!H$2:H$200,Remediation_Waves!A$2:A$200=B$1)),"NO_LEASES")',
-        '=IFERROR("AST & summary ("&B$1&"): "&TEXTJOIN(" || ",TRUE,FILTER(Remediation_Waves!E$2:E$200&": "&Remediation_Waves!J$2:J$200,Remediation_Waves!A$2:A$200=B$1)),"AST_LOCKED")',
+        f'=IFERROR(B$1&" ("&COUNTIF(Remediation_Waves!A$3:A$200,B$1)&" repos): "&TEXTJOIN(" -> ",TRUE,FILTER({_SEQ_CLEAN}&":"&Remediation_Waves!E$3:E$200,Remediation_Waves!A$3:A$200=B$1))&" | fleet="&COUNTA(Repo_Registry!C$3:C$200),"NO_WAVE")',
+        '=IFERROR("Findings: "&TEXTJOIN("; ",TRUE,FILTER(Remediation_Waves!F$3:F$200,Remediation_Waves!A$3:A$200=B$1))&" | UIDs: "&TEXTJOIN(", ",TRUE,FILTER(Remediation_Waves!G$3:G$200,Remediation_Waves!A$3:A$200=B$1)),"NO_FINDINGS")',
+        '=IFERROR("Wave "&B$1&" stages: "&TEXTJOIN(", ",TRUE,FILTER(Remediation_Waves!E$3:E$200&"="&Remediation_Waves!H$3:H$200,Remediation_Waves!A$3:A$200=B$1)),"NO_LEASES")',
+        '=IFERROR("AST & summary ("&B$1&"): "&TEXTJOIN(" || ",TRUE,FILTER(Remediation_Waves!E$3:E$200&": "&Remediation_Waves!J$3:J$200,Remediation_Waves!A$3:A$200=B$1)),"AST_LOCKED")',
         '=IFERROR("Provider->Consumer DAG locked ("&B$1&"): "&D$1&" | max_score="&F$1,"DAG_LOCKED")',
-        '=IFERROR("Branches & BOT-1001 ("&B$1&"): "&TEXTJOIN("; ",TRUE,FILTER(Remediation_Waves!E$2:E$200&" ["&Remediation_Waves!D$2:D$200&"]",Remediation_Waves!A$2:A$200=B$1)),"STAGE11_READY")',
+        '=IFERROR("Branches & BOT-1001 ("&B$1&"): "&TEXTJOIN("; ",TRUE,FILTER(Remediation_Waves!E$3:E$200&" ["&Remediation_Waves!D$3:D$200&"]",Remediation_Waves!A$3:A$200=B$1)),"STAGE11_READY")',
         '=IFERROR("Isolated /tmp 16-tab check + AUD-04 + 0 SAST for "&B$1&" ("&D$1&")","AUD04_ENFORCED")',
-        '=IFERROR("Acyclic [skip ci] + HB-03 safe | CI rollup ("&B$1&"): "&TEXTJOIN(", ",TRUE,FILTER(Remediation_Waves!E$2:E$200&"="&Remediation_Waves!K$2:K$200,Remediation_Waves!A$2:A$200=B$1)),"HB03_SAFE")',
-        '=IFERROR("5-Vault quorum ("&B$1&"): "&TEXTJOIN(", ",TRUE,FILTER(Remediation_Waves!E$2:E$200&"="&Remediation_Waves!L$2:L$200&"/"&Remediation_Waves!O$2:O$200,Remediation_Waves!A$2:A$200=B$1)),"QUORUM_GATED")',
-        '=IFERROR("Remaining unmerged in "&B$1&": "&COUNTIFS(Remediation_Waves!A$2:A$200,B$1,Remediation_Waves!O$2:O$200,"<>MERGED")&"/"&COUNTIF(Remediation_Waves!A$2:A$200,B$1),"0/0")',
-        '=IFERROR("Open PRs ("&B$1&"): "&TEXTJOIN(", ",TRUE,FILTER(Remediation_Waves!E$2:E$200&"->"&IF(LEN(Remediation_Waves!M$2:M$200)>0,Remediation_Waves!M$2:M$200,"NO_PR"),Remediation_Waves!A$2:A$200=B$1)),"NO_OPEN_PRS")',
+        '=IFERROR("Acyclic [skip ci] + HB-03 safe | CI rollup ("&B$1&"): "&TEXTJOIN(", ",TRUE,FILTER(Remediation_Waves!E$3:E$200&"="&Remediation_Waves!K$3:K$200,Remediation_Waves!A$3:A$200=B$1)),"HB03_SAFE")',
+        '=IFERROR("5-Vault quorum ("&B$1&"): "&TEXTJOIN(", ",TRUE,FILTER(Remediation_Waves!E$3:E$200&"="&Remediation_Waves!L$3:L$200&"/"&Remediation_Waves!O$3:O$200,Remediation_Waves!A$3:A$200=B$1)),"QUORUM_GATED")',
+        '=IFERROR("Remaining unmerged in "&B$1&": "&COUNTIFS(Remediation_Waves!A$3:A$200,B$1,Remediation_Waves!O$3:O$200,"<>MERGED")&"/"&COUNTIF(Remediation_Waves!A$3:A$200,B$1),"0/0")',
+        '=IFERROR("Open PRs ("&B$1&"): "&TEXTJOIN(", ",TRUE,FILTER(Remediation_Waves!E$3:E$200&"->"&IF(LEN(Remediation_Waves!M$3:M$200)>0,Remediation_Waves!M$3:M$200,"NO_PR"),Remediation_Waves!A$3:A$200=B$1)),"NO_OPEN_PRS")',
         f'=IFERROR("Wave "&B$1&" readiness="&H$1&" | DAO verdict="&D${c_r1}&" (dev+="&F${c_r1}&", total="&H${c_r1}&", voters="&H${c_r2}&")","DAO_PENDING")',
     ]
-    dao_r1 = ["DAO_24H_PROMPT_VOTING_CARD", '="PROMPT-"&B$1', "DAO_VERDICT", f'=IF(LEN(B$1)=0,"PENDING_24H_DAO_VOTE",IF(OR(F{c_r1}<0,H{c_r1}<0),"BLOCKED_BY_DAO_IMPACT",IF(AND(F{c_r1}>=18,H{c_r1}>=18),"APPROVED_FAST_TRACK",IF(H{c_r2}>0,"IN_24H_VOTING_WINDOW","PENDING_24H_DAO_VOTE"))))', "DEV_PLUS_NET_UNITS", '=IFERROR(SUMIFS(DAO_Prompt_Votes!L$2:L$200,DAO_Prompt_Votes!C$2:C$200,B$1,DAO_Prompt_Votes!I$2:I$200,"<>L0*",DAO_Prompt_Votes!I$2:I$200,"<>L1*",DAO_Prompt_Votes!I$2:I$200,"<>L2*",DAO_Prompt_Votes!I$2:I$200,"<>L3*"),0)', "TOTAL_NET_UNITS", "=IFERROR(SUMIFS(DAO_Prompt_Votes!L$2:L$200,DAO_Prompt_Votes!C$2:C$200,B$1),0)"]
-    dao_r2 = ["DAO_DISCUSSION_URL", '=IFERROR(INDEX(FILTER(DAO_Prompt_Votes!D$2:D$200,DAO_Prompt_Votes!C$2:C$200=B$1,LEN(DAO_Prompt_Votes!D$2:D$200)>0),1),"AWAITING_DISCUSSION_PUBLISH")', "EXPIRES_AT_UTC", '=IFERROR("VOTED@"&INDEX(FILTER(DAO_Prompt_Votes!M$2:M$200,DAO_Prompt_Votes!C$2:C$200=B$1,LEN(DAO_Prompt_Votes!M$2:M$200)>0),1)&" (+24h)","PENDING_24H_WINDOW")', "PROMPT_SHA256", f'=IF(H{c_r2}>0,"DAO_LOCKED:"&B$1&" ("&H{c_r2}&" voters)","PENDING_SHA256:"&B$1)', "VOTER_COUNT", '=IFERROR(COUNTIFS(DAO_Prompt_Votes!C$2:C$200,B$1,DAO_Prompt_Votes!K$2:K$200,"<>AWAITING_VOTES"),0)']
+    dao_r1 = ["DAO_24H_PROMPT_VOTING_CARD", '="PROMPT-"&B$1', "DAO_VERDICT", f'=IF(LEN(B$1)=0,"PENDING_24H_DAO_VOTE",IF(OR(F{c_r1}<0,H{c_r1}<0),"BLOCKED_BY_DAO_IMPACT",IF(AND(F{c_r1}>=18,H{c_r1}>=18),"APPROVED_FAST_TRACK",IF(H{c_r2}>0,"IN_24H_VOTING_WINDOW","PENDING_24H_DAO_VOTE"))))', "DEV_PLUS_NET_UNITS", '=IFERROR(SUMIFS(DAO_Prompt_Votes!L$3:L$200,DAO_Prompt_Votes!C$3:C$200,B$1,DAO_Prompt_Votes!I$3:I$200,"<>L0*",DAO_Prompt_Votes!I$3:I$200,"<>L1*",DAO_Prompt_Votes!I$3:I$200,"<>L2*",DAO_Prompt_Votes!I$3:I$200,"<>L3*"),0)', "TOTAL_NET_UNITS", "=IFERROR(SUMIFS(DAO_Prompt_Votes!L$3:L$200,DAO_Prompt_Votes!C$3:C$200,B$1),0)"]
+    dao_r2 = ["DAO_DISCUSSION_URL", '=IFERROR(INDEX(FILTER(DAO_Prompt_Votes!D$3:D$200,DAO_Prompt_Votes!C$3:C$200=B$1,LEN(DAO_Prompt_Votes!D$3:D$200)>0),1),"AWAITING_DISCUSSION_PUBLISH")', "EXPIRES_AT_UTC", '=IFERROR("VOTED@"&INDEX(FILTER(DAO_Prompt_Votes!M$3:M$200,DAO_Prompt_Votes!C$3:C$200=B$1,LEN(DAO_Prompt_Votes!M$3:M$200)>0),1)&" (+24h)","PENDING_24H_WINDOW")', "PROMPT_SHA256", f'=IF(H{c_r2}>0,"DAO_LOCKED:"&B$1&" ("&H{c_r2}&" voters)","PENDING_SHA256:"&B$1)', "VOTER_COUNT", '=IFERROR(COUNTIFS(DAO_Prompt_Votes!C$3:C$200,B$1,DAO_Prompt_Votes!K$3:K$200,"<>AWAITING_VOTES"),0)']
     return col_f, dao_r1, dao_r2
 
 
 _DEFAULT_QS = load_inquiry_questions()
-FORMULA_A2_BANNER = '=IF(Dashboard_Summary!$H$1="🇮🇷 IR","میز داوری ۱۲گانه پیش‌پرواز موج ("&B$1&") — وضعیت آمادگی: "&H$1&" | تغییر زبان از سلول H1 صفحه اول","12-Step Wave Preflight Inquiry Workbench ("&B$1&") — Readiness: "&H$1&" | Toggle language via Page-1 H1")'
-FORMULA_D1 = '=IFERROR(TEXTJOIN(", ",TRUE,FILTER(Remediation_Waves!E2:E200,Remediation_Waves!A2:A200=B1)),"NONE")'
-FORMULA_F1 = "=IFERROR(MAX(FILTER(Remediation_Waves!C2:C200,Remediation_Waves!A2:A200=B1)),0)"
+FORMULA_A2_BANNER = '=IF(Dashboard_Summary!$H$1="🇮🇷 IR","📊 BOT-1002-MONITOR | میز داوری ۱۲گانه پیش‌پرواز موج ("&B$1&") — وضعیت آمادگی: "&H$1&" | تغییر زبان از سلول H1 صفحه اول","📊 BOT-1002-MONITOR | 12-Step Wave Preflight Inquiry Workbench ("&B$1&") — Readiness: "&H$1&" | Toggle language via Page-1 H1")'
+FORMULA_D1 = '=IFERROR(TEXTJOIN(", ",TRUE,FILTER(Remediation_Waves!E3:E200,Remediation_Waves!A3:A200=B1)),"NONE")'
+FORMULA_F1 = "=IFERROR(MAX(FILTER(Remediation_Waves!C3:C200,Remediation_Waves!A3:A200=B1)),0)"
 FORMULA_H1, FORMULA_LIVE_PROMPT, LAST_Q_ROW_1IDX, PROMPT_ROW_1IDX = build_inquiry_formulas(len(_DEFAULT_QS))
 FORMULA_B16 = FORMULA_LIVE_PROMPT
 FORMULA_C17, FORMULA_B19 = build_banner_and_baseline_formulas(LAST_Q_ROW_1IDX, PROMPT_ROW_1IDX + 3)

@@ -46,7 +46,7 @@
     "WORLD-OF-METARANG/audit-engine",
     "WORLD-OF-METARANG/multiverse-foundation"
   ],
-  "compiled_at_utc": "2026-12-29T09:56:14Z",
+  "compiled_at_utc": "2026-12-29T09:58:12Z",
   "tab_count": 16,
   "tabs": [
     {
@@ -55,9 +55,9 @@
       "sheet_name": "Dashboard_Summary",
       "strategy": "METRIC_KEY_LOOKUP",
       "data_path": "ledger/sheets/dashboard_summary.json",
-      "row_count": 132,
+      "row_count": 136,
       "col_count": 3,
-      "sha256": "3106ec2c520c1765422b4e3a26953474e3cad69e3e71c8e68f0faf965e4286df"
+      "sha256": "be8a7d8025e535f333c1cbf071222ca578a68153964ba78a708fc62cac2fec34"
     },
     {
       "tab_order": 2,
@@ -65,9 +65,9 @@
       "sheet_name": "Remediation_Waves",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/remediation_waves.json",
-      "row_count": 36,
+      "row_count": 37,
       "col_count": 18,
-      "sha256": "385deb386d106b442576de8f190ec1d18103514380c8558f84eadf2c8b0c232c"
+      "sha256": "760bfa6de7e92bcc23f7b1316937731d8e266c2353835602737ff0d3d5a93232"
     },
     {
       "tab_order": 3,
@@ -77,7 +77,7 @@
       "data_path": "ledger/sheets/inquiry_prompt_bench.json",
       "row_count": 22,
       "col_count": 8,
-      "sha256": "641b745ce5af7db1c754f1faf5646678fd6eb0a7122e044490fc157fd8cbe1b6"
+      "sha256": "cba34f3a92013f3282d3bb7aef44f1938a70f5bc5013426f656f5dae84ab2e7a"
     },
     {
       "tab_order": 4,
@@ -85,9 +85,9 @@
       "sheet_name": "DAO_Prompt_Votes",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/dao_prompt_votes.json",
-      "row_count": 3,
+      "row_count": 4,
       "col_count": 13,
-      "sha256": "fdd66c5a0afee25f05e5e672e3614916d38b20bf987a34ce8e14d4e5ee095166"
+      "sha256": "3d512d8f290fdf6243a5da0ee662369326627548560cd064c39dc0947e269442"
     },
     {
       "tab_order": 5,
@@ -95,9 +95,9 @@
       "sheet_name": "Discussions_Queue",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/discussions_queue.json",
-      "row_count": 342,
+      "row_count": 409,
       "col_count": 22,
-      "sha256": "ad8602f5b43ad89386601ad7b9e3947a73d72f7d019764560a03198103ac60df"
+      "sha256": "9a531cd80530670351265cc58e3be7887d1c66d833a1eaa5abb2729eb8fdcbfa"
     },
     {
       "tab_order": 6,
@@ -105,9 +105,9 @@
       "sheet_name": "Repo_Registry",
       "strategy": "UPSERT_BY_KEY",
       "data_path": "ledger/sheets/repo_registry.json",
-      "row_count": 41,
+      "row_count": 42,
       "col_count": 11,
-      "sha256": "8558822281fa45d53e731cc30dd5761dfeeda3a0de79fbe2add27e31e0305a66"
+      "sha256": "241b7137100ede281f2fe4f21a5974bafaf72b31fbd87d9d43ca5b8cc9dfd3bb"
     },
     {
       "tab_order": 7,
@@ -115,9 +115,9 @@
       "sheet_name": "Issues_Queue",
       "strategy": "UPSERT_BY_KEY",
       "data_path": "ledger/sheets/issues_queue.json",
-      "row_count": 119,
+      "row_count": 133,
       "col_count": 35,
-      "sha256": "6757eb93344fa1f342106454023885e4c0d36d8dab73c79dc5d8908a4bc7fa1d"
+      "sha256": "599c32d7386a2fd681311cf3fba697cc15bfe25bc337d31015cd2b978c279c70"
     },
     {
       "tab_order": 8,
@@ -125,9 +125,9 @@
       "sheet_name": "Repo_Readmes_Master",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/repo_readmes_master.json",
-      "row_count": 41,
+      "row_count": 42,
       "col_count": 14,
-      "sha256": "1f31e58df6bb3836e83165e4439da8ebc9364fe78e285b90baac48bf3460d5df"
+      "sha256": "57230993afda55d17cf8929f1ecbf3d7e8a34820284a6f5d74cac85c09798d4f"
     },
     {
       "tab_order": 9,
@@ -135,9 +135,9 @@
       "sheet_name": "Org_Audit_Snapshots",
       "strategy": "APPEND_ONLY_BY_KEY",
       "data_path": "ledger/sheets/org_audit_snapshots.json",
-      "row_count": 1,
+      "row_count": 2,
       "col_count": 12,
-      "sha256": "4c24d72d78343ab05de421c6890e10decc0749fe4c33b481b0052309397861fa"
+      "sha256": "d406b43016e2d96601070e08ef9a61c190fb33fbebe1b45faf47c57901aeca1f"
     },
     {
       "tab_order": 10,
@@ -145,9 +145,9 @@
       "sheet_name": "Contributors_Master",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/contributors_master.json",
-      "row_count": 26,
+      "row_count": 27,
       "col_count": 19,
-      "sha256": "1bc0513e89360190a86c418d14d48d83ae87c10a00b87d7969c0bba2656fb3b0"
+      "sha256": "1865dc2b7da4ea599146eefd4e55ccefbc354357dc68b0d2c3f84a402e450656"
     },
     {
       "tab_order": 11,
@@ -155,9 +155,9 @@
       "sheet_name": "Forensic_Bugs_Tracker",
       "strategy": "UPSERT_BY_KEY",
       "data_path": "ledger/sheets/forensic_bugs_tracker.json",
-      "row_count": 255,
+      "row_count": 279,
       "col_count": 14,
-      "sha256": "c8c2571aae343fe84c08598c4c9c901cf896f74799803a398fac3a846cd9121e"
+      "sha256": "bded0a085d996fb63eeb236939c4e92a99884e2c073ce8c914014640967bb1e5"
     },
     {
       "tab_order": 12,
@@ -165,9 +165,9 @@
       "sheet_name": "Historical_Tasks_Catalog",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/historical_tasks_catalog.json",
-      "row_count": 1676,
+      "row_count": 1677,
       "col_count": 13,
-      "sha256": "9d5e3b6189f8bbaea08221f361594d53e7ad2daf277b900e8914aba117ee8a62"
+      "sha256": "a894f476ff8a9c0d15876c9f317148ef85057fc4b8aaf5c0700331e3154ef65f"
     },
     {
       "tab_order": 13,
@@ -175,9 +175,9 @@
       "sheet_name": "Core_Algorithms_Registry",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/core_algorithms_registry.json",
-      "row_count": 65,
+      "row_count": 66,
       "col_count": 12,
-      "sha256": "d9efe22cb7ff5cf455b2a393ad916b2b2509cc9a662688213950df29f4891786"
+      "sha256": "c7c1db4d1d607a7b4d488023dd336941bd0aeff5ece48797b7244ad446dd3d6d"
     },
     {
       "tab_order": 14,
@@ -185,9 +185,9 @@
       "sheet_name": "Template_Schema",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/template_schema.json",
-      "row_count": 72,
+      "row_count": 73,
       "col_count": 12,
-      "sha256": "35351b819230a41690db2dd8922359acdfa94e8d7d03d3815c1f976434cd8a07"
+      "sha256": "da243c0377de3653ff1ecc49a7e690541cd5c4c60d870314f1676b4714476208"
     },
     {
       "tab_order": 15,
@@ -195,9 +195,9 @@
       "sheet_name": "Master_Task_Backlog",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/master_task_backlog.json",
-      "row_count": 199,
+      "row_count": 200,
       "col_count": 29,
-      "sha256": "1506fe7b7a0cd96fa63efd7cf498fbc66d1492a6b897535efb88d82de9c317d5"
+      "sha256": "b969ccfed9e6004813ecf1b070fac1d2f2438fae5355c8f9c6b959814394ef0d"
     },
     {
       "tab_order": 16,
@@ -205,10 +205,10 @@
       "sheet_name": "Automations_Registry",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/automations_registry.json",
-      "row_count": 85,
+      "row_count": 86,
       "col_count": 14,
-      "sha256": "a0af88a8f9939495ee356df7dbec38741afda1c78740f6034e8e71cbb1ac521e"
+      "sha256": "bb444d20f96115904fce1fbabb22c158fde39f46e9d2c3a5670b024e66b625e8"
     }
   ],
-  "manifest_sha256": "20b4a4d47eca50d39beae056a8a4bef82ce7d04783caba2e1f4ad670e1fdcfca"
+  "manifest_sha256": "7ce717c042c7079c871105e59913605eeff3947449a3e784935a3364f657ed2e"
 }

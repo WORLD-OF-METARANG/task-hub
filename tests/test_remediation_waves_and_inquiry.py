@@ -33,13 +33,13 @@ class TestRemediationWavesAndInquiry(unittest.TestCase):
         rw = json.loads((HUB_ROOT / "ledger/sheets/remediation_waves.json").read_text(encoding="utf-8"))
         self.assertEqual(rw["headers"], WAVES_HEADERS)
         self.assertEqual(len(rw["headers"]), 18)
-        total_in_waves = sum(len([x for x in str(r[5]).split(",") if x.strip()]) for r in rw["rows"])
+        total_in_waves = sum(len([x for x in str(r[5]).split(",") if x.strip()]) for r in rw["rows"] if not str(r[0]).startswith("📊"))
         self.assertEqual(total_in_waves, sig["total_open_signals_scored"])
-        self.assertIn("web-nextjs", {r[4] for r in rw["rows"]})
+        self.assertIn("web-nextjs", {r[4] for r in rw["rows"] if not str(r[0]).startswith("📊")})
         w1 = [r for r in rw["rows"] if r[0] == "WAVE-01"]
         self.assertEqual([r[1] for r in w1], ["1/3", "2/3", "3/3"])
         self.assertEqual({r[4] for r in w1}, {"core-microservices", "faqhub-api", "sso-core"})
-        self.assertTrue(all(r[15] is False for r in rw["rows"]))
+        self.assertTrue(all(r[15] is False for r in rw["rows"] if not str(r[0]).startswith("📊")))
 
         dash = json.loads((HUB_ROOT / "ledger/sheets/dashboard_summary.json").read_text(encoding="utf-8"))
         keys = [r[0] for r in dash["rows"]]
@@ -98,14 +98,14 @@ class TestRemediationWavesAndInquiry(unittest.TestCase):
         self.assertEqual(created, {"Remediation_Waves", "Inquiry_Prompt_Bench", "DAO_Prompt_Votes"})
         rw_payload = json.loads((HUB_ROOT / "ledger/sheets/remediation_waves.json").read_text())
         for r in rw_payload["rows"]:
-            if r[4] == "faqhub-api":
-                r[7], r[12], r[13], r[14] = "PR_OPEN", "https://github.com/WORLD-OF-METARANG/faqhub-api/pull/35", "c" * 40, "READY_TO_MERGE"
+            if len(r) > 4 and r[4] == "sso-core": r[5] = ""
+            if len(r) > 4 and r[4] == "faqhub-api": r[7], r[12], r[13], r[14] = "PR_OPEN", "https://github.com/WORLD-OF-METARANG/faqhub-api/pull/35", "c" * 40, "READY_TO_MERGE"
         self.assertEqual(sync_remediation_waves_tab("sheet-mock", 1011, "tok-mock", rw_payload, req_fn=fake_req), 200)
         self.assertEqual(sync_inquiry_prompt_bench_tab("sheet-mock", 1012, "tok-mock", ipb, ["WAVE-01", "WAVE-02"], [], req_fn=fake_req), 200)
         raw_puts = [c for c in calls if c[0] == "PUT" and "valueInputOption=RAW" in c[1]]
         self.assertEqual(len(raw_puts), 2)
-        sso_row = next(r for r in raw_puts[0][2]["values"][1:] if r[4] == "sso-core")
-        faq_row = next(r for r in raw_puts[0][2]["values"][1:] if r[4] == "faqhub-api")
+        sso_row = next(r for r in raw_puts[0][2]["values"][2:] if r[4] == "sso-core")
+        faq_row = next(r for r in raw_puts[0][2]["values"][2:] if r[4] == "faqhub-api")
         self.assertEqual(sso_row[14], "MERGED")
         self.assertEqual(faq_row[14], "READY_TO_MERGE")
         self.assertEqual(faq_row[13], "c" * 40)
