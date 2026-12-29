@@ -5264,8 +5264,8 @@
       "EP-ORG-AUDIT-00",
       "",
       "docs/tasks/MR-FIX-SH-TAB13-ESCAPED-SPEC-PRESERVE-01/README.md",
-      "IN_HUB",
-      "DISPATCHED_MIRRORED",
+      "COMPLETED",
+      "COMPLETED",
       "",
       "WORLD-OF-METARANG/task-hub",
       "",
@@ -5519,5 +5519,5 @@
       "forensic-bug-manifest"
     ]
   ],
-  "sha256": "99ba3ab7f8bfb1b7c94937efd188c62e2f9b98e97f0c1ab0ac1f7ec3f0a8e91c"
+  "sha256": "384e727418514718ee07b2fc681f90aece21af4d840ad5a873b683316b0b8e9f"
 }
