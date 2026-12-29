@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-29T12:51:22.731Z",
+  "updated_at": "2026-12-29T12:51:24.426Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -4340,21 +4340,19 @@
     {
       "task_uid": "MR-FIX-COREAL-SEC-CA-02",
       "epic_uid": "EP-ORG-AUDIT-00",
-      "finding_id": "SEC-CA-02",
-      "severity": "HIGH",
       "target_repo": "core-algorithms",
       "science_branch": "algorithmic-specifications",
       "tier": "L3-advanced",
       "base_score": 700,
       "template_version": "v2.3.0",
-      "stage": "dispatched",
-      "parent_hub_issue": 81,
-      "parent_hub_uid": "MR-AUDIT-REM-05",
+      "stage": "backlog",
+      "sla_due": "",
       "depends_on": [
         "MR-AUDIT-REM-05"
       ],
-      "sub_issue_url": "https://github.com/WORLD-OF-METARANG/core-algorithms/issues/9",
-      "sub_issue_number": 9
+      "issue_number": 275,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/275",
+      "source": "google-sheets"
     },
     {
       "task_uid": "MR-FIX-COREAL-SEC-CA-03",
