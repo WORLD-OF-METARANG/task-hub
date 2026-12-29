@@ -5042,8 +5042,8 @@
       "EP-ORG-AUDIT-00",
       "",
       "docs/tasks/MR-GOV-WAVE02-BOT1002-INTAKE-01/README.md",
-      "IN_HUB",
-      "DISPATCHED_MIRRORED",
+      "COMPLETED",
+      "COMPLETED",
       "",
       "WORLD-OF-METARANG/task-hub",
       "",
@@ -5334,5 +5334,5 @@
       "forensic-bug-manifest"
     ]
   ],
-  "sha256": "2c1ccce524a93018d9994493d758eeac940c2bcdfea9853c63a5c9f322e57ff1"
+  "sha256": "e7aff95f82fc1a6ba6ab5b9201c39f90fcd6d83c0a1d784f3efd0396141ef3dd"
 }
