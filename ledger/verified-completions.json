@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-29T19:35:18.420Z",
+  "updated_at": "2026-12-29T19:51:57.179Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -8768,6 +8768,28 @@
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
       "task_total_xp": 744
+    },
+    {
+      "task_uid": "MR-GOV-WAVE02-CLOSURE-INC27",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/291",
+      "merged_at": "2026-12-29T19:51:52Z",
+      "base_score": 600,
+      "gamma_multiplier": 1.05,
+      "q_exec": 1.23,
+      "final_score": 34.1,
+      "reliability_100": 96.8,
+      "review_rounds": 0,
+      "has_regression_test": false,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-GOV-WAVE02-CLOSURE-INC27.md",
+      "raw_base_score": 600,
+      "multi_repo_count": 2,
+      "multi_repo_multiplier": 1.05,
+      "task_total_xp": 778.1
     }
   ]
 }
