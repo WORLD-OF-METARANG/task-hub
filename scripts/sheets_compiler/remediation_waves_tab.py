@@ -99,7 +99,7 @@ def build_remediation_waves_rows(reconciled: dict[str, Any], exec_state: dict[st
                 ready_st, stage, op_st = ("PR_OPEN_CI_RUNNING" if run_f else ("READY_TO_MERGE" if prev_done else "BLOCKED_UPSTREAM")), "PR_OPEN", str(ex.get("op_test_status") or ("CI_RUNNING" if run_f else "VERIFIED"))
                 ci_r, gov_v, log_txt = str(ex.get("ci_rollup") or ex.get("ci_checks_rollup") or ("CI_RUNNING" if run_f else "5/5_GREEN")), str(ex.get("gates_verdict") or ex.get("five_vault_verdict") or ("PENDING_QUORUM" if run_f else "5/5_APPROVE")), str(ex.get("merge_execution_log") or "")
             else:
-                stage, op_st, ci_r, gov_v, ready_st, log_txt = ("TH04_LEASE_ACTIVE" if (repo in leases or t_uids) else "WAVE_QUEUED"), "PENDING_PR", "AWAITING_PR", "AWAITING_QUORUM", "AWAITING_PR", ""
+                stage, op_st, ci_r, gov_v, ready_st, log_txt = ("TH04_LEASE_ACTIVE" if (prev_done and (repo in leases or t_uids)) else "WAVE_QUEUED"), "PENDING_PR", "AWAITING_PR", "AWAITING_QUORUM", "AWAITING_PR", ""
             prev_done = prev_done and (ready_st in ("MERGED", "STAGED_ON_STAGING"))
             rca = str((cards.get(repo) or {}).get("inline_card") or "")
             op_sum = f"{'[QUEUED_BEHIND_GOV_WAVES] ' if (is_prod_q and ready_st != 'MERGED') else ''}{len(f_ids)} findings ({'/'.join(sevs)}){f'; TH-04={chr(44).join(sorted(leases[repo]))}' if repo in leases else ''}{f' | {rca}' if rca else ''}"

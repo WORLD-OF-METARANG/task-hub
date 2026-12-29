@@ -9,7 +9,7 @@
     "inspector_actor": "world-of-metarang-bot-1002[bot]",
     "app_id": 6447771,
     "arbiter_rule_id": "AE-SHEET-PARITY-05",
-    "inspected_at_utc": "2026-12-29T14:27:43Z",
+    "inspected_at_utc": "2026-12-29T14:55:21Z",
     "freshness_sla_minutes": 45,
     "verdict": "VERIFIED_FRESH (17/17)",
     "ok": true,
@@ -122,8 +122,8 @@
         "tab_id": "discussions_queue",
         "sheet_name": "Discussions_Queue",
         "row2_monitor_ok": true,
-        "expected_rows": 433,
-        "observed_rows": 433,
+        "expected_rows": 434,
+        "observed_rows": 434,
         "delta": 0
       },
       {
@@ -218,12 +218,12 @@
         "tab_id": "execution_failures_ledger",
         "sheet_name": "Execution_Failures_Ledger",
         "row2_monitor_ok": true,
-        "expected_rows": 12,
-        "observed_rows": 12,
+        "expected_rows": 13,
+        "observed_rows": 13,
         "delta": 0
       }
     ],
-    "inspection_sha256": "dec867f260d1c998f3dfcb752e21f09ea9a91bf9af06b690b66e2bc0cdeae20b"
+    "inspection_sha256": "8d668ea4095607ef1c5244e999e8ea586710ccff847987e5f85a574472857138"
   },
   "history": [
     {
@@ -287,6 +287,26 @@
       "inspector_actor": "world-of-metarang-bot-1002[bot]",
       "app_id": 6447771,
       "inspection_sha256": "dec867f260d1c998f3dfcb752e21f09ea9a91bf9af06b690b66e2bc0cdeae20b"
+    },
+    {
+      "inspected_at_utc": "2026-12-29T14:43:50Z",
+      "verdict": "VERIFIED_FRESH (17/17)",
+      "tabs_verified": "17/17",
+      "max_abs_delta": 0,
+      "formula_error_count": 0,
+      "inspector_actor": "world-of-metarang-bot-1002[bot]",
+      "app_id": 6447771,
+      "inspection_sha256": "d76c1096a63e918f622a1f3625cec1b0a5509143b7cfcbba3904c1c5671d3353"
+    },
+    {
+      "inspected_at_utc": "2026-12-29T14:55:21Z",
+      "verdict": "VERIFIED_FRESH (17/17)",
+      "tabs_verified": "17/17",
+      "max_abs_delta": 0,
+      "formula_error_count": 0,
+      "inspector_actor": "world-of-metarang-bot-1002[bot]",
+      "app_id": 6447771,
+      "inspection_sha256": "8d668ea4095607ef1c5244e999e8ea586710ccff847987e5f85a574472857138"
     }
   ]
 }

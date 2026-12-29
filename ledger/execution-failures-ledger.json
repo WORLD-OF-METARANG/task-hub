@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "task_uid": "MR-GOV-TAB17-FAILURE-LEDGER-01",
-  "total_records": 12,
+  "total_records": 13,
   "records": [
     {
       "failure_id": "FAIL-001",
@@ -218,7 +218,25 @@
       "resolution_state": "GUARDRAIL_LOCKED",
       "mttr_minutes": 14.1,
       "linked_guardrail_id": "INC-26"
+    },
+    {
+      "failure_id": "FAIL-013",
+      "occurred_at_utc": "2026-12-29T14:36:48Z",
+      "failure_class": "WORKFLOW_RUNTIME_FAIL",
+      "gate_or_rule_id": "sync-master-google-sheet:q-exec-schema",
+      "severity": "MEDIUM",
+      "target_repo": "task-hub",
+      "wave_or_layer": "L0_TASK_HUB",
+      "actor_origin": "AI_AGENT",
+      "actor_handle": "hosseinqadiri",
+      "source_artifact_ref": "RUN#52542874475",
+      "evidence_url": "https://github.com/WORLD-OF-METARANG/task-hub/actions/runs/52542874475",
+      "exit_or_status_code": "EXIT_1_CAUGHT_BY_INC25_NO_MASK",
+      "root_cause_nature": "TRANSIENT_RUNTIME_EVENT",
+      "resolution_state": "RESOLVED_VERIFIED",
+      "mttr_minutes": 4.0,
+      "linked_guardrail_id": "INC-25"
     }
   ],
-  "content_sha256": "e9d38d49e9e92969e655247f848221f639f7dc1ec427995b4112443e764fc4d6"
+  "content_sha256": "9e14be5c3644c61f1be5e7aee6984b497a4cc4e059c2a678d6298e904ce58a60"
 }

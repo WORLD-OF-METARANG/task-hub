@@ -4,12 +4,12 @@
   "snapshot_at_utc": "2026-12-29T09:58:12Z",
   "forensic_summary": {
     "total_tracked": 283,
-    "closed_verified": 123,
-    "open_forensic": 160,
-    "open_total": 165,
+    "closed_verified": 125,
+    "open_forensic": 158,
+    "open_total": 163,
     "open_by_severity": {
       "CRITICAL": 29,
-      "HIGH": 92,
+      "HIGH": 90,
       "MEDIUM": 42,
       "LOW": 2
     }
@@ -1951,20 +1951,6 @@
       "status": "CREATED_AND_ATTACHED"
     },
     {
-      "finding_id": "GOV-PLANE-STALERPT-AUDITENGIN",
-      "task_uid": "MR-BUG-GOV-STALERPT-AUDITENGIN",
-      "severity": "HIGH",
-      "priority": "P1",
-      "repo": "audit-engine",
-      "domain": "devops",
-      "status": "GOV_PLANE_OPEN",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/271",
-      "file": "audits/latest-audit-report.json",
-      "line": 2,
-      "root_cause": "Stale audit report (2026-12-21T07:42:00Z) not persisted by cyclic-audit-loop.yml",
-      "fix_blueprint": "Wire GOVERNANCE_APP token in cyclic-audit-loop.yml to commit refreshed audits/latest-audit-report.json"
-    },
-    {
       "finding_id": "GOV-PLANE-ADMINLOCK-COREALGORI",
       "task_uid": "MR-BUG-GOV-ADMINLOCK-COREALGORI",
       "severity": "HIGH",
@@ -2077,16 +2063,6 @@
       "fix_blueprint": "Activate ~DEFAULT_BRANCH Repository Ruleset with Integration#6097802-only bypass"
     },
     {
-      "finding_id": "BUG-AE-BOT1002-SUPERVISOR-01",
-      "task_uid": "MR-BUG-AE-BOT1002-SUPERVISOR-01",
-      "severity": "HIGH",
-      "priority": "P0",
-      "repo": "audit-engine",
-      "domain": "devops",
-      "status": "CREATED_AND_ATTACHED",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/272"
-    },
-    {
       "finding_id": "BUG-CA-REGISTRY-FRESHNESS-COV-01",
       "task_uid": "MR-BUG-CA-REGISTRY-FRESHNESS-COV-01",
       "severity": "HIGH",
@@ -2152,7 +2128,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "b5231901f599219cf8d4fd91da6c6cc6d86255e95f75bbcce4b39b55fc39abfc",
+  "signals_sha256": "7ef8f414e578af82c156039ff6cc6d3ea4304afc2bc449f2bec6e1e87cf7b121",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
@@ -2883,19 +2859,6 @@
     ],
     "findings": [
       {
-        "finding_id": "GOV-PLANE-STALERPT-AUDITENGIN",
-        "task_uid": "MR-AUTO-FIX-CYCLIC-AUDIT-AND-K6",
-        "severity": "HIGH",
-        "priority": "P1",
-        "repo": "audit-engine",
-        "domain": "devops",
-        "status": "GOV_PLANE_OPEN",
-        "file": "audits/latest-audit-report.json",
-        "line": 2,
-        "root_cause": "Stale audit report (2026-12-21T07:42:00Z) not persisted by cyclic-audit-loop.yml",
-        "fix_blueprint": "Wire GOVERNANCE_APP token in cyclic-audit-loop.yml to commit refreshed audits/latest-audit-report.json"
-      },
-      {
         "finding_id": "GOV-PLANE-ADMINLOCK-COREALGORI",
         "task_uid": "MR-FIX-COREAL-SEC-CA-01",
         "severity": "HIGH",
@@ -3002,7 +2965,7 @@
     ],
     "audit_sha256": "7354e019a7b9adb244882f106cabb31bcb64a9da0fb65d81ef3511535f64fcf3"
   },
-  "total_open_signals_scored": 165,
+  "total_open_signals_scored": 163,
   "repo_topological_order": {
     "i18n-engine": 0,
     "blockchain-abi": 1,
