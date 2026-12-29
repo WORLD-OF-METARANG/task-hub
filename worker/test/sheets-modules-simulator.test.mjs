@@ -444,6 +444,8 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     const efl = env.sheets.get("Execution_Failures_Ledger");
     assert.ok(efl.grid.length >= 17); // INC-27 parity (header + monitor + >=15 failure rows)
     assert.ok(efl.grid.some((r) => r[17] === "INC-27"), "Expected INC-27 linked_guardrail_id row in Execution_Failures_Ledger");
+    assert.ok(efl.grid.some((r) => r[17] === "INC-28"), "Expected INC-28 linked_guardrail_id row in Execution_Failures_Ledger");
+    assert.ok(efl.grid.some((r) => r[17] === "INC-29"), "Expected INC-29 linked_guardrail_id row in Execution_Failures_Ledger");
 
     // Verify P2:U preserved on Discussions_Queue
     const dq = env.sheets.get("Discussions_Queue");
@@ -468,7 +470,13 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     assert.ok(env.sheets.get("Contributors_Master").grid.length >= 28);
     assert.equal(env.sheets.get("Forensic_Bugs_Tracker").grid.length, JSON.parse(fs.readFileSync(new URL("../../ledger/sheets/forensic_bugs_tracker.json", import.meta.url), "utf8")).row_count + 1);
     assert.equal(env.sheets.get("Historical_Tasks_Catalog").grid.length, 1678);
-    assert.equal(env.sheets.get("Core_Algorithms_Registry").grid.length, 67);
+    const carDoc = JSON.parse(fs.readFileSync(new URL("../../ledger/sheets/core_algorithms_registry.json", import.meta.url), "utf8"));
+    assert.equal(carDoc.col_count, 18);
+    assert.equal(env.sheets.get("Core_Algorithms_Registry").grid.length, carDoc.row_count + 1);
+    assert.equal(env.sheets.get("Core_Algorithms_Registry").grid[0].length, 18);
+    const rwDoc = JSON.parse(fs.readFileSync(new URL("../../ledger/sheets/remediation_waves.json", import.meta.url), "utf8"));
+    assert.match(String(rwDoc.rows[1][1]), /^=IF\(A3="",/);
+    assert.match(String(rwDoc.rows[1][2]), /^=IF\(E3="","",LET\(/);
     assert.ok(env.sheets.get("Template_Schema").grid.length >= 64);
     assert.equal(env.sheets.get("Master_Task_Backlog").grid.length, 201);
     assert.equal(env.sheets.get("Automations_Registry").grid.length, 87);

@@ -18,7 +18,7 @@
     "forensic_dossier_url",
     "location"
   ],
-  "row_count": 285,
+  "row_count": 287,
   "col_count": 14,
   "rows": [
     [
@@ -4580,7 +4580,39 @@
       "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B286,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] Unpaired Master-Sheet Compiler Edits Triggering AE-SIM-04 Veto (PR #287) & Multi-Issue Wave q_exec Completion-Schema Guard | GUARDRAIL: Enforce paired sheets-modules-simulator.tes"
+    ],
+    [
+      "INC-28",
+      "MR-FEAT-SH-STAGE1-ALGO18-DYNWAVES-DEDUP",
+      "HIGH",
+      "P1",
+      "task-hub",
+      "devops",
+      "L4-architect",
+      "SELF_REMEDIATED",
+      "=IF(H287=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H287=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H287=\"COMPLETED\",H287=\"SKIPPED_ALREADY_CLOSED\",H287=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "hosseinqadiri",
+      "0 XP (Governance Guardrail)",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B287,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
+      "[HALTED-LOCK LESSON] Pre-Merge GOV-PRIV-13 & Secret/Entropy Gate Veto on Staged JSON Ledgers (PR #290 Run 52596602295) | GUARDRAIL: Mandate pre-commit `privilege_escalation_gate.py` + `ledger/*.json` "
+    ],
+    [
+      "INC-29",
+      "MR-FEAT-SH-STAGE1-ALGO18-DYNWAVES-DEDUP",
+      "HIGH",
+      "P1",
+      "task-hub",
+      "devops",
+      "L4-architect",
+      "SELF_REMEDIATED",
+      "=IF(H288=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H288=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H288=\"COMPLETED\",H288=\"SKIPPED_ALREADY_CLOSED\",H288=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "hosseinqadiri",
+      "0 XP (Governance Guardrail)",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B288,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
+      "[HALTED-LOCK LESSON] UPSERT_BY_KEY Live Duplicate Row Retention & BOT-1002 Self-Referential Row Count Masking on Tab 11 (570 Rows) | GUARDRAIL: Enforce primary-key deduplication + trailing range clear"
     ]
   ],
-  "sha256": "588cb7f9ec657e7fc78f80e69bf469fc00596424024170c558e46fa42f01c159"
+  "sha256": "83fc86b80957419fff79b65445318818126a835c74dd221b10018b80b697a34a"
 }

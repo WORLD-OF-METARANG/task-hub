@@ -117,6 +117,16 @@ def compute_tab_matrix(tab_spec: dict[str, Any], payload: dict[str, Any], live_r
         if k_name not in live_hdrs:
             live_hdrs, grid = headers[:], [headers[:]]
         else:
+            lk_i, seen_lk, dedup_tail = live_hdrs.index(k_name), {}, []
+            for lr in clean_live[1:]:
+                lkv = str(lr[lk_i]).strip().lower() if lk_i < len(lr) else ""
+                if not lkv: continue
+                if lkv not in seen_lk: seen_lk[lkv] = len(dedup_tail); dedup_tail.append(list(lr))
+                else:
+                    prev_lr = dedup_tail[seen_lk[lkv]]
+                    for ci, cv in enumerate(lr):
+                        if ci < len(prev_lr) and not str(prev_lr[ci]).startswith("=") and str(cv).startswith("="): prev_lr[ci] = cv
+            clean_live = [clean_live[0]] + dedup_tail
             live_hdrs = live_hdrs + [h for h in headers if h not in live_hdrs]
             grid = [live_hdrs[:]] + [[c if str(c).startswith("=") else normalize_fleet_text(c, n_repos) for c in (list(r) + [""] * max(0, len(live_hdrs) - len(r)))[:len(live_hdrs)]] for r in clean_live[1:]]
         w, k_col, src_k = max(len(live_hdrs), cols), live_hdrs.index(k_name), headers.index(k_name)

@@ -7,6 +7,7 @@ from sheets_compiler.gcp_auth import parse_a1_unprotected_range, sheets_api_requ
 from sheets_compiler.inquiry_prompt_tab import DECISION_ENUM, FORMULA_A2_BANNER, FORMULA_B16, FORMULA_B19, FORMULA_C17, FORMULA_D1, FORMULA_F1, FORMULA_H1, LAST_Q_ROW_1IDX, PROMPT_ROW_1IDX
 from sheets_compiler.tab_top_monitors import MONITOR_REPO_KEY, build_tab_monitor_row, is_monitor_row
 from sheets_compiler.wave_layer_policy import has_open_wave_work
+from sheets_compiler.core_algorithms_stage1 import rw_merge_seq_formula, rw_priority_score_formula
 from sheets_compiler.workbook_tab_formulas import rw_formulas
 def allocate_next_sheet_id(used_ids: set[int]) -> int:
     small = [s for s in used_ids if 0 <= s < 10000]
@@ -85,6 +86,7 @@ def sync_remediation_waves_tab(spreadsheet_id: str, sheet_id: int, token: str, p
     if wst == 200:
         req_fn("PUT", spreadsheet_id, f"/values/{urllib.parse.quote('Remediation_Waves!A2:R2')}?valueInputOption=USER_ENTERED", token, {"range": "Remediation_Waves!A2:R2", "majorDimension": "ROWS", "values": [mon_row]})
         if len(matrix) >= 3:
+            req_fn("PUT", spreadsheet_id, f"/values/{urllib.parse.quote(f'Remediation_Waves!B3:C{len(matrix)}')}?valueInputOption=USER_ENTERED", token, {"range": f"Remediation_Waves!B3:C{len(matrix)}", "majorDimension": "ROWS", "values": [[rw_merge_seq_formula(r), rw_priority_score_formula(r)] for r in range(3, len(matrix) + 1)]})
             triples = [rw_formulas(r) for r in range(3, len(matrix) + 1)]
             req_fn("PUT", spreadsheet_id, f"/values/{urllib.parse.quote(f'Remediation_Waves!I3:J{len(matrix)}')}?valueInputOption=USER_ENTERED", token, {"range": f"Remediation_Waves!I3:J{len(matrix)}", "majorDimension": "ROWS", "values": [[a, b] for a, b, _ in triples]})
             req_fn("PUT", spreadsheet_id, f"/values/{urllib.parse.quote(f'Remediation_Waves!L3:L{len(matrix)}')}?valueInputOption=USER_ENTERED", token, {"range": f"Remediation_Waves!L3:L{len(matrix)}", "majorDimension": "ROWS", "values": [[c] for _, _, c in triples]})

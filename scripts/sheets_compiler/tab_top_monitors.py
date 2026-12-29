@@ -61,9 +61,11 @@ TABULAR_MONITOR_SPECS: dict[str, tuple[int, dict[int, Any]]] = {
         1: "=COUNTA(A3:A3000)", 2: "=IFERROR(COUNTUNIQUE(B3:B3000),0)",
         10: "=IFERROR(ROUND(SUM(K3:K3000),1),0)", 11: '="Roots="&COUNTIF(L3:L3000,"GENESIS_ROOT")',
     }),
-    "core_algorithms_registry": (12, {
-        1: "=COUNTA(A3:A200)", 2: "=IFERROR(COUNTUNIQUE(C3:C200),0)",
-        5: '="Locked="&COUNTIF(F3:F200,"LOCKED")', 8: '="Covered="&COUNTIF(I3:I200,"covered")',
+    "core_algorithms_registry": (18, {
+        1: '="Total="&COUNTA(A3:A500)&" | Code="&COUNTIF(B3:B500,"CODE_AST")&" | Sheet="&COUNTIF(B3:B500,"SHEET_CELL_FORMULA")&" | Hybrid="&COUNTIF(B3:B500,"HYBRID_DUAL_LOCKED")', 2: '="Cats="&IFERROR(COUNTUNIQUE(C3:C500),0)', 3: '="Sources="&IFERROR(COUNTUNIQUE(D3:D500),0)',
+        7: '="LiveLinks="&COUNTIFS(H3:H500,"<>CODE_AST_ONLY",H3:H500,"<>")', 8: '="DAG="&COUNTIF(I3:I500,"*->*")', 9: '="Locked="&COUNTIF(J3:J500,"LOCKED*")&" | Heavy="&(COUNTIF(J3:J500,"*O(N^2)*")+COUNTIF(J3:J500,"*R * L*")+COUNTIF(J3:J500,"*V + E*")+COUNTIF(J3:J500,"*F + I*"))',
+        10: '="Inst="&IFERROR(SUM(K3:K500),0)&" | ZeroUse="&COUNTIFS(A3:A500,"<>",K3:K500,0)', 11: '="Daily="&IFERROR(SUM(L3:L500),0)&" | Peak="&IFERROR(MAX(L3:L500),0)', 12: '="TopShare="&TEXT(IFERROR(MAX(M3:M500),0),"0.0%")',
+        13: '="🔥P0="&COUNTIF(N3:N500,"🔥*")&" | ⚡P1="&COUNTIF(N3:N500,"⚡*")&" | ⚪Dormant="&COUNTIF(N3:N500,"⚪*")', 14: '="Covered="&COUNTIF(O3:O500,"covered*")', 17: '=IFERROR(INDEX(R3:R500,1),"LIVE")',
     }),
     "template_schema": (12, {
         1: "=COUNTA(E3:E200)", 2: "=IFERROR(COUNTUNIQUE(C3:C200),0)",

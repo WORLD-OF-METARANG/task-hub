@@ -1,4 +1,4 @@
-"""Deterministic GitHub Workflow, Arbiter Veto & Security-Gate Failure Harvester (<= 124 LOC)."""
+"""Deterministic GitHub Workflow, PR Security/Governance Gate & Arbiter Veto Failure Harvester (<= 124 LOC)."""
 from __future__ import annotations
 
 import hashlib
@@ -36,13 +36,25 @@ def _gh_get_json(path: str, token: str) -> Any:
         return None
     try:
         conn = http.client.HTTPSConnection("api.github.com", timeout=15)
-        conn.request("GET", path, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": "MetaRang-FailureHarvester/1.0"})
+        conn.request("GET", path, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": "MetaRang-FailureHarvester/1.1"})
         resp = conn.getresponse()
         raw = resp.read().decode("utf-8", errors="replace")
         conn.close()
         return json.loads(raw) if resp.status == 200 and raw.strip() else None
     except (OSError, ValueError):
         return None
+
+
+def classify_workflow_run_failure(wr: dict[str, Any], failed_job_names: list[str] | None = None) -> tuple[str, str, str]:
+    ev = str(wr.get("event") or "").lower()
+    joined = " ".join([str(wr.get("name") or ""), *(failed_job_names or [])]).lower()
+    if any(k in joined for k in ("security", "secret", "priv", "gitleaks", "semgrep", "trivy")):
+        return "SECURITY_GATE_BLOCK", "security-gate:pre-merge-block", "INC-28"
+    if any(k in joined for k in ("arbitrat", "governance", "quorum", "spec-gate")):
+        return "ARBITER_VETO", "governance-arbitration:pr-gate", "INC-27"
+    if ev == "pull_request":
+        return "SECURITY_GATE_BLOCK", str(wr.get("name") or "pr-ci-gate")[:48], "INC-28"
+    return "WORKFLOW_RUNTIME_FAIL", str(wr.get("name") or "github-actions")[:48], "INC-25"
 
 
 def _sanitize_record(rec: dict[str, Any]) -> dict[str, Any]:
@@ -59,20 +71,24 @@ def harvest_execution_failures(hub_root: Path, token: str = "", allow_network: b
             by_ref[str(s_item.get("source_artifact_ref") or s_item["failure_id"])] = s_item
     if allow_network and token:
         hub_slug = hub_root.name
-        runs_doc = _gh_get_json(f"/repos/{ORG_NAME}/{hub_slug}/actions/runs?status=failure&per_page=15", token) or {}
+        runs_doc = _gh_get_json(f"/repos/{ORG_NAME}/{hub_slug}/actions/runs?status=failure&per_page=20", token) or {}
         for wr in runs_doc.get("workflow_runs") or []:
             rid = str(wr.get("id") or "").strip()
             ref = f"RUN#{rid}"
             if not rid or ref in by_ref:
                 continue
+            jobs_doc = _gh_get_json(f"/repos/{ORG_NAME}/{hub_slug}/actions/runs/{rid}/jobs?per_page=30", token) or {}
+            bad_jobs = [str(j.get("name") or "") for j in (jobs_doc.get("jobs") or []) if str(j.get("conclusion") or "").lower() == "failure"]
+            f_cls, gate_id, inc_id = classify_workflow_run_failure(wr, bad_jobs)
             actor = str((wr.get("actor") or {}).get("login") or "github-actions[bot]")
             by_ref[ref] = _sanitize_record({
                 "failure_id": f"FAIL-{len(by_ref) + 1:03d}", "occurred_at_utc": str(wr.get("created_at") or ""),
-                "failure_class": "WORKFLOW_RUNTIME_FAIL", "gate_or_rule_id": str(wr.get("name") or "github-actions")[:48],
+                "failure_class": f_cls, "gate_or_rule_id": gate_id,
                 "severity": "HIGH", "target_repo": hub_slug, "wave_or_layer": "L0_CONTROL_PLANE",
-                "actor_origin": "BOT_GITHUB_APP" if actor.endswith("[bot]") else "HUMAN_ARCHITECT", "actor_handle": actor,
-                "source_artifact_ref": ref, "evidence_url": str(wr.get("html_url") or ""), "exit_or_status_code": "EXIT_1_WORKFLOW_FAIL",
-                "root_cause_nature": "TRANSIENT_RUNTIME_EVENT", "resolution_state": "RESOLVED_VERIFIED", "mttr_minutes": 10.0, "linked_guardrail_id": "INC-25",
+                "actor_origin": "BOT_GITHUB_ACTIONS" if actor.endswith("[bot]") else "AI_AGENT", "actor_handle": actor,
+                "source_artifact_ref": ref, "evidence_url": str(wr.get("html_url") or ""), "exit_or_status_code": "EXIT_1_GATE_OR_WF_FAIL",
+                "root_cause_nature": "GOVERNANCE_DESIGN_GAP" if f_cls != "WORKFLOW_RUNTIME_FAIL" else "TRANSIENT_RUNTIME_EVENT",
+                "resolution_state": "RESOLVED_VERIFIED", "mttr_minutes": 8.0, "linked_guardrail_id": inc_id,
             })
     ordered = sorted(by_ref.values(), key=lambda x: (str(x.get("failure_id") or ""), str(x.get("occurred_at_utc") or "")))
     for idx, rec in enumerate(ordered, 1):

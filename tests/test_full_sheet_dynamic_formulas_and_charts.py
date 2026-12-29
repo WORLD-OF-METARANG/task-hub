@@ -16,7 +16,7 @@ from sheets_compiler.remediation_waves_sync import sync_inquiry_prompt_bench_tab
 
 FEEDER_TAGS = ("FEEDER_BETA_POSTERIORS", "FEEDER_MARKOV_LIFECYCLE", "FEEDER_DAG_CASCADE", "FEEDER_BURNDOWN_FAN", "FEEDER_SHANNON_ENTROPY", "FEEDER_ZSCORE_CONTROL")
 NON_FORMULA_ZA_KEYS = frozenset({"telemetry_schema_version", "random_seed_lock", "repositories"})
-PURE_FACT_TAB_IDS = frozenset({"historical_tasks_catalog", "core_algorithms_registry", "template_schema"})
+PURE_FACT_TAB_IDS = frozenset({"historical_tasks_catalog", "template_schema"})
 
 
 class TestFullSheetDynamicFormulasAndCharts(unittest.TestCase):

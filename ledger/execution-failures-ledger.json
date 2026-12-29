@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "task_uid": "MR-GOV-TAB17-FAILURE-LEDGER-01",
-  "total_records": 15,
+  "total_records": 17,
   "records": [
     {
       "failure_id": "FAIL-001",
@@ -272,7 +272,43 @@
       "resolution_state": "RESOLVED_VERIFIED",
       "mttr_minutes": 4.5,
       "linked_guardrail_id": "INC-27"
+    },
+    {
+      "failure_id": "FAIL-016",
+      "occurred_at_utc": "2026-12-29T19:28:17Z",
+      "failure_class": "SECURITY_GATE_BLOCK",
+      "gate_or_rule_id": "GOV-PRIV-13+scan-secrets:pre-merge-ledger-gate",
+      "severity": "HIGH",
+      "target_repo": "task-hub",
+      "wave_or_layer": "L0_TASK_HUB",
+      "actor_origin": "AI_AGENT",
+      "actor_handle": "hosseinqadiri",
+      "source_artifact_ref": "RUN#52596602295",
+      "evidence_url": "https://github.com/WORLD-OF-METARANG/task-hub/actions/runs/52596602295",
+      "exit_or_status_code": "BLOCKED_PRE_MERGE_PR290",
+      "root_cause_nature": "GOVERNANCE_DESIGN_GAP",
+      "resolution_state": "GUARDRAIL_LOCKED",
+      "mttr_minutes": 5.3,
+      "linked_guardrail_id": "INC-28"
+    },
+    {
+      "failure_id": "FAIL-017",
+      "occurred_at_utc": "2026-12-29T19:40:00Z",
+      "failure_class": "AUTOMATION_STALE_ARTIFACT",
+      "gate_or_rule_id": "AE-SHEET-PARITY-05:tab11-upsert-row-doubling",
+      "severity": "HIGH",
+      "target_repo": "task-hub",
+      "wave_or_layer": "L0_SHEETS_SYNC",
+      "actor_origin": "BOT_1002_INSPECTOR",
+      "actor_handle": "world-of-metarang-bot-1002[bot]",
+      "source_artifact_ref": "TAB11@A1:N570-DUP284",
+      "evidence_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/290",
+      "exit_or_status_code": "DEDUPED_570_TO_UNIQUE_KEYS",
+      "root_cause_nature": "GOVERNANCE_DESIGN_GAP",
+      "resolution_state": "GUARDRAIL_LOCKED",
+      "mttr_minutes": 6.0,
+      "linked_guardrail_id": "INC-29"
     }
   ],
-  "content_sha256": "1a69af4e5e8f73ddd1622f47e00946f10b35c51dec7a53e95a1b838e343d817e"
+  "content_sha256": "d144f79e5d4cb385fd400a333238bcc10c881e2ea929f8b89bdc8766c4d1e820"
 }

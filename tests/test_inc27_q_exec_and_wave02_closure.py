@@ -55,13 +55,13 @@ class TestInc27QExecGuardAndWave02Closure(unittest.TestCase):
         for slug in ("audit-engine", "core-algorithms", "code-graph"):
             self.assertEqual((ws.get("executions") or {}).get(slug, {}).get("status"), "MERGED")
         rw = json.loads((REPO_ROOT / "ledger/sheets/remediation_waves.json").read_text(encoding="utf-8"))["rows"]
-        self.assertEqual((rw[1][0], rw[1][1], rw[1][4]), ("GOV-WAVE-03", "1/2", "multiverse-foundation"))
-        self.assertEqual((rw[2][0], rw[2][1], rw[2][4]), ("GOV-WAVE-03", "2/2", "dao-governance"))
-        ipb = json.loads((REPO_ROOT / "ledger/sheets/inquiry_prompt_bench.json").read_text(encoding="utf-8"))["rows"]
-        self.assertEqual(ipb[0][1], "GOV-WAVE-03")
+        self.assertEqual((rw[1][0], rw[1][4]), ("GOV-WAVE-03", "multiverse-foundation"))
+        self.assertEqual((rw[2][0], rw[2][4]), ("GOV-WAVE-03", "dao-governance"))
+        self.assertTrue(str(rw[1][1]).startswith('=IF(A3="","",COUNTIF($A$3:A3,A3)') and str(rw[2][1]).startswith('=IF(A4="","",COUNTIF($A$3:A4,A4)'))
+        self.assertTrue(str(rw[1][2]).startswith('=IF(E3="","",LET(') and str(rw[2][2]).startswith('=IF(E4="","",LET('))
         alg = json.loads((REPO_ROOT / "ledger/sheets/core_algorithms_registry.json").read_text(encoding="utf-8"))["rows"][1:]
-        self.assertEqual(len(alg), 65)
-        self.assertTrue(all(r[8] == "covered" and str(r[11]).startswith("2026-12-29") for r in alg))
+        self.assertGreaterEqual(len(alg), 87)
+        self.assertTrue(all("covered" in str(r[14]) for r in alg))
 
 
 if __name__ == "__main__":

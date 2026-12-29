@@ -17,6 +17,8 @@ from sheets_compiler.matrix_merger import compute_tab_matrix  # noqa: E402
 from sheets_compiler.workbook_hover_notes import NOTE_PREFIXES_6, build_workbook_single_batch_ux_requests  # noqa: E402
 
 
+from sheets_compiler.core_algorithms_stage1 import eval_wave_score_bound  # noqa: E402
+
 class TestWorkbook16TabCompleteHardening(unittest.TestCase):
     def test_245_page1_dedup_bilingual_chart_subtitles_and_col_only_trim(self) -> None:
         dash = json.loads((HUB_ROOT / "ledger/sheets/dashboard_summary.json").read_text(encoding="utf-8"))
@@ -61,12 +63,12 @@ class TestWorkbook16TabCompleteHardening(unittest.TestCase):
         self.assertEqual(auto1[13], "MR-BUG-GOV-V2DRIFT-CIACTIONS")
         self.assertFalse(any("MR-AUTO-FIX-" in str(r[13]) for r in ar))
         alg = [x for x in json.loads((HUB_ROOT / "ledger/sheets/core_algorithms_registry.json").read_text(encoding="utf-8"))["rows"] if not str(x[0]).startswith("📊")]
-        self.assertTrue(all(str(r[11]) >= "2026-12-22T21:35:10Z" for r in alg))
+        self.assertTrue(all(str(r[-1]) >= "2026-12-22T21:35:10Z" for r in alg))
 
     def test_248_waves_88_to_99_5_calibration_hold_wave_gate_and_live_snap_kpis(self) -> None:
         rw = [x for x in json.loads((HUB_ROOT / "ledger/sheets/remediation_waves.json").read_text(encoding="utf-8"))["rows"] if not str(x[0]).startswith("📊")]
-        gov_scores = [r[2] for r in rw if str(r[0]).startswith("GOV-WAVE-")]
-        prod_scores = [r[2] for r in rw if str(r[0]).startswith("WAVE-")]
+        gov_scores = [eval_wave_score_bound(r[0], r[2], r[5], r[7], r[14]) for r in rw if str(r[0]).startswith("GOV-WAVE-")]
+        prod_scores = [eval_wave_score_bound(r[0], r[2], r[5], r[7], r[14]) for r in rw if str(r[0]).startswith("WAVE-")]
         self.assertTrue(gov_scores and all(isinstance(s, float) and 88.0 <= s <= 99.5 for s in gov_scores))
         self.assertTrue(prod_scores and max(prod_scores) < min(gov_scores))
         self.assertTrue(all("HELD_ON_INQUIRY_BENCH" in str(r[11]) and r[11] in SEALED_CONSTANT_FROZENSET for r in rw))

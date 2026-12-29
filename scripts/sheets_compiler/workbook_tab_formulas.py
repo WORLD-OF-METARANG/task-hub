@@ -3,11 +3,12 @@ from __future__ import annotations
 
 from typing import Any
 
+from sheets_compiler.core_algorithms_stage1 import KNOWN_FORMULATEXT_REFS, algo_formulatext_cell, algo_optimization_focus_formula, algo_usage_share_formula, rw_merge_seq_formula, rw_priority_score_formula
 from sheets_compiler.execution_failures_tab import failure_recurrence_formula, failure_structural_alert_formula
 from sheets_compiler.tab_top_monitors import MONITOR_SEALED_FORMULAS, is_monitor_row
 
 _SCORE_BUCKETS: tuple[int, ...] = (100, 150, 200, 250, 300, 350, 400, 500, 600, 700, 750, 800, 875, 1000, 1100, 1200, 1250, 1400, 1500, 1550, 1750, 1800, 1900, 1950, 2000, 2050, 2200, 2500)
-_PURE_FACT_TABS: frozenset[str] = frozenset({"historical_tasks_catalog", "core_algorithms_registry", "template_schema"})
+_PURE_FACT_TABS: frozenset[str] = frozenset({"historical_tasks_catalog", "template_schema"})
 _F_RRM_VER = '=IFERROR(INDEX(Org_Audit_Snapshots!B$3:B$100,COUNTA(Org_Audit_Snapshots!A$3:A$100)),"AUDIT-LIVE")'
 _F_RR_CI = '=IF(ISNUMBER(SEARCH("DRIFT",IFERROR(INDEX(Automations_Registry!L$3:L$200,MATCH("AUTO-001",Automations_Registry!A$3:A$200,0)),""))),"ci-actions@v2 (DRIFT)","ci-actions@v2 (SYNCED)")'
 _F_OAS_D = "=IFERROR(COUNTA(Repo_Registry!C$3:C$200),0)"
@@ -64,7 +65,9 @@ def apply_grid_formulas(tab_id: str, grid: list[list[Any]]) -> list[list[Any]]:
         if is_monitor_row(row) or not any(str(x).strip() for x in row):
             continue
         if tab_id == "remediation_waves" and len(row) >= 15:
-            row[8], row[9], row[11] = rw_formulas(r)
+            row[1], row[2], (row[8], row[9], row[11]) = rw_merge_seq_formula(r), rw_priority_score_formula(r), rw_formulas(r)
+        elif tab_id == "core_algorithms_registry" and len(row) >= 18 and str(row[0]).strip():
+            row[12], row[13] = algo_usage_share_formula(r), algo_optimization_focus_formula(r)
         elif tab_id == "dao_prompt_votes" and len(row) >= 12:
             row[11] = dao_vote_formula(r)
         elif tab_id == "discussions_queue" and len(row) >= 14:
@@ -113,6 +116,8 @@ def _build_workbook_sealed_set() -> frozenset[str]:
         s.update(c for r in apply_grid_formulas("contributors_master", [["h"] * 19, *[["x"] * 19 for _ in range(lr - 1)]])[1:] for c in r if isinstance(c, str) and c.startswith("="))
     for fb in ("CRITICAL", "QUEUED"):
         s.update(c for r in apply_grid_formulas("master_task_backlog", [["h"] * 29, *[["Q", "U", "", "", "", "", "", fb, *([""] * 21)] for _ in range(260)]])[1:] for c in r if isinstance(c, str) and c.startswith("="))
+    s.update(algo_formulatext_cell(ref) for ref in KNOWN_FORMULATEXT_REFS if algo_formulatext_cell(ref).startswith("="))
+    s.update(f for r in range(2, 160) for f in (algo_usage_share_formula(r), algo_optimization_focus_formula(r)))
     for r in range(2, 700):
         s.add(iq_progress_formula(r))
         s.update(f"=IF(AND(ISNUMBER(M{r}),M{r}>0),ROUND(M{r}*(1+N{r}+O{r}+P{r}),0),{b})" for b in _SCORE_BUCKETS)

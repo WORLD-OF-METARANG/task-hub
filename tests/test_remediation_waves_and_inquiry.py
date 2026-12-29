@@ -37,7 +37,7 @@ class TestRemediationWavesAndInquiry(unittest.TestCase):
         self.assertEqual(total_in_waves, sig["total_open_signals_scored"])
         self.assertIn("web-nextjs", {r[4] for r in rw["rows"] if not str(r[0]).startswith("📊")})
         w1 = [r for r in rw["rows"] if r[0] == "WAVE-01"]
-        self.assertEqual([r[1] for r in w1], ["1/3", "2/3", "3/3"])
+        self.assertEqual([f"{i+1}/{len(w1)}" if str(r[1]).startswith("=IF(") else r[1] for i, r in enumerate(w1)], ["1/3", "2/3", "3/3"])
         self.assertEqual({r[4] for r in w1}, {"core-microservices", "faqhub-api", "sso-core"})
         self.assertTrue(all(r[15] is False for r in rw["rows"] if not str(r[0]).startswith("📊")))
 

@@ -224,6 +224,7 @@ def _locate_live_symbol_span(source_text: str, symbol_anchor: str) -> tuple[int,
 
 
 def build_core_algorithms_rows(algo_doc: dict[str, Any], org_root: Path | None = None) -> list[list[Any]]:
+    from sheets_compiler.core_algorithms_stage1 import build_stage1_algo_row
     spec_anchors: dict[str, str] = {}
     cg_ts = ""
     if org_root and (org_root / "core-algorithms/.git").exists():
@@ -234,7 +235,7 @@ def build_core_algorithms_rows(algo_doc: dict[str, Any], org_root: Path | None =
         sdoc = json.loads((org_root / "core-algorithms/scripts/algorithm_specs.json").read_text(encoding="utf-8"))
         spec_anchors = {str(s["algo_id"]): str(s.get("symbol_anchor") or "") for s in (sdoc.get("algorithms") or []) if s.get("algo_id")}
     rows: list[list[Any]] = []
-    for a in algo_doc.get("algorithms") or []:
+    for idx, a in enumerate(algo_doc.get("algorithms") or []):
         aid = str(a.get("algo_id") or "")
         repo = strip_org(a.get("source_repo") or "")
         perm = str(a.get("permalink") or "")
@@ -244,18 +245,5 @@ def build_core_algorithms_rows(algo_doc: dict[str, Any], org_root: Path | None =
             span = _locate_live_symbol_span((org_root / repo / rel_fp).read_text(encoding="utf-8", errors="ignore"), anchor)
             if span:
                 perm = re.sub(r"#L\d+(?:-L\d+)?$", f"#L{span[0]}-L{span[1]}", perm)
-        rows.append([
-            aid,
-            str(a.get("category") or ""),
-            repo,
-            str(a.get("title_en") or ""),
-            str(a.get("symbol_name") or ""),
-            "LOCKED" if a.get("invariant_locked") else "TRACKED",
-            str(a.get("time_complexity") or "O(N)"),
-            str(a.get("space_complexity") or "O(N)"),
-            str(a.get("test_coverage_status") or "unknown"),
-            perm,
-            str(a.get("sha256_ast_fingerprint") or ""),
-            str(cg_ts or a.get("verified_at_utc") or ""),
-        ])
+        rows.append(build_stage1_algo_row(a, idx + 3, perm, str(cg_ts or a.get("verified_at_utc") or "")))
     return rows
