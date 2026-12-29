@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-29T19:10:54Z",
+  "updated_at": "2026-12-29T19:13:36.095Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -6804,6 +6804,21 @@
       "depends_on": [],
       "issue_number": 286,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/286",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-GOV-WAVE02-CLOSURE-INC27",
+      "epic_uid": "EP-ORG-AUDIT-00",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "tier": "L3-advanced",
+      "base_score": 600,
+      "template_version": "2.2.0",
+      "stage": "scheduled",
+      "sla_due": "",
+      "depends_on": [],
+      "issue_number": 289,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/289",
       "source": "google-sheets"
     }
   ]
