@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.4.0",
-  "contract_id": "METARANG-MASTER-SHEET-16TAB-CONTRACT",
+  "schema_version": "1.5.0",
+  "contract_id": "METARANG-MASTER-SHEET-17TAB-CONTRACT",
   "organization": "WORLD-OF-METARANG",
   "task_uid": "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01",
   "dynamic_repo_source": "schema/repo-registry.json",
@@ -521,6 +521,44 @@
         "live_health_status",
         "heartbeat_sla_rule",
         "linked_task_uid"
+      ]
+    },
+    {
+      "tab_order": 17,
+      "visual_index": 16,
+      "tab_id": "execution_failures_ledger",
+      "sheet_name": "Execution_Failures_Ledger",
+      "strategy": "APPEND_ONLY_BY_KEY",
+      "sync_strategy": "APPEND_ONLY_BY_KEY",
+      "key_column": "failure_id",
+      "sequence_col": "failure_id",
+      "sequence_prefix": "FAIL-",
+      "data_path": "ledger/sheets/execution_failures_ledger.json",
+      "protection_mode": "DUAL_WHITELIST_LOCK",
+      "expand_validation_cols": [
+        "target_repo"
+      ],
+      "preserve_cols": [],
+      "preserve_formulas": true,
+      "headers": [
+        "failure_id",
+        "occurred_at_utc",
+        "failure_class",
+        "gate_or_rule_id",
+        "severity",
+        "target_repo",
+        "wave_or_layer",
+        "actor_origin",
+        "actor_handle",
+        "source_artifact_ref",
+        "evidence_url",
+        "exit_or_status_code",
+        "recurrence_count",
+        "root_cause_nature",
+        "structural_alert",
+        "resolution_state",
+        "mttr_minutes",
+        "linked_guardrail_id"
       ]
     }
   ]

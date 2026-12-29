@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WORLD-OF-METARANG GCP Service Account Live 16-Tab Master Sheet Sync & Visual Readback Engine (<= 260 LOC)."""
+"""WORLD-OF-METARANG GCP Service Account Live 17-Tab Master Sheet Sync & Visual Readback Engine (<= 260 LOC)."""
 from __future__ import annotations
 
 import argparse
@@ -21,7 +21,7 @@ from sheets_compiler.remediation_waves_sync import ensure_twelve_tabs_and_order,
 from sheets_compiler.workbook_hover_notes import build_workbook_single_batch_ux_requests  # noqa: E402
 
 _ = build_protection_request
-_CLEAR_TABS = frozenset({"Dashboard_Summary", "DAO_Prompt_Votes", "Discussions_Queue", "Repo_Registry", "Issues_Queue", "Repo_Readmes_Master", "Org_Audit_Snapshots", "Contributors_Master", "Forensic_Bugs_Tracker", "Historical_Tasks_Catalog", "Core_Algorithms_Registry", "Template_Schema", "Master_Task_Backlog", "Automations_Registry"})
+_CLEAR_TABS = frozenset({"Dashboard_Summary", "DAO_Prompt_Votes", "Discussions_Queue", "Repo_Registry", "Issues_Queue", "Repo_Readmes_Master", "Org_Audit_Snapshots", "Contributors_Master", "Forensic_Bugs_Tracker", "Historical_Tasks_Catalog", "Core_Algorithms_Registry", "Template_Schema", "Master_Task_Backlog", "Automations_Registry", "Execution_Failures_Ledger"})
 META_FIELDS_QUERY = "?fields=sheets(properties(sheetId,title,index,gridProperties(rowCount,columnCount,hideGridlines,frozenRowCount)),protectedRanges(protectedRangeId,range,description,warningOnly,editors,unprotectedRanges),merges,charts(chartId,position,spec(hiddenDimensionStrategy)),rowGroups(range,depth,collapsed),conditionalFormats)"
 
 
@@ -223,7 +223,7 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Push compiled 16-tab Master Sheet manifest via GCP Service Account.")
+    parser = argparse.ArgumentParser(description="Push compiled 17-tab Master Sheet manifest via GCP Service Account.")
     parser.add_argument("--dry-run", action="store_true"); parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
     summary = run_live_gcp_sync(dry_run=args.dry_run, force=args.force)

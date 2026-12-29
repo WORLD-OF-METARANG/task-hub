@@ -1,4 +1,4 @@
-"""BOT-1002 16-Tab Row-2 Parity, Formula-Error & Wave-Layer Isolation Engine (<= 126 LOC)."""
+"""BOT-1002 17-Tab Row-2 Parity, Formula-Error & Wave-Layer Isolation Engine (<= 126 LOC)."""
 from __future__ import annotations
 from datetime import datetime, timezone
 import hashlib, json
@@ -7,7 +7,7 @@ from typing import Any
 from sheets_compiler.tab_top_monitors import MONITOR_TAG, is_monitor_row
 from sheets_compiler.wave_layer_policy import CANONICAL_SUBLAYER_ORDER, has_open_wave_work, resolve_gov_sublayer_map
 SHEET_ERROR_TOKENS: tuple[str, ...] = ("#REF!", "#NAME?", "#VALUE!", "#ERROR!", "#N/A", "#DIV/0!", "#NUM!")
-COUNT_COL_BY_TAB: dict[str, int] = {"org_audit_snapshots": 2}
+COUNT_COL_BY_TAB: dict[str, int] = {"org_audit_snapshots": 2, "execution_failures_ledger": 2}
 def _rj(p: Path) -> dict[str, Any]:
     return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
 def verify_wave_isolation_and_anti_stale(hub_root: Path, wave_rows: list[list[Any]]) -> dict[str, Any]:
@@ -77,7 +77,7 @@ def evaluate_16tab_parity(
             if live and len(live) >= 2:
                 mon_ok = str(live[1][0]).strip() == MONITOR_TAG
                 cc = COUNT_COL_BY_TAB.get(tid, 1)
-                raw_cnt = str(live[1][cc] if len(live[1]) > cc else "").strip().replace(",", "")
+                raw_cnt = str(live[1][cc] if len(live[1]) > cc else "").strip().replace(",", "").split("|", 1)[0].replace("Total=", "").strip()
                 got_data = int(float(raw_cnt)) if raw_cnt.replace(".", "", 1).isdigit() else len([r for r in live[2:] if any(str(x).strip() for x in r)])
                 if tid == "master_task_backlog":
                     live_non_empty = len([r for r in live[2:] if len(r) > 1 and str(r[1]).strip()])
@@ -100,16 +100,16 @@ def evaluate_16tab_parity(
         tab_reports.append({"tab_id": tid, "sheet_name": title, "row2_monitor_ok": mon_ok, "expected_rows": exp_n, "observed_rows": got_n, "delta": delta})
     wave_rows = _rj(hub_root / "ledger/sheets/remediation_waves.json").get("rows") or []
     wave_iso = verify_wave_isolation_and_anti_stale(hub_root, wave_rows)
-    ok_tabs = sum(1 for x in tab_reports if x["row2_monitor_ok"] and x["delta"] == 0)
-    all_ok = ok_tabs == 16 and max_delta == 0 and len(formula_errors) == 0 and wave_iso["ok"]
+    exp_tabs = len(contract.get("tabs") or []) or 17; ok_tabs = sum(1 for x in tab_reports if x["row2_monitor_ok"] and x["delta"] == 0)
+    all_ok = ok_tabs == exp_tabs and max_delta == 0 and len(formula_errors) == 0 and wave_iso["ok"]
     rep = {
         "bot_id": "BOT-1002", "inspector_actor": str(bot_spec.get("bot_login") or "world-of-metarang-bot-1002[bot]"),
         "app_id": int(bot_spec.get("app_id") or 6447771), "arbiter_rule_id": str(bot_spec.get("arbiter_rule_id") or "AE-SHEET-PARITY-05"),
         "inspected_at_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "freshness_sla_minutes": sla_min,
-        "verdict": "VERIFIED_FRESH (16/16)" if all_ok else f"HEAL_REQUIRED ({ok_tabs}/16)",
+        "verdict": f"VERIFIED_FRESH ({ok_tabs}/{exp_tabs})" if all_ok else f"HEAL_REQUIRED ({ok_tabs}/{exp_tabs})",
         "ok": all_ok,
-        "tabs_verified": f"{ok_tabs}/16",
+        "tabs_verified": f"{ok_tabs}/{exp_tabs}",
         "max_abs_delta": max_delta,
         "formula_error_count": len(formula_errors),
         "formula_errors": formula_errors[:10],

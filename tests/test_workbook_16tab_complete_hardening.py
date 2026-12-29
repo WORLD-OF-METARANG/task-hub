@@ -83,7 +83,7 @@ class TestWorkbook16TabCompleteHardening(unittest.TestCase):
         dims = {t["sheet_name"]: (40, 8 if t["tab_id"] == "dashboard_summary" else len(t["headers"])) for t in contract["tabs"]}
         reqs = build_workbook_single_batch_ux_requests(contract, live, dims, inquiry_rows=ipb)
         del_dims = [r["deleteDimension"]["range"] for r in reqs if "deleteDimension" in r]
-        self.assertEqual(len(del_dims), 16)
+        self.assertEqual(len(del_dims), 17)
         self.assertTrue(all(d["dimension"] == "COLUMNS" for d in del_dims))
         self.assertEqual((del_dims[0]["startIndex"], del_dims[0]["endIndex"]), (8, 26))
         upd_notes = [v["note"] for r in reqs if "updateCells" in r for row in r["updateCells"]["rows"] for v in row["values"] if v.get("note")]

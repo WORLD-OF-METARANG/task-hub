@@ -46,7 +46,7 @@ class TestDynamicDashboardAndWaveSolver(unittest.TestCase):
     def test_all_15_sibling_tabs_balanced_formulas_and_6_show_all_numeric_charts(self):
         contract = json.loads((HUB_ROOT / "schema/master-sheet-contract.json").read_text(encoding="utf-8"))
         sibling_names = [t["sheet_name"] for t in contract["tabs"] if t["tab_id"] != "dashboard_summary"]
-        self.assertEqual(len(sibling_names), 15)
+        self.assertEqual(len(sibling_names), 16)
         dash = json.loads((HUB_ROOT / "ledger/sheets/dashboard_summary.json").read_text(encoding="utf-8"))
         formulas = [str(c) for r in dash["rows"] for c in r if isinstance(c, str) and c.startswith("=")]
         iferror_formulas = [f for f in formulas if f.startswith("=IFERROR(")]
@@ -83,7 +83,7 @@ class TestDynamicDashboardAndWaveSolver(unittest.TestCase):
                 shutil.copytree(HUB_ROOT / sub, iso / sub)
             chk = subprocess.run([sys.executable, "-B", "scripts/compile_sheets_manifest.py", "--check", "--offline"], cwd=iso, capture_output=True, text=True, check=False)
             self.assertEqual(chk.returncode, 0, chk.stderr)
-            self.assertIn("16 tabs verified", chk.stdout)
+            self.assertIn("17 tabs verified", chk.stdout)
             (iso / "ledger/sheets/remediation_waves.json").write_text(json.dumps({"rows": [r0]}), encoding="utf-8")
 
             sha_a = "a" * 40

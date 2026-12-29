@@ -1,0 +1,5 @@
+# Task Deliverable — `MR-GOV-TAB17-FAILURE-LEDGER-01` (`Execution_Failures_Ledger` Tab 17 & `INC-25..26`)
+
+- **EN:** Upgrades `schema/master-sheet-contract.json` (`v1.5.0`, `METARANG-MASTER-SHEET-17TAB-CONTRACT`) to **17 tabs** by adding Tab 17 `Execution_Failures_Ledger` (`APPEND_ONLY_BY_KEY`, `key_column: "failure_id"`, 18 columns `A..R`, frozen `Row 2` `📊 BOT-1002-MONITOR` `A2:R2`, validations at `startRowIndex: 2`), wires Page-1 `Dashboard_Summary` to `Execution_Failures_Ledger!C2,D2,O2,P2`, logs `INC-25` & `INC-26` (`26` active guardrails), records `#284` XP, and upgrades `BOT-1002` to `VERIFIED_FRESH (17/17)`.
+- **FA:** قرارداد شیت مادر (`v1.5.0`) را با افزودن تب ۱۷ `Execution_Failures_Ledger` (۱۸ ستون `A..R` و نوار پایش فرمولی ردیف ۲ `A2:R2`) به ۱۷ تب ارتقا داده، صفحه اول را به `C2,D2,O2,P2` متصل می‌کند و گاردهای `INC-25` و `INC-26` و بازرس `BOT-1002` (`17/17`) را فعال می‌سازد.
+- **Simulator Evidence (`AE-SIM-04`):** `sheets_simulator_passed: true` (`node --test worker/test/sheets-modules-simulator.test.mjs`).

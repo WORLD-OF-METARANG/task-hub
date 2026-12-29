@@ -1,4 +1,4 @@
-"""Frozen Row-2 Live Formulaic Top Monitor Ribbon (📊 BOT-1002-MONITOR) Across Tabs 2, 4..16 (<= 124 LOC)."""
+"""Frozen Row-2 Live Formulaic Top Monitor Ribbon (📊 BOT-1002-MONITOR) Across Tabs 2, 4..17 (<= 124 LOC)."""
 from __future__ import annotations
 from typing import Any
 MONITOR_TAG = "📊 BOT-1002-MONITOR"
@@ -74,9 +74,12 @@ TABULAR_MONITOR_SPECS: dict[str, tuple[int, dict[int, Any]]] = {
         7: '="Open="&COUNTIF(H3:H500,"<>DONE")', 18: "=IFERROR(SUM(S3:S500),0)",
         19: "=IFERROR(ROUND(SUM(T3:T500),1),0)", 23: "MONITOR_RIBBON",
     }),
-    "automations_registry": (14, {
-        1: "=COUNTA(A3:A200)", 2: "=IFERROR(COUNTUNIQUE(C3:C200),0)",
-        11: '="Healthy="&COUNTIF(B3:B200,"IMPLEMENTED_HEALTHY")&" | Fix="&COUNTIF(B3:B200,"IMPLEMENTED_NEEDS_FIX")',
+    "automations_registry": (14, {1: "=COUNTA(A3:A200)", 2: "=IFERROR(COUNTUNIQUE(C3:C200),0)", 11: '="Healthy="&COUNTIF(B3:B200,"IMPLEMENTED_HEALTHY")&" | Fix="&COUNTIF(B3:B200,"IMPLEMENTED_NEEDS_FIX")' }),
+    "execution_failures_ledger": (18, {
+        1: '=IFERROR(INDEX(SORT(FILTER(B3:B2000,LEN(B3:B2000)>0),1,FALSE),1),"LIVE")', 2: '="Total="&COUNTA(A3:A2000)&" | WF="&COUNTIF(C3:C2000,"WORKFLOW_RUNTIME_FAIL")', 3: '="Veto="&COUNTIF(C3:C2000,"ARBITER_VETO")&" | Sec="&COUNTIF(C3:C2000,"SECURITY_GATE_BLOCK")',
+        4: '="CRIT="&COUNTIF(E3:E2000,"CRITICAL")&" | HIGH="&COUNTIF(E3:E2000,"HIGH")', 5: '="Repos="&IFERROR(COUNTUNIQUE(F3:F2000),0)', 6: '="L0="&COUNTIF(G3:G2000,"L0*")&" | L1="&COUNTIF(G3:G2000,"L1*")', 7: '="Agent="&COUNTIF(H3:H2000,"AI_AGENT")&" | Bot="&COUNTIF(H3:H2000,"BOT_*")&" | Human="&COUNTIF(H3:H2000,"HUMAN*")',
+        8: '="Worker="&COUNTIF(H3:H2000,"CLOUDFLARE_WORKER")&" | Ext="&COUNTIF(H3:H2000,"EXTERNAL_USER")', 9: '="PRs="&COUNTIF(J3:J2000,"PR#*")&" | Runs="&COUNTIF(J3:J2000,"RUN#*")', 10: '="Evidence="&COUNTA(K3:K2000)', 11: '="GH006="&COUNTIF(L3:L2000,"*GH006*")&" | 429="&COUNTIF(L3:L2000,"*429*")',
+        12: "=IFERROR(MAX(M3:M2000),0)", 13: '="GovGap="&COUNTIF(N3:N2000,"GOVERNANCE_DESIGN_GAP")', 14: '="🚨Struct="&COUNTIF(O3:O2000,"🚨 STRUCTURAL_REVIEW")', 15: '="Open="&COUNTIF(P3:P2000,"OPEN_ACTIVE")&" | Locked="&COUNTIF(P3:P2000,"GUARDRAIL_LOCKED")', 16: "=IFERROR(ROUND(AVERAGE(Q3:Q2000),1),0)", 17: '="INC_Born="&COUNTIF(R3:R2000,"*INC-*")',
     }),
 }
 def is_monitor_row(row: list[Any] | None) -> bool:

@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from sheets_compiler.execution_failures_tab import build_execution_failures_validation_requests
 from sheets_compiler.tab_top_monitors import build_row2_monitor_style_requests
 
 GLOSSARY_PATH = Path(__file__).resolve().parents[2] / "schema/workbook-16tab-hover-glossary.json"
@@ -89,4 +90,6 @@ def build_workbook_single_batch_ux_requests(
             reqs.extend(build_row2_monitor_style_requests(sid, len(hdrs), title))
         if tid == "template_schema":
             reqs.extend(build_template_schema_validation_requests(sid, exp_r))
+        elif tid == "execution_failures_ledger":
+            reqs.extend(build_execution_failures_validation_requests(sid, exp_r))
     return reqs

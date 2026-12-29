@@ -32,7 +32,7 @@ class TestPage1I18nAndHoverNotesLock(unittest.TestCase):
             self.assertLessEqual(len(raw.decode("utf-8").splitlines()), cap, f"{rel} > {cap}")
         self.assertNotIn(b"\r", (HUB_ROOT / "schema/page1-hover-notes-and-i18n.json").read_bytes())
         manifest = json.loads((HUB_ROOT / "ledger/sheets/manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["tab_count"], 16)
+        self.assertEqual(manifest["tab_count"], 17)
         for t in manifest["tabs"]:
             if t["tab_id"] != "dashboard_summary":
                 self.assertEqual(json.loads((HUB_ROOT / t["data_path"]).read_text(encoding="utf-8"))["sha256"], t["sha256"], t["tab_id"])
@@ -43,7 +43,7 @@ class TestPage1I18nAndHoverNotesLock(unittest.TestCase):
             before_2_16 = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (iso / "ledger/sheets").glob("*.json") if p.name not in ("dashboard_summary.json", "manifest.json")}
             chk = subprocess.run([sys.executable, "-B", "scripts/compile_sheets_manifest.py", "--check", "--offline"], cwd=iso, capture_output=True, text=True, check=False)
             self.assertEqual(chk.returncode, 0, chk.stderr)
-            self.assertIn("16 tabs verified", chk.stdout)
+            self.assertIn("17 tabs verified", chk.stdout)
             after_2_16 = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (iso / "ledger/sheets").glob("*.json") if p.name not in ("dashboard_summary.json", "manifest.json")}
             self.assertEqual(before_2_16, after_2_16)
 
@@ -106,7 +106,7 @@ class TestPage1I18nAndHoverNotesLock(unittest.TestCase):
         self.assertEqual(p1.build_page1_h1_protection_requests(1001, sheet_meta), [{"updateProtectedRange": {"protectedRange": {"protectedRangeId": 55, "unprotectedRanges": [h1_u]}, "fields": "unprotectedRanges"}}])
         self.assertEqual(p1.build_page1_h1_protection_requests(1001, {"protectedRanges": [{"protectedRangeId": 55, "range": {"sheetId": 1001}, "unprotectedRanges": [h1_u]}]}), [])
         dry = subprocess.run([sys.executable, "-B", "scripts/push_master_sheet_gcp.py", "--dry-run"], cwd=HUB_ROOT, capture_output=True, text=True, check=False)
-        self.assertEqual((dry.returncode, json.loads(dry.stdout)["ok"], json.loads(dry.stdout)["tab_count"]), (0, True, 16))
+        self.assertEqual((dry.returncode, json.loads(dry.stdout)["ok"], json.loads(dry.stdout)["tab_count"]), (0, True, 17))
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WORLD-OF-METARANG Declarative 16-Tab Master Sheet Manifest Compiler (<= 132 LOC, Zero Hardcoded Repo Counts)."""
+"""WORLD-OF-METARANG Declarative 17-Tab Master Sheet Manifest Compiler (<= 132 LOC, Zero Hardcoded Repo Counts)."""
 from __future__ import annotations
 
 import argparse
@@ -16,7 +16,9 @@ if str(HUB_ROOT / "scripts") not in sys.path:
 
 from sheets_compiler.auto_rca_preflight import build_auto_rca_preflight  # noqa: E402
 from sheets_compiler.core_tabs import build_discussions_rows, build_issues_queue_rows, build_readmes_and_audit_rows, build_repo_registry_rows  # noqa: E402
-from sheets_compiler.dao_prompt_votes_tab import build_dao_prompt_votes_rows  # noqa: E402
+from sheets_compiler.dao_prompt_votes_tab import build_dao_prompt_votes_rows
+from sheets_compiler.execution_failures_tab import build_execution_failures_rows
+from sheets_compiler.failure_harvester import harvest_execution_failures  # noqa: E402
 from sheets_compiler.dashboard_charts import build_dashboard_v3_rows  # noqa: E402
 from sheets_compiler.extended_tabs import build_contributors_rows, build_core_algorithms_rows, build_forensic_bugs_rows, build_historical_tasks_rows  # noqa: E402
 from sheets_compiler.inquiry_prompt_tab import build_inquiry_prompt_bench_rows  # noqa: E402
@@ -29,12 +31,10 @@ from sheets_compiler.tab_top_monitors import prepend_all_tabular_monitors  # noq
 from sheets_compiler.workbook_tab_formulas import apply_compiled_workbook_formulas  # noqa: E402
 
 ORG_NAME = "WORLD-OF-METARANG"
-_PRETTY_TABS = ("forensic_bugs_tracker", "remediation_waves", "inquiry_prompt_bench", "dao_prompt_votes", "discussions_queue", "issues_queue", "master_task_backlog", "automations_registry")
-
+_PRETTY_TABS = ("forensic_bugs_tracker", "remediation_waves", "inquiry_prompt_bench", "dao_prompt_votes", "discussions_queue", "issues_queue", "master_task_backlog", "automations_registry", "execution_failures_ledger")
 
 def _load_json(local_path: Path) -> dict[str, Any]:
     return json.loads(local_path.read_text(encoding="utf-8")) if local_path.is_file() else {}
-
 
 def _canonical_sha256(obj: Any) -> str:
     return hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
@@ -87,6 +87,7 @@ def compile_sheets_manifest(org_root: Path | None = None, allow_network: bool = 
         "template_schema": build_template_schema_rows(tpl_schema_doc, n_repos),
         "master_task_backlog": build_master_task_backlog_rows(backlog_doc, tasks_doc, comp_doc, n_repos),
         "automations_registry": build_automations_registry_rows(auto_reg_doc, hb_spec, gas_health_doc, preflight, n_repos, now_iso),
+        "execution_failures_ledger": build_execution_failures_rows(harvest_execution_failures(HUB_ROOT, allow_network=False, persist=not check_only)),
     }
     hdr_map = {t['tab_id']: list(t['headers']) for t in (contract.get('tabs') or [])}
     prepend_all_tabular_monitors(rows_by_tab, hdr_map)
@@ -111,7 +112,7 @@ def compile_sheets_manifest(org_root: Path | None = None, allow_network: bool = 
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Compile 16-tab Master Sheet JSON manifest and per-tab payloads.")
+    parser = argparse.ArgumentParser(description="Compile 17-tab Master Sheet JSON manifest and per-tab payloads.")
     parser.add_argument("--org-root", default=str(HUB_ROOT.parent)); parser.add_argument("--offline", action="store_true"); parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     manifest = compile_sheets_manifest(Path(args.org_root), allow_network=not args.offline, check_only=args.check)

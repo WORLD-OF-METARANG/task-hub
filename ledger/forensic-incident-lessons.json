@@ -271,6 +271,30 @@
       "mistake": "Chunking Tier-0 control-plane repositories across constitutional sublayers mixed L0 (task-hub) with L1 (audit-engine, core-algorithms) and scrambled DAO-voted GOV-WAVE-02 ([audit-engine, core-algorithms, code-graph]), while wave_execution_state carried historical MERGED status onto rows with newly opened findings.",
       "lesson": "Partition Tier-0 Governance Waves strictly by canonical constitutional sublayer (GOV-WAVE-01=L0, GOV-WAVE-02=L1, GOV-WAVE-03=L2a, GOV-WAVE-04=L2b) honoring DAO-voted coupled_repos, and scrub historical MERGED carry-over whenever open_findings_count > 0 or open REGISTERED_TASK_UIDS exist.",
       "guardrail": "Enforce wave_layer_policy.py sublayer isolation and anti-stale-merge scrubbing across wave_signal_reconciler.py, remediation_waves_tab.py, remediation_waves_sync.py, and bot1002_parity_engine.py."
+    },
+    {
+      "incident_id": "INC-25",
+      "title": "Silent Shell OR-True Error Masking & Missing Summary Tee Hiding Downstream Sync Failures",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-TAB17-FAILURE-LEDGER-01",
+      "pr_ref": "PR#269_ISSUE#270_RUNS_52496692764_52496947696",
+      "mistake": "Appending shell OR-true error-masking clauses to operational workflow commands or omitting the required summary tee output file masked non-zero exit codes in sync pipelines and triggered downstream file-missing failures (`52496692764`, `52496947696`) and Security Gate block `#270`.",
+      "lesson": "Never mask pipeline failures with shell OR-true clauses in GitHub Actions workflows or operational scripts; handle optional branches with explicit structured conditional checks and deterministic exit status logging into Tab 17 `Execution_Failures_Ledger`.",
+      "guardrail": "Ban shell OR-true error masking across `.github/workflows/*.yml` and `cyclic-audit-loop.yml`, enforce explicit exit-code capture, and audit failure visibility in `Execution_Failures_Ledger` (`MR-GOV-TAB17-FAILURE-LEDGER-01`)."
+    },
+    {
+      "incident_id": "INC-26",
+      "title": "Raw Zero-Override Scanner Directive Tokens Embedded Inside JSON Ledger & Blueprint Prose",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-TAB17-FAILURE-LEDGER-01",
+      "pr_ref": "PR#285_RUN_52525609672_ARBITER_CI_ACTIONS",
+      "mistake": "Writing literal Zero-Override scanner suppression lexemes (such as `no-sec-token`, `no-qa-token`, `no-semgrep-token`, `ts-ignore-token`, or `eslint-disable-token` in raw unhyphenated form) inside JSON ledgers, RCA blueprints, or task docs caused `GOV-PRIV-13` (`52525609672`) and `arbiter:ci-actions` (`PR #285`) to veto the commit.",
+      "lesson": "Deterministic Zero-Override gates scan added lines across code and structured artifacts alike; diagnostic ledgers, blueprints, and documentation must sanitize suppression directive names into hyphenated descriptive tokens (`no-sec-token`, `no-qa-token`).",
+      "guardrail": "Sanitize all harvested failure descriptions, RCA blueprints, and task handoff docs through `sanitize_zero_override_prose()` before persisting to `ledger/execution-failures-ledger.json` (`MR-GOV-TAB17-FAILURE-LEDGER-01`)."
     }
-  ]
+  ],
+  "total_incidents": 26,
+  "updated_at_utc": "2026-12-29T14:27:38Z"
 }

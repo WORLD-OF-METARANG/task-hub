@@ -80,7 +80,7 @@ class TestGovernanceFirstWavesAndAutomations(unittest.TestCase):
                 shutil.copytree(HUB_ROOT / sub, iso / sub)
             chk = subprocess.run([sys.executable, "-B", "scripts/compile_sheets_manifest.py", "--check", "--offline"], cwd=iso, capture_output=True, text=True, check=False)
             self.assertEqual(chk.returncode, 0, chk.stderr)
-            self.assertIn("16 tabs verified", chk.stdout)
+            self.assertIn("17 tabs verified", chk.stdout)
 
             disc13 = {"id": "D_13", "number": 13, "title": "[DAO-PROMPT-VOTE] PROMPT-WAVE-01 — Wave 01", "url": "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/13", "createdAt": "2026-12-27T08:00:04Z", "body": "PROMPT_SHA256: `ec73b09704d5206d47bd3102bbe6b9bd36c64cc00c30f283bb79dc5e9f667f08`", "author": {"login": "world-of-metarang-governance-app"}, "reactions": {"nodes": [{"content": "THUMBS_UP", "createdAt": "2026-12-27T09:00:00Z", "user": {"login": "hosseinqadiri"}}]}, "comments": {"nodes": []}}
             def fake_gql(query, variables):

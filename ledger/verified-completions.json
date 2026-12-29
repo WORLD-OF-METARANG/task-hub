@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-29T13:26:33Z",
+  "updated_at": "2026-12-29T14:27:39Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -8337,19 +8337,19 @@
       "github": "hosseinqadiri",
       "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/268",
       "merged_at": "2026-12-29T10:01:36Z",
-      "base_score": 1550,
-      "gamma_multiplier": 1,
+      "base_score": 1400,
+      "gamma_multiplier": 1.05,
       "q_exec": 1.2,
-      "final_score": 1860,
+      "final_score": 896.7,
       "reliability_100": 91.4,
       "review_rounds": 3,
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-BUG-SH-BOT1002-INSPECTOR-01.md",
-      "raw_base_score": 1550,
-      "multi_repo_count": 1,
-      "multi_repo_multiplier": 1,
-      "task_total_xp": 1860
+      "raw_base_score": 1400,
+      "multi_repo_count": 2,
+      "multi_repo_multiplier": 1.05,
+      "task_total_xp": 1793.4
     },
     {
       "task_uid": "MR-BUG-SH-BOT1002-INSPECTOR-01",
@@ -8359,19 +8359,19 @@
       "github": "hosseinqadiri",
       "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/269",
       "merged_at": "2026-12-29T10:16:46Z",
-      "base_score": 1550,
+      "base_score": 1400,
       "gamma_multiplier": 1.05,
       "q_exec": 1.24,
-      "final_score": 125.6,
+      "final_score": 896.7,
       "reliability_100": 98,
       "review_rounds": 0,
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-BUG-SH-BOT1002-INSPECTOR-01.md",
-      "raw_base_score": 1550,
+      "raw_base_score": 1400,
       "multi_repo_count": 2,
       "multi_repo_multiplier": 1.05,
-      "task_total_xp": 1985.6
+      "task_total_xp": 1793.4
     },
     {
       "task_uid": "MR-GOV-WAVE02-BOT1002-INTAKE-01",

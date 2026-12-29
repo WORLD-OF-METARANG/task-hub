@@ -3,8 +3,8 @@
   "active_repositories_count": 41,
   "snapshot_at_utc": "2026-12-29T09:58:12Z",
   "forensic_summary": {
-    "total_tracked": 281,
-    "closed_verified": 121,
+    "total_tracked": 283,
+    "closed_verified": 123,
     "open_forensic": 160,
     "open_total": 165,
     "open_by_severity": {
@@ -2152,7 +2152,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "fba0db6eeb399ac168f8014ada540dd103bd4e6cf455936be37c2c74466c53cc",
+  "signals_sha256": "b5231901f599219cf8d4fd91da6c6cc6d86255e95f75bbcce4b39b55fc39abfc",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {

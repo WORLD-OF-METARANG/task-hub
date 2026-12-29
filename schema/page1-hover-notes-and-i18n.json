@@ -624,7 +624,7 @@
     "bot1002_freshness_verdict": {
       "fa_parts": [
         {
-          "t": "🤖 بازرس BOT-1002 (چرخه ۳۰دقیقه / SLA ۴۵دقیقه) | وضعیت ۱۶ تب: "
+          "t": "🤖 بازرس BOT-1002 (چرخه ۳۰دقیقه / SLA ۴۵دقیقه) | وضعیت ۱۷ تب: "
         },
         {
           "f": "B4"
@@ -649,90 +649,18 @@
     "bot1002_tab_monitors_parity": {
       "fa_parts": [
         {
-          "t": "مخازن="
-        },
-        {
-          "f": "Repo_Registry!B2"
-        },
-        {
-          "t": " | موج="
-        },
-        {
-          "f": "Remediation_Waves!B2"
-        },
-        {
-          "t": " | رای="
-        },
-        {
-          "f": "DAO_Prompt_Votes!B2"
-        },
-        {
-          "t": " | دیسکاشن="
-        },
-        {
-          "f": "Discussions_Queue!B2"
-        },
-        {
-          "t": " | تسک="
-        },
-        {
-          "f": "Issues_Queue!B2"
-        },
-        {
-          "t": " | باگ="
-        },
-        {
-          "f": "Forensic_Bugs_Tracker!B2"
-        },
-        {
-          "t": " | مشارکت="
-        },
-        {
-          "f": "Contributors_Master!B2"
-        },
-        {
-          "t": " | الگوریتم="
-        },
-        {
-          "f": "Core_Algorithms_Registry!B2"
-        },
-        {
-          "t": " | بک‌لاگ="
-        },
-        {
-          "f": "Master_Task_Backlog!B2"
-        },
-        {
-          "t": " | اتوماسیون="
-        },
-        {
-          "f": "Automations_Registry!B2"
+          "t": "قفل نوار پایش ردیف ۲ در ۱۷ تب + تله‌متری خطا و وتوی تب ۱۷ (Execution_Failures_Ledger!C2,D2)"
         }
       ],
-      "en_expr": "\"Repos=\"&Repo_Registry!B2&\" | Waves=\"&Remediation_Waves!B2&\" | Votes=\"&DAO_Prompt_Votes!B2&\" | Disc=\"&Discussions_Queue!B2&\" | Tasks=\"&Issues_Queue!B2&\" | Bugs=\"&Forensic_Bugs_Tracker!B2&\" | Users=\"&Contributors_Master!B2&\" | Algos=\"&Core_Algorithms_Registry!B2&\" | Backlog=\"&Master_Task_Backlog!B2&\" | Autos=\"&Automations_Registry!B2"
+      "en_expr": "\"17/17 Row-2 monitors locked (Δ=0) + live Tab-17 failure & veto telemetry (Execution_Failures_Ledger!C2,D2)\""
     },
     "bot1002_periodic_runs_health": {
       "fa_parts": [
         {
-          "t": "گاردهای INC="
-        },
-        {
-          "f": "COUNTIF(Forensic_Bugs_Tracker!A3:A600,\"INC-*\")"
-        },
-        {
-          "t": " | موج فعال اول="
-        },
-        {
-          "f": "IFERROR(INDEX(Remediation_Waves!A3:A200,1),\"NONE\")"
-        },
-        {
-          "t": " | سلامت: "
-        },
-        {
-          "f": "B7"
+          "t": "سلامت چرخه ۳۰ دقیقه‌ای اتوماسیون‌ها + هشدار ساختاری و قفل گاردهای تب ۱۷ (Execution_Failures_Ledger!O2,P2)"
         }
       ],
-      "en_expr": "\"INC_Guardrails=\"&COUNTIF(Forensic_Bugs_Tracker!A3:A600,\"INC-*\")&\" | FirstActiveWave=\"&IFERROR(INDEX(Remediation_Waves!A3:A200,1),\"NONE\")&\" | Health: \"&B7"
+      "en_expr": "\"30m SLA automation health + live Tab-17 structural alerts & INC guardrail locks (Execution_Failures_Ledger!O2,P2)\""
     }
   },
   "zone_b_note_labels": {
@@ -819,9 +747,9 @@
       "forensic_incident_lessons_logged": "📘 عنوان کامل: درس‌آموخته‌های رخدادهای کالبدشکافی و گاردریل‌ها (Forensic Incident Lessons INC-*)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تعداد رخدادهای عملیاتی مستندشده (مانند INC-01 تا INC-05) که به گاردریل دائمی تست و CI تبدیل شده‌اند تا هرگز تکرار نشوند.\n🧪 مثال خوانش: عدد 5 با Guardrails Active=5 یعنی هر ۵ رخداد گذشته دارای سپر پیشگیرانه فعال‌اند.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 11 Forensic_Bugs_Tracker (INC-*) <- ledger/forensic-incident-lessons.json\n🔹 مسیر اتوماسیون و اسکریپت: extended_tabs.py :: build_incident_lesson_rows & matrix_merger.py\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(COUNTIF(Forensic_Bugs_Tracker!A2:A500,\"INC-*\"),0)؛ حافظه ایمنی خودتکامل‌یابنده سازمان.",
       "audit_version": "📘 عنوان کامل: نسخه جاری ممیزی کلان سازمان (Active Organization Audit Version)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): شناسه آخرین اسنپ‌شات رسمی ۱۰-لایه ثبت‌شده در تب Org_Audit_Snapshots را به‌صورت پویا نمایش می‌دهد.\n🧪 مثال خوانش: AUDIT-v2026.12.19-R3 نشان‌دهنده آخرین خط‌پایه ممیزی تأییدشده است.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 9 Org_Audit_Snapshots!B2:B100 <- ledger/audit-summary-latest.json\n🔹 مسیر اتوماسیون و اسکریپت: audit-engine/engine/ten_layer_auditor.py -> core_tabs.py\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(INDEX(Org_Audit_Snapshots!B2:B100,COUNTA(A2:A100)),\"AUDIT-LIVE\")؛ مرجع تطبیق ممیزی.",
       "synced_at_utc": "📘 عنوان کامل: زمان آخرین همگام‌سازی ممیزی به UTC (Last Audit Snapshot Timestamp)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): زمان دقیق ثبت آخرین اسنپ‌شات ممیزی در تب ۹ را به وقت جهانی UTC نمایش می‌دهد تا تازگی داده‌ها قابل بررسی باشد.\n🧪 مثال خوانش: 2026-12-27T08:00:32Z زمان دقیق آخرین اسنپ‌شات ثبت‌شده را نشان می‌دهد.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 9 Org_Audit_Snapshots!C2:C100 <- ledger/audit-summary-latest.json\n🔹 مسیر اتوماسیون و اسکریپت: push_master_sheet_gcp.py & compile_sheets_manifest.py\n🔹 فرمول محاسبه و اثر داوری: =IFERROR(INDEX(Org_Audit_Snapshots!C2:C100,COUNTA(A2:A100)),\"LIVE\")؛ شاخص تازگی تله‌متری.",
-      "bot1002_freshness_verdict": "📘 عنوان کامل: حکم تازگی و هم‌ترازی ۱۶ تبی بازرس خودمختار BOT-1002\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): نشان می‌دهد آیا تمام ۱۶ تب گوگل‌شیت دارای نوار پایش زنده ردیف ۲ بوده و با آمار واقعی گیت‌هاب اختلاف صفر (Δ=0) دارند یا خیر.\n🧪 مثال خوانش: VERIFIED_FRESH (16/16) یعنی هر ۱۶ تب سالم، بدون خطای فرمول و در بازه SLA کمتر از ۴۵ دقیقه تأیید شده‌اند.\n🔹 مبدأ داده (Repo / API / Ledger): schema/bots/BOT-1002.json + نوارهای Row 2 (A2/B2) در تب‌های ۱ تا ۱۶\n🔹 مسیر اتوماسیون و اسکریپت: scripts/bot1002_sheet_inspector.py -> bot1002_parity_engine.py\n🔹 فرمول محاسبه و اثر داوری: بررسی زنده حضور 📊 BOT-1002-MONITOR در تمامی تب‌ها؛ در صورت |Δ|>0 خودترمیمی اجرا می‌شود.",
+      "bot1002_freshness_verdict": "📘 عنوان کامل: حکم تازگی و هم‌ترازی ۱۷ تبی بازرس خودمختار BOT-1002\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): نشان می‌دهد آیا تمام ۱۷ تب گوگل‌شیت دارای نوار پایش زنده ردیف ۲ بوده و با آمار واقعی گیت‌هاب اختلاف صفر (Δ=0) دارند یا خیر.\n🧪 مثال خوانش: VERIFIED_FRESH (17/17) یعنی هر ۱۷ تب سالم، بدون خطای فرمول و در بازه SLA کمتر از ۴۵ دقیقه تأیید شده‌اند.\n🔹 مبدأ داده (Repo / API / Ledger): schema/bots/BOT-1002.json + نوارهای Row 2 (A2/B2) در تب‌های ۱ تا ۱۶\n🔹 مسیر اتوماسیون و اسکریپت: scripts/bot1002_sheet_inspector.py -> bot1002_parity_engine.py\n🔹 فرمول محاسبه و اثر داوری: بررسی زنده حضور 📊 BOT-1002-MONITOR در تمامی تب‌ها؛ در صورت |Δ|>0 خودترمیمی اجرا می‌شود.",
       "bot1002_last_inspection_utc": "📘 عنوان کامل: زمان آخرین بازرسی دوره‌ای ۳۰ دقیقه‌ای و پس از ادغام BOT-1002 (UTC)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): مهر زمانی آخرین همگام‌سازی و ممیزی متقابل گیت‌هاب و گوگل‌شیت را به وقت جهانی نمایش می‌دهد.\n🧪 مثال خوانش: 2026-12-29T09:00:00Z یعنی آخرین چرخه پایش در کمتر از ۴۵ دقیقه اخیر با موفقیت ثبت شده است.\n🔹 مبدأ داده (Repo / API / Ledger): Remediation_Waves!R3 + Org_Audit_Snapshots!C3 + ledger/sheets/bot1002-inspections.json\n🔹 مسیر اتوماسیون و اسکریپت: rca-comment-to-milestone.yml (*/30) & sync-master-google-sheet.yml\n🔹 فرمول محاسبه و اثر داوری: INDEX(Remediation_Waves!R3:R200,1)؛ تضمین‌کننده SLA تازگی ۴۵ دقیقه‌ای (INC-23).",
-      "bot1002_tab_monitors_parity": "📘 عنوان کامل: جدول فشرده هم‌ترازی نوارهای پایش ردیف ۲ در ۱۶ تب (BOT-1002 Row-2 Parity)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): مقادیر شمارش زنده سلول B2 تمام تب‌های عملیاتی را مستقیم در صفحه اول تجمیع و راستی‌آزمایی می‌کند.\n🧪 مثال خوانش: 16/16_ROW2_MONITORS_LOCKED (Δ=0) همراه با خلاصه تعداد مخازن، امواج، دیسکاشن‌ها و تسک‌ها.\n🔹 مبدأ داده (Repo / API / Ledger): سلول‌های فرمولی B2/C2 در تب‌های ۲ و ۴ تا ۱۶ + بنر A2 در تب ۳\n🔹 مسیر اتوماسیون و اسکریپت: tab_top_monitors.py -> Dashboard_Summary!B6:C6\n🔹 فرمول محاسبه و اثر داوری: تجمیع واکنشی B2 تب‌ها بدون شمارش مضاعف داده‌های A3+ (گارد INC-20).",
+      "bot1002_tab_monitors_parity": "📘 عنوان کامل: جدول فشرده هم‌ترازی نوارهای پایش ردیف ۲ در ۱۷ تب (BOT-1002 Row-2 Parity)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): مقادیر شمارش زنده سلول B2 تمام تب‌های عملیاتی را مستقیم در صفحه اول تجمیع و راستی‌آزمایی می‌کند.\n🧪 مثال خوانش: 17/17_ROW2_MONITORS_LOCKED (Δ=0) همراه با خلاصه تعداد مخازن، امواج، دیسکاشن‌ها و تسک‌ها.\n🔹 مبدأ داده (Repo / API / Ledger): سلول‌های فرمولی B2/C2 در تب‌های ۲ و ۴ تا ۱۶ + بنر A2 در تب ۳\n🔹 مسیر اتوماسیون و اسکریپت: tab_top_monitors.py -> Dashboard_Summary!B6:C6\n🔹 فرمول محاسبه و اثر داوری: تجمیع واکنشی B2 تب‌ها بدون شمارش مضاعف داده‌های A3+ (گارد INC-20).",
       "bot1002_periodic_runs_health": "📘 عنوان کامل: سلامت چرخه‌های دوره‌ای، جداسازی لایه‌ای امواج و گاردهای INC-01..24\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): سلامت اتوماسیون‌ها، نبود شکاف ADMINLOCK و قرارگیری موج حاکمیتی فعال در صدر صف را پایش می‌کند.\n🧪 مثال خوانش: HEALTHY_30M_SLA_ACTIVE (85/85 Autos) یعنی تمام اتوماسیون‌ها و قوانین جداسازی لایه‌ای سبز هستند.\n🔹 مبدأ داده (Repo / API / Ledger): Automations_Registry!B3:B200 + Forensic_Bugs_Tracker!A3:A600 + Remediation_Waves!A3:A200\n🔹 مسیر اتوماسیون و اسکریپت: governance_plane_auditor.py & wave_layer_policy.py -> BOT-1002\n🔹 فرمول محاسبه و اثر داوری: کنترل همزمان سلامت اتوماسیون‌ها و قفل Ruleset بدون بای‌پس انسانی (INC-19, INC-24)."
     },
     "zone_b_headers": {

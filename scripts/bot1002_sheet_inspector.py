@@ -90,7 +90,7 @@ def run_bot1002_inspection(offline: bool = False, live_verify: bool = False, aut
     _persist_inspection(rep, persist=persist)
     return rep
 def main() -> int:
-    ap = argparse.ArgumentParser(description="BOT-1002 16-tab GitHub-vs-Sheet Row-2 parity inspector.")
+    ap = argparse.ArgumentParser(description="BOT-1002 17-tab GitHub-vs-Sheet Row-2 parity inspector.")
     ap.add_argument("--offline", action="store_true"); ap.add_argument("--live-verify", action="store_true")
     ap.add_argument("--post-sync", action="store_true"); ap.add_argument("--no-persist", action="store_true")
     ns = ap.parse_args()

@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.4.0",
-  "contract_id": "METARANG-MASTER-SHEET-16TAB-CONTRACT",
+  "schema_version": "1.5.0",
+  "contract_id": "METARANG-MASTER-SHEET-17TAB-CONTRACT",
   "organization": "WORLD-OF-METARANG",
   "active_repositories_count": 41,
   "active_repo_full_names": [
@@ -47,7 +47,7 @@
     "WORLD-OF-METARANG/multiverse-foundation"
   ],
   "compiled_at_utc": "2026-12-29T09:58:12Z",
-  "tab_count": 16,
+  "tab_count": 17,
   "tabs": [
     {
       "tab_order": 1,
@@ -57,7 +57,7 @@
       "data_path": "ledger/sheets/dashboard_summary.json",
       "row_count": 136,
       "col_count": 3,
-      "sha256": "be8a7d8025e535f333c1cbf071222ca578a68153964ba78a708fc62cac2fec34"
+      "sha256": "5fe476f2d75b82d0279f197c151cc1267d54de89d7c40b055a30c2c2b18f7251"
     },
     {
       "tab_order": 2,
@@ -95,9 +95,9 @@
       "sheet_name": "Discussions_Queue",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/discussions_queue.json",
-      "row_count": 433,
+      "row_count": 434,
       "col_count": 22,
-      "sha256": "eb2dfa85c62033e3a41b2b9025e21e05c9032e76ef32f1695152a51dc8dc2f7d"
+      "sha256": "6f80e2e976cb63aaff9dcbfc6f76e2e373d8632663b7a7f8120a9e97f3abae0b"
     },
     {
       "tab_order": 6,
@@ -115,9 +115,9 @@
       "sheet_name": "Issues_Queue",
       "strategy": "UPSERT_BY_KEY",
       "data_path": "ledger/sheets/issues_queue.json",
-      "row_count": 143,
+      "row_count": 144,
       "col_count": 35,
-      "sha256": "1cc1f187fa24a80193721bb4a95163c7274a21a5d85c178d6bc0254646643a92"
+      "sha256": "004f897cff5309d2cf5d74ef366de3c472f27b2a319044b8bd99f40fedfe1c9b"
     },
     {
       "tab_order": 8,
@@ -147,7 +147,7 @@
       "data_path": "ledger/sheets/contributors_master.json",
       "row_count": 27,
       "col_count": 19,
-      "sha256": "1865dc2b7da4ea599146eefd4e55ccefbc354357dc68b0d2c3f84a402e450656"
+      "sha256": "18b32062f0e1f9bd2bf0d5990c1b44dfbccefaa5c50f069f2ecdeef89d9effe8"
     },
     {
       "tab_order": 11,
@@ -155,9 +155,9 @@
       "sheet_name": "Forensic_Bugs_Tracker",
       "strategy": "UPSERT_BY_KEY",
       "data_path": "ledger/sheets/forensic_bugs_tracker.json",
-      "row_count": 282,
+      "row_count": 284,
       "col_count": 14,
-      "sha256": "8c9cbac3f94cb6c001c13669d4c87f8c0221e4d4b947521a3b048ac8de131573"
+      "sha256": "f28ef66431948348e2811f4790d6859add15608d3a2b271bf26929f1cf654941"
     },
     {
       "tab_order": 12,
@@ -208,7 +208,17 @@
       "row_count": 86,
       "col_count": 14,
       "sha256": "796c97deb44b3bdc21c1d04e231ff59c834385377d4fe2c6bb6bec8bf78e526b"
+    },
+    {
+      "tab_order": 17,
+      "tab_id": "execution_failures_ledger",
+      "sheet_name": "Execution_Failures_Ledger",
+      "strategy": "APPEND_ONLY_BY_KEY",
+      "data_path": "ledger/sheets/execution_failures_ledger.json",
+      "row_count": 13,
+      "col_count": 18,
+      "sha256": "222f9d5c68a8febcedb55e37c45b21511979f64e12e454bf1b6713d5bece98aa"
     }
   ],
-  "manifest_sha256": "ea6db95f18ade35784c878cbb6ecc9d12f645712b8765a5906edc6c01ee296b3"
+  "manifest_sha256": "e1c2e9671381b78a9374794556ec3648b755709124eea073c7c27baeadb91606"
 }

@@ -1,4 +1,4 @@
-"""Reactive 16-Tab Google Sheets Formula Registry for Page 1 Dashboard_Summary (<= 122 LOC)."""
+"""Reactive 17-Tab Google Sheets Formula Registry for Page 1 Dashboard_Summary (<= 122 LOC)."""
 from __future__ import annotations
 
 from typing import Any
@@ -20,14 +20,14 @@ _MON_CNT = (
     '+IF(Org_Audit_Snapshots!A2="📊 BOT-1002-MONITOR",1,0)+IF(Contributors_Master!A2="📊 BOT-1002-MONITOR",1,0)'
     '+IF(Forensic_Bugs_Tracker!A2="📊 BOT-1002-MONITOR",1,0)+IF(Historical_Tasks_Catalog!A2="📊 BOT-1002-MONITOR",1,0)'
     '+IF(Core_Algorithms_Registry!A2="📊 BOT-1002-MONITOR",1,0)+IF(Template_Schema!A2="📊 BOT-1002-MONITOR",1,0)'
-    '+IF(Master_Task_Backlog!A2="📊 BOT-1002-MONITOR",1,0)+IF(Automations_Registry!A2="📊 BOT-1002-MONITOR",1,0))'
+    '+IF(Master_Task_Backlog!A2="📊 BOT-1002-MONITOR",1,0)+IF(Automations_Registry!A2="📊 BOT-1002-MONITOR",1,0)+IF(Execution_Failures_Ledger!A2="📊 BOT-1002-MONITOR",1,0))'
 )
 
 SIBLING_FORMULAS: dict[str, str] = {
-    "bot1002_freshness_verdict": f'=IF({_MON_CNT}=16,"VERIFIED_FRESH (16/16)","DRIFT_DETECTED ("&{_MON_CNT}&"/16)")',
+    "bot1002_freshness_verdict": f'=IF({_MON_CNT}=17,"VERIFIED_FRESH (17/17)","DRIFT_DETECTED ("&{_MON_CNT}&"/17)")',
     "bot1002_last_inspection_utc": '=IFERROR(INDEX(Remediation_Waves!R3:R200,1),IFERROR(INDEX(Org_Audit_Snapshots!C3:C100,COUNTA(Org_Audit_Snapshots!A3:A100)),"LIVE"))',
-    "bot1002_tab_monitors_parity": '=IF(AND(Repo_Registry!B2>0,Discussions_Queue!B2>=402,Issues_Queue!B2>0,Forensic_Bugs_Tracker!B2>0,Contributors_Master!B2>0,Org_Audit_Snapshots!C2>0),"16/16_ROW2_MONITORS_LOCKED (Δ=0)","MONITOR_RECONCILE_PENDING")',
-    "bot1002_periodic_runs_health": '=IF(AND(COUNTIF(Automations_Registry!B3:B200,"IMPLEMENTED_HEALTHY")>=80,COUNTIFS(Remediation_Waves!F3:F200,"*ADMINLOCK*",Remediation_Waves!O3:O200,"<>MERGED")=0),"HEALTHY_30M_SLA_ACTIVE ("&COUNTIF(Automations_Registry!B3:B200,"IMPLEMENTED_HEALTHY")&"/"&Automations_Registry!B2&" Autos)","SLA_CHECK_REQUIRED")',
+    "bot1002_tab_monitors_parity": '=IFERROR(IF(AND(Repo_Registry!B2>0,Discussions_Queue!B2>=402,Issues_Queue!B2>0,Forensic_Bugs_Tracker!B2>0,Contributors_Master!B2>0,Org_Audit_Snapshots!C2>0,COUNTA(Execution_Failures_Ledger!A3:A2000)>0),"17/17_ROW2_MONITORS_LOCKED (Δ=0) | "&Execution_Failures_Ledger!C2&" | "&Execution_Failures_Ledger!D2,"MONITOR_RECONCILE_PENDING"),"MONITOR_RECONCILE_PENDING")',
+    "bot1002_periodic_runs_health": '=IF(AND(COUNTIF(Automations_Registry!B3:B200,"IMPLEMENTED_HEALTHY")>=80,COUNTIFS(Remediation_Waves!F3:F200,"*ADMINLOCK*",Remediation_Waves!O3:O200,"<>MERGED")=0),"HEALTHY_30M_SLA_ACTIVE ("&COUNTIF(Automations_Registry!B3:B200,"IMPLEMENTED_HEALTHY")&"/"&Automations_Registry!B2&" Autos) | "&Execution_Failures_Ledger!O2&" | "&Execution_Failures_Ledger!P2,"SLA_CHECK_REQUIRED")',
     "direct_main_pr_sync_exemptions": '=IFERROR(COUNTA(Repo_Registry!C3:C200)-COUNTIF(Repo_Registry!J3:J200,"*stage:*"),0)',
     "total_repositories": "=IFERROR(COUNTA(Repo_Registry!C3:C200),0)",
     "verified_completions": '=IFERROR(COUNTIF(INDEX(Issues_Queue!A3:AI1000,0,MATCH("hub_status",Issues_Queue!A1:AI1,0)),"COMPLETED"),IFERROR(COUNTIF(INDEX(Issues_Queue!A3:Q1000,0,MATCH("hub_status",Issues_Queue!A1:Q1,0)),"COMPLETED"),0))',

@@ -15,7 +15,7 @@
   "inspection_cadence_minutes": 30,
   "freshness_sla_minutes": 45,
   "auto_heal_on_drift": true,
-  "monitored_tabs_count": 16,
+  "monitored_tabs_count": 17,
   "xp_split": {
     "bot_pct": 64,
     "human_supervisor_pct": 36,
@@ -34,11 +34,11 @@
   "status": "ACTIVE_CONTINUOUS_ASSURANCE",
   "quarantined_domains": {},
   "fault_history_7d": [],
-  "updated_at": "2026-12-29T12:55:26Z",
+  "updated_at": "2026-12-29T14:27:38Z",
   "app_slug": "world-of-metarang-bot-1002",
   "bot_login": "world-of-metarang-bot-1002[bot]",
   "supervisor_repo": "WORLD-OF-METARANG/audit-engine",
   "arbiter_rule_id": "AE-SHEET-PARITY-05",
-  "summary_en": "Dedicated Tier-0 continuous 16-tab Master Google Sheet vs active-fleet GitHub ground-truth parity inspector and wave-isolation auditor supervised by WORLD-OF-METARANG/audit-engine under arbiter:audit-engine sub-rule AE-SHEET-PARITY-05.",
-  "summary_fa": "بازرس خودمختار و پیوسته تطابق ۱۶ تب شیت مادر گوگل با حقیقت زنده ناوگان مخازن گیت‌هاب و ممیز جداسازی موج‌ها تحت نظارت مستقیم WORLD-OF-METARANG/audit-engine و زیرقانون داوری AE-SHEET-PARITY-05."
+  "summary_en": "Dedicated Tier-0 continuous 17-tab Master Google Sheet vs active-fleet GitHub ground-truth parity inspector and wave-isolation auditor supervised by WORLD-OF-METARANG/audit-engine under arbiter:audit-engine sub-rule AE-SHEET-PARITY-05.",
+  "summary_fa": "بازرس خودمختار و پیوسته تطابق ۱۷ تب شیت مادر گوگل با حقیقت زنده ناوگان مخازن گیت‌هاب و ممیز جداسازی موج‌ها تحت نظارت مستقیم WORLD-OF-METARANG/audit-engine و زیرقانون داوری AE-SHEET-PARITY-05."
 }
