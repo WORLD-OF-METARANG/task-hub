@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "task_uid": "MR-GOV-DAO-PROMPT-VOTING-01",
-  "content_sha256": "8064365bbe41fc29c2fa6689183f6d23fbefe71d13c3963e217a8a7d2a0b62b3",
+  "content_sha256": "044aebe77ebd58b1444d933815f2fb8fa778ea0a37dd35193d43ad9a761fcaea",
   "prompts": {
     "WAVE-01": {
       "prompt_id": "PROMPT-WAVE-01",
@@ -27,7 +27,7 @@
           "discussion_url": "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/13",
           "github_voter": "hosseinqadiri",
           "citizen_id": "HM-2000001",
-          "api_verify_status": "CACHED_LIVE_VERIFIED",
+          "api_verify_status": "LIVE_VERIFIED:api.metarang.com",
           "crawled_citizen_score": 41899,
           "citizen_level_role": "L6 (Merchant)",
           "had_e_tasar_capacity": 76,
@@ -52,7 +52,7 @@
       "discussion_number": 15,
       "discussion_url": "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/15",
       "author_login": "world-of-metarang-governance-app",
-      "prompt_sha256": "416f77aaac40aa7440ae3b500b09d12393dbe2329b0636256fb447dddd460035",
+      "prompt_sha256": "6a3281e8e153ef94937b7f7bb34e3168a617115c59a106d8ce092fa829a43028",
       "published_at_utc": "2026-12-27T14:16:36Z",
       "expires_at_utc": "2026-12-28T14:16:36Z",
       "verdict": "FINAL_DAO_APPROVED",
@@ -67,7 +67,7 @@
           "discussion_url": "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/15",
           "github_voter": "hosseinqadiri",
           "citizen_id": "HM-2000001",
-          "api_verify_status": "CACHED_LIVE_VERIFIED",
+          "api_verify_status": "LIVE_VERIFIED:api.metarang.com",
           "crawled_citizen_score": 41899,
           "citizen_level_role": "L6 (Merchant)",
           "had_e_tasar_capacity": 76,
@@ -77,7 +77,11 @@
           "developer_plus": true
         }
       ],
-      "coupled_repos": []
+      "coupled_repos": [
+        "task-hub",
+        "audit-engine",
+        "core-algorithms"
+      ]
     },
     "GOV-WAVE-02": {
       "prompt_id": "PROMPT-GOV-WAVE-02",
@@ -88,7 +92,7 @@
       "discussion_number": 19,
       "discussion_url": "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/19",
       "author_login": "world-of-metarang-governance-app",
-      "prompt_sha256": "c0f4dc00881fa28acc844a5ada39a5a1fd847173484f2562aee01044b73ee6e6",
+      "prompt_sha256": "b7f7a2cf8d336730f95cc20fdfc882ca7dde30b9bcc21d006ada610d09397a41",
       "published_at_utc": "2026-12-28T06:44:24Z",
       "expires_at_utc": "2026-12-29T06:44:24Z",
       "verdict": "FINAL_DAO_APPROVED",
@@ -103,7 +107,7 @@
           "discussion_url": "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/19",
           "github_voter": "hosseinqadiri",
           "citizen_id": "HM-2000001",
-          "api_verify_status": "CACHED_LIVE_VERIFIED",
+          "api_verify_status": "LIVE_VERIFIED:api.metarang.com",
           "crawled_citizen_score": 41899,
           "citizen_level_role": "L6 (Merchant)",
           "had_e_tasar_capacity": 76,
@@ -114,9 +118,9 @@
         }
       ],
       "coupled_repos": [
-        "audit-engine",
-        "core-algorithms",
-        "code-graph"
+        "code-graph",
+        "multiverse-foundation",
+        "github-bale-router"
       ]
     }
   }

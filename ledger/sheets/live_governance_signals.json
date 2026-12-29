@@ -2174,7 +2174,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "de2b267c72f889efcec79e50bb60f5a4d6f28158302966ab4c8a5ba8cb0fce6a",
+  "signals_sha256": "6917ca0dea12ff909456936e7632545b64c60227f88ee66fadff9cd4a30c226b",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
@@ -2734,7 +2734,7 @@
       "audit-engine": {
         "cyclic-audit-loop.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-28T07:02:57Z"
+          "updated_at": "2026-12-29T07:29:12Z"
         },
         "metarang-core.yml": {
           "conclusion": "success",
@@ -2748,7 +2748,7 @@
       "ci-actions": {
         "daily-matrix-audit.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-27T10:54:11Z"
+          "updated_at": "2026-12-28T12:44:58Z"
         },
         "ci-and-floating-tag.yml": {
           "conclusion": "success",
@@ -2762,7 +2762,7 @@
       "code-graph": {
         "nightly-self-heal.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-27T08:31:57Z"
+          "updated_at": "2026-12-28T09:34:47Z"
         },
         "metarang-core.yml": {
           "conclusion": "success",
@@ -2844,23 +2844,23 @@
       "task-hub": {
         "validate-task-schema.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-28T07:39:18Z"
+          "updated_at": "2026-12-29T07:51:38Z"
         },
         "pages-build-deployment": {
           "conclusion": "success",
-          "updated_at": "2026-12-28T08:37:53Z"
+          "updated_at": "2026-12-29T08:08:37Z"
         },
         "metarang-core.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-28T08:37:56Z"
+          "updated_at": "2026-12-29T08:08:28Z"
         },
         "build-science-resume.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-28T08:37:21Z"
+          "updated_at": "2026-12-29T08:07:53Z"
         },
         "sync-master-google-sheet.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-28T08:38:05Z"
+          "updated_at": "2026-12-29T08:08:58Z"
         },
         "refresh-sheets-manifest.yml": {
           "conclusion": "failure",
@@ -2868,7 +2868,7 @@
         },
         "gsc-daily-intake-and-bot1001.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-28T07:48:54Z"
+          "updated_at": "2026-12-29T08:08:23Z"
         },
         "deploy-worker.yml": {
           "conclusion": "success",
@@ -3016,7 +3016,7 @@
         "fix_blueprint": "Enable enforce_admins on main ruleset via configure_repo_standards.py"
       }
     ],
-    "audit_sha256": "072565415dd34ed9953ce728fe75169e969b0065d7868bd7861b2416454d1be3"
+    "audit_sha256": "77b2bb627d56364ee2e7591fd44ef8df07f876567facc906322aa5d0fe1c4c63"
   },
   "total_open_signals_scored": 168,
   "repo_topological_order": {

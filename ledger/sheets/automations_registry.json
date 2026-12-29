@@ -80,7 +80,7 @@
       "5,35 * * * *",
       "BALE_ROUTER_XP_WEBHOOK_URL, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL",
       "بازسازی نیم‌ساعته صفحات علمی، رزومه دوزبانه متخصصان، تالار افتخارات XP و انتشار GitHub Pages",
-      "2026-12-28T08:37:21Z",
+      "2026-12-29T08:07:53Z",
       "HEALTHY (Pages deployed 20:10Z)",
       "[HB-01] <= 3.0h | Every 30m (5,35 * * * *; Max delay 60m)",
       "MR-BUG-GOV-MONOLITH-TASKHUB"
@@ -160,8 +160,8 @@
       "30 3 * * *",
       "GITHUB_TOKEN (default)",
       "حلقه بازرسی روزانه ۱۰لایه ۴۱ مخزن و ۸ کاوشگر عملیاتی؛ شکست دو روز پیاپی به دلیل نبود سکرت توکن در YAML",
-      "2026-12-28T07:02:57Z",
-      "RUN_GREEN_STALE_REPORT (run=2026-12-28T07:02:57Z; report=2026-12-21)",
+      "2026-12-29T07:29:12Z",
+      "RUN_GREEN_STALE_REPORT (run=2026-12-29T07:29:12Z; report=2026-12-21)",
       "[HB-06] <= 10.0h | Daily 03:30 UTC (Alert immediately on failure)",
       "MR-BUG-GOV-STALERPT-AUDITENGIN"
     ],
@@ -176,7 +176,7 @@
       "0 4 * * *",
       "GITHUB_TOKEN, ORG_AUDIT_TOKEN",
       "ممیزی روزانه ماتریس CI کل سازمان، تلاش مجدد خودکار و ثبت ایشوی خطا",
-      "2026-12-27T10:54:11Z",
+      "2026-12-28T12:44:58Z",
       "HEALTHY (100% last schedule)",
       "Daily 04:00 UTC (Max delay 36h)",
       "MR-AUTO-HEARTBEAT-WATCHDOG-BALE"
@@ -240,7 +240,7 @@
       "0 5 * * *",
       "BOT_1001_APP_ID, BOT_1001_APP_PRIVATE_KEY, GSC_CLIENT_EMAIL, GSC_PRIVATE_KEY, var:AUTONOMY_KILL_SWITCH",
       "دریافت روزانه خوشه‌های خطای سرچ کنسول گوگل با سرویس‌اکانت و تغذیه صف BOT-1001",
-      "2026-12-28T07:48:54Z",
+      "2026-12-29T08:08:23Z",
       "HEALTHY",
       "[HB-05] <= 32.0h | Daily 05:00 UTC (Max delay 30h)",
       "MR-OPS-PANEL-GSC-GCP-SITEMAP-CUTOVER"
@@ -288,7 +288,7 @@
       "0 2 * * *",
       "GITHUB_TOKEN (default)",
       "همگام‌سازی و خودترمیمی شبانه کل گراف وابستگی کد در ساعت ۰۲:۰۰ بامداد UTC",
-      "2026-12-27T08:31:57Z",
+      "2026-12-28T09:34:47Z",
       "HEALTHY (100% last 2 nightly runs)",
       "Daily 02:00 UTC (Max delay 30h)",
       "MR-TOPO-CODEGRAPH-AUTO-SYNC-PIPELINE"
@@ -640,7 +640,7 @@
       "15 */4 * * *",
       "GCP_SHEETS_SA_KEY_JSON, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:MASTER_SHEET_PUBLIC_URL",
       "همگام‌ساز ۴ساعته گوگل‌شیت مرکزی با سرویس‌اکانت GCP؛ قرارداد فعلی روی ۱۰ تب مانده و ۱۴ باگ ناهمگام دارد",
-      "2026-12-28T08:38:05Z",
+      "2026-12-29T08:08:58Z",
       "HEALTHY (16-tab unified contract v1.4.0 active)",
       "[HB-03] <= 8.0h | Every 4h (15 */4 * * *; Max delay 6h)",
       "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -656,7 +656,7 @@
       "NONE",
       "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY",
       "ممیزی اسکیمای ایشوها و ارکستراتور چرخه حیات تسک (دارای SHA متفاوت github-script)",
-      "2026-12-28T07:39:18Z",
+      "2026-12-29T07:51:38Z",
       "HEALTHY (Needs SHA unification & modular slice)",
       "On every issue event in task-hub",
       "MR-BUG-GOV-MONOLITH-TASKHUB"
@@ -1120,7 +1120,7 @@
       "30 3 * * *",
       "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, STAGE_AUTH_BEARER_TOKEN",
       "رفع شکست روزانه حلقه ممیزی ۱۰لایه با تزریق توکن اپ حاکمیت، حذف امتیاز ثابت ۹۳٪ و افزودن پیش‌پرواز بیلد ۷زبانه داک‌پلی پیش از تست k6",
-      "2026-12-28T07:02:57Z",
+      "2026-12-29T07:29:12Z",
       "QUEUED_IN_BACKLOG",
       "[HB-06] <= 10.0h | Tracked via linked M0/M4 Task-UID",
       "MR-BUG-GOV-STALERPT-AUDITENGIN"
@@ -1344,7 +1344,7 @@
       "0 5 * * *",
       "GSC_CLIENT_EMAIL, GSC_PRIVATE_KEY, BOT_1001_APP_ID, BOT_1001_APP_PRIVATE_KEY",
       "پایش روزانه سرچ کنسول گوگل (GSC) و دیسپچ خودکار تسک‌های اصلاحی به BOT-1001 در حالت bot1001_dispatch",
-      "2026-12-28T07:48:54Z",
+      "2026-12-29T08:08:23Z",
       "HEALTHY (gsc_intake + bot1001_dispatch ready)",
       "[HB-05] <= 32.0h | Daily 05:00 UTC + wave preflight descriptor",
       "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
@@ -1382,5 +1382,5 @@
       "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     ]
   ],
-  "sha256": "a0af88a8f9939495ee356df7dbec38741afda1c78740f6034e8e71cbb1ac521e"
+  "sha256": "3c64d6d09cbf6b1518ae04bfcbc9d45a119c29d49ceb00ef3e3615262e288f3a"
 }

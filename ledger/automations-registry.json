@@ -78,7 +78,7 @@
       "cron_schedule_utc": "5,35 * * * *",
       "secrets_and_bindings": "BALE_ROUTER_XP_WEBHOOK_URL, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL",
       "process_details_fa": "بازسازی نیم‌ساعته صفحات علمی، رزومه دوزبانه متخصصان، تالار افتخارات XP و انتشار GitHub Pages",
-      "last_verified_run_utc": "2026-12-28T08:37:21Z",
+      "last_verified_run_utc": "2026-12-29T08:07:53Z",
       "live_health_status": "HEALTHY (Pages deployed 20:10Z)",
       "heartbeat_sla_rule": "Every 30m (5,35 * * * *; Max delay 60m)",
       "linked_task_uid": "MR-BUG-GOV-MONOLITH-TASKHUB"
@@ -158,8 +158,8 @@
       "cron_schedule_utc": "30 3 * * *",
       "secrets_and_bindings": "GITHUB_TOKEN (default)",
       "process_details_fa": "حلقه بازرسی روزانه ۱۰لایه ۴۱ مخزن و ۸ کاوشگر عملیاتی؛ شکست دو روز پیاپی به دلیل نبود سکرت توکن در YAML",
-      "last_verified_run_utc": "2026-12-28T07:02:57Z",
-      "live_health_status": "RUN_GREEN_STALE_REPORT (run=2026-12-28T07:02:57Z; report=2026-12-21)",
+      "last_verified_run_utc": "2026-12-29T07:29:12Z",
+      "live_health_status": "RUN_GREEN_STALE_REPORT (run=2026-12-29T07:29:12Z; report=2026-12-21)",
       "heartbeat_sla_rule": "Daily 03:30 UTC (Alert immediately on failure)",
       "linked_task_uid": "MR-BUG-GOV-STALERPT-AUDITENGIN"
     },
@@ -174,7 +174,7 @@
       "cron_schedule_utc": "0 4 * * *",
       "secrets_and_bindings": "GITHUB_TOKEN, ORG_AUDIT_TOKEN",
       "process_details_fa": "ممیزی روزانه ماتریس CI کل سازمان، تلاش مجدد خودکار و ثبت ایشوی خطا",
-      "last_verified_run_utc": "2026-12-27T10:54:11Z",
+      "last_verified_run_utc": "2026-12-28T12:44:58Z",
       "live_health_status": "HEALTHY (100% last schedule)",
       "heartbeat_sla_rule": "Daily 04:00 UTC (Max delay 36h)",
       "linked_task_uid": "MR-AUTO-HEARTBEAT-WATCHDOG-BALE"
@@ -238,7 +238,7 @@
       "cron_schedule_utc": "0 5 * * *",
       "secrets_and_bindings": "BOT_1001_APP_ID, BOT_1001_APP_PRIVATE_KEY, GSC_CLIENT_EMAIL, GSC_PRIVATE_KEY, var:AUTONOMY_KILL_SWITCH",
       "process_details_fa": "دریافت روزانه خوشه‌های خطای سرچ کنسول گوگل با سرویس‌اکانت و تغذیه صف BOT-1001",
-      "last_verified_run_utc": "2026-12-28T07:48:54Z",
+      "last_verified_run_utc": "2026-12-29T08:08:23Z",
       "live_health_status": "HEALTHY",
       "heartbeat_sla_rule": "Daily 05:00 UTC (Max delay 30h)",
       "linked_task_uid": "MR-OPS-PANEL-GSC-GCP-SITEMAP-CUTOVER"
@@ -286,7 +286,7 @@
       "cron_schedule_utc": "0 2 * * *",
       "secrets_and_bindings": "GITHUB_TOKEN (default)",
       "process_details_fa": "همگام‌سازی و خودترمیمی شبانه کل گراف وابستگی کد در ساعت ۰۲:۰۰ بامداد UTC",
-      "last_verified_run_utc": "2026-12-27T08:31:57Z",
+      "last_verified_run_utc": "2026-12-28T09:34:47Z",
       "live_health_status": "HEALTHY (100% last 2 nightly runs)",
       "heartbeat_sla_rule": "Daily 02:00 UTC (Max delay 30h)",
       "linked_task_uid": "MR-TOPO-CODEGRAPH-AUTO-SYNC-PIPELINE"
@@ -638,7 +638,7 @@
       "cron_schedule_utc": "15 */4 * * *",
       "secrets_and_bindings": "GCP_SHEETS_SA_KEY_JSON, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:MASTER_SHEET_PUBLIC_URL",
       "process_details_fa": "همگام‌ساز ۴ساعته گوگل‌شیت مرکزی با سرویس‌اکانت GCP؛ قرارداد فعلی روی ۱۰ تب مانده و ۱۴ باگ ناهمگام دارد",
-      "last_verified_run_utc": "2026-12-28T08:38:05Z",
+      "last_verified_run_utc": "2026-12-29T08:08:58Z",
       "live_health_status": "HEALTHY (16-tab unified contract v1.4.0 active)",
       "heartbeat_sla_rule": "Every 4h (15 */4 * * *; Max delay 6h)",
       "linked_task_uid": "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -654,7 +654,7 @@
       "cron_schedule_utc": "NONE",
       "secrets_and_bindings": "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY",
       "process_details_fa": "ممیزی اسکیمای ایشوها و ارکستراتور چرخه حیات تسک (دارای SHA متفاوت github-script)",
-      "last_verified_run_utc": "2026-12-28T07:39:18Z",
+      "last_verified_run_utc": "2026-12-29T07:51:38Z",
       "live_health_status": "HEALTHY (Needs SHA unification & modular slice)",
       "heartbeat_sla_rule": "On every issue event in task-hub",
       "linked_task_uid": "MR-BUG-GOV-MONOLITH-TASKHUB"
@@ -1118,7 +1118,7 @@
       "cron_schedule_utc": "30 3 * * *",
       "secrets_and_bindings": "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, STAGE_AUTH_BEARER_TOKEN",
       "process_details_fa": "رفع شکست روزانه حلقه ممیزی ۱۰لایه با تزریق توکن اپ حاکمیت، حذف امتیاز ثابت ۹۳٪ و افزودن پیش‌پرواز بیلد ۷زبانه داک‌پلی پیش از تست k6",
-      "last_verified_run_utc": "2026-12-28T07:02:57Z",
+      "last_verified_run_utc": "2026-12-29T07:29:12Z",
       "live_health_status": "QUEUED_IN_BACKLOG",
       "heartbeat_sla_rule": "Tracked via linked M0/M4 Task-UID",
       "linked_task_uid": "MR-BUG-GOV-STALERPT-AUDITENGIN"
@@ -1342,7 +1342,7 @@
       "cron_schedule_utc": "0 5 * * *",
       "secrets_and_bindings": "GSC_CLIENT_EMAIL, GSC_PRIVATE_KEY, BOT_1001_APP_ID, BOT_1001_APP_PRIVATE_KEY",
       "process_details_fa": "پایش روزانه سرچ کنسول گوگل (GSC) و دیسپچ خودکار تسک‌های اصلاحی به BOT-1001 در حالت bot1001_dispatch",
-      "last_verified_run_utc": "2026-12-28T07:48:54Z",
+      "last_verified_run_utc": "2026-12-29T08:08:23Z",
       "live_health_status": "HEALTHY (gsc_intake + bot1001_dispatch ready)",
       "heartbeat_sla_rule": "Daily 05:00 UTC + wave preflight descriptor",
       "linked_task_uid": "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
@@ -1380,5 +1380,5 @@
       "linked_task_uid": "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     }
   ],
-  "content_sha256": "bf89b468078a6a281028dfc7f706e145022d5719e18914ed5c30cc6e05e6dc22"
+  "content_sha256": "1601c145b534f8ce06c6d2755fb406177d6f54500f32e867750f8fdf67b22376"
 }
