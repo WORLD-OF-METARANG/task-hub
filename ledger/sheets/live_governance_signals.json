@@ -2152,7 +2152,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "6e8df7c5b71317242a09aad1e4c117e51b6f85ef175180c486e78707ab4a8a71",
+  "signals_sha256": "fba0db6eeb399ac168f8014ada540dd103bd4e6cf455936be37c2c74466c53cc",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
@@ -2828,19 +2828,19 @@
         },
         "pages-build-deployment": {
           "conclusion": "success",
-          "updated_at": "2026-12-29T11:50:02Z"
+          "updated_at": "2026-12-29T13:21:44Z"
         },
         "metarang-core.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-29T10:18:00Z"
+          "updated_at": "2026-12-29T13:16:36Z"
         },
         "build-science-resume.yml": {
-          "conclusion": "success",
-          "updated_at": "2026-12-28T08:37:21Z"
+          "conclusion": "failure",
+          "updated_at": "2026-12-29T13:15:26Z"
         },
         "sync-master-google-sheet.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-29T10:21:31Z"
+          "updated_at": "2026-12-29T13:19:38Z"
         },
         "refresh-sheets-manifest.yml": {
           "conclusion": "failure",
@@ -2848,7 +2848,7 @@
         },
         "gsc-daily-intake-and-bot1001.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-28T07:48:54Z"
+          "updated_at": "2026-12-29T13:18:21Z"
         },
         "deploy-worker.yml": {
           "conclusion": "success",
@@ -3000,7 +3000,7 @@
         "fix_blueprint": "Activate ~DEFAULT_BRANCH Repository Ruleset with Integration#6097802-only bypass"
       }
     ],
-    "audit_sha256": "4e22d763532216b6561669bc341d52391301cc725756dd952c998b1f83d26218"
+    "audit_sha256": "7354e019a7b9adb244882f106cabb31bcb64a9da0fb65d81ef3511535f64fcf3"
   },
   "total_open_signals_scored": 165,
   "repo_topological_order": {

@@ -78,7 +78,7 @@
       "cron_schedule_utc": "5,35 * * * *",
       "secrets_and_bindings": "BALE_ROUTER_XP_WEBHOOK_URL, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL",
       "process_details_fa": "بازسازی نیم‌ساعته صفحات علمی، رزومه دوزبانه متخصصان، تالار افتخارات XP و انتشار GitHub Pages",
-      "last_verified_run_utc": "2026-12-28T08:37:21Z",
+      "last_verified_run_utc": "2026-12-29T13:15:26Z",
       "live_health_status": "HEALTHY (Pages deployed 20:10Z)",
       "heartbeat_sla_rule": "Every 30m (5,35 * * * *; Max delay 60m)",
       "linked_task_uid": "MR-BUG-GOV-MONOLITH-TASKHUB"
@@ -238,7 +238,7 @@
       "cron_schedule_utc": "0 5 * * *",
       "secrets_and_bindings": "BOT_1001_APP_ID, BOT_1001_APP_PRIVATE_KEY, GSC_CLIENT_EMAIL, GSC_PRIVATE_KEY, var:AUTONOMY_KILL_SWITCH",
       "process_details_fa": "دریافت روزانه خوشه‌های خطای سرچ کنسول گوگل با سرویس‌اکانت و تغذیه صف BOT-1001",
-      "last_verified_run_utc": "2026-12-28T07:48:54Z",
+      "last_verified_run_utc": "2026-12-29T13:18:21Z",
       "live_health_status": "HEALTHY",
       "heartbeat_sla_rule": "Daily 05:00 UTC (Max delay 30h)",
       "linked_task_uid": "MR-OPS-PANEL-GSC-GCP-SITEMAP-CUTOVER"
@@ -638,7 +638,7 @@
       "cron_schedule_utc": "15 */4 * * *",
       "secrets_and_bindings": "GCP_SHEETS_SA_KEY_JSON, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:MASTER_SHEET_PUBLIC_URL",
       "process_details_fa": "همگام‌ساز ۴ساعته گوگل‌شیت مرکزی با سرویس‌اکانت GCP؛ قرارداد فعلی روی ۱۰ تب مانده و ۱۴ باگ ناهمگام دارد",
-      "last_verified_run_utc": "2026-12-29T10:21:31Z",
+      "last_verified_run_utc": "2026-12-29T13:19:38Z",
       "live_health_status": "HEALTHY (16-tab unified contract v1.4.0 active)",
       "heartbeat_sla_rule": "Every 4h (15 */4 * * *; Max delay 6h)",
       "linked_task_uid": "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -1342,7 +1342,7 @@
       "cron_schedule_utc": "0 5 * * *",
       "secrets_and_bindings": "GSC_CLIENT_EMAIL, GSC_PRIVATE_KEY, BOT_1001_APP_ID, BOT_1001_APP_PRIVATE_KEY",
       "process_details_fa": "پایش روزانه سرچ کنسول گوگل (GSC) و دیسپچ خودکار تسک‌های اصلاحی به BOT-1001 در حالت bot1001_dispatch",
-      "last_verified_run_utc": "2026-12-28T07:48:54Z",
+      "last_verified_run_utc": "2026-12-29T13:18:21Z",
       "live_health_status": "HEALTHY (gsc_intake + bot1001_dispatch ready)",
       "heartbeat_sla_rule": "Daily 05:00 UTC + wave preflight descriptor",
       "linked_task_uid": "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
@@ -1380,5 +1380,5 @@
       "linked_task_uid": "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     }
   ],
-  "content_sha256": "dc4b37fedc76cf18bef3cd0d16697844f0fd262e3ce6dda9a605006d4d99ba9f"
+  "content_sha256": "5f20334004c5d0fce3b571a634bee43a800b0b7826bdc6453918e9cbb336effd"
 }

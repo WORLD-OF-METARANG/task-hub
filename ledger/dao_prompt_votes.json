@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "task_uid": "MR-GOV-DAO-PROMPT-VOTING-01",
-  "content_sha256": "be43dd77ea0a711e7406ca003dbbc77dcd26da64f9a18ed5ebfcec798edcc5e7",
+  "content_sha256": "03e5686e341881dbcbf770572e22d781d4ef21441e144127e12d20dd9b60a87c",
   "prompts": {
     "WAVE-01": {
       "prompt_id": "PROMPT-WAVE-01",
@@ -88,7 +88,7 @@
       "discussion_number": 19,
       "discussion_url": "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/19",
       "author_login": "world-of-metarang-governance-app",
-      "prompt_sha256": "c0f4dc00881fa28acc844a5ada39a5a1fd847173484f2562aee01044b73ee6e6",
+      "prompt_sha256": "a448474eac44bb9f5309a7b3d82ef10e3fc5ceda7c973701e7c6c3687ce3a8aa",
       "published_at_utc": "2026-12-28T06:44:24Z",
       "expires_at_utc": "2026-12-29T06:44:24Z",
       "verdict": "FINAL_DAO_APPROVED",

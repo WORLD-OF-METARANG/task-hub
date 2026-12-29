@@ -96,7 +96,7 @@
       "5,35 * * * *",
       "BALE_ROUTER_XP_WEBHOOK_URL, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL",
       "بازسازی نیم‌ساعته صفحات علمی، رزومه دوزبانه متخصصان، تالار افتخارات XP و انتشار GitHub Pages",
-      "2026-12-28T08:37:21Z",
+      "2026-12-29T13:15:26Z",
       "HEALTHY (Pages deployed 20:10Z)",
       "[HB-01] <= 3.0h | Every 30m (5,35 * * * *; Max delay 60m)",
       "MR-BUG-GOV-MONOLITH-TASKHUB"
@@ -256,7 +256,7 @@
       "0 5 * * *",
       "BOT_1001_APP_ID, BOT_1001_APP_PRIVATE_KEY, GSC_CLIENT_EMAIL, GSC_PRIVATE_KEY, var:AUTONOMY_KILL_SWITCH",
       "دریافت روزانه خوشه‌های خطای سرچ کنسول گوگل با سرویس‌اکانت و تغذیه صف BOT-1001",
-      "2026-12-28T07:48:54Z",
+      "2026-12-29T13:18:21Z",
       "HEALTHY",
       "[HB-05] <= 32.0h | Daily 05:00 UTC (Max delay 30h)",
       "MR-OPS-PANEL-GSC-GCP-SITEMAP-CUTOVER"
@@ -656,7 +656,7 @@
       "15 */4 * * *",
       "GCP_SHEETS_SA_KEY_JSON, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:MASTER_SHEET_PUBLIC_URL",
       "همگام‌ساز ۴ساعته گوگل‌شیت مرکزی با سرویس‌اکانت GCP؛ قرارداد فعلی روی ۱۰ تب مانده و ۱۴ باگ ناهمگام دارد",
-      "2026-12-29T10:21:31Z",
+      "2026-12-29T13:19:38Z",
       "HEALTHY (16-tab unified contract v1.4.0 active)",
       "[HB-03] <= 8.0h | Every 4h (15 */4 * * *; Max delay 6h)",
       "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -1360,7 +1360,7 @@
       "0 5 * * *",
       "GSC_CLIENT_EMAIL, GSC_PRIVATE_KEY, BOT_1001_APP_ID, BOT_1001_APP_PRIVATE_KEY",
       "پایش روزانه سرچ کنسول گوگل (GSC) و دیسپچ خودکار تسک‌های اصلاحی به BOT-1001 در حالت bot1001_dispatch",
-      "2026-12-28T07:48:54Z",
+      "2026-12-29T13:18:21Z",
       "HEALTHY (gsc_intake + bot1001_dispatch ready)",
       "[HB-05] <= 32.0h | Daily 05:00 UTC + wave preflight descriptor",
       "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
@@ -1398,5 +1398,5 @@
       "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     ]
   ],
-  "sha256": "1a5a65513e2b0766dd450d5388767852a8dbd9d0b724ce19e26f2c4e945e5174"
+  "sha256": "796c97deb44b3bdc21c1d04e231ff59c834385377d4fe2c6bb6bec8bf78e526b"
 }
