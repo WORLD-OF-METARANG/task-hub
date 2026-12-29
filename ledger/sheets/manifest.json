@@ -65,9 +65,9 @@
       "sheet_name": "Remediation_Waves",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/remediation_waves.json",
-      "row_count": 37,
+      "row_count": 36,
       "col_count": 18,
-      "sha256": "760bfa6de7e92bcc23f7b1316937731d8e266c2353835602737ff0d3d5a93232"
+      "sha256": "09305606063727e1e278edb58d56ba96174876aa5f1047729af337f07c1df63f"
     },
     {
       "tab_order": 3,
@@ -77,7 +77,7 @@
       "data_path": "ledger/sheets/inquiry_prompt_bench.json",
       "row_count": 22,
       "col_count": 8,
-      "sha256": "cba34f3a92013f3282d3bb7aef44f1938a70f5bc5013426f656f5dae84ab2e7a"
+      "sha256": "a704716ade4e583a7c38d17a11dfd5d9af1ae4f25bb53720a3255615a2e23510"
     },
     {
       "tab_order": 4,
@@ -87,7 +87,7 @@
       "data_path": "ledger/sheets/dao_prompt_votes.json",
       "row_count": 4,
       "col_count": 13,
-      "sha256": "3d512d8f290fdf6243a5da0ee662369326627548560cd064c39dc0947e269442"
+      "sha256": "05a30e3da4437e8343e3b00b5523166617a0d47c6a3b3fb43ed454463cc5d8d1"
     },
     {
       "tab_order": 5,
@@ -95,9 +95,9 @@
       "sheet_name": "Discussions_Queue",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/discussions_queue.json",
-      "row_count": 409,
+      "row_count": 414,
       "col_count": 22,
-      "sha256": "9a531cd80530670351265cc58e3be7887d1c66d833a1eaa5abb2729eb8fdcbfa"
+      "sha256": "f578392b4e91b10b558f4892d05877ed958dc0f62910d4198709d9eb51cc2e23"
     },
     {
       "tab_order": 6,
@@ -117,7 +117,7 @@
       "data_path": "ledger/sheets/issues_queue.json",
       "row_count": 133,
       "col_count": 35,
-      "sha256": "599c32d7386a2fd681311cf3fba697cc15bfe25bc337d31015cd2b978c279c70"
+      "sha256": "802d79d62ad9fdcd2cdae8948868ba000e2a209d4f32dcc667bed31055119ee5"
     },
     {
       "tab_order": 8,
@@ -157,7 +157,7 @@
       "data_path": "ledger/sheets/forensic_bugs_tracker.json",
       "row_count": 279,
       "col_count": 14,
-      "sha256": "bded0a085d996fb63eeb236939c4e92a99884e2c073ce8c914014640967bb1e5"
+      "sha256": "944d5307919f00ccab537f7fc893f7a5370950fd43dd633296f6c7400678ae28"
     },
     {
       "tab_order": 12,
@@ -210,5 +210,5 @@
       "sha256": "bb444d20f96115904fce1fbabb22c158fde39f46e9d2c3a5670b024e66b625e8"
     }
   ],
-  "manifest_sha256": "7ce717c042c7079c871105e59913605eeff3947449a3e784935a3364f657ed2e"
+  "manifest_sha256": "8df86cadf4a36fe64a76cd0c6ae939dadaf2ceb924ea2cc68a6e5bb2a9e59f21"
 }
