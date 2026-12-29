@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Constitutional BOT-1002 30-Min / Post-Merge Live GitHub-vs-Sheet Inspector & Auto-Healer (<= 126 LOC)."""
 from __future__ import annotations
-import argparse, http.client, json, os, re, shutil, subprocess, sys, urllib.parse
+import argparse, http.client, json, os, re, shutil, subprocess, sys, time, urllib.parse
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 HUB_ROOT = Path(__file__).resolve().parents[1]
 if str(HUB_ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(HUB_ROOT / "scripts"))
@@ -25,7 +25,7 @@ def _fetch_github_counts(token: str, offline: bool) -> dict[str, int]:
     if token:
         try:
             conn = http.client.HTTPSConnection("api.github.com", timeout=18)
-            conn.request("POST", "/graphql", body=json.dumps({"query": q}).encode("utf-8"), headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json", "User-Agent": "MetaRang-BOT1002/1.0"})
+            conn.request("POST", "/graphql", body=json.dumps({"query": q}).encode("utf-8"), headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json", "User-Agent": "MetaRang-BOT1002/1.1"})
             r = conn.getresponse(); doc = json.loads(r.read().decode("utf-8", errors="replace") or "{}"); conn.close()
             disc_n = int(((((doc.get("data") or {}).get("repository") or {}).get("discussions")) or {}).get("totalCount") or 0)
         except (OSError, ValueError):
@@ -66,23 +66,26 @@ def _persist_inspection(report: dict[str, Any], persist: bool = True) -> None:
     if not persist: return
     prev = json.loads(LEDGER_OUT.read_text(encoding="utf-8")) if LEDGER_OUT.is_file() else {"schema_version": "1.0.0", "bot_id": "BOT-1002", "history": []}
     hist = [h for h in (prev.get("history") or []) if h.get("inspection_sha256") != report["inspection_sha256"]][-47:]
-    hist.append({k: report[k] for k in ("inspected_at_utc", "verdict", "tabs_verified", "max_abs_delta", "formula_error_count", "inspection_sha256")})
-    doc = {"schema_version": "1.0.0", "bot_id": "BOT-1002", "freshness_sla_minutes": report["freshness_sla_minutes"], "latest": report, "history": hist}
+    keys = ("inspected_at_utc", "verdict", "tabs_verified", "max_abs_delta", "formula_error_count", "inspector_actor", "app_id", "inspection_sha256")
+    hist.append({k: report[k] for k in keys if k in report})
+    doc = {"schema_version": "1.1.0", "bot_id": "BOT-1002", "inspector_actor": report.get("inspector_actor", "world-of-metarang-bot-1002[bot]"), "app_id": report.get("app_id", 6447771), "freshness_sla_minutes": report["freshness_sla_minutes"], "latest": report, "history": hist}
     LEDGER_OUT.parent.mkdir(parents=True, exist_ok=True)
     LEDGER_OUT.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-def run_bot1002_inspection(offline: bool = False, live_verify: bool = False, auto_heal: bool = True, persist: bool = True) -> dict[str, Any]:
+def run_bot1002_inspection(offline: bool = False, live_verify: bool = False, auto_heal: bool = True, persist: bool = True, sleep_fn: Callable[[float], None] = time.sleep) -> dict[str, Any]:
     contract = json.loads((HUB_ROOT / "schema/master-sheet-contract.json").read_text(encoding="utf-8"))
-    tok = (os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or "").strip()
-    gh_counts = _fetch_github_counts(tok, offline=offline)
-    live_tabs = _read_live_sheet_tabs(contract) if (live_verify or (not offline and bool(os.environ.get("GCP_SHEETS_SA_KEY_JSON", "").strip()))) else None
-    rep = evaluate_16tab_parity(HUB_ROOT, live_sheet_tabs=live_tabs, gh_counts=gh_counts)
+    tok = (os.environ.get("BOT_1002_TOKEN") or os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or "").strip()
+    want_live = live_verify or (not offline and bool(os.environ.get("GCP_SHEETS_SA_KEY_JSON", "").strip()))
+    rep = evaluate_16tab_parity(HUB_ROOT, live_sheet_tabs=(_read_live_sheet_tabs(contract) if want_live else None), gh_counts=_fetch_github_counts(tok, offline=offline))
+    if (not rep["ok"]) and (not offline) and rep.get("max_abs_delta") == 1 and rep.get("formula_error_count", 0) == 0:
+        sleep_fn(3.0)
+        rep = evaluate_16tab_parity(HUB_ROOT, live_sheet_tabs=(_read_live_sheet_tabs(contract) if want_live else None), gh_counts=_fetch_github_counts(tok, offline=False))
+        rep["transient_concurrency_retried"] = True
     if (not rep["ok"]) and auto_heal and not offline:
         run_github_parity_backfill(HUB_ROOT, token=tok)
         csm.compile_sheets_manifest(HUB_ROOT.parent, allow_network=True, check_only=False)
         if os.environ.get("GCP_SHEETS_SA_KEY_JSON", "").strip() and os.environ.get("MASTER_SHEET_PUBLIC_URL", "").strip():
             pmsg.run_live_gcp_sync(dry_run=False, force=True)
-        live_tabs = _read_live_sheet_tabs(contract) if live_verify or live_tabs is not None else None
-        rep = evaluate_16tab_parity(HUB_ROOT, live_sheet_tabs=live_tabs, gh_counts=_fetch_github_counts(tok, offline=False))
+        rep = evaluate_16tab_parity(HUB_ROOT, live_sheet_tabs=(_read_live_sheet_tabs(contract) if want_live else None), gh_counts=_fetch_github_counts(tok, offline=False))
         rep["auto_healed"] = True
     _persist_inspection(rep, persist=persist)
     return rep

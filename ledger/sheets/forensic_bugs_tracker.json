@@ -18,7 +18,7 @@
     "forensic_dossier_url",
     "location"
   ],
-  "row_count": 279,
+  "row_count": 282,
   "col_count": 14,
   "rows": [
     [
@@ -1823,8 +1823,8 @@
       "L4-architect",
       "CREATED_AND_ATTACHED",
       "=IF(H114=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H114=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H114=\"COMPLETED\",H114=\"SKIPPED_ALREADY_CLOSED\",H114=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
-      "@hosseinqadiri (HM-2000001)",
-      "-800.0 XP (1.0x Bootstrap Wave)",
+      "WORLD-OF-METARANG Governance Audit",
+      "0.0 XP (Org-Level Wave-02 Governance Debt)",
       "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B114,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/code-graph/FORENSIC_DOSSIER.md",
       "gateway/src/middleware/rateLimiter.ts:9-24"
@@ -1839,11 +1839,11 @@
       "L3-advanced",
       "CREATED_AND_ATTACHED",
       "=IF(H115=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H115=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H115=\"COMPLETED\",H115=\"SKIPPED_ALREADY_CLOSED\",H115=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
-      "@hosseinqadiri (HM-2000001)",
-      "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-CODEGR-037)",
+      "WORLD-OF-METARANG Governance Audit",
+      "0.0 XP (Org-Level Wave-02 Governance Debt)",
       "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B115,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/code-graph/FORENSIC_DOSSIER.md",
-      "gateway/src/graph/d1Queries.ts:24,27-34,82-89,141,183-192"
+      "gateway/src/graph/d1Queries.ts:82-192"
     ],
     [
       "SEC-CG-04",
@@ -1855,11 +1855,11 @@
       "L3-advanced",
       "CREATED_AND_ATTACHED",
       "=IF(H116=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H116=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H116=\"COMPLETED\",H116=\"SKIPPED_ALREADY_CLOSED\",H116=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
-      "@hosseinqadiri (HM-2000001)",
-      "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-CODEGR-037)",
+      "WORLD-OF-METARANG Governance Audit",
+      "0.0 XP (Org-Level Wave-02 Governance Debt)",
       "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B116,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/code-graph/FORENSIC_DOSSIER.md",
-      "gateway/src/index.ts:19-101,115-118 & contextGovernor.ts:12-41"
+      "gateway/src/index.ts:19-118 & gateway/src/graph/contextGovernor.ts:1-41"
     ],
     [
       "SEC-CG-05",
@@ -1871,11 +1871,11 @@
       "L3-advanced",
       "CREATED_AND_ATTACHED",
       "=IF(H117=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H117=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H117=\"COMPLETED\",H117=\"SKIPPED_ALREADY_CLOSED\",H117=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
-      "@hosseinqadiri (HM-2000001)",
-      "Consolidated into 1.0x Bootstrap Wave Incident (INC-2026-CODEGR-037)",
+      "WORLD-OF-METARANG Governance Audit",
+      "0.0 XP (Org-Level Wave-02 Governance Debt)",
       "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B117,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/code-graph/FORENSIC_DOSSIER.md",
-      "indexer/internal/scanner/scanner.go:39-58,107-121,189-209"
+      "indexer/internal/scanner/scanner.go:39-209"
     ],
     [
       "SEC-MCP-03",
@@ -2175,11 +2175,11 @@
       "L3-advanced",
       "CREATED_AND_ATTACHED",
       "=IF(H136=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H136=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H136=\"COMPLETED\",H136=\"SKIPPED_ALREADY_CLOSED\",H136=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
-      "Org-Level Architecture Debt",
-      "None (Org-Level / Pre-Existing Architecture Debt)",
+      "WORLD-OF-METARANG Governance Audit",
+      "0.0 XP (Org-Level Wave-02 Governance Debt)",
       "[MR-RCA-CORE-ALGORITHMS-5] https://github.com/WORLD-OF-METARANG/task-hub/issues/166",
       "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/core-algorithms/FORENSIC_DOSSIER.md",
-      "01-tokenomics-economy/README.md .. 08-spatial-3d-ecosystem/README.md"
+      "01-tokenomics-economy/README.md:1-3 .. 08-spatial-3d-ecosystem/README.md:1-3"
     ],
     [
       "SEC-CA-02",
@@ -2191,11 +2191,11 @@
       "L3-advanced",
       "CREATED_AND_ATTACHED",
       "=IF(H137=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H137=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H137=\"COMPLETED\",H137=\"SKIPPED_ALREADY_CLOSED\",H137=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
-      "Org-Level Architecture Debt",
-      "None (Org-Level / Pre-Existing Architecture Debt)",
+      "WORLD-OF-METARANG Governance Audit",
+      "0.0 XP (Org-Level Wave-02 Governance Debt)",
       "[MR-RCA-CORE-ALGORITHMS-5] https://github.com/WORLD-OF-METARANG/task-hub/issues/166",
       "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/core-algorithms/FORENSIC_DOSSIER.md",
-      "03-governance-had-e-tasar/README.md & 08-spatial-3d-ecosystem/README.md"
+      "03-governance-had-e-tasar/README.md:1-3 & 08-spatial-3d-ecosystem/README.md:1-3"
     ],
     [
       "SEC-CA-03",
@@ -3087,11 +3087,11 @@
       "L3-advanced",
       "CREATED_AND_ATTACHED",
       "=IF(H193=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H193=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H193=\"COMPLETED\",H193=\"SKIPPED_ALREADY_CLOSED\",H193=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
-      "Org-Level Architecture Debt",
-      "None (Org-Level / Pre-Existing Architecture Debt)",
+      "WORLD-OF-METARANG Governance Audit",
+      "0.0 XP (Org-Level Wave-02 Governance Debt)",
       "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B193,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/code-graph/FORENSIC_DOSSIER.md",
-      "indexer/ (12 files) & .github/workflows/incremental-index.yml:38-41"
+      "indexer/cmd/codegraph-indexer/main.go:38-41 & indexer/internal/**"
     ],
     [
       "SEC-DEFI-03",
@@ -3456,10 +3456,10 @@
       "CREATED_AND_ATTACHED",
       "=IF(H216=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H216=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H216=\"COMPLETED\",H216=\"SKIPPED_ALREADY_CLOSED\",H216=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "WORLD-OF-METARANG Governance Audit",
-      "0.0 XP (Proactive Gov-Plane Intake)",
+      "0.0 XP (Org-Level Wave-02 Governance Debt)",
       "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B216,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/audit-engine/FORENSIC_DOSSIER.md",
-      "audits/latest-audit-report.json:2"
+      "audits/latest-audit-report.json:2 & .github/workflows/cyclic-audit-loop.yml:10-34"
     ],
     [
       "GOV-PLANE-ADMINLOCK-COREALGORI",
@@ -3472,10 +3472,10 @@
       "CREATED_AND_ATTACHED",
       "=IF(H217=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H217=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H217=\"COMPLETED\",H217=\"SKIPPED_ALREADY_CLOSED\",H217=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "WORLD-OF-METARANG Governance Audit",
-      "0.0 XP (Proactive Gov-Plane Intake)",
+      "0.0 XP (Org-Level Wave-02 Governance Debt)",
       "[MR-RCA-CORE-ALGORITHMS-5] https://github.com/WORLD-OF-METARANG/task-hub/issues/166",
       "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/core-algorithms/FORENSIC_DOSSIER.md",
-      ".github/workflows/metarang-core.yml:1"
+      ".github/workflows/metarang-core.yml:1-95"
     ],
     [
       "GOV-PLANE-STD-CODEGRAPH",
@@ -3488,10 +3488,10 @@
       "CREATED_AND_ATTACHED",
       "=IF(H218=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H218=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H218=\"COMPLETED\",H218=\"SKIPPED_ALREADY_CLOSED\",H218=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "WORLD-OF-METARANG Governance Audit",
-      "0.0 XP (Proactive Gov-Plane Intake)",
+      "0.0 XP (Org-Level Wave-02 Governance Debt)",
       "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B218,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/code-graph/FORENSIC_DOSSIER.md",
-      "metarang.dna.json:1"
+      "metarang.dna.json:1-59, AGENTS.md:1-17 & .github/workflows/*.yml"
     ],
     [
       "GOV-PLANE-STD-MULTIVERSE",
@@ -3864,18 +3864,18 @@
     [
       "RCA-CORE-ALGORITHMS-4",
       "MR-RCA-CORE-ALGORITHMS-4",
-      "HIGH",
-      "P1",
+      "CRITICAL",
+      "P0",
       "core-algorithms",
       "devops",
       "L3-advanced",
       "CREATED_AND_ATTACHED",
       "=IF(H242=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H242=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H242=\"COMPLETED\",H242=\"SKIPPED_ALREADY_CLOSED\",H242=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "WORLD-OF-METARANG Governance Audit",
-      "0.0 XP (Backfilled Runtime/RCA)",
+      "0.0 XP (Org-Level Wave-02 Governance Debt)",
       "[MR-RCA-CORE-ALGORITHMS-5] https://github.com/WORLD-OF-METARANG/task-hub/issues/166",
       "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/core-algorithms/FORENSIC_DOSSIER.md",
-      "core-algorithms/issues/165"
+      "04-citizen-levels-reputation/README.md:1-3 & 05-family-dynasty-minors/README.md:1-3"
     ],
     [
       "RCA-CORE-ALGORITHMS-5",
@@ -4102,6 +4102,54 @@
       "token-psc/issues/255"
     ],
     [
+      "BUG-AE-BOT1002-SUPERVISOR-01",
+      "MR-BUG-AE-BOT1002-SUPERVISOR-01",
+      "HIGH",
+      "P0",
+      "audit-engine",
+      "devops",
+      "L4-architect",
+      "CREATED_AND_ATTACHED",
+      "=IF(H257=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H257=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H257=\"COMPLETED\",H257=\"SKIPPED_ALREADY_CLOSED\",H257=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "WORLD-OF-METARANG Governance Audit",
+      "0.0 XP (Org-Level Wave-02 Governance Debt)",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B257,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/devops-cybersecurity/audit-engine/FORENSIC_DOSSIER.md",
+      "engine/modular_anti_hardcode_auditor.py:85-185"
+    ],
+    [
+      "BUG-CA-REGISTRY-FRESHNESS-COV-01",
+      "MR-BUG-CA-REGISTRY-FRESHNESS-COV-01",
+      "HIGH",
+      "P1",
+      "core-algorithms",
+      "devops",
+      "L4-architect",
+      "CREATED_AND_ATTACHED",
+      "=IF(H258=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H258=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H258=\"COMPLETED\",H258=\"SKIPPED_ALREADY_CLOSED\",H258=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "WORLD-OF-METARANG Governance Audit",
+      "0.0 XP (Org-Level Wave-02 Governance Debt)",
+      "[MR-RCA-CORE-ALGORITHMS-5] https://github.com/WORLD-OF-METARANG/task-hub/issues/166",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/architecture-topology/core-algorithms/FORENSIC_DOSSIER.md",
+      "catalog/algorithms-registry.json:5-721 & scripts/extract_org_algorithms.py:78-633"
+    ],
+    [
+      "LIVE-LOCK-CODE-GRA",
+      "MR-BUG-CG-LOCKFILE-ADVISORY-01",
+      "CRITICAL",
+      "P0",
+      "code-graph",
+      "devops",
+      "L3-advanced",
+      "CREATED_AND_ATTACHED",
+      "=IF(H259=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H259=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H259=\"COMPLETED\",H259=\"SKIPPED_ALREADY_CLOSED\",H259=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "WORLD-OF-METARANG Governance Audit",
+      "0.0 XP (Org-Level Wave-02 Governance Debt)",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B259,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/catalog/ai-mcp-graph/code-graph/FORENSIC_DOSSIER.md",
+      "gateway/package-lock.json:1-50 & gateway/package.json:1-22"
+    ],
+    [
       "INC-01",
       "MR-GOV-WORKBOOK-16TAB-FULL-DYNAMIC-01",
       "CRITICAL",
@@ -4110,10 +4158,10 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H257=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H257=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H257=\"COMPLETED\",H257=\"SKIPPED_ALREADY_CLOSED\",H257=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H260=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H260=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H260=\"COMPLETED\",H260=\"SKIPPED_ALREADY_CLOSED\",H260=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B257,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B260,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] Pre-Push Base Branch Drift & Single-Line JSON Conflict Race on PR #226 | GUARDRAIL: Overlay code changes onto latest origin/main, recompile all 16 sheet artifacts, and run git fet"
     ],
@@ -4126,10 +4174,10 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H258=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H258=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H258=\"COMPLETED\",H258=\"SKIPPED_ALREADY_CLOSED\",H258=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H261=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H261=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H261=\"COMPLETED\",H261=\"SKIPPED_ALREADY_CLOSED\",H261=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B258,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B261,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] Zero pull_request CI Check-Runs & Missing APPROVED Bot Review Under Conflict State | GUARDRAIL: Enforce fail-closed PR polling requiring mergeable==MERGEABLE, mergeStateStatus==CL"
     ],
@@ -4142,10 +4190,10 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H259=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H259=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H259=\"COMPLETED\",H259=\"SKIPPED_ALREADY_CLOSED\",H259=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H262=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H262=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H262=\"COMPLETED\",H262=\"SKIPPED_ALREADY_CLOSED\",H262=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B259,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B262,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] Read-Only Source Ledger Invariant During Manifest Compilation & Hub Rebuild | GUARDRAIL: Read ledger/forensic-incident-lessons.json without mutation in compile_sheets_manifest.py "
     ],
@@ -4158,10 +4206,10 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H260=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H260=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H260=\"COMPLETED\",H260=\"SKIPPED_ALREADY_CLOSED\",H260=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H263=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H263=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H263=\"COMPLETED\",H263=\"SKIPPED_ALREADY_CLOSED\",H263=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B260,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B263,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] Sealed Formula Frozenset Offset Parity, Snapshot Row-Count Lock & Local Main Reset | GUARDRAIL: Precompute t1_n=35 and forensic_incident_lessons_logged formulas in SEALED_CONSTANT"
     ],
@@ -4174,10 +4222,10 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H261=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H261=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H261=\"COMPLETED\",H261=\"SKIPPED_ALREADY_CLOSED\",H261=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H264=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H264=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H264=\"COMPLETED\",H264=\"SKIPPED_ALREADY_CLOSED\",H264=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B261,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B264,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] Commit Trailer vs Pull Request Issue-Closing Directive Alignment (Closes #225) | GUARDRAIL: Require exact trailer alignment (Task-UID: MR-GOV-WORKBOOK-16TAB-FULL-DYNAMIC-01, Citiz"
     ],
@@ -4190,10 +4238,10 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H262=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H262=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H262=\"COMPLETED\",H262=\"SKIPPED_ALREADY_CLOSED\",H262=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H265=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H265=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H265=\"COMPLETED\",H265=\"SKIPPED_ALREADY_CLOSED\",H265=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B262,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B265,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] Missing Offline HUB-META & DCO/License Checkbox Preflight Check Before PR Open (PR #229 Run 52177865406) | GUARDRAIL: Registered BUG-TH-HUBMETA-PREFLIGHT-01 (task-hub#232) under G"
     ],
@@ -4206,10 +4254,10 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H263=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H263=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H263=\"COMPLETED\",H263=\"SKIPPED_ALREADY_CLOSED\",H263=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H266=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H266=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H266=\"COMPLETED\",H266=\"SKIPPED_ALREADY_CLOSED\",H266=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B263,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B266,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] Sheets API 60 Writes/Min HTTP 429 Quota Trap on Per-Tab Hover Notes | GUARDRAIL: Enforce a single workbook-wide `:batchUpdate` (`+1` write call total) for all 16-tab hover `Cell N"
     ],
@@ -4222,10 +4270,10 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H264=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H264=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H264=\"COMPLETED\",H264=\"SKIPPED_ALREADY_CLOSED\",H264=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H267=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H267=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H267=\"COMPLETED\",H267=\"SKIPPED_ALREADY_CLOSED\",H267=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B264,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B267,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] Remediation_Waves!C Formula String Under RAW Write Breaking float() & MAX/AVERAGEIFS | GUARDRAIL: Enforce pure numeric float `PRIORITY_SCORE` emission and float-type unit test ass"
     ],
@@ -4238,10 +4286,10 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H265=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H265=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H265=\"COMPLETED\",H265=\"SKIPPED_ALREADY_CLOSED\",H265=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H268=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H268=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H268=\"COMPLETED\",H268=\"SKIPPED_ALREADY_CLOSED\",H268=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B265,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B268,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] +100 Tier-0 Priority Score Overflowing Chart 1003 0-100 Axis | GUARDRAIL: Normalize Tier-0 `GOV-WAVE-*` `PRIORITY_SCORE` floats deterministically into `[88.00..99.50]` in `MR-BUG-"
     ],
@@ -4254,10 +4302,10 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H266=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H266=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H266=\"COMPLETED\",H266=\"SKIPPED_ALREADY_CLOSED\",H266=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H269=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H269=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H269=\"COMPLETED\",H269=\"SKIPPED_ALREADY_CLOSED\",H269=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B266,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B269,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] Row deleteDimension Breaking A1:H145 Note Ranges & Shrinking A2:A200 Formulas | GUARDRAIL: Forbid row `deleteDimension` below row 150 on `Dashboard_Summary` and restrict grid trim"
     ],
@@ -4270,10 +4318,10 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H267=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H267=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H267=\"COMPLETED\",H267=\"SKIPPED_ALREADY_CLOSED\",H267=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H270=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H270=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H270=\"COMPLETED\",H270=\"SKIPPED_ALREADY_CLOSED\",H270=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B267,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B270,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] 00_ContractAndDigest.gs 135-LOC AE-MOD-01 Breach on 35-Col Header Expansion | GUARDRAIL: Enforce compact single-line header/contract handling keeping `00_ContractAndDigest.gs` `<="
     ],
@@ -4286,10 +4334,10 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H268=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H268=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H268=\"COMPLETED\",H268=\"SKIPPED_ALREADY_CLOSED\",H268=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H271=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H271=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H271=\"COMPLETED\",H271=\"SKIPPED_ALREADY_CLOSED\",H271=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B268,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B271,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] 10-Min Apps Script Trigger Overwriting Python-Only Formulas and Hover Cell Notes | GUARDRAIL: Lock `preserve_formulas` + `clearContent()` note/formula preservation across compiled"
     ],
@@ -4302,10 +4350,10 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H269=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H269=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H269=\"COMPLETED\",H269=\"SKIPPED_ALREADY_CLOSED\",H269=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H272=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H272=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H272=\"COMPLETED\",H272=\"SKIPPED_ALREADY_CLOSED\",H272=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B269,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B272,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] Blind Deletion of No-UID Rows in Master_Task_Backlog Destroying Summary/Vault Rows | GUARDRAIL: Enforce all-cell blank verification before pruning any `Master_Task_Backlog` row in"
     ],
@@ -4318,10 +4366,10 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H270=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H270=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H270=\"COMPLETED\",H270=\"SKIPPED_ALREADY_CLOSED\",H270=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H273=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H273=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H273=\"COMPLETED\",H273=\"SKIPPED_ALREADY_CLOSED\",H273=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B270,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B273,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] enforce_admins: true Blocking BEHIND PR Merges on Concurrent Bot Commits | GUARDRAIL: Enforce 25s post-issue quiet-wait plus automated `BEHIND` re-overlay in CI pollers across `M0"
     ],
@@ -4334,10 +4382,10 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H271=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H271=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H271=\"COMPLETED\",H271=\"SKIPPED_ALREADY_CLOSED\",H271=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H274=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H274=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H274=\"COMPLETED\",H274=\"SKIPPED_ALREADY_CLOSED\",H274=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B271,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B274,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] O(N^2) Context Token Burn from Multi-PR Intake-Plus-Code Sessions | GUARDRAIL: Enforce two-phase `GOV-BUGFIRST-16` intake (`M05_GOV24A`) -> clean-context code execution (`M05_GOV2"
     ],
@@ -4350,10 +4398,10 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H272=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H272=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H272=\"COMPLETED\",H272=\"SKIPPED_ALREADY_CLOSED\",H272=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H275=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H275=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H275=\"COMPLETED\",H275=\"SKIPPED_ALREADY_CLOSED\",H275=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B272,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B275,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] Positional Issues_Queue Test Breakage on 17->35 Column Upgrade | GUARDRAIL: Catalog all positional `Issues_Queue` test assertions in `preflight_diagnostics_for_gov24b` and update "
     ],
@@ -4366,10 +4414,10 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H273=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H273=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H273=\"COMPLETED\",H273=\"SKIPPED_ALREADY_CLOSED\",H273=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H276=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H276=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H276=\"COMPLETED\",H276=\"SKIPPED_ALREADY_CLOSED\",H276=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B273,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B276,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] Single-Language ChartSpec.title Lag on Browser H1 Language Toggle | GUARDRAIL: Enforce bilingual `ChartSpec.title` + `ChartSpec.subtitle` pairing across Charts `1001..1006` in `MR"
     ],
@@ -4382,10 +4430,10 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H274=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H274=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H274=\"COMPLETED\",H274=\"SKIPPED_ALREADY_CLOSED\",H274=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H277=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H277=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H277=\"COMPLETED\",H277=\"SKIPPED_ALREADY_CLOSED\",H277=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B274,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B277,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] Row-0 Boolean Validation Error on Template_Schema Headers & Page-1 Row Shift | GUARDRAIL: Enforce `startRowIndex: 1` data validation on `Template_Schema` and `metric_key`-anchored"
     ],
@@ -4398,10 +4446,10 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H275=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H275=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H275=\"COMPLETED\",H275=\"SKIPPED_ALREADY_CLOSED\",H275=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H278=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H278=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H278=\"COMPLETED\",H278=\"SKIPPED_ALREADY_CLOSED\",H278=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B275,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B278,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] Classic Branch Protection GH006 & [skip ci] Fallback PR Deadlock on Bot Ledger/XP Commits | GUARDRAIL: Enforce Repository Ruleset Governance-App integration bypass (`actor_id: 609"
     ],
@@ -4414,10 +4462,10 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H276=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H276=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H276=\"COMPLETED\",H276=\"SKIPPED_ALREADY_CLOSED\",H276=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H279=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H279=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H279=\"COMPLETED\",H279=\"SKIPPED_ALREADY_CLOSED\",H279=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B276,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B279,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] Cross-Tab A2:A and SUM(Q2:Q100) Double-Counting When Inserting Row-2 Top Monitor Strip | GUARDRAIL: Coordinate `Row 3+` (`A3:...`) data ranges across `schema/master-sheet-contract"
     ],
@@ -4430,10 +4478,10 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H277=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H277=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H277=\"COMPLETED\",H277=\"SKIPPED_ALREADY_CLOSED\",H277=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H280=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H280=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H280=\"COMPLETED\",H280=\"SKIPPED_ALREADY_CLOSED\",H280=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B277,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B280,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] Remediation_Waves RAW Write Turning Row-2 Monitor Formulas Into Literal Strings | GUARDRAIL: Enforce a `USER_ENTERED` overlay for `Row 2` monitor cells after `Remediation_Waves` `"
     ],
@@ -4446,10 +4494,10 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H278=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H278=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H278=\"COMPLETED\",H278=\"SKIPPED_ALREADY_CLOSED\",H278=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H281=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H281=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H281=\"COMPLETED\",H281=\"SKIPPED_ALREADY_CLOSED\",H281=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B278,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B281,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] Data-Validation Dropdowns and Checkboxes Flagging Row-2 Monitor Formulas | GUARDRAIL: Enforce `startRowIndex: 2` (Sheet Row 3) across all column data-validation rules in `MR-BUG-S"
     ],
@@ -4462,10 +4510,10 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H279=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H279=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H279=\"COMPLETED\",H279=\"SKIPPED_ALREADY_CLOSED\",H279=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H282=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H282=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H282=\"COMPLETED\",H282=\"SKIPPED_ALREADY_CLOSED\",H282=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B279,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B282,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] Webhook-Only Single-Shot XP and Discussion Writes Losing Records During Transient Branch Locks | GUARDRAIL: Enforce deterministic GitHub-to-Ledger backfill (`MR-BUG-SH-XP-DISC-BAC"
     ],
@@ -4478,13 +4526,13 @@
       "devops",
       "L4-architect",
       "SELF_REMEDIATED",
-      "=IF(H280=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H280=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H280=\"COMPLETED\",H280=\"SKIPPED_ALREADY_CLOSED\",H280=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "=IF(H283=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H283=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H283=\"COMPLETED\",H283=\"SKIPPED_ALREADY_CLOSED\",H283=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "hosseinqadiri",
       "0 XP (Governance Guardrail)",
-      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B280,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
+      "=IFERROR(INDEX(Issues_Queue!A$3:AI$1000,MATCH(B283,Issues_Queue!A$3:A$1000,0),MATCH(\"hub_issue_url\",Issues_Queue!A$1:AI$1,0)),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] Cross-Layer Tier-0 Governance Wave Chunking & Stale MERGED Carry-Over on Active Signal Repos | GUARDRAIL: Enforce wave_layer_policy.py sublayer isolation and anti-stale-merge scru"
     ]
   ],
-  "sha256": "944d5307919f00ccab537f7fc893f7a5370950fd43dd633296f6c7400678ae28"
+  "sha256": "8c9cbac3f94cb6c001c13669d4c87f8c0221e4d4b947521a3b048ac8de131573"
 }

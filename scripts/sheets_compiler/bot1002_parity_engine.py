@@ -103,7 +103,8 @@ def evaluate_16tab_parity(
     ok_tabs = sum(1 for x in tab_reports if x["row2_monitor_ok"] and x["delta"] == 0)
     all_ok = ok_tabs == 16 and max_delta == 0 and len(formula_errors) == 0 and wave_iso["ok"]
     rep = {
-        "bot_id": "BOT-1002",
+        "bot_id": "BOT-1002", "inspector_actor": str(bot_spec.get("bot_login") or "world-of-metarang-bot-1002[bot]"),
+        "app_id": int(bot_spec.get("app_id") or 6447771), "arbiter_rule_id": str(bot_spec.get("arbiter_rule_id") or "AE-SHEET-PARITY-05"),
         "inspected_at_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "freshness_sla_minutes": sla_min,
         "verdict": "VERIFIED_FRESH (16/16)" if all_ok else f"HEAL_REQUIRED ({ok_tabs}/16)",
