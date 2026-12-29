@@ -4,7 +4,7 @@
   "freshness_sla_minutes": 45,
   "latest": {
     "bot_id": "BOT-1002",
-    "inspected_at_utc": "2026-12-29T11:49:01Z",
+    "inspected_at_utc": "2026-12-29T12:27:18Z",
     "freshness_sla_minutes": 45,
     "verdict": "VERIFIED_FRESH (16/16)",
     "ok": true,
@@ -133,8 +133,8 @@
         "tab_id": "issues_queue",
         "sheet_name": "Issues_Queue",
         "row2_monitor_ok": true,
-        "expected_rows": 132,
-        "observed_rows": 132,
+        "expected_rows": 408,
+        "observed_rows": 408,
         "delta": 0
       },
       {
@@ -149,8 +149,8 @@
         "tab_id": "org_audit_snapshots",
         "sheet_name": "Org_Audit_Snapshots",
         "row2_monitor_ok": true,
-        "expected_rows": 1,
-        "observed_rows": 1,
+        "expected_rows": 5,
+        "observed_rows": 5,
         "delta": 0
       },
       {
@@ -197,8 +197,8 @@
         "tab_id": "master_task_backlog",
         "sheet_name": "Master_Task_Backlog",
         "row2_monitor_ok": true,
-        "expected_rows": 199,
-        "observed_rows": 199,
+        "expected_rows": 189,
+        "observed_rows": 189,
         "delta": 0
       },
       {
@@ -210,7 +210,7 @@
         "delta": 0
       }
     ],
-    "inspection_sha256": "5f42a52520032b396d9ec3d6e5bef1cabcd5ac82bc007a006cf9bae0764fdf09"
+    "inspection_sha256": "05ea54cc3bf5bd4f439ccd3e2d2d77ed4d18214004754c6d798da45ae09cb4a3"
   },
   "history": [
     {
@@ -236,6 +236,14 @@
       "max_abs_delta": 0,
       "formula_error_count": 0,
       "inspection_sha256": "5f42a52520032b396d9ec3d6e5bef1cabcd5ac82bc007a006cf9bae0764fdf09"
+    },
+    {
+      "inspected_at_utc": "2026-12-29T12:27:18Z",
+      "verdict": "VERIFIED_FRESH (16/16)",
+      "tabs_verified": "16/16",
+      "max_abs_delta": 0,
+      "formula_error_count": 0,
+      "inspection_sha256": "05ea54cc3bf5bd4f439ccd3e2d2d77ed4d18214004754c6d798da45ae09cb4a3"
     }
   ]
 }

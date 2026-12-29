@@ -176,8 +176,8 @@
       "30 3 * * *",
       "GITHUB_TOKEN (default)",
       "حلقه بازرسی روزانه ۱۰لایه ۴۱ مخزن و ۸ کاوشگر عملیاتی؛ شکست دو روز پیاپی به دلیل نبود سکرت توکن در YAML",
-      "2026-12-28T07:02:57Z",
-      "RUN_GREEN_STALE_REPORT (run=2026-12-28T07:02:57Z; report=2026-12-21)",
+      "2026-12-29T07:29:12Z",
+      "RUN_GREEN_STALE_REPORT (run=2026-12-29T07:29:12Z; report=2026-12-21)",
       "[HB-06] <= 10.0h | Daily 03:30 UTC (Alert immediately on failure)",
       "MR-BUG-GOV-STALERPT-AUDITENGIN"
     ],
@@ -192,7 +192,7 @@
       "0 4 * * *",
       "GITHUB_TOKEN, ORG_AUDIT_TOKEN",
       "ممیزی روزانه ماتریس CI کل سازمان، تلاش مجدد خودکار و ثبت ایشوی خطا",
-      "2026-12-27T10:54:11Z",
+      "2026-12-29T11:55:45Z",
       "HEALTHY (100% last schedule)",
       "Daily 04:00 UTC (Max delay 36h)",
       "MR-AUTO-HEARTBEAT-WATCHDOG-BALE"
@@ -304,7 +304,7 @@
       "0 2 * * *",
       "GITHUB_TOKEN (default)",
       "همگام‌سازی و خودترمیمی شبانه کل گراف وابستگی کد در ساعت ۰۲:۰۰ بامداد UTC",
-      "2026-12-27T08:31:57Z",
+      "2026-12-29T09:18:49Z",
       "HEALTHY (100% last 2 nightly runs)",
       "Daily 02:00 UTC (Max delay 30h)",
       "MR-TOPO-CODEGRAPH-AUTO-SYNC-PIPELINE"
@@ -336,7 +336,7 @@
       "*/30 * * * *",
       "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY",
       "تبدیل نیم‌ساعته کامنت‌های ریشه‌یابی خطا (RCA) به مایلستون و ثبت در دفترکل حاکمیت",
-      "2026-12-27T22:46:45Z",
+      "2026-12-29T11:49:08Z",
       "HEALTHY (Verified 20:09Z)",
       "[HB-02] <= 3.0h | Every 30m (*/30 * * * *; Max delay 60m)",
       "MR-PATH1-STEP2-RCA-COMMENT-TO-MILESTONE-ENGINE"
@@ -656,7 +656,7 @@
       "15 */4 * * *",
       "GCP_SHEETS_SA_KEY_JSON, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:MASTER_SHEET_PUBLIC_URL",
       "همگام‌ساز ۴ساعته گوگل‌شیت مرکزی با سرویس‌اکانت GCP؛ قرارداد فعلی روی ۱۰ تب مانده و ۱۴ باگ ناهمگام دارد",
-      "2026-12-28T08:38:05Z",
+      "2026-12-29T10:21:31Z",
       "HEALTHY (16-tab unified contract v1.4.0 active)",
       "[HB-03] <= 8.0h | Every 4h (15 */4 * * *; Max delay 6h)",
       "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -1136,7 +1136,7 @@
       "30 3 * * *",
       "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, STAGE_AUTH_BEARER_TOKEN",
       "رفع شکست روزانه حلقه ممیزی ۱۰لایه با تزریق توکن اپ حاکمیت، حذف امتیاز ثابت ۹۳٪ و افزودن پیش‌پرواز بیلد ۷زبانه داک‌پلی پیش از تست k6",
-      "2026-12-28T07:02:57Z",
+      "2026-12-29T07:29:12Z",
       "QUEUED_IN_BACKLOG",
       "[HB-06] <= 10.0h | Tracked via linked M0/M4 Task-UID",
       "MR-BUG-GOV-STALERPT-AUDITENGIN"
@@ -1398,5 +1398,5 @@
       "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     ]
   ],
-  "sha256": "bb444d20f96115904fce1fbabb22c158fde39f46e9d2c3a5670b024e66b625e8"
+  "sha256": "1a5a65513e2b0766dd450d5388767852a8dbd9d0b724ce19e26f2c4e945e5174"
 }

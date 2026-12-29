@@ -1968,8 +1968,8 @@
       "issue_url": "https://github.com/WORLD-OF-METARANG/core-algorithms/issues/24",
       "file": ".github/workflows/metarang-core.yml",
       "line": 1,
-      "root_cause": "Branch protection on main has enforce_admins=false",
-      "fix_blueprint": "Enable enforce_admins on main ruleset via configure_repo_standards.py"
+      "root_cause": "Main lacks enforce_admins or active zero-human-bypass Repository Ruleset",
+      "fix_blueprint": "Activate ~DEFAULT_BRANCH Repository Ruleset with Integration#6097802-only bypass"
     },
     {
       "finding_id": "GOV-PLANE-STD-CODEGRAPH",
@@ -2066,8 +2066,8 @@
       "issue_url": "https://github.com/WORLD-OF-METARANG/metarang-media/issues/407",
       "file": ".github/workflows/metarang-core.yml",
       "line": 1,
-      "root_cause": "Branch protection on main has enforce_admins=false",
-      "fix_blueprint": "Enable enforce_admins on main ruleset via configure_repo_standards.py"
+      "root_cause": "Main lacks enforce_admins or active zero-human-bypass Repository Ruleset",
+      "fix_blueprint": "Activate ~DEFAULT_BRANCH Repository Ruleset with Integration#6097802-only bypass"
     },
     {
       "finding_id": "LIVE-ABI-SDK-PARITY",
@@ -2124,7 +2124,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "561661feaf3911e566eb5f717a413233afc6466fc95deefc9386aa42acc371c0",
+  "signals_sha256": "595e100c6f29a495cf7548e9ce7348f39b2e1c3e687a741d2e2ed7ae94d1fe45",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
@@ -2686,7 +2686,7 @@
       "audit-engine": {
         "cyclic-audit-loop.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-28T07:02:57Z"
+          "updated_at": "2026-12-29T07:29:12Z"
         },
         "metarang-core.yml": {
           "conclusion": "success",
@@ -2700,7 +2700,7 @@
       "ci-actions": {
         "daily-matrix-audit.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-27T10:54:11Z"
+          "updated_at": "2026-12-29T11:55:45Z"
         },
         "ci-and-floating-tag.yml": {
           "conclusion": "success",
@@ -2714,7 +2714,7 @@
       "code-graph": {
         "nightly-self-heal.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-27T08:31:57Z"
+          "updated_at": "2026-12-29T09:18:49Z"
         },
         "metarang-core.yml": {
           "conclusion": "success",
@@ -2800,11 +2800,11 @@
         },
         "pages-build-deployment": {
           "conclusion": "success",
-          "updated_at": "2026-12-28T08:37:53Z"
+          "updated_at": "2026-12-29T11:50:02Z"
         },
         "metarang-core.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-28T08:37:56Z"
+          "updated_at": "2026-12-29T10:18:00Z"
         },
         "build-science-resume.yml": {
           "conclusion": "success",
@@ -2812,7 +2812,7 @@
         },
         "sync-master-google-sheet.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-28T08:38:05Z"
+          "updated_at": "2026-12-29T10:21:31Z"
         },
         "refresh-sheets-manifest.yml": {
           "conclusion": "failure",
@@ -2828,7 +2828,11 @@
         },
         "automation-heartbeat-watchdog.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-28T08:31:42Z"
+          "updated_at": "2026-12-29T11:22:23Z"
+        },
+        "rca-comment-to-milestone.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-29T11:49:08Z"
         }
       }
     },
@@ -2873,8 +2877,8 @@
         "status": "GOV_PLANE_OPEN",
         "file": ".github/workflows/metarang-core.yml",
         "line": 1,
-        "root_cause": "Branch protection on main has enforce_admins=false",
-        "fix_blueprint": "Enable enforce_admins on main ruleset via configure_repo_standards.py"
+        "root_cause": "Main lacks enforce_admins or active zero-human-bypass Repository Ruleset",
+        "fix_blueprint": "Activate ~DEFAULT_BRANCH Repository Ruleset with Integration#6097802-only bypass"
       },
       {
         "finding_id": "GOV-PLANE-STD-CODEGRAPH",
@@ -2964,11 +2968,11 @@
         "status": "GOV_PLANE_OPEN",
         "file": ".github/workflows/metarang-core.yml",
         "line": 1,
-        "root_cause": "Branch protection on main has enforce_admins=false",
-        "fix_blueprint": "Enable enforce_admins on main ruleset via configure_repo_standards.py"
+        "root_cause": "Main lacks enforce_admins or active zero-human-bypass Repository Ruleset",
+        "fix_blueprint": "Activate ~DEFAULT_BRANCH Repository Ruleset with Integration#6097802-only bypass"
       }
     ],
-    "audit_sha256": "072565415dd34ed9953ce728fe75169e969b0065d7868bd7861b2416454d1be3"
+    "audit_sha256": "4e22d763532216b6561669bc341d52391301cc725756dd952c998b1f83d26218"
   },
   "total_open_signals_scored": 163,
   "repo_topological_order": {
