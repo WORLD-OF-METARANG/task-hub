@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-29T09:58:11Z",
+  "updated_at": "2026-12-29T10:01:48.582Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -7878,7 +7878,7 @@
       "base_score": 250,
       "gamma_multiplier": 1,
       "q_exec": 1.24,
-      "final_score": 310.0,
+      "final_score": 310,
       "reliability_100": 98,
       "review_rounds": 0,
       "has_regression_test": true,
@@ -7887,7 +7887,7 @@
       "raw_base_score": 250,
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
-      "task_total_xp": 310.0
+      "task_total_xp": 310
     },
     {
       "task_uid": "MR-AUTO-HEARTBEAT-WATCHDOG-BALE",
@@ -7900,7 +7900,7 @@
       "base_score": 250,
       "gamma_multiplier": 1,
       "q_exec": 1.24,
-      "final_score": 310.0,
+      "final_score": 310,
       "reliability_100": 98,
       "review_rounds": 0,
       "has_regression_test": true,
@@ -7909,7 +7909,7 @@
       "raw_base_score": 250,
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
-      "task_total_xp": 310.0
+      "task_total_xp": 310
     },
     {
       "task_uid": "MR-GOV-PAGE1-I18N-HOVER-PILOT-01",
@@ -7922,7 +7922,7 @@
       "base_score": 1250,
       "gamma_multiplier": 1,
       "q_exec": 1.24,
-      "final_score": 1550.0,
+      "final_score": 1550,
       "reliability_100": 98,
       "review_rounds": 0,
       "has_regression_test": true,
@@ -7931,7 +7931,7 @@
       "raw_base_score": 1250,
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
-      "task_total_xp": 1550.0
+      "task_total_xp": 1550
     },
     {
       "task_uid": "MR-BUG-TH-FBT-ROWREF-01",
@@ -7944,7 +7944,7 @@
       "base_score": 1400,
       "gamma_multiplier": 1,
       "q_exec": 1.24,
-      "final_score": 1736.0,
+      "final_score": 1736,
       "reliability_100": 98,
       "review_rounds": 0,
       "has_regression_test": true,
@@ -7953,7 +7953,7 @@
       "raw_base_score": 1400,
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
-      "task_total_xp": 1736.0
+      "task_total_xp": 1736
     },
     {
       "task_uid": "MR-BUG-TH-HUBMETA-PREFLIGHT-01",
@@ -7966,7 +7966,7 @@
       "base_score": 1400,
       "gamma_multiplier": 1,
       "q_exec": 1.24,
-      "final_score": 1736.0,
+      "final_score": 1736,
       "reliability_100": 98,
       "review_rounds": 0,
       "has_regression_test": true,
@@ -7975,7 +7975,7 @@
       "raw_base_score": 1400,
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
-      "task_total_xp": 1736.0
+      "task_total_xp": 1736
     },
     {
       "task_uid": "MR-BUG-GOV-ADMINLOCK-TASKHUB",
@@ -7988,7 +7988,7 @@
       "base_score": 700,
       "gamma_multiplier": 1,
       "q_exec": 1.24,
-      "final_score": 868.0,
+      "final_score": 868,
       "reliability_100": 98,
       "review_rounds": 0,
       "has_regression_test": true,
@@ -7997,7 +7997,7 @@
       "raw_base_score": 700,
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
-      "task_total_xp": 868.0
+      "task_total_xp": 868
     },
     {
       "task_uid": "MR-BUG-GOV-STD-TASKHUB",
@@ -8010,7 +8010,7 @@
       "base_score": 1400,
       "gamma_multiplier": 1,
       "q_exec": 1.24,
-      "final_score": 1736.0,
+      "final_score": 1736,
       "reliability_100": 98,
       "review_rounds": 0,
       "has_regression_test": true,
@@ -8019,7 +8019,7 @@
       "raw_base_score": 1400,
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
-      "task_total_xp": 1736.0
+      "task_total_xp": 1736
     },
     {
       "task_uid": "MR-BUG-GOV-MONOLITH-TASKHUB",
@@ -8032,7 +8032,7 @@
       "base_score": 700,
       "gamma_multiplier": 1,
       "q_exec": 1.24,
-      "final_score": 868.0,
+      "final_score": 868,
       "reliability_100": 98,
       "review_rounds": 0,
       "has_regression_test": true,
@@ -8041,7 +8041,7 @@
       "raw_base_score": 700,
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
-      "task_total_xp": 868.0
+      "task_total_xp": 868
     },
     {
       "task_uid": "MR-BUG-TH-WAVE-PROMOTION-01",
@@ -8054,7 +8054,7 @@
       "base_score": 1400,
       "gamma_multiplier": 1,
       "q_exec": 1.24,
-      "final_score": 1736.0,
+      "final_score": 1736,
       "reliability_100": 98,
       "review_rounds": 0,
       "has_regression_test": true,
@@ -8063,7 +8063,7 @@
       "raw_base_score": 1400,
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
-      "task_total_xp": 1736.0
+      "task_total_xp": 1736
     },
     {
       "task_uid": "MR-BUG-TH-GAS-INTERNAL-NOISE-01",
@@ -8076,7 +8076,7 @@
       "base_score": 700,
       "gamma_multiplier": 1,
       "q_exec": 1.24,
-      "final_score": 868.0,
+      "final_score": 868,
       "reliability_100": 98,
       "review_rounds": 0,
       "has_regression_test": true,
@@ -8085,7 +8085,7 @@
       "raw_base_score": 700,
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
-      "task_total_xp": 868.0
+      "task_total_xp": 868
     },
     {
       "task_uid": "MR-GOV-SHEET-HARDENING-INTAKE-01",
@@ -8098,7 +8098,7 @@
       "base_score": 1400,
       "gamma_multiplier": 1,
       "q_exec": 1.24,
-      "final_score": 1736.0,
+      "final_score": 1736,
       "reliability_100": 98,
       "review_rounds": 0,
       "has_regression_test": true,
@@ -8107,7 +8107,7 @@
       "raw_base_score": 1400,
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
-      "task_total_xp": 1736.0
+      "task_total_xp": 1736
     },
     {
       "task_uid": "MR-BUG-SH-PAGE1-DEDUP-GRID-01",
@@ -8120,7 +8120,7 @@
       "base_score": 1400,
       "gamma_multiplier": 1,
       "q_exec": 1.24,
-      "final_score": 1736.0,
+      "final_score": 1736,
       "reliability_100": 98,
       "review_rounds": 0,
       "has_regression_test": true,
@@ -8129,7 +8129,7 @@
       "raw_base_score": 1400,
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
-      "task_total_xp": 1736.0
+      "task_total_xp": 1736
     },
     {
       "task_uid": "MR-BUG-SH-ISSUES-35COL-PARITY-01",
@@ -8142,7 +8142,7 @@
       "base_score": 1500,
       "gamma_multiplier": 1,
       "q_exec": 1.24,
-      "final_score": 1860.0,
+      "final_score": 1860,
       "reliability_100": 98,
       "review_rounds": 0,
       "has_regression_test": true,
@@ -8151,7 +8151,7 @@
       "raw_base_score": 1500,
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
-      "task_total_xp": 1860.0
+      "task_total_xp": 1860
     },
     {
       "task_uid": "MR-BUG-SH-BACKLOG-AUTO-FRESH-01",
@@ -8164,7 +8164,7 @@
       "base_score": 1400,
       "gamma_multiplier": 1,
       "q_exec": 1.24,
-      "final_score": 1736.0,
+      "final_score": 1736,
       "reliability_100": 98,
       "review_rounds": 0,
       "has_regression_test": true,
@@ -8173,7 +8173,7 @@
       "raw_base_score": 1400,
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
-      "task_total_xp": 1736.0
+      "task_total_xp": 1736
     },
     {
       "task_uid": "MR-BUG-SH-WAVES-SCORE-SNAP-01",
@@ -8186,7 +8186,7 @@
       "base_score": 1400,
       "gamma_multiplier": 1,
       "q_exec": 1.24,
-      "final_score": 1736.0,
+      "final_score": 1736,
       "reliability_100": 98,
       "review_rounds": 0,
       "has_regression_test": true,
@@ -8195,7 +8195,7 @@
       "raw_base_score": 1400,
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
-      "task_total_xp": 1736.0
+      "task_total_xp": 1736
     },
     {
       "task_uid": "MR-BUG-SH-16TAB-HOVER-UX-01",
@@ -8208,7 +8208,7 @@
       "base_score": 950,
       "gamma_multiplier": 1,
       "q_exec": 1.24,
-      "final_score": 1178.0,
+      "final_score": 1178,
       "reliability_100": 98,
       "review_rounds": 0,
       "has_regression_test": true,
@@ -8217,7 +8217,7 @@
       "raw_base_score": 950,
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
-      "task_total_xp": 1178.0
+      "task_total_xp": 1178
     },
     {
       "task_uid": "MR-GOV-BOT1002-PARITY-INTAKE-01",
@@ -8230,7 +8230,7 @@
       "base_score": 1400,
       "gamma_multiplier": 1,
       "q_exec": 1.24,
-      "final_score": 1736.0,
+      "final_score": 1736,
       "reliability_100": 98,
       "review_rounds": 0,
       "has_regression_test": true,
@@ -8239,7 +8239,117 @@
       "raw_base_score": 1400,
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
-      "task_total_xp": 1736.0
+      "task_total_xp": 1736
+    },
+    {
+      "task_uid": "MR-BUG-SH-GH006-RULESET-BYPASS-01",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/268",
+      "merged_at": "2026-12-29T10:01:36Z",
+      "base_score": 1550,
+      "gamma_multiplier": 1,
+      "q_exec": 1.2,
+      "final_score": 1860,
+      "reliability_100": 91.4,
+      "review_rounds": 3,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-BUG-SH-GH006-RULESET-BYPASS-01.md",
+      "raw_base_score": 1550,
+      "multi_repo_count": 1,
+      "multi_repo_multiplier": 1,
+      "task_total_xp": 1860
+    },
+    {
+      "task_uid": "MR-BUG-SH-XP-DISC-BACKFILL-01",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/268",
+      "merged_at": "2026-12-29T10:01:36Z",
+      "base_score": 1500,
+      "gamma_multiplier": 1,
+      "q_exec": 1.2,
+      "final_score": 1800,
+      "reliability_100": 91.4,
+      "review_rounds": 3,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-BUG-SH-XP-DISC-BACKFILL-01.md",
+      "raw_base_score": 1500,
+      "multi_repo_count": 1,
+      "multi_repo_multiplier": 1,
+      "task_total_xp": 1800
+    },
+    {
+      "task_uid": "MR-BUG-SH-RCA-EXTERNAL-TRIAGE-01",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/268",
+      "merged_at": "2026-12-29T10:01:36Z",
+      "base_score": 950,
+      "gamma_multiplier": 1,
+      "q_exec": 1.2,
+      "final_score": 1140,
+      "reliability_100": 91.4,
+      "review_rounds": 3,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-BUG-SH-RCA-EXTERNAL-TRIAGE-01.md",
+      "raw_base_score": 950,
+      "multi_repo_count": 1,
+      "multi_repo_multiplier": 1,
+      "task_total_xp": 1140
+    },
+    {
+      "task_uid": "MR-BUG-SH-16TAB-TOP-MONITOR-01",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/268",
+      "merged_at": "2026-12-29T10:01:36Z",
+      "base_score": 1500,
+      "gamma_multiplier": 1,
+      "q_exec": 1.2,
+      "final_score": 1800,
+      "reliability_100": 91.4,
+      "review_rounds": 3,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-BUG-SH-16TAB-TOP-MONITOR-01.md",
+      "raw_base_score": 1500,
+      "multi_repo_count": 1,
+      "multi_repo_multiplier": 1,
+      "task_total_xp": 1800
+    },
+    {
+      "task_uid": "MR-BUG-SH-BOT1002-INSPECTOR-01",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/268",
+      "merged_at": "2026-12-29T10:01:36Z",
+      "base_score": 1550,
+      "gamma_multiplier": 1,
+      "q_exec": 1.2,
+      "final_score": 1860,
+      "reliability_100": 91.4,
+      "review_rounds": 3,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-BUG-SH-BOT1002-INSPECTOR-01.md",
+      "raw_base_score": 1550,
+      "multi_repo_count": 1,
+      "multi_repo_multiplier": 1,
+      "task_total_xp": 1860
     }
   ]
 }
