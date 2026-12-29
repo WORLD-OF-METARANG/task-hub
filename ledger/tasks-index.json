@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-29T12:51:25.659Z",
+  "updated_at": "2026-12-29T12:51:27.317Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -3905,21 +3905,19 @@
     {
       "task_uid": "MR-FIX-CODEGR-SEC-CG-01",
       "epic_uid": "EP-ORG-AUDIT-00",
-      "finding_id": "SEC-CG-01",
-      "severity": "CRITICAL",
       "target_repo": "code-graph",
       "science_branch": "ai-codebase-intelligence",
       "tier": "L4-architect",
-      "base_score": 1000,
+      "base_score": 1400,
       "template_version": "v2.3.0",
-      "stage": "dispatched",
-      "parent_hub_issue": 81,
-      "parent_hub_uid": "MR-AUDIT-REM-05",
+      "stage": "backlog",
+      "sla_due": "",
       "depends_on": [
         "MR-AUDIT-REM-05"
       ],
-      "sub_issue_url": "https://github.com/WORLD-OF-METARANG/code-graph/issues/13",
-      "sub_issue_number": 13
+      "issue_number": 279,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/279",
+      "source": "google-sheets"
     },
     {
       "task_uid": "MR-FIX-CODEGR-SEC-CG-03",
