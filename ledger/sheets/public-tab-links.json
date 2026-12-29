@@ -1,8 +1,8 @@
 {
   "schema_version": "1.4.0",
-  "generated_at_utc": "2026-12-29T13:28:26Z",
-  "manifest_sha256": "ea6db95f18ade35784c878cbb6ecc9d12f645712b8765a5906edc6c01ee296b3",
-  "tab_count": 16,
+  "generated_at_utc": "2026-12-29T15:01:26Z",
+  "manifest_sha256": "7ee0048d01a1998b554f70e263ba3d4767e000a82609be52fd1d16c2c4bc8317",
+  "tab_count": 17,
   "tabs": {
     "Dashboard_Summary": {
       "tab_order": 1,
@@ -115,6 +115,13 @@
       "sheet_id": 1006,
       "gid": 1006,
       "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1006#gid=1006"
+    },
+    "Execution_Failures_Ledger": {
+      "tab_order": 17,
+      "tab_id": "execution_failures_ledger",
+      "sheet_id": 1013,
+      "gid": 1013,
+      "public_url": "https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1013#gid=1013"
     }
   }
 }
