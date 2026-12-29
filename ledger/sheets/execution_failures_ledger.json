@@ -22,7 +22,7 @@
     "mttr_minutes",
     "linked_guardrail_id"
   ],
-  "row_count": 13,
+  "row_count": 14,
   "col_count": 18,
   "rows": [
     [
@@ -284,7 +284,27 @@
       "GUARDRAIL_LOCKED",
       14.1,
       "INC-26"
+    ],
+    [
+      "FAIL-013",
+      "2026-12-29T14:36:48Z",
+      "WORKFLOW_RUNTIME_FAIL",
+      "sync-master-google-sheet:q-exec-schema",
+      "MEDIUM",
+      "task-hub",
+      "L0_TASK_HUB",
+      "AI_AGENT",
+      "hosseinqadiri",
+      "RUN#52542874475",
+      "https://github.com/WORLD-OF-METARANG/task-hub/actions/runs/52542874475",
+      "EXIT_1_CAUGHT_BY_INC25_NO_MASK",
+      "=COUNTIFS($D$3:$D$2000,D15,$F$3:$F$2000,F15)",
+      "TRANSIENT_RUNTIME_EVENT",
+      "=IF(OR(N15=\"GOVERNANCE_DESIGN_GAP\",M15>=3),\"🚨 STRUCTURAL_REVIEW\",\"BOUNDED_EVENT\")",
+      "RESOLVED_VERIFIED",
+      4.0,
+      "INC-25"
     ]
   ],
-  "sha256": "222f9d5c68a8febcedb55e37c45b21511979f64e12e454bf1b6713d5bece98aa"
+  "sha256": "1879a77541baa9b849f7e466416c7c6716b1e527bae0a2c7ac99d394c0552ecb"
 }

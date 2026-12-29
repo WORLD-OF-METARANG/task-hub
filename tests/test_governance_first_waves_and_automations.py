@@ -64,7 +64,7 @@ class TestGovernanceFirstWavesAndAutomations(unittest.TestCase):
             self.assertIn("[QUEUED_BEHIND_GOV_WAVES]", str(rw[i][9]))
 
         open_gov_repos = {f["repo"] for f in sig["open_findings"] if f["repo"] in gov_slugs}
-        self.assertEqual({rw[i][4] for i in gov_idxs}, open_gov_repos)
+        self.assertEqual({rw[i][4] for i in gov_idxs if rw[i][14] != "MERGED"}, open_gov_repos)
         self.assertEqual(sum(len([x for x in str(r[5]).split(",") if x.strip()]) for r in rw), sig["total_open_signals_scored"])
         self.assertTrue(str(rw[0][0]).startswith("GOV-WAVE-"))
         self.assertEqual(ipb[0][1], rw[0][0])

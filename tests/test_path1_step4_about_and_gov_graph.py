@@ -39,7 +39,7 @@ class TestPath1Step4AboutAndGovGraph(unittest.TestCase):
 
         auditor_path = ORG_ROOT / "audit-engine" / "engine" / "modular_anti_hardcode_auditor.py"
         if auditor_path.is_file():
-            spec = importlib.util.spec_from_file_location("ae_auditor", auditor_path)
+            sys.path.insert(0, str(auditor_path.parent)) if str(auditor_path.parent) not in sys.path else None; spec = importlib.util.spec_from_file_location("ae_auditor", auditor_path)
             mod = importlib.util.module_from_spec(spec)
             assert spec.loader is not None
             spec.loader.exec_module(mod)

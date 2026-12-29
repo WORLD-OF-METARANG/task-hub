@@ -3545,12 +3545,13 @@
       "w_cross": 0.0,
       "base_score": 1400,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 35,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/audit-engine/issues/35",
       "hub_issue_number": 271,
       "hub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/271",
-      "dispatched_at_utc": "2026-12-27T22:47:00Z"
+      "dispatched_at_utc": "2026-12-27T22:47:00Z",
+      "reconciled_closed_at": "2026-12-29T14:35:52Z"
     },
     "MR-BUG-GOV-ADMINLOCK-COREALGORI": {
       "task_uid": "MR-BUG-GOV-ADMINLOCK-COREALGORI",
@@ -4132,12 +4133,13 @@
       "w_cross": 0.15,
       "base_score": 1550,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": null,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/272",
       "hub_issue_number": 272,
       "hub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/272",
-      "dispatched_at_utc": "2026-12-29T12:55:26Z"
+      "dispatched_at_utc": "2026-12-29T12:55:26Z",
+      "reconciled_closed_at": "2026-12-29T14:35:52Z"
     },
     "MR-FIX-COREAL-SEC-CA-01": {
       "task_uid": "MR-FIX-COREAL-SEC-CA-01",

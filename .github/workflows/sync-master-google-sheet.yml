@@ -90,7 +90,7 @@ jobs:
           if ! python3 -B scripts/sheets_compiler/github_parity_backfill.py; then echo "::warning::github_parity_backfill degraded"; fi
           if ! python3 -B scripts/sheets_compiler/wave_merge_backfill.py; then echo "::warning::wave_merge_backfill degraded"; fi
           python3 -B scripts/rebuild_ledgers.py
-          git checkout -- contributors/profiles/BOT-1001.md README.md docs/i18n
+          git checkout -- contributors/profiles/BOT-1001.md README.md docs
           python3 -B scripts/reconcile_forensic_bug_closures.py --live-github || python3 -B scripts/reconcile_forensic_bug_closures.py --offline
           python3 -B scripts/compile_sheets_manifest.py
           if [ "${INPUT_DRY_RUN:-false}" = "true" ]; then

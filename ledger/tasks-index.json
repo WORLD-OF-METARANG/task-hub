@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-29T14:10:52.896Z",
+  "updated_at": "2026-12-29T14:43:42Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -4322,14 +4322,15 @@
       "tier": "L3-advanced",
       "base_score": 700,
       "template_version": "v2.3.0",
-      "stage": "backlog",
+      "stage": "in-progress",
       "sla_due": "",
       "depends_on": [
         "MR-AUDIT-REM-05"
       ],
       "issue_number": 274,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/274",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "hub_status": "IN_PROGRESS"
     },
     {
       "task_uid": "MR-FIX-COREAL-SEC-CA-02",
@@ -4339,14 +4340,15 @@
       "tier": "L3-advanced",
       "base_score": 700,
       "template_version": "v2.3.0",
-      "stage": "backlog",
+      "stage": "in-progress",
       "sla_due": "",
       "depends_on": [
         "MR-AUDIT-REM-05"
       ],
       "issue_number": 275,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/275",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "hub_status": "IN_PROGRESS"
     },
     {
       "task_uid": "MR-FIX-COREAL-SEC-CA-03",
@@ -5850,7 +5852,8 @@
       "depends_on": [],
       "issue_number": 165,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/165",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "hub_status": "IN_PROGRESS"
     },
     {
       "task_uid": "MR-RCA-CORE-ALGORITHMS-5",
@@ -6675,7 +6678,8 @@
       "depends_on": [],
       "issue_number": 266,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/266",
-      "source": "github-backfill"
+      "source": "github-backfill",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-BUG-GOV-STALERPT-AUDITENGIN",
@@ -6685,12 +6689,13 @@
       "tier": "L4-architect",
       "base_score": 1400,
       "template_version": "v2.3.0",
-      "stage": "backlog",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [],
       "issue_number": 271,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/271",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-BUG-GOV-ADMINLOCK-COREALGORI",
@@ -6700,12 +6705,13 @@
       "tier": "L3-advanced",
       "base_score": 800,
       "template_version": "v2.3.0",
-      "stage": "backlog",
+      "stage": "in-progress",
       "sla_due": "",
       "depends_on": [],
       "issue_number": 273,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/273",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "hub_status": "IN_PROGRESS"
     },
     {
       "task_uid": "MR-BUG-CA-REGISTRY-FRESHNESS-COV-01",
@@ -6715,12 +6721,13 @@
       "tier": "L4-architect",
       "base_score": 1400,
       "template_version": "v2.3.0",
-      "stage": "backlog",
+      "stage": "in-progress",
       "sla_due": "",
       "depends_on": [],
       "issue_number": 276,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/276",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "hub_status": "IN_PROGRESS"
     },
     {
       "task_uid": "MR-BUG-CG-LOCKFILE-ADVISORY-01",
@@ -6776,12 +6783,13 @@
       "tier": "L4-architect",
       "base_score": 1550,
       "template_version": "v2.3.0",
-      "stage": "backlog",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [],
       "issue_number": 272,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/272",
-      "source": "github-backfill"
+      "source": "github-backfill",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-GOV-TAB17-FAILURE-LEDGER-01",
@@ -6791,7 +6799,7 @@
       "tier": "L4-architect",
       "base_score": 1250,
       "template_version": "2.2.0",
-      "stage": "scheduled",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [],
       "issue_number": 286,

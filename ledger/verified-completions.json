@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-29T14:35:57.343Z",
+  "updated_at": "2026-12-29T14:43:34Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -8438,6 +8438,28 @@
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
       "task_total_xp": 1906.5
+    },
+    {
+      "task_uid": "MR-BUG-GOV-STALERPT-AUDITENGIN",
+      "target_repo": "audit-engine",
+      "science_branch": "devsecops-automation",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "raw_base_score": 1400,
+      "base_score": 1400,
+      "q_exec": 1.24,
+      "gamma_multiplier": 1.0,
+      "multi_repo_count": 1,
+      "multi_repo_multiplier": 1.0,
+      "final_score": 1736.0,
+      "task_total_xp": 1736.0,
+      "ci_passed": true,
+      "has_regression_test": true,
+      "review_rounds": 1,
+      "reliability_100": 98.0,
+      "pr_url": "https://github.com/WORLD-OF-METARANG/audit-engine/pull/36",
+      "merged_at": "2026-12-29T14:35:52Z",
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-BUG-GOV-STALERPT-AUDITENGIN.md"
     }
   ]
 }

@@ -47,7 +47,7 @@ def build_isolated_waves(
         open_in_sl = [r for r in r_max if sublayers.get(r) == sl]
         if not open_in_sl:
             continue
-        voted = [str(x) for x in ((dao_prompts.get(wid) or {}).get("coupled_repos") or []) if str(x) in open_in_sl]
+        voted = [str(x) for x in ((dao_prompts.get(wid) or {}).get("coupled_repos") or []) if sublayers.get(str(x)) == sl]
         voted_set = set(voted)
         rest = sorted([r for r in open_in_sl if r not in voted_set], key=lambda r: (ranks.get(r, 99), topo.get(r, 999), -r_max[r], r))
         waves.append(_make_wave_entry(wid, "TIER_0_GOVERNANCE", voted + rest, r_max, by_r, leases))

@@ -75,7 +75,7 @@ def reconcile_signals_and_waves(
         uid, tr, st = str(t.get("task_uid") or "").strip(), str(t.get("target_repo") or "").strip(), str(t.get("stage") or "").lower()
         if uid and st not in ("completed", "closed", "triage") and str(t.get("hub_status") or "").upper() != "COMPLETED":
             open_task_uids.add(uid.upper())
-        if uid and tr and st in ("in-progress", "review") and str(t.get("hub_status") or "").upper() != "COMPLETED" and (uid.startswith("MR-RCA-") or tr != hub_root.name):
+        if uid and tr and st in ("in-progress", "review") and str(t.get("hub_status") or "").upper() != "COMPLETED" and not uid.startswith("EP-") and (uid.startswith("MR-RCA-") or tr != hub_root.name):
             leases.setdefault(tr, []).append(uid)
     sev_score = {"CRITICAL": 64.0, "HIGH": 46.0, "MEDIUM": 32.0, "LOW": 22.0}
     lb_map = {(x["finding_id"], x["repo"]): x for x in (telemetry.get("critical_issues_leaderboard") or [])}
