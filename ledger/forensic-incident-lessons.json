@@ -5,7 +5,7 @@
   "pr_ref": "WORLD-OF-METARANG/task-hub#226",
   "issue_ref": "WORLD-OF-METARANG/task-hub#225",
   "recorded_by_citizen_id": "HM-2000001",
-  "recorded_at_utc": "2026-12-27T20:10:00Z",
+  "recorded_at_utc": "2026-12-29T07:52:00Z",
   "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
   "incidents": [
     {
@@ -205,6 +205,61 @@
       "mistake": "Applying `BOOLEAN` checkbox or dropdown `setDataValidation` with `startRowIndex: 0` flags Row-1 header strings on `Template_Schema` as invalid data, while hardcoded row indices shift Page-1 hover notes when duplicate Row-4 `repositories` is removed.",
       "lesson": "All column data validations must start at `startRowIndex: 1` (skipping header Row 0), and Page-1 hover notes must resolve target rows dynamically by `metric_key`.",
       "guardrail": "Enforce `startRowIndex: 1` data validation on `Template_Schema` and `metric_key`-anchored hover notes in `MR-BUG-SH-16TAB-HOVER-UX-01` and `MR-BUG-SH-PAGE1-DEDUP-GRID-01`."
+    },
+    {
+      "incident_id": "INC-19",
+      "title": "Classic Branch Protection GH006 & [skip ci] Fallback PR Deadlock on Bot Ledger/XP Commits",
+      "severity": "CRITICAL",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-BOT1002-PARITY-INTAKE-01",
+      "pr_ref": "M05_GOV25A_PREFLIGHT_REVIEW",
+      "mistake": "Classic Branch Protection (`enforce_admins=true`, 25 required checks, 0 Rulesets) on `task-hub/main` blocks direct ledger/XP commits from `world-of-metarang-governance-app[bot]` (`app_id: 6097802`) with `GH006`, diverting bot writes into fallback PRs (`#258..#260`) whose `[skip ci]` commit titles prevent required status checks from ever executing.",
+      "lesson": "Migrate `task-hub/main` from Classic Branch Protection to an active Repository Ruleset granting integration bypass exclusively to `world-of-metarang-governance-app` while keeping human `ADMINLOCK` enforced, and strip `[skip ci]` from fallback PR commit titles.",
+      "guardrail": "Enforce Repository Ruleset Governance-App integration bypass (`actor_id: 6097802`), update `governance_plane_auditor.py` `ADMINLOCK` detection, strip `[skip ci]` on fallback PRs, and close stale fallback PRs (`#258+`) in `MR-BUG-SH-GH006-RULESET-BYPASS-01`."
+    },
+    {
+      "incident_id": "INC-20",
+      "title": "Cross-Tab A2:A and SUM(Q2:Q100) Double-Counting When Inserting Row-2 Top Monitor Strip",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-BOT1002-PARITY-INTAKE-01",
+      "pr_ref": "M05_GOV25A_PREFLIGHT_REVIEW",
+      "mistake": "Inserting a frozen `Row 2` live formulaic monitor ribbon (`📊 BOT-1002-MONITOR`) across tabs while leaving cross-tab `COUNTA`/`COUNTIF`/`SUM` formulas anchored at `A2:...` or `Q2:Q100` includes the `Row 2` monitor strip itself and double-counts workbook totals.",
+      "lesson": "When `Row 2` is reserved as a frozen top-of-tab telemetry ribbon (`frozenRowCount=2`), all data rows must start at Sheet Row 3 and all cross-tab formula ranges must shift atomically to `A3:...` / `Q3:...`.",
+      "guardrail": "Coordinate `Row 3+` (`A3:...`) data ranges across `schema/master-sheet-contract.json`, Python sheet compilers, Apps Script sync modules, and unit tests in `MR-BUG-SH-16TAB-TOP-MONITOR-01`."
+    },
+    {
+      "incident_id": "INC-21",
+      "title": "Remediation_Waves RAW Write Turning Row-2 Monitor Formulas Into Literal Strings",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-BOT1002-PARITY-INTAKE-01",
+      "pr_ref": "M05_GOV25A_PREFLIGHT_REVIEW",
+      "mistake": "Writing the `Remediation_Waves` matrix via `valueInputOption=\"RAW\"` protects wave prompt columns against formula injection, but writing `Row 2` monitor formulas (`=...`) under `RAW` turns live formulas into inert literal strings.",
+      "lesson": "Preserve `RAW` writes for `Remediation_Waves` data rows (`Row 3+`) and apply a dedicated `USER_ENTERED` overlay specifically for `Row 2` monitor ribbon formula cells.",
+      "guardrail": "Enforce a `USER_ENTERED` overlay for `Row 2` monitor cells after `Remediation_Waves` `RAW` writes in `MR-BUG-SH-16TAB-TOP-MONITOR-01`."
+    },
+    {
+      "incident_id": "INC-22",
+      "title": "Data-Validation Dropdowns and Checkboxes Flagging Row-2 Monitor Formulas",
+      "severity": "MEDIUM",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-BOT1002-PARITY-INTAKE-01",
+      "pr_ref": "M05_GOV25A_PREFLIGHT_REVIEW",
+      "mistake": "Applying `BOOLEAN` checkbox or dropdown `setDataValidation` rules starting at `startRowIndex: 1` (Sheet Row 2) flags `Row 2` `📊 BOT-1002-MONITOR` formula strings as invalid values across validated columns.",
+      "lesson": "With `Row 1` headers (`index 0`) and `Row 2` monitor ribbon (`index 1`) frozen (`frozenRowCount=2`), all column data-validation rules must start at `startRowIndex: 2` (Sheet Row 3).",
+      "guardrail": "Enforce `startRowIndex: 2` (Sheet Row 3) across all column data-validation rules in `MR-BUG-SH-16TAB-TOP-MONITOR-01`."
+    },
+    {
+      "incident_id": "INC-23",
+      "title": "Webhook-Only Single-Shot XP and Discussion Writes Losing Records During Transient Branch Locks",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-BOT1002-PARITY-INTAKE-01",
+      "pr_ref": "M05_GOV25A_PREFLIGHT_REVIEW",
+      "mistake": "Relying solely on single-shot webhook writes for merged-PR XP completions, new issues, and Org Discussions drops records (`#239..#252`, `#255`, Discussions `#418..#423`) whenever transient `GH006` locks or runner hiccups occur.",
+      "lesson": "Complement event-driven webhook writes with deterministic GitHub-to-Ledger backfill and a 30-minute / post-merge `BOT-1002` GitHub-vs-Sheet `Row 2` parity inspector enforcing a 45-minute auto-heal SLA.",
+      "guardrail": "Enforce deterministic GitHub-to-Ledger backfill (`MR-BUG-SH-XP-DISC-BACKFILL-01`) and periodic `BOT-1002` GitHub-vs-Sheet parity audit & auto-backfill (`MR-BUG-SH-BOT1002-INSPECTOR-01`)."
     }
   ]
 }
