@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-29T12:51:24.426Z",
+  "updated_at": "2026-12-29T12:51:25.659Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -6728,6 +6728,21 @@
       "depends_on": [],
       "issue_number": 276,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/276",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-BUG-CG-LOCKFILE-ADVISORY-01",
+      "epic_uid": "EP-ORG-AUDIT-00",
+      "target_repo": "code-graph",
+      "science_branch": "ai-codebase-intelligence",
+      "tier": "L3-advanced",
+      "base_score": 700,
+      "template_version": "v2.3.0",
+      "stage": "backlog",
+      "sla_due": "",
+      "depends_on": [],
+      "issue_number": 278,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/278",
       "source": "google-sheets"
     }
   ]
