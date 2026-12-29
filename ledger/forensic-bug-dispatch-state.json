@@ -3896,6 +3896,204 @@
       "sub_issue_number": 266,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/266",
       "dispatched_at_utc": "2026-12-29T07:52:00Z"
+    },
+    "MR-MEDIA-DEDUP-AND-REGRESSION-GUARD-01": {
+      "finding_id": "MEDIA-DEDUP-AND-REGRESSION-GUARD-01",
+      "task_uid": "MR-MEDIA-DEDUP-AND-REGRESSION-GUARD-01",
+      "target_repo": "task-hub",
+      "hub_issue_number": 124,
+      "sub_issue_number": 124,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "CLOSED"
+    },
+    "MR-FIX-TASKHU-SEC-TH-03": {
+      "finding_id": "FIX-TASKHU-SEC-TH-03",
+      "task_uid": "MR-FIX-TASKHU-SEC-TH-03",
+      "target_repo": "task-hub",
+      "hub_issue_number": 132,
+      "sub_issue_number": 132,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "CLOSED"
+    },
+    "MR-FIX-TASKHU-SEC-TH-05": {
+      "finding_id": "FIX-TASKHU-SEC-TH-05",
+      "task_uid": "MR-FIX-TASKHU-SEC-TH-05",
+      "target_repo": "task-hub",
+      "hub_issue_number": 133,
+      "sub_issue_number": 133,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "CLOSED"
+    },
+    "MR-RCA-WEB-NEXTJS-224": {
+      "finding_id": "RCA-WEB-NEXTJS-224",
+      "task_uid": "MR-RCA-WEB-NEXTJS-224",
+      "target_repo": "web-nextjs",
+      "hub_issue_number": 149,
+      "sub_issue_number": 149,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "OPEN"
+    },
+    "MR-RCA-WEB-NEXTJS-223": {
+      "finding_id": "RCA-WEB-NEXTJS-223",
+      "task_uid": "MR-RCA-WEB-NEXTJS-223",
+      "target_repo": "web-nextjs",
+      "hub_issue_number": 150,
+      "sub_issue_number": 150,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "OPEN"
+    },
+    "MR-RCA-SHOP-3D-WEB-19": {
+      "finding_id": "RCA-SHOP-3D-WEB-19",
+      "task_uid": "MR-RCA-SHOP-3D-WEB-19",
+      "target_repo": "shop-3d-web",
+      "hub_issue_number": 151,
+      "sub_issue_number": 151,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "OPEN"
+    },
+    "MR-RCA-CORE-MICROSERVICES-183": {
+      "finding_id": "RCA-CORE-MICROSERVICES-183",
+      "task_uid": "MR-RCA-CORE-MICROSERVICES-183",
+      "target_repo": "core-microservices",
+      "hub_issue_number": 164,
+      "sub_issue_number": 164,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "OPEN"
+    },
+    "MR-RCA-CORE-ALGORITHMS-4": {
+      "finding_id": "RCA-CORE-ALGORITHMS-4",
+      "task_uid": "MR-RCA-CORE-ALGORITHMS-4",
+      "target_repo": "core-algorithms",
+      "hub_issue_number": 165,
+      "sub_issue_number": 165,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "OPEN"
+    },
+    "MR-RCA-CORE-ALGORITHMS-5": {
+      "finding_id": "RCA-CORE-ALGORITHMS-5",
+      "task_uid": "MR-RCA-CORE-ALGORITHMS-5",
+      "target_repo": "core-algorithms",
+      "hub_issue_number": 166,
+      "sub_issue_number": 166,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "CLOSED"
+    },
+    "MR-RCA-I18N-ENGINE-36": {
+      "finding_id": "RCA-I18N-ENGINE-36",
+      "task_uid": "MR-RCA-I18N-ENGINE-36",
+      "target_repo": "i18n-engine",
+      "hub_issue_number": 170,
+      "sub_issue_number": 170,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "OPEN"
+    },
+    "MR-RCA-METARANG-MEDIA-5": {
+      "finding_id": "RCA-METARANG-MEDIA-5",
+      "task_uid": "MR-RCA-METARANG-MEDIA-5",
+      "target_repo": "metarang-media",
+      "hub_issue_number": 171,
+      "sub_issue_number": 171,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "CLOSED"
+    },
+    "MR-RCA-UI-UX-24": {
+      "finding_id": "RCA-UI-UX-24",
+      "task_uid": "MR-RCA-UI-UX-24",
+      "target_repo": "ui-ux",
+      "hub_issue_number": 172,
+      "sub_issue_number": 172,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "OPEN"
+    },
+    "MR-RCA-UI-UX-21": {
+      "finding_id": "RCA-UI-UX-21",
+      "task_uid": "MR-RCA-UI-UX-21",
+      "target_repo": "ui-ux",
+      "hub_issue_number": 176,
+      "sub_issue_number": 176,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "OPEN"
+    },
+    "MR-RCA-WEB-NEXTJS-226": {
+      "finding_id": "RCA-WEB-NEXTJS-226",
+      "task_uid": "MR-RCA-WEB-NEXTJS-226",
+      "target_repo": "web-nextjs",
+      "hub_issue_number": 177,
+      "sub_issue_number": 177,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "OPEN"
+    },
+    "MR-AUTH-OAUTH-REDIRECT-AND-SEC-HARDENING-242": {
+      "finding_id": "AUTH-OAUTH-REDIRECT-AND-SEC-HARDENING-242",
+      "task_uid": "MR-AUTH-OAUTH-REDIRECT-AND-SEC-HARDENING-242",
+      "target_repo": "core-microservices",
+      "hub_issue_number": 182,
+      "sub_issue_number": 182,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "OPEN"
+    },
+    "MR-SEO-GSC-404-RCA-5226": {
+      "finding_id": "SEO-GSC-404-RCA-5226",
+      "task_uid": "MR-SEO-GSC-404-RCA-5226",
+      "target_repo": "web-nextjs",
+      "hub_issue_number": 186,
+      "sub_issue_number": 186,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "OPEN"
+    },
+    "MR-RCA-MULTIVERSE-FOUNDATION-3": {
+      "finding_id": "RCA-MULTIVERSE-FOUNDATION-3",
+      "task_uid": "MR-RCA-MULTIVERSE-FOUNDATION-3",
+      "target_repo": "multiverse-foundation",
+      "hub_issue_number": 193,
+      "sub_issue_number": 193,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "CLOSED"
+    },
+    "MR-RCA-CORE-MICROSERVICES-272": {
+      "finding_id": "RCA-CORE-MICROSERVICES-272",
+      "task_uid": "MR-RCA-CORE-MICROSERVICES-272",
+      "target_repo": "core-microservices",
+      "hub_issue_number": 203,
+      "sub_issue_number": 203,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "OPEN"
+    },
+    "MR-RCA-TASK-HUB-WATCHDOG-01": {
+      "finding_id": "RCA-TASK-HUB-WATCHDOG-01",
+      "task_uid": "MR-RCA-TASK-HUB-WATCHDOG-01",
+      "target_repo": "task-hub",
+      "hub_issue_number": 204,
+      "sub_issue_number": 204,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "CLOSED"
+    },
+    "MR-BUG-TH-WAVE-PROMOTION-01": {
+      "finding_id": "BUG-TH-WAVE-PROMOTION-01",
+      "task_uid": "MR-BUG-TH-WAVE-PROMOTION-01",
+      "target_repo": "task-hub",
+      "hub_issue_number": 240,
+      "sub_issue_number": 240,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "CLOSED"
+    },
+    "MR-BUG-TH-GAS-INTERNAL-NOISE-01": {
+      "finding_id": "BUG-TH-GAS-INTERNAL-NOISE-01",
+      "task_uid": "MR-BUG-TH-GAS-INTERNAL-NOISE-01",
+      "target_repo": "task-hub",
+      "hub_issue_number": 242,
+      "sub_issue_number": 242,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "CLOSED"
+    },
+    "MR-RCA-TOKEN-PSC-36": {
+      "finding_id": "RCA-TOKEN-PSC-36",
+      "task_uid": "MR-RCA-TOKEN-PSC-36",
+      "target_repo": "token-psc",
+      "hub_issue_number": 255,
+      "sub_issue_number": 255,
+      "status": "TRIAGE_QUARANTINE",
+      "github_issue_state": "OPEN"
     }
   }
 }

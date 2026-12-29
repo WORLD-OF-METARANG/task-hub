@@ -38,7 +38,7 @@ class TestWorkbook16TabCompleteHardening(unittest.TestCase):
         iq_spec = next(t for t in contract["tabs"] if t["tab_id"] == "issues_queue")
         iq_doc = json.loads((HUB_ROOT / iq_spec["data_path"]).read_text(encoding="utf-8"))
         self.assertEqual((len(iq_spec["headers"]), iq_doc["col_count"]), (35, 35))
-        for r in iq_doc["rows"]:
+        for r in [x for x in iq_doc["rows"] if not str(x[0]).startswith("📊")]:
             self.assertEqual(len(r), 35)
             self.assertIsInstance(r[12], int)
             self.assertTrue(str(r[16]).startswith("=IF(AND(ISNUMBER(M") and str(r[22]).startswith("=IF(LEN(A"))
@@ -48,7 +48,7 @@ class TestWorkbook16TabCompleteHardening(unittest.TestCase):
         self.assertEqual((aln_row[4], aln_row[27], aln_row[28]), ("IN_HUB", "hosseinqadiri", "HM-2000001"))
 
     def test_247_backlog_hydration_vault_buffer_and_automations_algorithms_freshness(self) -> None:
-        bl = json.loads((HUB_ROOT / "ledger/sheets/master_task_backlog.json").read_text(encoding="utf-8"))["rows"]
+        bl = [x for x in json.loads((HUB_ROOT / "ledger/sheets/master_task_backlog.json").read_text(encoding="utf-8"))["rows"] if not str(x[0]).startswith("📊")]
         self.assertEqual(len(bl), 199)
         with_uid = [r for r in bl if str(r[1]).strip()]
         draft_buf = [r for r in bl if not str(r[1]).strip() and r[23] == "SHEET_DRAFT_VAULT"]
@@ -60,11 +60,11 @@ class TestWorkbook16TabCompleteHardening(unittest.TestCase):
         self.assertIn("41 callers (41x8-gate)", str(auto1[5]))
         self.assertEqual(auto1[13], "MR-BUG-GOV-V2DRIFT-CIACTIONS")
         self.assertFalse(any("MR-AUTO-FIX-" in str(r[13]) for r in ar))
-        alg = json.loads((HUB_ROOT / "ledger/sheets/core_algorithms_registry.json").read_text(encoding="utf-8"))["rows"]
+        alg = [x for x in json.loads((HUB_ROOT / "ledger/sheets/core_algorithms_registry.json").read_text(encoding="utf-8"))["rows"] if not str(x[0]).startswith("📊")]
         self.assertTrue(all(str(r[11]) >= "2026-12-22T21:35:10Z" for r in alg))
 
     def test_248_waves_88_to_99_5_calibration_hold_wave_gate_and_live_snap_kpis(self) -> None:
-        rw = json.loads((HUB_ROOT / "ledger/sheets/remediation_waves.json").read_text(encoding="utf-8"))["rows"]
+        rw = [x for x in json.loads((HUB_ROOT / "ledger/sheets/remediation_waves.json").read_text(encoding="utf-8"))["rows"] if not str(x[0]).startswith("📊")]
         gov_scores = [r[2] for r in rw if str(r[0]).startswith("GOV-WAVE-")]
         prod_scores = [r[2] for r in rw if str(r[0]).startswith("WAVE-")]
         self.assertTrue(gov_scores and all(isinstance(s, float) and 88.0 <= s <= 99.5 for s in gov_scores))
@@ -94,9 +94,9 @@ class TestWorkbook16TabCompleteHardening(unittest.TestCase):
             self.assertTrue(all(ln.startswith(pfx) for ln, pfx in zip(lines, NOTE_PREFIXES_6)))
         tpl_sid = live["Template_Schema"]["properties"]["sheetId"]
         tpl_dvs = [r["setDataValidation"] for r in reqs if "setDataValidation" in r and r["setDataValidation"]["range"]["sheetId"] == tpl_sid]
-        self.assertEqual(tpl_dvs[0]["range"]["endRowIndex"], 1)
+        self.assertEqual(tpl_dvs[0]["range"]["endRowIndex"], 2)
         self.assertNotIn("rule", tpl_dvs[0])
-        self.assertTrue(all(d["range"]["startRowIndex"] == 1 and "rule" in d for d in tpl_dvs[1:]))
+        self.assertTrue(all(d["range"]["startRowIndex"] == 2 and "rule" in d for d in tpl_dvs[1:]))
         live_8col = {**live, "Dashboard_Summary": {"properties": {"sheetId": 1001, "gridProperties": {"rowCount": 260, "columnCount": 8}}}}
         self.assertFalse(any(r.get("deleteDimension", {}).get("range", {}).get("sheetId") == 1001 for r in build_workbook_single_batch_ux_requests(contract, live_8col, dims, inquiry_rows=ipb)))
         self.assertIn("gridProperties(rowCount,columnCount", pmsg.META_FIELDS_QUERY)

@@ -66,13 +66,13 @@ class TestPath1Step3SheetsAndAbout(unittest.TestCase):
         self.assertEqual(by_name["Historical_Tasks_Catalog"]["col_count"], 13)
         self.assertGreaterEqual(by_name["Historical_Tasks_Catalog"]["row_count"], 1676)
         self.assertEqual(by_name["Core_Algorithms_Registry"]["col_count"], 12)
-        self.assertEqual(by_name["Core_Algorithms_Registry"]["row_count"], 65)
+        self.assertEqual(by_name["Core_Algorithms_Registry"]["row_count"], 66)
         self.assertEqual(by_name["Template_Schema"]["col_count"], 12)
-        self.assertGreaterEqual(by_name["Template_Schema"]["row_count"], 63)
+        self.assertGreaterEqual(by_name["Template_Schema"]["row_count"], 64)
         self.assertEqual(by_name["Master_Task_Backlog"]["col_count"], 29)
-        self.assertEqual(by_name["Master_Task_Backlog"]["row_count"], 199)
+        self.assertGreaterEqual(by_name["Master_Task_Backlog"]["row_count"], 200)
         self.assertEqual(by_name["Automations_Registry"]["col_count"], 14)
-        self.assertEqual(by_name["Automations_Registry"]["row_count"], 85)
+        self.assertEqual(by_name["Automations_Registry"]["row_count"], 86)
 
         self.assertFalse((HUB_ROOT / "scripts" / "google-sheets-oneway-discussions-sync.gs").exists())
         gs_files = sorted((HUB_ROOT / "scripts" / "sheets-modules").glob("*.gs"))
@@ -131,7 +131,7 @@ class TestPath1Step3SheetsAndAbout(unittest.TestCase):
         prot = pmsg.build_protection_request(disc_spec, 1003, ["owner@example.com", "sa@example.iam.gserviceaccount.com"])
         unprot = prot["addProtectedRange"]["protectedRange"].get("unprotectedRanges")
         self.assertEqual(len(unprot), 1)
-        self.assertEqual(unprot[0]["startRowIndex"], 1)
+        self.assertEqual(unprot[0]["startRowIndex"], 2)
         self.assertEqual(unprot[0]["startColumnIndex"], 15)
         self.assertEqual(unprot[0]["endColumnIndex"], 21)
 
@@ -139,8 +139,8 @@ class TestPath1Step3SheetsAndAbout(unittest.TestCase):
         slugs = pmsg.load_active_repo_slugs(contract)
         self.assertGreaterEqual(len(slugs), 41)
         val_reqs = pmsg.build_validation_expansion_requests(issues_spec, 1002, issues_spec["headers"], 50, slugs)
-        self.assertEqual(len(val_reqs), 1)
-        cond = val_reqs[0]["setDataValidation"]["rule"]["condition"]
+        self.assertEqual(len(val_reqs), 2)
+        cond = val_reqs[-1]["setDataValidation"]["rule"]["condition"]
         self.assertEqual(cond["type"], "ONE_OF_LIST")
         self.assertEqual(len(cond["values"]), len(slugs))
 

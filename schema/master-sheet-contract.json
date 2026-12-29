@@ -55,7 +55,7 @@
       "key_column": "TARGET_REPO",
       "data_path": "ledger/sheets/remediation_waves.json",
       "protection_mode": "WAVE_MERGE_TRIGGER_EXCEPTION",
-      "unprotected_a1": "P2:P",
+      "unprotected_a1": "P3:P",
       "preserve_cols": [],
       "preserve_formulas": true,
       "headers": [
@@ -141,7 +141,7 @@
       "key_column": "canonical_id",
       "data_path": "ledger/sheets/discussions_queue.json",
       "protection_mode": "SOCIAL_6COL_EXCEPTION",
-      "unprotected_a1": "P2:U",
+      "unprotected_a1": "P3:U",
       "publish_lock": "SHEET_PUBLISH_LOCKED",
       "preserve_cols": [
         15,

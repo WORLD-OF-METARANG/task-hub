@@ -55,7 +55,7 @@ def zone_b_bilingual_note(metric_key: str, r: int, sr: int = 0) -> str:
     return _reg(fp, f'"Live "&A{r}&"="&G{sr}&" | z="&TEXT(D{r},"0.00")&" ("&E{r}&")"')
 
 
-for _t1 in (32, 33, 34, 35):
+for _t1 in (32, 33, 34, 35, 38, 39):
     _zb0 = 3 + _t1
     for _off in (89, 90, 91):
         for _i, _mk in enumerate(("GPI", "CDR", "AOR", "TTFG", "BRI", "CCR", "DCR")):

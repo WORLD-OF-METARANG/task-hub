@@ -21,7 +21,7 @@ from sheets_compiler.remediation_waves_sync import ensure_twelve_tabs_and_order,
 from sheets_compiler.workbook_hover_notes import build_workbook_single_batch_ux_requests  # noqa: E402
 
 _ = build_protection_request
-_CLEAR_TABS = frozenset({"Dashboard_Summary", "Repo_Readmes_Master", "Template_Schema", "Master_Task_Backlog", "Automations_Registry"})
+_CLEAR_TABS = frozenset({"Dashboard_Summary", "DAO_Prompt_Votes", "Discussions_Queue", "Repo_Registry", "Issues_Queue", "Repo_Readmes_Master", "Org_Audit_Snapshots", "Contributors_Master", "Forensic_Bugs_Tracker", "Historical_Tasks_Catalog", "Core_Algorithms_Registry", "Template_Schema", "Master_Task_Backlog", "Automations_Registry"})
 META_FIELDS_QUERY = "?fields=sheets(properties(sheetId,title,index,gridProperties(rowCount,columnCount,hideGridlines,frozenRowCount)),protectedRanges(protectedRangeId,range,description,warningOnly,editors,unprotectedRanges),merges,charts(chartId,position,spec(hiddenDimensionStrategy)),rowGroups(range,depth,collapsed),conditionalFormats)"
 
 
@@ -157,7 +157,7 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
             if need_r > int(gp.get("rowCount", 0)) or need_c > int(gp.get("columnCount", 0)):
                 reqs.append({"updateSheetProperties": {"properties": {"sheetId": sheet_id, "gridProperties": {"rowCount": need_r, "columnCount": need_c}}, "fields": "gridProperties(rowCount,columnCount)"}})
             if title == "Master_Task_Backlog":
-                reqs.append({"repeatCell": {"range": {"sheetId": sheet_id, "startRowIndex": 1, "endRowIndex": need_r, "startColumnIndex": 9, "endColumnIndex": 20}, "cell": {}, "fields": "userEnteredFormat.numberFormat"}})
+                reqs.append({"repeatCell": {"range": {"sheetId": sheet_id, "startRowIndex": 2, "endRowIndex": need_r, "startColumnIndex": 9, "endColumnIndex": 20}, "cell": {}, "fields": "userEnteredFormat.numberFormat"}})
             reqs.extend(val_reqs)
             if reqs:
                 bst, _ = sheets_api_request("POST", spreadsheet_id, ":batchUpdate", token, {"requests": reqs})

@@ -1,10 +1,10 @@
 {
   "schema_version": "TELEMETRY_SCHEMA_V3",
   "active_repositories_count": 41,
-  "snapshot_at_utc": "2026-12-29T09:56:14Z",
+  "snapshot_at_utc": "2026-12-29T09:58:12Z",
   "forensic_summary": {
-    "total_tracked": 255,
-    "closed_verified": 93,
+    "total_tracked": 278,
+    "closed_verified": 116,
     "open_forensic": 162,
     "open_total": 168,
     "open_by_severity": {
@@ -2174,7 +2174,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "70dd40709a04a20574eccb4922e2e6aa210d82e9754b59ff17a73cc68edad49b",
+  "signals_sha256": "14d4028bf6cd7e1df87676e9dbdd0caf295d269a047c926f890170cbe01bff30",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
@@ -2628,7 +2628,9 @@
         "target_branch": "main",
         "gov_stage_11_flow": "direct->main",
         "open_pr_conflicts": [],
-        "rca_escalations": [],
+        "rca_escalations": [
+          "MR-RCA-TOKEN-PSC-36"
+        ],
         "ast_locked_symbols": [
           "ALG-TOK-01:releaseAnnual",
           "ALG-TOK-02:claimAirdrop"

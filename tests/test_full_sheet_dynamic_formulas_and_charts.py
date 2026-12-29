@@ -52,9 +52,9 @@ class TestFullSheetDynamicFormulasAndCharts(unittest.TestCase):
             rows = json.loads((HUB_ROOT / tab["data_path"]).read_text(encoding="utf-8"))["rows"]
             t_f = [str(c) for r in rows for c in r if isinstance(c, str) and c.startswith("=")]
             if tid in PURE_FACT_TAB_IDS:
-                self.assertEqual(len(t_f), 0, f"Pure fact tab {tid} emitted formula")
-            else:
-                self.assertGreater(len(t_f), 0, f"Computable tab {tid} missing formulas")
+                self.assertEqual(sum(1 for r in rows[1:] for c in r if str(c).startswith("=")), 0, tid)
+            if True:
+                self.assertGreater(len(t_f), 0, f"Tab {tid} missing monitor/data formulas")
                 for f in t_f:
                     self.assertIn(f, SEALED_CONSTANT_FROZENSET, tid)
                     self.assertEqual(f.count("("), f.count(")"), f"Unbalanced parens in {tid}: {f}")
@@ -90,14 +90,14 @@ class TestFullSheetDynamicFormulasAndCharts(unittest.TestCase):
         self.assertEqual(preserve_formulas([["h"], ["=NEW(A2)"]], [["h"], ["=STALE(A99)"]])[1][0], "=NEW(A2)")
         self.assertEqual((preserve_formulas([["h"], ["plain"]], [["h"], ["=USER_F(A2)"]])[1][0], preserve_formulas([["h"], ["+500 XP"]], [["h"], ["=+500 XP"]])[1][0]), ("=USER_F(A2)", "+500 XP"))
         up_spec = {"strategy": "UPSERT_BY_KEY", "key_column": "id", "headers": ["id", "f"]}
-        self.assertEqual(compute_tab_matrix(up_spec, {"headers": ["id", "f"], "rows": [["k1", "=FRESH(B2)"]]}, [["id", "f"], ["k1", "=OLD(B9)"]], [])[1][1], "=FRESH(B2)")
+        self.assertEqual(compute_tab_matrix(up_spec, {"headers": ["id", "f"], "rows": [["k1", "=FRESH(B2)"]]}, [["id", "f"], ["k1", "=OLD(B9)"]], [])[-1][1], "=FRESH(B2)")
         dao_spec = next(t for t in json.loads((HUB_ROOT / "schema/master-sheet-contract.json").read_text(encoding="utf-8"))["tabs"] if t["tab_id"] == "dao_prompt_votes")
         dao_p = json.loads((HUB_ROOT / "ledger/sheets/dao_prompt_votes.json").read_text(encoding="utf-8"))
-        dao = compute_tab_matrix(dao_spec, dao_p, [], [])[1:]
+        dao = [r for r in compute_tab_matrix(dao_spec, dao_p, [], [])[1:] if not str(r[0]).startswith("📊")]
         self.assertTrue({"GOV-WAVE-01", "WAVE-01"}.issubset({r[2] for r in dao}) and sum(int(r[9]) for r in dao if r[10] == "APPROVE") >= 152)
         self.assertTrue(all(str(r[11]).startswith("=IF(K") for r in dao))
         ar = json.loads((HUB_ROOT / "ledger/sheets/automations_registry.json").read_text(encoding="utf-8"))["rows"]
-        self.assertTrue(str(ar[0][1]).startswith('=IF(OR(ISNUMBER(SEARCH("TO_BUILD"'))
+        self.assertTrue(str(ar[1][1]).startswith('=IF(OR(ISNUMBER(SEARCH("TO_BUILD"'))
         rw_doc = json.loads((HUB_ROOT / "ledger/sheets/remediation_waves.json").read_text(encoding="utf-8"))
         ipb = json.loads((HUB_ROOT / "ledger/sheets/inquiry_prompt_bench.json").read_text(encoding="utf-8"))
         self.assertTrue(str(ipb["rows"][16][2]).startswith("=") and str(ipb["rows"][18][1]).startswith("="))
@@ -117,7 +117,7 @@ class TestFullSheetDynamicFormulasAndCharts(unittest.TestCase):
         self.assertEqual(set(inc_rows), {x["incident_id"] for x in json.loads((HUB_ROOT / "ledger/forensic-incident-lessons.json").read_text(encoding="utf-8"))["incidents"]})
         self.assertTrue(all(r[7] == "SELF_REMEDIATED" and str(r[8]).startswith("=IF(") and str(r[11]).startswith("=IFERROR(") for r in inc_rows.values()))
         d_map = {str(r[0]): r for r in json.loads((HUB_ROOT / "ledger/sheets/dashboard_summary.json").read_text(encoding="utf-8"))["rows"] if r}
-        self.assertEqual(d_map["forensic_incident_lessons_logged"][1], '=IFERROR(COUNTIF(Forensic_Bugs_Tracker!A2:A500,"INC-*"),0)')
+        self.assertEqual(d_map["forensic_incident_lessons_logged"][1], '=IFERROR(COUNTIF(Forensic_Bugs_Tracker!A3:A600,"INC-*"),0)')
         self.assertIn("Guardrails Active=", str(d_map["forensic_incident_lessons_logged"][2]))
         snaps = json.loads((HUB_ROOT / "ledger/sheets/org_audit_snapshots.json").read_text(encoding="utf-8"))["rows"]
         self.assertTrue(len(snaps) >= 1 and "INC_Guardrails=" in str(snaps[-1][11]))

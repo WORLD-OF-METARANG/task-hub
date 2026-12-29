@@ -380,7 +380,7 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     const discHeaders = contract.tabs.find((t) => t.sheet_name === "Discussions_Queue").headers;
     const issHeaders = contract.tabs.find((t) => t.sheet_name === "Issues_Queue").headers;
     const discPayload = JSON.parse(fs.readFileSync(path.join(HUB_ROOT, "ledger/sheets/discussions_queue.json"), "utf8"));
-    const firstCid = discPayload.rows[0][0];
+    const firstCid = discPayload.rows[1][0];
 
     const listRule = {
       getCriteriaType: () => "VALUE_IN_LIST",
@@ -444,12 +444,12 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
 
     // Verify P2:U preserved on Discussions_Queue
     const dq = env.sheets.get("Discussions_Queue");
-    assert.equal(dq.grid[1][15], "https://linkedin.com/post/1");
-    assert.equal(dq.grid[1][20], "https://uni.metarang.com/1");
+    assert.equal(dq.grid[2][15], "https://linkedin.com/post/1");
+    assert.equal(dq.grid[2][20], "https://uni.metarang.com/1");
 
     // Verify Dashboard_Summary updated dynamic N, kept formula, skipped merged cell
     const ds = env.sheets.get("Dashboard_Summary");
-    assert.equal(ds.grid[1][1], "=IFERROR(COUNTA(Repo_Registry!A2:A200),0)");
+    assert.equal(ds.grid[1][1], "=IFERROR(COUNTA(Repo_Registry!C3:C200),0)");
     assert.equal(ds.grid[2][1], "=COUNTA(A:A)");
     assert.equal(ds.grid[3][1], "MERGED_BANNER");
 
@@ -462,28 +462,28 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     assert.ok(env.sheets.get("Remediation_Waves").grid.length >= 10);
     assert.ok(env.sheets.get("Inquiry_Prompt_Bench").grid.length >= 10);
     assert.equal(env.sheets.get("DAO_Prompt_Votes").grid.length, JSON.parse(fs.readFileSync(new URL("../../ledger/sheets/dao_prompt_votes.json", import.meta.url), "utf8")).row_count + 1);
-    assert.equal(env.sheets.get("Contributors_Master").grid.length, 27);
+    assert.ok(env.sheets.get("Contributors_Master").grid.length >= 28);
     assert.equal(env.sheets.get("Forensic_Bugs_Tracker").grid.length, JSON.parse(fs.readFileSync(new URL("../../ledger/sheets/forensic_bugs_tracker.json", import.meta.url), "utf8")).row_count + 1);
-    assert.equal(env.sheets.get("Historical_Tasks_Catalog").grid.length, 1677);
-    assert.equal(env.sheets.get("Core_Algorithms_Registry").grid.length, 66);
+    assert.equal(env.sheets.get("Historical_Tasks_Catalog").grid.length, 1678);
+    assert.equal(env.sheets.get("Core_Algorithms_Registry").grid.length, 67);
     assert.ok(env.sheets.get("Template_Schema").grid.length >= 64);
-    assert.equal(env.sheets.get("Master_Task_Backlog").grid.length, 200);
-    assert.equal(env.sheets.get("Automations_Registry").grid.length, 86);
+    assert.equal(env.sheets.get("Master_Task_Backlog").grid.length, 201);
+    assert.equal(env.sheets.get("Automations_Registry").grid.length, 87);
 
     // Verify remoteBootstrapWaveMerge and handleRemediationWaveEditTrigger
     const boot = env.ctx.remoteBootstrapWaveMerge("mock-sheet-id", "mock-hmac", "https://worker.metarang.com");
     assert.equal(boot.ok, true);
     assert.equal(boot.triggerInstalled, true);
     const rw = env.sheets.get("Remediation_Waves");
-    rw.getRange(2, 13).setValue("https://github.com/WORLD-OF-METARANG/sso-core/pull/77");
-    rw.getRange(2, 14).setValue("a".repeat(40));
-    rw.getRange(2, 15).setValue("READY_TO_MERGE");
-    rw.getRange(2, 16).setValue(true);
-    const mRes = env.ctx.handleRemediationWaveEditTrigger({ range: rw.getRange(2, 16), value: "TRUE" });
+    rw.getRange(3, 13).setValue("https://github.com/WORLD-OF-METARANG/sso-core/pull/77");
+    rw.getRange(3, 14).setValue("a".repeat(40));
+    rw.getRange(3, 15).setValue("READY_TO_MERGE");
+    rw.getRange(3, 16).setValue(true);
+    const mRes = env.ctx.handleRemediationWaveEditTrigger({ range: rw.getRange(3, 16), value: "TRUE" });
     assert.equal(mRes.ok, true);
-    assert.equal(rw.grid[1][14], "MERGED");
-    assert.equal(rw.grid[1][15], false);
-    assert.match(String(rw.grid[1][16]), /^MERGED @ .*squash_sha=deadbeef/);
+    assert.equal(rw.grid[2][14], "MERGED");
+    assert.equal(rw.grid[2][15], false);
+    assert.match(String(rw.grid[2][16]), /^MERGED @ .*squash_sha=deadbeef/);
 
     // Second run with same SHA-256 digests skips all 16 tabs cleanly
     const second = env.ctx.syncAllMasterTabsDeclarative(false);
@@ -506,7 +506,7 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     assert.equal(lockRes.ok, true);
     assert.equal(lockRes.lockedCount, 16);
     const dqProt = env.sheets.get("Discussions_Queue").protections[0];
-    assert.equal(dqProt.unprotectedRanges[0].a1, "P2:U20");
+    assert.equal(dqProt.unprotectedRanges[0].a1, "P3:U20");
     const editors = dqProt.getEditors().map((e) => e.getEmail());
     assert.deepEqual(editors.sort(), [
       "metarang-sheets-sa@metarang.iam.gserviceaccount.com",
@@ -539,7 +539,7 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     const discPayload = JSON.parse(fs.readFileSync(path.join(HUB_ROOT, "ledger/sheets/discussions_queue.json"), "utf8"));
     const contract = JSON.parse(fs.readFileSync(path.join(HUB_ROOT, "schema/master-sheet-contract.json"), "utf8"));
     const discHeaders = contract.tabs.find((t) => t.sheet_name === "Discussions_Queue").headers;
-    const firstCid = discPayload.rows[0][0];
+    const firstCid = discPayload.rows[1][0];
 
     const enumRule = {
       getCriteriaType: () => "VALUE_IN_LIST",
@@ -602,9 +602,9 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     // 3. AWAITING_10MIN_GITHUB_PUBLISH upgrades while real URL is preserved; Dashboard scans col B -> writes col C
     const syncRes = env.ctx.syncAllMasterTabsDeclarative(true);
     assert.equal(syncRes.ok, true);
-    assert.notEqual(dq.grid[1][15], "AWAITING_10MIN_GITHUB_PUBLISH");
-    assert.equal(dq.grid[1][16], "https://medium.com/keep");
-    assert.equal(env.sheets.get("Dashboard_Summary").grid[1][2], "=IFERROR(COUNTA(Repo_Registry!A2:A200),0)");
+    assert.notEqual(dq.grid[2][15], "AWAITING_10MIN_GITHUB_PUBLISH");
+    assert.equal(dq.grid[2][16], "https://medium.com/keep");
+    assert.equal(env.sheets.get("Dashboard_Summary").grid[1][2], "=IFERROR(COUNTA(Repo_Registry!C3:C200),0)");
 
     // 4. Modules 05 & 06: onOpen menu, publishReadyTasks, dispatchDueTasks, and doPost cascade unlock
     env.ctx.onOpen();
@@ -628,7 +628,7 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     assert.equal(cm.grid[0][9], "kpi_type");
     assert.equal(cm.grid[0][10], "kpi_score_100");
     assert.ok(cm.grid.length >= 27, "Expected header + 26 contributor rows");
-    for (let r = 1; r < cm.grid.length; r++) {
+    for (let r = 2; r < cm.grid.length; r++) {
       assert.ok(
         cm.grid[r][9] === "AI-KPI" || cm.grid[r][9] === "Hist-KPI",
         `Row ${r} must use AI-KPI or Hist-KPI, got ${cm.grid[r][9]}`

@@ -437,6 +437,16 @@
       "ack_comment_url": "https://github.com/WORLD-OF-METARANG/core-microservices/issues/272#issuecomment-8091046137",
       "supersedes": [],
       "triaged_at": "2026-12-26T10:42:57Z"
+    },
+    "RCA-TOKEN-PSC-36": {
+      "rca_id": "RCA-TOKEN-PSC-36",
+      "task_uid": "MR-RCA-TOKEN-PSC-36",
+      "source_issue": "WORLD-OF-METARANG/token-psc#36",
+      "master_issue_number": 255,
+      "master_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/255",
+      "quarantine_state": "STAGE_TRIAGE_QUARANTINED",
+      "public_bugs_discussion_suppressed": true,
+      "triaged_at": "2026-12-29T09:58:00Z"
     }
   }
 }

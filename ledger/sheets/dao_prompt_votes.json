@@ -17,9 +17,24 @@
     "EFFECTIVE_VOTE_UNITS",
     "VOTED_AT_UTC"
   ],
-  "row_count": 3,
+  "row_count": 4,
   "col_count": 13,
   "rows": [
+    [
+      "📊 BOT-1002-MONITOR",
+      "=COUNTA(A3:A200)",
+      "=IFERROR(COUNTUNIQUE(C3:C200),0)",
+      "",
+      "",
+      "",
+      "",
+      "=IFERROR(MAX(H3:H200),0)",
+      "",
+      "=IFERROR(SUM(J3:J200),0)",
+      "=\"Approve=\"&COUNTIF(K3:K200,\"APPROVE\")",
+      "=IFERROR(SUM(L3:L200),0)",
+      "=IFERROR(INDEX(M3:M200,1),\"LIVE\")"
+    ],
     [
       "VOTE-GOV-WAVE-01-HOSSEINQADIRI",
       "PROMPT-GOV-WAVE-01",
@@ -32,7 +47,7 @@
       "L6 (Merchant)",
       76,
       "APPROVE",
-      "=IF(K2=\"APPROVE\",J2,IF(K2=\"VETO\",-J2,0))",
+      "=IF(K3=\"APPROVE\",J3,IF(K3=\"VETO\",-J3,0))",
       "2026-12-27T14:35:03Z"
     ],
     [
@@ -47,7 +62,7 @@
       "L6 (Merchant)",
       76,
       "APPROVE",
-      "=IF(K3=\"APPROVE\",J3,IF(K3=\"VETO\",-J3,0))",
+      "=IF(K4=\"APPROVE\",J4,IF(K4=\"VETO\",-J4,0))",
       "2026-12-28T22:44:17Z"
     ],
     [
@@ -62,9 +77,9 @@
       "L6 (Merchant)",
       76,
       "APPROVE",
-      "=IF(K4=\"APPROVE\",J4,IF(K4=\"VETO\",-J4,0))",
+      "=IF(K5=\"APPROVE\",J5,IF(K5=\"VETO\",-J5,0))",
       "2026-12-27T12:44:39Z"
     ]
   ],
-  "sha256": "fdd66c5a0afee25f05e5e672e3614916d38b20bf987a34ce8e14d4e5ee095166"
+  "sha256": "3d512d8f290fdf6243a5da0ee662369326627548560cd064c39dc0947e269442"
 }

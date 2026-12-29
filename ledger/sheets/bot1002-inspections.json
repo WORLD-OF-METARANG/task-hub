@@ -1,0 +1,228 @@
+{
+  "schema_version": "1.0.0",
+  "bot_id": "BOT-1002",
+  "freshness_sla_minutes": 45,
+  "latest": {
+    "bot_id": "BOT-1002",
+    "inspected_at_utc": "2026-12-29T09:58:17Z",
+    "freshness_sla_minutes": 45,
+    "verdict": "VERIFIED_FRESH (16/16)",
+    "ok": true,
+    "tabs_verified": "16/16",
+    "max_abs_delta": 0,
+    "formula_error_count": 0,
+    "formula_errors": [],
+    "wave_isolation": {
+      "ok": true,
+      "violations": [],
+      "active_waves": {
+        "GOV-WAVE-01": [
+          "task-hub"
+        ],
+        "GOV-WAVE-02": [
+          "audit-engine",
+          "core-algorithms",
+          "code-graph"
+        ],
+        "GOV-WAVE-03": [
+          "multiverse-foundation",
+          "dao-governance"
+        ],
+        "GOV-WAVE-04": [
+          "github-bale-router",
+          "metarang-media"
+        ],
+        "WAVE-01": [
+          "core-microservices",
+          "sso-core",
+          "faqhub-api"
+        ],
+        "WAVE-02": [
+          "blockchain-abi",
+          "shared-sdk",
+          "app-reactjs"
+        ],
+        "WAVE-03": [
+          "map-api",
+          "ai-mcp-server",
+          "ai-npc-engine"
+        ],
+        "WAVE-04": [
+          "i18n-engine",
+          "ui-ux",
+          "sso-web"
+        ],
+        "WAVE-05": [
+          "world-3d-client",
+          "assets-3d-models",
+          "world-3d-server"
+        ],
+        "WAVE-06": [
+          "shop-3d-api",
+          "map-web",
+          "shop-3d-web"
+        ],
+        "WAVE-07": [
+          "contracts-citizen-levels",
+          "contracts-sovereign-assets",
+          "token-psd"
+        ],
+        "WAVE-08": [
+          "token-psc",
+          "web-nextjs",
+          "faqhub-web"
+        ],
+        "WAVE-09": [
+          "admin-panel",
+          "defi-uniswap-liquidity"
+        ],
+        "WAVE-10": [
+          "geo-maps",
+          "security-http3-api"
+        ]
+      },
+      "first_active_wave": "GOV-WAVE-01"
+    },
+    "tabs": [
+      {
+        "tab_id": "dashboard_summary",
+        "sheet_name": "Dashboard_Summary",
+        "row2_monitor_ok": true,
+        "expected_rows": 136,
+        "observed_rows": 136,
+        "delta": 0
+      },
+      {
+        "tab_id": "remediation_waves",
+        "sheet_name": "Remediation_Waves",
+        "row2_monitor_ok": true,
+        "expected_rows": 36,
+        "observed_rows": 36,
+        "delta": 0
+      },
+      {
+        "tab_id": "inquiry_prompt_bench",
+        "sheet_name": "Inquiry_Prompt_Bench",
+        "row2_monitor_ok": true,
+        "expected_rows": 22,
+        "observed_rows": 22,
+        "delta": 0
+      },
+      {
+        "tab_id": "dao_prompt_votes",
+        "sheet_name": "DAO_Prompt_Votes",
+        "row2_monitor_ok": true,
+        "expected_rows": 3,
+        "observed_rows": 3,
+        "delta": 0
+      },
+      {
+        "tab_id": "discussions_queue",
+        "sheet_name": "Discussions_Queue",
+        "row2_monitor_ok": true,
+        "expected_rows": 408,
+        "observed_rows": 408,
+        "delta": 0
+      },
+      {
+        "tab_id": "repo_registry",
+        "sheet_name": "Repo_Registry",
+        "row2_monitor_ok": true,
+        "expected_rows": 41,
+        "observed_rows": 41,
+        "delta": 0
+      },
+      {
+        "tab_id": "issues_queue",
+        "sheet_name": "Issues_Queue",
+        "row2_monitor_ok": true,
+        "expected_rows": 132,
+        "observed_rows": 132,
+        "delta": 0
+      },
+      {
+        "tab_id": "repo_readmes_master",
+        "sheet_name": "Repo_Readmes_Master",
+        "row2_monitor_ok": true,
+        "expected_rows": 41,
+        "observed_rows": 41,
+        "delta": 0
+      },
+      {
+        "tab_id": "org_audit_snapshots",
+        "sheet_name": "Org_Audit_Snapshots",
+        "row2_monitor_ok": true,
+        "expected_rows": 1,
+        "observed_rows": 1,
+        "delta": 0
+      },
+      {
+        "tab_id": "contributors_master",
+        "sheet_name": "Contributors_Master",
+        "row2_monitor_ok": true,
+        "expected_rows": 26,
+        "observed_rows": 26,
+        "delta": 0
+      },
+      {
+        "tab_id": "forensic_bugs_tracker",
+        "sheet_name": "Forensic_Bugs_Tracker",
+        "row2_monitor_ok": true,
+        "expected_rows": 278,
+        "observed_rows": 278,
+        "delta": 0
+      },
+      {
+        "tab_id": "historical_tasks_catalog",
+        "sheet_name": "Historical_Tasks_Catalog",
+        "row2_monitor_ok": true,
+        "expected_rows": 1676,
+        "observed_rows": 1676,
+        "delta": 0
+      },
+      {
+        "tab_id": "core_algorithms_registry",
+        "sheet_name": "Core_Algorithms_Registry",
+        "row2_monitor_ok": true,
+        "expected_rows": 65,
+        "observed_rows": 65,
+        "delta": 0
+      },
+      {
+        "tab_id": "template_schema",
+        "sheet_name": "Template_Schema",
+        "row2_monitor_ok": true,
+        "expected_rows": 72,
+        "observed_rows": 72,
+        "delta": 0
+      },
+      {
+        "tab_id": "master_task_backlog",
+        "sheet_name": "Master_Task_Backlog",
+        "row2_monitor_ok": true,
+        "expected_rows": 199,
+        "observed_rows": 199,
+        "delta": 0
+      },
+      {
+        "tab_id": "automations_registry",
+        "sheet_name": "Automations_Registry",
+        "row2_monitor_ok": true,
+        "expected_rows": 85,
+        "observed_rows": 85,
+        "delta": 0
+      }
+    ],
+    "inspection_sha256": "5ac86d7a005b322310d33518ab9a45c027bfa52f4b59c1d14fff4d3ff30c46b3"
+  },
+  "history": [
+    {
+      "inspected_at_utc": "2026-12-29T09:58:17Z",
+      "verdict": "VERIFIED_FRESH (16/16)",
+      "tabs_verified": "16/16",
+      "max_abs_delta": 0,
+      "formula_error_count": 0,
+      "inspection_sha256": "5ac86d7a005b322310d33518ab9a45c027bfa52f4b59c1d14fff4d3ff30c46b3"
+    }
+  ]
+}

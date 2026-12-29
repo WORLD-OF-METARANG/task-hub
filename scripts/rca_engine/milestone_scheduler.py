@@ -121,7 +121,11 @@ def schedule_rca_escalation(
     master_body = build_master_issue_body(candidate, blueprint, hub_ms)
     reg_by_name = {r["name"]: r for r in load_active_repo_registry()}
     layer = str((reg_by_name.get(issue["repo"]) or {}).get("layer") or "backend")
-    master_labels = ["bug", DOMAIN_BY_LAYER.get(layer, "domain:devops"), "tier:L3-advanced", "track:open-source", "tech:aligned", "stage:in-progress"]
+    rep_prof = candidate.get("reporter_profile") or issue.get("reporter_profile") or {}
+    assoc = str(issue.get("author_association") or "").strip().upper()
+    is_verified_member = bool(rep_prof.get("citizen_id") or rep_prof.get("is_verified_inspector") or str(rep_prof.get("claim_status") or "").lower() == "verified" or assoc in {"OWNER", "MEMBER", "COLLABORATOR"} or candidate.get("bot1001_verified"))
+    stage_lbl = "stage:in-progress" if is_verified_member else "stage:triage"
+    master_labels = ["bug", DOMAIN_BY_LAYER.get(layer, "domain:devops"), "tier:L3-advanced", "track:open-source", "tech:aligned", stage_lbl]
     if len(blueprint["execution_order_upstream_first"]) > 1:
         master_labels.append("cross:dual-repo")
 
@@ -170,6 +174,8 @@ def schedule_rca_escalation(
         "hub_milestone": hub_ms, "repo_milestone": repo_ms,
         "sub_issues": sub_issues_created,
         "ack_comment_url": c_res.get("html_url") if c_st in {200, 201} else None,
+        "quarantine_state": "VERIFIED_ACTIVE" if is_verified_member else "STAGE_TRIAGE_QUARANTINED",
+        "public_bugs_discussion_suppressed": not is_verified_member,
         "supersedes": candidate.get("supersedes") or [],
         "triaged_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }

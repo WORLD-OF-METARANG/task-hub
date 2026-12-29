@@ -5,7 +5,7 @@
   "pr_ref": "WORLD-OF-METARANG/task-hub#226",
   "issue_ref": "WORLD-OF-METARANG/task-hub#225",
   "recorded_by_citizen_id": "HM-2000001",
-  "recorded_at_utc": "2026-12-29T07:52:00Z",
+  "recorded_at_utc": "2026-12-29T08:58:00Z",
   "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
   "incidents": [
     {
@@ -260,6 +260,17 @@
       "mistake": "Relying solely on single-shot webhook writes for merged-PR XP completions, new issues, and Org Discussions drops records (`#239..#252`, `#255`, Discussions `#418..#423`) whenever transient `GH006` locks or runner hiccups occur.",
       "lesson": "Complement event-driven webhook writes with deterministic GitHub-to-Ledger backfill and a 30-minute / post-merge `BOT-1002` GitHub-vs-Sheet `Row 2` parity inspector enforcing a 45-minute auto-heal SLA.",
       "guardrail": "Enforce deterministic GitHub-to-Ledger backfill (`MR-BUG-SH-XP-DISC-BACKFILL-01`) and periodic `BOT-1002` GitHub-vs-Sheet parity audit & auto-backfill (`MR-BUG-SH-BOT1002-INSPECTOR-01`)."
+    },
+    {
+      "incident_id": "INC-24",
+      "title": "Cross-Layer Tier-0 Governance Wave Chunking & Stale MERGED Carry-Over on Active Signal Repos",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-BUG-SH-16TAB-TOP-MONITOR-01",
+      "pr_ref": "M05_GOV25B_WAVE_ISOLATION",
+      "mistake": "Chunking Tier-0 control-plane repositories across constitutional sublayers mixed L0 (task-hub) with L1 (audit-engine, core-algorithms) and scrambled DAO-voted GOV-WAVE-02 ([audit-engine, core-algorithms, code-graph]), while wave_execution_state carried historical MERGED status onto rows with newly opened findings.",
+      "lesson": "Partition Tier-0 Governance Waves strictly by canonical constitutional sublayer (GOV-WAVE-01=L0, GOV-WAVE-02=L1, GOV-WAVE-03=L2a, GOV-WAVE-04=L2b) honoring DAO-voted coupled_repos, and scrub historical MERGED carry-over whenever open_findings_count > 0 or open REGISTERED_TASK_UIDS exist.",
+      "guardrail": "Enforce wave_layer_policy.py sublayer isolation and anti-stale-merge scrubbing across wave_signal_reconciler.py, remediation_waves_tab.py, remediation_waves_sync.py, and bot1002_parity_engine.py."
     }
   ]
 }

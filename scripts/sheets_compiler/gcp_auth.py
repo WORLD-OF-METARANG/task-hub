@@ -192,11 +192,12 @@ def build_validation_expansion_requests(
         if col_name not in headers:
             continue
         col_idx = headers.index(col_name)
+        reqs.append({"setDataValidation": {"range": {"sheetId": int(sheet_id), "startRowIndex": 0, "endRowIndex": 2, "startColumnIndex": col_idx, "endColumnIndex": col_idx + 1}}})
         reqs.append({
             "setDataValidation": {
                 "range": {
                     "sheetId": int(sheet_id),
-                    "startRowIndex": 1,
+                    "startRowIndex": 2,
                     "endRowIndex": end_row,
                     "startColumnIndex": col_idx,
                     "endColumnIndex": col_idx + 1,

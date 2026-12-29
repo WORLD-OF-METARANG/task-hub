@@ -25,6 +25,7 @@ from sheets_compiler.operational_tabs import build_automations_registry_rows, bu
 from sheets_compiler.probabilistic_engine import run_probabilistic_telemetry  # noqa: E402
 from sheets_compiler.remediation_waves_tab import build_remediation_waves_rows, load_wave_execution_state  # noqa: E402
 from sheets_compiler.wave_signal_reconciler import reconcile_signals_and_waves  # noqa: E402
+from sheets_compiler.tab_top_monitors import prepend_all_tabular_monitors  # noqa: E402
 from sheets_compiler.workbook_tab_formulas import apply_compiled_workbook_formulas  # noqa: E402
 
 ORG_NAME = "WORLD-OF-METARANG"
@@ -57,7 +58,7 @@ def compile_sheets_manifest(org_root: Path | None = None, allow_network: bool = 
     algo_doc, dossier_index = _load_json(root / "core-algorithms/catalog/algorithms-registry.json"), _load_json(root / "audit-engine/catalog/dossier-url-index.json")
     if not dossier_index.get("repositories"):
         prev_fbt = _load_json(HUB_ROOT / "ledger/sheets/forensic_bugs_tracker.json")
-        dossier_index = {"repositories": {str(r[4]): {"dossier_url": str(r[12])} for r in (prev_fbt.get("rows") or []) if len(r) > 12 and r[4] and not str(r[0]).startswith("INC-")}}
+        dossier_index = {"repositories": {str(r[4]): {"dossier_url": str(r[12])} for r in (prev_fbt.get("rows") or []) if len(r) > 12 and r[4] and not str(r[0]).startswith(("INC-", "📊"))}}
 
     now_iso = str(audit_summary_doc.get("generated_at") or contrib_doc.get("updated_at_utc") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     allowed_domains = list(contract.get("allowed_issue_domains") or [])
@@ -67,7 +68,7 @@ def compile_sheets_manifest(org_root: Path | None = None, allow_network: bool = 
     readme_rows, snap_rows = build_readmes_and_audit_rows(org_audit_doc, audit_summary_doc, n_repos, now_iso, incidents_doc=incidents_doc)
     forensic_rows = build_forensic_bugs_rows(forensic_doc, dispatch_doc, accountability_doc, rca_doc, dossier_index, comp_doc=comp_doc, tasks_doc=tasks_doc, incidents_doc=incidents_doc)
     hist_rows = build_historical_tasks_rows(hist_doc)
-    algo_rows = build_core_algorithms_rows(algo_doc, org_root=root) if algo_doc.get("algorithms") else list(_load_json(HUB_ROOT / "ledger/sheets/core_algorithms_registry.json").get("rows") or [])
+    algo_rows = build_core_algorithms_rows(algo_doc, org_root=root) if algo_doc.get("algorithms") else [r for r in (_load_json(HUB_ROOT / "ledger/sheets/core_algorithms_registry.json").get("rows") or []) if r and not str(r[0]).startswith("📊")]
     signals = collect_live_governance_signals(HUB_ROOT, root, reg_doc, forensic_rows, tasks_doc, hb_spec, now_iso, check_only=True)
     telemetry = run_probabilistic_telemetry(signals, reg_doc, tasks_doc, comp_doc, org_audit_doc, audit_summary_doc, algo_rows, hist_rows)
     preflight = build_auto_rca_preflight(HUB_ROOT, root, reg_doc, signals, algo_rows)
@@ -87,7 +88,9 @@ def compile_sheets_manifest(org_root: Path | None = None, allow_network: bool = 
         "master_task_backlog": build_master_task_backlog_rows(backlog_doc, tasks_doc, comp_doc, n_repos),
         "automations_registry": build_automations_registry_rows(auto_reg_doc, hb_spec, gas_health_doc, preflight, n_repos, now_iso),
     }
-    apply_compiled_workbook_formulas(rows_by_tab, {t['tab_id']: list(t['headers']) for t in (contract.get('tabs') or [])})
+    hdr_map = {t['tab_id']: list(t['headers']) for t in (contract.get('tabs') or [])}
+    prepend_all_tabular_monitors(rows_by_tab, hdr_map)
+    apply_compiled_workbook_formulas(rows_by_tab, hdr_map)
     if not check_only:
         (HUB_ROOT / "ledger/sheets").mkdir(parents=True, exist_ok=True)
     manifest_tabs: list[dict[str, Any]] = []

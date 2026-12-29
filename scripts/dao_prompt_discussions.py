@@ -83,7 +83,7 @@ def tally_discussion_votes(wave_id: str, disc_node: dict[str, Any], prompt_sha: 
 
 def publish_and_tally_dao_prompts(hub_root: Path = HUB_ROOT, token: str = "", wave_id: str = "", allow_network: bool = True, gql_fn=None, tally_only: bool = False) -> dict[str, Any]:
     if allow_network and token and gql_fn is None and not tally_only: collect_governance_plane_audit(hub_root, hub_root.parent, token=token)
-    rw_rows = (json.loads((hub_root / "ledger/sheets/remediation_waves.json").read_text(encoding="utf-8")).get("rows") or []) if (hub_root / "ledger/sheets/remediation_waves.json").is_file() else []
+    rw_rows = [r for r in ((json.loads((hub_root / "ledger/sheets/remediation_waves.json").read_text(encoding="utf-8")).get("rows") or []) if (hub_root / "ledger/sheets/remediation_waves.json").is_file() else []) if r and not str(r[0]).startswith("📊")]
     questions = list((json.loads((hub_root / "ledger/inquiry_questions_bank.json").read_text(encoding="utf-8")).get("questions") or [])) if (hub_root / "ledger/inquiry_questions_bank.json").is_file() else []
     ipb_rows = (json.loads((hub_root / "ledger/sheets/inquiry_prompt_bench.json").read_text(encoding="utf-8")).get("rows") or []) if (hub_root / "ledger/sheets/inquiry_prompt_bench.json").is_file() else []
     top_wid = str(rw_rows[0][0]) if (rw_rows and rw_rows[0]) else "WAVE-01"

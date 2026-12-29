@@ -119,7 +119,8 @@ jobs:
           open_or_update_fallback_pr() {
             local branch="chore/auto-rebuild-science-resume"
             echo "::notice::Direct push to main rejected by branch protection (GH006); publishing to ${branch} and opening/updating governance PR."
-            git push --force origin "HEAD:refs/heads/${branch}"
+            git commit --amend -s -m "${title}"
+          git push --force origin "HEAD:refs/heads/${branch}"
             local existing_num
             existing_num=$(gh pr list --repo "${GITHUB_REPOSITORY}" --head "${branch}" --base main --state open --json number --jq '.[0].number // empty')
             local pr_title="chore(hub): auto-sync templates, science index and verified resumes"
@@ -162,7 +163,8 @@ jobs:
               git reset --hard origin/main
             fi
 
-            run_rebuild
+            PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/sheets_compiler/github_parity_backfill.py || true
+        run_rebuild
 
             EXISTING_PATHS=()
             for p in "${STAGE_PATHS[@]}"; do
