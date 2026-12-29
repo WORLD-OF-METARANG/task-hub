@@ -2952,7 +2952,8 @@
       "dossier_ref": "WORLD-OF-METARANG/audit-engine/catalog/ai-mcp-graph/code-graph/FORENSIC_DOSSIER.md",
       "hub_title": "[MR-FIX-CODEGR-SEC-CG-01] SEC-CG-01 (code-graph) | رزومه بین الملل متن باز",
       "sub_title": "[MR-FIX-CODEGR-SEC-CG-01] Fix SEC-CG-01: SEC-CG-01",
-      "summary_en": "SEC-CG-01"
+      "summary_en": "SEC-CG-01",
+      "status": "COMPLETED"
     },
     {
       "finding_id": "SEC-CG-03",
@@ -2976,7 +2977,8 @@
       "dossier_ref": "WORLD-OF-METARANG/audit-engine/catalog/ai-mcp-graph/code-graph/FORENSIC_DOSSIER.md",
       "hub_title": "[MR-FIX-CODEGR-SEC-CG-03] SEC-CG-03 (code-graph) | رزومه بین الملل متن باز",
       "sub_title": "[MR-FIX-CODEGR-SEC-CG-03] Fix SEC-CG-03: SEC-CG-03",
-      "summary_en": "SEC-CG-03"
+      "summary_en": "SEC-CG-03",
+      "status": "COMPLETED"
     },
     {
       "finding_id": "SEC-CG-04",
@@ -3000,7 +3002,8 @@
       "dossier_ref": "WORLD-OF-METARANG/audit-engine/catalog/ai-mcp-graph/code-graph/FORENSIC_DOSSIER.md",
       "hub_title": "[MR-FIX-CODEGR-SEC-CG-04] SEC-CG-04 (code-graph) | رزومه بین الملل متن باز",
       "sub_title": "[MR-FIX-CODEGR-SEC-CG-04] Fix SEC-CG-04: SEC-CG-04",
-      "summary_en": "SEC-CG-04"
+      "summary_en": "SEC-CG-04",
+      "status": "COMPLETED"
     },
     {
       "finding_id": "SEC-CG-05",
@@ -3024,7 +3027,8 @@
       "dossier_ref": "WORLD-OF-METARANG/audit-engine/catalog/ai-mcp-graph/code-graph/FORENSIC_DOSSIER.md",
       "hub_title": "[MR-FIX-CODEGR-SEC-CG-05] SEC-CG-05 (code-graph) | رزومه بین الملل متن باز",
       "sub_title": "[MR-FIX-CODEGR-SEC-CG-05] Fix SEC-CG-05: SEC-CG-05",
-      "summary_en": "SEC-CG-05"
+      "summary_en": "SEC-CG-05",
+      "status": "COMPLETED"
     },
     {
       "finding_id": "SEC-MCP-03",
@@ -3496,7 +3500,8 @@
       "dossier_ref": "WORLD-OF-METARANG/audit-engine/catalog/architecture-topology/core-algorithms/FORENSIC_DOSSIER.md",
       "hub_title": "[MR-FIX-COREAL-SEC-CA-01] SEC-CA-01 (core-algorithms) | رزومه بین الملل متن باز",
       "sub_title": "[MR-FIX-COREAL-SEC-CA-01] Fix SEC-CA-01: SEC-CA-01",
-      "summary_en": "SEC-CA-01"
+      "summary_en": "SEC-CA-01",
+      "status": "COMPLETED"
     },
     {
       "finding_id": "SEC-CA-02",
@@ -3520,7 +3525,8 @@
       "dossier_ref": "WORLD-OF-METARANG/audit-engine/catalog/architecture-topology/core-algorithms/FORENSIC_DOSSIER.md",
       "hub_title": "[MR-FIX-COREAL-SEC-CA-02] SEC-CA-02 (core-algorithms) | رزومه بین الملل متن باز",
       "sub_title": "[MR-FIX-COREAL-SEC-CA-02] Fix SEC-CA-02: SEC-CA-02",
-      "summary_en": "SEC-CA-02"
+      "summary_en": "SEC-CA-02",
+      "status": "COMPLETED"
     },
     {
       "finding_id": "SEC-CA-03",
@@ -4864,7 +4870,8 @@
       "dossier_ref": "WORLD-OF-METARANG/audit-engine/catalog/ai-mcp-graph/code-graph/FORENSIC_DOSSIER.md",
       "hub_title": "[MR-FIX-CODEGR-SEC-CG-06] SEC-CG-06 (code-graph) | رزومه بین الملل متن باز",
       "sub_title": "[MR-FIX-CODEGR-SEC-CG-06] Fix SEC-CG-06: SEC-CG-06",
-      "summary_en": "SEC-CG-06"
+      "summary_en": "SEC-CG-06",
+      "status": "COMPLETED"
     },
     {
       "finding_id": "SEC-DEFI-03",

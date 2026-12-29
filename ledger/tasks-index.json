@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-29T19:13:36.095Z",
+  "updated_at": "2026-12-29T19:24:46Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -3910,14 +3910,15 @@
       "tier": "L4-architect",
       "base_score": 1400,
       "template_version": "v2.3.0",
-      "stage": "backlog",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [
         "MR-AUDIT-REM-05"
       ],
       "issue_number": 279,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/279",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-FIX-CODEGR-SEC-CG-03",
@@ -3929,14 +3930,15 @@
       "tier": "L3-advanced",
       "base_score": 700,
       "template_version": "v2.3.0",
-      "stage": "dispatched",
+      "stage": "completed",
       "parent_hub_issue": 81,
       "parent_hub_uid": "MR-AUDIT-REM-05",
       "depends_on": [
         "MR-AUDIT-REM-05"
       ],
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/code-graph/issues/15",
-      "sub_issue_number": 15
+      "sub_issue_number": 15,
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-FIX-CODEGR-SEC-CG-04",
@@ -3946,14 +3948,15 @@
       "tier": "L3-advanced",
       "base_score": 700,
       "template_version": "v2.3.0",
-      "stage": "backlog",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [
         "MR-AUDIT-REM-05"
       ],
       "issue_number": 281,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/281",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-FIX-CODEGR-SEC-CG-05",
@@ -3963,14 +3966,15 @@
       "tier": "L3-advanced",
       "base_score": 700,
       "template_version": "v2.3.0",
-      "stage": "backlog",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [
         "MR-AUDIT-REM-05"
       ],
       "issue_number": 282,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/282",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-FIX-AIMCPS-SEC-MCP-03",
@@ -4322,7 +4326,7 @@
       "tier": "L3-advanced",
       "base_score": 700,
       "template_version": "v2.3.0",
-      "stage": "in-progress",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [
         "MR-AUDIT-REM-05"
@@ -4330,7 +4334,7 @@
       "issue_number": 274,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/274",
       "source": "google-sheets",
-      "hub_status": "IN_PROGRESS"
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-FIX-COREAL-SEC-CA-02",
@@ -4340,7 +4344,7 @@
       "tier": "L3-advanced",
       "base_score": 700,
       "template_version": "v2.3.0",
-      "stage": "in-progress",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [
         "MR-AUDIT-REM-05"
@@ -4348,7 +4352,7 @@
       "issue_number": 275,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/275",
       "source": "google-sheets",
-      "hub_status": "IN_PROGRESS"
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-FIX-COREAL-SEC-CA-03",
@@ -5384,14 +5388,15 @@
       "tier": "L3-advanced",
       "base_score": 700,
       "template_version": "v2.3.0",
-      "stage": "backlog",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [
         "MR-AUDIT-REM-05"
       ],
       "issue_number": 283,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/283",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-FIX-DEFIUN-SEC-DEFI-03",
@@ -5847,13 +5852,13 @@
       "tier": "L3-advanced",
       "base_score": 700,
       "template_version": "2.2.0",
-      "stage": "in-progress",
+      "stage": "completed",
       "sla_due": "2026-12-22T00:00:00Z",
       "depends_on": [],
       "issue_number": 165,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/165",
       "source": "google-sheets",
-      "hub_status": "IN_PROGRESS"
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-RCA-CORE-ALGORITHMS-5",
@@ -5913,7 +5918,8 @@
       "depends_on": [],
       "issue_number": 171,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/171",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-RCA-UI-UX-24",
@@ -6048,7 +6054,8 @@
       "depends_on": [],
       "issue_number": 193,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/193",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "3D-10001",
@@ -6705,13 +6712,13 @@
       "tier": "L3-advanced",
       "base_score": 800,
       "template_version": "v2.3.0",
-      "stage": "in-progress",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [],
       "issue_number": 273,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/273",
       "source": "google-sheets",
-      "hub_status": "IN_PROGRESS"
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-BUG-CA-REGISTRY-FRESHNESS-COV-01",
@@ -6737,12 +6744,13 @@
       "tier": "L3-advanced",
       "base_score": 700,
       "template_version": "v2.3.0",
-      "stage": "backlog",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [],
       "issue_number": 278,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/278",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-BUG-GOV-STD-CODEGRAPH",
@@ -6757,7 +6765,8 @@
       "depends_on": [],
       "issue_number": 277,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/277",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-GOV-WAVE02-BOT1002-INTAKE-01",
@@ -6804,7 +6813,8 @@
       "depends_on": [],
       "issue_number": 286,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/286",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-GOV-WAVE02-CLOSURE-INC27",

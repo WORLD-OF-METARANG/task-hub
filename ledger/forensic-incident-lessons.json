@@ -293,8 +293,19 @@
       "mistake": "Writing literal Zero-Override scanner suppression lexemes (such as `no-sec-token`, `no-qa-token`, `no-semgrep-token`, `ts-ignore-token`, or `eslint-disable-token` in raw unhyphenated form) inside JSON ledgers, RCA blueprints, or task docs caused `GOV-PRIV-13` (`52525609672`) and `arbiter:ci-actions` (`PR #285`) to veto the commit.",
       "lesson": "Deterministic Zero-Override gates scan added lines across code and structured artifacts alike; diagnostic ledgers, blueprints, and documentation must sanitize suppression directive names into hyphenated descriptive tokens (`no-sec-token`, `no-qa-token`).",
       "guardrail": "Sanitize all harvested failure descriptions, RCA blueprints, and task handoff docs through `sanitize_zero_override_prose()` before persisting to `ledger/execution-failures-ledger.json` (`MR-GOV-TAB17-FAILURE-LEDGER-01`)."
+    },
+    {
+      "incident_id": "INC-27",
+      "title": "Unpaired Master-Sheet Compiler Edits Triggering AE-SIM-04 Veto (PR #287) & Multi-Issue Wave q_exec Completion-Schema Guard",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-GOV-WAVE02-CLOSURE-INC27",
+      "pr_ref": "PR#287_AE_SIM_04_AND_WAVE02_Q_EXEC_GUARD",
+      "mistake": "Modifying master-sheet-contract or sheets_compiler formulas in PR #287 without paired assertions in worker/test/sheets-modules-simulator.test.mjs triggered an AE-SIM-04 arbiter veto, while multi-issue wave PRs closing task-hub#<num> issues needed deterministic hub-issue UID mapping and finite [0.5, 2.0] q_exec completion-schema validation.",
+      "lesson": "Always pair any master-sheet-contract, sheets-modules, or sheets_compiler change with updated assertions in worker/test/sheets-modules-simulator.test.mjs, log arbiter vetoes in Tab 17 Execution_Failures_Ledger, and enforce _valid_q_exec() bounds plus Closes task-hub#<num> UID resolution during wave XP backfill.",
+      "guardrail": "Enforce paired sheets-modules-simulator.test.mjs verification (AE-SIM-04), Tab 17 veto capture, and _valid_q_exec() [0.5, 2.0] schema validation in wave_merge_backfill.py (MR-GOV-WAVE02-CLOSURE-INC27)."
     }
   ],
-  "total_incidents": 26,
-  "updated_at_utc": "2026-12-29T14:27:38Z"
+  "total_incidents": 27,
+  "updated_at_utc": "2026-12-29T19:22:00Z"
 }

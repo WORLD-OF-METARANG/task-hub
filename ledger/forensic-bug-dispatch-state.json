@@ -498,7 +498,9 @@
       "sub_issue_attached": true,
       "attach_note": "attached",
       "status": "CREATED_AND_ATTACHED",
-      "dispatched_at": "2026-12-21T09:09:33Z"
+      "dispatched_at": "2026-12-21T09:09:33Z",
+      "github_issue_state": "CLOSED",
+      "reconciled_closed_at": "2026-12-29T19:08:00Z"
     },
     "MR-FIX-AIMCPS-SEC-MCP-03": {
       "task_uid": "MR-FIX-AIMCPS-SEC-MCP-03",
@@ -1554,7 +1556,9 @@
       "sub_issue_attached": true,
       "attach_note": "attached",
       "status": "CREATED_AND_ATTACHED",
-      "dispatched_at": "2026-12-21T09:18:31Z"
+      "dispatched_at": "2026-12-21T09:18:31Z",
+      "github_issue_state": "CLOSED",
+      "reconciled_closed_at": "2026-12-29T19:08:00Z"
     },
     "MR-FIX-CODEGR-SEC-CG-04": {
       "task_uid": "MR-FIX-CODEGR-SEC-CG-04",
@@ -1570,7 +1574,9 @@
       "sub_issue_attached": true,
       "attach_note": "attached",
       "status": "CREATED_AND_ATTACHED",
-      "dispatched_at": "2026-12-21T09:18:38Z"
+      "dispatched_at": "2026-12-21T09:18:38Z",
+      "github_issue_state": "CLOSED",
+      "reconciled_closed_at": "2026-12-29T19:08:00Z"
     },
     "MR-FIX-CODEGR-SEC-CG-05": {
       "task_uid": "MR-FIX-CODEGR-SEC-CG-05",
@@ -1586,7 +1592,9 @@
       "sub_issue_attached": true,
       "attach_note": "attached",
       "status": "CREATED_AND_ATTACHED",
-      "dispatched_at": "2026-12-21T09:18:44Z"
+      "dispatched_at": "2026-12-21T09:18:44Z",
+      "github_issue_state": "CLOSED",
+      "reconciled_closed_at": "2026-12-29T19:08:00Z"
     },
     "MR-FIX-SECURI-SEC-H3-01": {
       "task_uid": "MR-FIX-SECURI-SEC-H3-01",
@@ -1750,7 +1758,9 @@
       "sub_issue_attached": true,
       "attach_note": "attached",
       "status": "CREATED_AND_ATTACHED",
-      "dispatched_at": "2026-12-21T09:19:50Z"
+      "dispatched_at": "2026-12-21T09:19:50Z",
+      "github_issue_state": "CLOSED",
+      "reconciled_closed_at": "2026-12-29T18:42:50Z"
     },
     "MR-FIX-COREAL-SEC-CA-02": {
       "task_uid": "MR-FIX-COREAL-SEC-CA-02",
@@ -1766,7 +1776,9 @@
       "sub_issue_attached": true,
       "attach_note": "attached",
       "status": "CREATED_AND_ATTACHED",
-      "dispatched_at": "2026-12-21T09:19:56Z"
+      "dispatched_at": "2026-12-21T09:19:56Z",
+      "github_issue_state": "CLOSED",
+      "reconciled_closed_at": "2026-12-29T18:42:50Z"
     },
     "MR-FIX-COREAL-SEC-CA-03": {
       "task_uid": "MR-FIX-COREAL-SEC-CA-03",
@@ -2212,7 +2224,9 @@
       "sub_issue_attached": true,
       "attach_note": "attached",
       "status": "CREATED_AND_ATTACHED",
-      "dispatched_at": "2026-12-21T09:22:51Z"
+      "dispatched_at": "2026-12-21T09:22:51Z",
+      "github_issue_state": "CLOSED",
+      "reconciled_closed_at": "2026-12-29T19:08:00Z"
     },
     "MR-FIX-DEFIUN-SEC-DEFI-03": {
       "task_uid": "MR-FIX-DEFIUN-SEC-DEFI-03",
@@ -3567,12 +3581,13 @@
       "w_cross": 0.15,
       "base_score": 800,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 24,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/core-algorithms/issues/24",
       "hub_issue_number": 273,
       "hub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/273",
-      "dispatched_at_utc": "2026-12-27T22:47:00Z"
+      "dispatched_at_utc": "2026-12-27T22:47:00Z",
+      "reconciled_closed_at": "2026-12-29T18:42:50Z"
     },
     "MR-BUG-GOV-STD-CODEGRAPH": {
       "task_uid": "MR-BUG-GOV-STD-CODEGRAPH",
@@ -3987,12 +4002,13 @@
       "w_cross": 0.0,
       "base_score": 700,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 4,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/core-algorithms/issues/4",
       "hub_issue_number": 165,
       "hub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/165",
-      "dispatched_at_utc": "2026-12-29T12:55:26Z"
+      "dispatched_at_utc": "2026-12-29T12:55:26Z",
+      "reconciled_closed_at": "2026-12-29T18:42:50Z"
     },
     "MR-RCA-CORE-ALGORITHMS-5": {
       "finding_id": "RCA-CORE-ALGORITHMS-5",
@@ -4156,12 +4172,13 @@
       "w_cross": 0.0,
       "base_score": 700,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 8,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/core-algorithms/issues/8",
       "hub_issue_number": 274,
       "hub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/274",
-      "dispatched_at_utc": "2026-12-29T12:55:26Z"
+      "dispatched_at_utc": "2026-12-29T12:55:26Z",
+      "reconciled_closed_at": "2026-12-29T18:42:50Z"
     },
     "MR-FIX-COREAL-SEC-CA-02": {
       "task_uid": "MR-FIX-COREAL-SEC-CA-02",
@@ -4177,12 +4194,13 @@
       "w_cross": 0.0,
       "base_score": 700,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 9,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/core-algorithms/issues/9",
       "hub_issue_number": 275,
       "hub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/275",
-      "dispatched_at_utc": "2026-12-29T12:55:26Z"
+      "dispatched_at_utc": "2026-12-29T12:55:26Z",
+      "reconciled_closed_at": "2026-12-29T18:42:50Z"
     },
     "MR-BUG-CA-REGISTRY-FRESHNESS-COV-01": {
       "task_uid": "MR-BUG-CA-REGISTRY-FRESHNESS-COV-01",
@@ -4220,12 +4238,13 @@
       "w_cross": 0.0,
       "base_score": 700,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": null,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/278",
       "hub_issue_number": 278,
       "hub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/278",
-      "dispatched_at_utc": "2026-12-29T12:55:26Z"
+      "dispatched_at_utc": "2026-12-29T12:55:26Z",
+      "reconciled_closed_at": "2026-12-29T19:08:00Z"
     },
     "MR-FIX-CODEGR-SEC-CG-01": {
       "task_uid": "MR-FIX-CODEGR-SEC-CG-01",
@@ -4241,12 +4260,13 @@
       "w_cross": 0.0,
       "base_score": 1400,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 13,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/code-graph/issues/13",
       "hub_issue_number": 279,
       "hub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/279",
-      "dispatched_at_utc": "2026-12-29T12:55:26Z"
+      "dispatched_at_utc": "2026-12-29T12:55:26Z",
+      "reconciled_closed_at": "2026-12-29T19:08:00Z"
     },
     "MR-FIX-CODEGR-SEC-CG-03": {
       "task_uid": "MR-FIX-CODEGR-SEC-CG-03",
@@ -4262,12 +4282,13 @@
       "w_cross": 0.0,
       "base_score": 700,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 15,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/code-graph/issues/15",
       "hub_issue_number": 280,
       "hub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/280",
-      "dispatched_at_utc": "2026-12-29T12:55:26Z"
+      "dispatched_at_utc": "2026-12-29T12:55:26Z",
+      "reconciled_closed_at": "2026-12-29T19:08:00Z"
     },
     "MR-FIX-CODEGR-SEC-CG-04": {
       "task_uid": "MR-FIX-CODEGR-SEC-CG-04",
@@ -4283,12 +4304,13 @@
       "w_cross": 0.0,
       "base_score": 700,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 16,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/code-graph/issues/16",
       "hub_issue_number": 281,
       "hub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/281",
-      "dispatched_at_utc": "2026-12-29T12:55:26Z"
+      "dispatched_at_utc": "2026-12-29T12:55:26Z",
+      "reconciled_closed_at": "2026-12-29T19:08:00Z"
     },
     "MR-FIX-CODEGR-SEC-CG-05": {
       "task_uid": "MR-FIX-CODEGR-SEC-CG-05",
@@ -4304,12 +4326,13 @@
       "w_cross": 0.0,
       "base_score": 700,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 17,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/code-graph/issues/17",
       "hub_issue_number": 282,
       "hub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/282",
-      "dispatched_at_utc": "2026-12-29T12:55:26Z"
+      "dispatched_at_utc": "2026-12-29T12:55:26Z",
+      "reconciled_closed_at": "2026-12-29T19:08:00Z"
     },
     "MR-FIX-CODEGR-SEC-CG-06": {
       "task_uid": "MR-FIX-CODEGR-SEC-CG-06",
@@ -4325,12 +4348,13 @@
       "w_cross": 0.0,
       "base_score": 700,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": 18,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/code-graph/issues/18",
       "hub_issue_number": 283,
       "hub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/283",
-      "dispatched_at_utc": "2026-12-29T12:55:26Z"
+      "dispatched_at_utc": "2026-12-29T12:55:26Z",
+      "reconciled_closed_at": "2026-12-29T19:08:00Z"
     }
   }
 }

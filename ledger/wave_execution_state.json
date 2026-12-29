@@ -70,12 +70,12 @@
     "task-hub": {
       "wave_id": "GOV-WAVE-02",
       "target_repo": "task-hub",
-      "pr_number": 269,
-      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/269",
-      "head_sha": "6bc5c84e87fce2fae0fbc8f928907b658e0ee9aa",
-      "expected_head_sha": "6bc5c84e87fce2fae0fbc8f928907b658e0ee9aa",
-      "merge_commit_sha": "6bc5c84e87fce2fae0fbc8f928907b658e0ee9aa",
-      "merged_at_utc": "2026-12-29T10:16:46Z",
+      "pr_number": 288,
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/288",
+      "head_sha": "b3e23d1e98684508bfb841498b6439e8e3432bcc",
+      "expected_head_sha": "b3e23d1e98684508bfb841498b6439e8e3432bcc",
+      "merge_commit_sha": "b3e23d1e98684508bfb841498b6439e8e3432bcc",
+      "merged_at_utc": "2026-12-29T15:00:03Z",
       "ci_rollup": "5/5_GREEN",
       "gates_verdict": "5/5_APPROVE",
       "ready_state": "MERGED",
@@ -85,9 +85,90 @@
         "MR-BUG-SH-BOT1002-INSPECTOR-01",
         "MR-BUG-SH-GH006-RULESET-BYPASS-01",
         "MR-BUG-SH-RCA-EXTERNAL-TRIAGE-01",
-        "MR-BUG-SH-XP-DISC-BACKFILL-01"
+        "MR-BUG-SH-XP-DISC-BACKFILL-01",
+        "MR-GOV-TAB17-FAILURE-LEDGER-01"
+      ]
+    },
+    "core-algorithms": {
+      "wave_id": "GOV-WAVE-02",
+      "target_repo": "core-algorithms",
+      "pr_number": 25,
+      "pr_url": "https://github.com/WORLD-OF-METARANG/core-algorithms/pull/25",
+      "head_sha": "3f3f3a8a500d57040da41d1b98cfebf3cd1c1877",
+      "expected_head_sha": "3f3f3a8a500d57040da41d1b98cfebf3cd1c1877",
+      "merge_commit_sha": "3f3f3a8a500d57040da41d1b98cfebf3cd1c1877",
+      "merged_at_utc": "2026-12-29T18:42:50Z",
+      "ci_rollup": "5/5_GREEN",
+      "gates_verdict": "5/5_APPROVE",
+      "ready_state": "MERGED",
+      "status": "MERGED",
+      "covered_tokens": [
+        "MR-BUG-CA-REGISTRY-FRESHNESS-COV-01",
+        "MR-BUG-GOV-ADMINLOCK-COREALGORI",
+        "MR-FIX-COREAL-SEC-CA-01",
+        "MR-FIX-COREAL-SEC-CA-02",
+        "MR-RCA-CORE-ALGORITHMS-4"
+      ]
+    },
+    "code-graph": {
+      "wave_id": "GOV-WAVE-02",
+      "target_repo": "code-graph",
+      "pr_number": 26,
+      "pr_url": "https://github.com/WORLD-OF-METARANG/code-graph/pull/26",
+      "head_sha": "589d477dbf44e6144ea4ad3b6c76b694b50d28ce",
+      "expected_head_sha": "589d477dbf44e6144ea4ad3b6c76b694b50d28ce",
+      "merge_commit_sha": "589d477dbf44e6144ea4ad3b6c76b694b50d28ce",
+      "merged_at_utc": "2026-12-29T19:08:00Z",
+      "ci_rollup": "5/5_GREEN",
+      "gates_verdict": "5/5_APPROVE",
+      "ready_state": "MERGED",
+      "status": "MERGED",
+      "covered_tokens": [
+        "MR-BUG-CG-LOCKFILE-ADVISORY-01",
+        "MR-BUG-GOV-STD-CODEGRAPH",
+        "MR-FIX-CODEGR-SEC-CG-01",
+        "MR-FIX-CODEGR-SEC-CG-03",
+        "MR-FIX-CODEGR-SEC-CG-04",
+        "MR-FIX-CODEGR-SEC-CG-05",
+        "MR-FIX-CODEGR-SEC-CG-06"
+      ]
+    },
+    "multiverse-foundation": {
+      "wave_id": "GOV-WAVE-03",
+      "target_repo": "multiverse-foundation",
+      "pr_number": 8,
+      "pr_url": "https://github.com/WORLD-OF-METARANG/multiverse-foundation/pull/8",
+      "head_sha": "c2c269bd1e11d0c71ceec3c911727afa70b630d7",
+      "expected_head_sha": "c2c269bd1e11d0c71ceec3c911727afa70b630d7",
+      "merge_commit_sha": "c2c269bd1e11d0c71ceec3c911727afa70b630d7",
+      "merged_at_utc": "2026-12-26T06:58:49Z",
+      "ci_rollup": "5/5_GREEN",
+      "gates_verdict": "5/5_APPROVE",
+      "ready_state": "MERGED",
+      "status": "MERGED",
+      "covered_tokens": [
+        "MR-BUG-GOV-STD-MULTIVERSE",
+        "MR-RCA-MULTIVERSE-FOUNDATION-3"
+      ]
+    },
+    "metarang-media": {
+      "wave_id": "GOV-WAVE-04",
+      "target_repo": "metarang-media",
+      "pr_number": 369,
+      "pr_url": "https://github.com/WORLD-OF-METARANG/metarang-media/pull/369",
+      "head_sha": "1a823279cdd581fd63c6112937c963aa3ed2b2e2",
+      "expected_head_sha": "1a823279cdd581fd63c6112937c963aa3ed2b2e2",
+      "merge_commit_sha": "1a823279cdd581fd63c6112937c963aa3ed2b2e2",
+      "merged_at_utc": "2026-12-26T05:53:52Z",
+      "ci_rollup": "5/5_GREEN",
+      "gates_verdict": "5/5_APPROVE",
+      "ready_state": "MERGED",
+      "status": "MERGED",
+      "covered_tokens": [
+        "MR-BUG-GOV-ADMINLOCK-METARANGME",
+        "MR-RCA-METARANG-MEDIA-5"
       ]
     }
   },
-  "content_sha256": "720c7d86a5c5f12ef28b6591042770b505f7bd6d6301b36e582302b46335339a"
+  "content_sha256": "c039a716a8ee027f0fddd7f68d2cb568c21d88de7f09bd851313176e87712399"
 }

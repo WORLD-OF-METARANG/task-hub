@@ -70,12 +70,12 @@ class TestBot1002AndTopMonitors(unittest.TestCase):
         self.assertEqual(run_github_parity_backfill(HUB_ROOT, offline=True)["added_completions"], 0)
         incs = json.loads((HUB_ROOT / "ledger/forensic-incident-lessons.json").read_text(encoding="utf-8"))["incidents"]
         self.assertGreaterEqual(len(incs), 24)
-        self.assertEqual(incs[-1]["incident_id"], "INC-26")
+        self.assertEqual(incs[-1]["incident_id"], "INC-27")
         self.assertEqual(scrub_stale_merged_state({"status": "MERGED", "merge_commit_sha": "abc"}, open_work=True), {})
         rw_doc = json.loads((HUB_ROOT / "ledger/sheets/remediation_waves.json").read_text(encoding="utf-8"))
         iso = verify_wave_isolation_and_anti_stale(HUB_ROOT, rw_doc["rows"])
         self.assertTrue(iso["ok"], iso["violations"])
-        self.assertEqual(iso["active_waves"].get("GOV-WAVE-02"), ["audit-engine", "core-algorithms", "code-graph"])
+        self.assertEqual(iso["active_waves"].get("GOV-WAVE-03"), ["multiverse-foundation", "dao-governance"])
         self.assertEqual(iso["active_waves"].get("WAVE-01"), ["core-microservices", "sso-core", "faqhub-api"])
         contract = json.loads((HUB_ROOT / "schema/master-sheet-contract.json").read_text(encoding="utf-8"))
         for t in contract["tabs"]:
