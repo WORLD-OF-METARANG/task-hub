@@ -95,9 +95,9 @@
       "sheet_name": "Discussions_Queue",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/discussions_queue.json",
-      "row_count": 437,
+      "row_count": 438,
       "col_count": 22,
-      "sha256": "71412986723a5d1c41d2eaabb71d07a1311d4d19eb587f28d26fd22c9adf4e5a"
+      "sha256": "7f75096c5bebc8759b64b090bb1ca794cfbfae311e4647256f2e8fb1a82cb68f"
     },
     {
       "tab_order": 6,
@@ -115,9 +115,9 @@
       "sheet_name": "Issues_Queue",
       "strategy": "UPSERT_BY_KEY",
       "data_path": "ledger/sheets/issues_queue.json",
-      "row_count": 145,
+      "row_count": 146,
       "col_count": 35,
-      "sha256": "bfce8bbb81982ec238d6da3a0c052573ba1ec9282a9ea13a52cd5e6195102006"
+      "sha256": "fc748e4b03c91d4afe2e19383380fd652925bda4d8c86cf4110fbb1752427f89"
     },
     {
       "tab_order": 8,
@@ -220,5 +220,5 @@
       "sha256": "10b649b0d4387dd2186d5f7cd3e5944324afa942b29be3cf90d7d87236009eef"
     }
   ],
-  "manifest_sha256": "c60bb42fd5f656a7d9cb37d9a18f5c0c6b2467fe429694ffcd9f48e122565730"
+  "manifest_sha256": "e9fc668d25431f586a7381d43e8179226bd41f59b9f51d76b1f8686774126ebb"
 }
