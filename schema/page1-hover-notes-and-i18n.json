@@ -300,19 +300,19 @@
     "core_algorithms_total": {
       "fa_parts": [
         {
-          "t": "قفل‌شده AST="
+          "t": "🧬 رجیستری ۱۸ ستونی الگوریتم‌ها: "
         },
         {
-          "f": "COUNTIF(Core_Algorithms_Registry!F3:F200,\"LOCKED\")"
+          "f": "Core_Algorithms_Registry!B2"
         },
         {
-          "t": "/"
+          "t": " | کانون بهینه‌سازی: "
         },
         {
-          "f": "B19"
+          "f": "Core_Algorithms_Registry!N2"
         }
       ],
-      "en_expr": "\"Locked=\"&COUNTIF(Core_Algorithms_Registry!F3:F200,\"LOCKED\")&\"/\"&B19"
+      "en_expr": "\"Stage-1 18-Col Registry: \"&Core_Algorithms_Registry!B2&\" | Hotspots: \"&Core_Algorithms_Registry!N2"
     },
     "abi_and_lockfile_advisories": {
       "fa_parts": [

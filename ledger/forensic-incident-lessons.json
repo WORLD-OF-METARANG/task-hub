@@ -304,8 +304,30 @@
       "mistake": "Modifying master-sheet-contract or sheets_compiler formulas in PR #287 without paired assertions in worker/test/sheets-modules-simulator.test.mjs triggered an AE-SIM-04 arbiter veto, while multi-issue wave PRs closing task-hub#<num> issues needed deterministic hub-issue UID mapping and finite [0.5, 2.0] q_exec completion-schema validation.",
       "lesson": "Always pair any master-sheet-contract, sheets-modules, or sheets_compiler change with updated assertions in worker/test/sheets-modules-simulator.test.mjs, log arbiter vetoes in Tab 17 Execution_Failures_Ledger, and enforce _valid_q_exec() bounds plus Closes task-hub#<num> UID resolution during wave XP backfill.",
       "guardrail": "Enforce paired sheets-modules-simulator.test.mjs verification (AE-SIM-04), Tab 17 veto capture, and _valid_q_exec() [0.5, 2.0] schema validation in wave_merge_backfill.py (MR-GOV-WAVE02-CLOSURE-INC27)."
+    },
+    {
+      "incident_id": "INC-28",
+      "title": "Pre-Merge GOV-PRIV-13 & Secret/Entropy Gate Veto on Staged JSON Ledgers (PR #290 Run 52596602295)",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FEAT-SH-STAGE1-ALGO18-DYNWAVES-DEDUP",
+      "pr_ref": "PR#290_RUN_52596602295_PREMERGE_LEDGER_SCAN",
+      "mistake": "Committing staged ledger JSON updates on PR #290 (`RUN#52596602295`) without running offline `privilege_escalation_gate.py`, secret/entropy scanning across all staged `ledger/*.json` files, and `git diff --stat` review caused a Commit #1 pre-merge CI security/governance block.",
+      "lesson": "Always execute offline `privilege_escalation_gate.py`, Zero-Override lexeme sanitization, secret/entropy validation across all staged `ledger/*.json` payloads, and `git diff --stat` blast-radius verification prior to Commit #1.",
+      "guardrail": "Mandate pre-commit `privilege_escalation_gate.py` + `ledger/*.json` entropy/secret check + PR-branch CI gate capture in `failure_harvester.py` (`MR-FEAT-SH-STAGE1-ALGO18-DYNWAVES-DEDUP`)."
+    },
+    {
+      "incident_id": "INC-29",
+      "title": "UPSERT_BY_KEY Live Duplicate Row Retention & BOT-1002 Self-Referential Row Count Masking on Tab 11 (570 Rows)",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FEAT-SH-STAGE1-ALGO18-DYNWAVES-DEDUP",
+      "pr_ref": "TAB11_FORENSIC_BUGS_TRACKER_570_TO_UNIQUE_DEDUP",
+      "mistake": "In `matrix_merger.py` (`UPSERT_BY_KEY`), copying `clean_live[1:]` without primary-key deduplication retained all 284 duplicated rows (`A1:N570` = `2 + 284*2`), while `bot1002_parity_engine.py` compared `got_data` against `live_non_empty` instead of `unique_key_count` and `manifest_row_count`, masking the 2x row doubling.",
+      "lesson": "Primary-key upsert and mirror writers must deduplicate `A3+` rows by primary key and clear trailing stale rows beyond `2 + len(unique_rows)`, while `BOT-1002` must assert `live_data_row_count == unique_key_count == manifest_row_count`.",
+      "guardrail": "Enforce primary-key deduplication + trailing range clear in `matrix_merger.py` & `push_master_sheet_gcp.py` and unique-key parity assertion in `bot1002_parity_engine.py` (`MR-FEAT-SH-STAGE1-ALGO18-DYNWAVES-DEDUP`)."
     }
   ],
-  "total_incidents": 27,
-  "updated_at_utc": "2026-12-29T19:22:00Z"
+  "total_incidents": 29,
+  "updated_at_utc": "2026-12-29T20:52:00Z"
 }

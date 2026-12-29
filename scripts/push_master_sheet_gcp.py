@@ -15,6 +15,7 @@ if str(HUB_ROOT / "scripts") not in sys.path:
 from sheets_compiler.apps_script_client import exchange_oauth_refresh_token, parse_apps_script_oauth  # noqa: E402
 from sheets_compiler.dashboard_charts import build_dashboard_visual_requests  # noqa: E402
 from sheets_compiler.gcp_auth import _col_letter, build_protection_request, build_public_tab_url, build_validation_expansion_requests, extract_spreadsheet_id, mint_service_account_token, sheets_api_request  # noqa: E402
+from sheets_compiler.core_algorithms_stage1 import row_primary_key  # noqa: E402
 from sheets_compiler.matrix_merger import compute_tab_matrix  # noqa: E402
 from sheets_compiler.page1_hover_and_i18n import build_page1_h1_protection_requests  # noqa: E402
 from sheets_compiler.remediation_waves_sync import ensure_twelve_tabs_and_order, sync_inquiry_prompt_bench_tab, sync_remediation_waves_tab  # noqa: E402
@@ -149,6 +150,14 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
             live_rows = rbody.get("values") or [] if rst == 200 else []
             eff_spec = {**tab_spec, "strategy": "TWO_TIER_DASHBOARD_V3"} if tid == "dashboard_summary" else tab_spec
             matrix = compute_tab_matrix(eff_spec, payload, live_rows, sheet_meta.get("merges") or [], active_repo_count=len(active_slugs))
+            if tid != "dashboard_summary" and len(matrix) > 2:
+                hdrs_m = [str(x).strip() for x in matrix[0]]
+                kc_i, seen_mk, dedup_body = (hdrs_m.index(tab_spec["key_column"]) if tab_spec.get("key_column") in hdrs_m else 0), set(), []
+                for mr in matrix[2:]:
+                    mkv = row_primary_key(tid, kc_i, mr)
+                    if not mkv and any(str(x).strip() for x in mr): dedup_body.append(mr)
+                    elif mkv and mkv not in seen_mk: seen_mk.add(mkv); dedup_body.append(mr)
+                matrix = [matrix[0], matrix[1], *dedup_body]
             gp = sheet_meta["properties"].get("gridProperties") or {}
             need_r = max(len(matrix) + 5, int(gp.get("rowCount", 0)), 260 if title == "Dashboard_Summary" else 0)
             need_c = max(max((len(r) for r in matrix), default=1), int(gp.get("columnCount", 0)))
@@ -181,6 +190,9 @@ def run_live_gcp_sync(dry_run: bool = False, force: bool = False) -> dict[str, A
                 if title in _CLEAR_TABS:
                     sheets_api_request("POST", spreadsheet_id, f"/values/{clr_rng}:clear", eff_tok, {})
                 wst, wbody = sheets_api_request("PUT", spreadsheet_id, f"/values/{write_rng}?valueInputOption=USER_ENTERED", eff_tok, put_body)
+            if wst == 200 and need_r > len(matrix):
+                tail_rng = urllib.parse.quote(f"'{title}'!A{len(matrix)+1}:{_col_letter(max(need_c, cols_n))}{need_r}")
+                sheets_api_request("POST", spreadsheet_id, f"/values/{tail_rng}:clear", owner_tok or token, {})
             if wst != 200:
                 err_detail = _redact_api_err(((wbody.get("error") or {}).get("message")) or f"HTTP {wst}")
             rows_n = len(matrix) - 1

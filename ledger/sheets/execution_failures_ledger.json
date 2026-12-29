@@ -22,7 +22,7 @@
     "mttr_minutes",
     "linked_guardrail_id"
   ],
-  "row_count": 16,
+  "row_count": 18,
   "col_count": 18,
   "rows": [
     [
@@ -344,7 +344,47 @@
       "RESOLVED_VERIFIED",
       4.5,
       "INC-27"
+    ],
+    [
+      "FAIL-016",
+      "2026-12-29T19:28:17Z",
+      "SECURITY_GATE_BLOCK",
+      "GOV-PRIV-13+scan-secrets:pre-merge-ledger-gate",
+      "HIGH",
+      "task-hub",
+      "L0_TASK_HUB",
+      "AI_AGENT",
+      "hosseinqadiri",
+      "RUN#52596602295",
+      "https://github.com/WORLD-OF-METARANG/task-hub/actions/runs/52596602295",
+      "BLOCKED_PRE_MERGE_PR290",
+      "=COUNTIFS($D$3:$D$2000,D18,$F$3:$F$2000,F18)",
+      "GOVERNANCE_DESIGN_GAP",
+      "=IF(OR(N18=\"GOVERNANCE_DESIGN_GAP\",M18>=3),\"🚨 STRUCTURAL_REVIEW\",\"BOUNDED_EVENT\")",
+      "GUARDRAIL_LOCKED",
+      5.3,
+      "INC-28"
+    ],
+    [
+      "FAIL-017",
+      "2026-12-29T19:40:00Z",
+      "AUTOMATION_STALE_ARTIFACT",
+      "AE-SHEET-PARITY-05:tab11-upsert-row-doubling",
+      "HIGH",
+      "task-hub",
+      "L0_SHEETS_SYNC",
+      "BOT_1002_INSPECTOR",
+      "world-of-metarang-bot-1002[bot]",
+      "TAB11@A1:N570-DUP284",
+      "https://github.com/WORLD-OF-METARANG/task-hub/pull/290",
+      "DEDUPED_570_TO_UNIQUE_KEYS",
+      "=COUNTIFS($D$3:$D$2000,D19,$F$3:$F$2000,F19)",
+      "GOVERNANCE_DESIGN_GAP",
+      "=IF(OR(N19=\"GOVERNANCE_DESIGN_GAP\",M19>=3),\"🚨 STRUCTURAL_REVIEW\",\"BOUNDED_EVENT\")",
+      "GUARDRAIL_LOCKED",
+      6.0,
+      "INC-29"
     ]
   ],
-  "sha256": "10b649b0d4387dd2186d5f7cd3e5944324afa942b29be3cf90d7d87236009eef"
+  "sha256": "e0ab948d5dfdf83dc056fb091b82f34cdd22ddfc4bfa949fb2bfd17d08da8d9a"
 }

@@ -107,7 +107,7 @@ def run_probabilistic_telemetry(
 
     sci_rows, beta_rows, ent_rows = [], [], []
     for code, name_en in SCI_BRANCHES:
-        b_rep, b_alg = [r for r in repos if classify_sci_branch(r) == code], [a for a in algo_rows if classify_sci_branch(a[2], a[1]) == code]
+        b_rep, b_alg = [r for r in repos if classify_sci_branch(r) == code], [a for a in algo_rows if (classify_sci_branch(a[3], a[2]) if len(a) >= 18 else classify_sci_branch(a[2], a[1])) == code]
         b_op, b_hist = [x for x in lb if x["sci_branch"] == code], [hr for hr in hist_rows if classify_sci_branch(hr[1], hr[2]) == code]
         b_ch = sum(1 for x in b_op if x["severity"] in ("CRITICAL", "HIGH"))
         al, be = round(2.0 + len(b_rep) * 3.5 + len(b_hist) / 35.0, 2), round(1.0 + b_ch * 0.35, 2)

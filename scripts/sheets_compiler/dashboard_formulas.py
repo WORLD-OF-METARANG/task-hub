@@ -40,7 +40,7 @@ SIBLING_FORMULAS: dict[str, str] = {
     "total_open_signals_scored": '=IFERROR(SUMPRODUCT((LEN(TRIM(Remediation_Waves!F3:F200))>0)*(Remediation_Waves!O3:O200<>"MERGED")*(LEN(Remediation_Waves!F3:F200)-LEN(SUBSTITUTE(Remediation_Waves!F3:F200,",",""))+1)),0)',
     "open_critical_high_findings": '=IFERROR(COUNTIFS(Forensic_Bugs_Tracker!C3:C600,"CRITICAL",Forensic_Bugs_Tracker!H3:H600,"CREATED*")+COUNTIFS(Forensic_Bugs_Tracker!C3:C600,"HIGH",Forensic_Bugs_Tracker!H3:H600,"CREATED*")+COUNTIFS(Forensic_Bugs_Tracker!C3:C600,"CRITICAL",Forensic_Bugs_Tracker!H3:H600,"STAGED*")+COUNTIFS(Forensic_Bugs_Tracker!C3:C600,"HIGH",Forensic_Bugs_Tracker!H3:H600,"STAGED*"),0)',
     "historical_tasks_total": "=IFERROR(COUNTA(Historical_Tasks_Catalog!A3:A3000),0)",
-    "core_algorithms_total": "=IFERROR(COUNTA(Core_Algorithms_Registry!A3:A200),0)",
+    "core_algorithms_total": "=IFERROR(COUNTA(Core_Algorithms_Registry!A3:A500),0)",
     "abi_and_lockfile_advisories": '=IFERROR(COUNTIFS(Remediation_Waves!F3:F200,"*ABI*",Remediation_Waves!O3:O200,"<>MERGED")+COUNTIFS(Remediation_Waves!F3:F200,"*LIVE-LOCK-*",Remediation_Waves!O3:O200,"<>MERGED"),0)',
     "governance_standardization_gaps": '=IFERROR(COUNTIFS(Remediation_Waves!F3:F200,"*GOV-PLANE-*",Remediation_Waves!O3:O200,"<>MERGED")+COUNTIFS(Remediation_Waves!F3:F200,"*DNA*",Remediation_Waves!O3:O200,"<>MERGED")+COUNTIFS(Forensic_Bugs_Tracker!A3:A600,"*GOV*",Forensic_Bugs_Tracker!H3:H600,"CREATED*"),0)',
     "hb02_auto_wakeup_policy": '=IF(COUNTIF(Automations_Registry!M3:M200,"*HB-02*")>0,"ACTIVE_EDGE_WAKEUP_2.0H ("&COUNTIF(Automations_Registry!M3:M200,"*HB-*")&" SLA)","DEGRADED_HB02")',
@@ -86,7 +86,7 @@ def build_zone_d_sci_rows(sci_rows: list[list[Any]], first_sci_row1: int, beta_r
     for idx, sr in enumerate(sci_rows):
         code, r1 = str(sr[0]), first_sci_row1 + idx
         repo_f = SCI_REPO_FORMULAS.get(code, "=IFERROR(COUNTA(Repo_Registry!C$3:C$200),0)")
-        algo_f = SCI_ALGO_FORMULAS.get(code, "=IFERROR(COUNTA(Core_Algorithms_Registry!A$3:A$200),0)")
+        algo_f = SCI_ALGO_FORMULAS.get(code, "=IFERROR(COUNTA(Core_Algorithms_Registry!A$3:A$500),0)")
         open_w_f = f'=IFERROR(COUNTIFS(Remediation_Waves!D$3:D$200,A{r1},Remediation_Waves!O$3:O$200,"<>MERGED"),0)'
         mean_c_f = f'=IFERROR(ROUND(AVERAGEIFS(Remediation_Waves!C$3:C$200,Remediation_Waves!D$3:D$200,A{r1},Remediation_Waves!O$3:O$200,"<>MERGED"),2),0)'
         out.append([code, ZONE_D_BILINGUAL_TITLES.get(code, sr[1]), repo_f, algo_f, f"=IFERROR(B{beta_row1+idx},0)", f"=IFERROR(B{entropy_row1+idx},0)", open_w_f, mean_c_f])
