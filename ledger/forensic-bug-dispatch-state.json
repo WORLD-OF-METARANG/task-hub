@@ -4197,12 +4197,13 @@
       "w_cross": 0.15,
       "base_score": 1550,
       "status": "CREATED_AND_ATTACHED",
-      "github_issue_state": "OPEN",
+      "github_issue_state": "CLOSED",
       "sub_issue_number": null,
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/276",
       "hub_issue_number": 276,
       "hub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/276",
-      "dispatched_at_utc": "2026-12-29T12:55:26Z"
+      "dispatched_at_utc": "2026-12-29T12:55:26Z",
+      "reconciled_closed_at": "2026-12-29T18:42:50Z"
     },
     "MR-BUG-CG-LOCKFILE-ADVISORY-01": {
       "task_uid": "MR-BUG-CG-LOCKFILE-ADVISORY-01",

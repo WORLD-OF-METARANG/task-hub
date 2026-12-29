@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-29T14:43:42Z",
+  "updated_at": "2026-12-29T18:45:45Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -6721,13 +6721,13 @@
       "tier": "L4-architect",
       "base_score": 1400,
       "template_version": "v2.3.0",
-      "stage": "in-progress",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [],
       "issue_number": 276,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/276",
       "source": "google-sheets",
-      "hub_status": "IN_PROGRESS"
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-BUG-CG-LOCKFILE-ADVISORY-01",

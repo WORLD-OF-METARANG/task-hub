@@ -4125,7 +4125,7 @@
       "core-algorithms",
       "devops",
       "L4-architect",
-      "CREATED_AND_ATTACHED",
+      "COMPLETED",
       "=IF(H258=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H258=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H258=\"COMPLETED\",H258=\"SKIPPED_ALREADY_CLOSED\",H258=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "WORLD-OF-METARANG Governance Audit",
       "0.0 XP (Org-Level Wave-02 Governance Debt)",
@@ -4566,5 +4566,5 @@
       "[HALTED-LOCK LESSON] Raw Zero-Override Scanner Directive Tokens Embedded Inside JSON Ledger & Blueprint Prose | GUARDRAIL: Sanitize all harvested failure descriptions, RCA blueprints, and task handoff"
     ]
   ],
-  "sha256": "eb93efb973d157397e62365a7de5930b9ce64d2ce9734b63e88275809a4d223a"
+  "sha256": "890d56c5e1f7e0a221fb41e65dfeb8f1f122e9059b94d9b593aba43243cb5102"
 }

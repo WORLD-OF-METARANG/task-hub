@@ -4,12 +4,12 @@
   "snapshot_at_utc": "2026-12-29T09:58:12Z",
   "forensic_summary": {
     "total_tracked": 283,
-    "closed_verified": 125,
-    "open_forensic": 158,
-    "open_total": 163,
+    "closed_verified": 126,
+    "open_forensic": 157,
+    "open_total": 162,
     "open_by_severity": {
       "CRITICAL": 29,
-      "HIGH": 90,
+      "HIGH": 89,
       "MEDIUM": 42,
       "LOW": 2
     }
@@ -2063,16 +2063,6 @@
       "fix_blueprint": "Activate ~DEFAULT_BRANCH Repository Ruleset with Integration#6097802-only bypass"
     },
     {
-      "finding_id": "BUG-CA-REGISTRY-FRESHNESS-COV-01",
-      "task_uid": "MR-BUG-CA-REGISTRY-FRESHNESS-COV-01",
-      "severity": "HIGH",
-      "priority": "P1",
-      "repo": "core-algorithms",
-      "domain": "devops",
-      "status": "CREATED_AND_ATTACHED",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/276"
-    },
-    {
       "finding_id": "LIVE-LOCK-CODE-GRA",
       "task_uid": "MR-BUG-CG-LOCKFILE-ADVISORY-01",
       "severity": "CRITICAL",
@@ -2128,7 +2118,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "7ef8f414e578af82c156039ff6cc6d3ea4304afc2bc449f2bec6e1e87cf7b121",
+  "signals_sha256": "0a935498728fb91553fee5f62fc84838bd51502718c1a6e9fe79d22a3adca172",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
@@ -2965,7 +2955,7 @@
     ],
     "audit_sha256": "7354e019a7b9adb244882f106cabb31bcb64a9da0fb65d81ef3511535f64fcf3"
   },
-  "total_open_signals_scored": 163,
+  "total_open_signals_scored": 162,
   "repo_topological_order": {
     "i18n-engine": 0,
     "blockchain-abi": 1,

@@ -67,7 +67,7 @@
       "data_path": "ledger/sheets/remediation_waves.json",
       "row_count": 36,
       "col_count": 18,
-      "sha256": "5c24c757fa564405c193f61f73fb70aa98d1c95e4c7773617525a37e3a45e49f"
+      "sha256": "ca5d97bef7af23900e62ab65b55b6dc4c74c5cdfc5fae8b28d39d46cc6753acd"
     },
     {
       "tab_order": 3,
@@ -95,9 +95,9 @@
       "sheet_name": "Discussions_Queue",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/discussions_queue.json",
-      "row_count": 435,
+      "row_count": 436,
       "col_count": 22,
-      "sha256": "2fb4c281a50e3663402b43fd70afe84606ecb3d9a6107a863b0033db26391e3e"
+      "sha256": "b881346140456062bc09965511ccd4ef68d65633bd6726755eb1f5da0d5895fb"
     },
     {
       "tab_order": 6,
@@ -117,7 +117,7 @@
       "data_path": "ledger/sheets/issues_queue.json",
       "row_count": 144,
       "col_count": 35,
-      "sha256": "46109c93e2a76ee8e00ae5227623c8f9937e4decd705a3fc48984c9067ef323e"
+      "sha256": "248261e533e60c4b5d50b9326ccb20cb81d8cb896a4184fe4769b2d64186186b"
     },
     {
       "tab_order": 8,
@@ -157,7 +157,7 @@
       "data_path": "ledger/sheets/forensic_bugs_tracker.json",
       "row_count": 284,
       "col_count": 14,
-      "sha256": "eb93efb973d157397e62365a7de5930b9ce64d2ce9734b63e88275809a4d223a"
+      "sha256": "890d56c5e1f7e0a221fb41e65dfeb8f1f122e9059b94d9b593aba43243cb5102"
     },
     {
       "tab_order": 12,
@@ -220,5 +220,5 @@
       "sha256": "1879a77541baa9b849f7e466416c7c6716b1e527bae0a2c7ac99d394c0552ecb"
     }
   ],
-  "manifest_sha256": "343e9f624d0aae467ddb85e7bd8df8022e1e3e3dfe195fdca52feaab82b95c45"
+  "manifest_sha256": "0958c17419511e44c0f15e4d3f197e1d23a377b13c3259057ac7850f86d6f78a"
 }
