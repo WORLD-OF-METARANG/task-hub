@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-29T14:43:34Z",
+  "updated_at": "2026-12-29T15:00:09.630Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -8448,18 +8448,40 @@
       "raw_base_score": 1400,
       "base_score": 1400,
       "q_exec": 1.24,
-      "gamma_multiplier": 1.0,
+      "gamma_multiplier": 1,
       "multi_repo_count": 1,
-      "multi_repo_multiplier": 1.0,
-      "final_score": 1736.0,
-      "task_total_xp": 1736.0,
+      "multi_repo_multiplier": 1,
+      "final_score": 1736,
+      "task_total_xp": 1736,
       "ci_passed": true,
       "has_regression_test": true,
       "review_rounds": 1,
-      "reliability_100": 98.0,
+      "reliability_100": 98,
       "pr_url": "https://github.com/WORLD-OF-METARANG/audit-engine/pull/36",
       "merged_at": "2026-12-29T14:35:52Z",
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-BUG-GOV-STALERPT-AUDITENGIN.md"
+    },
+    {
+      "task_uid": "MR-GOV-TAB17-FAILURE-LEDGER-01",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/288",
+      "merged_at": "2026-12-29T15:00:03Z",
+      "base_score": 1250,
+      "gamma_multiplier": 1.05,
+      "q_exec": 1.24,
+      "final_score": 83.4,
+      "reliability_100": 98.6,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-GOV-TAB17-FAILURE-LEDGER-01.md",
+      "raw_base_score": 1250,
+      "multi_repo_count": 2,
+      "multi_repo_multiplier": 1.05,
+      "task_total_xp": 1620.9
     }
   ]
 }
