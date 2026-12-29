@@ -91,7 +91,7 @@ def main() -> int:
     ap.add_argument("--offline", action="store_true"); ap.add_argument("--live-verify", action="store_true")
     ap.add_argument("--post-sync", action="store_true"); ap.add_argument("--no-persist", action="store_true")
     ns = ap.parse_args()
-    res = run_bot1002_inspection(offline=ns.offline, live_verify=ns.live_verify, auto_heal=not ns.offline, persist=not ns.no_persist)
+    res = run_bot1002_inspection(offline=ns.offline, live_verify=ns.live_verify, auto_heal=(not ns.offline and not ns.no_persist), persist=not ns.no_persist)
     print(json.dumps(res, indent=2, ensure_ascii=False))
     return 0 if (res.get("ok") or not ns.live_verify) else 1
 if __name__ == "__main__":

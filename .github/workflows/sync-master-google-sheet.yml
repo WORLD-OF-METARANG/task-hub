@@ -112,8 +112,12 @@ jobs:
           if [ "${INPUT_FORCE:-false}" = "true" ]; then
             ARGS+=(--force)
           fi
-          python3 -B scripts/push_master_sheet_gcp.py
-          python3 -B scripts/bot1002_sheet_inspector.py --post-sync || true "${ARGS[@]}" | tee /tmp/gcp-sheets-sync-summary.json
+          python3 -B scripts/push_master_sheet_gcp.py "${ARGS[@]}" | tee /tmp/gcp-sheets-sync-summary.json
+          if [ "${INPUT_DRY_RUN:-false}" != "true" ]; then
+            python3 -B scripts/bot1002_sheet_inspector.py --post-sync || true
+            python3 -B scripts/compile_sheets_manifest.py
+            python3 -B scripts/push_master_sheet_gcp.py "${ARGS[@]}" | tee /tmp/gcp-sheets-sync-summary.json
+          fi
           cat /tmp/gcp-sheets-sync-summary.json >> "${GITHUB_STEP_SUMMARY}"
 
       - name: Persist Public #gid Tab Deep-Link Map & Refreshed Manifest (with GH006 Fallback PR)

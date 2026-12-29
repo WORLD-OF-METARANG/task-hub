@@ -3677,7 +3677,7 @@
       "task-hub",
       "devops",
       "L4-architect",
-      "CREATED_AND_ATTACHED",
+      "COMPLETED",
       "=IF(H230=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H230=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H230=\"COMPLETED\",H230=\"SKIPPED_ALREADY_CLOSED\",H230=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "WORLD-OF-METARANG Governance Audit",
       "0.0 XP (Proactive Gov-Plane Intake)",
@@ -3693,7 +3693,7 @@
       "task-hub",
       "devops",
       "L4-architect",
-      "CREATED_AND_ATTACHED",
+      "COMPLETED",
       "=IF(H231=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H231=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H231=\"COMPLETED\",H231=\"SKIPPED_ALREADY_CLOSED\",H231=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "WORLD-OF-METARANG Governance Audit",
       "0.0 XP (Proactive Gov-Plane Intake)",
@@ -3709,7 +3709,7 @@
       "task-hub",
       "devops",
       "L3-advanced",
-      "CREATED_AND_ATTACHED",
+      "COMPLETED",
       "=IF(H232=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H232=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H232=\"COMPLETED\",H232=\"SKIPPED_ALREADY_CLOSED\",H232=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "WORLD-OF-METARANG Governance Audit",
       "0.0 XP (Proactive Gov-Plane Intake)",
@@ -3725,7 +3725,7 @@
       "task-hub",
       "devops",
       "L4-architect",
-      "CREATED_AND_ATTACHED",
+      "COMPLETED",
       "=IF(H233=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H233=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H233=\"COMPLETED\",H233=\"SKIPPED_ALREADY_CLOSED\",H233=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "WORLD-OF-METARANG Governance Audit",
       "0.0 XP (Proactive Gov-Plane Intake)",
@@ -3741,7 +3741,7 @@
       "task-hub",
       "devops",
       "L4-architect",
-      "CREATED_AND_ATTACHED",
+      "COMPLETED",
       "=IF(H234=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H234=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H234=\"COMPLETED\",H234=\"SKIPPED_ALREADY_CLOSED\",H234=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
       "WORLD-OF-METARANG Governance Audit",
       "0.0 XP (Proactive Gov-Plane Intake)",
@@ -4486,5 +4486,5 @@
       "[HALTED-LOCK LESSON] Cross-Layer Tier-0 Governance Wave Chunking & Stale MERGED Carry-Over on Active Signal Repos | GUARDRAIL: Enforce wave_layer_policy.py sublayer isolation and anti-stale-merge scru"
     ]
   ],
-  "sha256": "bded0a085d996fb63eeb236939c4e92a99884e2c073ce8c914014640967bb1e5"
+  "sha256": "944d5307919f00ccab537f7fc893f7a5370950fd43dd633296f6c7400678ae28"
 }

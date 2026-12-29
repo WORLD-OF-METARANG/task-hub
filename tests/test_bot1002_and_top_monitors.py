@@ -63,6 +63,8 @@ class TestBot1002AndTopMonitors(unittest.TestCase):
         self.assertIn("stage:triage", posted[0]["labels"])
         self.assertNotIn("stage:in-progress", posted[0]["labels"])
         self.assertEqual(res["quarantine_state"], "STAGE_TRIAGE_QUARANTINED")
+        swf = (HUB_ROOT / ".github/workflows/sync-master-google-sheet.yml").read_text(encoding="utf-8")
+        self.assertIn('push_master_sheet_gcp.py "${ARGS[@]}" | tee /tmp/gcp-sheets-sync-summary.json', swf)
 
     def test_263_backfill_265_inc24_row2_monitors_and_266_bot1002_parity(self) -> None:
         self.assertEqual(run_github_parity_backfill(HUB_ROOT, offline=True)["added_completions"], 0)
