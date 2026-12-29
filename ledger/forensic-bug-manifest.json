@@ -294,7 +294,7 @@
       "summary_en": "Stale audit report (2026-12-21T07:42:00Z) not persisted by cyclic-audit-loop.yml",
       "fix_blueprint": "Wire GOVERNANCE_APP token in cyclic-audit-loop.yml to commit refreshed audits/latest-audit-report.json",
       "verification_command": "PYTHONDONTWRITEBYTECODE=1 python3 -m engine.ten_layer_auditor --validate-only && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. pytest -v tests/",
-      "status": "OPEN_REGISTERED_SCORED"
+      "status": "COMPLETED"
     },
     {
       "finding_id": "GOV-PLANE-ADMINLOCK-COREALGORI",
@@ -327,7 +327,7 @@
       "summary_en": "Branch protection on main has enforce_admins=false",
       "fix_blueprint": "Enable enforce_admins on main ruleset via configure_repo_standards.py",
       "verification_command": "PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/extract_org_algorithms.py --check && PYTHONDONTWRITEBYTECODE=1 pytest -v tests/",
-      "status": "OPEN_REGISTERED_SCORED"
+      "status": "COMPLETED"
     },
     {
       "finding_id": "GOV-PLANE-STD-CODEGRAPH",
@@ -360,7 +360,7 @@
       "summary_en": "Control-plane standardization gaps: DNA!=2.1.0, missing_AGENTS_Sec0, missing_root_permissions_empty",
       "fix_blueprint": "Align metarang.dna.json to 2.1.0, add AGENTS.md Sec0 preflight, and enforce root permissions: {}",
       "verification_command": "cd indexer && go test ./... && cd ../gateway && npm test",
-      "status": "OPEN_REGISTERED_SCORED"
+      "status": "COMPLETED"
     },
     {
       "finding_id": "GOV-PLANE-STD-MULTIVERSE",
@@ -1127,7 +1127,7 @@
       "issue_number": 165,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/165",
       "title": "[MR-RCA-CORE-ALGORITHMS-4] RCA (P0): [ALG-XX] [ALG-04/05/02] User Scoring & 13-Tier Citizenship, Family Dynasty & Minors, and B | رزومه بین الملل متن باز",
-      "status": "OPEN_REGISTERED_SCORED"
+      "status": "COMPLETED"
     },
     {
       "finding_id": "RCA-CORE-ALGORITHMS-5",
@@ -1607,7 +1607,7 @@
       "issue_number": 274,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/274",
       "title": "Replace 3-line stubs across 8 core-algorithms domain folders with formal mathematical specifications",
-      "status": "OPEN_REGISTERED_SCORED"
+      "status": "COMPLETED"
     },
     {
       "finding_id": "SEC-CA-02",
@@ -1637,7 +1637,7 @@
       "issue_number": 275,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/275",
       "title": "Add executable mathematical proof & boundary test verification for Had-e-Tasar and 3D spatial algorithms",
-      "status": "OPEN_REGISTERED_SCORED"
+      "status": "COMPLETED"
     },
     {
       "finding_id": "BUG-CA-REGISTRY-FRESHNESS-COV-01",
@@ -1667,7 +1667,7 @@
       "issue_number": 276,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/276",
       "title": "Refresh stale 2026-12-22 verification timestamps, normalize %20 permalinks & close 42/65 algorithm test coverage gap",
-      "status": "OPEN_REGISTERED_SCORED"
+      "status": "COMPLETED"
     },
     {
       "finding_id": "LIVE-LOCK-CODE-GRA",
@@ -1697,7 +1697,7 @@
       "issue_number": 278,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/278",
       "title": "Remediate critical gateway/package-lock.json vitest advisory flagged by LIVE-LOCK-CODE-GRA",
-      "status": "OPEN_REGISTERED_SCORED"
+      "status": "COMPLETED"
     },
     {
       "finding_id": "SEC-CG-01",
@@ -1727,7 +1727,7 @@
       "issue_number": 279,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/279",
       "title": "Harden code-graph KV rateLimiter against fail-open NaN limits and concurrent bypass",
-      "status": "OPEN_REGISTERED_SCORED"
+      "status": "COMPLETED"
     },
     {
       "finding_id": "SEC-CG-03",
@@ -1757,7 +1757,7 @@
       "issue_number": 280,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/280",
       "title": "Sanitize FTS5 MATCH tokens & fix query filter semantics in d1Queries.ts while preserving ALG-AI-02 AST lock",
-      "status": "OPEN_REGISTERED_SCORED"
+      "status": "COMPLETED"
     },
     {
       "finding_id": "SEC-CG-04",
@@ -1787,7 +1787,7 @@
       "issue_number": 281,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/281",
       "title": "Enforce fail-closed bearer authentication, input bounds & contextGovernor budgets on CodeGraphRPC gateway",
-      "status": "OPEN_REGISTERED_SCORED"
+      "status": "COMPLETED"
     },
     {
       "finding_id": "SEC-CG-05",
@@ -1817,7 +1817,7 @@
       "issue_number": 282,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/282",
       "title": "Block symlink escape and arbitrary outside-root file reads in Go AST scanner",
-      "status": "OPEN_REGISTERED_SCORED"
+      "status": "COMPLETED"
     },
     {
       "finding_id": "SEC-CG-06",
@@ -1847,7 +1847,7 @@
       "issue_number": 283,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/283",
       "title": "Eliminate inline gosec inline-gosec-suppression G304 bypass annotations via safe root-confined file readers in Go indexer",
-      "status": "OPEN_REGISTERED_SCORED"
+      "status": "COMPLETED"
     }
   ]
 }

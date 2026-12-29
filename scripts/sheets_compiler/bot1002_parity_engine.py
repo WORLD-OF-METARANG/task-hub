@@ -37,7 +37,7 @@ def verify_wave_isolation_and_anti_stale(hub_root: Path, wave_rows: list[list[An
             if repo in ranks or not (0.01 <= score <= 85.0): violations.append(f"prod_layer_or_score:{wid}:{repo}:{score}")
         if has_open_wave_work(r[5] if len(r) > 5 else "", "") and (str(r[7]).upper() == "MERGED" or str(r[14]).upper() == "MERGED"):
             violations.append(f"stale_merged_on_open_work:{wid}:{repo}")
-    for wid in ("GOV-WAVE-02", "WAVE-01"):
+    for wid in ("GOV-WAVE-02", "GOV-WAVE-03", "WAVE-01"):
         voted = [str(x) for x in ((dao_p.get(wid) or {}).get("coupled_repos") or [])]
         if wid in by_wid and voted and by_wid[wid] != [x for x in voted if x in by_wid[wid]]:
             violations.append(f"dao_sequence_scrambled:{wid}:{by_wid[wid]}")

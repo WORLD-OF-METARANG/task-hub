@@ -22,7 +22,7 @@
     "mttr_minutes",
     "linked_guardrail_id"
   ],
-  "row_count": 14,
+  "row_count": 16,
   "col_count": 18,
   "rows": [
     [
@@ -304,7 +304,47 @@
       "RESOLVED_VERIFIED",
       4.0,
       "INC-25"
+    ],
+    [
+      "FAIL-014",
+      "2026-12-29T14:29:11Z",
+      "ARBITER_VETO",
+      "AE-SIM-04:sheets-simulator-parity",
+      "HIGH",
+      "task-hub",
+      "L0_TASK_HUB",
+      "AI_AGENT",
+      "hosseinqadiri",
+      "PR#287@6e4f22a0",
+      "https://github.com/WORLD-OF-METARANG/task-hub/pull/287",
+      "VETO_MISSING_SIMULATOR_PAIR",
+      "=COUNTIFS($D$3:$D$2000,D16,$F$3:$F$2000,F16)",
+      "GOVERNANCE_DESIGN_GAP",
+      "=IF(OR(N16=\"GOVERNANCE_DESIGN_GAP\",M16>=3),\"🚨 STRUCTURAL_REVIEW\",\"BOUNDED_EVENT\")",
+      "GUARDRAIL_LOCKED",
+      3.1,
+      "INC-27"
+    ],
+    [
+      "FAIL-015",
+      "2026-12-29T18:55:00Z",
+      "WORKFLOW_RUNTIME_FAIL",
+      "ALG-XP-02:q-exec-completion-schema",
+      "MEDIUM",
+      "task-hub",
+      "L1_GOV_WAVE_02",
+      "BOT_GITHUB_ACTIONS",
+      "world-of-metarang-governance-app[bot]",
+      "WAVE02@q-exec-schema",
+      "https://github.com/WORLD-OF-METARANG/task-hub/actions/runs/52588545227",
+      "SCHEMA_GUARD_ENFORCED",
+      "=COUNTIFS($D$3:$D$2000,D17,$F$3:$F$2000,F17)",
+      "GOVERNANCE_DESIGN_GAP",
+      "=IF(OR(N17=\"GOVERNANCE_DESIGN_GAP\",M17>=3),\"🚨 STRUCTURAL_REVIEW\",\"BOUNDED_EVENT\")",
+      "RESOLVED_VERIFIED",
+      4.5,
+      "INC-27"
     ]
   ],
-  "sha256": "1879a77541baa9b849f7e466416c7c6716b1e527bae0a2c7ac99d394c0552ecb"
+  "sha256": "10b649b0d4387dd2186d5f7cd3e5944324afa942b29be3cf90d7d87236009eef"
 }

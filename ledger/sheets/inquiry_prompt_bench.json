@@ -17,7 +17,7 @@
   "rows": [
     [
       "ACTIVE_TARGET_WAVE",
-      "GOV-WAVE-02",
+      "GOV-WAVE-03",
       "COUPLED_REPOS",
       "=IFERROR(TEXTJOIN(\", \",TRUE,FILTER(Remediation_Waves!E3:E200,Remediation_Waves!A3:A200=B1)),\"NONE\")",
       "MAX_PRIORITY_SCORE",
@@ -236,5 +236,5 @@
       "=IFERROR(COUNTIFS(DAO_Prompt_Votes!C$3:C$200,B$1,DAO_Prompt_Votes!K$3:K$200,\"<>AWAITING_VOTES\"),0)"
     ]
   ],
-  "sha256": "a704716ade4e583a7c38d17a11dfd5d9af1ae4f25bb53720a3255615a2e23510"
+  "sha256": "b3178be0465c2cc8d1a4e72c861a69679de9a152f779e9a2116aa5b995e91414"
 }

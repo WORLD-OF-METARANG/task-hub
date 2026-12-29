@@ -64,7 +64,7 @@
       "NONE",
       "GITHUB_TOKEN, GOVERNANCE_APP_CLIENT_ID, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, GOVERNANCE_SYNC_TOKEN, var:GOVERNANCE_APP_CLIENT_ID, var:GOVERNANCE_APP_ID",
       "استخراج خودکار الگوریتم‌های هسته سازمان و پایش انحراف اثرانگشت SHA-256 AST",
-      "2026-12-28T06:27:38Z",
+      "2026-12-29T19:08:21Z",
       "HEALTHY (10/10 runs green; 23 algos lack full tests)",
       "On repository_dispatch post-merge",
       "MR-STAGE2-LIVING-CONSTITUTION-AND-CORE-ALGORITHMS"
@@ -96,7 +96,7 @@
       "5,35 * * * *",
       "BALE_ROUTER_XP_WEBHOOK_URL, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL",
       "بازسازی نیم‌ساعته صفحات علمی، رزومه دوزبانه متخصصان، تالار افتخارات XP و انتشار GitHub Pages",
-      "2026-12-29T13:15:26Z",
+      "2026-12-29T19:13:39Z",
       "HEALTHY (Pages deployed 20:10Z)",
       "[HB-01] <= 3.0h | Every 30m (5,35 * * * *; Max delay 60m)",
       "MR-BUG-GOV-MONOLITH-TASKHUB"
@@ -320,7 +320,7 @@
       "NONE",
       "GITHUB_TOKEN (default)",
       "محاسبه شعاع انفجار تغییرات PR روی سایر مخازن با پیمایش بازگشتی گراف D1",
-      "2026-12-22T20:32:49Z",
+      "2026-12-29T19:02:40Z",
       "HEALTHY",
       "On pull_request in code-graph",
       "MR-TOPO-CODEGRAPH-AUTO-SYNC-PIPELINE"
@@ -336,7 +336,7 @@
       "*/30 * * * *",
       "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY",
       "تبدیل نیم‌ساعته کامنت‌های ریشه‌یابی خطا (RCA) به مایلستون و ثبت در دفترکل حاکمیت",
-      "2026-12-29T11:49:08Z",
+      "2026-12-29T19:21:03Z",
       "HEALTHY (Verified 20:09Z)",
       "[HB-02] <= 3.0h | Every 30m (*/30 * * * *; Max delay 60m)",
       "MR-PATH1-STEP2-RCA-COMMENT-TO-MILESTONE-ENGINE"
@@ -656,8 +656,8 @@
       "15 */4 * * *",
       "GCP_SHEETS_SA_KEY_JSON, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:MASTER_SHEET_PUBLIC_URL",
       "همگام‌ساز ۴ساعته گوگل‌شیت مرکزی با سرویس‌اکانت GCP؛ قرارداد فعلی روی ۱۰ تب مانده و ۱۴ باگ ناهمگام دارد",
-      "2026-12-29T13:19:38Z",
-      "HEALTHY (16-tab unified contract v1.4.0 active)",
+      "2026-12-29T19:12:55Z",
+      "HEALTHY (17-tab unified contract v1.5.0 active)",
       "[HB-03] <= 8.0h | Every 4h (15 */4 * * *; Max delay 6h)",
       "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
     ],
@@ -672,7 +672,7 @@
       "NONE",
       "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY",
       "ممیزی اسکیمای ایشوها و ارکستراتور چرخه حیات تسک (دارای SHA متفاوت github-script)",
-      "2026-12-28T07:39:18Z",
+      "2026-12-29T19:13:52Z",
       "HEALTHY (Needs SHA unification & modular slice)",
       "On every issue event in task-hub",
       "MR-BUG-GOV-MONOLITH-TASKHUB"
@@ -977,7 +977,7 @@
       "ScriptProperties + GCP_SHEETS_SA_KEY_JSON",
       "نگهداری هش قرارداد شیت مرکزی و تطبیق ساختار تب‌ها با مخزن task-hub (نیازمند ارتقا از ۱۰ به ۱۳ تب)",
       "2026-12-27T22:46:45Z",
-      "HEALTHY (16-tab unified contract v1.4.0 active)",
+      "HEALTHY (17-tab unified contract v1.5.0 active)",
       "Synced every 4h with task-hub repo SHA",
       "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
     ],
@@ -1041,7 +1041,7 @@
       "ScriptProperties + GCP_SHEETS_SA_KEY_JSON",
       "پایش سلامت تب‌ها، شمارنده‌های داشبورد و گزارش ناهمگامی داده‌های شیت",
       "2026-12-27T22:46:45Z",
-      "HEALTHY (16-tab unified contract v1.4.0 active)",
+      "HEALTHY (17-tab unified contract v1.5.0 active)",
       "Synced every 4h with task-hub repo SHA",
       "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
     ],
@@ -1105,7 +1105,7 @@
       "GCP_SHEETS_SA_KEY_JSON",
       "ارتقای قرارداد شیت از ۱۰ به ۱۳ تب، همگام‌سازی خودکار تب Automations_Registry و رفع واگرایی ۱۴ باگ بین Issues_Queue و Forensic_Bugs_Tracker",
       "2026-12-27T22:46:45Z",
-      "HEALTHY (16-tab unified contract v1.4.0 active)",
+      "HEALTHY (17-tab unified contract v1.5.0 active)",
       "Tracked via linked M0/M4 Task-UID",
       "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     ],
@@ -1398,5 +1398,5 @@
       "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     ]
   ],
-  "sha256": "796c97deb44b3bdc21c1d04e231ff59c834385377d4fe2c6bb6bec8bf78e526b"
+  "sha256": "f9802b6799039c460eb927f298d20e3d849cedcc92b8e3e758444d033d877b1e"
 }

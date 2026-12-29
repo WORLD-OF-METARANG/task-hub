@@ -3,20 +3,19 @@
   "active_repositories_count": 41,
   "snapshot_at_utc": "2026-12-29T09:58:12Z",
   "forensic_summary": {
-    "total_tracked": 283,
-    "closed_verified": 127,
-    "open_forensic": 156,
-    "open_total": 161,
+    "total_tracked": 284,
+    "closed_verified": 137,
+    "open_forensic": 147,
+    "open_total": 152,
     "open_by_severity": {
-      "CRITICAL": 29,
-      "HIGH": 88,
+      "CRITICAL": 27,
+      "HIGH": 81,
       "MEDIUM": 42,
       "LOW": 2
     }
   },
   "sla_and_leases": {
     "sla_breached_uids": [
-      "MR-RCA-CORE-ALGORITHMS-4",
       "MR-RCA-CORE-MICROSERVICES-183",
       "MR-RCA-CORE-MICROSERVICES-272",
       "MR-RCA-I18N-ENGINE-36",
@@ -30,7 +29,6 @@
     "sla_risk_24h_uids": [],
     "th04_active_lease_repos": [
       "audit-engine",
-      "core-algorithms",
       "core-microservices",
       "faqhub-web",
       "i18n-engine",
@@ -82,8 +80,7 @@
         "lockfile": "code-graph/gateway/package-lock.json",
         "severity": "CRITICAL",
         "packages": [
-          "@modelcontextprotocol/sdk@1.32.2",
-          "zod@3.25.76"
+          "@modelcontextprotocol/sdk@1.32.3"
         ]
       },
       {
@@ -111,7 +108,6 @@
         "app-reactjs",
         "assets-3d-models",
         "blockchain-abi",
-        "code-graph",
         "contracts-citizen-levels",
         "contracts-sovereign-assets",
         "core-microservices",
@@ -144,7 +140,6 @@
         "app-reactjs",
         "assets-3d-models",
         "blockchain-abi",
-        "code-graph",
         "contracts-citizen-levels",
         "contracts-sovereign-assets",
         "core-microservices",
@@ -1368,46 +1363,6 @@
       "status": "CREATED_AND_ATTACHED"
     },
     {
-      "finding_id": "SEC-CG-01",
-      "task_uid": "MR-FIX-CODEGR-SEC-CG-01",
-      "severity": "CRITICAL",
-      "priority": "P0",
-      "repo": "code-graph",
-      "domain": "devops",
-      "status": "CREATED_AND_ATTACHED",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/279"
-    },
-    {
-      "finding_id": "SEC-CG-03",
-      "task_uid": "MR-FIX-CODEGR-SEC-CG-03",
-      "severity": "HIGH",
-      "priority": "P1",
-      "repo": "code-graph",
-      "domain": "devops",
-      "status": "CREATED_AND_ATTACHED",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/280"
-    },
-    {
-      "finding_id": "SEC-CG-04",
-      "task_uid": "MR-FIX-CODEGR-SEC-CG-04",
-      "severity": "HIGH",
-      "priority": "P1",
-      "repo": "code-graph",
-      "domain": "devops",
-      "status": "CREATED_AND_ATTACHED",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/281"
-    },
-    {
-      "finding_id": "SEC-CG-05",
-      "task_uid": "MR-FIX-CODEGR-SEC-CG-05",
-      "severity": "HIGH",
-      "priority": "P1",
-      "repo": "code-graph",
-      "domain": "devops",
-      "status": "CREATED_AND_ATTACHED",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/282"
-    },
-    {
       "finding_id": "SEC-MCP-03",
       "task_uid": "MR-FIX-AIMCPS-SEC-MCP-03",
       "severity": "CRITICAL",
@@ -1496,26 +1451,6 @@
       "repo": "metarang-media",
       "domain": "devops",
       "status": "CREATED_AND_ATTACHED"
-    },
-    {
-      "finding_id": "SEC-CA-01",
-      "task_uid": "MR-FIX-COREAL-SEC-CA-01",
-      "severity": "HIGH",
-      "priority": "P1",
-      "repo": "core-algorithms",
-      "domain": "devops",
-      "status": "CREATED_AND_ATTACHED",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/274"
-    },
-    {
-      "finding_id": "SEC-CA-02",
-      "task_uid": "MR-FIX-COREAL-SEC-CA-02",
-      "severity": "HIGH",
-      "priority": "P1",
-      "repo": "core-algorithms",
-      "domain": "devops",
-      "status": "CREATED_AND_ATTACHED",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/275"
     },
     {
       "finding_id": "SEC-AP-03",
@@ -1833,16 +1768,6 @@
       "status": "CREATED_AND_ATTACHED"
     },
     {
-      "finding_id": "SEC-CG-06",
-      "task_uid": "MR-FIX-CODEGR-SEC-CG-06",
-      "severity": "HIGH",
-      "priority": "P1",
-      "repo": "code-graph",
-      "domain": "devops",
-      "status": "CREATED_AND_ATTACHED",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/283"
-    },
-    {
       "finding_id": "SEC-DEFI-03",
       "task_uid": "MR-FIX-DEFIUN-SEC-DEFI-03",
       "severity": "HIGH",
@@ -1951,20 +1876,6 @@
       "status": "CREATED_AND_ATTACHED"
     },
     {
-      "finding_id": "GOV-PLANE-ADMINLOCK-COREALGORI",
-      "task_uid": "MR-BUG-GOV-ADMINLOCK-COREALGORI",
-      "severity": "HIGH",
-      "priority": "P1",
-      "repo": "core-algorithms",
-      "domain": "devops",
-      "status": "GOV_PLANE_OPEN",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/273",
-      "file": ".github/workflows/metarang-core.yml",
-      "line": 1,
-      "root_cause": "Main lacks enforce_admins or active zero-human-bypass Repository Ruleset",
-      "fix_blueprint": "Activate ~DEFAULT_BRANCH Repository Ruleset with Integration#6097802-only bypass"
-    },
-    {
       "finding_id": "GOV-PLANE-STD-MULTIVERSE",
       "task_uid": "MR-BUG-GOV-STD-MULTIVERSE",
       "severity": "MEDIUM",
@@ -2049,16 +1960,6 @@
       "fix_blueprint": "Activate ~DEFAULT_BRANCH Repository Ruleset with Integration#6097802-only bypass"
     },
     {
-      "finding_id": "LIVE-LOCK-CODE-GRA",
-      "task_uid": "MR-BUG-CG-LOCKFILE-ADVISORY-01",
-      "severity": "CRITICAL",
-      "priority": "P0",
-      "repo": "code-graph",
-      "domain": "devops",
-      "status": "LIVE_SIGNAL_OPEN",
-      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/278"
-    },
-    {
       "finding_id": "LIVE-ABI-SDK-PARITY",
       "task_uid": "MR-FIX-SHARED-SEC-SDK-03",
       "severity": "CRITICAL",
@@ -2104,7 +2005,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "eeab88f92d9d3bab4277f8edb9078b49741ca9ddb8baad69eb16823bb2a362d2",
+  "signals_sha256": "4dac777f0b592aa6c3bc69c7f0610b6f853000f1d208c404a14d2b3004ba6790",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
@@ -2646,7 +2547,7 @@
       "audit-engine": true,
       "ci-actions": true,
       "code-graph": true,
-      "core-algorithms": false,
+      "core-algorithms": true,
       "dao-governance": true,
       "executive-specs": true,
       "github-bale-router": true,
@@ -2670,7 +2571,7 @@
         },
         "metarang-core.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-27T22:47:01Z"
+          "updated_at": "2026-12-29T14:36:30Z"
         },
         "stage-k6-auth-audit.yml": {
           "conclusion": "failure",
@@ -2698,25 +2599,25 @@
         },
         "metarang-core.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-27T22:47:07Z"
+          "updated_at": "2026-12-29T19:09:07Z"
         },
         "deploy-worker.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-22T20:37:01Z"
+          "updated_at": "2026-12-29T19:08:25Z"
         },
         "pr-blast-radius-gate.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-22T20:32:49Z"
+          "updated_at": "2026-12-29T19:02:40Z"
         }
       },
       "core-algorithms": {
         "auto-sync-algorithms.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-28T06:27:38Z"
+          "updated_at": "2026-12-29T19:08:21Z"
         },
         "metarang-core.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-27T22:47:01Z"
+          "updated_at": "2026-12-29T18:43:36Z"
         }
       },
       "dao-governance": {
@@ -2776,23 +2677,23 @@
       "task-hub": {
         "validate-task-schema.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-28T07:39:18Z"
+          "updated_at": "2026-12-29T19:13:52Z"
         },
         "pages-build-deployment": {
           "conclusion": "success",
-          "updated_at": "2026-12-29T13:21:44Z"
+          "updated_at": "2026-12-29T19:22:01Z"
         },
         "metarang-core.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-29T13:16:36Z"
+          "updated_at": "2026-12-29T19:14:20Z"
         },
         "build-science-resume.yml": {
           "conclusion": "failure",
-          "updated_at": "2026-12-29T13:15:26Z"
+          "updated_at": "2026-12-29T19:13:39Z"
         },
         "sync-master-google-sheet.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-29T13:19:38Z"
+          "updated_at": "2026-12-29T19:12:55Z"
         },
         "refresh-sheets-manifest.yml": {
           "conclusion": "failure",
@@ -2812,14 +2713,11 @@
         },
         "rca-comment-to-milestone.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-29T11:49:08Z"
+          "updated_at": "2026-12-29T19:21:03Z"
         }
       }
     },
     "repos_with_open_gov_plane_signals": [
-      "audit-engine",
-      "code-graph",
-      "core-algorithms",
       "dao-governance",
       "github-bale-router",
       "metarang-media",
@@ -2827,39 +2725,16 @@
     ],
     "healthy_zero_signal_gov_repos": [
       ".github",
+      "audit-engine",
       "ci-actions",
+      "code-graph",
+      "core-algorithms",
       "executive-specs",
       "repo-topology",
       "shared-contracts",
       "task-hub"
     ],
     "findings": [
-      {
-        "finding_id": "GOV-PLANE-ADMINLOCK-COREALGORI",
-        "task_uid": "MR-FIX-COREAL-SEC-CA-01",
-        "severity": "HIGH",
-        "priority": "P1",
-        "repo": "core-algorithms",
-        "domain": "devops",
-        "status": "GOV_PLANE_OPEN",
-        "file": ".github/workflows/metarang-core.yml",
-        "line": 1,
-        "root_cause": "Main lacks enforce_admins or active zero-human-bypass Repository Ruleset",
-        "fix_blueprint": "Activate ~DEFAULT_BRANCH Repository Ruleset with Integration#6097802-only bypass"
-      },
-      {
-        "finding_id": "GOV-PLANE-STD-CODEGRAPH",
-        "task_uid": "MR-FIX-CODEGR-SEC-CG-01",
-        "severity": "HIGH",
-        "priority": "P1",
-        "repo": "code-graph",
-        "domain": "devops",
-        "status": "GOV_PLANE_OPEN",
-        "file": "metarang.dna.json",
-        "line": 1,
-        "root_cause": "Control-plane standardization gaps: DNA!=2.1.0, missing_AGENTS_Sec0, missing_root_permissions_empty",
-        "fix_blueprint": "Align metarang.dna.json to 2.1.0, add AGENTS.md Sec0 preflight, and enforce root permissions: {}"
-      },
       {
         "finding_id": "GOV-PLANE-STD-MULTIVERSE",
         "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-A",
@@ -2939,9 +2814,9 @@
         "fix_blueprint": "Activate ~DEFAULT_BRANCH Repository Ruleset with Integration#6097802-only bypass"
       }
     ],
-    "audit_sha256": "7354e019a7b9adb244882f106cabb31bcb64a9da0fb65d81ef3511535f64fcf3"
+    "audit_sha256": "f1698250f095700ba9fb024330669ada4c331b3984778b665dae8b2e57435f2a"
   },
-  "total_open_signals_scored": 161,
+  "total_open_signals_scored": 152,
   "repo_topological_order": {
     "i18n-engine": 0,
     "blockchain-abi": 1,

@@ -441,7 +441,9 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     assert.equal(summary.total_tabs, 17);
     assert.equal(summary.ok_tabs, 17);
     assert.equal(env.getFlushCount(), 17);
-    assert.ok(env.sheets.get("Execution_Failures_Ledger").grid.length >= 13);
+    const efl = env.sheets.get("Execution_Failures_Ledger");
+    assert.ok(efl.grid.length >= 17); // INC-27 parity (header + monitor + >=15 failure rows)
+    assert.ok(efl.grid.some((r) => r[17] === "INC-27"), "Expected INC-27 linked_guardrail_id row in Execution_Failures_Ledger");
 
     // Verify P2:U preserved on Discussions_Queue
     const dq = env.sheets.get("Discussions_Queue");
