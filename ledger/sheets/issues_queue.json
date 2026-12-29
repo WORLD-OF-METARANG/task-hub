@@ -5153,8 +5153,8 @@
       "EP-ORG-AUDIT-00",
       "",
       "docs/tasks/MR-GOV-WAVE02-CLOSURE-INC27/README.md",
-      "IN_HUB",
-      "DISPATCHED_MIRRORED",
+      "COMPLETED",
+      "COMPLETED",
       "",
       "WORLD-OF-METARANG/task-hub",
       "",
@@ -5408,5 +5408,5 @@
       "forensic-bug-manifest"
     ]
   ],
-  "sha256": "4af4f197afce4f48a63034d69e93ddbc7eb8059e8638ca30410a78f4a0b1b569"
+  "sha256": "bfce8bbb81982ec238d6da3a0c052573ba1ec9282a9ea13a52cd5e6195102006"
 }

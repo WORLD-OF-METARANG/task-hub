@@ -97,7 +97,7 @@
       "data_path": "ledger/sheets/discussions_queue.json",
       "row_count": 437,
       "col_count": 22,
-      "sha256": "ba404a57fbf9ad9b915dcd9ed0d1acbb66019e76d2a52b7c7a7797a68e52ee83"
+      "sha256": "71412986723a5d1c41d2eaabb71d07a1311d4d19eb587f28d26fd22c9adf4e5a"
     },
     {
       "tab_order": 6,
@@ -117,7 +117,7 @@
       "data_path": "ledger/sheets/issues_queue.json",
       "row_count": 145,
       "col_count": 35,
-      "sha256": "4af4f197afce4f48a63034d69e93ddbc7eb8059e8638ca30410a78f4a0b1b569"
+      "sha256": "bfce8bbb81982ec238d6da3a0c052573ba1ec9282a9ea13a52cd5e6195102006"
     },
     {
       "tab_order": 8,
@@ -220,5 +220,5 @@
       "sha256": "10b649b0d4387dd2186d5f7cd3e5944324afa942b29be3cf90d7d87236009eef"
     }
   ],
-  "manifest_sha256": "1d6b22de3b89bbb792bebf4a1c11cd783355bd7b8e2fbd7e7df23f8c56aa94dc"
+  "manifest_sha256": "ea336f1db8fa5574f28749b7f6ffc93b56151e31b1b19d521d7f602a10d68318"
 }
