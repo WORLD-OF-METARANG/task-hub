@@ -20,10 +20,21 @@
     "domain_quarantine_minutes": 60,
     "max_faults_in_7d_before_halt": 2,
     "halt_status": "HALTED_ARCHITECT_REVIEW",
-    "bale_alert_channels": ["5598386950", "task-hub", "target_repo_group"]
+    "bale_alert_channels": [
+      "5598386950",
+      "task-hub",
+      "target_repo_group"
+    ]
   },
   "status": "ACTIVE_A1_STAGE",
   "quarantined_domains": {},
   "fault_history_7d": [],
-  "updated_at": "2026-12-23T12:45:00Z"
+  "updated_at": "2026-12-29T12:55:26Z",
+  "bot_id": "BOT-1001",
+  "app_slug": "metarang-bot-1001",
+  "bot_login": "metarang-bot-1001[bot]",
+  "supervisor_repo": "WORLD-OF-METARANG/task-hub",
+  "arbiter_rule_id": "GOV-AUTONOMY-15",
+  "summary_en": "Autonomous Tier-A1 Root-Cause Analysis (RCA) blueprint publisher and stage-first remediation executor operating under Living Constitution law GOV-AUTONOMY-15 and 5-Arbiter Council human-main merge governance.",
+  "summary_fa": "بازوی خودمختار سطح A1 برای تحلیل ریشه‌ای خطا (RCA)، انتشار بلوپرینت‌های مستند به کد و اجرای اصلاحات مرحله‌ای تحت قانون اساسی GOV-AUTONOMY-15 و نظارت شورای ۵ داور."
 }

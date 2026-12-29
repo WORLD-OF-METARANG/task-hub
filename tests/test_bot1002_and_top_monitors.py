@@ -98,9 +98,14 @@ class TestBot1002AndTopMonitors(unittest.TestCase):
         self.assertEqual(snap_m[1][0], MONITOR_TAG)
         self.assertNotIn("(INC_Guardrails=18/18", str(snap_m[-1][11]))
         bot_doc = json.loads((HUB_ROOT / "schema/bots/BOT-1002.json").read_text(encoding="utf-8"))
-        self.assertEqual((bot_doc["bot_id"], bot_doc["inspection_cadence_minutes"], bot_doc["freshness_sla_minutes"]), ("BOT-1002", 30, 45))
+        self.assertEqual((bot_doc["bot_id"], bot_doc["app_id"], bot_doc["bot_login"], bot_doc["arbiter_rule_id"]), ("BOT-1002", 6447771, "world-of-metarang-bot-1002[bot]", "AE-SHEET-PARITY-05"))
+        self.assertEqual((bot_doc["inspection_cadence_minutes"], bot_doc["freshness_sla_minutes"], bot_doc["installation_id"]), (30, 45, 198939110))
         rep = b1002.run_bot1002_inspection(offline=True, persist=False)
-        self.assertEqual((rep["ok"], rep["verdict"]), (True, "VERIFIED_FRESH (16/16)"))
+        self.assertEqual((rep["ok"], rep["verdict"], rep["inspector_actor"], rep["app_id"]), (True, "VERIFIED_FRESH (16/16)", "world-of-metarang-bot-1002[bot]", 6447771))
+        seq = [{"ok": False, "max_abs_delta": 1, "formula_error_count": 0}, {"ok": True, "max_abs_delta": 0, "formula_error_count": 0, "verdict": "VERIFIED_FRESH (16/16)"}]
+        with mock.patch("bot1002_sheet_inspector.evaluate_16tab_parity", side_effect=seq), mock.patch("bot1002_sheet_inspector._fetch_github_counts", return_value={"active_repos": len(json.loads((HUB_ROOT / "schema/repo-registry.json").read_text(encoding="utf-8"))["repositories"])}):
+            r2 = b1002.run_bot1002_inspection(offline=False, auto_heal=False, persist=False, sleep_fn=lambda _s: None)
+        self.assertTrue(r2.get("transient_concurrency_retried") and r2["ok"])
 
 
 if __name__ == "__main__":
