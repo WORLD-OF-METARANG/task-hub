@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-29T20:53:08Z",
+  "updated_at": "2026-12-29T20:55:51.135Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -6842,6 +6842,21 @@
       "depends_on": [],
       "issue_number": 292,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/292",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-FEAT-SH-STAGE1-ALGO18-DYNWAVES-DEDUP",
+      "epic_uid": "EP-ORG-AUDIT-00",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "tier": "L4-architect",
+      "base_score": 1400,
+      "template_version": "2.2.0",
+      "stage": "in-progress",
+      "sla_due": "",
+      "depends_on": [],
+      "issue_number": 293,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/293",
       "source": "google-sheets"
     }
   ]
