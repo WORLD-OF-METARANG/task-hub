@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-29T21:14:04.730Z",
+  "updated_at": "2026-12-29T21:36:09.480Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -8834,6 +8834,28 @@
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
       "task_total_xp": 1722
+    },
+    {
+      "task_uid": "MR-FIX-SH-TAB13-ESCAPED-SPEC-PRESERVE-01",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/296",
+      "merged_at": "2026-12-29T21:36:04Z",
+      "base_score": 600,
+      "gamma_multiplier": 1,
+      "q_exec": 1.24,
+      "final_score": 744,
+      "reliability_100": 98,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-FIX-SH-TAB13-ESCAPED-SPEC-PRESERVE-01.md",
+      "raw_base_score": 600,
+      "multi_repo_count": 1,
+      "multi_repo_multiplier": 1,
+      "task_total_xp": 744
     }
   ]
 }
