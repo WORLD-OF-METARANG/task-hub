@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-30T15:11:12.884Z",
+  "updated_at": "2026-12-30T15:20:13.832Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -9010,6 +9010,28 @@
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
       "task_total_xp": 310
+    },
+    {
+      "task_uid": "MR-FIX-AP-REMOVE-DEPENDABOT-01",
+      "target_repo": "admin-panel",
+      "science_branch": "backend-distributed",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/admin-panel/pull/141",
+      "merged_at": "2026-12-30T15:20:07Z",
+      "base_score": 1250,
+      "gamma_multiplier": 1.05,
+      "q_exec": 1.25,
+      "final_score": 84.1,
+      "reliability_100": 99.3,
+      "review_rounds": 0,
+      "has_regression_test": false,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-FIX-AP-REMOVE-DEPENDABOT-01.md",
+      "raw_base_score": 1250,
+      "multi_repo_count": 2,
+      "multi_repo_multiplier": 1.05,
+      "task_total_xp": 1634.1
     }
   ]
 }
