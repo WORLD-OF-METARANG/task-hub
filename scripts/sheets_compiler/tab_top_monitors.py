@@ -21,19 +21,19 @@ TABULAR_MONITOR_SPECS: dict[str, tuple[int, dict[int, Any]]] = {
     "dao_prompt_votes": (13, {
         1: "=COUNTA(A3:A200)", 2: "=IFERROR(COUNTUNIQUE(C3:C200),0)",
         7: "=IFERROR(MAX(H3:H200),0)", 9: "=IFERROR(SUM(J3:J200),0)",
-        10: '="Approve="&COUNTIF(K3:K200,"APPROVE")', 11: "=IFERROR(SUM(L3:L200),0)",
+        10: '="Approve="&COUNTIF(K3:K200,"APPROVE")&" | Veto="&COUNTIF(K3:K200,"VETO")&" | Net="&SUM(L3:L200)', 11: "=IFERROR(SUM(L3:L200),0)",
         12: '=IFERROR(INDEX(M3:M200,1),"LIVE")',
     }),
     "discussions_queue": (22, {
         1: "=COUNTA(A3:A1000)", 2: '="Cats="&IFERROR(COUNTUNIQUE(C3:C1000),0)',
-        3: '="Repos="&IFERROR(COUNTUNIQUE(D3:D1000),0)',
+        3: '=IFERROR(LET(u,UNIQUE(FILTER(D3:D1000,LEN(D3:D1000)>0)),unreg,IFERROR(TEXTJOIN(",",TRUE,FILTER(u,ARRAYFORMULA(COUNTIF(Repo_Registry!C$3:C$200,u)=0))),""),"Repos="&COUNTA(u)&"/"&Repo_Registry!B2&IF(LEN(unreg)>0," (Unreg:"&unreg&")"," (Δ=0)")),"Repos=0")',
         5: '="Published="&COUNTIF(F3:F1000,"PUBLISHED*")&" | Triage="&COUNTIF(F3:F1000,"TRIAGE*")',
         21: '=IFERROR(INDEX(V3:V1000,1),"LIVE")',
     }),
     "repo_registry": (11, {
         1: "=COUNTA(C3:C200)", 2: MONITOR_REPO_KEY,
-        3: '="Synced="&COUNTIF(H3:H200,"*SYNCED*")', 7: '="CIv2="&COUNTIF(H3:H200,"ci-actions@v2*")',
-        9: '="WaveOpen="&COUNTIF(J3:J200,"*WAVE_OPEN*")',
+        3: '="Synced="&COUNTIF(H3:H200,"*SYNCED*")', 7: '=IF(ISNUMBER(SEARCH("DRIFT",IFERROR(INDEX(Automations_Registry!L$3:L$200,MATCH("AUTO-001",Automations_Registry!A$3:A$200,0)),Automations_Registry!L3))),"ci-actions@v2 (DRIFT)","ci-actions@v2 (SYNCED)")',
+        8: '="Clean="&COUNTIF(I3:I200,"*CLEAN*")&" | Alert="&COUNTIF(I3:I200,"*⚠️*")', 9: '="WaveOpen="&COUNTIF(J3:J200,"*WAVE_OPEN*")',
     }),
     "issues_queue": (35, {
         1: "=COUNTA(A3:A1000)", 4: '="Completed="&COUNTIF(E3:E1000,"COMPLETED")&" | InHub="&COUNTIF(E3:E1000,"IN_HUB")',

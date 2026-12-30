@@ -1,16 +1,12 @@
-"""Workbook-Wide Dynamic Formula Builders & SEALED_CONSTANT_FROZENSET Registry (Tabs 2..16; <= 130 LOC)."""
+"""Workbook-Wide Dynamic Formula Builders & SEALED_CONSTANT_FROZENSET Registry (Tabs 2..17; <= 126 LOC)."""
 from __future__ import annotations
-
 from typing import Any
-
-from sheets_compiler.core_algorithms_stage1 import KNOWN_FORMULATEXT_REFS, algo_formulatext_cell, algo_optimization_focus_formula, algo_usage_share_formula, rw_merge_seq_formula, rw_priority_score_formula
+from sheets_compiler.core_algorithms_stage1 import KNOWN_FORMULATEXT_REFS, algo_formulatext_cell, algo_optimization_focus_formula, algo_usage_share_formula, dao_disc_url_formula, known_dao_urls, rr_ci_hoisted_formula, rr_issue_guard_formula, rr_status_formula, rw_merge_seq_formula, rw_priority_score_formula
 from sheets_compiler.execution_failures_tab import failure_recurrence_formula, failure_structural_alert_formula
 from sheets_compiler.tab_top_monitors import MONITOR_SEALED_FORMULAS, is_monitor_row
-
 _SCORE_BUCKETS: tuple[int, ...] = (100, 150, 200, 250, 300, 350, 400, 500, 600, 700, 750, 800, 875, 1000, 1100, 1200, 1250, 1400, 1500, 1550, 1750, 1800, 1900, 1950, 2000, 2050, 2200, 2500)
 _PURE_FACT_TABS: frozenset[str] = frozenset({"historical_tasks_catalog", "template_schema"})
 _F_RRM_VER = '=IFERROR(INDEX(Org_Audit_Snapshots!B$3:B$100,COUNTA(Org_Audit_Snapshots!A$3:A$100)),"AUDIT-LIVE")'
-_F_RR_CI = '=IF(ISNUMBER(SEARCH("DRIFT",IFERROR(INDEX(Automations_Registry!L$3:L$200,MATCH("AUTO-001",Automations_Registry!A$3:A$200,0)),""))),"ci-actions@v2 (DRIFT)","ci-actions@v2 (SYNCED)")'
 _F_OAS_D = "=IFERROR(COUNTA(Repo_Registry!C$3:C$200),0)"
 _F_OAS_F = '=IFERROR(ROUND(AVERAGE(ARRAYFORMULA(VALUE(SUBSTITUTE(FILTER(Repo_Readmes_Master!G$3:G$200,LEN(Repo_Readmes_Master!G$3:G$200)>0),"%","")))),1)&"%","89.6%")'
 _F_OAS_G = '=IFERROR(ROUND((COUNTIF(Automations_Registry!B$3:B$200,"IMPLEMENTED_HEALTHY")+COUNTIF(Automations_Registry!B$3:B$200,"IMPLEMENTED_NEEDS_FIX")*0.75)*100/MAX(1,COUNTA(Automations_Registry!A$3:A$200)),1)&"%","95.0%")'
@@ -21,8 +17,7 @@ def _oas_notes_f(r: int) -> str:
     incs = 'COUNTIFS(Forensic_Bugs_Tracker!A$3:A$600,"INC-*",Forensic_Bugs_Tracker!H$3:H$600,"SELF_REMEDIATED")&"/"&COUNTIF(Forensic_Bugs_Tracker!A$3:A$600,"INC-*")&" ACTIVE (CriticalLocks="&COUNTIFS(Forensic_Bugs_Tracker!A$3:A$600,"INC-*",Forensic_Bugs_Tracker!H$3:H$600,"STAGED*")&")"'
     return f'=D{r}&" repos | "&I{r}&" dossiers | "&J{r}&" | "&{kpis}&" | INC_Guardrails="&{incs}'
 def _snap_score(val: Any) -> int:
-    if isinstance(val, (int, float)) and not isinstance(val, bool):
-        raw = int(round(float(val)))
+    if isinstance(val, (int, float)) and not isinstance(val, bool): raw = int(round(float(val)))
     else:
         s = str(val or "").strip()
         s = s.rsplit(",", 1)[-1][:-1].strip() if (s.startswith("=") and "," in s and s.endswith(")")) else s
@@ -39,16 +34,13 @@ def rw_formulas(r: int) -> tuple[str, str, str]:
 def dao_vote_formula(r: int) -> str:
     return f'=IF(K{r}="APPROVE",J{r},IF(K{r}="VETO",-J{r},0))'
 def disc_words_formula(r: int) -> str:
-    es, fs = f'TRIM(SUBSTITUTE(M{r},CHAR(10)," "))', f'TRIM(SUBSTITUTE(N{r},CHAR(10)," "))'
-    ew, fw = f'IF(LEN({es})=0,0,LEN({es})-LEN(SUBSTITUTE({es}," ",""))+1)', f'IF(LEN({fs})=0,0,LEN({fs})-LEN(SUBSTITUTE({fs}," ",""))+1)'
-    return f'="EN "&({ew})&"w | FA "&({fw})&"w (~"&MAX(1,ROUND((({ew})+({fw}))/200,0))&" min)"'
+    return f'=IFERROR(LET(em,TRIM(SUBSTITUTE(M{r},CHAR(10)," ")),fn,TRIM(SUBSTITUTE(N{r},CHAR(10)," ")),ew,IF(LEN(em)=0,0,LEN(em)-LEN(SUBSTITUTE(em," ",""))+1),fw,IF(LEN(fn)=0,0,LEN(fn)-LEN(SUBSTITUTE(fn," ",""))+1),"EN "&ew&"w | FA "&fw&"w (~"&MAX(1,ROUND((ew+fw)/200,0))&" min)"),"EN 0w | FA 0w (~1 min)")'
 def iq_progress_formula(r: int) -> str:
     dn = f'IF(ISNUMBER(SEARCH("ALL-",I{r})),COUNTA(Repo_Registry!C$3:C$200),IF(LEN(TRIM(I{r}))=0,1,IF(ISNUMBER(SEARCH(SUBSTITUTE(TRIM(H{r}),"WORLD-OF-METARANG/",""),I{r})),0,1)+LEN(I{r})-LEN(SUBSTITUTE(I{r},",",""))+1))'
     nm = f'IF(E{r}="COMPLETED",{dn},IF(LEFT(A{r},3)="EP-",COUNTIFS(B$3:B$1000,A{r},E$3:E$1000,"COMPLETED"),0))'
     return f'=IF(LEN(A{r})=0,"",({nm})&"/"&({dn}))'
 def apply_grid_formulas(tab_id: str, grid: list[list[Any]]) -> list[list[Any]]:
-    if not tab_id or tab_id in _PURE_FACT_TABS or len(grid) < 2:
-        return grid
+    if not tab_id or tab_id in _PURE_FACT_TABS or len(grid) < 2: return grid
     hdrs, last_r = [str(x).strip() for x in grid[0]], max(3, len(grid))
     if tab_id == "org_audit_snapshots":
         for idx in range(1, len(grid)):
@@ -62,19 +54,18 @@ def apply_grid_formulas(tab_id: str, grid: list[list[Any]]) -> list[list[Any]]:
         return grid
     for idx in range(1, len(grid)):
         r, row = idx + 1, grid[idx]
-        if is_monitor_row(row) or not any(str(x).strip() for x in row):
-            continue
+        if is_monitor_row(row) or not any(str(x).strip() for x in row): continue
         if tab_id == "remediation_waves" and len(row) >= 15:
             row[1], row[2], (row[8], row[9], row[11]) = rw_merge_seq_formula(r), rw_priority_score_formula(r), rw_formulas(r)
         elif tab_id == "core_algorithms_registry" and len(row) >= 18 and str(row[0]).strip():
             row[12], row[13] = algo_usage_share_formula(r), algo_optimization_focus_formula(r)
         elif tab_id == "dao_prompt_votes" and len(row) >= 12:
-            row[11] = dao_vote_formula(r)
+            row[3], row[11] = dao_disc_url_formula(r, row[3]), dao_vote_formula(r)
         elif tab_id == "discussions_queue" and len(row) >= 14:
             row[9] = disc_words_formula(r)
         elif tab_id == "repo_registry" and len(row) >= 10 and str(row[2]).strip():
             st_pfx = "active [stage:staging] | " if "stage:" in str(row[9]) else "active | "
-            row[3], row[7], row[9] = f'=IF(LEN(C{r})=0,"",B{r}&"/"&C{r})', _F_RR_CI, f'="{st_pfx}"&IF(COUNTIFS(Remediation_Waves!E$3:E$200,C{r},Remediation_Waves!O$3:O$200,"<>MERGED")>0,"WAVE_OPEN","CLEAN")'
+            row[3], row[7], row[8], row[9] = f'=IF(LEN(C{r})=0,"",B{r}&"/"&C{r})', rr_ci_hoisted_formula(r), rr_issue_guard_formula(r, row[8]), rr_status_formula(r, st_pfx)
         elif tab_id == "issues_queue" and str(row[0]).strip():
             if "base_score" in hdrs:
                 bc = hdrs.index("base_score"); row[bc] = f"=IF(AND(ISNUMBER(M{r}),M{r}>0),ROUND(M{r}*(1+N{r}+O{r}+P{r}),0),{_snap_score(row[bc])})"
@@ -106,12 +97,17 @@ def apply_compiled_workbook_formulas(rows_by_tab: dict[str, list[list[Any]]], he
         if tid != "dashboard_summary" and tid not in _PURE_FACT_TABS and rows:
             rows_by_tab[tid] = apply_grid_formulas(tid, [headers_by_tab.get(tid, []), *[list(r) for r in rows]])[1:]
 def _build_workbook_sealed_set() -> frozenset[str]:
-    s: set[str] = {_F_RRM_VER, _F_RR_CI, _F_OAS_D, _F_OAS_F, _F_OAS_G, *MONITOR_SEALED_FORMULAS}
+    s: set[str] = {_F_RRM_VER, _F_OAS_D, _F_OAS_F, _F_OAS_G, *MONITOR_SEALED_FORMULAS}
     for t, n in (("remediation_waves", 90), ("dao_prompt_votes", 40), ("discussions_queue", 600), ("repo_registry", 90), ("repo_readmes_master", 90), ("forensic_bugs_tracker", 550), ("automations_registry", 160), ("execution_failures_ledger", 300)):
         s.update(c for r in apply_grid_formulas(t, [["h"] * 20, *[["x"] * 11 + [""] + ["x"] * 8 for _ in range(n)]])[1:] for c in r if isinstance(c, str) and c.startswith("="))
     for k in range(1, 35):
         s.update(c for c in apply_grid_formulas("org_audit_snapshots", [["h"] * 12, *[["x"] * 12 for _ in range(k)]])[-1] if isinstance(c, str) and c.startswith("="))
-    s.update(c for r in apply_grid_formulas("repo_registry", [["h"] * 11, *[["x", "x", "x", "", "", "", "", "", "", "active [stage:staging]", ""] for _ in range(90)]])[1:] for c in r if isinstance(c, str) and c.startswith("="))
+    for g in ("bug-only-locked", "open-structured-templates"):
+        for st in ("active", "active [stage:staging]"):
+            s.update(c for r in apply_grid_formulas("repo_registry", [["h"] * 11, *[["x", "x", "x", "", "", "", "", "", g, st, ""] for _ in range(90)]])[1:] for c in r if isinstance(c, str) and c.startswith("="))
+    d_urls = known_dao_urls()
+    for r in range(2, 45):
+        s.update(dao_disc_url_formula(r, u) for u in d_urls)
     for lr in range(20, 50):
         s.update(c for r in apply_grid_formulas("contributors_master", [["h"] * 19, *[["x"] * 19 for _ in range(lr - 1)]])[1:] for c in r if isinstance(c, str) and c.startswith("="))
     for fb in ("CRITICAL", "QUEUED"):
@@ -122,5 +118,4 @@ def _build_workbook_sealed_set() -> frozenset[str]:
         s.add(iq_progress_formula(r))
         s.update(f"=IF(AND(ISNUMBER(M{r}),M{r}>0),ROUND(M{r}*(1+N{r}+O{r}+P{r}),0),{b})" for b in _SCORE_BUCKETS)
     return frozenset(s)
-
 WORKBOOK_SEALED_FORMULAS: frozenset[str] = _build_workbook_sealed_set()

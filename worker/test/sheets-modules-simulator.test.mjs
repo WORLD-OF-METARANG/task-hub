@@ -454,7 +454,7 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
 
     // Verify Dashboard_Summary updated dynamic N, kept formula, skipped merged cell
     const ds = env.sheets.get("Dashboard_Summary");
-    assert.equal(ds.grid[1][1], "=IFERROR(COUNTA(Repo_Registry!C3:C200),0)");
+    assert.equal(ds.grid[1][1], "=IFERROR(Repo_Registry!B2,0)");
     assert.equal(ds.grid[2][1], "=COUNTA(A:A)");
     assert.equal(ds.grid[3][1], "MERGED_BANNER");
 
@@ -615,7 +615,7 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     assert.equal(syncRes.ok, true);
     assert.notEqual(dq.grid[2][15], "AWAITING_10MIN_GITHUB_PUBLISH");
     assert.equal(dq.grid[2][16], "https://medium.com/keep");
-    assert.equal(env.sheets.get("Dashboard_Summary").grid[1][2], "=IFERROR(COUNTA(Repo_Registry!C3:C200),0)");
+    assert.equal(env.sheets.get("Dashboard_Summary").grid[1][2], "=IFERROR(Repo_Registry!B2,0)");
 
     // 4. Modules 05 & 06: onOpen menu, publishReadyTasks, dispatchDueTasks, and doPost cascade unlock
     env.ctx.onOpen();

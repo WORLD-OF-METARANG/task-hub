@@ -57,7 +57,7 @@
       "data_path": "ledger/sheets/dashboard_summary.json",
       "row_count": 136,
       "col_count": 3,
-      "sha256": "7e8b5c24ce43c8ed9ce32df72508434f673a744de5942da9becefff40cb6f331"
+      "sha256": "472c6a4a7c1fc3c812d3e1186607d01080e1d55408a66823def34b15b347ec1c"
     },
     {
       "tab_order": 2,
@@ -77,7 +77,7 @@
       "data_path": "ledger/sheets/inquiry_prompt_bench.json",
       "row_count": 22,
       "col_count": 8,
-      "sha256": "b3178be0465c2cc8d1a4e72c861a69679de9a152f779e9a2116aa5b995e91414"
+      "sha256": "300eeb70bfef11d050ab022f47469be9a3dcb4265a3c016033bcc528dae23738"
     },
     {
       "tab_order": 4,
@@ -87,7 +87,7 @@
       "data_path": "ledger/sheets/dao_prompt_votes.json",
       "row_count": 5,
       "col_count": 13,
-      "sha256": "1acbe0e7faf15bb0b789be7ad2b8cdd184e929427e17be392990f609bbc9c13c"
+      "sha256": "f510ee04c00c6cfe4f32e80360324af36502df4f21cca438f05ebcbc05d6d44f"
     },
     {
       "tab_order": 5,
@@ -97,7 +97,7 @@
       "data_path": "ledger/sheets/discussions_queue.json",
       "row_count": 442,
       "col_count": 22,
-      "sha256": "973c4cda605dda1a9c49e7eb251225dc4a1d8d0177b5bee765b4f04a291f8103"
+      "sha256": "59b9aad3d5ac27a1c5b8faa07010a7f767e2d60d971b5c23b9180b7ccae79576"
     },
     {
       "tab_order": 6,
@@ -107,7 +107,7 @@
       "data_path": "ledger/sheets/repo_registry.json",
       "row_count": 42,
       "col_count": 11,
-      "sha256": "241b7137100ede281f2fe4f21a5974bafaf72b31fbd87d9d43ca5b8cc9dfd3bb"
+      "sha256": "4be0892b10827a984d333401a369a69b7cb88cc5f96a7febb71c01ef501c87e2"
     },
     {
       "tab_order": 7,
@@ -175,9 +175,9 @@
       "sheet_name": "Core_Algorithms_Registry",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/core_algorithms_registry.json",
-      "row_count": 88,
+      "row_count": 97,
       "col_count": 18,
-      "sha256": "80fd6d25bd5da6b2688a36243113ca128b52a6c8dbbd98894e319244ab895744"
+      "sha256": "16221b005cdb1f3c1d5b35182a127cfb2359bb19cf799b71c8bbbfbe101531df"
     },
     {
       "tab_order": 14,
@@ -220,5 +220,5 @@
       "sha256": "e0ab948d5dfdf83dc056fb091b82f34cdd22ddfc4bfa949fb2bfd17d08da8d9a"
     }
   ],
-  "manifest_sha256": "9f22fb63657c0bf3f14f8dbc8538f3b7df074f614df1a5019c92745fac0a613f"
+  "manifest_sha256": "d2f60a29b39f0509143ca80b8deaf975a19f32e3e99cc4e11ee591befcd23e73"
 }

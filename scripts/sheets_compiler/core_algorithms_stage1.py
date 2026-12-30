@@ -1,4 +1,4 @@
-"""Stage-1 18-Col Tab 13 Core_Algorithms_Registry, Dynamic Wave B/C Formulas & Parity Helpers (<= 122 LOC, zero regex)."""
+"""Stage-1 18-Col Tab 13 Core_Algorithms_Registry, Tabs 2/4/6 Cellular Builders & Parity Helpers (<= 122 LOC, zero regex)."""
 from __future__ import annotations
 import json
 from pathlib import Path
@@ -7,11 +7,43 @@ from typing import Any
 KNOWN_FORMULATEXT_REFS: tuple[str, ...] = (
     "Dashboard_Summary!B4", "Dashboard_Summary!C4", "Dashboard_Summary!E41", "Dashboard_Summary!B131",
     "Dashboard_Summary!B83", "Dashboard_Summary!B121", "Dashboard_Summary!C93", "Dashboard_Summary!B99",
-    "Dashboard_Summary!B114", "Remediation_Waves!B3", "Remediation_Waves!C3", "Remediation_Waves!L3",
-    "Inquiry_Prompt_Bench!H1", "DAO_Prompt_Votes!L3", "Discussions_Queue!J3", "Issues_Queue!Q3",
-    "Repo_Readmes_Master!G3", "Contributors_Master!Q3", "Forensic_Bugs_Tracker!I3",
+    "Dashboard_Summary!B114", "Dashboard_Summary!B24", "Dashboard_Summary!B29",
+    "Remediation_Waves!B3", "Remediation_Waves!C3", "Remediation_Waves!L3",
+    "Inquiry_Prompt_Bench!H1", "Inquiry_Prompt_Bench!B4", "Inquiry_Prompt_Bench!F4",
+    "DAO_Prompt_Votes!L3", "DAO_Prompt_Votes!K2", "Discussions_Queue!J3", "Discussions_Queue!D2",
+    "Repo_Registry!H3", "Repo_Registry!I3", "Repo_Registry!J3",
+    "Issues_Queue!Q3", "Repo_Readmes_Master!G3", "Contributors_Master!Q3", "Forensic_Bugs_Tracker!I3",
     "Master_Task_Backlog!N3", "Execution_Failures_Ledger!O3", "Core_Algorithms_Registry!N3",
 )
+_DAO_URL_PFX = "https://github.com/WORLD-OF-METARANG/"
+_DAO_URL_DEF = "https://github.com/WORLD-OF-METARANG/dao-governance/discussions"
+def known_dao_urls() -> set[str]:
+    p = Path(__file__).resolve().parents[2] / "ledger/dao_prompt_votes.json"
+    pr = (json.loads(p.read_text(encoding="utf-8")).get("prompts") or {}) if p.is_file() else {}
+    return {_DAO_URL_DEF, *(f"{_DAO_URL_DEF}/{d}" for d in range(1, 120)), *(str(v.get("discussion_url") or "") for x in pr.values() if isinstance(x, dict) for v in [x, *(x.get("votes") or [])] if isinstance(v, dict) and str(v.get("discussion_url") or "").startswith(_DAO_URL_PFX))}
+def dao_disc_url_formula(r: int, raw_url: Any) -> str:
+    s = str(raw_url or "").strip()
+    fb = s.rsplit('"', 2)[1] if (s.startswith("=IFERROR(") and s.endswith('")') and s.count('"') >= 2) else s
+    safe = fb if (fb.startswith(_DAO_URL_PFX) and '"' not in fb) else _DAO_URL_DEF
+    return f'=IFERROR(INDEX(FILTER(Discussions_Queue!G$3:G$1000,ISNUMBER(SEARCH(B{r},Discussions_Queue!A$3:A$1000)),LEN(Discussions_Queue!G$3:G$1000)>0),1),"{safe}")'
+def rr_ci_hoisted_formula(r: int) -> str:
+    return f'=IF(C{r}="","",$H$2)'
+def rr_issue_guard_formula(r: int, raw_guard: Any) -> str:
+    s = str(raw_guard or "").strip()
+    bg = s.rsplit('"', 2)[1] if (s.startswith("=IF(") and s.endswith('"))') and s.count('"') >= 2) else s
+    g = bg if bg in ("bug-only-locked", "open-structured-templates") else "bug-only-locked"
+    return (
+        f'=IF(C{r}="","",IFERROR(LET(iq_err,COUNTIFS(Issues_Queue!H$3:H$1000,C{r},Issues_Queue!AF$3:AF$1000,"<>")+COUNTIFS(Issues_Queue!H$3:H$1000,D{r},Issues_Queue!AF$3:AF$1000,"<>"),'
+        f'ef_open,COUNTIFS(Execution_Failures_Ledger!F$3:F$2000,C{r},Execution_Failures_Ledger!P$3:P$2000,"OPEN_ACTIVE"),'
+        f'IF(iq_err+ef_open>0,"{g} [⚠️ IQ_Err="&iq_err&" | EF_Open="&ef_open&"]","{g} [CLEAN 0/0]")),"{g}"))'
+    )
+def rr_status_formula(r: int, st_pfx: str) -> str:
+    return (
+        f'=IF(C{r}="","",LET(wv,IF(COUNTIFS(Remediation_Waves!E$3:E$200,C{r},Remediation_Waves!O$3:O$200,"<>MERGED")>0,"WAVE_OPEN","CLEAN"),'
+        f'rd,IFERROR(INDEX(Repo_Readmes_Master!G$3:G$200,MATCH(C{r},Repo_Readmes_Master!B$3:B$200,0)),"95%"),'
+        f'bugs,COUNTIFS(Forensic_Bugs_Tracker!E$3:E$600,C{r},Forensic_Bugs_Tracker!H$3:H$600,"<>COMPLETED",Forensic_Bugs_Tracker!H$3:H$600,"<>SELF_REMEDIATED",Forensic_Bugs_Tracker!H$3:H$600,"<>REMEDIATED_BY_PEER",Forensic_Bugs_Tracker!H$3:H$600,"<>SKIPPED_ALREADY_CLOSED",Forensic_Bugs_Tracker!H$3:H$600,"<>CLOSED_ON_GITHUB"),'
+        f'"{st_pfx}"&wv&" | Ready="&rd&" | OpenBugs="&bugs))'
+    )
 def rw_merge_seq_formula(r: int) -> str:
     return f'=IF(A{r}="","",COUNTIF($A$3:A{r},A{r})&"/"&COUNTIF($A$3:$A$200,A{r}))'
 def rw_priority_score_formula(r: int) -> str:
@@ -37,8 +69,10 @@ def algo_usage_share_formula(r: int) -> str:
 def algo_optimization_focus_formula(r: int) -> str:
     return (
         f'=IF(A{r}="","",LET(inst,VALUE(K{r}),daily,VALUE(L{r}),'
-        f'heavy,OR(ISNUMBER(SEARCH("O(N^2)",J{r})),ISNUMBER(SEARCH("V + E",J{r})),ISNUMBER(SEARCH("R * L",J{r})),ISNUMBER(SEARCH("W *",J{r})),ISNUMBER(SEARCH("F + I",J{r})),ISNUMBER(SEARCH("SUMPRODUCT",G{r})),ISNUMBER(SEARCH("COUNTIFS",G{r}))),'
-        f'IF(OR(inst<=0,daily<=0),"⚪ P3_DORMANT",IF(OR(daily>=2500,AND(daily>=600,heavy),AND(inst>=40,heavy)),"🔥 P0_HOTSPOT",IF(OR(daily>=400,inst>=15),"⚡ P1_HIGH_USAGE","🟢 P2_OPTIMAL")))))'
+        f'comp_w,IF(OR(ISNUMBER(SEARCH("O(N^2)",J{r})),ISNUMBER(SEARCH("V + E",J{r})),ISNUMBER(SEARCH("R * L",J{r})),ISNUMBER(SEARCH("W *",J{r})),ISNUMBER(SEARCH("F * C",J{r})),ISNUMBER(SEARCH("SUMPRODUCT",G{r}))),6,'
+        f'IF(OR(ISNUMBER(SEARCH("F + I",J{r})),ISNUMBER(SEARCH("F + W",J{r})),ISNUMBER(SEARCH("W + V",J{r})),ISNUMBER(SEARCH("W + E",J{r})),ISNUMBER(SEARCH("B + A",J{r})),ISNUMBER(SEARCH("D + R",J{r})),ISNUMBER(SEARCH("K * L",J{r})),AND(ISNUMBER(SEARCH("COUNTIFS",G{r})),ISNUMBER(SEARCH("!",G{r})))),5,'
+        f'IF(ISNUMBER(SEARCH("T=O(1)",J{r})),1,2))),w_load,daily*comp_w,'
+        f'IF(OR(inst<=0,daily<=0),"⚪ P3_DORMANT",IF(OR(AND(comp_w>=5,daily>=1200),w_load>=50000),"🔥 P0_HOTSPOT",IF(OR(daily>=750,inst>=15,comp_w>=5),"⚡ P1_HIGH_USAGE","🟢 P2_OPTIMAL")))))'
     )
 def build_stage1_algo_row(a: dict[str, Any], row_1idx: int, perm: str, ts: str) -> list[Any]:
     plane = str(a.get("execution_plane") or "CODE_AST")
@@ -66,14 +100,10 @@ def eval_wave_score_bound(wid: str, raw_score: Any, findings_csv: str, stage: st
         return 88.0 if (merged or not toks) else round(min(99.5, max(88.01, 88.0 + len(toks) * 9.0 * 0.14 + 2.1)), 2)
     return 0.01 if (merged or not toks) else round(min(85.0, max(0.01, len(toks) * 15.0)), 2)
 def row_primary_key(tid: str, kc: int, r: list[Any]) -> str:
-    if tid == "master_task_backlog":
-        return str(r[1]).strip().lower() if len(r) > 1 else ""
-    if tid == "template_schema":
-        return f"{str(r[0]).strip().lower()}::{str(r[2] if len(r)>2 else '').strip().lower()}::{str(r[4] if len(r)>4 else '').strip().lower()}".strip(":")
-    if tid == "remediation_waves":
-        return f"{str(r[0]).strip().lower()}::{str(r[4] if len(r)>4 else '').strip().lower()}".strip(":")
-    if tid == "org_audit_snapshots":
-        return f"{str(r[0]).strip().lower()}::{str(r[1] if len(r)>1 else '').strip().lower()}".strip(":")
+    if tid == "master_task_backlog": return str(r[1]).strip().lower() if len(r) > 1 else ""
+    if tid == "template_schema": return f"{str(r[0]).strip().lower()}::{str(r[2] if len(r)>2 else '').strip().lower()}::{str(r[4] if len(r)>4 else '').strip().lower()}".strip(":")
+    if tid == "remediation_waves": return f"{str(r[0]).strip().lower()}::{str(r[4] if len(r)>4 else '').strip().lower()}".strip(":")
+    if tid == "org_audit_snapshots": return f"{str(r[0]).strip().lower()}::{str(r[1] if len(r)>1 else '').strip().lower()}".strip(":")
     return str(r[kc]).strip().lower() if kc < len(r) else ""
 def verify_tab13_online_parity(hub_root: Path, live_algo_rows: list[list[Any]] | None = None) -> tuple[bool, int]:
     ca_reg = hub_root.parent / "core-algorithms/catalog/algorithms-registry.json"

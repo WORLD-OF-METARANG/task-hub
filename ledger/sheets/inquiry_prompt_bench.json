@@ -17,11 +17,11 @@
   "rows": [
     [
       "ACTIVE_TARGET_WAVE",
-      "GOV-WAVE-03",
+      "=IFERROR(INDEX(FILTER(Remediation_Waves!A$3:A$200,Remediation_Waves!O$3:O$200<>\"MERGED\"),1),IFERROR(Remediation_Waves!A3,\"GOV-WAVE-03\"))",
       "COUPLED_REPOS",
-      "=IFERROR(TEXTJOIN(\", \",TRUE,FILTER(Remediation_Waves!E3:E200,Remediation_Waves!A3:A200=B1)),\"NONE\")",
+      "=IFERROR(TEXTJOIN(\", \",TRUE,FILTER(Remediation_Waves!E$3:E$200,Remediation_Waves!A$3:A$200=B1)),IFERROR(Remediation_Waves!E3,\"NONE\"))",
       "MAX_PRIORITY_SCORE",
-      "=IFERROR(MAX(FILTER(Remediation_Waves!C3:C200,Remediation_Waves!A3:A200=B1)),0)",
+      "=IFERROR(MAX(FILTER(Remediation_Waves!C$3:C$200,Remediation_Waves!A$3:A$200=B1)),IFERROR(Remediation_Waves!C2,0))",
       "INQUIRY_READINESS",
       "=IF(COUNTIF(G4:G15,\"HOLD_WAVE\")>0,\"HELD_BY_ARCHITECT\",IF(IFERROR(SUMIFS(DAO_Prompt_Votes!L$3:L$200,DAO_Prompt_Votes!C$3:C$200,B1),0)<0,\"BLOCKED_BY_DAO_VETO\",IF(COUNTIF(G4:G15,\"CONFIRMED\")=12,\"READY_FOR_EXECUTION\",IF(IFERROR(SUMIFS(DAO_Prompt_Votes!L$3:L$200,DAO_Prompt_Votes!C$3:C$200,B1),0)>=18,\"READY_DAO_FAST_TRACK\",\"AWAITING_STEP_REVIEW\"))))"
     ],
@@ -47,121 +47,121 @@
     ],
     [
       "Q-01",
-      "01_WAVE_SCOPE",
+      "=IF(A4=\"\",\"\",IF(G4=\"CONFIRMED\",\"CONFIRMED · 01_WAVE_SCOPE\",IF(G4=\"HOLD_WAVE\",\"HELD · 01_WAVE_SCOPE\",IF(G4=\"DEEP_AUDIT_REQUIRED\",\"DEEP_AUDIT · 01_WAVE_SCOPE\",\"REVIEW · 01_WAVE_SCOPE\"))))",
       "AE-HC-02 · TOPO-DAG",
       "Are the 2-3 coupled wave repositories and upstream-to-downstream topological MERGE_SEQ (1/3..3/3) confirmed?",
       "آیا دامنه موج ۲ تا ۳ مخزنی و ترتیب ادغام توپولوژیک از بالادست به پایین‌دست (MERGE_SEQ) تایید است؟",
-      "=IFERROR(B$1&\" (\"&COUNTIF(Remediation_Waves!A$3:A$200,B$1)&\" repos): \"&TEXTJOIN(\" -> \",TRUE,FILTER(ARRAYFORMULA(IF(ISNUMBER(Remediation_Waves!B$3:B$200),TEXT(Remediation_Waves!B$3:B$200,\"m/d\"),Remediation_Waves!B$3:B$200))&\":\"&Remediation_Waves!E$3:E$200,Remediation_Waves!A$3:A$200=B$1))&\" | fleet=\"&COUNTA(Repo_Registry!C$3:C$200),\"NO_WAVE\")",
+      "=IFERROR(B$1&\" (\"&COUNTIF(Remediation_Waves!A$3:A$200,B$1)&\" repos): \"&TEXTJOIN(\" -> \",TRUE,FILTER(ARRAYFORMULA(IF(ISNUMBER(Remediation_Waves!B$3:B$200),TEXT(Remediation_Waves!B$3:B$200,\"m/d\"),Remediation_Waves!B$3:B$200))&\":\"&Remediation_Waves!E$3:E$200,Remediation_Waves!A$3:A$200=B$1))&\" | fleet=\"&Repo_Registry!B$2&\" | DAO_Net=\"&IFERROR(SUMIFS(DAO_Prompt_Votes!L$3:L$200,DAO_Prompt_Votes!C$3:C$200,B$1),0)&\" | EF_Fail=\"&IFERROR(SUMPRODUCT((LEN(Execution_Failures_Ledger!F$3:F$500)>0)*ISNUMBER(SEARCH(\", \"&Execution_Failures_Ledger!F$3:F$500&\",\",\", \"&D$1&\",\"))),0),\"NO_WAVE\")",
       "PENDING_HUMAN_REVIEW",
       ""
     ],
     [
       "Q-02",
-      "02_BUGFIRST_UIDS",
+      "=IF(A5=\"\",\"\",IF(G5=\"CONFIRMED\",\"CONFIRMED · 02_BUGFIRST_UIDS\",IF(G5=\"HOLD_WAVE\",\"HELD · 02_BUGFIRST_UIDS\",IF(G5=\"DEEP_AUDIT_REQUIRED\",\"DEEP_AUDIT · 02_BUGFIRST_UIDS\",\"REVIEW · 02_BUGFIRST_UIDS\"))))",
       "GOV-BUGFIRST-16 · TH-01",
       "Does every finding map 1:1 to a registered Task-UID & Closes #<issue> without prematurely closing multi-finding umbrellas?",
       "آیا هر یافته نگاشت ۱:۱ به Task-UID و Closes #<issue> دارد بدون آنکه ایشوهای چتری زودهنگام بسته شوند؟",
-      "=IFERROR(\"Findings: \"&TEXTJOIN(\"; \",TRUE,FILTER(Remediation_Waves!F$3:F$200,Remediation_Waves!A$3:A$200=B$1))&\" | UIDs: \"&TEXTJOIN(\", \",TRUE,FILTER(Remediation_Waves!G$3:G$200,Remediation_Waves!A$3:A$200=B$1)),\"NO_FINDINGS\")",
+      "=IFERROR(\"Findings: \"&TEXTJOIN(\"; \",TRUE,FILTER(Remediation_Waves!F$3:F$200,Remediation_Waves!A$3:A$200=B$1))&\" | UIDs: \"&TEXTJOIN(\", \",TRUE,FILTER(Remediation_Waves!G$3:G$200,Remediation_Waves!A$3:A$200=B$1))&\" | DAO_Net=\"&IFERROR(SUMIFS(DAO_Prompt_Votes!L$3:L$200,DAO_Prompt_Votes!C$3:C$200,B$1),0)&\" | EF_Fail=\"&IFERROR(SUMPRODUCT((LEN(Execution_Failures_Ledger!F$3:F$500)>0)*ISNUMBER(SEARCH(\", \"&Execution_Failures_Ledger!F$3:F$500&\",\",\", \"&D$1&\",\"))),0),\"NO_FINDINGS\")",
       "PENDING_HUMAN_REVIEW",
       ""
     ],
     [
       "Q-03",
-      "03_LEASES_MILESTONES",
+      "=IF(A6=\"\",\"\",IF(G6=\"CONFIRMED\",\"CONFIRMED · 03_LEASES_MILESTONES\",IF(G6=\"HOLD_WAVE\",\"HELD · 03_LEASES_MILESTONES\",IF(G6=\"DEEP_AUDIT_REQUIRED\",\"DEEP_AUDIT · 03_LEASES_MILESTONES\",\"REVIEW · 03_LEASES_MILESTONES\"))))",
       "ALG-DAO-04 · TH-04 · GOV-MILESTONE-18",
       "Are active TH-04 MR-RCA-* priority leases and MILE-* milestone locks reconciled cleanly across target repos?",
       "آیا اجاره‌های اولویت‌دار فعال TH-04 (MR-RCA-*) و قفل‌های مایلستون MILE-* تعیین‌تکلیف شده‌اند؟",
-      "=IFERROR(\"Wave \"&B$1&\" stages: \"&TEXTJOIN(\", \",TRUE,FILTER(Remediation_Waves!E$3:E$200&\"=\"&Remediation_Waves!H$3:H$200,Remediation_Waves!A$3:A$200=B$1)),\"NO_LEASES\")",
+      "=IFERROR(\"Wave \"&B$1&\" stages: \"&TEXTJOIN(\", \",TRUE,FILTER(Remediation_Waves!E$3:E$200&\"=\"&Remediation_Waves!H$3:H$200,Remediation_Waves!A$3:A$200=B$1))&\" | DAO_Net=\"&IFERROR(SUMIFS(DAO_Prompt_Votes!L$3:L$200,DAO_Prompt_Votes!C$3:C$200,B$1),0)&\" | EF_Fail=\"&IFERROR(SUMPRODUCT((LEN(Execution_Failures_Ledger!F$3:F$500)>0)*ISNUMBER(SEARCH(\", \"&Execution_Failures_Ledger!F$3:F$500&\",\",\", \"&D$1&\",\"))),0),\"NO_LEASES\")",
       "PENDING_HUMAN_REVIEW",
       ""
     ],
     [
       "Q-04",
-      "04_AST_MODULAR_CAPS",
+      "=IF(A7=\"\",\"\",IF(G7=\"CONFIRMED\",\"CONFIRMED · 04_AST_MODULAR_CAPS\",IF(G7=\"HOLD_WAVE\",\"HELD · 04_AST_MODULAR_CAPS\",IF(G7=\"DEEP_AUDIT_REQUIRED\",\"DEEP_AUDIT · 04_AST_MODULAR_CAPS\",\"REVIEW · 04_AST_MODULAR_CAPS\"))))",
       "CG-ALGO-01 · AE-MOD-01",
       "Are all cataloged AST-locked functions preserved untouched and per-directory LOC caps enforced?",
       "آیا تمام توابع قفل‌شده AST دست‌نخورده مانده و سقف خطوط کد دایرکتوری (AE-MOD-01) رعایت می‌شود؟",
-      "=IFERROR(\"AST & summary (\"&B$1&\"): \"&TEXTJOIN(\" || \",TRUE,FILTER(Remediation_Waves!E$3:E$200&\": \"&Remediation_Waves!J$3:J$200,Remediation_Waves!A$3:A$200=B$1)),\"AST_LOCKED\")",
+      "=IFERROR(\"AST & summary (\"&B$1&\"): \"&TEXTJOIN(\" || \",TRUE,FILTER(Remediation_Waves!E$3:E$200&\": \"&Remediation_Waves!J$3:J$200,Remediation_Waves!A$3:A$200=B$1))&\" | DAO_Net=\"&IFERROR(SUMIFS(DAO_Prompt_Votes!L$3:L$200,DAO_Prompt_Votes!C$3:C$200,B$1),0)&\" | EF_Fail=\"&IFERROR(SUMPRODUCT((LEN(Execution_Failures_Ledger!F$3:F$500)>0)*ISNUMBER(SEARCH(\", \"&Execution_Failures_Ledger!F$3:F$500&\",\",\", \"&D$1&\",\"))),0),\"AST_LOCKED\")",
       "PENDING_HUMAN_REVIEW",
       ""
     ],
     [
       "Q-05",
-      "05_CONSUMER_ARBITER",
+      "=IF(A8=\"\",\"\",IF(G8=\"CONFIRMED\",\"CONFIRMED · 05_CONSUMER_ARBITER\",IF(G8=\"HOLD_WAVE\",\"HELD · 05_CONSUMER_ARBITER\",IF(G8=\"DEEP_AUDIT_REQUIRED\",\"DEEP_AUDIT · 05_CONSUMER_ARBITER\",\"REVIEW · 05_CONSUMER_ARBITER\"))))",
       "ALG-DAO-05 · CONS-01",
       "Are downstream consumer contracts (ABI/Proto/OpenAPI/SDK/DTO) backward-compatible or paired with LOCKSTEP_READY PRs?",
       "آیا قراردادهای مصرف‌کنندگان پایین‌دست سازگار با قبل هستند یا با PRهای همگام LOCKSTEP_READY جفت شده‌اند؟",
-      "=IFERROR(\"Provider->Consumer DAG locked (\"&B$1&\"): \"&D$1&\" | max_score=\"&F$1,\"DAG_LOCKED\")",
+      "=IFERROR(\"Provider->Consumer DAG locked (\"&B$1&\"): \"&D$1&\" | max_score=\"&F$1&\" | DAO_Net=\"&IFERROR(SUMIFS(DAO_Prompt_Votes!L$3:L$200,DAO_Prompt_Votes!C$3:C$200,B$1),0)&\" | EF_Fail=\"&IFERROR(SUMPRODUCT((LEN(Execution_Failures_Ledger!F$3:F$500)>0)*ISNUMBER(SEARCH(\", \"&Execution_Failures_Ledger!F$3:F$500&\",\",\", \"&D$1&\",\"))),0),\"DAG_LOCKED\")",
       "PENDING_HUMAN_REVIEW",
       ""
     ],
     [
       "Q-06",
-      "06_DOMAIN_GATES_TPL",
+      "=IF(A9=\"\",\"\",IF(G9=\"CONFIRMED\",\"CONFIRMED · 06_DOMAIN_GATES_TPL\",IF(G9=\"HOLD_WAVE\",\"HELD · 06_DOMAIN_GATES_TPL\",IF(G9=\"DEEP_AUDIT_REQUIRED\",\"DEEP_AUDIT · 06_DOMAIN_GATES_TPL\",\"REVIEW · 06_DOMAIN_GATES_TPL\"))))",
       "GOV-TEAMS-17 · GOV-STAGE-11",
       "Are domain specialist gates, branch targets (main vs staging), and canonical task-hub issue/PR forms aligned?",
       "آیا گیت‌های تخصصی دامنه، شاخه مقصد (GOV-STAGE-11) و فرم‌های استاندارد task-hub هم‌تراز هستند؟",
-      "=IFERROR(\"Branches & BOT-1001 (\"&B$1&\"): \"&TEXTJOIN(\"; \",TRUE,FILTER(Remediation_Waves!E$3:E$200&\" [\"&Remediation_Waves!D$3:D$200&\"]\",Remediation_Waves!A$3:A$200=B$1)),\"STAGE11_READY\")",
+      "=IFERROR(\"Branches & BOT-1001 (\"&B$1&\"): \"&TEXTJOIN(\"; \",TRUE,FILTER(Remediation_Waves!E$3:E$200&\" [\"&Remediation_Waves!D$3:D$200&\"]\",Remediation_Waves!A$3:A$200=B$1))&\" | DAO_Net=\"&IFERROR(SUMIFS(DAO_Prompt_Votes!L$3:L$200,DAO_Prompt_Votes!C$3:C$200,B$1),0)&\" | EF_Fail=\"&IFERROR(SUMPRODUCT((LEN(Execution_Failures_Ledger!F$3:F$500)>0)*ISNUMBER(SEARCH(\", \"&Execution_Failures_Ledger!F$3:F$500&\",\",\", \"&D$1&\",\"))),0),\"STAGE11_READY\")",
       "PENDING_HUMAN_REVIEW",
       ""
     ],
     [
       "Q-07",
-      "07_ISOLATED_SAST",
+      "=IF(A10=\"\",\"\",IF(G10=\"CONFIRMED\",\"CONFIRMED · 07_ISOLATED_SAST\",IF(G10=\"HOLD_WAVE\",\"HELD · 07_ISOLATED_SAST\",IF(G10=\"DEEP_AUDIT_REQUIRED\",\"DEEP_AUDIT · 07_ISOLATED_SAST\",\"REVIEW · 07_ISOLATED_SAST\"))))",
       "AUD-01 · AUD-04 · SEC-SAST",
       "Are isolated /tmp runner tests, AUD-04 negative tamper tests, Semgrep SAST, and Gitleaks (0 secrets) mandatory?",
       "آیا تست ایزوله /tmp، تست منفی AUD-04، اسکن SAST و عدم افشای رازها (Gitleaks=0) الزام شده‌اند؟",
-      "=IFERROR(\"Isolated /tmp 16-tab check + AUD-04 + 0 SAST for \"&B$1&\" (\"&D$1&\")\",\"AUD04_ENFORCED\")",
+      "=IFERROR(\"Isolated /tmp 17-tab check + AUD-04 + 0 SAST for \"&B$1&\" (\"&D$1&\")\"&\" | DAO_Net=\"&IFERROR(SUMIFS(DAO_Prompt_Votes!L$3:L$200,DAO_Prompt_Votes!C$3:C$200,B$1),0)&\" | EF_Fail=\"&IFERROR(SUMPRODUCT((LEN(Execution_Failures_Ledger!F$3:F$500)>0)*ISNUMBER(SEARCH(\", \"&Execution_Failures_Ledger!F$3:F$500&\",\",\", \"&D$1&\",\"))),0),\"AUD04_ENFORCED\")",
       "PENDING_HUMAN_REVIEW",
       ""
     ],
     [
       "Q-08",
-      "08_ACYCLIC_HB03",
+      "=IF(A11=\"\",\"\",IF(G11=\"CONFIRMED\",\"CONFIRMED · 08_ACYCLIC_HB03\",IF(G11=\"HOLD_WAVE\",\"HELD · 08_ACYCLIC_HB03\",IF(G11=\"DEEP_AUDIT_REQUIRED\",\"DEEP_AUDIT · 08_ACYCLIC_HB03\",\"REVIEW · 08_ACYCLIC_HB03\"))))",
       "HB-03 · GOV-EDGE-08",
       "Are acyclic workflow triggers (0 webhook loops) and HB-03 fault-isolated API error handling guaranteed?",
       "آیا گراف بدون حلقه ورک‌فلوها و ایزوله‌سازی خطا برای پایداری HB-03 تضمین شده است؟",
-      "=IFERROR(\"Acyclic [skip ci] + HB-03 safe | CI rollup (\"&B$1&\"): \"&TEXTJOIN(\", \",TRUE,FILTER(Remediation_Waves!E$3:E$200&\"=\"&Remediation_Waves!K$3:K$200,Remediation_Waves!A$3:A$200=B$1)),\"HB03_SAFE\")",
+      "=IFERROR(\"Acyclic [skip ci] + HB-03 safe | CI rollup (\"&B$1&\"): \"&TEXTJOIN(\", \",TRUE,FILTER(Remediation_Waves!E$3:E$200&\"=\"&Remediation_Waves!K$3:K$200,Remediation_Waves!A$3:A$200=B$1))&\" | DAO_Net=\"&IFERROR(SUMIFS(DAO_Prompt_Votes!L$3:L$200,DAO_Prompt_Votes!C$3:C$200,B$1),0)&\" | EF_Fail=\"&IFERROR(SUMPRODUCT((LEN(Execution_Failures_Ledger!F$3:F$500)>0)*ISNUMBER(SEARCH(\", \"&Execution_Failures_Ledger!F$3:F$500&\",\",\", \"&D$1&\",\"))),0),\"HB03_SAFE\")",
       "PENDING_HUMAN_REVIEW",
       ""
     ],
     [
       "Q-09",
-      "09_FIVE_VAULT_MERGE",
+      "=IF(A12=\"\",\"\",IF(G12=\"CONFIRMED\",\"CONFIRMED · 09_FIVE_VAULT_MERGE\",IF(G12=\"HOLD_WAVE\",\"HELD · 09_FIVE_VAULT_MERGE\",IF(G12=\"DEEP_AUDIT_REQUIRED\",\"DEEP_AUDIT · 09_FIVE_VAULT_MERGE\",\"REVIEW · 09_FIVE_VAULT_MERGE\"))))",
       "5-VAULT · ALG-XP-02",
       "Must live checkbox merge enforce 5-Vault + Consumer quorum, 5 constitutional gates, bot APPROVED, and mergeable_state=='clean'?",
       "آیا ادغام چک‌باکسی ملزم به حدنصاب ۵ داور + مصرف‌کننده، ۵ گیت اصلی، تایید بات و mergeable_state=='clean' است؟",
-      "=IFERROR(\"5-Vault quorum (\"&B$1&\"): \"&TEXTJOIN(\", \",TRUE,FILTER(Remediation_Waves!E$3:E$200&\"=\"&Remediation_Waves!L$3:L$200&\"/\"&Remediation_Waves!O$3:O$200,Remediation_Waves!A$3:A$200=B$1)),\"QUORUM_GATED\")",
+      "=IFERROR(\"5-Vault quorum (\"&B$1&\"): \"&TEXTJOIN(\", \",TRUE,FILTER(Remediation_Waves!E$3:E$200&\"=\"&Remediation_Waves!L$3:L$200&\"/\"&Remediation_Waves!O$3:O$200,Remediation_Waves!A$3:A$200=B$1))&\" | DAO_Net=\"&IFERROR(SUMIFS(DAO_Prompt_Votes!L$3:L$200,DAO_Prompt_Votes!C$3:C$200,B$1),0)&\" | EF_Fail=\"&IFERROR(SUMPRODUCT((LEN(Execution_Failures_Ledger!F$3:F$500)>0)*ISNUMBER(SEARCH(\", \"&Execution_Failures_Ledger!F$3:F$500&\",\",\", \"&D$1&\",\"))),0),\"QUORUM_GATED\")",
       "PENDING_HUMAN_REVIEW",
       ""
     ],
     [
       "Q-10",
-      "10_POSTMERGE_RESCORE",
+      "=IF(A13=\"\",\"\",IF(G13=\"CONFIRMED\",\"CONFIRMED · 10_POSTMERGE_RESCORE\",IF(G13=\"HOLD_WAVE\",\"HELD · 10_POSTMERGE_RESCORE\",IF(G13=\"DEEP_AUDIT_REQUIRED\",\"DEEP_AUDIT · 10_POSTMERGE_RESCORE\",\"REVIEW · 10_POSTMERGE_RESCORE\"))))",
       "RCA-INV-04 · GAP-GOV-03",
       "Will post-merge settlement verify upstream main CI green and run reconcile_forensic_bug_closures.py before next step?",
       "آیا پس از هر ادغام، سبز بودن CI شاخه main بالادست و بازمحاسبه خودکار شیت قبل از گام بعدی اجرا می‌شود؟",
-      "=IFERROR(\"Remaining unmerged in \"&B$1&\": \"&COUNTIFS(Remediation_Waves!A$3:A$200,B$1,Remediation_Waves!O$3:O$200,\"<>MERGED\")&\"/\"&COUNTIF(Remediation_Waves!A$3:A$200,B$1),\"0/0\")",
+      "=IFERROR(\"Remaining unmerged in \"&B$1&\": \"&COUNTIFS(Remediation_Waves!A$3:A$200,B$1,Remediation_Waves!O$3:O$200,\"<>MERGED\")&\"/\"&COUNTIF(Remediation_Waves!A$3:A$200,B$1)&\" | DAO_Net=\"&IFERROR(SUMIFS(DAO_Prompt_Votes!L$3:L$200,DAO_Prompt_Votes!C$3:C$200,B$1),0)&\" | EF_Fail=\"&IFERROR(SUMPRODUCT((LEN(Execution_Failures_Ledger!F$3:F$500)>0)*ISNUMBER(SEARCH(\", \"&Execution_Failures_Ledger!F$3:F$500&\",\",\", \"&D$1&\",\"))),0),\"0/0\")",
       "PENDING_HUMAN_REVIEW",
       ""
     ],
     [
       "Q-11",
-      "11_TH04_OPEN_PR_CONFLICTS",
+      "=IF(A14=\"\",\"\",IF(G14=\"CONFIRMED\",\"CONFIRMED · 11_TH04_OPEN_PR_CONFLICTS\",IF(G14=\"HOLD_WAVE\",\"HELD · 11_TH04_OPEN_PR_CONFLICTS\",IF(G14=\"DEEP_AUDIT_REQUIRED\",\"DEEP_AUDIT · 11_TH04_OPEN_PR_CONFLICTS\",\"REVIEW · 11_TH04_OPEN_PR_CONFLICTS\"))))",
       "ALG-DAO-04 · TH-04 · PR-CONFLICT",
       "Are active TH-04 leases and conflicting open PRs (core-microservices#183/#242/#271, faqhub-api#33) audited and sequenced cleanly?",
       "آیا اجاره‌های فعال TH-04 و PRهای باز متداخل (core-microservices#183/#242/#271 و faqhub-api#33) بدون تداخل تعیین‌تکلیف شده‌اند؟",
-      "=IFERROR(\"Open PRs (\"&B$1&\"): \"&TEXTJOIN(\", \",TRUE,FILTER(Remediation_Waves!E$3:E$200&\"->\"&IF(LEN(Remediation_Waves!M$3:M$200)>0,Remediation_Waves!M$3:M$200,\"NO_PR\"),Remediation_Waves!A$3:A$200=B$1)),\"NO_OPEN_PRS\")",
+      "=IFERROR(\"Open PRs (\"&B$1&\"): \"&TEXTJOIN(\", \",TRUE,FILTER(Remediation_Waves!E$3:E$200&\"->\"&IF(LEN(Remediation_Waves!M$3:M$200)>0,Remediation_Waves!M$3:M$200,\"NO_PR\"),Remediation_Waves!A$3:A$200=B$1))&\" | DAO_Net=\"&IFERROR(SUMIFS(DAO_Prompt_Votes!L$3:L$200,DAO_Prompt_Votes!C$3:C$200,B$1),0)&\" | EF_Fail=\"&IFERROR(SUMPRODUCT((LEN(Execution_Failures_Ledger!F$3:F$500)>0)*ISNUMBER(SEARCH(\", \"&Execution_Failures_Ledger!F$3:F$500&\",\",\", \"&D$1&\",\"))),0),\"NO_OPEN_PRS\")",
       "PENDING_HUMAN_REVIEW",
       ""
     ],
     [
       "Q-12",
-      "12_STAGE11_AND_DAO_VOTE",
+      "=IF(A15=\"\",\"\",IF(G15=\"CONFIRMED\",\"CONFIRMED · 12_STAGE11_AND_DAO_VOTE\",IF(G15=\"HOLD_WAVE\",\"HELD · 12_STAGE11_AND_DAO_VOTE\",IF(G15=\"DEEP_AUDIT_REQUIRED\",\"DEEP_AUDIT · 12_STAGE11_AND_DAO_VOTE\",\"REVIEW · 12_STAGE11_AND_DAO_VOTE\"))))",
       "GOV-STAGE-11 · AUD-05 · GOV-DAO-24H",
       "Is 2-stage GOV-STAGE-11 promotion (staging -> trusted-bot METARANG-STAGE-K6-EVIDENCE -> main) and 24h DAO PROMPT_SHA256 vote verified?",
       "آیا ارتقای دو مرحله‌ای GOV-STAGE-11 (staging -> شواهد METARANG-STAGE-K6-EVIDENCE -> main) و رای ۲۴ساعته DAO احراز شده است؟",
-      "=IFERROR(\"Wave \"&B$1&\" readiness=\"&H$1&\" | DAO verdict=\"&D$21&\" (dev+=\"&F$21&\", total=\"&H$21&\", voters=\"&H$22&\")\",\"DAO_PENDING\")",
+      "=IFERROR(\"Wave \"&B$1&\" readiness=\"&H$1&\" | DAO verdict=\"&D$21&\" (dev+=\"&F$21&\", total=\"&H$21&\", voters=\"&H$22&\")\"&\" | DAO_Net=\"&IFERROR(SUMIFS(DAO_Prompt_Votes!L$3:L$200,DAO_Prompt_Votes!C$3:C$200,B$1),0)&\" | EF_Fail=\"&IFERROR(SUMPRODUCT((LEN(Execution_Failures_Ledger!F$3:F$500)>0)*ISNUMBER(SEARCH(\", \"&Execution_Failures_Ledger!F$3:F$500&\",\",\", \"&D$1&\",\"))),0),\"DAO_PENDING\")",
       "PENDING_HUMAN_REVIEW",
       ""
     ],
@@ -236,5 +236,5 @@
       "=IFERROR(COUNTIFS(DAO_Prompt_Votes!C$3:C$200,B$1,DAO_Prompt_Votes!K$3:K$200,\"<>AWAITING_VOTES\"),0)"
     ]
   ],
-  "sha256": "b3178be0465c2cc8d1a4e72c861a69679de9a152f779e9a2116aa5b995e91414"
+  "sha256": "300eeb70bfef11d050ab022f47469be9a3dcb4265a3c016033bcc528dae23738"
 }
