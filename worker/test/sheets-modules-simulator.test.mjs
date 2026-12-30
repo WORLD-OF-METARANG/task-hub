@@ -641,7 +641,8 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     assert.ok(cm.grid.length >= 27, "Expected header + 26 contributor rows");
     for (let r = 2; r < cm.grid.length; r++) {
       assert.ok(
-        cm.grid[r][9] === "AI-KPI" || cm.grid[r][9] === "Hist-KPI",
+        /^(AI-KPI|Hist-KPI)$/.test(String(cm.grid[r][9])) ||
+          /^=IF\(D\d+="","","(AI-KPI|Hist-KPI) \| AllTimeTasks="&\(G\d+\+I\d+\)\)$/.test(String(cm.grid[r][9])),
         `Row ${r} must use AI-KPI or Hist-KPI, got ${cm.grid[r][9]}`
       );
       assert.ok(Number(cm.grid[r][10]) >= 35.0, `Row ${r} KPI must never be 0.0, got ${cm.grid[r][10]}`);

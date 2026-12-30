@@ -49,7 +49,7 @@
       "GEMINI_API_KEY, GEMINI_API_KEY_POOL",
       "فراخوان سراسری گیت‌های مرکزی ci-actions@v2 در کل ناوگان فعال سازمان (۴۱ مخزن شامل task-hub)",
       "2026-12-28T05:46:42Z",
-      "HEALTHY (@v2==main==9f184be8)",
+      "ACTIVE_TAG_DRIFT (@v2=9f184be8 != main=79b88d01)",
       "On every PR/Push/Issue; @v2 tag parity required",
       "MR-BUG-GOV-V2DRIFT-CIACTIONS"
     ],
@@ -129,7 +129,7 @@
       "GITHUB_TOKEN (default)",
       "اجرای تست‌های داخلی ci-actions و به‌روزرسانی تگ شناور ماژور @v2 پس از ادغام در main",
       "2026-12-28T05:47:11Z",
-      "HEALTHY (@v2==main==9f184be8)",
+      "ACTIVE_TAG_DRIFT (@v2=9f184be8 != main=79b88d01)",
       "Immediate on push to main; SHA parity check",
       "MR-BUG-GOV-V2DRIFT-CIACTIONS"
     ],
@@ -1398,5 +1398,5 @@
       "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     ]
   ],
-  "sha256": "1dd2f7a2123c76faefdbbafb3662aa1afca7004dfe84560daec5e358701a0daa"
+  "sha256": "7be7d62a193c781f7747f9a38411f7dca20137a6e17a760c408eb491cbc79f62"
 }

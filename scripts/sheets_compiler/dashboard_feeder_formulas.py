@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from sheets_compiler.alltime_history_formulas import sci_alltime_tasks_formula
 from sheets_compiler.page1_hover_and_i18n import BANNER_BILINGUAL_SUBTITLES, zone_b_bilingual_note
 
 SCI_REPO_FORMULAS: dict[str, str] = {
@@ -47,8 +48,8 @@ def build_dynamic_tier2_feeders(sci_codes: list[str], zd_r0: int, t2_r0: int) ->
         t2.extend([[tag, f"=COUNTA(A{r_first}:A{r_last})", f'="Statistical feeder ("&B{b_r}&" live series rows)"'], hdr, *rows])
 
     b0 = t2_r0 + len(t2) + 2
-    beta = [[c, f"=IFERROR(ROUND(E{b0+i}/(E{b0+i}+F{b0+i}),4),0.5)", f"=IFERROR(ROUND(MAX(0,B{b0+i}-1.96*SQRT((B{b0+i}*(1-B{b0+i}))/(E{b0+i}+F{b0+i}+1))),4),0)", f"=IFERROR(ROUND(MIN(1,B{b0+i}+1.96*SQRT((B{b0+i}*(1-B{b0+i}))/(E{b0+i}+F{b0+i}+1))),4),1)", f"=IFERROR(ROUND(2+C{zd_r0+i}*3.5+D{zd_r0+i}*0.8,2),5)", f"=IFERROR(ROUND(1+0.35*{_sci_wave_tokens(b0+i)},2),1)", f"=IFERROR(ROUND(D{zd_r0+i}/MAX(1,C{zd_r0+i}),4),0)"] for i, c in enumerate(sci_codes)]
-    _add("beta", "FEEDER_BETA_POSTERIORS", ["beta_sci_branch", "posterior_mean", "ci95_low", "ci95_high", "alpha_param", "beta_param", "algo_density"], beta)
+    beta = [[c, f"=IFERROR(ROUND(E{b0+i}/(E{b0+i}+F{b0+i}),4),0.5)", f"=IFERROR(ROUND(MAX(0,B{b0+i}-1.96*SQRT((B{b0+i}*(1-B{b0+i}))/(E{b0+i}+F{b0+i}+1))),4),0)", f"=IFERROR(ROUND(MIN(1,B{b0+i}+1.96*SQRT((B{b0+i}*(1-B{b0+i}))/(E{b0+i}+F{b0+i}+1))),4),1)", f"=IFERROR(ROUND(2+C{zd_r0+i}*3.5+D{zd_r0+i}*0.8+SQRT(MAX(0,H{b0+i})),2),5)", f"=IFERROR(ROUND(1+0.35*{_sci_wave_tokens(b0+i)},2),1)", f"=IFERROR(ROUND(D{zd_r0+i}/MAX(1,C{zd_r0+i}),4),0)", sci_alltime_tasks_formula(c)] for i, c in enumerate(sci_codes)]
+    _add("beta", "FEEDER_BETA_POSTERIORS", ["beta_sci_branch", "posterior_mean", "ci95_low", "ci95_high", "alpha_param", "beta_param", "algo_density", "alltime_branch_tasks"], beta)
 
     m0 = t2_r0 + len(t2) + 2
     mk_specs = [
@@ -78,7 +79,7 @@ def build_dynamic_tier2_feeders(sci_codes: list[str], zd_r0: int, t2_r0: int) ->
     _add("fan", "FEEDER_BURNDOWN_FAN", ["horizon_label", "p50_median_open", "p80_upper_open", "p95_worst_open", "deterministic_target", "daily_velocity", "horizon_day"], fan)
 
     e0 = t2_r0 + len(t2) + 2
-    ent = [[c, f"=IFERROR(ROUND(MIN(0.96,MAX(0.35,LN(1+C{zd_r0+i}+D{zd_r0+i}/2)/LN(2+F{e0+i}+G{zd_r0+i}))),4),0.5)", f"=IFERROR(ROUND(D{zd_r0+i}/MAX(1,C{zd_r0+i}),4),0)", f"=IFERROR(ROUND(C{zd_r0+i}*100/MAX(1,B$8),2),0)", f"=IFERROR(ROUND({_sci_wave_tokens(e0+i)}*100/MAX(1,B$16),2),0)", f"=IFERROR(MAX(2,C{zd_r0+i}+ROUND(D{zd_r0+i}/2,0)+ROUND(COUNTA(Issues_Queue!A$3:A$1000)*C{zd_r0+i}/MAX(1,B$8*3),0)),2)", f"=IFERROR(ROUND((0.6*B{e0+i}+0.4*B{b0+i})*100,2),50)"] for i, c in enumerate(sci_codes)]
+    ent = [[c, f"=IFERROR(ROUND(MIN(0.96,MAX(0.35,LN(1+C{zd_r0+i}+D{zd_r0+i}/2)/LN(2+F{e0+i}+G{zd_r0+i}))),4),0.5)", f"=IFERROR(ROUND(D{zd_r0+i}/MAX(1,C{zd_r0+i}),4),0)", f"=IFERROR(ROUND(C{zd_r0+i}*100/MAX(1,B$8),2),0)", f"=IFERROR(ROUND({_sci_wave_tokens(e0+i)}*100/MAX(1,B$16),2),0)", f"=IFERROR(MAX(2,C{zd_r0+i}+ROUND(D{zd_r0+i}/2,0)+ROUND(SQRT(MAX(0,H{b0+i}))*C{zd_r0+i}/MAX(1,B$8),0)),2)", f"=IFERROR(ROUND((0.6*B{e0+i}+0.4*B{b0+i})*100,2),50)"] for i, c in enumerate(sci_codes)]
     _add("entropy", "FEEDER_SHANNON_ENTROPY", ["entropy_sci_branch", "shannon_entropy_norm", "algo_density", "repo_share_pct", "finding_share_pct", "specialists", "health_index"], ent)
 
     z0 = t2_r0 + len(t2) + 2

@@ -1,6 +1,7 @@
 """Reactive 17-Tab Google Sheets Formula Registry for Page 1 Dashboard_Summary (<= 122 LOC)."""
 from __future__ import annotations
 from typing import Any
+from sheets_compiler.alltime_history_formulas import ALLTIME_FORMULAS, ALLTIME_ZA_KEYS
 from sheets_compiler.dashboard_feeder_formulas import SCI_ALGO_FORMULAS, SCI_REPO_FORMULAS
 from sheets_compiler.page1_hover_and_i18n import ZONE_A_BILINGUAL_NOTES, ZONE_D_BILINGUAL_TITLES
 
@@ -58,6 +59,7 @@ SIBLING_FORMULAS: dict[str, str] = {
     "forensic_incident_lessons_logged": '=IFERROR(COUNTIF(Forensic_Bugs_Tracker!A3:A600,"INC-*"),0)',
     "audit_version": '=IFERROR(INDEX(Org_Audit_Snapshots!B3:B100,COUNTA(Org_Audit_Snapshots!A3:A100)),"AUDIT-LIVE")',
     "synced_at_utc": '=IFERROR(INDEX(Org_Audit_Snapshots!C3:C100,COUNTA(Org_Audit_Snapshots!A3:A100)),"LIVE")',
+    **ALLTIME_FORMULAS,
 }
 ZONE_A_NOTE_FORMULAS: dict[str, str] = dict(ZONE_A_BILINGUAL_NOTES)
 _ZA_ORDER: tuple[str, ...] = (
@@ -69,6 +71,7 @@ _ZA_ORDER: tuple[str, ...] = (
     "coupled_remediation_waves_total", "tier0_gov_waves_remaining", "active_next_solver_target", "waves_solver_progress",
     "inquiry_bench_status", "dao_had_e_tasar_net_units", "discussions_published_total", "readme_7lang_synced_repos",
     "template_schema_active_fields", "master_backlog_tracked_items", "automations_health_rollup", "forensic_incident_lessons_logged", "audit_version", "synced_at_utc",
+    *ALLTIME_ZA_KEYS,
 )
 
 def build_zone_a_rows(n_repos: int, signals: dict[str, Any], now_iso: str) -> list[list[Any]]:
