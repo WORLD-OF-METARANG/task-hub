@@ -28,6 +28,7 @@
     ],
     "sla_risk_24h_uids": [],
     "th04_active_lease_repos": [
+      ".github",
       "audit-engine",
       "core-microservices",
       "faqhub-web",
@@ -35,6 +36,8 @@
       "map-web",
       "shop-3d-web",
       "sso-web",
+      "task-hub",
+      "threejs",
       "ui-ux",
       "web-nextjs"
     ]
@@ -2005,7 +2008,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "746ba1afa12be1b848933235ef67d4ede8b58bf2bde4920f0cbe054c58af1ac0",
+  "signals_sha256": "8a8ac2d96d4749fe09baa2a62b4443e680bcbdfe18578c6bc1e0364d52c4d899",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
