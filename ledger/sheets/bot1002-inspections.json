@@ -9,23 +9,18 @@
     "inspector_actor": "world-of-metarang-bot-1002[bot]",
     "app_id": 6447771,
     "arbiter_rule_id": "AE-SHEET-PARITY-05",
-    "inspected_at_utc": "2026-12-29T19:20:56Z",
+    "inspected_at_utc": "2026-12-30T00:52:53Z",
     "freshness_sla_minutes": 45,
-    "verdict": "HEAL_REQUIRED (16/17)",
-    "ok": false,
-    "tabs_verified": "16/17",
-    "max_abs_delta": 1,
+    "verdict": "VERIFIED_FRESH (17/17)",
+    "ok": true,
+    "tabs_verified": "17/17",
+    "max_abs_delta": 0,
     "formula_error_count": 0,
     "formula_errors": [],
     "wave_isolation": {
       "ok": true,
       "violations": [],
       "active_waves": {
-        "GOV-WAVE-02": [
-          "audit-engine",
-          "core-algorithms",
-          "code-graph"
-        ],
         "GOV-WAVE-03": [
           "multiverse-foundation",
           "dao-governance"
@@ -83,7 +78,7 @@
           "security-http3-api"
         ]
       },
-      "first_active_wave": "GOV-WAVE-02"
+      "first_active_wave": "GOV-WAVE-03"
     },
     "tabs": [
       {
@@ -92,14 +87,16 @@
         "row2_monitor_ok": true,
         "expected_rows": 136,
         "observed_rows": 136,
+        "unique_keys": 136,
         "delta": 0
       },
       {
         "tab_id": "remediation_waves",
         "sheet_name": "Remediation_Waves",
         "row2_monitor_ok": true,
-        "expected_rows": 35,
-        "observed_rows": 35,
+        "expected_rows": 32,
+        "observed_rows": 32,
+        "unique_keys": 32,
         "delta": 0
       },
       {
@@ -108,23 +105,26 @@
         "row2_monitor_ok": true,
         "expected_rows": 22,
         "observed_rows": 22,
+        "unique_keys": 22,
         "delta": 0
       },
       {
         "tab_id": "dao_prompt_votes",
         "sheet_name": "DAO_Prompt_Votes",
         "row2_monitor_ok": true,
-        "expected_rows": 3,
-        "observed_rows": 3,
+        "expected_rows": 4,
+        "observed_rows": 4,
+        "unique_keys": 4,
         "delta": 0
       },
       {
         "tab_id": "discussions_queue",
         "sheet_name": "Discussions_Queue",
         "row2_monitor_ok": true,
-        "expected_rows": 435,
-        "observed_rows": 435,
-        "delta": -1
+        "expected_rows": 439,
+        "observed_rows": 439,
+        "unique_keys": 439,
+        "delta": 0
       },
       {
         "tab_id": "repo_registry",
@@ -132,14 +132,16 @@
         "row2_monitor_ok": true,
         "expected_rows": 41,
         "observed_rows": 41,
+        "unique_keys": 41,
         "delta": 0
       },
       {
         "tab_id": "issues_queue",
         "sheet_name": "Issues_Queue",
         "row2_monitor_ok": true,
-        "expected_rows": 143,
-        "observed_rows": 143,
+        "expected_rows": 147,
+        "observed_rows": 147,
+        "unique_keys": 147,
         "delta": 0
       },
       {
@@ -148,6 +150,7 @@
         "row2_monitor_ok": true,
         "expected_rows": 41,
         "observed_rows": 41,
+        "unique_keys": 41,
         "delta": 0
       },
       {
@@ -156,6 +159,7 @@
         "row2_monitor_ok": true,
         "expected_rows": 1,
         "observed_rows": 1,
+        "unique_keys": 1,
         "delta": 0
       },
       {
@@ -164,14 +168,16 @@
         "row2_monitor_ok": true,
         "expected_rows": 26,
         "observed_rows": 26,
+        "unique_keys": 26,
         "delta": 0
       },
       {
         "tab_id": "forensic_bugs_tracker",
         "sheet_name": "Forensic_Bugs_Tracker",
         "row2_monitor_ok": true,
-        "expected_rows": 283,
-        "observed_rows": 283,
+        "expected_rows": 286,
+        "observed_rows": 286,
+        "unique_keys": 286,
         "delta": 0
       },
       {
@@ -180,14 +186,16 @@
         "row2_monitor_ok": true,
         "expected_rows": 1676,
         "observed_rows": 1676,
+        "unique_keys": 1676,
         "delta": 0
       },
       {
         "tab_id": "core_algorithms_registry",
         "sheet_name": "Core_Algorithms_Registry",
         "row2_monitor_ok": true,
-        "expected_rows": 65,
-        "observed_rows": 65,
+        "expected_rows": 87,
+        "observed_rows": 87,
+        "unique_keys": 87,
         "delta": 0
       },
       {
@@ -196,14 +204,16 @@
         "row2_monitor_ok": true,
         "expected_rows": 72,
         "observed_rows": 72,
+        "unique_keys": 72,
         "delta": 0
       },
       {
         "tab_id": "master_task_backlog",
         "sheet_name": "Master_Task_Backlog",
         "row2_monitor_ok": true,
-        "expected_rows": 199,
-        "observed_rows": 199,
+        "expected_rows": 189,
+        "observed_rows": 189,
+        "unique_keys": 189,
         "delta": 0
       },
       {
@@ -212,18 +222,20 @@
         "row2_monitor_ok": true,
         "expected_rows": 85,
         "observed_rows": 85,
+        "unique_keys": 85,
         "delta": 0
       },
       {
         "tab_id": "execution_failures_ledger",
         "sheet_name": "Execution_Failures_Ledger",
         "row2_monitor_ok": true,
-        "expected_rows": 13,
-        "observed_rows": 13,
+        "expected_rows": 17,
+        "observed_rows": 17,
+        "unique_keys": 17,
         "delta": 0
       }
     ],
-    "inspection_sha256": "1ce5d88ae83ecbb174bc942fdad16aa68ae4e84c70e270f8ac86afefa2444507"
+    "inspection_sha256": "1f421e6bf1513260974656f6769752fabcb3262fe7c018c4485df72345b169fc"
   },
   "history": [
     {
@@ -317,6 +329,16 @@
       "inspector_actor": "world-of-metarang-bot-1002[bot]",
       "app_id": 6447771,
       "inspection_sha256": "1ce5d88ae83ecbb174bc942fdad16aa68ae4e84c70e270f8ac86afefa2444507"
+    },
+    {
+      "inspected_at_utc": "2026-12-30T00:52:53Z",
+      "verdict": "VERIFIED_FRESH (17/17)",
+      "tabs_verified": "17/17",
+      "max_abs_delta": 0,
+      "formula_error_count": 0,
+      "inspector_actor": "world-of-metarang-bot-1002[bot]",
+      "app_id": 6447771,
+      "inspection_sha256": "1f421e6bf1513260974656f6769752fabcb3262fe7c018c4485df72345b169fc"
     }
   ]
 }
