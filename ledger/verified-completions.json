@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-30T15:20:13.832Z",
+  "updated_at": "2026-12-30T15:23:59.253Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -9032,6 +9032,28 @@
       "multi_repo_count": 2,
       "multi_repo_multiplier": 1.05,
       "task_total_xp": 1634.1
+    },
+    {
+      "task_uid": "MR-FEAT-CA-ALLTIME-HISTORY-ALGOS-01",
+      "target_repo": "core-algorithms",
+      "science_branch": "algorithmic-specifications",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/core-algorithms/pull/30",
+      "merged_at": "2026-12-30T15:23:53Z",
+      "base_score": 250,
+      "gamma_multiplier": 1,
+      "q_exec": 1.24,
+      "final_score": 310,
+      "reliability_100": 98,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-FEAT-CA-ALLTIME-HISTORY-ALGOS-01.md",
+      "raw_base_score": 250,
+      "multi_repo_count": 1,
+      "multi_repo_multiplier": 1,
+      "task_total_xp": 310
     }
   ]
 }
