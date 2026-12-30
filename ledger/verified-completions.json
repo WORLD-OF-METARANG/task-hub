@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-30T21:28:26.249Z",
+  "updated_at": "2026-12-30T21:47:47.945Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -9120,6 +9120,28 @@
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
       "task_total_xp": 1550
+    },
+    {
+      "task_uid": "MR-INFRA-ORG-MILESTONE-AND-THREEJS-BOOTSTRAP-01",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/313",
+      "merged_at": "2026-12-30T21:47:42Z",
+      "base_score": 1250,
+      "gamma_multiplier": 1.05,
+      "q_exec": 1.24,
+      "final_score": 77.5,
+      "reliability_100": 98.2,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-INFRA-ORG-MILESTONE-AND-THREEJS-BOOTSTRAP-01.md",
+      "raw_base_score": 1250,
+      "multi_repo_count": 2,
+      "multi_repo_multiplier": 1.05,
+      "task_total_xp": 1627.5
     }
   ]
 }
