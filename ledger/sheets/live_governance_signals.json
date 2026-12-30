@@ -1,7 +1,7 @@
 {
   "schema_version": "TELEMETRY_SCHEMA_V3",
-  "active_repositories_count": 41,
-  "snapshot_at_utc": "2026-12-29T09:58:12Z",
+  "active_repositories_count": 42,
+  "snapshot_at_utc": "2026-12-30T21:16:21Z",
   "forensic_summary": {
     "total_tracked": 287,
     "closed_verified": 140,
@@ -26,7 +26,9 @@
       "MR-RCA-WEB-NEXTJS-224",
       "MR-RCA-WEB-NEXTJS-226"
     ],
-    "sla_risk_24h_uids": [],
+    "sla_risk_24h_uids": [
+      "MR-AUTH-OAUTH-REDIRECT-AND-SEC-HARDENING-242"
+    ],
     "th04_active_lease_repos": [
       ".github",
       "audit-engine",
@@ -173,6 +175,7 @@
         "assets-3d-models",
         "core-algorithms",
         "defi-uniswap-liquidity",
+        "threejs",
         "ui-ux"
       ],
       "direct_main_pr_template_sync_repos": [
@@ -2008,21 +2011,21 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "8a8ac2d96d4749fe09baa2a62b4443e680bcbdfe18578c6bc1e0364d52c4d899",
+  "signals_sha256": "f7aa022d0d20445a971b79b8f852c96308177074bcf9575de0b9b1b3b6e3f35e",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
       "hub_workflows_count": 13,
-      "github": "GitHub:41repos/13hub-wf/conflictPRs=3",
+      "github": "GitHub:42repos/13hub-wf/conflictPRs=3",
       "cloudflare": "Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(4-prompts)",
       "google": "Google:16TabSheets+AppsScript(9.gs,inc=0)+CloudLog(>=08:05Z)+GSC(05:00Z)",
       "citizen_api": "CitizenAPI:api.metarang.com(cached=2,burn=236.9586)",
-      "ci_actions_v2_tag_status": "ACTIVE_TAG_DRIFT (@v2=9f184be8 != main=79b88d01)",
+      "ci_actions_v2_tag_status": "HEALTHY (@v2==main==79b88d01)",
       "bot1001_ready_workflows": [
         "gsc-daily-intake-and-bot1001.yml",
         "bot-1001-pr-responder.yml"
       ],
-      "summary_line": "GitHub:41repos/13hub-wf/conflictPRs=3 | Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(4-prompts) | Google:16TabSheets+AppsScript(9.gs,inc=0)+CloudLog(>=08:05Z)+GSC(05:00Z) | CitizenAPI:api.metarang.com(cached=2,burn=236.9586)"
+      "summary_line": "GitHub:42repos/13hub-wf/conflictPRs=3 | Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(4-prompts) | Google:16TabSheets+AppsScript(9.gs,inc=0)+CloudLog(>=08:05Z)+GSC(05:00Z) | CitizenAPI:api.metarang.com(cached=2,burn=236.9586)"
     },
     "repo_cards": {
       ".github": {
@@ -2394,6 +2397,16 @@
         ],
         "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: task-hub@main",
         "inline_card": "STAGE11=direct->main | AST=0(none) | LOC_WARN=02_ValidationAndFormulas.gs:133/135,03_DeclarativeTabExecutor.gs:134/135 | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
+      },
+      "threejs": {
+        "target_branch": "main",
+        "gov_stage_11_flow": "direct->main",
+        "open_pr_conflicts": [],
+        "rca_escalations": [],
+        "ast_locked_symbols": [],
+        "loc_headroom_warnings": [],
+        "bot1001_dispatch": "workflow: gsc-daily-intake-and-bot1001.yml | mode: bot1001_dispatch | target: threejs@main",
+        "inline_card": "STAGE11=direct->main | AST=0(none) | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch"
       },
       "token-psc": {
         "target_branch": "main",
@@ -2788,7 +2801,8 @@
     "security-http3-api": 36,
     "shop-3d-web": 37,
     "sso-web": 38,
-    "token-psd": 39,
-    "world-3d-server": 40
+    "threejs": 39,
+    "token-psd": 40,
+    "world-3d-server": 41
   }
 }
