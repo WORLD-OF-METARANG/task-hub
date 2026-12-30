@@ -95,9 +95,9 @@
       "sheet_name": "Discussions_Queue",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/discussions_queue.json",
-      "row_count": 447,
+      "row_count": 448,
       "col_count": 22,
-      "sha256": "adeb3950c77937d34f1884f3af90ebaababcb47413325a880035b1fd9cda326c"
+      "sha256": "1807b14eaea320a3f7ce914a2bba7bdd89a824d1148b064b23d929d191412fb1"
     },
     {
       "tab_order": 6,
@@ -220,5 +220,5 @@
       "sha256": "49c6a2c89875d9d2c9f0c488fc0be750d67268e149a79682199e53132a1a2238"
     }
   ],
-  "manifest_sha256": "cb2d600aadb5e967b3288a81848e5af9696ea62ade1e509ad1d0ddc20fad8788"
+  "manifest_sha256": "261a949f316cecad5d9469e0bdb5fc549b18fcd5e0ed482fc3210b9c51bb88b5"
 }
