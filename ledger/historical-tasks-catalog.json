@@ -2,7 +2,7 @@
   "schema_version": "1.1.0",
   "task_uid": "MR-STAGE3-FULL-MAIN-ANCESTRY-CONTRIBUTORS",
   "generated_at": "2026-12-21T16:14:46Z",
-  "total_repositories_audited": 41,
+  "total_repositories_audited": 42,
   "total_historical_tasks": 1676,
   "policy": {
     "scope": "full origin/main commit ancestry (`git rev-list origin/main`, including GitFlow feature->dev->main PRs landed via ancestry/squash-promotion/rewritten-SHA; unmerged staging/dev and reverse main->dev sync PRs excluded)",
@@ -2432,6 +2432,54 @@
       "total_supervisor_xp": 0,
       "contributor_reconciliation": {
         "repo_slug": "multiverse-foundation",
+        "status": "COMPLETE",
+        "github_contributors_human_count": 1,
+        "git_ancestry_human_count": 1,
+        "credited_human_count": 1,
+        "github_contributors_human": [
+          "hosseinqadiri"
+        ],
+        "git_ancestry_human": [
+          "hosseinqadiri"
+        ],
+        "credited_human_contributors": [
+          "hosseinqadiri"
+        ],
+        "bot_or_placeholder_excluded": [
+          "world-of-metarang-governance-app[bot] (bot)"
+        ],
+        "missing_human_contributors": []
+      }
+    },
+    "threejs": {
+      "repo_slug": "threejs",
+      "repo_code": "TJS",
+      "default_branch": "main",
+      "science_branch": "3d-spatial-unity",
+      "main_commits_total": 2,
+      "main_first_parent_commits": 2,
+      "main_non_first_parent_commits": 0,
+      "main_merged_prs_total": 0,
+      "gitflow_prs_recovered": 0,
+      "pure_umbrella_prs_deduplicated": 0,
+      "partial_umbrella_prs_deduplicated": 0,
+      "non_first_parent_direct_commits_recovered": 0,
+      "unmerged_non_main_prs_excluded": [],
+      "reverse_sync_prs_excluded": [],
+      "live_umbrella_covered_prs_excluded": [],
+      "live_credited_prs_excluded": [],
+      "historical_tasks_count": 0,
+      "merged_pr_tasks": 0,
+      "direct_push_tasks": 0,
+      "reverted_net_zero_tasks": 0,
+      "mass_format_capped_tasks": 0,
+      "multi_author_pr_tasks": 0,
+      "supervisor_reviews_awarded": 0,
+      "supervisor_reviews_denied_faulty": 0,
+      "total_historical_xp": 0,
+      "total_supervisor_xp": 0,
+      "contributor_reconciliation": {
+        "repo_slug": "threejs",
         "status": "COMPLETE",
         "github_contributors_human_count": 1,
         "git_ancestry_human_count": 1,

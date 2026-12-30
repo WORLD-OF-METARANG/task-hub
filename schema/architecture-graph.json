@@ -330,6 +330,13 @@
       "layer": "edge",
       "group": "AI & MCP",
       "role": "Go AST Indexer & Cloudflare D1 FTS5 CodeGraphRPC"
+    },
+    {
+      "id": "threejs",
+      "label": "Three.js Observatory",
+      "layer": "repos",
+      "group": "3D Spatial & Unity",
+      "role": "Three.js 3D Research Observatory, Animated WebP Loops & Org Showcase"
     }
   ],
   "edges": [
@@ -704,6 +711,18 @@
       "to": "dao-governance",
       "cycle": "runtime",
       "protocol": "ADR/RFC Charter"
+    },
+    {
+      "from": "threejs",
+      "to": "task-hub",
+      "cycle": "runtime",
+      "protocol": "Raw JSON (repo-registry)"
+    },
+    {
+      "from": "ci-actions",
+      "to": "threejs",
+      "cycle": "ci",
+      "protocol": "workflow_call @v2"
     }
   ]
 }

@@ -88,7 +88,7 @@
       "DISPATCHED_MIRRORED",
       "2026-12-22T00:00:00Z",
       "WORLD-OF-METARANG/task-hub",
-      "ALL-41-REPOS",
+      "ALL-42-REPOS",
       "devops",
       "L4-architect",
       "tech:modern",
@@ -727,7 +727,7 @@
       0.15,
       "=IF(AND(ISNUMBER(M20),M20>0),ROUND(M20*(1+N20+O20+P20),0),1550)",
       "devops,governance-task-ledger",
-      "[EP-ORG-AUDIT-00] اپیک بازرسی خودکار و مستمر ۴۱ مخزن، تحلیل ارتباطات عملیاتی میان‌مخزنی و صدور خودکار ایشوهای خطا و پیشنهاد توسعه در task-hub | رزومه بین الملل متن باز",
+      "[EP-ORG-AUDIT-00] اپیک بازرسی خودکار و مستمر ۴۲ مخزن، تحلیل ارتباطات عملیاتی میان‌مخزنی و صدور خودکار ایشوهای خطا و پیشنهاد توسعه در task-hub | رزومه بین الملل متن باز",
       "{\"schema\":\"SoftwareSourceCode\",\"taskUid\":\"EP-ORG-AUDIT-00\",\"repo\":\"task-hub\",\"domain\":\"devops\",\"tier\":\"L4-architect\"}",
       "Canonical 35-col governed spec for EP-ORG-AUDIT-00 on WORLD-OF-METARANG/task-hub.",
       "SINGLE_TARGET_REPO",
@@ -764,7 +764,7 @@
       0.15,
       "=IF(AND(ISNUMBER(M21),M21>0),ROUND(M21*(1+N21+O21+P21),0),1550)",
       "devops,governance-task-ledger",
-      "[MR-AUDIT-01-ENGINE] موتور بازرسی خودکار ۳۱۲ شاخص در ۴۱ مخزن، ممیزی قراردادهای میان‌مخزنی، مهر نسخه بازرسی و صدور خودکار ایشوهای رفع خطا و توسعه | رزومه بین الملل متن باز",
+      "[MR-AUDIT-01-ENGINE] موتور بازرسی خودکار ۳۱۲ شاخص در ۴۲ مخزن، ممیزی قراردادهای میان‌مخزنی، مهر نسخه بازرسی و صدور خودکار ایشوهای رفع خطا و توسعه | رزومه بین الملل متن باز",
       "{\"schema\":\"SoftwareSourceCode\",\"taskUid\":\"MR-AUDIT-01-ENGINE\",\"repo\":\"task-hub\",\"domain\":\"devops\",\"tier\":\"L4-architect\"}",
       "Canonical 35-col governed spec for MR-AUDIT-01-ENGINE on WORLD-OF-METARANG/task-hub.",
       "SINGLE_TARGET_REPO",
@@ -5926,5 +5926,5 @@
       "forensic-bug-manifest"
     ]
   ],
-  "sha256": "b7562faf140175e5c0968c340ac120e64a8b2d0ae37cb1aea7da4051469abbdd"
+  "sha256": "21287731f2ef21ec896b58c0365601e0ce097a4f441e4c43a864fda0c3c9c793"
 }

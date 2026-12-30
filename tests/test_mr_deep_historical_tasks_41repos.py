@@ -227,8 +227,8 @@ class TestMrDeepHistoricalTasks41Repos(unittest.TestCase):
         schema = json.loads((ROOT / "schema" / "historical-tasks-catalog.schema.json").read_text(encoding="utf-8"))
         for req in schema["required"]:
             self.assertIn(req, cat)
-        self.assertEqual(cat["total_repositories_audited"], 41)
-        self.assertEqual(len(cat["repositories_summary"]), 41)
+        self.assertEqual(cat["total_repositories_audited"], 42)
+        self.assertEqual(len(cat["repositories_summary"]), 42)
         self.assertIn("multiverse-foundation", cat["repositories_summary"])
         self.assertIn("web-nextjs", cat["repositories_summary"])
         self.assertEqual(cat["total_historical_tasks"], len(cat["tasks"]))

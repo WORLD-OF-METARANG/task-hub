@@ -41,15 +41,15 @@
       "AUTO-001",
       "=IF(OR(ISNUMBER(SEARCH(\"TO_BUILD\",L3)),ISNUMBER(SEARCH(\"QUEUED\",L3))),\"TO_BUILD\",IF(OR(COUNTIFS(Execution_Failures_Ledger!F$3:F$2000,D3,Execution_Failures_Ledger!P$3:P$2000,\"OPEN_ACTIVE\")>0,ISNUMBER(SEARCH(\"DRIFT\",L3)),ISNUMBER(SEARCH(\"FAIL\",L3)),ISNUMBER(SEARCH(\"ERROR\",L3)),ISNUMBER(SEARCH(\"NEEDS_FIX\",L3)),ISNUMBER(SEARCH(\"NEEDS_\",L3)),ISNUMBER(SEARCH(\"STALE\",L3)),ISNUMBER(SEARCH(\"DEGRADED\",L3))),\"IMPLEMENTED_NEEDS_FIX\",\"IMPLEMENTED_HEALTHY\"))",
       "GitHub_Workflow",
-      "ALL-41-REPOS",
+      "ALL-42-REPOS",
       ".github/workflows/metarang-core.yml",
-      "41 callers (41x8-gate)",
+      "42 callers (42x8-gate)",
       "issues, pull_request, push",
       "NONE",
       "GEMINI_API_KEY, GEMINI_API_KEY_POOL",
       "فراخوان سراسری گیت‌های مرکزی ci-actions@v2 در کل ناوگان فعال سازمان (۴۱ مخزن شامل task-hub)",
       "2026-12-28T05:46:42Z",
-      "ACTIVE_TAG_DRIFT (@v2=9f184be8 != main=79b88d01)",
+      "HEALTHY (@v2==main==79b88d01)",
       "On every PR/Push/Issue; @v2 tag parity required",
       "MR-BUG-GOV-V2DRIFT-CIACTIONS"
     ],
@@ -129,7 +129,7 @@
       "GITHUB_TOKEN (default)",
       "اجرای تست‌های داخلی ci-actions و به‌روزرسانی تگ شناور ماژور @v2 پس از ادغام در main",
       "2026-12-28T05:47:11Z",
-      "ACTIVE_TAG_DRIFT (@v2=9f184be8 != main=79b88d01)",
+      "HEALTHY (@v2==main==79b88d01)",
       "Immediate on push to main; SHA parity check",
       "MR-BUG-GOV-V2DRIFT-CIACTIONS"
     ],
@@ -1393,10 +1393,10 @@
       "COMMITTED_LEDGERS + LOCAL_REPO_SNAPSHOTS",
       "تحلیلگر پیش‌پرواز بدون پرامپت دستی (Auto-RCA) با تجمیع سیگنال‌های GitHub/Cloudflare/Google/CitizenAPI و کارت BOT-1001",
       "2026-12-27T22:46:45Z",
-      "HEALTHY (GitHub:41repos/13hub-wf/conflictPRs=3 | Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(4-prompts) | Google:16TabSheets+AppsScript(9.gs,inc=0)+CloudLog(>=08:05Z)",
+      "HEALTHY (GitHub:42repos/13hub-wf/conflictPRs=3 | Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(4-prompts) | Google:16TabSheets+AppsScript(9.gs,inc=0)+CloudLog(>=08:05Z)",
       "Compiled deterministically into 16-tab manifest",
       "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     ]
   ],
-  "sha256": "7be7d62a193c781f7747f9a38411f7dca20137a6e17a760c408eb491cbc79f62"
+  "sha256": "b6159652aeb8df960b1c42c21543ed68ded71aa6cdf954763e8c32e0f13ebeea"
 }

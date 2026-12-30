@@ -3,7 +3,7 @@
   "task_uid": "MR-STAGE3-FULL-MAIN-ANCESTRY-CONTRIBUTORS",
   "pilot_task_uid": "MR-RESUME-PILOT-01",
   "updated_at": "2026-12-21T16:14:46Z",
-  "total_repositories_indexed": 41,
+  "total_repositories_indexed": 42,
   "repositories_indexed": [
     "web-nextjs",
     "app-reactjs",
@@ -45,7 +45,8 @@
     "shared-sdk",
     "executive-specs",
     "audit-engine",
-    "multiverse-foundation"
+    "multiverse-foundation",
+    "threejs"
   ],
   "scoring_policy": {
     "tiers_base_xp": {
