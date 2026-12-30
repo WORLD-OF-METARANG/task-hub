@@ -1,0 +1,123 @@
+# AUTO-GENERATED FROM schema/template-schema.json (v2.3.0) — DO NOT EDIT MANUALLY
+name: "02 — Backend Golang & Distributed Microservice Task | تسک بک‌اند Go و میکروسرویس توزیع‌شده"
+description: "ثبت تسک برای هسته Go، پنل‌های Laravel 13، احراز هویت SSO، نقشه ملی و i18n"
+title: "[BE-TASK] عنوان تسک | رزومه بین الملل متن باز"
+labels:
+  - "domain:golang"
+  - "stage:backlog"
+  - "track:open-source"
+  - "hub:tracked"
+body:
+  - type: "markdown"
+    attributes:
+      value: "### استاندارد رسمی ثبت تسک WORLD-OF-METARANG (v2.3.0) — فیلدهای دارای برچسب Mandatory توسط Gemini AI Spec Hard Gate مسدودکننده مرج هستند و تسک‌های تأییدشده به‌صورت خودکار در رزومه بین‌المللی متن‌باز ثبت می‌شوند."
+  - type: "input"
+    id: "task_uid"
+    attributes:
+      label: "شناسه یکتای تسک (Task UID) [Mandatory]"
+      placeholder: "مثال: EP-01-BE"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "target_repo"
+    attributes:
+      label: "مخزن بک‌اند مقصد [Mandatory]"
+      options:
+        - "core-microservices"
+        - "sso-core"
+        - "admin-panel"
+        - "shop-3d-api"
+        - "faqhub-api"
+        - "i18n-engine"
+        - "map-api"
+        - "shared-contracts"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "tier"
+    attributes:
+      label: "سطح علمی-اجرایی [Mandatory]"
+      options:
+        - "L1-starter (100)"
+        - "L2-standard (250)"
+        - "L3-advanced (500)"
+        - "L4-architect (1000)"
+    validations:
+      required: true
+  - type: "input"
+    id: "shared_repos"
+    attributes:
+      label: "مخازن مشترک همکار (Shared / Peer Repositories — ویژه تسک‌های چندمخزنی) [Optional]"
+      placeholder: "در صورت مشترک بودن، نام مخازن همکار را با ویرگول وارد کنید (مثال: shared-contracts, core-microservices, app-reactjs)"
+    validations:
+      required: false
+  - type: "input"
+    id: "target_directory"
+    attributes:
+      label: "آدرس دایرکتوری هدف برای ساخت خودکار اسکلت و README (Target Module Directory) [Optional]"
+      placeholder: "مثال: src/features/citizen-wallet (خالی = پیشنهاد هوشمند توسط AI Architect و ثبت در .metarang/tasks/)"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "estimated_days"
+    attributes:
+      label: "بازه زمانی اجرای تسک و SLA (حداکثر استاندارد: ۱۰ روز — تسک‌های بزرگ‌تر باید خرد شوند) [Mandatory]"
+      options:
+        - "1-2 Days (Micro / Hotfix)"
+        - "3-5 Days (Standard Sprint Task)"
+        - "6-10 Days (Maximum Allowed Single Task)"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "mandatory_spec"
+    attributes:
+      label: "قرارداد قطعی API / Protobuf و مدل داده (Mandatory — Hard Gate)"
+      placeholder: "Endpointها، پیام‌های gRPC، کش Redis و Audit Log الزامی..."
+    validations:
+      required: true
+  - type: "textarea"
+    id: "tech_proposal"
+    attributes:
+      label: "پیشنهاد بهینه‌سازی یا تکنولوژی روز (Optional)"
+      placeholder: "پکیج یا الگوریتم پیشنهادی سازگار با Go 1.26 / PHP 8.4..."
+    validations:
+      required: false
+  - type: "input"
+    id: "proto_contract_ref"
+    attributes:
+      label: "مرجع قرارداد Protobuf / OpenAPI / ABI در shared-contracts [Optional]"
+      placeholder: "e.g. shared-contracts/proto/integration/v1/property_entry.proto"
+    validations:
+      required: false
+  - type: "input"
+    id: "source_of_truth_map"
+    attributes:
+      label: "نقشه منبع حقیقت داده و تفکیک مالکیت سرویس از رابط کاربری [Mandatory]"
+      placeholder: "e.g. DB & Compute: core-microservices (Go) | UI Only: admin-panel"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "concurrency_resilience_gate"
+    attributes:
+      label: "الزامات هم‌زمانی، Idempotency، Outbox و تاب‌آوری قطعی [Optional]"
+      placeholder: "e.g. Redis atomic NX lock, Outbox 20s outage retry, <1s session termination via Pub/Sub"
+    validations:
+      required: false
+  - type: "textarea"
+    id: "ci_actions_test_spec"
+    attributes:
+      label: "مشخصات تست‌های هدفمند اختصاصی در مخزن ci-actions [Mandatory]"
+      placeholder: "سناریوهای تست واحد، هم‌زمانی و امنیتی که باید در ci-actions برای این سرویس اجرا شوند"
+    validations:
+      required: true
+  - type: "checkboxes"
+    id: "qa"
+    attributes:
+      label: "معیارهای پذیرش و Hard Gates [Mandatory]"
+      options:
+        - label: "تست واحد و یکپارچه (`go test -race` / `artisan test`) ۱۰۰٪ سبز"
+          required: true
+        - label: "بهینه‌سازی کوئری، کش Redis و مستندسازی API"
+          required: true
+        - label: "عبور از security-gate و Gemini Spec Gate"
+          required: true

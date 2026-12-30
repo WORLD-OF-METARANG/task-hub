@@ -1,6 +1,7 @@
 """Frozen Row-2 Live Formulaic Top Monitor Ribbon (📊 BOT-1002-MONITOR) Across Tabs 2, 4..17 (<= 124 LOC)."""
 from __future__ import annotations
 from typing import Any
+from sheets_compiler.tabs7_to_17_formulas import TABS7_TO_17_MONITOR_OVERRIDES
 MONITOR_TAG = "📊 BOT-1002-MONITOR"
 MONITOR_REPO_KEY = "__BOT_1002_MONITOR__"
 MONITOR_AUDIT_KEY = "BOT-1002-MONITOR"
@@ -116,6 +117,8 @@ def build_row2_monitor_style_requests(sheet_id: int, col_count: int, title: str)
         {"repeatCell": {"range": rng, "cell": {"userEnteredFormat": {"backgroundColor": ICY_BLUE, "textFormat": {"foregroundColor": NAVY_INK, "bold": True, "fontSize": 9}, "verticalAlignment": "MIDDLE", "borders": {"bottom": {"style": "SOLID_MEDIUM", "color": TEAL_BORDER}}}}, "fields": "userEnteredFormat(backgroundColor,textFormat,verticalAlignment,borders)"}},
         {"updateCells": {"range": {"sheetId": int(sheet_id), "startRowIndex": 1, "endRowIndex": 2, "startColumnIndex": 0, "endColumnIndex": 1}, "rows": [{"values": [{"note": note}]}], "fields": "note"}},
     ]
+for _tid, _ov in TABS7_TO_17_MONITOR_OVERRIDES.items():
+    if _tid in TABULAR_MONITOR_SPECS: TABULAR_MONITOR_SPECS[_tid][1].update(_ov)
 MONITOR_SEALED_FORMULAS: frozenset[str] = frozenset(
     str(v) for _, cmap in TABULAR_MONITOR_SPECS.values() for v in cmap.values() if isinstance(v, str) and v.startswith("=")
 )

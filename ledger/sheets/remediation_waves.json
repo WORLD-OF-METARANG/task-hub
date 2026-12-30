@@ -31,7 +31,7 @@
       "=IFERROR(MAX(C3:C200),0)",
       "=\"GOV=\"&COUNTIF(A3:A200,\"GOV-WAVE-*\")&\" | PROD=\"&COUNTIF(A3:A200,\"WAVE-*\")",
       "__BOT_1002_MONITOR__",
-      "=\"OpenSlices=\"&COUNTIF(O3:O200,\"<>MERGED\")",
+      "=\"OpenSlices=\"&COUNTIFS(A3:A200,\"<>\",O3:O200,\"<>MERGED\")",
       "=\"Waves=\"&IFERROR(COUNTUNIQUE(A3:A200),0)",
       "=\"Top=\"&IFERROR(INDEX(A3:A200,1),\"NONE\")",
       "=\"Verified=\"&COUNTIF(I3:I200,\"VERIFIED\")",
@@ -686,5 +686,5 @@
       "2026-12-29T09:58:12Z"
     ]
   ],
-  "sha256": "17be2b7a78ded4e2fb50ef13fdaeda61ceb8673086cc03c9d4d0cc9f26a07dfb"
+  "sha256": "01c6bb1e83721db6c291ca9055abcd93fa2375e04b97c4d0286cafee3fb841b1"
 }
