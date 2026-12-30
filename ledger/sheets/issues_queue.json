@@ -5412,8 +5412,8 @@
       "",
       "",
       "docs/tasks/MR-FEAT-SH-TABS7TO17-UNIFIED-ROLLOUT-01/README.md",
-      "IN_HUB",
-      "DISPATCHED_MIRRORED",
+      "COMPLETED",
+      "COMPLETED",
       "2026-12-22T00:00:00Z",
       "WORLD-OF-METARANG/task-hub",
       "",
@@ -5704,5 +5704,5 @@
       "forensic-bug-manifest"
     ]
   ],
-  "sha256": "c4c40044b96473d13b980ceb5e47a084e463ce52ff62649d96558a8fb3455afc"
+  "sha256": "10032eaca7a3133a11de02457bd338731863f2334a9035f1e684f8bb91ad296a"
 }
