@@ -5338,8 +5338,8 @@
       "EP-ORG-AUDIT-00",
       "",
       "docs/tasks/MR-FEAT-SH-TABS1TO6-DYNAMIC-ROLLOUT-01/README.md",
-      "IN_HUB",
-      "DISPATCHED_MIRRORED",
+      "COMPLETED",
+      "COMPLETED",
       "",
       "WORLD-OF-METARANG/task-hub",
       "",
@@ -5593,5 +5593,5 @@
       "forensic-bug-manifest"
     ]
   ],
-  "sha256": "c11bfb4fb5988157681d6f5a82acd2bb14c6ec8e3da92e3bf20b4e8ec68e3429"
+  "sha256": "69c27e29331040afe4183ef105973cf53738ece828f38c3ce0a43229a1b38bf9"
 }

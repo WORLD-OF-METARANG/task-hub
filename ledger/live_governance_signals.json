@@ -35,7 +35,6 @@
       "map-web",
       "shop-3d-web",
       "sso-web",
-      "task-hub",
       "ui-ux",
       "web-nextjs"
     ]
@@ -2006,7 +2005,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "85a266f6ff465a4f9f4129c4fed6f66ec0c94bb122ca27573acc1be0f6a3a9c3",
+  "signals_sha256": "5fddb30e56f765bd99530ec212819c0839c9f64661338fe35db00e91d877ec67",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
