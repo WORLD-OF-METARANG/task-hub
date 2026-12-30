@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-30T21:08:48.224Z",
+  "updated_at": "2026-12-30T21:08:50.515Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -7007,6 +7007,21 @@
       "depends_on": [],
       "issue_number": 310,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/310",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-FEAT-GH-7LANG-PROFILE-FLAGS-AND-MICRODATA-01",
+      "epic_uid": "EP-ORG-SHOWCASE-3D-01",
+      "target_repo": ".github",
+      "science_branch": "governance-org-profile",
+      "tier": "L4-architect",
+      "base_score": 1250,
+      "template_version": "2.2.0",
+      "stage": "in-progress",
+      "sla_due": "",
+      "depends_on": [],
+      "issue_number": 311,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/311",
       "source": "google-sheets"
     }
   ]
