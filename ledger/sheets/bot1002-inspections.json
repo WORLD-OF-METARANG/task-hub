@@ -9,12 +9,12 @@
     "inspector_actor": "world-of-metarang-bot-1002[bot]",
     "app_id": 6447771,
     "arbiter_rule_id": "AE-SHEET-PARITY-05",
-    "inspected_at_utc": "2026-12-30T15:25:47Z",
+    "inspected_at_utc": "2026-12-30T21:30:41Z",
     "freshness_sla_minutes": 45,
     "verdict": "HEAL_REQUIRED (16/17)",
     "ok": false,
     "tabs_verified": "16/17",
-    "max_abs_delta": 1,
+    "max_abs_delta": 4,
     "formula_error_count": 0,
     "formula_errors": [],
     "wave_isolation": {
@@ -85,9 +85,9 @@
         "tab_id": "dashboard_summary",
         "sheet_name": "Dashboard_Summary",
         "row2_monitor_ok": true,
-        "expected_rows": 136,
-        "observed_rows": 136,
-        "unique_keys": 136,
+        "expected_rows": 141,
+        "observed_rows": 141,
+        "unique_keys": 141,
         "delta": 0
       },
       {
@@ -121,10 +121,10 @@
         "tab_id": "discussions_queue",
         "sheet_name": "Discussions_Queue",
         "row2_monitor_ok": true,
-        "expected_rows": 446,
-        "observed_rows": 446,
-        "unique_keys": 446,
-        "delta": -1
+        "expected_rows": 448,
+        "observed_rows": 448,
+        "unique_keys": 448,
+        "delta": -4
       },
       {
         "tab_id": "repo_registry",
@@ -193,9 +193,9 @@
         "tab_id": "core_algorithms_registry",
         "sheet_name": "Core_Algorithms_Registry",
         "row2_monitor_ok": true,
-        "expected_rows": 110,
-        "observed_rows": 110,
-        "unique_keys": 110,
+        "expected_rows": 117,
+        "observed_rows": 117,
+        "unique_keys": 117,
         "delta": 0
       },
       {
@@ -235,7 +235,7 @@
         "delta": 0
       }
     ],
-    "inspection_sha256": "e4dc8ba0d7b461531a233b2009324645c0ab16289fca57aa249654437b1eef22"
+    "inspection_sha256": "6d806d1fa664141f4378ab194daa37f36ca8784b2c0685536fe32ffcc16c70ee"
   },
   "history": [
     {
@@ -359,6 +359,16 @@
       "inspector_actor": "world-of-metarang-bot-1002[bot]",
       "app_id": 6447771,
       "inspection_sha256": "e4dc8ba0d7b461531a233b2009324645c0ab16289fca57aa249654437b1eef22"
+    },
+    {
+      "inspected_at_utc": "2026-12-30T21:30:41Z",
+      "verdict": "HEAL_REQUIRED (16/17)",
+      "tabs_verified": "16/17",
+      "max_abs_delta": 4,
+      "formula_error_count": 0,
+      "inspector_actor": "world-of-metarang-bot-1002[bot]",
+      "app_id": 6447771,
+      "inspection_sha256": "6d806d1fa664141f4378ab194daa37f36ca8784b2c0685536fe32ffcc16c70ee"
     }
   ]
 }
