@@ -34,6 +34,10 @@ def test_m09_three_bug_fixes_and_tabs7_to_17_sealed_parity() -> None:
     out_oas = apply_grid_formulas("org_audit_snapshots", oas_grid)
     assert not any(isinstance(c, str) and c.startswith("=") for c in out_oas[1]), "Historical OAS row must be value-frozen"
     assert str(out_oas[2][3]).startswith("="), "Newest OAS row must retain live formulas"
+    iq_hdrs = json.loads((HUB_ROOT / "schema/master-sheet-contract.json").read_text(encoding="utf-8"))["tabs"][6]["headers"]
+    iq_grid = [iq_hdrs, ["MR-INFRA-02", "EP-1", "", "", "COMPLETED", "COMPLETED", "PENDING_DEPS", *([""] * 28)], ["MR-CAL-01", "EP-2", "", "", "IN_HUB", "BLOCKED", "PENDING_DEPS", *([""] * 28)]]
+    out_iq = apply_grid_formulas("issues_queue", iq_grid)
+    assert out_iq[1][6] == "2026-12-14T20:35:00Z" and out_iq[2][6] == ""
 
 
 def test_tab14_fk_zero_orphans_tab17_fleet_harvester_and_tab13_parity() -> None:

@@ -4,7 +4,7 @@ from typing import Any
 from sheets_compiler.core_algorithms_stage1 import KNOWN_FORMULATEXT_REFS, algo_formulatext_cell, algo_optimization_focus_formula, algo_usage_share_formula, dao_disc_url_formula, known_dao_urls, rr_ci_hoisted_formula, rr_issue_guard_formula, rr_status_formula, rw_merge_seq_formula, rw_priority_score_formula
 from sheets_compiler.execution_failures_tab import failure_recurrence_formula, failure_structural_alert_formula
 from sheets_compiler.tab_top_monitors import MONITOR_SEALED_FORMULAS, is_monitor_row
-from sheets_compiler.tabs7_to_17_formulas import ar_status_class_formula, cm_rank_formula, fbt_hub_link_formula, freeze_historical_oas_row, iq_citizen_id_formula, iq_sla_due_formula, mtb_crit_path_formula, mtb_unmet_deps_formula, rrm_dossier_status_formula, tabs7_to_17_sealed_formulas
+from sheets_compiler.tabs7_to_17_formulas import ar_status_class_formula, cm_rank_formula, fbt_hub_link_formula, freeze_historical_oas_row, iq_citizen_id_formula, iq_sla_due_formula, mtb_crit_path_formula, mtb_unmet_deps_formula, normalize_iq_dispatch_at, rrm_dossier_status_formula, tabs7_to_17_sealed_formulas
 _SCORE_BUCKETS: tuple[int, ...] = (100, 150, 200, 250, 300, 350, 400, 500, 600, 700, 750, 800, 875, 1000, 1100, 1200, 1250, 1400, 1500, 1550, 1750, 1800, 1900, 1950, 2000, 2050, 2200, 2500)
 _PURE_FACT_TABS: frozenset[str] = frozenset({"historical_tasks_catalog", "template_schema"})
 _F_RRM_VER = '=IFERROR(INDEX(Org_Audit_Snapshots!B$3:B$100,COUNTA(Org_Audit_Snapshots!A$3:A$100)),"AUDIT-LIVE")'
@@ -73,7 +73,7 @@ def apply_grid_formulas(tab_id: str, grid: list[list[Any]]) -> list[list[Any]]:
             if "base_score" in hdrs:
                 bc = hdrs.index("base_score"); row[bc] = f"=IF(AND(ISNUMBER(M{r}),M{r}>0),ROUND(M{r}*(1+N{r}+O{r}+P{r}),0),{_snap_score(row[bc])})"
             if "progress_ratio" in hdrs: row[hdrs.index("progress_ratio")] = iq_progress_formula(r)
-            if "sla_due" in hdrs: row[hdrs.index("sla_due")] = iq_sla_due_formula(r)
+            if "sla_due" in hdrs: normalize_iq_dispatch_at(row, hdrs); row[hdrs.index("sla_due")] = iq_sla_due_formula(r)
             if "citizen_id" in hdrs:
                 cc = hdrs.index("citizen_id"); row[cc] = iq_citizen_id_formula(r, row[cc])
         elif tab_id == "repo_readmes_master" and len(row) >= 13:

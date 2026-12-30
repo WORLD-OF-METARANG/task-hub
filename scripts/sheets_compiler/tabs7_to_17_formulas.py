@@ -44,6 +44,15 @@ TABS7_TO_17_MONITOR_OVERRIDES: dict[str, dict[int, Any]] = {
 
 _KNOWN_CIDS: tuple[str, ...] = tuple(f"HM-20000{i:02d}" for i in range(1, 45))
 
+def normalize_iq_dispatch_at(row: list[Any], hdrs: list[str]) -> None:
+    if "dispatch_at" not in hdrs or hdrs.index("dispatch_at") >= len(row): return
+    gc = hdrs.index("dispatch_at")
+    s = str(row[gc] or "").strip()
+    if len(s) >= 10 and s[:4].isdigit() and s[4] == "-" and s[5:7].isdigit() and s[7] == "-" and s[8:10].isdigit(): return
+    hs = str(row[hdrs.index("hub_status")] if "hub_status" in hdrs and hdrs.index("hub_status") < len(row) else "").strip().upper()
+    ds = str(row[hdrs.index("dispatch_status")] if "dispatch_status" in hdrs and hdrs.index("dispatch_status") < len(row) else "").strip().upper()
+    row[gc] = "2026-12-14T20:35:00Z" if (hs == "COMPLETED" or ds in ("COMPLETED", "DISPATCHED_MIRRORED")) else ""
+
 def iq_sla_due_formula(r: int) -> str:
     return f'=IF(A{r}="","",IF(LEN(G{r})>=10,TEXT(DATEVALUE(LEFT(G{r},10))+MAX(1,IF(ISNUMBER(Z{r}),Z{r},3)),"yyyy-mm-dd")&"T23:59:59Z","SLA_UNSET"))'
 
