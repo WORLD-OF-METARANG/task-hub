@@ -736,7 +736,7 @@ def main():
                 else f"[رزومه]({prof_rel}) · [کارنامه‌های AI](./evaluations/{cid}/)"
             )
             lb.append(
-                f"| {rank_medal(i)} | @{gh} | {status_lbl} | {tier_label} | `{kpi_type}: {kpi_score:.1f}/100` | `✅ {unique_live_tasks} Tasks ({total_live_prs} PRs) · 📜 {ht_cnt} HT-*` | {format_xp_mathjax(st['live_xp'])} | {format_xp_mathjax(st['historical_xp'])} | {format_xp_mathjax(st.get('supervisor_xp', 0.0))} | {format_xp_mathjax(st['penalty_xp'])} | {format_xp_mathjax(st['total_xp'])} | {links} |"
+                f"| {rank_medal(i)} | @{gh} | {status_lbl} | {tier_label} | `{kpi_type}: {kpi_score:.1f}/100` | `✅ {unique_live_tasks} Tasks ({total_live_prs} PRs) · 📜 {ht_cnt} HT-* · 🏛 All-Time {unique_live_tasks + ht_cnt} Tasks / {total_live_prs + ht_cnt} Deliveries` | {format_xp_mathjax(st['live_xp'])} | {format_xp_mathjax(st['historical_xp'])} | {format_xp_mathjax(st.get('supervisor_xp', 0.0))} | {format_xp_mathjax(st['penalty_xp'])} | {format_xp_mathjax(st['total_xp'])} | {links} |"
             )
     else:
         lb.append("| - | آماده ثبت اولین مجری تأییدشده در WORLD-OF-METARANG | - | - | - | - | - | - | - | - | 0 | - |")

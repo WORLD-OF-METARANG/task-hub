@@ -43,7 +43,7 @@ def _render_profile_sections_1_to_2(st, roster_map=None):
         f"  - امتیاز بازبینی، ضمانت کد و داوری نهایی سرپرست — ۲۰٪ (Supervisor/Arbiter Review XP): {format_xp_mathjax(sup_xp)}",
         f"  - جرائم پاسخگویی فعال (Active Accountability Penalties): {format_xp_mathjax(penalty_xp)} (Author: {format_xp_mathjax(author_pen_xp)} · Preview Miss 33%: {format_xp_mathjax(pm_pen_xp)})",
         f"- **شاخص کیفیت مهندسی ({kpi_type}):** `{kpi_type}: {kpi_score:.1f}/100`",
-        f"- **دامنه مشارکت (Activity Footprint):** `✅ {unique_live_tasks} Tasks ({total_live_prs} PRs)` · `📜 {ht_count} HT-*` · `{sup_awarded_cnt}` بازبینی داوری سرپرست (+20%) · `{len(st['accountability_incidents'])}` خطای منتسب · `{len(st['preview_miss_records'])}` Preview Miss در `{len(repos_set)}` مخزن (`{', '.join(repos_set) or '-'}`)\n",
+        f"- **دامنه مشارکت (Activity Footprint):** `✅ {unique_live_tasks} Tasks ({total_live_prs} PRs)` · `📜 {ht_count} HT-*` · `🏛 All-Time {unique_live_tasks + ht_count} Tasks / {total_live_prs + ht_count} Deliveries` · `{sup_awarded_cnt}` بازبینی داوری سرپرست (+20%) · `{len(st['accountability_incidents'])}` خطای منتسب · `{len(st['preview_miss_records'])}` Preview Miss در `{len(repos_set)}` مخزن (`{', '.join(repos_set) or '-'}`)\n",
     ]
 
     if is_unclaimed:

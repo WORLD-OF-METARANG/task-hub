@@ -5,6 +5,7 @@ import {
   slimQueueDocForOperationalWrite,
 } from "./github-ledger-io.js";
 import { triggerSheetsManifestRefresh } from "./sheets-manifest-dispatch.js";
+import { withMediaDispatchIdempotency } from "./media-dispatch-idempotency.js";
 
 export const MIN_PROSE_WORDS_PER_LANG = 351;
 const PUBLISHING_CLAIM_TTL_MS = 15 * 60 * 1000;
@@ -442,6 +443,13 @@ export function normalizeCompletedTaskLifecycleState(item) {
 }
 
 export async function dispatchMediaCardToBale(item, env, helpers, options = {}) {
+  const probe = item && typeof item === "object" ? { ...item } : {};
+  normalizeCompletedTaskLifecycleState(probe);
+  const stage = options?.lifecycleStage || resolveQueueItemLifecycleStage(probe);
+  return withMediaDispatchIdempotency(item, env, stage, () => sendMediaCardToBale(item, env, helpers, options));
+}
+
+async function sendMediaCardToBale(item, env, helpers, options = {}) {
   const effectiveItem = item && typeof item === "object" ? { ...item } : {};
   normalizeCompletedTaskLifecycleState(effectiveItem);
   const discNum = Number(effectiveItem?.discussionNumber || 0) || null;
@@ -650,6 +658,7 @@ export async function processNextQueuedDiscussionTick(env, helpers, options = {}
         normalizeCompletedTaskLifecycleState(target);
         target.bale_notified = true;
         target.bale_notified_at = nowIso;
+        if (Array.isArray(pendingBaleRetry.bale_dispatch_keys)) target.bale_dispatch_keys = pendingBaleRetry.bale_dispatch_keys;
         delete target.bale_last_error;
         curDoc.updated_at = nowIso;
         try {
@@ -840,6 +849,7 @@ export async function processNextQueuedDiscussionTick(env, helpers, options = {}
           discussionUrl: disc.url,
           publishedAt: nowIso,
           bale_notified: claimedItem.bale_notified,
+          ...(Array.isArray(claimedItem.bale_dispatch_keys) ? { bale_dispatch_keys: claimedItem.bale_dispatch_keys } : {}),
           ...(claimedItem.bale_notified_at ? { bale_notified_at: claimedItem.bale_notified_at } : {}),
           ...(claimedItem.bale_last_error ? { bale_last_error: claimedItem.bale_last_error } : {}),
         });
@@ -1504,6 +1514,7 @@ export async function syncCompletedTaskToDiscussionsQueue(env, helpers, completi
             normalizeCompletedTaskLifecycleState(target);
             target.bale_notified = true;
             target.bale_notified_at = notifiedIso;
+            if (Array.isArray(updatedItem.bale_dispatch_keys)) target.bale_dispatch_keys = updatedItem.bale_dispatch_keys;
             delete target.bale_last_error;
           }
           curDoc.updated_at = notifiedIso;

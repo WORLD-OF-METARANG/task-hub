@@ -661,6 +661,70 @@
         }
       ],
       "en_expr": "\"30m SLA automation health + live Tab-17 structural alerts & INC guardrail locks (Execution_Failures_Ledger!O2,P2)\""
+    },
+    "alltime_registered_tasks": {
+      "fa_parts": [
+        {
+          "t": "تاریخی="
+        },
+        {
+          "f": "Historical_Tasks_Catalog!B2"
+        },
+        {
+          "t": " | زنده یکتا (IQ ∪ MTB، بدون شمارش دوگانه)"
+        }
+      ],
+      "en_expr": "\"Historical=\"&Historical_Tasks_Catalog!B2&\" | Live unique (IQ ∪ MTB, zero double-count)\""
+    },
+    "alltime_completed_tasks": {
+      "fa_parts": [
+        {
+          "t": "تکمیل تاریخی="
+        },
+        {
+          "f": "Historical_Tasks_Catalog!B2"
+        },
+        {
+          "t": " | زنده: COMPLETED ∪ NEW_DONE_VERIFIED"
+        }
+      ],
+      "en_expr": "\"Historical done=\"&Historical_Tasks_Catalog!B2&\" | Live: COMPLETED ∪ NEW_DONE_VERIFIED\""
+    },
+    "alltime_merged_prs": {
+      "fa_parts": [
+        {
+          "t": "PR زنده="
+        },
+        {
+          "f": "Contributors_Master!H2"
+        },
+        {
+          "t": " | PR تاریخی="
+        },
+        {
+          "f": "COUNTIF(Historical_Tasks_Catalog!G3:G2500,\"*PR*\")"
+        }
+      ],
+      "en_expr": "\"Live PRs=\"&Contributors_Master!H2&\" | Historical PRs=\"&COUNTIF(Historical_Tasks_Catalog!G3:G2500,\"*PR*\")"
+    },
+    "alltime_verified_code_deliveries": {
+      "fa_parts": [
+        {
+          "t": "پوش مستقیم تاریخی="
+        },
+        {
+          "f": "COUNTIF(Historical_Tasks_Catalog!G3:G2500,\"DIRECT_PUSH_MAIN\")"
+        }
+      ],
+      "en_expr": "\"Legacy DIRECT_PUSH_MAIN=\"&COUNTIF(Historical_Tasks_Catalog!G3:G2500,\"DIRECT_PUSH_MAIN\")"
+    },
+    "alltime_tier_distribution_l1_l4": {
+      "fa_parts": [
+        {
+          "t": "توزیع سطوح L1..L4 (Issues_Queue!K + Historical_Tasks_Catalog!F)"
+        }
+      ],
+      "en_expr": "\"Tier mix L1..L4 (Issues_Queue!K + Historical_Tasks_Catalog!F)\""
     }
   },
   "zone_b_note_labels": {
@@ -750,7 +814,12 @@
       "bot1002_freshness_verdict": "📘 عنوان کامل: حکم تازگی و هم‌ترازی ۱۷ تبی بازرس خودمختار BOT-1002\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): نشان می‌دهد آیا تمام ۱۷ تب گوگل‌شیت دارای نوار پایش زنده ردیف ۲ بوده و با آمار واقعی گیت‌هاب اختلاف صفر (Δ=0) دارند یا خیر.\n🧪 مثال خوانش: VERIFIED_FRESH (17/17) یعنی هر ۱۷ تب سالم، بدون خطای فرمول و در بازه SLA کمتر از ۴۵ دقیقه تأیید شده‌اند.\n🔹 مبدأ داده (Repo / API / Ledger): schema/bots/BOT-1002.json + نوارهای Row 2 (A2/B2) در تب‌های ۱ تا ۱۶\n🔹 مسیر اتوماسیون و اسکریپت: scripts/bot1002_sheet_inspector.py -> bot1002_parity_engine.py\n🔹 فرمول محاسبه و اثر داوری: بررسی زنده حضور 📊 BOT-1002-MONITOR در تمامی تب‌ها؛ در صورت |Δ|>0 خودترمیمی اجرا می‌شود.",
       "bot1002_last_inspection_utc": "📘 عنوان کامل: زمان آخرین بازرسی دوره‌ای ۳۰ دقیقه‌ای و پس از ادغام BOT-1002 (UTC)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): مهر زمانی آخرین همگام‌سازی و ممیزی متقابل گیت‌هاب و گوگل‌شیت را به وقت جهانی نمایش می‌دهد.\n🧪 مثال خوانش: 2026-12-29T09:00:00Z یعنی آخرین چرخه پایش در کمتر از ۴۵ دقیقه اخیر با موفقیت ثبت شده است.\n🔹 مبدأ داده (Repo / API / Ledger): Remediation_Waves!R3 + Org_Audit_Snapshots!C3 + ledger/sheets/bot1002-inspections.json\n🔹 مسیر اتوماسیون و اسکریپت: rca-comment-to-milestone.yml (*/30) & sync-master-google-sheet.yml\n🔹 فرمول محاسبه و اثر داوری: INDEX(Remediation_Waves!R3:R200,1)؛ تضمین‌کننده SLA تازگی ۴۵ دقیقه‌ای (INC-23).",
       "bot1002_tab_monitors_parity": "📘 عنوان کامل: جدول فشرده هم‌ترازی نوارهای پایش ردیف ۲ در ۱۷ تب (BOT-1002 Row-2 Parity)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): مقادیر شمارش زنده سلول B2 تمام تب‌های عملیاتی را مستقیم در صفحه اول تجمیع و راستی‌آزمایی می‌کند.\n🧪 مثال خوانش: 17/17_ROW2_MONITORS_LOCKED (Δ=0) همراه با خلاصه تعداد مخازن، امواج، دیسکاشن‌ها و تسک‌ها.\n🔹 مبدأ داده (Repo / API / Ledger): سلول‌های فرمولی B2/C2 در تب‌های ۲ و ۴ تا ۱۶ + بنر A2 در تب ۳\n🔹 مسیر اتوماسیون و اسکریپت: tab_top_monitors.py -> Dashboard_Summary!B6:C6\n🔹 فرمول محاسبه و اثر داوری: تجمیع واکنشی B2 تب‌ها بدون شمارش مضاعف داده‌های A3+ (گارد INC-20).",
-      "bot1002_periodic_runs_health": "📘 عنوان کامل: سلامت چرخه‌های دوره‌ای، جداسازی لایه‌ای امواج و گاردهای INC-01..24\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): سلامت اتوماسیون‌ها، نبود شکاف ADMINLOCK و قرارگیری موج حاکمیتی فعال در صدر صف را پایش می‌کند.\n🧪 مثال خوانش: HEALTHY_30M_SLA_ACTIVE (85/85 Autos) یعنی تمام اتوماسیون‌ها و قوانین جداسازی لایه‌ای سبز هستند.\n🔹 مبدأ داده (Repo / API / Ledger): Automations_Registry!B3:B200 + Forensic_Bugs_Tracker!A3:A600 + Remediation_Waves!A3:A200\n🔹 مسیر اتوماسیون و اسکریپت: governance_plane_auditor.py & wave_layer_policy.py -> BOT-1002\n🔹 فرمول محاسبه و اثر داوری: کنترل همزمان سلامت اتوماسیون‌ها و قفل Ruleset بدون بای‌پس انسانی (INC-19, INC-24)."
+      "bot1002_periodic_runs_health": "📘 عنوان کامل: سلامت چرخه‌های دوره‌ای، جداسازی لایه‌ای امواج و گاردهای INC-01..24\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): سلامت اتوماسیون‌ها، نبود شکاف ADMINLOCK و قرارگیری موج حاکمیتی فعال در صدر صف را پایش می‌کند.\n🧪 مثال خوانش: HEALTHY_30M_SLA_ACTIVE (85/85 Autos) یعنی تمام اتوماسیون‌ها و قوانین جداسازی لایه‌ای سبز هستند.\n🔹 مبدأ داده (Repo / API / Ledger): Automations_Registry!B3:B200 + Forensic_Bugs_Tracker!A3:A600 + Remediation_Waves!A3:A200\n🔹 مسیر اتوماسیون و اسکریپت: governance_plane_auditor.py & wave_layer_policy.py -> BOT-1002\n🔹 فرمول محاسبه و اثر داوری: کنترل همزمان سلامت اتوماسیون‌ها و قفل Ruleset بدون بای‌پس انسانی (INC-19, INC-24).",
+      "alltime_registered_tasks": "📘 عنوان کامل: کل تسک‌های ثبت‌شده در تمام دوران (All-Time Registered Tasks)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تسک‌های یکتای زنده در Issues_Queue و Master_Task_Backlog (بدون شمارش دوگانه همپوشانی NEW) به‌علاوه ۱۶۷۶ تسک تاریخی یکتا.\n🧪 مثال خوانش: «3,000 (Live 150 + 1676 Historical)» یعنی مجموع تمام دوران به تفکیک زنده و تاریخی.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 7 Issues_Queue!A3:A1000 ∪ Tab 15 Master_Task_Backlog!B3:B500 + Tab 12 Historical_Tasks_Catalog!B2\n🔹 مسیر اتوماسیون و اسکریپت: alltime_history_formulas.py -> dashboard_formulas.py\n🔹 فرمول محاسبه و اثر داوری: =LET(live,COUNTUNIQUE(FILTER({IQ!A;MTB!B})),hist,Historical_Tasks_Catalog!B2,live+hist)؛ پایه شاخص‌های تاریخی کل پروژه.",
+      "alltime_completed_tasks": "📘 عنوان کامل: کل تسک‌های تکمیل‌شده در تمام دوران (All-Time Completed Tasks)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تسک‌های یکتای تکمیل‌شده زنده (COMPLETED / NEW_DONE_VERIFIED) به‌علاوه ۱۶۷۶ تحویل تاریخی ممیزی‌شده.\n🧪 مثال خوانش: «3,000 (Live 150 + 1676 Historical)» یعنی مجموع تمام دوران به تفکیک زنده و تاریخی.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 7 Issues_Queue!E + Tab 15 Master_Task_Backlog!E + Tab 12 Historical_Tasks_Catalog!B2\n🔹 مسیر اتوماسیون و اسکریپت: alltime_history_formulas.py -> dashboard_formulas.py\n🔹 فرمول محاسبه و اثر داوری: =LET(done,COUNTUNIQUE(FILTER(uids,state∈{COMPLETED,NEW_DONE_VERIFIED})),done+Historical_Tasks_Catalog!B2).",
+      "alltime_merged_prs": "📘 عنوان کامل: کل PRهای مرج‌شده در تمام دوران (All-Time Merged PRs)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): PRهای زنده متخصصان به‌علاوه PRهای مرج‌شده تاریخی (MERGED_PR).\n🧪 مثال خوانش: «3,000 (Live 150 + 1676 Historical)» یعنی مجموع تمام دوران به تفکیک زنده و تاریخی.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 10 Contributors_Master!H2 + Tab 12 Historical_Tasks_Catalog!G3:G2500\n🔹 مسیر اتوماسیون و اسکریپت: alltime_history_formulas.py -> dashboard_formulas.py\n🔹 فرمول محاسبه و اثر داوری: =Contributors_Master!H2+COUNTIF(Historical_Tasks_Catalog!G3:G2500,\"*PR*\").",
+      "alltime_verified_code_deliveries": "📘 عنوان کامل: کل تحویل‌های کد تاییدشده (All-Time Verified Code Deliveries)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): PRهای زنده به‌علاوه تمام تحویل‌های تاریخی شامل پوش‌های مستقیم DIRECT_PUSH_MAIN به‌صورت شفاف.\n🧪 مثال خوانش: «3,000 (Live 150 + 1676 Historical)» یعنی مجموع تمام دوران به تفکیک زنده و تاریخی.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 10 Contributors_Master!H2 + Tab 12 Historical_Tasks_Catalog!B2\n🔹 مسیر اتوماسیون و اسکریپت: alltime_history_formulas.py -> dashboard_formulas.py\n🔹 فرمول محاسبه و اثر داوری: =Contributors_Master!H2+Historical_Tasks_Catalog!B2.",
+      "alltime_tier_distribution_l1_l4": "📘 عنوان کامل: توزیع سطوح تخصصی L1..L4 در تمام دوران (All-Time Tier Distribution)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): تعداد تسک‌ها در هر سطح L1 تا L4 از ترکیب صف زنده و کاتالوگ تاریخی.\n🧪 مثال خوانش: «3,000 (Live 150 + 1676 Historical)» یعنی مجموع تمام دوران به تفکیک زنده و تاریخی.\n🔹 مبدأ داده (Repo / API / Ledger): Tab 7 Issues_Queue!K3:K1000 + Tab 12 Historical_Tasks_Catalog!F3:F2500\n🔹 مسیر اتوماسیون و اسکریپت: alltime_history_formulas.py -> dashboard_formulas.py\n🔹 فرمول محاسبه و اثر داوری: =SUMPRODUCT(--(LEFT(tier,2)=\"L1\"))..L4."
     },
     "zone_b_headers": {
       "0": "📘 عنوان کامل: بخش ب: شاخص‌های نبض اجرایی و کنترل آماری (Zone B Executive Pulse KPIs)\n💡 توضیح ساده (ویژه دانشجو و مشارکت‌کننده): این جدول ۸ شاخص حیاتی سلامت فنی و حکمرانی سازمان را با کنترل فرآیند آماری (SPC) پایش می‌کند.\n🧪 مثال خوانش: اگر شاخصی از باند کنترل خارج شود، رنگ وضعیت آن فوراً هشدار می‌دهد.\n🔹 مبدأ داده (Repo / API / Ledger): Tier-2 FEEDER_ZSCORE_CONTROL & Sibling Tabs\n🔹 مسیر اتوماسیون و اسکریپت: dashboard_feeder_formulas.py :: build_dynamic_zone_b_rows\n🔹 فرمول محاسبه و اثر داوری: لنگر بخش ZONE_B_EXECUTIVE_PULSE_KPIS؛ ردیف‌های زیرین به فیدر آماری لایه ۲ متصل‌اند.",

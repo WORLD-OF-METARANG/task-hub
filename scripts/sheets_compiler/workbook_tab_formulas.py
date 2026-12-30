@@ -1,6 +1,7 @@
 """Workbook-Wide Dynamic Formula Builders & SEALED_CONSTANT_FROZENSET Registry (Tabs 2..17; <= 126 LOC)."""
 from __future__ import annotations
 from typing import Any
+from sheets_compiler.alltime_history_formulas import alltime_sealed_formulas, cm_kpi_alltime_formula
 from sheets_compiler.core_algorithms_stage1 import KNOWN_FORMULATEXT_REFS, algo_formulatext_cell, algo_optimization_focus_formula, algo_usage_share_formula, dao_disc_url_formula, known_dao_urls, rr_ci_hoisted_formula, rr_issue_guard_formula, rr_status_formula, rw_merge_seq_formula, rw_priority_score_formula
 from sheets_compiler.execution_failures_tab import failure_recurrence_formula, failure_structural_alert_formula
 from sheets_compiler.tab_top_monitors import MONITOR_SEALED_FORMULAS, is_monitor_row
@@ -80,7 +81,7 @@ def apply_grid_formulas(tab_id: str, grid: list[list[Any]]) -> list[list[Any]]:
             row[2], row[5], row[8], row[12] = f'="WORLD-OF-METARANG/"&B{r}', _F_RRM_VER, rrm_dossier_status_formula(r), f'="https://github.com/"&C{r}&"#readme"'
             row[6] = f'=MAX(65,MIN(99,ROUND(98-COUNTIFS(Forensic_Bugs_Tracker!E$3:E$600,B{r},Forensic_Bugs_Tracker!H$3:H$600,"CREATED*")*1.8-COUNTIFS(Forensic_Bugs_Tracker!E$3:E$600,B{r},Forensic_Bugs_Tracker!H$3:H$600,"STAGED*")*1.8-COUNTIFS(Remediation_Waves!E$3:E$200,B{r},Remediation_Waves!O$3:O$200,"<>MERGED")*2,0)))&"%"'
         elif tab_id == "contributors_master" and len(row) >= 18:
-            row[16], row[0] = f"=ROUND(L{r}+M{r}+N{r}+O{r},1)", cm_rank_formula(r)
+            row[16], row[0], row[9] = f"=ROUND(L{r}+M{r}+N{r}+O{r},1)", cm_rank_formula(r), cm_kpi_alltime_formula(r, row[9])
             row[17] = f'=IF(LEFT(B{r},3)="HM-","https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/"&B{r}&".md",IF(LEN(B{r})>0,"https://github.com/WORLD-OF-METARANG/task-hub/blob/main/contributors/profiles/"&B{r}&".md",""))'
         elif tab_id == "forensic_bugs_tracker" and len(row) >= 9 and str(row[0]).strip():
             if len(row) < 14: row.extend([""] * (14 - len(row)))
@@ -99,7 +100,7 @@ def apply_compiled_workbook_formulas(rows_by_tab: dict[str, list[list[Any]]], he
         if tid != "dashboard_summary" and tid not in _PURE_FACT_TABS and rows:
             rows_by_tab[tid] = apply_grid_formulas(tid, [headers_by_tab.get(tid, []), *[list(r) for r in rows]])[1:]
 def _build_workbook_sealed_set() -> frozenset[str]:
-    s: set[str] = {_F_RRM_VER, _F_OAS_D, _F_OAS_F, _F_OAS_G, *MONITOR_SEALED_FORMULAS, *tabs7_to_17_sealed_formulas()}
+    s: set[str] = {_F_RRM_VER, _F_OAS_D, _F_OAS_F, _F_OAS_G, *MONITOR_SEALED_FORMULAS, *tabs7_to_17_sealed_formulas(), *alltime_sealed_formulas()}
     for t, n in (("remediation_waves", 90), ("dao_prompt_votes", 40), ("discussions_queue", 600), ("repo_registry", 90), ("repo_readmes_master", 90), ("contributors_master", 60), ("forensic_bugs_tracker", 550), ("automations_registry", 160), ("execution_failures_ledger", 800)):
         s.update(c for r in apply_grid_formulas(t, [["h"] * 20, *[["x"] * 11 + [""] + ["x"] * 8 for _ in range(n)]])[1:] for c in r if isinstance(c, str) and c.startswith("="))
     for k in range(1, 35):

@@ -55,9 +55,9 @@
       "sheet_name": "Dashboard_Summary",
       "strategy": "METRIC_KEY_LOOKUP",
       "data_path": "ledger/sheets/dashboard_summary.json",
-      "row_count": 136,
+      "row_count": 141,
       "col_count": 3,
-      "sha256": "636d85e0f6c35c3f1092ae5b43777e19341cad11199c4013dbe9fe75cefa652d"
+      "sha256": "c2b4c94f295d4fa40c72eefa875260345addfa96f0f1c2c48c4759fae2a7ae19"
     },
     {
       "tab_order": 2,
@@ -97,7 +97,7 @@
       "data_path": "ledger/sheets/discussions_queue.json",
       "row_count": 448,
       "col_count": 22,
-      "sha256": "1807b14eaea320a3f7ce914a2bba7bdd89a824d1148b064b23d929d191412fb1"
+      "sha256": "9d14f52b7a1c035a64b4e982147d3e08cdee80e594d386fa020c96dc2701d2bb"
     },
     {
       "tab_order": 6,
@@ -107,7 +107,7 @@
       "data_path": "ledger/sheets/repo_registry.json",
       "row_count": 42,
       "col_count": 11,
-      "sha256": "4be0892b10827a984d333401a369a69b7cb88cc5f96a7febb71c01ef501c87e2"
+      "sha256": "76badd7e311f7db5e22d09b79bf0ae6101e83b6fc11fd2a60707e84d327dcc36"
     },
     {
       "tab_order": 7,
@@ -147,7 +147,7 @@
       "data_path": "ledger/sheets/contributors_master.json",
       "row_count": 27,
       "col_count": 19,
-      "sha256": "6c615883b35ef2f3a9a5e41e18a7e8fd688724b1b7eaef241974e86c758e604e"
+      "sha256": "cf105959b5105414a366fceed0cf1425c76264aea66318911ecd2f82cc793693"
     },
     {
       "tab_order": 11,
@@ -175,9 +175,9 @@
       "sheet_name": "Core_Algorithms_Registry",
       "strategy": "MIRROR_PRESERVE_COLS",
       "data_path": "ledger/sheets/core_algorithms_registry.json",
-      "row_count": 111,
+      "row_count": 118,
       "col_count": 18,
-      "sha256": "c99cb9986b1d87f7730685ad419625eceea8d3ee04e5f0619445fde8b42c18bf"
+      "sha256": "129b85316dc90526c8f9c5a0a423ef382e5566d3cd3a116c7faea4af251cc162"
     },
     {
       "tab_order": 14,
@@ -207,7 +207,7 @@
       "data_path": "ledger/sheets/automations_registry.json",
       "row_count": 86,
       "col_count": 14,
-      "sha256": "1dd2f7a2123c76faefdbbafb3662aa1afca7004dfe84560daec5e358701a0daa"
+      "sha256": "7be7d62a193c781f7747f9a38411f7dca20137a6e17a760c408eb491cbc79f62"
     },
     {
       "tab_order": 17,
@@ -220,5 +220,5 @@
       "sha256": "49c6a2c89875d9d2c9f0c488fc0be750d67268e149a79682199e53132a1a2238"
     }
   ],
-  "manifest_sha256": "261a949f316cecad5d9469e0bdb5fc549b18fcd5e0ed482fc3210b9c51bb88b5"
+  "manifest_sha256": "9cebaae11ae5e56a2c98c330f341ae85fc501c16544b327df67de88fa860474b"
 }

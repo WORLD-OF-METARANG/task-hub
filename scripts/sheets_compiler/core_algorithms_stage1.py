@@ -1,14 +1,15 @@
 """Stage-1 18-Col Tab 13 Core_Algorithms_Registry, Tabs 2/4/6 Cellular Builders & Parity Helpers (<= 122 LOC, zero regex)."""
 from __future__ import annotations
+from sheets_compiler.alltime_history_formulas import rr_hist_tasks_term
 import json
 from pathlib import Path
 from typing import Any
 from sheets_compiler.tabs7_to_17_formulas import TABS7_TO_17_FORMULATEXT_REFS
 
 KNOWN_FORMULATEXT_REFS: tuple[str, ...] = (
-    "Dashboard_Summary!B4", "Dashboard_Summary!C4", "Dashboard_Summary!E41", "Dashboard_Summary!B131",
-    "Dashboard_Summary!B83", "Dashboard_Summary!B121", "Dashboard_Summary!C93", "Dashboard_Summary!B99",
-    "Dashboard_Summary!B114", "Dashboard_Summary!B24", "Dashboard_Summary!B29",
+    "Dashboard_Summary!B4", "Dashboard_Summary!C4", "Dashboard_Summary!E46", "Dashboard_Summary!B136", "Dashboard_Summary!B40", "Dashboard_Summary!B41",
+    "Dashboard_Summary!B88", "Dashboard_Summary!B126", "Dashboard_Summary!C98", "Dashboard_Summary!B104", "Dashboard_Summary!B42", "Dashboard_Summary!B43",
+    "Dashboard_Summary!B119", "Dashboard_Summary!B24", "Dashboard_Summary!B29", "Dashboard_Summary!B44", "Dashboard_Summary!H88", "Contributors_Master!J3",
     "Remediation_Waves!B3", "Remediation_Waves!C3", "Remediation_Waves!L3",
     "Inquiry_Prompt_Bench!H1", "Inquiry_Prompt_Bench!B4", "Inquiry_Prompt_Bench!F4",
     "DAO_Prompt_Votes!L3", "DAO_Prompt_Votes!K2", "Discussions_Queue!J3", "Discussions_Queue!D2",
@@ -43,7 +44,7 @@ def rr_status_formula(r: int, st_pfx: str) -> str:
         f'=IF(C{r}="","",LET(wv,IF(COUNTIFS(Remediation_Waves!E$3:E$200,C{r},Remediation_Waves!O$3:O$200,"<>MERGED")>0,"WAVE_OPEN","CLEAN"),'
         f'rd,IFERROR(INDEX(Repo_Readmes_Master!G$3:G$200,MATCH(C{r},Repo_Readmes_Master!B$3:B$200,0)),"95%"),'
         f'bugs,COUNTIFS(Forensic_Bugs_Tracker!E$3:E$600,C{r},Forensic_Bugs_Tracker!H$3:H$600,"<>COMPLETED",Forensic_Bugs_Tracker!H$3:H$600,"<>SELF_REMEDIATED",Forensic_Bugs_Tracker!H$3:H$600,"<>REMEDIATED_BY_PEER",Forensic_Bugs_Tracker!H$3:H$600,"<>SKIPPED_ALREADY_CLOSED",Forensic_Bugs_Tracker!H$3:H$600,"<>CLOSED_ON_GITHUB"),'
-        f'"{st_pfx}"&wv&" | Ready="&rd&" | OpenBugs="&bugs))'
+        f'{rr_hist_tasks_term(r)}"{st_pfx}"&wv&" | Ready="&rd&" | OpenBugs="&bugs&" | HistTasks="&ht))'
     )
 def rw_merge_seq_formula(r: int) -> str:
     return f'=IF(A{r}="","",COUNTIF($A$3:A{r},A{r})&"/"&COUNTIF($A$3:$A$200,A{r}))'

@@ -60,7 +60,7 @@ def build_readme_developer_component(ranked, branch_titles, lang="en", rel_prefi
                 f"      {id_badge}<br/>",
                 f'      <img src="https://img.shields.io/badge/Tier-{tier_slug}-{tier_hex}?style=flat-square" alt="{tier_label}" /><br/>',
                 f"      <sub><strong>{st['total_xp']:,.1f} Net XP</strong> · Sup+20%: <strong>+{sup_xp:,.1f}</strong> · {kpi_type}: <strong>{kpi_score:.1f}/100</strong></sub><br/>",
-                f"      <sub>✅ {unique_live_tasks} Tasks ({total_live_prs} PRs) · 📜 {ht_cnt} HT-* ({repos_count} repos)</sub><br/>",
+                f"      <sub>✅ {unique_live_tasks} Tasks ({total_live_prs} PRs) · 📜 {ht_cnt} HT-* ({repos_count} repos) · 🏛 All-Time {unique_live_tasks + ht_cnt} Tasks / {total_live_prs + ht_cnt} Deliveries</sub><br/>",
                 f"      <sub>🔬 {top_br_info['en']}</sub><br/>",
                 f'      <a href="{profile_rel}">{cfg["resume_lbl"]}</a>{eval_suffix}',
                 "    </td>",
@@ -94,7 +94,7 @@ def build_readme_developer_component(ranked, branch_titles, lang="en", rel_prefi
                 else f"[{cfg['resume_lbl']}]({profile_rel}) · [{cfg['ai_lbl']}]({eval_prefix}/{cid}/)"
             )
             lines.append(
-                f"| **{rank_medal(idx)}** | {avatar_inline} | {status_cell} | {tier_label} | {format_xp_mathjax(st.get('live_xp', 0.0))} | {format_xp_mathjax(st.get('historical_xp', 0.0))} | {format_xp_mathjax(st.get('supervisor_xp', 0.0))} | {format_xp_mathjax(st.get('penalty_xp', 0.0))} | {format_xp_mathjax(st['total_xp'])} | `{ht_cnt}` | {portfolio_links} |"
+                f"| **{rank_medal(idx)}** | {avatar_inline} | {status_cell} | {tier_label} | {format_xp_mathjax(st.get('live_xp', 0.0))} | {format_xp_mathjax(st.get('historical_xp', 0.0))} | {format_xp_mathjax(st.get('supervisor_xp', 0.0))} | {format_xp_mathjax(st.get('penalty_xp', 0.0))} | {format_xp_mathjax(st['total_xp'])} | `{ht_cnt}` · `All-Time {len(st.get('unique_live_task_uids') or {str(c.get('task_uid') or '').strip().upper() for c in st.get('completed') or [] if c.get('task_uid')}) + ht_cnt}` | {portfolio_links} |"
             )
     else:
         lines.append("> ⏳ Awaiting first verified contributor.\n")
