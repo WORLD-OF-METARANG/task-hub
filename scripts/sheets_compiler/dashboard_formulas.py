@@ -23,7 +23,7 @@ _MON_CNT = (
 
 SIBLING_FORMULAS: dict[str, str] = {
     "bot1002_freshness_verdict": f'=IF({_MON_CNT}=17,"VERIFIED_FRESH (17/17)","DRIFT_DETECTED ("&{_MON_CNT}&"/17)")',
-    "bot1002_last_inspection_utc": '=IFERROR(INDEX(Remediation_Waves!R3:R200,1),IFERROR(INDEX(Org_Audit_Snapshots!C3:C100,COUNTA(Org_Audit_Snapshots!A3:A100)),"LIVE"))',
+    "bot1002_last_inspection_utc": '=IFERROR(INDEX(SORT(FILTER({Remediation_Waves!R2;Execution_Failures_Ledger!B2;Core_Algorithms_Registry!R2;Discussions_Queue!V2;INDEX(Org_Audit_Snapshots!C3:C100,COUNTA(Org_Audit_Snapshots!A3:A100))},LEFT({Remediation_Waves!R2;Execution_Failures_Ledger!B2;Core_Algorithms_Registry!R2;Discussions_Queue!V2;INDEX(Org_Audit_Snapshots!C3:C100,COUNTA(Org_Audit_Snapshots!A3:A100))},2)="20"),1,FALSE),1),"LIVE")',
     "bot1002_tab_monitors_parity": '=IFERROR(IF(AND(Repo_Registry!B2>0,Discussions_Queue!B2>=402,Issues_Queue!B2>0,Forensic_Bugs_Tracker!B2>0,Contributors_Master!B2>0,Org_Audit_Snapshots!C2>0,COUNTA(Execution_Failures_Ledger!A3:A2000)>0),"17/17_ROW2_MONITORS_LOCKED (Δ=0) | "&Execution_Failures_Ledger!C2&" | "&Execution_Failures_Ledger!D2,"MONITOR_RECONCILE_PENDING"),"MONITOR_RECONCILE_PENDING")',
     "bot1002_periodic_runs_health": '=IF(AND(COUNTIF(Automations_Registry!B3:B200,"IMPLEMENTED_HEALTHY")>=60,LEN(IFERROR(INDEX(Remediation_Waves!R3:R200,1),""))>=20,COUNTIF(Execution_Failures_Ledger!P3:P2000,"OPEN_ACTIVE")=0,LEN(Execution_Failures_Ledger!O2)>0),"VERIFIED_SLA_OK","SLA_CHECK_REQUIRED")',
     "direct_main_pr_sync_exemptions": '=IFERROR(Repo_Registry!B2-COUNTIF(Repo_Registry!J3:J200,"*stage:*"),0)',
@@ -47,7 +47,7 @@ SIBLING_FORMULAS: dict[str, str] = {
     "coupled_remediation_waves_total": "=IFERROR(COUNTUNIQUE(Remediation_Waves!A3:A200),0)",
     "tier0_gov_waves_remaining": '=IFERROR(COUNTUNIQUEIFS(Remediation_Waves!A3:A200,Remediation_Waves!A3:A200,"GOV-WAVE-*",Remediation_Waves!O3:O200,"<>MERGED"),0)',
     "active_next_solver_target": f'=IFERROR(INDEX(FILTER(Remediation_Waves!A3:A200&" ["&{_RW_SEQ_TXT}&"] "&Remediation_Waves!E3:E200&" ("&Remediation_Waves!O3:O200&")",Remediation_Waves!O3:O200<>"MERGED"),1),"ALL_WAVES_MERGED")',
-    "waves_solver_progress": '=IFERROR((COUNTIF(Remediation_Waves!O$3:O$200,"MERGED")+COUNTIF(Remediation_Waves!O$3:O$200,"STAGED_ON_STAGING"))&"/"&COUNTA(Remediation_Waves!A$3:A$200)&" Merged/Staged ("&COUNTIF(Remediation_Waves!O$3:O$200,"<>MERGED")&" Open, "&COUNTIF(Remediation_Waves!O$3:O$200,"READY_TO_MERGE")&" Ready)",0)',
+    "waves_solver_progress": '=IFERROR((COUNTIFS(Remediation_Waves!A$3:A$200,"<>",Remediation_Waves!O$3:O$200,"MERGED")+COUNTIFS(Remediation_Waves!A$3:A$200,"<>",Remediation_Waves!O$3:O$200,"STAGED_ON_STAGING"))&"/"&COUNTA(Remediation_Waves!A$3:A$200)&" Merged/Staged ("&COUNTIFS(Remediation_Waves!A$3:A$200,"<>",Remediation_Waves!O$3:O$200,"<>MERGED")&" Open, "&COUNTIFS(Remediation_Waves!A$3:A$200,"<>",Remediation_Waves!O$3:O$200,"READY_TO_MERGE")&" Ready)",0)',
     "inquiry_bench_status": '=IFERROR(Inquiry_Prompt_Bench!B1&" | "&Inquiry_Prompt_Bench!H1,"UNSET")',
     "dao_had_e_tasar_net_units": "=IFERROR(DAO_Prompt_Votes!L2,0)",
     "discussions_published_total": '=IFERROR(COUNTIF(Discussions_Queue!F3:F1000,"PUBLISHED*"),0)',

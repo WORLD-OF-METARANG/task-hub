@@ -47,7 +47,7 @@ class TestWorkbook16TabCompleteHardening(unittest.TestCase):
         stale_aln = [iq_spec["headers"], ["EP-ALN-00", "EP-ALN-00", "", "", "DRAFT", "DRAFT", *[""] * 29]]
         merged = compute_tab_matrix(iq_spec, iq_doc, stale_aln, [], active_repo_count=41)
         aln_row = next(r for r in merged[1:] if r[0] == "EP-ALN-00")
-        self.assertEqual((aln_row[4], aln_row[27], aln_row[28]), ("IN_HUB", "hosseinqadiri", "HM-2000001"))
+        self.assertEqual((aln_row[4], aln_row[27]), ("IN_HUB", "hosseinqadiri")); self.assertIn('"HM-2000001"', str(aln_row[28]))
 
     def test_247_backlog_hydration_vault_buffer_and_automations_algorithms_freshness(self) -> None:
         bl = [x for x in json.loads((HUB_ROOT / "ledger/sheets/master_task_backlog.json").read_text(encoding="utf-8"))["rows"] if not str(x[0]).startswith("📊")]

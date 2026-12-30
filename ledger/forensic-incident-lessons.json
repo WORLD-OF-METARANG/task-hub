@@ -326,6 +326,15 @@
       "mistake": "In `matrix_merger.py` (`UPSERT_BY_KEY`), copying `clean_live[1:]` without primary-key deduplication retained all 284 duplicated rows (`A1:N570` = `2 + 284*2`), while `bot1002_parity_engine.py` compared `got_data` against `live_non_empty` instead of `unique_key_count` and `manifest_row_count`, masking the 2x row doubling.",
       "lesson": "Primary-key upsert and mirror writers must deduplicate `A3+` rows by primary key and clear trailing stale rows beyond `2 + len(unique_rows)`, while `BOT-1002` must assert `live_data_row_count == unique_key_count == manifest_row_count`.",
       "guardrail": "Enforce primary-key deduplication + trailing range clear in `matrix_merger.py` & `push_master_sheet_gcp.py` and unique-key parity assertion in `bot1002_parity_engine.py` (`MR-FEAT-SH-STAGE1-ALGO18-DYNWAVES-DEDUP`)."
+    },
+    {
+      "incident_id": "INC-30",
+      "task_uid": "MR-FIX-AP-REMOVE-DEPENDABOT-01",
+      "severity": "HIGH",
+      "lock_state": "SELF_REMEDIATED",
+      "title": "Unattributed dependabot[bot] PR & CI Storm Across Polyrepo Fleet",
+      "root_cause": "Automated dependabot[bot] branches and .github/dependabot.yml configs opened unattributed PRs without Task-UID, Citizen-ID, or DCO sign-off, burning CI minutes.",
+      "guardrail": "Disable automated-security-fixes across all active repos, purge dependabot/* refs, remove .github/dependabot.yml configs, and classify bot runs as GUARDRAIL_LOCKED."
     }
   ],
   "total_incidents": 29,

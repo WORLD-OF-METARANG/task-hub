@@ -1,0 +1,110 @@
+# AUTO-GENERATED FROM schema/template-schema.json (v2.3.0) — DO NOT EDIT MANUALLY
+name: "05 — DevSecOps, CI/CD & Governance Infrastructure Task | تسک زیرساخت DevSecOps، CI/CD و حاکمیت"
+description: "ثبت تسک برای قراردادهای هوشمند Solidity/Foundry، دائو، سرور MCP، سیستم NPC و امنیت"
+title: "[CORE-TASK] عنوان تسک | رزومه بین الملل متن باز"
+labels:
+  - "domain:blockchain"
+  - "stage:backlog"
+  - "track:open-source"
+  - "hub:tracked"
+body:
+  - type: "markdown"
+    attributes:
+      value: "### استاندارد رسمی ثبت تسک WORLD-OF-METARANG (v2.3.0) — فیلدهای دارای برچسب Mandatory توسط Gemini AI Spec Hard Gate مسدودکننده مرج هستند و تسک‌های تأییدشده به‌صورت خودکار در رزومه بین‌المللی متن‌باز ثبت می‌شوند."
+  - type: "input"
+    id: "task_uid"
+    attributes:
+      label: "شناسه یکتای تسک (Task UID) [Mandatory]"
+      placeholder: "مثال: EP-01-ESCROW"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "target_repo"
+    attributes:
+      label: "مخزن مقصد [Mandatory]"
+      options:
+        - "token-psc"
+        - "token-psd"
+        - "contracts-citizen-levels"
+        - "contracts-sovereign-assets"
+        - "defi-uniswap-liquidity"
+        - "blockchain-abi"
+        - "dao-governance"
+        - "ai-mcp-server"
+        - "ai-npc-engine"
+        - "security-http3-api"
+        - "code-graph"
+        - "shared-contracts"
+        - "shared-sdk"
+        - "executive-specs"
+        - "repo-topology"
+        - "core-algorithms"
+        - "ci-actions"
+        - "task-hub"
+        - "github-bale-router"
+        - "metarang-media"
+        - ".github"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "tier"
+    attributes:
+      label: "سطح علمی-اجرایی [Mandatory]"
+      options:
+        - "L2-standard (250)"
+        - "L3-advanced (500)"
+        - "L4-architect (1000)"
+    validations:
+      required: true
+  - type: "input"
+    id: "shared_repos"
+    attributes:
+      label: "مخازن مشترک همکار (Shared / Peer Repositories — ویژه تسک‌های چندمخزنی) [Optional]"
+      placeholder: "در صورت مشترک بودن، نام مخازن همکار را با ویرگول وارد کنید (مثال: shared-contracts, core-microservices, app-reactjs)"
+    validations:
+      required: false
+  - type: "input"
+    id: "target_directory"
+    attributes:
+      label: "آدرس دایرکتوری هدف برای ساخت خودکار اسکلت و README (Target Module Directory) [Optional]"
+      placeholder: "مثال: src/features/citizen-wallet (خالی = پیشنهاد هوشمند توسط AI Architect و ثبت در .metarang/tasks/)"
+    validations:
+      required: false
+  - type: "dropdown"
+    id: "estimated_days"
+    attributes:
+      label: "بازه زمانی اجرای تسک و SLA (حداکثر استاندارد: ۱۰ روز — تسک‌های بزرگ‌تر باید خرد شوند) [Mandatory]"
+      options:
+        - "1-2 Days (Micro / Hotfix)"
+        - "3-5 Days (Standard Sprint Task)"
+        - "6-10 Days (Maximum Allowed Single Task)"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "mandatory_spec"
+    attributes:
+      label: "الزامات قطعی امنیتی، قرارداد و تست (Mandatory — Hard Gate)"
+      placeholder: "تست Foundry/Fuzz، بهینه‌سازی گس، اسکیمای ابزار MCP یا سناریوهای Red Team..."
+    validations:
+      required: true
+  - type: "textarea"
+    id: "optional_enhancements"
+    attributes:
+      label: "بهبودهای پیشنهادی (Optional)"
+      placeholder: "مستندات تکمیلی یا تست‌های استرس اضافه..."
+    validations:
+      required: false
+  - type: "input"
+    id: "proto_contract_ref"
+    attributes:
+      label: "مرجع قرارداد Protobuf / OpenAPI / ABI در shared-contracts [Optional]"
+      placeholder: "e.g. shared-contracts/proto/integration/v1/property_entry.proto"
+    validations:
+      required: false
+  - type: "textarea"
+    id: "ci_actions_test_spec"
+    attributes:
+      label: "مشخصات تست‌های هدفمند اختصاصی در مخزن ci-actions [Mandatory]"
+      placeholder: "سناریوهای تست واحد، هم‌زمانی و امنیتی که باید در ci-actions برای این سرویس اجرا شوند"
+    validations:
+      required: true

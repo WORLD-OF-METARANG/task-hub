@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from typing import Any
+from sheets_compiler.tabs7_to_17_formulas import TABS7_TO_17_FORMULATEXT_REFS
 
 KNOWN_FORMULATEXT_REFS: tuple[str, ...] = (
     "Dashboard_Summary!B4", "Dashboard_Summary!C4", "Dashboard_Summary!E41", "Dashboard_Summary!B131",
@@ -13,7 +14,7 @@ KNOWN_FORMULATEXT_REFS: tuple[str, ...] = (
     "DAO_Prompt_Votes!L3", "DAO_Prompt_Votes!K2", "Discussions_Queue!J3", "Discussions_Queue!D2",
     "Repo_Registry!H3", "Repo_Registry!I3", "Repo_Registry!J3",
     "Issues_Queue!Q3", "Repo_Readmes_Master!G3", "Contributors_Master!Q3", "Forensic_Bugs_Tracker!I3",
-    "Master_Task_Backlog!N3", "Execution_Failures_Ledger!O3", "Core_Algorithms_Registry!N3",
+    "Master_Task_Backlog!N3", "Execution_Failures_Ledger!O3", "Core_Algorithms_Registry!N3", *TABS7_TO_17_FORMULATEXT_REFS,
 )
 _DAO_URL_PFX = "https://github.com/WORLD-OF-METARANG/"
 _DAO_URL_DEF = "https://github.com/WORLD-OF-METARANG/dao-governance/discussions"

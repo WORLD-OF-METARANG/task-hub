@@ -142,6 +142,168 @@
       ]
     },
     {
+      "id": "02-backend-golang-task",
+      "name": "02 — Backend Golang & Distributed Microservice Task | تسک بک‌اند Go و میکروسرویس توزیع‌شده",
+      "description": "ثبت تسک برای هسته Go، پنل‌های Laravel 13، احراز هویت SSO، نقشه ملی و i18n",
+      "title_prefix": "[BE-TASK] ",
+      "title_suffix": " | رزومه بین الملل متن باز",
+      "labels": [
+        "domain:golang",
+        "stage:backlog",
+        "track:open-source",
+        "hub:tracked"
+      ],
+      "fields": [
+        {
+          "id": "task_uid",
+          "parser_key": "task_uid",
+          "field_level": "mandatory",
+          "type": "input",
+          "label": "شناسه یکتای تسک (Task UID)",
+          "placeholder": "مثال: EP-01-BE",
+          "required": true
+        },
+        {
+          "id": "target_repo",
+          "parser_key": "target_repo",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "مخزن بک‌اند مقصد",
+          "options": [
+            "core-microservices",
+            "sso-core",
+            "admin-panel",
+            "shop-3d-api",
+            "faqhub-api",
+            "i18n-engine",
+            "map-api",
+            "shared-contracts"
+          ],
+          "required": true
+        },
+        {
+          "id": "tier",
+          "parser_key": "tier",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "سطح علمی-اجرایی",
+          "options": [
+            "L1-starter (100)",
+            "L2-standard (250)",
+            "L3-advanced (500)",
+            "L4-architect (1000)"
+          ],
+          "required": true
+        },
+        {
+          "id": "shared_repos",
+          "parser_key": "shared_repos",
+          "field_level": "optional",
+          "type": "input",
+          "label": "مخازن مشترک همکار (Shared / Peer Repositories — ویژه تسک‌های چندمخزنی)",
+          "placeholder": "در صورت مشترک بودن، نام مخازن همکار را با ویرگول وارد کنید (مثال: shared-contracts, core-microservices, app-reactjs)",
+          "required": false
+        },
+        {
+          "id": "target_directory",
+          "parser_key": "target_directory",
+          "field_level": "optional",
+          "type": "input",
+          "label": "آدرس دایرکتوری هدف برای ساخت خودکار اسکلت و README (Target Module Directory)",
+          "placeholder": "مثال: src/features/citizen-wallet (خالی = پیشنهاد هوشمند توسط AI Architect و ثبت در .metarang/tasks/)",
+          "required": false
+        },
+        {
+          "id": "estimated_days",
+          "parser_key": "estimated_days",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "بازه زمانی اجرای تسک و SLA (حداکثر استاندارد: ۱۰ روز — تسک‌های بزرگ‌تر باید خرد شوند)",
+          "options": [
+            "1-2 Days (Micro / Hotfix)",
+            "3-5 Days (Standard Sprint Task)",
+            "6-10 Days (Maximum Allowed Single Task)"
+          ],
+          "required": true
+        },
+        {
+          "id": "mandatory_spec",
+          "parser_key": "mandatory_spec",
+          "field_level": "mandatory",
+          "type": "textarea",
+          "label": "قرارداد قطعی API / Protobuf و مدل داده (Mandatory — Hard Gate)",
+          "placeholder": "Endpointها، پیام‌های gRPC، کش Redis و Audit Log الزامی...",
+          "required": true
+        },
+        {
+          "id": "tech_proposal",
+          "parser_key": "tech_proposal",
+          "field_level": "optional",
+          "type": "textarea",
+          "label": "پیشنهاد بهینه‌سازی یا تکنولوژی روز (Optional)",
+          "placeholder": "پکیج یا الگوریتم پیشنهادی سازگار با Go 1.26 / PHP 8.4...",
+          "required": false
+        },
+        {
+          "id": "proto_contract_ref",
+          "parser_key": "proto_contract_ref",
+          "field_level": "optional",
+          "type": "input",
+          "label": "مرجع قرارداد Protobuf / OpenAPI / ABI در shared-contracts",
+          "placeholder": "e.g. shared-contracts/proto/integration/v1/property_entry.proto",
+          "required": false
+        },
+        {
+          "id": "source_of_truth_map",
+          "parser_key": "source_of_truth_map",
+          "field_level": "mandatory",
+          "type": "input",
+          "label": "نقشه منبع حقیقت داده و تفکیک مالکیت سرویس از رابط کاربری",
+          "placeholder": "e.g. DB & Compute: core-microservices (Go) | UI Only: admin-panel",
+          "required": true
+        },
+        {
+          "id": "concurrency_resilience_gate",
+          "parser_key": "concurrency_resilience_gate",
+          "field_level": "optional",
+          "type": "textarea",
+          "label": "الزامات هم‌زمانی، Idempotency، Outbox و تاب‌آوری قطعی",
+          "placeholder": "e.g. Redis atomic NX lock, Outbox 20s outage retry, <1s session termination via Pub/Sub",
+          "required": false
+        },
+        {
+          "id": "ci_actions_test_spec",
+          "parser_key": "ci_actions_test_spec",
+          "field_level": "mandatory",
+          "type": "textarea",
+          "label": "مشخصات تست‌های هدفمند اختصاصی در مخزن ci-actions",
+          "placeholder": "سناریوهای تست واحد، هم‌زمانی و امنیتی که باید در ci-actions برای این سرویس اجرا شوند",
+          "required": true
+        },
+        {
+          "id": "qa",
+          "parser_key": "qa",
+          "field_level": "mandatory",
+          "type": "checkboxes",
+          "label": "معیارهای پذیرش و Hard Gates",
+          "options": [
+            {
+              "label": "تست واحد و یکپارچه (`go test -race` / `artisan test`) ۱۰۰٪ سبز",
+              "required": true
+            },
+            {
+              "label": "بهینه‌سازی کوئری، کش Redis و مستندسازی API",
+              "required": true
+            },
+            {
+              "label": "عبور از security-gate و Gemini Spec Gate",
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "02-frontend-task",
       "name": "⚛️ تسک توسعه فرانت‌اند (React 19 / Next.js 16 / Vite)",
       "description": "ثبت تسک برای مخازن فرانت‌اند WORLD-OF-METARANG با گیت انطباق هوش مصنوعی و تست خودکار",
@@ -281,6 +443,134 @@
               "required": true
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "03-3d-asset-task",
+      "name": "03 — 3D Spatial Asset, KTX2 & glTF Pipeline Task | تسک دارایی سه‌بعدی، KTX2 و خط تولید glTF",
+      "description": "ثبت تسک برای کلاینت Unity 6، سرور بازی، مدل‌های سه‌بعدی و نقشه‌های جغرافیایی",
+      "title_prefix": "[3D-TASK] ",
+      "title_suffix": " | رزومه بین الملل متن باز",
+      "labels": [
+        "domain:unity",
+        "stage:backlog",
+        "track:open-source",
+        "hub:tracked"
+      ],
+      "fields": [
+        {
+          "id": "task_uid",
+          "parser_key": "task_uid",
+          "field_level": "mandatory",
+          "type": "input",
+          "label": "شناسه یکتای تسک (Task UID)",
+          "placeholder": "مثال: MR-3D-0010",
+          "required": true
+        },
+        {
+          "id": "target_repo",
+          "parser_key": "target_repo",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "مخزن سه‌بعدی مقصد",
+          "options": [
+            "world-3d-client",
+            "world-3d-server",
+            "assets-3d-models",
+            "geo-maps"
+          ],
+          "required": true
+        },
+        {
+          "id": "tier",
+          "parser_key": "tier",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "سطح علمی-اجرایی",
+          "options": [
+            "L1-starter (100)",
+            "L2-standard (250)",
+            "L3-advanced (500)",
+            "L4-architect (1000)"
+          ],
+          "required": true
+        },
+        {
+          "id": "shared_repos",
+          "parser_key": "shared_repos",
+          "field_level": "optional",
+          "type": "input",
+          "label": "مخازن مشترک همکار (Shared / Peer Repositories — ویژه تسک‌های چندمخزنی)",
+          "placeholder": "در صورت مشترک بودن، نام مخازن همکار را با ویرگول وارد کنید (مثال: shared-contracts, core-microservices, app-reactjs)",
+          "required": false
+        },
+        {
+          "id": "target_directory",
+          "parser_key": "target_directory",
+          "field_level": "optional",
+          "type": "input",
+          "label": "آدرس دایرکتوری هدف برای ساخت خودکار اسکلت و README (Target Module Directory)",
+          "placeholder": "مثال: src/features/citizen-wallet (خالی = پیشنهاد هوشمند توسط AI Architect و ثبت در .metarang/tasks/)",
+          "required": false
+        },
+        {
+          "id": "estimated_days",
+          "parser_key": "estimated_days",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "بازه زمانی اجرای تسک و SLA (حداکثر استاندارد: ۱۰ روز — تسک‌های بزرگ‌تر باید خرد شوند)",
+          "options": [
+            "1-2 Days (Micro / Hotfix)",
+            "3-5 Days (Standard Sprint Task)",
+            "6-10 Days (Maximum Allowed Single Task)"
+          ],
+          "required": true
+        },
+        {
+          "id": "mandatory_spec",
+          "parser_key": "mandatory_spec",
+          "field_level": "mandatory",
+          "type": "textarea",
+          "label": "مشخصات قطعی فنی (Unity 6000.2.6f2 / GLB / KTX2 / GeoJSON — Hard Gate)",
+          "placeholder": "بودجه پالیگان، محدودیت حجم WebGL/Quest 3 و استانداردهای بافت 4K/KTX2...",
+          "required": true
+        },
+        {
+          "id": "optional_enhancements",
+          "parser_key": "optional_enhancements",
+          "field_level": "optional",
+          "type": "textarea",
+          "label": "جزئیات پیشنهادی (Optional)",
+          "placeholder": "بهینه‌سازی LOD اضافی یا شیدر پیشنهادی...",
+          "required": false
+        },
+        {
+          "id": "proto_contract_ref",
+          "parser_key": "proto_contract_ref",
+          "field_level": "optional",
+          "type": "input",
+          "label": "مرجع قرارداد Protobuf / OpenAPI / ABI در shared-contracts",
+          "placeholder": "e.g. shared-contracts/proto/integration/v1/property_entry.proto",
+          "required": false
+        },
+        {
+          "id": "concurrency_resilience_gate",
+          "parser_key": "concurrency_resilience_gate",
+          "field_level": "optional",
+          "type": "textarea",
+          "label": "الزامات هم‌زمانی، Idempotency، Outbox و تاب‌آوری قطعی",
+          "placeholder": "e.g. Redis atomic NX lock, Outbox 20s outage retry, <1s session termination via Pub/Sub",
+          "required": false
+        },
+        {
+          "id": "ci_actions_test_spec",
+          "parser_key": "ci_actions_test_spec",
+          "field_level": "mandatory",
+          "type": "textarea",
+          "label": "مشخصات تست‌های هدفمند اختصاصی در مخزن ci-actions",
+          "placeholder": "سناریوهای تست واحد، هم‌زمانی و امنیتی که باید در ci-actions برای این سرویس اجرا شوند",
+          "required": true
         }
       ]
     },
@@ -577,6 +867,141 @@
     {
       "id": "05-blockchain-ai-security",
       "name": "⛓️ تسک بلاک‌چین، هوش مصنوعی (MCP/NPC) و امنیت",
+      "description": "ثبت تسک برای قراردادهای هوشمند Solidity/Foundry، دائو، سرور MCP، سیستم NPC و امنیت",
+      "title_prefix": "[CORE-TASK] ",
+      "title_suffix": " | رزومه بین الملل متن باز",
+      "labels": [
+        "domain:blockchain",
+        "stage:backlog",
+        "track:open-source",
+        "hub:tracked"
+      ],
+      "fields": [
+        {
+          "id": "task_uid",
+          "parser_key": "task_uid",
+          "field_level": "mandatory",
+          "type": "input",
+          "label": "شناسه یکتای تسک (Task UID)",
+          "placeholder": "مثال: EP-01-ESCROW",
+          "required": true
+        },
+        {
+          "id": "target_repo",
+          "parser_key": "target_repo",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "مخزن مقصد",
+          "options": [
+            "token-psc",
+            "token-psd",
+            "contracts-citizen-levels",
+            "contracts-sovereign-assets",
+            "defi-uniswap-liquidity",
+            "blockchain-abi",
+            "dao-governance",
+            "ai-mcp-server",
+            "ai-npc-engine",
+            "security-http3-api",
+            "code-graph",
+            "shared-contracts",
+            "shared-sdk",
+            "executive-specs",
+            "repo-topology",
+            "core-algorithms",
+            "ci-actions",
+            "task-hub",
+            "github-bale-router",
+            "metarang-media",
+            ".github"
+          ],
+          "required": true
+        },
+        {
+          "id": "tier",
+          "parser_key": "tier",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "سطح علمی-اجرایی",
+          "options": [
+            "L2-standard (250)",
+            "L3-advanced (500)",
+            "L4-architect (1000)"
+          ],
+          "required": true
+        },
+        {
+          "id": "shared_repos",
+          "parser_key": "shared_repos",
+          "field_level": "optional",
+          "type": "input",
+          "label": "مخازن مشترک همکار (Shared / Peer Repositories — ویژه تسک‌های چندمخزنی)",
+          "placeholder": "در صورت مشترک بودن، نام مخازن همکار را با ویرگول وارد کنید (مثال: shared-contracts, core-microservices, app-reactjs)",
+          "required": false
+        },
+        {
+          "id": "target_directory",
+          "parser_key": "target_directory",
+          "field_level": "optional",
+          "type": "input",
+          "label": "آدرس دایرکتوری هدف برای ساخت خودکار اسکلت و README (Target Module Directory)",
+          "placeholder": "مثال: src/features/citizen-wallet (خالی = پیشنهاد هوشمند توسط AI Architect و ثبت در .metarang/tasks/)",
+          "required": false
+        },
+        {
+          "id": "estimated_days",
+          "parser_key": "estimated_days",
+          "field_level": "mandatory",
+          "type": "dropdown",
+          "label": "بازه زمانی اجرای تسک و SLA (حداکثر استاندارد: ۱۰ روز — تسک‌های بزرگ‌تر باید خرد شوند)",
+          "options": [
+            "1-2 Days (Micro / Hotfix)",
+            "3-5 Days (Standard Sprint Task)",
+            "6-10 Days (Maximum Allowed Single Task)"
+          ],
+          "required": true
+        },
+        {
+          "id": "mandatory_spec",
+          "parser_key": "mandatory_spec",
+          "field_level": "mandatory",
+          "type": "textarea",
+          "label": "الزامات قطعی امنیتی، قرارداد و تست (Mandatory — Hard Gate)",
+          "placeholder": "تست Foundry/Fuzz، بهینه‌سازی گس، اسکیمای ابزار MCP یا سناریوهای Red Team...",
+          "required": true
+        },
+        {
+          "id": "optional_enhancements",
+          "parser_key": "optional_enhancements",
+          "field_level": "optional",
+          "type": "textarea",
+          "label": "بهبودهای پیشنهادی (Optional)",
+          "placeholder": "مستندات تکمیلی یا تست‌های استرس اضافه...",
+          "required": false
+        },
+        {
+          "id": "proto_contract_ref",
+          "parser_key": "proto_contract_ref",
+          "field_level": "optional",
+          "type": "input",
+          "label": "مرجع قرارداد Protobuf / OpenAPI / ABI در shared-contracts",
+          "placeholder": "e.g. shared-contracts/proto/integration/v1/property_entry.proto",
+          "required": false
+        },
+        {
+          "id": "ci_actions_test_spec",
+          "parser_key": "ci_actions_test_spec",
+          "field_level": "mandatory",
+          "type": "textarea",
+          "label": "مشخصات تست‌های هدفمند اختصاصی در مخزن ci-actions",
+          "placeholder": "سناریوهای تست واحد، هم‌زمانی و امنیتی که باید در ci-actions برای این سرویس اجرا شوند",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "05-devops-infra",
+      "name": "05 — DevSecOps, CI/CD & Governance Infrastructure Task | تسک زیرساخت DevSecOps، CI/CD و حاکمیت",
       "description": "ثبت تسک برای قراردادهای هوشمند Solidity/Foundry، دائو، سرور MCP، سیستم NPC و امنیت",
       "title_prefix": "[CORE-TASK] ",
       "title_suffix": " | رزومه بین الملل متن باز",

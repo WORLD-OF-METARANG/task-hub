@@ -83,7 +83,7 @@ def build_issues_queue_35col_rows(
         tgt_url = str((disp_map.get(uid) or {}).get("sub_issue_url") or t.get("target_issue_url") or hub_url)
         hub_st = "COMPLETED" if done else ("IN_HUB" if str(t.get("hub_status") or "").upper() in ("", "DRAFT") else str(t.get("hub_status")))
         disp_st = "COMPLETED" if done else "DISPATCHED_MIRRORED"
-        rows.append(_mk_35_row(uid, str(t.get("epic_uid") or ""), dep, hub_st, disp_st, str(t.get("created_at") or t.get("updated_at") or ""), slug, shared, dom, str(t.get("tier") or "L4-architect"), int(t.get("base_score") or 1000), str(t.get("title") or f"[{uid}] Canonical Governance Alignment ({slug})"), int(t.get("estimated_days") or 3), str(t.get("sla_due") or ""), str(t.get("assignee_github") or (comps[0].get("github") if comps else "hosseinqadiri")), str(t.get("citizen_id") or (comps[0].get("citizen_id") if comps else "HM-2000001")), hub_url, tgt_url, str(t.get("science_branch") or ""), str(t.get("template_version") or "v2.3.0"), str(t.get("source") or "task-hub"), n_repos))
+        rows.append(_mk_35_row(uid, str(t.get("epic_uid") or ""), dep, hub_st, disp_st, str(t.get("created_at") or t.get("dispatched_at") or t.get("updated_at") or (comps[0].get("completed_at") if comps else "") or "2026-12-22T00:00:00Z"), slug, shared, dom, str(t.get("tier") or "L4-architect"), int(t.get("base_score") or 1000), str(t.get("title") or f"[{uid}] Canonical Governance Alignment ({slug})"), int(t.get("estimated_days") or 3), str(t.get("sla_due") or ""), str(t.get("assignee_github") or (comps[0].get("github") if comps else "hosseinqadiri")), str(t.get("citizen_id") or (comps[0].get("citizen_id") if comps else "HM-2000001")), hub_url, tgt_url, str(t.get("science_branch") or ""), str(t.get("template_version") or "v2.3.0"), str(t.get("source") or "task-hub"), n_repos))
     for rec in (rca_doc.get("records") or {}).values():
         uid = str(rec.get("task_uid") or "").strip().upper()
         if not uid or uid in seen:
@@ -91,7 +91,7 @@ def build_issues_queue_35col_rows(
         seen.add(uid)
         slug = _strip_org(str(rec.get("source_issue") or "task-hub").split("#")[0]) or "task-hub"
         m_url = str(rec.get("master_issue_url") or "")
-        rows.append(_mk_35_row(uid, "EP-INFRA-00", "", "IN_HUB", "DISPATCHED_MIRRORED", str(rec.get("created_at") or ""), slug, "", "devops", "L3-advanced", 700, f"[{uid}] RCA Escalation ({rec.get('source_issue', '')})", 2, str(rec.get("sla_due_on") or ""), "hosseinqadiri", "HM-2000001", m_url, str(rec.get("source_issue_url") or m_url), "devops-cybersecurity", "v2.3.0", "rca-engine", n_repos))
+        rows.append(_mk_35_row(uid, "EP-INFRA-00", "", "IN_HUB", "DISPATCHED_MIRRORED", str(rec.get("created_at") or rec.get("updated_at") or "2026-12-22T00:00:00Z"), slug, "", "devops", "L3-advanced", 700, f"[{uid}] RCA Escalation ({rec.get('source_issue', '')})", 2, str(rec.get("sla_due_on") or ""), "hosseinqadiri", "HM-2000001", m_url, str(rec.get("source_issue_url") or m_url), "devops-cybersecurity", "v2.3.0", "rca-engine", n_repos))
     for bug in (forensic_doc or {}).get("issues") or []:
         fid, uid = str(bug.get("finding_id") or "").strip(), str(bug.get("task_uid") or "").strip().upper()
         if not uid or uid in seen or not fid.startswith(("GOV-PLANE-", "BUG-")):
@@ -103,5 +103,5 @@ def build_issues_queue_35col_rows(
         slug = _strip_org(bug.get("target_repo") or bug.get("sub_repo") or "task-hub") or "task-hub"
         dom = _norm_dom(str(bug.get("domain") or "devops"), "", allowed_domains)
         i_url = str(bug.get("issue_url") or d_rec.get("sub_issue_url") or f"https://github.com/{ORG_NAME}/{slug}/issues")
-        rows.append(_mk_35_row(uid, str(bug.get("epic_uid") or "EP-ORG-AUDIT-00"), "", "IN_HUB", "DISPATCHED_MIRRORED", str(d_rec.get("dispatched_at") or ""), slug, "", dom, str(bug.get("tier") or "L3-advanced"), int(bug.get("base_score") or 700), str(bug.get("title") or f"[BUG] [{uid}] {fid}"), 2, "", "hosseinqadiri", "HM-2000001", str(d_rec.get("hub_issue_url") or i_url), i_url, f"{dom}-governance", "v2.3.0", "forensic-bug-manifest", n_repos))
+        rows.append(_mk_35_row(uid, str(bug.get("epic_uid") or "EP-ORG-AUDIT-00"), "", "IN_HUB", "DISPATCHED_MIRRORED", str(d_rec.get("dispatched_at") or bug.get("created_at") or "2026-12-22T00:00:00Z"), slug, "", dom, str(bug.get("tier") or "L3-advanced"), int(bug.get("base_score") or 700), str(bug.get("title") or f"[BUG] [{uid}] {fid}"), 2, "", "hosseinqadiri", "HM-2000001", str(d_rec.get("hub_issue_url") or i_url), i_url, f"{dom}-governance", "v2.3.0", "forensic-bug-manifest", n_repos))
     return rows
