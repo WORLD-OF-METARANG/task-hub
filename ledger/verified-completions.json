@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-30T06:48:29.702Z",
+  "updated_at": "2026-12-30T07:07:56.112Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -8878,6 +8878,28 @@
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
       "task_total_xp": 1488
+    },
+    {
+      "task_uid": "MR-FEAT-SH-TABS1TO6-DYNAMIC-ROLLOUT-01",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/299",
+      "merged_at": "2026-12-30T07:07:51Z",
+      "base_score": 1400,
+      "gamma_multiplier": 1,
+      "q_exec": 1.24,
+      "final_score": 1736,
+      "reliability_100": 98.5,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-FEAT-SH-TABS1TO6-DYNAMIC-ROLLOUT-01.md",
+      "raw_base_score": 1400,
+      "multi_repo_count": 1,
+      "multi_repo_multiplier": 1,
+      "task_total_xp": 1736
     }
   ]
 }
