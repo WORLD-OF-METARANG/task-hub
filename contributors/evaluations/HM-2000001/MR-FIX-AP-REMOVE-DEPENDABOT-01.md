@@ -1,10 +1,10 @@
 # کارنامه ارزیابی تخصصی — HM-2000001 | MR-FIX-AP-REMOVE-DEPENDABOT-01
 
-- **مخزن:** `WORLD-OF-METARANG/admin-panel`
+- **مخزن:** `WORLD-OF-METARANG/core-microservices`
 - **شاخه علمی:** `backend-distributed`
 - **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/admin-panel/pull/141
-- **تاریخ مرج:** 2026-12-30T15:20:07Z
+- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/core-microservices/pull/274
+- **تاریخ مرج:** 2026-12-30T15:24:25Z
 
 ## تفکیک ۵ شاخص KPI و امتیاز نهایی
 | شاخص KPI | وزن | امتیاز (از ۱۰۰) |
@@ -18,7 +18,7 @@
 
 ---
 
-<!-- METARANG-AI-REVIEW {"task_uid":"MR-FIX-AP-REMOVE-DEPENDABOT-01","citizen_id":"HM-2000001","head_sha":"ab59cedcd1f052a75fb8be1aef52068d4d4f2379","passed":true,"quality_score_0_100":100,"kpi_docs_0_100":100,"override":false,"audit_mode":"LLM:gemini-3.5-flash-lite"} -->
+<!-- METARANG-AI-REVIEW {"task_uid":"MR-FIX-AP-REMOVE-DEPENDABOT-01","citizen_id":"HM-2000001","head_sha":"b111326abd9de5db404f42d4778102eb77c9f976","passed":true,"quality_score_0_100":100,"kpi_docs_0_100":100,"override":false,"audit_mode":"LLM:gemini-3.5-flash-lite"} -->
 ### 🤖 گزارش گیت هوشمند انطباق تسک — Gemini AI Spec Gate (✅ PASS)
 
 | شاخص ارزیابی | نتیجه |
@@ -28,6 +28,6 @@
 | امتیاز مستندسازی و خوانایی | **100 / 100** |
 
 **تحلیل تخصصی (قابل ثبت در کارنامه مجری):**
-درخواست تغییرات به طور کامل فایل پیکربندی قدیمی dependabot.yml را از مخزن admin-panel حذف نموده و تمام الزامات حاکمیتی و دروازه‌های بازبینی را بدون نقض قوانین امتیازدهی یا دسترسی با موفقیت پاس کرده است.
+این درخواست ادغام با موفقیت فایل پیکربندی قدیمی dependabot را از مخزن core-microservices حذف کرده و تمامی الزامات حاکمیتی و دروازه‌های بازبینی را بدون هیچ‌گونه تخلفی رعایت نموده است.
 
 **تمامی الزامات اصلی تسک پوشش داده شده‌اند.**
