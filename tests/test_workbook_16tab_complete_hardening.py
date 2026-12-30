@@ -45,7 +45,7 @@ class TestWorkbook16TabCompleteHardening(unittest.TestCase):
             self.assertIsInstance(r[12], int)
             self.assertTrue(str(r[16]).startswith("=IF(AND(ISNUMBER(M") and str(r[22]).startswith("=IF(LEN(A"))
         stale_aln = [iq_spec["headers"], ["EP-ALN-00", "EP-ALN-00", "", "", "DRAFT", "DRAFT", *[""] * 29]]
-        merged = compute_tab_matrix(iq_spec, iq_doc, stale_aln, [], active_repo_count=41)
+        merged = compute_tab_matrix(iq_spec, iq_doc, stale_aln, [], active_repo_count=42)
         aln_row = next(r for r in merged[1:] if r[0] == "EP-ALN-00")
         self.assertEqual((aln_row[4], aln_row[27]), ("IN_HUB", "hosseinqadiri")); self.assertIn('"HM-2000001"', str(aln_row[28]))
 
@@ -59,7 +59,7 @@ class TestWorkbook16TabCompleteHardening(unittest.TestCase):
         self.assertTrue(all(str(r[7]).startswith("=IF(") and str(r[12]).startswith("=IF(") and str(r[13]).startswith("=COUNTIF(") for r in with_uid) and all(str(r[27]).startswith("ZONE_") for r in with_uid if str(r[0]).startswith("IN-")))
         ar = json.loads((HUB_ROOT / "ledger/sheets/automations_registry.json").read_text(encoding="utf-8"))["rows"]
         auto1 = next(r for r in ar if r[0] == "AUTO-001")
-        self.assertIn("41 callers (41x8-gate)", str(auto1[5]))
+        self.assertIn("42 callers (42x8-gate)", str(auto1[5]))
         self.assertEqual(auto1[13], "MR-BUG-GOV-V2DRIFT-CIACTIONS")
         self.assertFalse(any("MR-AUTO-FIX-" in str(r[13]) for r in ar))
         alg = [x for x in json.loads((HUB_ROOT / "ledger/sheets/core_algorithms_registry.json").read_text(encoding="utf-8"))["rows"] if not str(x[0]).startswith("📊")]

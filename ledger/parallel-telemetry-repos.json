@@ -3,7 +3,7 @@
   "task_uid": "MR-GOV-DYNAMIC-N-01",
   "generated_at": "2026-12-20T20:53:29Z",
   "execution_mode": "live_github_api_and_local_git",
-  "active_repositories_n": 41,
+  "active_repositories_n": 42,
   "max_parallel_workers": 12,
   "wall_clock_parallel_sec": 15.729,
   "wall_clock_parallel_min": 0.2621,
@@ -27,7 +27,7 @@
       "cluster_id": "frontend-node-ts",
       "description": "Frontend & Web Portals (Next.js / React / TypeScript / UI-UX)",
       "repo_count_nk": 6,
-      "tech_weight_wk_pct": 15.0,
+      "tech_weight_wk_pct": 14.29,
       "repo_slugs": [
         "web-nextjs",
         "app-reactjs",
@@ -45,7 +45,7 @@
       "cluster_id": "governance-ci-specs",
       "description": "Governance, DevSecOps & Declarative Specs (CI / Audit / Topology / Media)",
       "repo_count_nk": 9,
-      "tech_weight_wk_pct": 22.5,
+      "tech_weight_wk_pct": 21.43,
       "repo_slugs": [
         ".github",
         "ci-actions",
@@ -66,7 +66,7 @@
       "cluster_id": "web3-solidity-defi",
       "description": "Blockchain, Smart Contracts, DeFi & DAO (Solidity / Foundry / Hardhat)",
       "repo_count_nk": 7,
-      "tech_weight_wk_pct": 17.5,
+      "tech_weight_wk_pct": 16.67,
       "repo_slugs": [
         "token-psc",
         "token-psd",
@@ -85,7 +85,7 @@
       "cluster_id": "backend-go-php",
       "description": "Backend Microservices & APIs (Go / gRPC / PHP Laravel)",
       "repo_count_nk": 7,
-      "tech_weight_wk_pct": 17.5,
+      "tech_weight_wk_pct": 16.67,
       "repo_slugs": [
         "core-microservices",
         "sso-core",
@@ -103,8 +103,8 @@
     {
       "cluster_id": "spatial-3d-unity-gis",
       "description": "3D Spatial Worlds, Unity 6 & Geospatial GIS (C# / Node / GeoJSON)",
-      "repo_count_nk": 6,
-      "tech_weight_wk_pct": 15.0,
+      "repo_count_nk": 7,
+      "tech_weight_wk_pct": 16.67,
       "repo_slugs": [
         "map-web",
         "map-api",
@@ -122,7 +122,7 @@
       "cluster_id": "edge-workers-ai-mcp",
       "description": "Edge Workers, AI/MCP & Code Intelligence (Cloudflare Workers / Python / Go AST)",
       "repo_count_nk": 6,
-      "tech_weight_wk_pct": 12.5,
+      "tech_weight_wk_pct": 14.27,
       "repo_slugs": [
         "ai-mcp-server",
         "ai-npc-engine",

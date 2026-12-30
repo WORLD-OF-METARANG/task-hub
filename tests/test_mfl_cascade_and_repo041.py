@@ -18,17 +18,17 @@ import sync_master_sheets_ledgers  # noqa: E402
 class TestMflCascadeAndRepo041(unittest.TestCase):
     def test_repo041_registered_and_41_of_41_readmes_synced(self) -> None:
         reg = json.loads((ROOT / "schema" / "repo-registry.json").read_text(encoding="utf-8"))
-        self.assertEqual(reg["total_repositories"], 41)
+        self.assertEqual(reg["total_repositories"], 42)
         r41 = next((r for r in reg["repositories"] if r.get("name") == "multiverse-foundation"), None)
         self.assertIsNotNone(r41)
         self.assertEqual(r41["repo_id"], "REPO-041")
         self.assertEqual(r41["target_license"], "AGPL-3.0")
 
         summary = json.loads((ROOT / "ledger" / "audit-summary-latest.json").read_text(encoding="utf-8"))
-        self.assertEqual(summary["total_repositories"], 41)
-        self.assertEqual(summary["readme_7lang_merged_count"], 41)
-        self.assertEqual(summary["readme_7lang_synced_repos"], "41/41")
-        self.assertEqual(summary["forensic_dossiers_staged"], "41/41")
+        self.assertEqual(summary["total_repositories"], 42)
+        self.assertEqual(summary["readme_7lang_merged_count"], 42)
+        self.assertEqual(summary["readme_7lang_synced_repos"], "42/42")
+        self.assertEqual(summary["forensic_dossiers_staged"], "42/42")
 
     def test_standalone_ci_fallback_preserves_41_of_41_status(self) -> None:
         prior = {

@@ -30,13 +30,13 @@ DOSSIER_URL_RE = re.compile(
 )
 
 
-def test_all_41_repo_registry_entries_have_valid_clickable_dossier_urls():
+def test_all_42_repo_registry_entries_have_valid_clickable_dossier_urls():
     reg = json.loads((HUB_ROOT / "schema" / "repo-registry.json").read_text(encoding="utf-8"))
     repos = reg.get("repositories") or []
-    assert len(repos) == 41
+    assert len(repos) == 42
 
     url_map = load_canonical_dossier_index()
-    assert len(CANONICAL_DOSSIER_CATEGORY_BY_REPO) == 41
+    assert len(CANONICAL_DOSSIER_CATEGORY_BY_REPO) == 42
 
     for r in repos:
         slug = r.get("name") or r.get("repo_slug")

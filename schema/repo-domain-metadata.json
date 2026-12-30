@@ -42,7 +42,8 @@
     "shared-sdk": "SDK",
     "executive-specs": "ES",
     "audit-engine": "AE",
-    "multiverse-foundation": "MFL"
+    "multiverse-foundation": "MFL",
+    "threejs": "TJS"
   },
   "forensic_parent_tracker_by_repo": {
     "shop-3d-web": {
@@ -287,7 +288,8 @@
     "core-algorithms": "devops",
     "shared-contracts": "devops",
     "shared-sdk": "devops",
-    "executive-specs": "devops"
+    "executive-specs": "devops",
+    "threejs": "unity"
   },
   "control_plane_weights": {
     "task-hub": 22.0,
@@ -354,6 +356,7 @@
         "multiverse-foundation",
         "shop-3d-api",
         "shop-3d-web",
+        "threejs",
         "world-3d-client",
         "world-3d-server"
       ],
@@ -452,7 +455,8 @@
     "geo-maps": "gis",
     "assets-3d-models": "3d-assets",
     "world-3d-client": "unity",
-    "world-3d-server": "unity"
+    "world-3d-server": "unity",
+    "threejs": "unity"
   },
   "hub_exempt_repos": [
     ".github",
@@ -901,6 +905,7 @@
     "ui-ux": "ui-ux-design-systems",
     "web-nextjs": "frontend-engineering",
     "world-3d-client": "3d-spatial-unity",
-    "world-3d-server": "3d-spatial-unity"
+    "world-3d-server": "3d-spatial-unity",
+    "threejs": "3d-spatial-unity"
   }
 }
