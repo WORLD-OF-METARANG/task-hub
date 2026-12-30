@@ -31,7 +31,7 @@
       "=IFERROR(MAX(H3:H200),0)",
       "",
       "=IFERROR(SUM(J3:J200),0)",
-      "=\"Approve=\"&COUNTIF(K3:K200,\"APPROVE\")",
+      "=\"Approve=\"&COUNTIF(K3:K200,\"APPROVE\")&\" | Veto=\"&COUNTIF(K3:K200,\"VETO\")&\" | Net=\"&SUM(L3:L200)",
       "=IFERROR(SUM(L3:L200),0)",
       "=IFERROR(INDEX(M3:M200,1),\"LIVE\")"
     ],
@@ -39,7 +39,7 @@
       "GENESIS-GOV-WAVE-03",
       "PROMPT-GOV-WAVE-03",
       "GOV-WAVE-03",
-      "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/20",
+      "=IFERROR(INDEX(FILTER(Discussions_Queue!G$3:G$1000,ISNUMBER(SEARCH(B3,Discussions_Queue!A$3:A$1000)),LEN(Discussions_Queue!G$3:G$1000)>0),1),\"https://github.com/WORLD-OF-METARANG/dao-governance/discussions/20\")",
       "world-of-metarang-governance-app[bot]",
       "SYSTEM-DAO",
       "GENESIS_READY",
@@ -54,7 +54,7 @@
       "VOTE-GOV-WAVE-01-HOSSEINQADIRI",
       "PROMPT-GOV-WAVE-01",
       "GOV-WAVE-01",
-      "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/15",
+      "=IFERROR(INDEX(FILTER(Discussions_Queue!G$3:G$1000,ISNUMBER(SEARCH(B4,Discussions_Queue!A$3:A$1000)),LEN(Discussions_Queue!G$3:G$1000)>0),1),\"https://github.com/WORLD-OF-METARANG/dao-governance/discussions/15\")",
       "hosseinqadiri",
       "HM-2000001",
       "CACHED_LIVE_VERIFIED",
@@ -69,7 +69,7 @@
       "VOTE-GOV-WAVE-02-HOSSEINQADIRI",
       "PROMPT-GOV-WAVE-02",
       "GOV-WAVE-02",
-      "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/19",
+      "=IFERROR(INDEX(FILTER(Discussions_Queue!G$3:G$1000,ISNUMBER(SEARCH(B5,Discussions_Queue!A$3:A$1000)),LEN(Discussions_Queue!G$3:G$1000)>0),1),\"https://github.com/WORLD-OF-METARANG/dao-governance/discussions/19\")",
       "hosseinqadiri",
       "HM-2000001",
       "CACHED_LIVE_VERIFIED",
@@ -84,7 +84,7 @@
       "VOTE-WAVE-01-HOSSEINQADIRI",
       "PROMPT-WAVE-01",
       "WAVE-01",
-      "https://github.com/WORLD-OF-METARANG/dao-governance/discussions/13",
+      "=IFERROR(INDEX(FILTER(Discussions_Queue!G$3:G$1000,ISNUMBER(SEARCH(B6,Discussions_Queue!A$3:A$1000)),LEN(Discussions_Queue!G$3:G$1000)>0),1),\"https://github.com/WORLD-OF-METARANG/dao-governance/discussions/13\")",
       "hosseinqadiri",
       "HM-2000001",
       "CACHED_LIVE_VERIFIED",
@@ -96,5 +96,5 @@
       "2026-12-27T12:44:39Z"
     ]
   ],
-  "sha256": "1acbe0e7faf15bb0b789be7ad2b8cdd184e929427e17be392990f609bbc9c13c"
+  "sha256": "f510ee04c00c6cfe4f32e80360324af36502df4f21cca438f05ebcbc05d6d44f"
 }
