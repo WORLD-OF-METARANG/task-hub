@@ -6189,8 +6189,8 @@
       "EP-INFRA-01",
       "",
       "docs/tasks/MR-FIX-TH-WAVES-GOV05-PRIORITY-AND-LESSONS-56/README.md",
-      "IN_HUB",
-      "DISPATCHED_MIRRORED",
+      "COMPLETED",
+      "COMPLETED",
       "2026-12-22T00:00:00Z",
       "WORLD-OF-METARANG/task-hub",
       "ci-actions, audit-engine, core-algorithms",
@@ -6444,5 +6444,5 @@
       "forensic-bug-manifest"
     ]
   ],
-  "sha256": "1dcb8e700ed9100739228c3789364a7c4871d4708f6b7025b85db2d29ea386cc"
+  "sha256": "ccdce7d8f02747cb1583f2046852188bab3ddafbdcdef7ccfad4626bafbf800b"
 }

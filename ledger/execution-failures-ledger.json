@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "task_uid": "MR-GOV-TAB17-FAILURE-LEDGER-01",
   "fleet_repositories_scanned": 42,
-  "total_records": 358,
+  "total_records": 359,
   "records": [
     {
       "failure_id": "FAIL-001",
@@ -6447,7 +6447,25 @@
       "resolution_state": "GUARDRAIL_LOCKED",
       "mttr_minutes": 8.0,
       "linked_guardrail_id": "INC-28"
+    },
+    {
+      "failure_id": "FAIL-359",
+      "occurred_at_utc": "2026-12-31T17:23:25Z",
+      "failure_class": "SECURITY_GATE_BLOCK",
+      "gate_or_rule_id": "security-gate:pre-merge-block",
+      "severity": "HIGH",
+      "target_repo": "task-hub",
+      "wave_or_layer": "L0_CONTROL_PLANE",
+      "actor_origin": "AI_AGENT",
+      "actor_handle": "hosseinqadiri",
+      "source_artifact_ref": "RUN#53007756339",
+      "evidence_url": "https://github.com/WORLD-OF-METARANG/task-hub/actions/runs/53007756339",
+      "exit_or_status_code": "EXIT_1_GATE_OR_WF_FAIL",
+      "root_cause_nature": "GOVERNANCE_DESIGN_GAP",
+      "resolution_state": "GUARDRAIL_LOCKED",
+      "mttr_minutes": 8.0,
+      "linked_guardrail_id": "INC-28"
     }
   ],
-  "content_sha256": "2ce8dfad1537cbba1eeca59df3a944f8c88996b630845eaaaf61268280e25087"
+  "content_sha256": "9c38e46019010042b79b428767f51529d4e21f4b786ae5c45518e5c085d6fdfd"
 }
