@@ -1,16 +1,16 @@
 {
   "schema_version": "2.4.0",
   "audit_version": "AUDIT-v2026.12.28-R4",
-  "generated_at": "2026-12-29T09:58:12Z",
-  "total_repositories": 41,
-  "total_combined_signals": 418,
-  "forensic_dossiers_staged": "41/41",
-  "readme_7lang_synced_repos": "41/41",
-  "readme_7lang_merged": 41,
+  "generated_at": "2026-12-31T16:00:18Z",
+  "total_repositories": 42,
+  "total_combined_signals": 428,
+  "forensic_dossiers_staged": "41/42",
+  "readme_7lang_synced_repos": "42/42",
+  "readme_7lang_merged": 42,
   "readme_7lang_open_prs": 0,
   "governance_metrics": {
     "schema_version": "1.0.0",
-    "dynamic_n_repositories": 41,
+    "dynamic_n_repositories": 42,
     "control_plane_weights_pct": {
       "task-hub": 22.0,
       "ci-actions": 14.0,
@@ -48,7 +48,7 @@
       "BRI": {
         "name": "Blast-Radius Impact",
         "unit": "score_0_100",
-        "value": 35.37
+        "value": 34.52
       },
       "CCR": {
         "name": "Cascade Convergence Rate",
@@ -58,7 +58,7 @@
       "DCR": {
         "name": "Device Compatibility Reach (Tier 1-4 IoT/Edge/Web/XR)",
         "unit": "%",
-        "value": 93.0
+        "value": 92.91
       }
     },
     "control_plane_breakdown": [
@@ -154,9 +154,9 @@
       },
       "tier4_spatial_3d_xr": {
         "label": "Tier 4 — Spatial 3D / Unity 6 / WebGL / XR Clients",
-        "matched_repos": 7,
-        "target_repos": 7,
-        "reach_pct": 93.0
+        "matched_repos": 8,
+        "target_repos": 8,
+        "reach_pct": 92.62
       }
     }
   },
@@ -772,6 +772,21 @@
       "stability_score_pct": 93,
       "forensic_stage": "core",
       "dossier_status": "STAGED_IN_5_VAULTS",
+      "readme_pr_status": "MERGED",
+      "locales_synced": "7/7 SYNCED",
+      "microdata_schema": true
+    },
+    {
+      "repo_id": "REPO-042",
+      "repo_slug": "threejs",
+      "name": "threejs",
+      "url": "https://github.com/WORLD-OF-METARANG/threejs",
+      "science_branch": "3d-spatial-unity",
+      "layer": "repos",
+      "ci_profile": "node",
+      "stability_score_pct": 90,
+      "forensic_stage": "repos",
+      "dossier_status": "REGISTERED_DYNAMIC",
       "readme_pr_status": "MERGED",
       "locales_synced": "7/7 SYNCED",
       "microdata_schema": true
