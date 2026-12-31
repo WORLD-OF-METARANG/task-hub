@@ -1,7 +1,7 @@
 {
   "schema_version": "TELEMETRY_SCHEMA_V3",
   "active_repositories_count": 42,
-  "snapshot_at_utc": "2026-12-30T21:16:21Z",
+  "snapshot_at_utc": "2026-12-31T16:02:02Z",
   "forensic_summary": {
     "total_tracked": 308,
     "closed_verified": 161,
@@ -16,6 +16,7 @@
   },
   "sla_and_leases": {
     "sla_breached_uids": [
+      "MR-AUTH-OAUTH-REDIRECT-AND-SEC-HARDENING-242",
       "MR-RCA-CORE-MICROSERVICES-183",
       "MR-RCA-CORE-MICROSERVICES-272",
       "MR-RCA-I18N-ENGINE-36",
@@ -26,9 +27,7 @@
       "MR-RCA-WEB-NEXTJS-224",
       "MR-RCA-WEB-NEXTJS-226"
     ],
-    "sla_risk_24h_uids": [
-      "MR-AUTH-OAUTH-REDIRECT-AND-SEC-HARDENING-242"
-    ],
+    "sla_risk_24h_uids": [],
     "th04_active_lease_repos": [
       ".github",
       "audit-engine",
@@ -2012,7 +2011,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "e035aa26732f0eba7902069b69f0824f232c27924a07762cc46a47cc3cf4efb7",
+  "signals_sha256": "973f3b7458d8ac76fb72302b5cc5cb2a3ba5d33d1000ed73bc9ebb2be8ddf3c1",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
