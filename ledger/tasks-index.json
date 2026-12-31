@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-31T10:05:48.989Z",
+  "updated_at": "2026-12-31T11:02:33.497Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -7127,6 +7127,21 @@
       "depends_on": [],
       "issue_number": 320,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/320",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-FIX-CI-ISSUE-GUARD-CONCURRENCY-01",
+      "epic_uid": "EP-INFRA-00",
+      "target_repo": "ci-actions",
+      "science_branch": "devsecops-automation",
+      "tier": "L3-advanced",
+      "base_score": 800,
+      "template_version": "v2.3.0",
+      "stage": "scheduled",
+      "sla_due": "",
+      "depends_on": [],
+      "issue_number": 321,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/321",
       "source": "google-sheets"
     }
   ]
