@@ -9,12 +9,12 @@
     "inspector_actor": "world-of-metarang-bot-1002[bot]",
     "app_id": 6447771,
     "arbiter_rule_id": "AE-SHEET-PARITY-05",
-    "inspected_at_utc": "2026-12-31T11:52:01Z",
+    "inspected_at_utc": "2026-12-31T12:10:42Z",
     "freshness_sla_minutes": 45,
-    "verdict": "HEAL_REQUIRED (16/17)",
-    "ok": false,
-    "tabs_verified": "16/17",
-    "max_abs_delta": 5,
+    "verdict": "VERIFIED_FRESH (17/17)",
+    "ok": true,
+    "tabs_verified": "17/17",
+    "max_abs_delta": 0,
     "formula_error_count": 0,
     "formula_errors": [],
     "wave_isolation": {
@@ -175,10 +175,10 @@
         "tab_id": "forensic_bugs_tracker",
         "sheet_name": "Forensic_Bugs_Tracker",
         "row2_monitor_ok": true,
-        "expected_rows": 287,
+        "expected_rows": 292,
         "observed_rows": 292,
         "unique_keys": 292,
-        "delta": 5
+        "delta": 0
       },
       {
         "tab_id": "historical_tasks_catalog",
@@ -229,14 +229,13 @@
         "tab_id": "execution_failures_ledger",
         "sheet_name": "Execution_Failures_Ledger",
         "row2_monitor_ok": true,
-        "expected_rows": 341,
-        "observed_rows": 341,
-        "unique_keys": 341,
+        "expected_rows": 350,
+        "observed_rows": 350,
+        "unique_keys": 350,
         "delta": 0
       }
     ],
-    "inspection_sha256": "7db2bfb99fc210868b9c016b39adc4be71801374e0ce199248da0dbb7bf080a4",
-    "auto_healed": true
+    "inspection_sha256": "83462a887504cea10ab43b2e798bcf7ab4083b686d82396b044163d9c6928bfb"
   },
   "history": [
     {
@@ -390,6 +389,16 @@
       "inspector_actor": "world-of-metarang-bot-1002[bot]",
       "app_id": 6447771,
       "inspection_sha256": "7db2bfb99fc210868b9c016b39adc4be71801374e0ce199248da0dbb7bf080a4"
+    },
+    {
+      "inspected_at_utc": "2026-12-31T12:10:42Z",
+      "verdict": "VERIFIED_FRESH (17/17)",
+      "tabs_verified": "17/17",
+      "max_abs_delta": 0,
+      "formula_error_count": 0,
+      "inspector_actor": "world-of-metarang-bot-1002[bot]",
+      "app_id": 6447771,
+      "inspection_sha256": "83462a887504cea10ab43b2e798bcf7ab4083b686d82396b044163d9c6928bfb"
     }
   ]
 }

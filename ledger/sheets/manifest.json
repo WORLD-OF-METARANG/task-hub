@@ -148,7 +148,7 @@
       "data_path": "ledger/sheets/contributors_master.json",
       "row_count": 27,
       "col_count": 19,
-      "sha256": "44c30257af35de608da99600941125bd566783fef105df969e3149b1be0e8ccf"
+      "sha256": "7d3fbf086047be2e461673ae796cf193c563beae08bd429c962f49b42274073c"
     },
     {
       "tab_order": 11,
@@ -216,10 +216,10 @@
       "sheet_name": "Execution_Failures_Ledger",
       "strategy": "APPEND_ONLY_BY_KEY",
       "data_path": "ledger/sheets/execution_failures_ledger.json",
-      "row_count": 342,
+      "row_count": 351,
       "col_count": 18,
-      "sha256": "f0cb6c75a82f70f1f0b1e5054480f7e30e3f095c81e20bbef0bbe8f2f312f1d1"
+      "sha256": "9d48d5203b2aab8ecb42dc985cf4ca57589112ac31cf77713dcc819f5b891cf4"
     }
   ],
-  "manifest_sha256": "ace2cfa434b2215a2cc90b306797f26829121d1f0a1c26d3ca4828e777a4b8e1"
+  "manifest_sha256": "6f7f3f67015b1df66dd8ae630289e7f8feaf09185ed9c5d3986406d950cc910e"
 }
