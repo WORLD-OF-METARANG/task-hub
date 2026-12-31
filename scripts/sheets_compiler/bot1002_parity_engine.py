@@ -71,7 +71,7 @@ def evaluate_16tab_parity(hub_root: Path, live_sheet_tabs: dict[str, list[list[A
                 cc = COUNT_COL_BY_TAB.get(tid, 1)
                 raw_cnt = str(live[1][cc] if len(live[1]) > cc else "").strip().replace(",", "").split("|", 1)[0].replace("Total=", "").strip()
                 got_data = int(float(raw_cnt)) if raw_cnt.replace(".", "", 1).isdigit() else live_non_empty
-                exp_target = uniq_n if (t.get("strategy") == "APPEND_ONLY_BY_KEY" and uniq_n >= exp_data) else (max(exp_data, uniq_n) if tid == "issues_queue" else exp_data)
+                exp_target = uniq_n if (t.get("strategy") == "APPEND_ONLY_BY_KEY" and uniq_n >= exp_data) else (max(exp_data, uniq_n) if tid in ("issues_queue", "forensic_bugs_tracker") else exp_data)
             else:
                 mon_ok, got_data, exp_target = bool(comp and is_monitor_row(comp[0])), exp_data, exp_data
             exp_n, got_n = exp_target, got_data

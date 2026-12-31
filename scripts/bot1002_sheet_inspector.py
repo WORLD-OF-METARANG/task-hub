@@ -57,9 +57,10 @@ def _read_live_sheet_tabs(contract: dict[str, Any]) -> dict[str, list[list[Any]]
     if sid and shutil.which("gsheets"):
         out: dict[str, list[list[Any]]] = {}
         for t in titles:
-            p = subprocess.run(["gsheets", "--json", "--ignore-sharing-checks", "read", sid, f"{t}!A1:AI2050"], capture_output=True, text=True, check=False, timeout=30)
+            p = subprocess.run(["gsheets", "--json", "--ignore-sharing-checks", "readonly", "read", sid, f"{t}!A1:AI2050"], capture_output=True, text=True, check=False, timeout=30)
             if p.returncode != 0: return None
-            out[t] = json.loads(p.stdout or "[]")
+            d = json.loads(p.stdout or "[]")
+            out[t] = (d.get("values") or []) if isinstance(d, dict) else d
         return out
     return None
 def _persist_inspection(report: dict[str, Any], persist: bool = True) -> None:
