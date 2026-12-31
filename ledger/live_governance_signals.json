@@ -41,7 +41,8 @@
       "task-hub",
       "threejs",
       "ui-ux",
-      "web-nextjs"
+      "web-nextjs",
+      "world-3d-client"
     ]
   },
   "heartbeats": {
@@ -2011,7 +2012,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "f7aa022d0d20445a971b79b8f852c96308177074bcf9575de0b9b1b3b6e3f35e",
+  "signals_sha256": "b27d507f32aa54cd2eccc244eebce94a37006045175bc98a0fff4227b2ca909b",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
