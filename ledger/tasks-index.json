@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-31T10:05:36.946Z",
+  "updated_at": "2026-12-31T10:05:40.063Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -7082,6 +7082,21 @@
       "depends_on": [],
       "issue_number": 317,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/317",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-MINIMAP-03",
+      "epic_uid": "EP-W3C-CLIENT-MODULES-01",
+      "target_repo": "world-3d-client",
+      "science_branch": "3d-spatial-unity",
+      "tier": "L2-standard",
+      "base_score": 250,
+      "template_version": "2.3.0",
+      "stage": "in-progress",
+      "sla_due": "",
+      "depends_on": [],
+      "issue_number": 318,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/318",
       "source": "google-sheets"
     }
   ]
