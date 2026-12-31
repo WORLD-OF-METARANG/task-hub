@@ -148,7 +148,7 @@
       "data_path": "ledger/sheets/contributors_master.json",
       "row_count": 27,
       "col_count": 19,
-      "sha256": "7d3fbf086047be2e461673ae796cf193c563beae08bd429c962f49b42274073c"
+      "sha256": "5bc5517bc58126b84b3ca16ff5f351634708985f2a284a07107218049ac14d2c"
     },
     {
       "tab_order": 11,
@@ -221,5 +221,5 @@
       "sha256": "9d48d5203b2aab8ecb42dc985cf4ca57589112ac31cf77713dcc819f5b891cf4"
     }
   ],
-  "manifest_sha256": "6f7f3f67015b1df66dd8ae630289e7f8feaf09185ed9c5d3986406d950cc910e"
+  "manifest_sha256": "d9ef46ca2caabb97e1dce3c52d4891b06fc5de0835af4fdf2dddee368aeb4738"
 }

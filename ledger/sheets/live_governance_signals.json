@@ -2012,7 +2012,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "56420d0a0bf95e4f472544ab82ae41768d0b2854ea000157bc820bfbc672a447",
+  "signals_sha256": "19c18845be12567b59cb8d66d2ef0b4390de9c423cd961c2443c0e37c20fb03d",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
@@ -2625,12 +2625,12 @@
           "updated_at": "2026-12-29T19:13:52Z"
         },
         "pages-build-deployment": {
-          "conclusion": "cancelled",
-          "updated_at": "2026-12-31T12:08:54Z"
+          "conclusion": "success",
+          "updated_at": "2026-12-31T12:09:41Z"
         },
         "metarang-core.yml": {
-          "conclusion": "cancelled",
-          "updated_at": "2026-12-31T12:08:49Z"
+          "conclusion": "success",
+          "updated_at": "2026-12-31T12:10:16Z"
         },
         "build-science-resume.yml": {
           "conclusion": "failure",
@@ -2638,7 +2638,7 @@
         },
         "sync-master-google-sheet.yml": {
           "conclusion": "cancelled",
-          "updated_at": "2026-12-31T11:45:55Z"
+          "updated_at": "2026-12-31T12:09:22Z"
         },
         "refresh-sheets-manifest.yml": {
           "conclusion": "failure",
@@ -2759,7 +2759,7 @@
         "fix_blueprint": "Activate ~DEFAULT_BRANCH Repository Ruleset with Integration#6097802-only bypass"
       }
     ],
-    "audit_sha256": "d155f09fc4745f3d3de0558b9a9a7a5c5a22b05e68e1a177bbfc047dbe613141"
+    "audit_sha256": "1c9d077a2ca2bb84a7039a43b50c6b704a317e134fe85664fd70a5e7d7b84866"
   },
   "total_open_signals_scored": 152,
   "repo_topological_order": {
