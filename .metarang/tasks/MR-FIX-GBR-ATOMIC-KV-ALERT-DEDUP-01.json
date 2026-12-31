@@ -1,0 +1,12 @@
+{
+  "task_uid": "MR-FIX-GBR-ATOMIC-KV-ALERT-DEDUP-01",
+  "hub_issue_number": 323,
+  "hub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/323",
+  "repo": "task-hub",
+  "branch": "task/MR-FIX-GBR-ATOMIC-KV-ALERT-DEDUP-01",
+  "target_directory": ".metarang/tasks/MR-FIX-GBR-ATOMIC-KV-ALERT-DEDUP-01",
+  "readme_path": ".metarang/tasks/MR-FIX-GBR-ATOMIC-KV-ALERT-DEDUP-01/README.md",
+  "readme_existed_before": false,
+  "readme_sha256": "69cf73d11271c26a2e25584f0fa31872bb2e150545f14e877eabd1c080c3bd24",
+  "provisioned_at": "2026-12-31T11:05:32Z"
+}
