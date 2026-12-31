@@ -18,8 +18,8 @@ def _fetch_github_counts(token: str, offline: bool) -> dict[str, int]:
     reg = json.loads((HUB_ROOT / "schema/repo-registry.json").read_text(encoding="utf-8"))
     n_repos = len(reg.get("repositories") or [])
     if offline:
-        dq = json.loads((HUB_ROOT / "ledger/discussions-publication-queue.json").read_text(encoding="utf-8"))
-        return {"active_repos": n_repos, "discussions_total": len(dq.get("items") or [])}
+        dq = csm._load_json(HUB_ROOT / "ledger/discussions-publication-queue.json")
+        return {"active_repos": n_repos, "discussions_total": len(csm.build_discussions_rows(dq, "", tasks_doc=csm._load_json(HUB_ROOT / "ledger/tasks-index.json"), n_repos=n_repos))}
     q = f'query {{ repository(owner: "{ORG}", name: "metarang-media") {{ discussions(first: 1) {{ totalCount }} }} }}'
     disc_n = 0
     if token:

@@ -97,9 +97,9 @@
       "BALE_ROUTER_XP_WEBHOOK_URL, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL",
       "بازسازی نیم‌ساعته صفحات علمی، رزومه دوزبانه متخصصان، تالار افتخارات XP و انتشار GitHub Pages",
       "2026-12-31T12:08:47Z",
-      "HEALTHY (Pages deployed 20:10Z)",
+      "HEALTHY (YAML L169-170 block-scalar indentation & INC-25 fixed)",
       "[HB-01] <= 3.0h | Every 30m (5,35 * * * *; Max delay 60m)",
-      "MR-BUG-GOV-MONOLITH-TASKHUB"
+      "MR-FIX-TH-TAB16-TRUTH-AND-LESSONS-51"
     ],
     [
       "AUTO-005",
@@ -113,7 +113,7 @@
       "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY",
       "تولید و ثبت پیش‌نمایش بصری دارایی‌ها و گراف‌های سه‌بعدی مخزن task-hub",
       "2026-12-27T22:46:45Z",
-      "HEALTHY",
+      "NEEDS_FIX: AWAITING_POST_PATCH_GREEN_MAIN_RUN (Last main push failed 2026-12-30T21:48:35Z)",
       "On push / manual dispatch",
       "MR-INFRA-01-HUB"
     ],
@@ -225,7 +225,7 @@
       "ADMIN_SYNC_TOKEN, BALE_ROUTER_XP_WEBHOOK_URL, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, ROUTER_WORKER_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:ROUTER_WORKER_URL",
       "استقرار خودکار ورکرهای کلادفلر، همگام‌سازی KV و مهاجرت دیتابیس D1 پس از ادغام در main",
       "2026-12-31T11:45:35Z",
-      "HEALTHY (100% last deploys)",
+      "HEALTHY (Consolidated 3-worker deploy rollup; per-repo rows AUTO-088..090)",
       "On push to main affecting worker/",
       "MR-OPS-PANEL-CLOUDFLARE-BALE-AUDIT"
     ],
@@ -241,7 +241,7 @@
       "GSC_SERVICE_ACCOUNT_JSON, var:GOOGLE_INSPECTION_URLS, var:GSC_SITE_URL",
       "بازرسی هفتگی URLهای کلیدی متارنگ در API نتایج غنی و سرچ کنسول گوگل",
       "2026-12-22T05:23:00Z",
-      "HEALTHY",
+      "FAILING_ON_SCHEDULE (GSC API step failed 2026-12-28T14:26:42Z)",
       "Weekly Monday 05:23 UTC (Max delay 8d)",
       "MR-NEXT-QA-02A"
     ],
@@ -385,7 +385,7 @@
       "GITHUB_TOKEN (default)",
       "بررسی حدنصاب شورای داوری ۵گاوصندوقی، اجاره اولویت TH-04 و داور الگوریتم CG-ALGO-01",
       "2026-12-26T11:46:08Z",
-      "ACTIVE_MONOLITH (>140 LOC + @v2 lag)",
+      "ACTIVE_NEEDS_FIX: MONOLITH (449 LOC workflow + 1378 LOC script)",
       "Per PR workflow_call",
       "MR-BUG-GOV-MONOLITH-TASKHUB"
     ],
@@ -865,16 +865,16 @@
       "Inherited from caller workflow",
       "راه‌اندازی دیتابیس تست ایزوله میکروسرویس‌ها (یکی از فایل‌های دارای تداخل در PR #271)",
       "2026-12-24T09:49:29Z",
-      "CONFLICT_IN_PR_271",
+      "NEEDS_FIX: CONFLICT_IN_PR_271 (Tracked in task-hub#324)",
       "Executed inside CI security/auto gates",
-      "MR-OPS-GIT-MAIN-STAGING-RECONCILE"
+      "MR-FIX-CM-PR271-SETUP-DB-AND-DATA14-01"
     ],
     [
       "AUTO-053",
       "=IF(OR(ISNUMBER(SEARCH(\"TO_BUILD\",L55)),ISNUMBER(SEARCH(\"QUEUED\",L55))),\"TO_BUILD\",IF(OR(COUNTIFS(Execution_Failures_Ledger!F$3:F$2000,D55,Execution_Failures_Ledger!P$3:P$2000,\"OPEN_ACTIVE\")>0,ISNUMBER(SEARCH(\"DRIFT\",L55)),ISNUMBER(SEARCH(\"FAIL\",L55)),ISNUMBER(SEARCH(\"ERROR\",L55)),ISNUMBER(SEARCH(\"NEEDS_FIX\",L55)),ISNUMBER(SEARCH(\"NEEDS_\",L55)),ISNUMBER(SEARCH(\"STALE\",L55)),ISNUMBER(SEARCH(\"DEGRADED\",L55))),\"IMPLEMENTED_NEEDS_FIX\",\"IMPLEMENTED_HEALTHY\"))",
       "Cloudflare_Worker",
       "task-hub",
-      "worker/wrangler.toml (world-of-metarang-governance-worker)",
+      "worker/wrangler.toml",
       "28 JS modules",
       "webhook, cron",
       "*/10 * * * *",
@@ -890,7 +890,7 @@
       "=IF(OR(ISNUMBER(SEARCH(\"TO_BUILD\",L56)),ISNUMBER(SEARCH(\"QUEUED\",L56))),\"TO_BUILD\",IF(OR(COUNTIFS(Execution_Failures_Ledger!F$3:F$2000,D56,Execution_Failures_Ledger!P$3:P$2000,\"OPEN_ACTIVE\")>0,ISNUMBER(SEARCH(\"DRIFT\",L56)),ISNUMBER(SEARCH(\"FAIL\",L56)),ISNUMBER(SEARCH(\"ERROR\",L56)),ISNUMBER(SEARCH(\"NEEDS_FIX\",L56)),ISNUMBER(SEARCH(\"NEEDS_\",L56)),ISNUMBER(SEARCH(\"STALE\",L56)),ISNUMBER(SEARCH(\"DEGRADED\",L56))),\"IMPLEMENTED_NEEDS_FIX\",\"IMPLEMENTED_HEALTHY\"))",
       "Cloudflare_Worker",
       "github-bale-router",
-      "wrangler.toml (metarang-github-bale-router)",
+      "wrangler.toml",
       "7 JS modules",
       "webhook, rpc",
       "NONE",
@@ -899,21 +899,21 @@
       "2026-12-23T06:59:11Z",
       "ACTIVE_NEEDS_AUDIT (SEC-BR-03..05)",
       "Webhook latency <3s; 0 dead-letter backlog",
-      "MR-OPS-PANEL-CLOUDFLARE-BALE-AUDIT"
+      "MR-FIX-GBR-ATOMIC-KV-ALERT-DEDUP-01"
     ],
     [
       "AUTO-055",
       "=IF(OR(ISNUMBER(SEARCH(\"TO_BUILD\",L57)),ISNUMBER(SEARCH(\"QUEUED\",L57))),\"TO_BUILD\",IF(OR(COUNTIFS(Execution_Failures_Ledger!F$3:F$2000,D57,Execution_Failures_Ledger!P$3:P$2000,\"OPEN_ACTIVE\")>0,ISNUMBER(SEARCH(\"DRIFT\",L57)),ISNUMBER(SEARCH(\"FAIL\",L57)),ISNUMBER(SEARCH(\"ERROR\",L57)),ISNUMBER(SEARCH(\"NEEDS_FIX\",L57)),ISNUMBER(SEARCH(\"NEEDS_\",L57)),ISNUMBER(SEARCH(\"STALE\",L57)),ISNUMBER(SEARCH(\"DEGRADED\",L57))),\"IMPLEMENTED_NEEDS_FIX\",\"IMPLEMENTED_HEALTHY\"))",
       "Cloudflare_Worker",
       "ai-mcp-server",
-      "wrangler.toml (metarang-ai-mcp-gateway)",
+      "wrangler.toml",
       "23 TS/JS/MJS modules",
       "http_mcp, stdio",
       "NONE",
       "bindings:BALE_ROUTER, CODE_GRAPH",
       "درگاه دوگانه MCP روی لبه کلادفلر و لوکال با احراز هویت زمان‌ثابت و Rate-Limit دوسطحی (دارای ۵ ایشوی باز)",
       "2026-12-23T09:55:38Z",
-      "ACTIVE_OPEN_ISSUES (5 open issues)",
+      "ACTIVE_NEEDS_FIX: OPEN_ISSUES (5 open issues)",
       "Edge HTTP 200 health probe hourly",
       "MR-INFRA-05-MCP"
     ],
@@ -922,14 +922,14 @@
       "=IF(OR(ISNUMBER(SEARCH(\"TO_BUILD\",L58)),ISNUMBER(SEARCH(\"QUEUED\",L58))),\"TO_BUILD\",IF(OR(COUNTIFS(Execution_Failures_Ledger!F$3:F$2000,D58,Execution_Failures_Ledger!P$3:P$2000,\"OPEN_ACTIVE\")>0,ISNUMBER(SEARCH(\"DRIFT\",L58)),ISNUMBER(SEARCH(\"FAIL\",L58)),ISNUMBER(SEARCH(\"ERROR\",L58)),ISNUMBER(SEARCH(\"NEEDS_FIX\",L58)),ISNUMBER(SEARCH(\"NEEDS_\",L58)),ISNUMBER(SEARCH(\"STALE\",L58)),ISNUMBER(SEARCH(\"DEGRADED\",L58))),\"IMPLEMENTED_NEEDS_FIX\",\"IMPLEMENTED_HEALTHY\"))",
       "Cloudflare_Worker",
       "code-graph",
-      "gateway/wrangler.toml (metarang-code-graph)",
+      "gateway/wrangler.toml",
       "6 TS modules",
       "http_query, blast_radius",
       "NONE",
       "bindings:AI, BALE_ROUTER, CODE_GRAPH_DB, CODE_GRAPH_KV",
       "درگاه کوئری گراف وابستگی کد روی Cloudflare D1 و محاسبه شعاع انفجار PR (دارای باگ‌های باز SEC-CG-01,03,04)",
       "2026-12-22T20:36:34Z",
-      "ACTIVE_SECURITY_FINDINGS (SEC-CG-01..05)",
+      "NEEDS_HARDENING: ACTIVE_SECURITY_FINDINGS (SEC-CG-01..05)",
       "Edge D1 query probe hourly",
       "MR-FIX-CODEGR-SEC-CG-01"
     ],
@@ -938,14 +938,14 @@
       "=IF(OR(ISNUMBER(SEARCH(\"TO_BUILD\",L59)),ISNUMBER(SEARCH(\"QUEUED\",L59))),\"TO_BUILD\",IF(OR(COUNTIFS(Execution_Failures_Ledger!F$3:F$2000,D59,Execution_Failures_Ledger!P$3:P$2000,\"OPEN_ACTIVE\")>0,ISNUMBER(SEARCH(\"DRIFT\",L59)),ISNUMBER(SEARCH(\"FAIL\",L59)),ISNUMBER(SEARCH(\"ERROR\",L59)),ISNUMBER(SEARCH(\"NEEDS_FIX\",L59)),ISNUMBER(SEARCH(\"NEEDS_\",L59)),ISNUMBER(SEARCH(\"STALE\",L59)),ISNUMBER(SEARCH(\"DEGRADED\",L59))),\"IMPLEMENTED_NEEDS_FIX\",\"IMPLEMENTED_HEALTHY\"))",
       "Cloudflare_Worker",
       "dao-governance",
-      "wrangler.toml (metarang-public-decision-dao)",
+      "wrangler.toml",
       "1 TS module (workers/index.ts)",
       "http_worker",
       "NONE",
       "binding:AI",
       "ورکر تصمیم‌گیری عمومی DAO و وزن رأی حد تأثیر؛ فاقد ورک‌فلوی deploy-worker.yml و فاقد پوشش تست الگوریتم‌های قفل‌شده",
       "UNVERIFIED_NO_DEPLOY_WF",
-      "MISSING_CI_DEPLOY_AND_TESTS",
+      "NEEDS_FIX: MISSING_CI_DEPLOY_AND_TESTS",
       "Add deploy-worker.yml & 100% unit tests",
       "MR-AUTO-HEARTBEAT-WATCHDOG-BALE"
     ],
@@ -1098,7 +1098,7 @@
       "=IF(OR(ISNUMBER(SEARCH(\"TO_BUILD\",L69)),ISNUMBER(SEARCH(\"QUEUED\",L69))),\"TO_BUILD\",IF(OR(COUNTIFS(Execution_Failures_Ledger!F$3:F$2000,D69,Execution_Failures_Ledger!P$3:P$2000,\"OPEN_ACTIVE\")>0,ISNUMBER(SEARCH(\"DRIFT\",L69)),ISNUMBER(SEARCH(\"FAIL\",L69)),ISNUMBER(SEARCH(\"ERROR\",L69)),ISNUMBER(SEARCH(\"NEEDS_FIX\",L69)),ISNUMBER(SEARCH(\"NEEDS_\",L69)),ISNUMBER(SEARCH(\"STALE\",L69)),ISNUMBER(SEARCH(\"DEGRADED\",L69))),\"IMPLEMENTED_NEEDS_FIX\",\"IMPLEMENTED_HEALTHY\"))",
       "Python_Governance_Engine",
       "task-hub",
-      "schema/master-sheet-contract.json (v1.4.0) + scripts/sheets_compiler/operational_tabs.py",
+      "schema/master-sheet-contract.json + scripts/sheets_compiler/operational_tabs.py",
       "Contract v2.0 (13 tabs)",
       "push, schedule",
       "15 */4 * * *",
@@ -1114,7 +1114,7 @@
       "=IF(OR(ISNUMBER(SEARCH(\"TO_BUILD\",L70)),ISNUMBER(SEARCH(\"QUEUED\",L70))),\"TO_BUILD\",IF(OR(COUNTIFS(Execution_Failures_Ledger!F$3:F$2000,D70,Execution_Failures_Ledger!P$3:P$2000,\"OPEN_ACTIVE\")>0,ISNUMBER(SEARCH(\"DRIFT\",L70)),ISNUMBER(SEARCH(\"FAIL\",L70)),ISNUMBER(SEARCH(\"ERROR\",L70)),ISNUMBER(SEARCH(\"NEEDS_FIX\",L70)),ISNUMBER(SEARCH(\"NEEDS_\",L70)),ISNUMBER(SEARCH(\"STALE\",L70)),ISNUMBER(SEARCH(\"DEGRADED\",L70))),\"IMPLEMENTED_NEEDS_FIX\",\"IMPLEMENTED_HEALTHY\"))",
       "Planned_Automation",
       "ci-actions",
-      "scripts/verify_v2_tag_parity.py + reusable-*.yml YAML fix",
+      "scripts/verify_v2_tag_parity.py",
       "New <=140 LOC gate",
       "push, workflow_call",
       "NONE",
@@ -1162,7 +1162,7 @@
       "=IF(OR(ISNUMBER(SEARCH(\"TO_BUILD\",L73)),ISNUMBER(SEARCH(\"QUEUED\",L73))),\"TO_BUILD\",IF(OR(COUNTIFS(Execution_Failures_Ledger!F$3:F$2000,D73,Execution_Failures_Ledger!P$3:P$2000,\"OPEN_ACTIVE\")>0,ISNUMBER(SEARCH(\"DRIFT\",L73)),ISNUMBER(SEARCH(\"FAIL\",L73)),ISNUMBER(SEARCH(\"ERROR\",L73)),ISNUMBER(SEARCH(\"NEEDS_FIX\",L73)),ISNUMBER(SEARCH(\"NEEDS_\",L73)),ISNUMBER(SEARCH(\"STALE\",L73)),ISNUMBER(SEARCH(\"DEGRADED\",L73))),\"IMPLEMENTED_NEEDS_FIX\",\"IMPLEMENTED_HEALTHY\"))",
       "Planned_Automation",
       "executive-specs",
-      "constitution/governance-constitution.json (v2.9.0)",
+      "constitution/governance-constitution.json",
       "18 Laws JSON + Digest",
       "push, repository_dispatch",
       "NONE",
@@ -1274,7 +1274,7 @@
       "=IF(OR(ISNUMBER(SEARCH(\"TO_BUILD\",L80)),ISNUMBER(SEARCH(\"QUEUED\",L80))),\"TO_BUILD\",IF(OR(COUNTIFS(Execution_Failures_Ledger!F$3:F$2000,D80,Execution_Failures_Ledger!P$3:P$2000,\"OPEN_ACTIVE\")>0,ISNUMBER(SEARCH(\"DRIFT\",L80)),ISNUMBER(SEARCH(\"FAIL\",L80)),ISNUMBER(SEARCH(\"ERROR\",L80)),ISNUMBER(SEARCH(\"NEEDS_FIX\",L80)),ISNUMBER(SEARCH(\"NEEDS_\",L80)),ISNUMBER(SEARCH(\"STALE\",L80)),ISNUMBER(SEARCH(\"DEGRADED\",L80))),\"IMPLEMENTED_NEEDS_FIX\",\"IMPLEMENTED_HEALTHY\"))",
       "Google_Apps_Script",
       "task-hub",
-      "scripts/sheets-modules/06_WaveMergeBootstrap.gs + 07_WaveMergeDispatcher.gs",
+      "scripts/sheets-modules/06_WaveMergeBootstrap.gs + scripts/sheets-modules/07_WaveMergeDispatcher.gs",
       "2 .gs modules (80 + 94 LOC)",
       "Spreadsheet onEdit (Remediation_Waves!P2:P)",
       "EVENT_DRIVEN",
@@ -1345,7 +1345,7 @@
       "BOT_1001_APP_ID, BOT_1001_APP_PRIVATE_KEY, GEMINI_API_KEY_POOL, var:AUTONOMY_KILL_SWITCH",
       "پاسخ‌گویی خودکار ایجنت BOT-1001 به کامنت‌های ممیزی PR و رعایت سقف بودجه GOV-AUTONOMY-15",
       "2026-12-27T22:46:45Z",
-      "HEALTHY (Kill-switch & treasury budget guarded)",
+      "HEALTHY (Consolidated guard mirror of AUTO-003; kill-switch & budget guarded)",
       "On PR review / wave preflight dispatch",
       "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     ],
@@ -1361,7 +1361,7 @@
       "GSC_CLIENT_EMAIL, GSC_PRIVATE_KEY, BOT_1001_APP_ID, BOT_1001_APP_PRIVATE_KEY",
       "پایش روزانه سرچ کنسول گوگل (GSC) و دیسپچ خودکار تسک‌های اصلاحی به BOT-1001 در حالت bot1001_dispatch",
       "2026-12-31T12:53:51Z",
-      "HEALTHY (gsc_intake + bot1001_dispatch ready)",
+      "HEALTHY (Consolidated pipeline mirror of AUTO-014; gsc_intake + bot1001 ready)",
       "[HB-05] <= 32.0h | Daily 05:00 UTC + wave preflight descriptor",
       "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     ],
@@ -1372,12 +1372,12 @@
       "task-hub",
       ".github/workflows/stage-http-seo-audit.yml + scripts/run_stage_http_audit.py",
       "1 workflow (74 LOC) + 131 LOC script",
-      "schedule, workflow_dispatch",
-      "45 4 * * *",
+      "workflow_dispatch",
+      "NONE",
       "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, STAGE_PROBE_TARGETS",
       "ممیزی روزانه HTTP/SEO/Headers محیط‌های Stage داکپلوی تحت قانون دو مرحله‌ای GOV-STAGE-11",
       "2026-12-27T22:46:45Z",
-      "HEALTHY (GOV-STAGE-11 stage probes active)",
+      "FAILING_STAGE_PROBES (17/38 PASS; workflow_dispatch mirror of AUTO-037)",
       "Daily 04:45 UTC before staging->main promotion",
       "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     ],
@@ -1478,5 +1478,5 @@
       "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01"
     ]
   ],
-  "sha256": "2b1be316556fca48b3ba7cc29cb85afcf258424dc169f9828c22e71a582b5a0e"
+  "sha256": "eb9e58d53cf88b09ea768069b6e77e8cb9c1efb64c93d955f43ad05ae642a93f"
 }

@@ -166,8 +166,10 @@ jobs:
               git reset --hard origin/main
             fi
 
-            PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/sheets_compiler/github_parity_backfill.py || true
-        run_rebuild
+            if ! PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/sheets_compiler/github_parity_backfill.py; then
+              echo "::warning::github_parity_backfill exited non-zero; proceeding with committed ledgers."
+            fi
+            run_rebuild
 
             EXISTING_PATHS=()
             for p in "${STAGE_PATHS[@]}"; do
