@@ -1,7 +1,7 @@
 {
   "schema_version": "TELEMETRY_SCHEMA_V3",
   "active_repositories_count": 42,
-  "snapshot_at_utc": "2026-12-31T17:50:31Z",
+  "snapshot_at_utc": "2026-12-31T16:57:44Z",
   "forensic_summary": {
     "total_tracked": 314,
     "closed_verified": 167,
@@ -2011,7 +2011,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "39592bc061f016d39b6009fec38dbd85d815f870070fa2972213389cee09d9fe",
+  "signals_sha256": "551b14c1f248433207af8fc74dd08bab2434d5603bb301d9c5d5b67405a4d25a",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
@@ -2480,7 +2480,7 @@
   },
   "governance_plane_audit": {
     "schema_version": "GOV_PLANE_AUDIT_V1",
-    "control_plane_repo_count": 13,
+    "control_plane_repo_count": 16,
     "ci_actions_v2_parity": {
       "v2_sha": "27dff0eaade8",
       "main_sha": "27dff0eaade8",
@@ -2488,6 +2488,7 @@
     },
     "branch_protection_enforce_admins": {
       ".github": true,
+      "ai-mcp-server": true,
       "audit-engine": true,
       "ci-actions": true,
       "code-graph": true,
@@ -2498,7 +2499,9 @@
       "metarang-media": false,
       "multiverse-foundation": true,
       "repo-topology": true,
+      "security-http3-api": true,
       "shared-contracts": true,
+      "shared-sdk": true,
       "task-hub": true
     },
     "workflow_runs_by_repo": {
@@ -2506,6 +2509,16 @@
         "metarang-core.yml": {
           "conclusion": "success",
           "updated_at": "2026-12-26T08:21:22Z"
+        }
+      },
+      "ai-mcp-server": {
+        "metarang-core.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-23T09:56:22Z"
+        },
+        "deploy-edge-worker.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-23T09:56:10Z"
         }
       },
       "audit-engine": {
@@ -2608,6 +2621,12 @@
           "updated_at": "2026-12-31T11:08:42Z"
         }
       },
+      "security-http3-api": {
+        "metarang-core.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-22T13:42:32Z"
+        }
+      },
       "shared-contracts": {
         "metarang-core.yml": {
           "conclusion": "success",
@@ -2618,26 +2637,32 @@
           "updated_at": "2026-12-26T16:59:58Z"
         }
       },
+      "shared-sdk": {
+        "metarang-core.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-22T12:25:11Z"
+        }
+      },
       "task-hub": {
         "validate-task-schema.yml": {
           "conclusion": "success",
           "updated_at": "2026-12-29T19:13:52Z"
         },
         "pages-build-deployment": {
-          "conclusion": "success",
-          "updated_at": "2026-12-31T16:05:41Z"
+          "conclusion": "cancelled",
+          "updated_at": "2026-12-31T17:49:54Z"
         },
         "metarang-core.yml": {
-          "conclusion": "success",
-          "updated_at": "2026-12-31T16:00:35Z"
+          "conclusion": "cancelled",
+          "updated_at": "2026-12-31T17:49:42Z"
         },
         "build-science-resume.yml": {
-          "conclusion": "success",
-          "updated_at": "2026-12-31T16:02:34Z"
+          "conclusion": "cancelled",
+          "updated_at": "2026-12-31T17:49:42Z"
         },
         "sync-master-google-sheet.yml": {
-          "conclusion": "success",
-          "updated_at": "2026-12-31T16:04:59Z"
+          "conclusion": "cancelled",
+          "updated_at": "2026-12-31T17:49:42Z"
         },
         "refresh-sheets-manifest.yml": {
           "conclusion": "failure",
@@ -2657,7 +2682,7 @@
         },
         "rca-comment-to-milestone.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-29T19:21:03Z"
+          "updated_at": "2026-12-31T17:36:38Z"
         }
       }
     },
@@ -2669,13 +2694,16 @@
     ],
     "healthy_zero_signal_gov_repos": [
       ".github",
+      "ai-mcp-server",
       "audit-engine",
       "ci-actions",
       "code-graph",
       "core-algorithms",
       "executive-specs",
       "repo-topology",
+      "security-http3-api",
       "shared-contracts",
+      "shared-sdk",
       "task-hub"
     ],
     "findings": [
@@ -2758,7 +2786,7 @@
         "fix_blueprint": "Activate ~DEFAULT_BRANCH Repository Ruleset with Integration#6097802-only bypass"
       }
     ],
-    "audit_sha256": "b05387642bb4b68a2a970600d98e8a466f8f0a8e135f3061ece115bec0631928"
+    "audit_sha256": "8563d8f7b7efd81c5ecbbb34844f882d0e3686a48fccd8fc3cf98495dcc25694"
   },
   "total_open_signals_scored": 152,
   "repo_topological_order": {

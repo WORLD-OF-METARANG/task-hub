@@ -9,7 +9,7 @@
     "inspector_actor": "world-of-metarang-bot-1002[bot]",
     "app_id": 6447771,
     "arbiter_rule_id": "AE-SHEET-PARITY-05",
-    "inspected_at_utc": "2026-12-31T17:36:32Z",
+    "inspected_at_utc": "2026-12-31T17:51:26Z",
     "freshness_sla_minutes": 45,
     "verdict": "VERIFIED_FRESH (17/17)",
     "ok": true,
@@ -29,53 +29,53 @@
           "github-bale-router",
           "metarang-media"
         ],
+        "GOV-WAVE-05": [
+          "shared-sdk",
+          "ai-mcp-server",
+          "security-http3-api"
+        ],
         "WAVE-01": [
           "core-microservices",
           "sso-core",
           "faqhub-api"
         ],
         "WAVE-02": [
-          "blockchain-abi",
-          "shared-sdk",
-          "app-reactjs"
+          "map-api",
+          "app-reactjs",
+          "world-3d-server"
         ],
         "WAVE-03": [
-          "map-api",
-          "ai-mcp-server",
-          "ai-npc-engine"
-        ],
-        "WAVE-04": [
           "i18n-engine",
           "ui-ux",
           "sso-web"
         ],
-        "WAVE-05": [
+        "WAVE-04": [
+          "shop-3d-api",
           "world-3d-client",
-          "assets-3d-models",
-          "world-3d-server"
+          "assets-3d-models"
+        ],
+        "WAVE-05": [
+          "blockchain-abi",
+          "contracts-citizen-levels",
+          "contracts-sovereign-assets"
         ],
         "WAVE-06": [
-          "shop-3d-api",
+          "ai-npc-engine",
+          "faqhub-web",
+          "token-psd"
+        ],
+        "WAVE-07": [
+          "geo-maps",
           "map-web",
           "shop-3d-web"
         ],
-        "WAVE-07": [
-          "contracts-citizen-levels",
-          "contracts-sovereign-assets",
-          "token-psd"
-        ],
         "WAVE-08": [
           "token-psc",
-          "web-nextjs",
-          "faqhub-web"
-        ],
-        "WAVE-09": [
-          "admin-panel",
           "defi-uniswap-liquidity"
         ],
-        "WAVE-10": [
-          "geo-maps",
-          "security-http3-api"
+        "WAVE-09": [
+          "web-nextjs",
+          "admin-panel"
         ]
       },
       "first_active_wave": "GOV-WAVE-03"
@@ -139,9 +139,9 @@
         "tab_id": "issues_queue",
         "sheet_name": "Issues_Queue",
         "row2_monitor_ok": true,
-        "expected_rows": 172,
-        "observed_rows": 172,
-        "unique_keys": 172,
+        "expected_rows": 444,
+        "observed_rows": 444,
+        "unique_keys": 444,
         "delta": 0
       },
       {
@@ -157,9 +157,9 @@
         "tab_id": "org_audit_snapshots",
         "sheet_name": "Org_Audit_Snapshots",
         "row2_monitor_ok": true,
-        "expected_rows": 1,
-        "observed_rows": 1,
-        "unique_keys": 1,
+        "expected_rows": 6,
+        "observed_rows": 6,
+        "unique_keys": 6,
         "delta": 0
       },
       {
@@ -175,9 +175,9 @@
         "tab_id": "forensic_bugs_tracker",
         "sheet_name": "Forensic_Bugs_Tracker",
         "row2_monitor_ok": true,
-        "expected_rows": 308,
-        "observed_rows": 308,
-        "unique_keys": 308,
+        "expected_rows": 319,
+        "observed_rows": 319,
+        "unique_keys": 319,
         "delta": 0
       },
       {
@@ -229,13 +229,13 @@
         "tab_id": "execution_failures_ledger",
         "sheet_name": "Execution_Failures_Ledger",
         "row2_monitor_ok": true,
-        "expected_rows": 358,
-        "observed_rows": 358,
-        "unique_keys": 358,
+        "expected_rows": 359,
+        "observed_rows": 359,
+        "unique_keys": 359,
         "delta": 0
       }
     ],
-    "inspection_sha256": "a9ec94f8b5829c73e23e1e6602d14cb6e6991f14288504838f94c68218d70248"
+    "inspection_sha256": "65f14dc8448b63151becdbc9826bf064f10208ba1ca532644a6d295f5ec3d72c"
   },
   "history": [
     {
@@ -439,6 +439,16 @@
       "inspector_actor": "world-of-metarang-bot-1002[bot]",
       "app_id": 6447771,
       "inspection_sha256": "a9ec94f8b5829c73e23e1e6602d14cb6e6991f14288504838f94c68218d70248"
+    },
+    {
+      "inspected_at_utc": "2026-12-31T17:51:26Z",
+      "verdict": "VERIFIED_FRESH (17/17)",
+      "tabs_verified": "17/17",
+      "max_abs_delta": 0,
+      "formula_error_count": 0,
+      "inspector_actor": "world-of-metarang-bot-1002[bot]",
+      "app_id": 6447771,
+      "inspection_sha256": "65f14dc8448b63151becdbc9826bf064f10208ba1ca532644a6d295f5ec3d72c"
     }
   ]
 }

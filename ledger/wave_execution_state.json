@@ -71,12 +71,12 @@
     "task-hub": {
       "wave_id": "GOV-WAVE-02",
       "target_repo": "task-hub",
-      "pr_number": 334,
-      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/334",
-      "head_sha": "76ed640877b85f2870a3817b480dac35f6e26af6",
-      "expected_head_sha": "76ed640877b85f2870a3817b480dac35f6e26af6",
-      "merge_commit_sha": "76ed640877b85f2870a3817b480dac35f6e26af6",
-      "merged_at_utc": "2026-12-31T15:59:13Z",
+      "pr_number": 336,
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/336",
+      "head_sha": "a41280cfba212460263f6cd095aa00037b36267e",
+      "expected_head_sha": "a41280cfba212460263f6cd095aa00037b36267e",
+      "merge_commit_sha": "a41280cfba212460263f6cd095aa00037b36267e",
+      "merged_at_utc": "2026-12-31T17:49:33Z",
       "ci_rollup": "5/5_GREEN",
       "gates_verdict": "5/5_APPROVE",
       "ready_state": "MERGED",
@@ -87,7 +87,7 @@
         "MR-BUG-SH-GH006-RULESET-BYPASS-01",
         "MR-BUG-SH-RCA-EXTERNAL-TRIAGE-01",
         "MR-BUG-SH-XP-DISC-BACKFILL-01",
-        "MR-FIX-TH-TAB16-TRUTH-AND-LESSONS-51"
+        "MR-FIX-TH-WAVES-GOV05-PRIORITY-AND-LESSONS-56"
       ]
     },
     "core-algorithms": {
@@ -172,5 +172,5 @@
       ]
     }
   },
-  "content_sha256": "1bb888689fe82b78ccab1319409df3a2e06b40bc5ce8f37fae5d607eff96f7a8"
+  "content_sha256": "f9cd31c44bd784191ca5f92b094091e1347d846718f0b0fbddd7b2a6abfc6f4c"
 }
