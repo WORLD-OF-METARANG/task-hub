@@ -99,6 +99,16 @@ class TestM17PersistentSheetTruth(unittest.TestCase):
         for wf in ("capture-3d-preview.yml", "sync-master-google-sheet.yml", "validate-task-schema.yml"):
             self.assertEqual(subprocess.run(["python3", "-c", f"import yaml; yaml.safe_load(open('.github/workflows/{wf}'))"], cwd=HUB_ROOT).returncode, 0)
 
+    def test_bot1002_parity_accepts_live_worker_fbt_upserts(self) -> None:
+        from sheets_compiler.bot1002_parity_engine import evaluate_16tab_parity
+
+        fbt_rows = json.loads((HUB_ROOT / "ledger/sheets/forensic_bugs_tracker.json").read_text(encoding="utf-8"))["rows"]
+        hdrs = next(t["headers"] for t in json.loads((HUB_ROOT / "schema/master-sheet-contract.json").read_text(encoding="utf-8"))["tabs"] if t["tab_id"] == "forensic_bugs_tracker")
+        live_fbt = [hdrs, ["📊 BOT-1002-MONITOR", str(len(fbt_rows))]] + fbt_rows[1:] + [["FIX-LIVE-TEST-01", "MR-FIX-LIVE-TEST-01"]]
+        rep = evaluate_16tab_parity(HUB_ROOT, live_sheet_tabs={"Forensic_Bugs_Tracker": live_fbt})
+        fbt_rep = next(t for t in rep["tabs"] if t["tab_id"] == "forensic_bugs_tracker")
+        self.assertEqual(fbt_rep["delta"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()
