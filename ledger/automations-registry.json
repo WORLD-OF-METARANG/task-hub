@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "task_uid": "MR-FIX-TH-TAB16-TRUTH-AND-LESSONS-51",
+  "task_uid": "MR-GOV-CONTROL-PLANE-FIRST-AUDIT-01",
   "headers": [
     "auto_id",
     "status_class",
@@ -78,7 +78,7 @@
       "cron_schedule_utc": "5,35 * * * *",
       "secrets_and_bindings": "BALE_ROUTER_XP_WEBHOOK_URL, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL",
       "process_details_fa": "بازسازی نیم‌ساعته صفحات علمی، رزومه دوزبانه متخصصان، تالار افتخارات XP و انتشار GitHub Pages",
-      "last_verified_run_utc": "2026-12-31T12:08:47Z",
+      "last_verified_run_utc": "2026-12-31T16:02:34Z",
       "live_health_status": "HEALTHY (YAML L169-170 block-scalar indentation & INC-25 fixed)",
       "heartbeat_sla_rule": "Every 30m (5,35 * * * *; Max delay 60m)",
       "linked_task_uid": "MR-FIX-TH-TAB16-TRUTH-AND-LESSONS-51"
@@ -638,7 +638,7 @@
       "cron_schedule_utc": "15 */4 * * *",
       "secrets_and_bindings": "GCP_SHEETS_SA_KEY_JSON, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:MASTER_SHEET_PUBLIC_URL",
       "process_details_fa": "همگام‌ساز ۴ساعته گوگل‌شیت مرکزی با سرویس‌اکانت GCP؛ قرارداد فعلی روی ۱۰ تب مانده و ۱۴ باگ ناهمگام دارد",
-      "last_verified_run_utc": "2026-12-31T12:13:50Z",
+      "last_verified_run_utc": "2026-12-31T16:04:59Z",
       "live_health_status": "HEALTHY (17-tab unified contract v1.5.0 active)",
       "heartbeat_sla_rule": "Every 4h (15 */4 * * *; Max delay 6h)",
       "linked_task_uid": "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -1460,6 +1460,6 @@
       "linked_task_uid": "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01"
     }
   ],
-  "content_sha256": "5c77b9096f16d720c9da3bfa84e3bb18c73bc446869d22616da0a6af8ac77fbf",
+  "content_sha256": "ab214b3ab8d393adaab3932b4c5848802649dd75f30ff0be3dc67ad2651fd61e",
   "updated_at_utc": "2026-12-31T15:49:08Z"
 }

@@ -96,7 +96,7 @@
       "5,35 * * * *",
       "BALE_ROUTER_XP_WEBHOOK_URL, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL",
       "بازسازی نیم‌ساعته صفحات علمی، رزومه دوزبانه متخصصان، تالار افتخارات XP و انتشار GitHub Pages",
-      "2026-12-31T12:08:47Z",
+      "2026-12-31T16:02:34Z",
       "HEALTHY (YAML L169-170 block-scalar indentation & INC-25 fixed)",
       "[HB-01] <= 3.0h | Every 30m (5,35 * * * *; Max delay 60m)",
       "MR-FIX-TH-TAB16-TRUTH-AND-LESSONS-51"
@@ -656,7 +656,7 @@
       "15 */4 * * *",
       "GCP_SHEETS_SA_KEY_JSON, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:MASTER_SHEET_PUBLIC_URL",
       "همگام‌ساز ۴ساعته گوگل‌شیت مرکزی با سرویس‌اکانت GCP؛ قرارداد فعلی روی ۱۰ تب مانده و ۱۴ باگ ناهمگام دارد",
-      "2026-12-31T12:13:50Z",
+      "2026-12-31T16:04:59Z",
       "HEALTHY (17-tab unified contract v1.5.0 active)",
       "[HB-03] <= 8.0h | Every 4h (15 */4 * * *; Max delay 6h)",
       "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -1478,5 +1478,5 @@
       "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01"
     ]
   ],
-  "sha256": "eb9e58d53cf88b09ea768069b6e77e8cb9c1efb64c93d955f43ad05ae642a93f"
+  "sha256": "f60d6de22686cb7ca37b26b867a79d8c7574a268883aafcfe38f2c32ddaa29e7"
 }
