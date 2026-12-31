@@ -1,33 +1,4 @@
-# کارنامه ارزیابی تخصصی — HM-2000001 | MR-FIX-TH-TAB16-TRUTH-AND-LESSONS-51
+# Verified Evaluation — `MR-FIX-TH-TAB16-TRUTH-AND-LESSONS-51` (`HM-2000001`)
 
-- **مخزن:** `WORLD-OF-METARANG/task-hub`
-- **شاخه علمی:** `governance-task-ledger`
-- **مجری:** @hosseinqadiri (`HM-2000001`)
-- **لینک PR ادغام‌شده:** https://github.com/WORLD-OF-METARANG/task-hub/pull/334
-- **تاریخ مرج:** 2026-12-31T15:59:13Z
-
-## تفکیک ۵ شاخص KPI و امتیاز نهایی
-| شاخص KPI | وزن | امتیاز (از ۱۰۰) |
-| :--- | :---: | :---: |
-| عبور از گیت امنیتی و استاندارد حاکمیتی | 25% | 100 |
-| پوشش تست و کیفیت مهندسی (Gemini AI) | 25% | 98 |
-| بهره‌وری بازبینی کد (0 دور اصلاح) | 20% | 100 |
-| تحویل به‌موقع (SLA) | 15% | 95 |
-| مستندسازی و Conventional Commits | 15% | 95 |
-| **امتیاز وزنی کل / ضریب Q_exec / امتیاز نهایی** | **100%** | **98.0 / 1.24 / 2170 XP** |
-
----
-
-<!-- METARANG-AI-REVIEW {"task_uid":"MR-FIX-TH-TAB16-TRUTH-AND-LESSONS-51","citizen_id":"HM-2000001","head_sha":"53fe2bc9500f38ee1482e168defc306ea630cb05","passed":true,"quality_score_0_100":98,"kpi_docs_0_100":95,"override":false,"audit_mode":"LLM:gemini-3.5-flash-lite"} -->
-### 🤖 گزارش گیت هوشمند انطباق تسک — Gemini AI Spec Gate (✅ PASS)
-
-| شاخص ارزیابی | نتیجه |
-| :--- | :---: |
-| انطباق با فیلدهای الزامی تسک | **✅ PASS** |
-| امتیاز کیفیت مهندسی | **98 / 100** |
-| امتیاز مستندسازی و خوانایی | **95 / 100** |
-
-**تحلیل تخصصی (قابل ثبت در کارنامه مجری):**
-این درخواست پول ریکوئست (PR) با موفقیت عیب‌یابی ساختار YAML در ورک‌فلوی build-science-resume.yml را انجام داده، آموزه‌های حاکمیتی INC-31 تا INC-51 را ثبت کرده، حقیقت تب ۱۶ (Automations Registry) را با وضعیت مخازن هم‌تراز نموده و تست‌های رگرسیون مرتبط را افزوده است. دروازه‌های اجباری حاکمیتی کاملاً رعایت شده‌اند.
-
-**تمامی الزامات اصلی تسک پوشش داده شده‌اند.**
+- **PR:** https://github.com/WORLD-OF-METARANG/task-hub/pull/334
+- **Score:** `+2170.0 XP` (`Q_exec=1.24`)

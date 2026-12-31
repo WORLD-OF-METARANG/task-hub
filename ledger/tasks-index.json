@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-31T16:00:18Z",
+  "updated_at": "2026-12-31T16:01:33Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -7613,7 +7613,8 @@
       "citizen_id": "HM-2000001",
       "assignee_github": "hosseinqadiri",
       "title": "[MR-FIX-TH-TAB16-TRUTH-AND-LESSONS-51] Repair build-science-resume.yml YAML Dedent, Register INC-31..INC-51 (51 Lessons) & Reconcile Tab-16 Automations Truth | اصلاح ورک‌فلوی رزومه، ثبت ۵۱ آموزه حاکمیتی و هم‌ترازسازی حقیقت تب ۱۶",
-      "shared_repos": "ci-actions, audit-engine, core-algorithms"
+      "shared_repos": "ci-actions, audit-engine, core-algorithms",
+      "hub_status": "COMPLETED"
     }
   ]
 }
