@@ -1,7 +1,7 @@
 {
   "schema_version": "TELEMETRY_SCHEMA_V3",
   "active_repositories_count": 42,
-  "snapshot_at_utc": "2026-12-31T17:51:50Z",
+  "snapshot_at_utc": "2026-12-31T16:57:44Z",
   "forensic_summary": {
     "total_tracked": 314,
     "closed_verified": 167,
@@ -2011,7 +2011,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "1f0778454362fdfe83c4391767a9491854b6f0d0ec72d533f9eec8685fb89134",
+  "signals_sha256": "cce4f8baee034ff2a98a005e69db7c3e40e52b96591206ecd7281df5167a883c",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
@@ -2650,15 +2650,15 @@
         },
         "pages-build-deployment": {
           "conclusion": "cancelled",
-          "updated_at": "2026-12-31T17:49:54Z"
+          "updated_at": "2026-12-31T17:52:16Z"
         },
         "metarang-core.yml": {
-          "conclusion": "cancelled",
-          "updated_at": "2026-12-31T17:49:42Z"
+          "conclusion": "success",
+          "updated_at": "2026-12-31T17:50:57Z"
         },
         "build-science-resume.yml": {
-          "conclusion": "cancelled",
-          "updated_at": "2026-12-31T17:49:42Z"
+          "conclusion": "success",
+          "updated_at": "2026-12-31T17:52:16Z"
         },
         "sync-master-google-sheet.yml": {
           "conclusion": "cancelled",
@@ -2682,7 +2682,11 @@
         },
         "rca-comment-to-milestone.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-31T17:36:38Z"
+          "updated_at": "2026-12-29T19:21:03Z"
+        },
+        "capture-3d-preview.yml": {
+          "conclusion": "success",
+          "updated_at": "2026-12-31T17:50:20Z"
         }
       }
     },
@@ -2786,7 +2790,7 @@
         "fix_blueprint": "Activate ~DEFAULT_BRANCH Repository Ruleset with Integration#6097802-only bypass"
       }
     ],
-    "audit_sha256": "8563d8f7b7efd81c5ecbbb34844f882d0e3686a48fccd8fc3cf98495dcc25694"
+    "audit_sha256": "d2b30cb535f7c06bd66404e96c7e7080d3e8491087b697e80f0a80a9689f0fa7"
   },
   "total_open_signals_scored": 152,
   "repo_topological_order": {

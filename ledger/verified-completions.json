@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-31T17:51:42Z",
+  "updated_at": "2026-12-31T17:53:50Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -9242,7 +9242,7 @@
       "base_score": 1750,
       "gamma_multiplier": 1,
       "q_exec": 1.24,
-      "final_score": 2170.0,
+      "final_score": 2170,
       "reliability_100": 98,
       "review_rounds": 0,
       "has_regression_test": true,
@@ -9251,7 +9251,7 @@
       "raw_base_score": 1750,
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
-      "task_total_xp": 2170.0
+      "task_total_xp": 2170
     }
   ]
 }
