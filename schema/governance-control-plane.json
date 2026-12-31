@@ -16,6 +16,9 @@
     {"slug": "multiverse-foundation", "layer": "L1_AUDIT_TOPOLOGY_AST", "layer_rank": 10, "domain": "ai-mcp", "default_task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-A", "wave_sublayer": "L2a", "canonical_gov_wave": "GOV-WAVE-03"},
     {"slug": "dao-governance", "layer": "L2_DAO_ROUTER_MEDIA", "layer_rank": 11, "domain": "devops", "default_task_uid": "MR-FIX-DAOGOV-SEC-DAO-02", "legacy_org_files": ["wrangler.toml", ".github/DISCUSSION_TEMPLATE/public-decisions.yml"], "require_alg_prefix": "ALG-DAO-01", "wave_sublayer": "L2a", "canonical_gov_wave": "GOV-WAVE-03"},
     {"slug": "github-bale-router", "layer": "L2_DAO_ROUTER_MEDIA", "layer_rank": 12, "domain": "devops", "default_task_uid": "MR-FIX-GITHUB-SEC-BR-03", "wave_sublayer": "L2b", "canonical_gov_wave": "GOV-WAVE-04"},
-    {"slug": "metarang-media", "layer": "L2_DAO_ROUTER_MEDIA", "layer_rank": 13, "domain": "devops", "default_task_uid": "MR-FIX-METARA-SEC-MED-01", "wave_sublayer": "L2b", "canonical_gov_wave": "GOV-WAVE-04"}
+    {"slug": "metarang-media", "layer": "L2_DAO_ROUTER_MEDIA", "layer_rank": 13, "domain": "devops", "default_task_uid": "MR-FIX-METARA-SEC-MED-01", "wave_sublayer": "L2b", "canonical_gov_wave": "GOV-WAVE-04"},
+    {"slug": "shared-sdk", "layer": "L2_DAO_ROUTER_MEDIA", "layer_rank": 14, "domain": "devops", "default_task_uid": "MR-FIX-SHARED-SEC-SDK-03", "wave_sublayer": "L2c", "canonical_gov_wave": "GOV-WAVE-05"},
+    {"slug": "ai-mcp-server", "layer": "L2_DAO_ROUTER_MEDIA", "layer_rank": 15, "domain": "ai-mcp", "default_task_uid": "MR-FIX-AIMCPS-SEC-MCP-01", "wave_sublayer": "L2c", "canonical_gov_wave": "GOV-WAVE-05"},
+    {"slug": "security-http3-api", "layer": "L2_DAO_ROUTER_MEDIA", "layer_rank": 16, "domain": "devops", "default_task_uid": "MR-FIX-SECURI-SEC-H3-01", "wave_sublayer": "L2c", "canonical_gov_wave": "GOV-WAVE-05"}
   ]
 }

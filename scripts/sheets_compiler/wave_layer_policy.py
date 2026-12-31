@@ -7,6 +7,7 @@ CANONICAL_SUBLAYER_ORDER: tuple[tuple[str, str], ...] = (
     ("GOV-WAVE-02", "L1"),
     ("GOV-WAVE-03", "L2a"),
     ("GOV-WAVE-04", "L2b"),
+    ("GOV-WAVE-05", "L2c"),
 )
 def resolve_gov_sublayer_map(gov_cfg: dict[str, Any]) -> tuple[dict[str, int], dict[str, str], dict[str, str]]:
     ranks, sublayers, wave_by_repo = {}, {}, {}
@@ -15,8 +16,8 @@ def resolve_gov_sublayer_map(gov_cfg: dict[str, Any]) -> tuple[dict[str, int], d
             continue
         slug, rk = str(entry["slug"]), int(entry.get("layer_rank") or 99)
         ranks[slug] = rk
-        sl = str(entry.get("wave_sublayer") or ("L0" if rk <= 5 or rk == 7 else ("L1" if rk <= 9 else ("L2a" if rk <= 11 else "L2b"))))
-        cw = str(entry.get("canonical_gov_wave") or dict((v, k) for k, v in CANONICAL_SUBLAYER_ORDER).get(sl, "GOV-WAVE-04"))
+        sl = str(entry.get("wave_sublayer") or ("L0" if rk <= 5 or rk == 7 else ("L1" if rk <= 9 else ("L2a" if rk <= 11 else ("L2b" if rk <= 13 else "L2c")))))
+        cw = str(entry.get("canonical_gov_wave") or dict((v, k) for k, v in CANONICAL_SUBLAYER_ORDER).get(sl, "GOV-WAVE-05"))
         sublayers[slug], wave_by_repo[slug] = sl, cw
     return ranks, sublayers, wave_by_repo
 def _make_wave_entry(

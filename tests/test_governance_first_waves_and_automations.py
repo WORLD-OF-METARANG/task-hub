@@ -17,7 +17,7 @@ class TestGovernanceFirstWavesAndAutomations(unittest.TestCase):
         known_slugs = {str(r["name"]).strip().lower() for r in (reg.get("repositories") or []) if r.get("name")}
         gov_plane = json.loads((HUB_ROOT / "schema/governance-control-plane.json").read_text(encoding="utf-8"))
         gov_entries = gov_plane.get("repositories") or []
-        self.assertEqual(len(gov_entries), 13)
+        self.assertEqual(len(gov_entries), 16)
         self.assertTrue({r["slug"] for r in gov_entries}.issubset(known_slugs))
 
         loc_caps = [

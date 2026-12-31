@@ -70,7 +70,7 @@ class TestBot1002AndTopMonitors(unittest.TestCase):
         self.assertEqual(run_github_parity_backfill(HUB_ROOT, offline=True)["added_completions"], 0)
         incs = json.loads((HUB_ROOT / "ledger/forensic-incident-lessons.json").read_text(encoding="utf-8"))["incidents"]
         self.assertGreaterEqual(len(incs), 24)
-        self.assertEqual(incs[-1]["incident_id"], "INC-51")
+        self.assertEqual(incs[-1]["incident_id"], "INC-57")
         self.assertEqual(scrub_stale_merged_state({"status": "MERGED", "merge_commit_sha": "abc"}, open_work=True), {})
         rw_doc = json.loads((HUB_ROOT / "ledger/sheets/remediation_waves.json").read_text(encoding="utf-8"))
         iso = verify_wave_isolation_and_anti_stale(HUB_ROOT, rw_doc["rows"])

@@ -69,8 +69,8 @@ def test_forensic_incident_lessons_contains_51_guardrails_and_zero_sheet_err_tok
     doc = json.loads(raw)
     incs = doc.get("incidents") or []
     ids = {str(x.get("incident_id")) for x in incs}
-    assert len(incs) == 51 and doc.get("total_incidents") == 51
-    for n in range(1, 52):
+    assert len(incs) == 57 and doc.get("total_incidents") == 57
+    for n in range(1, 58):
         assert f"INC-{n:02d}" in ids
 
 
