@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-31T11:05:04.924Z",
+  "updated_at": "2026-12-31T11:05:07.860Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -7157,6 +7157,21 @@
       "depends_on": [],
       "issue_number": 323,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/323",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-FIX-CM-PR271-SETUP-DB-AND-DATA14-01",
+      "epic_uid": "EP-ORG-AUDIT-00",
+      "target_repo": "core-microservices",
+      "science_branch": "backend-distributed",
+      "tier": "L3-advanced",
+      "base_score": 850,
+      "template_version": "v2.3.0",
+      "stage": "scheduled",
+      "sla_due": "",
+      "depends_on": [],
+      "issue_number": 324,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/324",
       "source": "google-sheets"
     }
   ]
