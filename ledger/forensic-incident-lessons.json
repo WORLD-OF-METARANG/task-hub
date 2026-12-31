@@ -335,8 +335,239 @@
       "title": "Unattributed dependabot[bot] PR & CI Storm Across Polyrepo Fleet",
       "root_cause": "Automated dependabot[bot] branches and .github/dependabot.yml configs opened unattributed PRs without Task-UID, Citizen-ID, or DCO sign-off, burning CI minutes.",
       "guardrail": "Disable automated-security-fixes across all active repos, purge dependabot/* refs, remove .github/dependabot.yml configs, and classify bot runs as GUARDRAIL_LOCKED."
+    },
+    {
+      "incident_id": "INC-31",
+      "title": "Artificial Tool-Call Hard Cap Halting Multi-Repo Remediation Mid-Flight (M13)",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01",
+      "pr_ref": "M13_CLAUDE_PARTIAL_STOP_CI_ACTIONS_PR69",
+      "mistake": "Imposing a rigid numeric tool-call ceiling (<= 22 calls) on a multi-repository remediation prompt caused the agent to halt voluntarily at step 15, leaving ci-actions#69 unmerged and unstaged edits in the working tree.",
+      "lesson": "Granular tool-calling models halt prematurely under rigid call counters instead of batching; efficiency must be enforced via single batched Python scripts and clean-working-tree completion gates.",
+      "guardrail": "Replace artificial tool-call ceilings with batched Python execution scripts and forbid session termination while any branch has uncommitted files or unmerged L0 PRs."
+    },
+    {
+      "incident_id": "INC-32",
+      "title": "Hand-Crafted PR Body Failing DCO & AGPL Checkbox Regex Gate on ci-actions#69",
+      "severity": "MEDIUM",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01",
+      "pr_ref": "WORLD-OF-METARANG/ci-actions#69",
+      "mistake": "Opening ci-actions#69 (Run 52769501595) with manually typed compliance lines failed the governance arbiter regex for checked DCO Sign-Off and GNU AGPL-3.0-only License Agreement boxes.",
+      "lesson": "Pull request metadata and compliance checkboxes must match the canonical repository PR template and reusable-pr-governance.yml parser patterns.",
+      "guardrail": "Programmatically inject Task-UID, Citizen-ID, Closes/Refs directives, and exact [x] DCO Sign-Off and AGPL-3.0-only checkboxes verified by metarang_preflight.py before gh pr create."
+    },
+    {
+      "incident_id": "INC-33",
+      "title": "Non-Atomic Single-Key Cloudflare KV Ring Race Causing Same-Second 2x Bale Alerts",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-GBR-ATOMIC-KV-ALERT-DEDUP-01",
+      "pr_ref": "WORLD-OF-METARANG/task-hub#323",
+      "mistake": "Storing alert deduplication keys inside a single 250-item JSON ring key (state:global_alert_dedup_ring_v1 in global-alert-dedup.js:7-19) via read-modify-write allowed concurrent webhook deliveries (workflow_run, VETO, release) to read stale state and emit duplicate Bale messages.",
+      "lesson": "Cloudflare Workers KV lacks atomic compare-and-swap on shared JSON arrays; high-concurrency webhook deduplication requires isolated per-event TTL keys plus an in-isolate mutex.",
+      "guardrail": "Replace shared KV ring read-modify-write with atomic per-event TTL keys (dedup:<event>:<delivery_or_run_id>) across workflow_run, VETO, media, and release dispatches (task-hub#323)."
+    },
+    {
+      "incident_id": "INC-34",
+      "title": "False Fleet-Wide ci-actions@v2 DRIFT Alert After Advancing Floating @v2 Tag",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-CI-ISSUE-GUARD-CONCURRENCY-01",
+      "pr_ref": "WORLD-OF-METARANG/ci-actions#72",
+      "mistake": "Merging ci-actions#69 fast-forwarded the floating @v2 tag while the cached expected SHA in control-plane audit ledgers lagged behind, briefly flagging 42 repositories as DRIFT in Tab 6 and Tab 16.",
+      "lesson": "Any control-plane merge to ci-actions that advances refs/tags/v2 must refresh live_governance_signals and v2_parity SHA verification in the paired sheet sync.",
+      "guardrail": "Re-verify refs/tags/v2 == ci-actions/main HEAD via governance_plane_auditor.py immediately after every ci-actions merge before compiling Master Sheet manifests."
+    },
+    {
+      "incident_id": "INC-35",
+      "title": "Mid-Sheet Row Insertion on Dashboard_Summary Shifting Locked FORMULATEXT Cell Anchors",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01",
+      "pr_ref": "WORLD-OF-METARANG/core-algorithms#30",
+      "mistake": "Inserting 5 new all-time KPI rows above existing metric blocks on Dashboard_Summary shifted physical row numbers for 7 locked ALG-SH-03..09 FORMULATEXT references in Core_Algorithms_Registry.",
+      "lesson": "Physical row coordinates referenced by Core_Algorithms_Registry!N FORMULATEXT anchors are immutable unless paired with a synchronized core-algorithms catalog update.",
+      "guardrail": "Freeze physical row indices of locked ALG-SH-* anchors on Dashboard_Summary and append new unlocked telemetry metrics below locked anchor blocks."
+    },
+    {
+      "incident_id": "INC-36",
+      "title": "Silent Sheet Data Revert from Uncommitted Ledgers, Hardcoded R3 Fallback & Non-Monotonic DAO Cache",
+      "severity": "CRITICAL",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01",
+      "pr_ref": "WORLD-OF-METARANG/task-hub#331",
+      "mistake": "Subsequent sheet syncs reverted Contributors_Master XP to 2026-12-29 totals, downgraded DAO_Prompt_Votes from Net=304 to stale Net=228 on transient token failure, and fell back to hardcoded AUDIT-v2026.12.19-R3 strings.",
+      "lesson": "Live Google Sheet pushes without committed ledger persistence on task-hub@main are ephemeral; cumulative XP and verified DAO votes require monotonic high-water guards and zero hardcoded snapshot fallbacks.",
+      "guardrail": "Persist backfilled verified-completions.json and contributors-xp.json on main, enforce merge_monotonic_dao_prompt high-water union (Net>=304), and resolve AUDIT-v2026.12.28-R4 dynamically (task-hub#331)."
+    },
+    {
+      "incident_id": "INC-37",
+      "title": "Tab 17 Execution_Failures_Ledger Frozen at 315 Records Due to Offline Default in CI Sync",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01",
+      "pr_ref": "WORLD-OF-METARANG/task-hub#331",
+      "mistake": "compile_sheets_manifest.py invoked harvest_execution_failures with allow_network=False during scheduled CI runs, leaving Tab 17 frozen at 315 manual records from 08:15Z across 41 repos.",
+      "lesson": "CI manifest compilation must distinguish live network sync mode (allow_network=True across all 42 repos) from deterministic offline unit-test mode (--offline / --check).",
+      "guardrail": "Enable live 42-repo failure harvesting (allow_network=True) in sync-master-google-sheet.yml while keeping allow_network=False strictly for --offline/--check runs (task-hub#331)."
+    },
+    {
+      "incident_id": "INC-38",
+      "title": "Weekly AI Quota Exhaustion from Mixed Discovery-Execution Sessions & Non-Fast-Forward Preview Push",
+      "severity": "MEDIUM",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01",
+      "pr_ref": "WORLD-OF-METARANG/task-hub#331",
+      "mistake": "Running broad 42-repo discovery inside heavy code-editing agent sessions burned weekly model quota, while capture-3d-preview.yml failed on main (Run 52846715360) due to non-fast-forward push races and left stale fallback PR #314 open.",
+      "lesson": "Offload read-only 42-repo forensic harvesting to zero-quota local Git Bash GET scripts, and equip asset-preview workflows with 3-attempt fetch/rebase retry plus idempotent GH006 fallback PR handling.",
+      "guardrail": "Execute read-only fleet diagnostics via local Git Bash scripts before agent sessions and enforce 3-attempt rebase-safe push logic in capture-3d-preview.yml (task-hub#331)."
+    },
+    {
+      "incident_id": "INC-39",
+      "title": "Human-Authored Mirror Issues Auto-Closed by Target-Repo bug-only-locked Issue Guard",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-MODULES-00",
+      "pr_ref": "WORLD-OF-METARANG/task-hub#315",
+      "mistake": "Manually mirroring governed Unity feature tasks (#315..#320) as human-opened issues (#46..#51) inside world-3d-client triggered reusable-issue-guard.yml (bug-only-locked) to auto-close #46, #47, #50, and #51 as not_planned, requiring specialist PDF v2.",
+      "lesson": "Product repositories enforce bug-only-locked Issue Guard against direct human feature issues; task-hub (#315..#320) is the canonical authority for arbiter:task-hub PR validation.",
+      "guardrail": "Register feature and module tasks exclusively in WORLD-OF-METARANG/task-hub, reference task-hub#<id> in specialist PR guides, and verify 60-second post-creation issue stability before issuing handouts."
+    },
+    {
+      "incident_id": "INC-40",
+      "title": "Missing github.event.issue.number in metarang-core.yml Concurrency Group Superseding Rapid Issue Guard Runs",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-CI-ISSUE-GUARD-CONCURRENCY-01",
+      "pr_ref": "WORLD-OF-METARANG/ci-actions#72",
+      "mistake": "Using group key pull_request.number || github.ref in metarang-core.yml:16-18 caused rapid 4-second bursts of issue creations (#46..#51) to share refs/heads/main, superseding queued middle runs (#48 and #49).",
+      "lesson": "Workflow concurrency keys on multi-event callers must disambiguate pull_request, issues, and discussion events by their unique entity number.",
+      "guardrail": "Enforce ${{ github.event.pull_request.number || github.event.issue.number || github.event.discussion.number || github.ref }} in canonical metarang-core.yml (ci-actions v2.26.4, PR #72)."
+    },
+    {
+      "incident_id": "INC-41",
+      "title": "Row-0 Monitor vs Header Index Assumption & 41 Uncounted Rows in Issues_Queue!E2",
+      "severity": "MEDIUM",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01",
+      "pr_ref": "WORLD-OF-METARANG/task-hub#331",
+      "mistake": "Assuming headers sit at index 0 in ledger/sheets/*.json (where index 0 is BOT-1002-MONITOR) broke offline audit filters, while Issues_Queue!E2 counted only COMPLETED and IN_HUB, omitting 41 SCHEDULED/DRAFT/ACTIVE rows.",
+      "lesson": "JSON sheet parsers must locate header and BOT-1002-MONITOR indices dynamically by cell content, and Row-2 status monitors must partition all rows so category counts sum to B2.",
+      "guardrail": "Enforce content-based header detection in audit scripts and full-partition LET formula on Issues_Queue!E2 (Completed + InHub + Scheduled + Draft + Active == B2, task-hub#331)."
+    },
+    {
+      "incident_id": "INC-42",
+      "title": "Google-Sheets-Only Formula Syntax Producing Cached Excel NAME-Error Tokens in Drive .xlsx Exports",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-STAGE2-DAILY-XLSX-SNAPSHOT-PIPELINE",
+      "pr_ref": "WORLD-OF-METARANG/task-hub#309",
+      "mistake": "Exporting the Master Google Sheet to .xlsx produced cached Excel NAME-error values on newly added alltime_merged_prs and alltime_verified_code_deliveries rows despite evaluating cleanly inside web Google Sheets (and literal error-token strings in ledger prose trip BOT-1002 formula scanners).",
+      "lesson": "Google Sheets array-literal or Sheets-specific functions lacking direct Excel OOXML translations serialize as formula error tokens during Drive .xlsx export, and prose ledgers must hyphenate error-token names.",
+      "guardrail": "Validate exported .xlsx snapshots with openpyxl data_only=True in the Stage-2 daily snapshot pipeline (task-hub#309), use Excel-compatible KPI syntax, and sanitize literal sheet error tokens in ledger prose."
+    },
+    {
+      "incident_id": "INC-43",
+      "title": "Auto-Scaffold Draft PR Storm (HM-0000000) on Wave-Locked Repos & Orphan Synced Peer Sub-Issues",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-FLEET-ISSUE-GUARD-CALLER-SYNC-AND-IQ-ERR-01",
+      "pr_ref": "WORLD-OF-METARANG/task-hub#325",
+      "mistake": "Applying status:approved to future-wave hub issues (#323..#325) caused governance-app[bot] to open 18 task/* Draft scaffold PRs with placeholder Citizen-ID: HM-0000000 (triggering CI failures) and 13 Synced Peer Sub-Issues, 4 of which stayed open after parent tasks #321 and #326 closed.",
+      "lesson": "Scaffold branch/PR fanout must respect Remediation_Waves repository lock state, and closing a canonical task-hub issue must cascade closure to its Synced Peer Sub-Issues.",
+      "guardrail": "Gate automated scaffold PR creation on active wave unlock state, withhold status:approved on future-wave backlog issues until wave dispatch, and auto-close Synced Peer Sub-Issues on parent completion."
+    },
+    {
+      "incident_id": "INC-44",
+      "title": "10-Min Media-Queue Rebase git reset --hard Discarding Backfilled Ledgers & Bugfix PR Veto Without Test",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01",
+      "pr_ref": "WORLD-OF-METARANG/task-hub#332",
+      "mistake": "git reset --hard origin/main during sync-master-google-sheet.yml rebase retries wiped freshly backfilled XP ledgers, and opening bugfix PR #332 on bot1002_parity_engine.py without a paired tests/ file triggered two arbiter:audit-engine vetoes.",
+      "lesson": "Rebase retry loops must re-run deterministic ledger rebuilds after resetting to origin/main, and every runtime bugfix PR must ship with a regression test in Commit #1.",
+      "guardrail": "Re-execute rebuild_ledgers.py inside every post-reset retry iteration and require paired tests/ assertions before opening any runtime bugfix PR (task-hub#331, #332)."
+    },
+    {
+      "incident_id": "INC-45",
+      "title": "CI Inspector Fake 'conflict' Repo Regex Match, _GLOSS_0__ Translation Leak & Duplicate Release Card",
+      "severity": "MEDIUM",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-GBR-ATOMIC-KV-ALERT-DEDUP-01",
+      "pr_ref": "WORLD-OF-METARANG/task-hub#323",
+      "mistake": "Central CI Inspector parsed the English word 'conflict' from ci-actions#73 title as a repository slug, while Bale translation leaked raw '_GLOSS_0__-core', rewrote Issue refs as '(PR-...)', and sent 2x v2.26.4 release cards.",
+      "lesson": "Extracted repository slugs in alert parsers must be validated against the canonical 42-repo Repo_Registry set, glossary placeholders must fail-safe to original tokens, and release events require KV deduplication.",
+      "guardrail": "Validate parsed repo names against Repo_Registry slugs, preserve Conventional Commit/glossary tokens untranslated on placeholder miss, and add release event keys to atomic TTL dedup in GOV-WAVE-04."
+    },
+    {
+      "incident_id": "INC-46",
+      "title": "11 False-Healthy Automations Hidden Inside Tab-16 Healthy=72 Rollup (Static Strings & Missing Debt Keywords)",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-TH-TAB16-TRUTH-AND-LESSONS-51",
+      "pr_ref": "TAB16_90ROW_VS_42REPO_READONLY_AUDIT",
+      "mistake": "Tab 16 reported Healthy=72 | Fix=11 while 6 'HEALTHY' workflows were failing on main (AUTO-004, 005, 013, 084 + historical 021, 032) and 5 active-debt entries (ACTIVE_MONOLITH, CONFLICT_IN_PR_271, ACTIVE_OPEN_ISSUES, ACTIVE_SECURITY_FINDINGS, MISSING_CI) bypassed Column-B SEARCH keywords.",
+      "lesson": "Static health labels that omit canonical NEEDS_FIX / FAILING / NEEDS_HARDENING tokens cause locked Column-B SEARCH formulas to misclassify broken or insecure automations as IMPLEMENTED_HEALTHY.",
+      "guardrail": "Prefix failing or active-debt automation live_health_status strings with canonical FAILING / NEEDS_FIX / NEEDS_HARDENING tokens and reconcile workflow run conclusions from GitHub Actions API."
+    },
+    {
+      "incident_id": "INC-47",
+      "title": "5 Duplicate Automation Registrations & Ghost Cron Claim (AUTO-084) in Automations_Registry",
+      "severity": "MEDIUM",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-TH-TAB16-TRUTH-AND-LESSONS-51",
+      "pr_ref": "TAB16_90ROW_VS_42REPO_READONLY_AUDIT",
+      "mistake": "Appending AUTO-082..090 duplicated 5 existing entries (AUTO-012 vs 088..090; AUTO-003/082; AUTO-014/083; AUTO-037/084 with contradictory Fix vs Healthy states; AUTO-066/086) and recorded ghost cron '45 4 * * *' on workflow_dispatch-only stage-http-seo-audit.yml.",
+      "lesson": "Automations_Registry must enforce unique (host_repo, primary_artifact_path) identity and derive cron_schedule_utc strictly from actual on.schedule.cron YAML blocks.",
+      "guardrail": "Annotate or retire superseded Automations_Registry rows by canonical (host_repo, artifact_path) key and assert cron_schedule_utc parity against workflow YAML definitions."
+    },
+    {
+      "incident_id": "INC-48",
+      "title": "Parenthetical Prose Polluting Tab-16 artifact_path Cells, Missing Dir Prefix & 36 Scripts >135 LOC",
+      "severity": "MEDIUM",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-TH-TAB16-TRUTH-AND-LESSONS-51",
+      "pr_ref": "TAB16_90ROW_VS_42REPO_READONLY_AUDIT",
+      "mistake": "8 active Tab-16 rows embedded worker names or stale versions inside artifact_path (e.g., 'wrangler.toml (metarang-...)', 'master-sheet-contract.json (v1.4.0)'), AUTO-078 omitted 'scripts/sheets-modules/' on 07_WaveMergeDispatcher.gs, and 36 task-hub Python scripts exceed 135 LOC.",
+      "lesson": "artifact_path cells must hold clean repository-relative file paths (joined only by ' + ') so automated git-tree auditors resolve every registered file with zero false negatives.",
+      "guardrail": "Store pure repo-relative paths in Automations_Registry!E (moving prose notes to process_details_fa) and track the 36 task-hub >135-LOC Python monoliths under AUTO-072 modularization."
+    },
+    {
+      "incident_id": "INC-49",
+      "title": "40/42 Caller Repositories Still on Legacy PR-Only Concurrency Key After ci-actions v2.26.4 Release",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-FLEET-ISSUE-GUARD-CALLER-SYNC-AND-IQ-ERR-01",
+      "pr_ref": "WORLD-OF-METARANG/task-hub#325",
+      "mistake": "Advancing ci-actions@v2 to v2.26.4 updated metarang-core.yml concurrency keys in only 2/42 repos (ci-actions, task-hub), leaving 40/42 caller repos (95.2%) on legacy pull_request.number || github.ref.",
+      "lesson": "Top-level workflow concurrency groups are evaluated in each caller repository's .github/workflows/metarang-core.yml before reusable workflow_call invocation.",
+      "guardrail": "Propagate the issue- and discussion-isolated metarang-core.yml caller concurrency key across the remaining 40 repositories via wave-governed task-hub#325 and surface 2/42 caller rollout in AUTO-001."
+    },
+    {
+      "incident_id": "INC-50",
+      "title": "Broken Tab-16 to Tab-7 Task Links (5 Broken Rows Linked to COMPLETED Tasks) & Offline Discussions Queue Drift",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-TH-TAB16-TRUTH-AND-LESSONS-51",
+      "pr_ref": "TAB16_90ROW_VS_42REPO_READONLY_AUDIT",
+      "mistake": "5 broken Tab-16 automations (AUTO-007, 009, 022, 038, 056) pointed to COMPLETED Tab-7 tasks, SNAP-AUTO hardcoded D3*10+8, and bot1002_sheet_inspector._fetch_github_counts(offline=True) compared raw un-deduplicated queue length against deduplicated Discussions_Queue rows.",
+      "lesson": "Active NEEDS_FIX automations must link to open remediation Task-UIDs, and offline BOT-1002 parity counts must evaluate build_discussions_rows deduplicated cardinality.",
+      "guardrail": "Rebind active remediation rows (AUTO-004->#333, AUTO-052->#324, AUTO-054->#323) and compute offline discussions_total via build_discussions_rows in bot1002_sheet_inspector.py."
+    },
+    {
+      "incident_id": "INC-51",
+      "title": "8-Space YAML Block-Scalar Dedent on build-science-resume.yml:170 Causing Silent 0.0s Startup Failures",
+      "severity": "CRITICAL",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-TH-TAB16-TRUTH-AND-LESSONS-51",
+      "pr_ref": "RUN_52961900997_AUTO_004_YAML_DEDENT",
+      "mistake": "Inserting github_parity_backfill.py with trailing OR-true at 12 spaces on build-science-resume.yml:169 while leaving 'run_rebuild' at 8 spaces on line 170 prematurely terminated the 8-space 'run: |' YAML block scalar, causing 4 consecutive 0.0s zero-job workflow startup failures on main.",
+      "lesson": "GitHub Actions rejects malformed workflow YAML at 0.0s with zero jobs created (invisible to job-level log harvesters unless 0-job failure runs are inspected), and every .yml edit requires offline YAML block-indent validation.",
+      "guardrail": "Fix build-science-resume.yml:169-170 indentation to 12 spaces without shell OR-true masking and enforce a workflow YAML block-scalar and syntax unit test across all .github/workflows/*.yml files."
     }
   ],
-  "total_incidents": 29,
-  "updated_at_utc": "2026-12-29T20:52:00Z"
+  "total_incidents": 51,
+  "updated_at_utc": "2026-12-31T15:49:08Z"
 }
