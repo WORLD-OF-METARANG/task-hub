@@ -64,7 +64,7 @@
       "NONE",
       "GITHUB_TOKEN, GOVERNANCE_APP_CLIENT_ID, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, GOVERNANCE_SYNC_TOKEN, var:GOVERNANCE_APP_CLIENT_ID, var:GOVERNANCE_APP_ID",
       "استخراج خودکار الگوریتم‌های هسته سازمان و پایش انحراف اثرانگشت SHA-256 AST",
-      "2026-12-29T19:08:21Z",
+      "2026-12-31T11:45:28Z",
       "HEALTHY (10/10 runs green; 23 algos lack full tests)",
       "On repository_dispatch post-merge",
       "MR-STAGE2-LIVING-CONSTITUTION-AND-CORE-ALGORITHMS"
@@ -96,7 +96,7 @@
       "5,35 * * * *",
       "BALE_ROUTER_XP_WEBHOOK_URL, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL",
       "بازسازی نیم‌ساعته صفحات علمی، رزومه دوزبانه متخصصان، تالار افتخارات XP و انتشار GitHub Pages",
-      "2026-12-29T19:35:22Z",
+      "2026-12-31T12:08:47Z",
       "HEALTHY (Pages deployed 20:10Z)",
       "[HB-01] <= 3.0h | Every 30m (5,35 * * * *; Max delay 60m)",
       "MR-BUG-GOV-MONOLITH-TASKHUB"
@@ -128,7 +128,7 @@
       "NONE",
       "GITHUB_TOKEN (default)",
       "اجرای تست‌های داخلی ci-actions و به‌روزرسانی تگ شناور ماژور @v2 پس از ادغام در main",
-      "2026-12-28T05:47:11Z",
+      "2026-12-31T11:10:08Z",
       "HEALTHY (@v2==main==27dff0ea)",
       "Immediate on push to main; SHA parity check",
       "MR-BUG-GOV-V2DRIFT-CIACTIONS"
@@ -176,8 +176,8 @@
       "30 3 * * *",
       "GITHUB_TOKEN (default)",
       "حلقه بازرسی روزانه ۱۰لایه ۴۱ مخزن و ۸ کاوشگر عملیاتی؛ شکست دو روز پیاپی به دلیل نبود سکرت توکن در YAML",
-      "2026-12-29T07:29:12Z",
-      "RUN_GREEN_STALE_REPORT (run=2026-12-29T07:29:12Z; report=2026-12-21)",
+      "2026-12-31T06:56:44Z",
+      "RUN_GREEN_STALE_REPORT (run=2026-12-31T06:56:44Z; report=2026-12-21)",
       "[HB-06] <= 10.0h | Daily 03:30 UTC (Alert immediately on failure)",
       "MR-BUG-GOV-STALERPT-AUDITENGIN"
     ],
@@ -192,7 +192,7 @@
       "0 4 * * *",
       "GITHUB_TOKEN, ORG_AUDIT_TOKEN",
       "ممیزی روزانه ماتریس CI کل سازمان، تلاش مجدد خودکار و ثبت ایشوی خطا",
-      "2026-12-29T11:55:45Z",
+      "2026-12-31T11:50:14Z",
       "HEALTHY (100% last schedule)",
       "Daily 04:00 UTC (Max delay 36h)",
       "MR-AUTO-HEARTBEAT-WATCHDOG-BALE"
@@ -224,7 +224,7 @@
       "NONE",
       "ADMIN_SYNC_TOKEN, BALE_ROUTER_XP_WEBHOOK_URL, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, ROUTER_WORKER_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:ROUTER_WORKER_URL",
       "استقرار خودکار ورکرهای کلادفلر، همگام‌سازی KV و مهاجرت دیتابیس D1 پس از ادغام در main",
-      "2026-12-29T19:36:01Z",
+      "2026-12-31T11:45:35Z",
       "HEALTHY (100% last deploys)",
       "On push to main affecting worker/",
       "MR-OPS-PANEL-CLOUDFLARE-BALE-AUDIT"
@@ -256,7 +256,7 @@
       "0 5 * * *",
       "BOT_1001_APP_ID, BOT_1001_APP_PRIVATE_KEY, GSC_CLIENT_EMAIL, GSC_PRIVATE_KEY, var:AUTONOMY_KILL_SWITCH",
       "دریافت روزانه خوشه‌های خطای سرچ کنسول گوگل با سرویس‌اکانت و تغذیه صف BOT-1001",
-      "2026-12-29T13:18:21Z",
+      "2026-12-31T12:53:51Z",
       "HEALTHY",
       "[HB-05] <= 32.0h | Daily 05:00 UTC (Max delay 30h)",
       "MR-OPS-PANEL-GSC-GCP-SITEMAP-CUTOVER"
@@ -304,7 +304,7 @@
       "0 2 * * *",
       "GITHUB_TOKEN (default)",
       "همگام‌سازی و خودترمیمی شبانه کل گراف وابستگی کد در ساعت ۰۲:۰۰ بامداد UTC",
-      "2026-12-29T09:18:49Z",
+      "2026-12-31T09:08:03Z",
       "HEALTHY (100% last 2 nightly runs)",
       "Daily 02:00 UTC (Max delay 30h)",
       "MR-TOPO-CODEGRAPH-AUTO-SYNC-PIPELINE"
@@ -433,7 +433,7 @@
       "GITHUB_TOKEN, var:METARANG_IDENTITY_API_URL",
       "اعمال گیت‌های تخصصی دامنه، قفل داده GOV-DATA-14 و چرخه ترفیع staging->main",
       "2026-12-26T11:46:08Z",
-      "HEALTHY (@v2==main==9f184be8)",
+      "HEALTHY (@v2==main==27dff0ea)",
       "Per PR/Issue workflow_call",
       "MR-OPS-PANEL-GITHUB-GOV-V2-AND-APPS"
     ],
@@ -656,7 +656,7 @@
       "15 */4 * * *",
       "GCP_SHEETS_SA_KEY_JSON, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:MASTER_SHEET_PUBLIC_URL",
       "همگام‌ساز ۴ساعته گوگل‌شیت مرکزی با سرویس‌اکانت GCP؛ قرارداد فعلی روی ۱۰ تب مانده و ۱۴ باگ ناهمگام دارد",
-      "2026-12-29T19:45:21Z",
+      "2026-12-31T12:13:50Z",
       "HEALTHY (17-tab unified contract v1.5.0 active)",
       "[HB-03] <= 8.0h | Every 4h (15 */4 * * *; Max delay 6h)",
       "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -1136,7 +1136,7 @@
       "30 3 * * *",
       "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, STAGE_AUTH_BEARER_TOKEN",
       "رفع شکست روزانه حلقه ممیزی ۱۰لایه با تزریق توکن اپ حاکمیت، حذف امتیاز ثابت ۹۳٪ و افزودن پیش‌پرواز بیلد ۷زبانه داک‌پلی پیش از تست k6",
-      "2026-12-29T07:29:12Z",
+      "2026-12-31T06:56:44Z",
       "QUEUED_IN_BACKLOG",
       "[HB-06] <= 10.0h | Tracked via linked M0/M4 Task-UID",
       "MR-BUG-GOV-STALERPT-AUDITENGIN"
@@ -1360,7 +1360,7 @@
       "0 5 * * *",
       "GSC_CLIENT_EMAIL, GSC_PRIVATE_KEY, BOT_1001_APP_ID, BOT_1001_APP_PRIVATE_KEY",
       "پایش روزانه سرچ کنسول گوگل (GSC) و دیسپچ خودکار تسک‌های اصلاحی به BOT-1001 در حالت bot1001_dispatch",
-      "2026-12-29T13:18:21Z",
+      "2026-12-31T12:53:51Z",
       "HEALTHY (gsc_intake + bot1001_dispatch ready)",
       "[HB-05] <= 32.0h | Daily 05:00 UTC + wave preflight descriptor",
       "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
@@ -1408,7 +1408,7 @@
       "25 * * * *",
       "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, BALE_ROUTER_XP_WEBHOOK_URL, XP_AWARD_HMAC_SECRET",
       "پایشگر ساعتی ضربان قلب اتوماسیون‌های زمان‌بندی‌شده ناوگان و ارسال هشدار زیرساختی به گروه ممیزی بله",
-      "2026-12-31T11:15:00Z",
+      "2026-12-29T11:22:23Z",
       "HEALTHY (Hourly SLA heartbeat monitor active)",
       "Hourly :25 UTC SLA watchdog across scheduled fleet workflows",
       "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01"
@@ -1424,7 +1424,7 @@
       "NONE",
       "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, GCP_SHEETS_SA_KEY_JSON, GCP_APPS_SCRIPT_OAUTH_JSON, MASTER_SHEET_PUBLIC_URL",
       "بازآوری رویدادمحور مانیفست شیت و امتیازدهی مجدد پس از مرج موج‌ها و انتشار دیسکاشن‌های رسانه",
-      "2026-12-31T11:15:00Z",
+      "2026-12-28T08:38:20Z",
       "HEALTHY (On-demand post-merge rescore & manifest refresh)",
       "Event-dispatched via Worker /api/sheets-merge-dispatch",
       "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01"
@@ -1440,7 +1440,7 @@
       "NONE",
       "CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID",
       "استقرار خودکار ورکر کلودفلر task-hub (شورای داوری ۵گانه و ثبت رویدادهای حاکمیتی) پس از مرج روی main",
-      "2026-12-31T11:15:00Z",
+      "2026-12-31T11:45:35Z",
       "HEALTHY (Wrangler v4 edge CD active on worker/**)",
       "Triggered on push to main touching worker/**",
       "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01"
@@ -1456,7 +1456,7 @@
       "NONE",
       "CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID",
       "استقرار خودکار ورکر مسیریاب سازمانی گیت‌هاب به بله (BaleRouterRPC و Failover سه‌رباته) روی لبه کلودفلر",
-      "2026-12-31T11:15:00Z",
+      "2026-12-23T06:59:38Z",
       "HEALTHY (Edge router CD active on main)",
       "Triggered on push to main touching src/** or wrangler.toml",
       "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01"
@@ -1472,11 +1472,11 @@
       "NONE",
       "CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID",
       "استقرار خودکار دروازه D1/FTS5 گراف کد (CodeGraphRPC blast-radius gateway) روی کلودفلر",
-      "2026-12-31T11:15:00Z",
+      "2026-12-29T19:08:25Z",
       "HEALTHY (D1 blast-radius gateway CD active on gateway/**)",
       "Triggered on push to main touching gateway/**",
       "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01"
     ]
   ],
-  "sha256": "b5019fb275b481cc85625f1d52c776b8c0b145af2259fd4dc1b179896d5fdf5b"
+  "sha256": "2b1be316556fca48b3ba7cc29cb85afcf258424dc169f9828c22e71a582b5a0e"
 }

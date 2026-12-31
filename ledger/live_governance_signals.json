@@ -2012,7 +2012,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "19c18845be12567b59cb8d66d2ef0b4390de9c423cd961c2443c0e37c20fb03d",
+  "signals_sha256": "334c5d7eecf8087a782d8cffb2097e89ca7be56e7968dad07e5a9bafa3eca8b3",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
@@ -2626,7 +2626,7 @@
         },
         "pages-build-deployment": {
           "conclusion": "success",
-          "updated_at": "2026-12-31T12:09:41Z"
+          "updated_at": "2026-12-31T12:14:33Z"
         },
         "metarang-core.yml": {
           "conclusion": "success",
@@ -2637,8 +2637,8 @@
           "updated_at": "2026-12-31T12:08:47Z"
         },
         "sync-master-google-sheet.yml": {
-          "conclusion": "cancelled",
-          "updated_at": "2026-12-31T12:09:22Z"
+          "conclusion": "success",
+          "updated_at": "2026-12-31T12:13:50Z"
         },
         "refresh-sheets-manifest.yml": {
           "conclusion": "failure",
@@ -2646,7 +2646,7 @@
         },
         "gsc-daily-intake-and-bot1001.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-29T13:18:21Z"
+          "updated_at": "2026-12-31T12:53:51Z"
         },
         "deploy-worker.yml": {
           "conclusion": "success",
@@ -2759,7 +2759,7 @@
         "fix_blueprint": "Activate ~DEFAULT_BRANCH Repository Ruleset with Integration#6097802-only bypass"
       }
     ],
-    "audit_sha256": "1c9d077a2ca2bb84a7039a43b50c6b704a317e134fe85664fd70a5e7d7b84866"
+    "audit_sha256": "c16f160b3c19c39647e8de1a10a3d478283dcb371f052a3ad09c342c1cbfebaf"
   },
   "total_open_signals_scored": 152,
   "repo_topological_order": {
