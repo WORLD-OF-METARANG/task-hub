@@ -566,8 +566,74 @@
       "mistake": "Inserting github_parity_backfill.py with trailing OR-true at 12 spaces on build-science-resume.yml:169 while leaving 'run_rebuild' at 8 spaces on line 170 prematurely terminated the 8-space 'run: |' YAML block scalar, causing 4 consecutive 0.0s zero-job workflow startup failures on main.",
       "lesson": "GitHub Actions rejects malformed workflow YAML at 0.0s with zero jobs created (invisible to job-level log harvesters unless 0-job failure runs are inspected), and every .yml edit requires offline YAML block-indent validation.",
       "guardrail": "Fix build-science-resume.yml:169-170 indentation to 12 spaces without shell OR-true masking and enforce a workflow YAML block-scalar and syntax unit test across all .github/workflows/*.yml files."
+    },
+    {
+      "incident_id": "INC-52",
+      "title": "3 Missing Tier-0 Nodes in architecture-graph.json & Orphan repository_dispatch Receivers",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-TH-WAVES-GOV05-PRIORITY-AND-LESSONS-56",
+      "pr_ref": "GOV15_DEEP_TRUTH_AUDIT_ARCH_GRAPH",
+      "mistake": "schema/architecture-graph.json omitted 3 active Tier-0 repositories (audit-engine, repo-topology, multiverse-foundation) while retaining stale '35 repos' KV text, and repository_dispatch receivers in code-graph (code-graph-push) and executive-specs (constitution-refresh) lacked active senders.",
+      "lesson": "Architectural graph schemas must stay 1:1 synchronized with canonical Tier-0 control-plane repositories, and every cross-repo repository_dispatch event receiver requires a verified upstream workflow sender.",
+      "guardrail": "Register audit-engine, repo-topology, and multiverse-foundation nodes and edges in schema/architecture-graph.json, update REPO_REGISTRY_KV to 42 repos, and audit sender-receiver dispatch parity."
+    },
+    {
+      "incident_id": "INC-53",
+      "title": "Security Priority Inversion in Remediation_Waves from Excluding SDK, MCP & HTTP/3 Gateways from Tier-0",
+      "severity": "CRITICAL",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-TH-WAVES-GOV05-PRIORITY-AND-LESSONS-56",
+      "pr_ref": "GOV15_DEEP_TRUTH_AUDIT_GOV_WAVE_05",
+      "mistake": "Excluding shared-sdk (LIVE-ABI-SDK-PARITY CRITICAL + 4 findings), ai-mcp-server (3 CRITICAL + 2 HIGH findings, raw load 152.85), and security-http3-api (2 HIGH + 3 MEDIUM findings, raw load 104.85) from governance-control-plane.json clipped their PRIORITY_SCORE at 85.00 and pushed them to ranks 9, 12, and 32.",
+      "lesson": "Foundational client SDKs, MCP agent gateways, and HTTP/3 edge security proxies are upstream prerequisites for product repositories and belong in Tier-0 sublayer L2c (GOV-WAVE-05) ahead of Tier-1 product waves (serialized compactly <= 55 LOC).",
+      "guardrail": "Onboard shared-sdk, ai-mcp-server, and security-http3-api into schema/governance-control-plane.json (<= 55 LOC) under sublayer L2c (GOV-WAVE-05) so they execute at ranks 5..7 with unclipped Tier-0 scores before WAVE-01."
+    },
+    {
+      "incident_id": "INC-54",
+      "title": "Scheduled Remediation Task Binding vs. DAO-Approved Wave PROMPT_SHA256 Immutability",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-TH-WAVES-GOV05-PRIORITY-AND-LESSONS-56",
+      "pr_ref": "GOV15_DEEP_TRUTH_AUDIT_WAVE_TASK_BINDING",
+      "mistake": "wave_signal_reconciler.py omitted stage:scheduled MR-FIX-* tasks (such as 323 on github-bale-router) from unvoted waves, whereas blindly injecting new task UIDs into already FINAL_DAO_APPROVED waves (WAVE-01, GOV-WAVE-03) mutates Col G and invalidates their locked DAO PROMPT_SHA256.",
+      "lesson": "Scheduled MR-FIX-* tasks must bind automatically to unvoted wave slices while preserving immutable REGISTERED_TASK_UIDS on waves that already hold a FINAL_DAO_APPROVED PROMPT_SHA256 lock.",
+      "guardrail": "Bind scheduled and dispatched MR-FIX-* tasks in wave_signal_reconciler.py exclusively for repositories outside FINAL_DAO_APPROVED coupled_repos, preserving locked DAO prompt hashes."
+    },
+    {
+      "incident_id": "INC-55",
+      "title": "Single-Algorithm Token Coverage Across 9/15 Foundation Repos & 8 Symbol-Permalink Line-Span Drifts in Tab 13",
+      "severity": "MEDIUM",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-TH-WAVES-GOV05-PRIORITY-AND-LESSONS-56",
+      "pr_ref": "GOV15_DEEP_TRUTH_AUDIT_TAB13_ALGORITHMS",
+      "mistake": "9 of 15 governance and foundation repositories had only 1 CODE_AST entry in Core_Algorithms_Registry (omitting had_e_tasar_and_spatial_models.py, probabilistic_engine.py, contextGovernor.ts, and canonicalAuth.ts), 8 entries drifted between symbol and permalink line spans, and ALG-DAO-01 lacked AST unit tests.",
+      "lesson": "Core_Algorithms_Registry must index every cross-repo mathematical, cryptographic, and arbitration function across foundation repos while keeping symbol line-span labels synchronized with live git permalinks.",
+      "guardrail": "Enforce ALG-DAO-01 AST unit tests in GOV-WAVE-03 and expand core-algorithms catalog extraction to cover multi-module foundation engines with synchronized symbol/permalink spans."
+    },
+    {
+      "incident_id": "INC-56",
+      "title": "DNA Version Fragmentation (1.0/2.1/2.3/Missing), Dual REPO-ID Drift, 27 Asymmetric Peers & Stale 250k XP Test Cap",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-TH-WAVES-GOV05-PRIORITY-AND-LESSONS-56",
+      "pr_ref": "GOV15_DEEP_TRUTH_AUDIT_DNA_AND_RULESETS",
+      "mistake": "Across 15 foundation repos, DNA versions split across 2.1.0 (9), 1.0.0 (4), 2.3.0 (1), and missing (1); 6 core repos had conflicting REPO-IDs; 27/82 atomic_lock_peers were one-way; security-http3-api committed 3 .pyc files; and a static 250000.0 live_xp test literal tripped once HM-2000001 reached 250716.5 XP.",
+      "lesson": "Fleet governance requires uniform dna_schema_version 2.1.0, symmetric atomic_lock_peers, zero committed bytecode, and dynamic per-task XP bounds (live_tasks_count * 3750.0) instead of static cumulative XP ceilings.",
+      "guardrail": "Remediate DNA 2.1.0, symmetric peers, .pyc purge, and Rulesets across GOV-WAVE-03..05 and enforce dynamic per-task XP ceiling assertions in contributor recalibration tests."
+    },
+    {
+      "incident_id": "INC-57",
+      "title": "Post-Repair Cron Exposing REPO-042 Dossier Drift & GOV-PRIV-13 Veto on Linter Directives / 14.9k-Line Queue Reformat",
+      "severity": "HIGH",
+      "lock_state": "LOCK_RELEASED_GUARDRAIL_ACTIVE",
+      "task_uid": "MR-FIX-TH-WAVES-GOV05-PRIORITY-AND-LESSONS-56",
+      "pr_ref": "PR336_REPO042_DOSSIER_AND_GOV_PRIV_13_CLEAN_DIFF",
+      "mistake": "threejs (REPO-042) had REGISTERED_DYNAMIC instead of STAGED_IN_5_VAULTS in org-repo-audit-report.json (reverting to 41/42 on cron rebuild), while staging sync_master_sheets_ledgers.py side effects (+14914 lines in discussions-publication-queue.json) and inline E402 linter comments in new tests tripped GOV-PRIV-13.",
+      "lesson": "Verify offline ledger rebuild idempotence inside an isolated temp copy without staging 14.9k-line queue reformat churn, and use importlib.import_module in tests after sys.path edits so zero linter-suppression comments appear on added lines.",
+      "guardrail": "Set STAGED_IN_5_VAULTS for all 42 repos in org-repo-audit-report.json, run offline idempotence checks in /tmp, use importlib in path-adjusted tests, and execute privilege_escalation_gate.py offline pre-push."
     }
   ],
-  "total_incidents": 51,
-  "updated_at_utc": "2026-12-31T15:49:08Z"
+  "total_incidents": 57,
+  "updated_at_utc": "2026-12-31T17:45:53Z"
 }

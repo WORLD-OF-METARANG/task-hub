@@ -14,10 +14,10 @@
   "self_healed_verified_count": 2,
   "security_gate_held_count": 6,
   "healed_discussion_titles_count": 42,
-  "forensic_dossiers_staged": "41/42",
+  "forensic_dossiers_staged": "42/42",
   "readme_7lang_merged_count": 42,
   "readme_7lang_open_prs_count": 0,
-  "readme_rollout_summary": "42 repos | 41/42 deep forensic dossiers staged | 42/42 merged (7/7 SYNCED on main) + 0 open canonical Wave PRs",
+  "readme_rollout_summary": "42 repos | 42/42 deep forensic dossiers staged | 42/42 merged (7/7 SYNCED on main) + 0 open canonical Wave PRs",
   "total_verified_completions": 435,
   "total_verified_xp": 257746.5,
   "governance_metrics": {

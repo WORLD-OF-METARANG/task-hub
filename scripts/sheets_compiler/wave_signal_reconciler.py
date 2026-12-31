@@ -69,13 +69,14 @@ def reconcile_signals_and_waves(
     scored = list(dedup.values())
     cg = (_rj(hub_root / "schema/repo-domain-metadata.json").get("cross_repo_consumer_arbiter") or {}).get("default_consumer_graph") or {}
     topo = compute_repo_topological_order(repos, sib.get("topology_edges") or [], cg) if any((org_root / r / "topology/edges.json").is_file() for r in gov_ranks) else (persisted.get("repo_topological_order") or compute_repo_topological_order(repos, sib.get("topology_edges") or [], cg))
-    leases: dict[str, list[str]] = {}
-    open_task_uids: set[str] = set()
+    dao_p = _rj(hub_root / "ledger/dao_prompt_votes.json").get("prompts") or {}
+    voted_repos = {str(x) for p in dao_p.values() if isinstance(p, dict) and p.get("verdict") == "FINAL_DAO_APPROVED" for x in (p.get("coupled_repos") or [])}
+    leases, open_task_uids = {}, set()
     for t in tasks_doc.get("tasks") or []:
         uid, tr, st = str(t.get("task_uid") or "").strip(), str(t.get("target_repo") or "").strip(), str(t.get("stage") or "").lower()
         if uid and st not in ("completed", "closed", "triage") and str(t.get("hub_status") or "").upper() != "COMPLETED":
             open_task_uids.add(uid.upper())
-        if uid and tr and st in ("in-progress", "review") and str(t.get("hub_status") or "").upper() != "COMPLETED" and not uid.startswith("EP-") and (uid.startswith("MR-RCA-") or tr != hub_root.name):
+        if uid and tr and (st in ("in-progress", "review") or (st in ("scheduled", "dispatched") and uid.startswith("MR-FIX-") and tr not in voted_repos)) and str(t.get("hub_status") or "").upper() != "COMPLETED" and not uid.startswith("EP-") and (uid.startswith("MR-RCA-") or tr != hub_root.name):
             leases.setdefault(tr, []).append(uid)
     sev_score = {"CRITICAL": 64.0, "HIGH": 46.0, "MEDIUM": 32.0, "LOW": 22.0}
     lb_map = {(x["finding_id"], x["repo"]): x for x in (telemetry.get("critical_issues_leaderboard") or [])}
@@ -88,7 +89,6 @@ def reconcile_signals_and_waves(
         lb = lb_map.get((s["finding_id"], s["repo"]))
         by_r.setdefault(s["repo"], []).append({**lb, "task_uid": str(s.get("task_uid") or lb.get("task_uid") or "").strip()} if lb else {"finding_id": s["finding_id"], "repo": s["repo"], "sci_branch": classify_sci_branch(s["repo"], s.get("domain", "")), "severity": s["severity"], "criticality_score": sev_score.get(str(s.get("severity") or "MEDIUM").upper(), 28.0), "task_uid": s["task_uid"]})
     r_max = {r: max(float(x["criticality_score"]) for x in items) for r, items in by_r.items()}
-    dao_p = _rj(hub_root / "ledger/dao_prompt_votes.json").get("prompts") or {}
     waves = build_isolated_waves(gov_cfg, dao_p, r_max, topo, by_r, peers, leases)
     signals.update({"open_findings": scored, "total_open_signals_scored": len(scored), "repo_topological_order": topo})
     signals.setdefault("forensic_summary", {})["open_total"] = len(scored)

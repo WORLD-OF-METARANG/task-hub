@@ -42,7 +42,7 @@
       "label": "REPO_REGISTRY_KV",
       "layer": "edge",
       "group": "Edge Nervous System",
-      "role": "Cloudflare KV mapping 35 repos to Bale chats"
+      "role": "Cloudflare KV mapping 42 repos to Bale chats"
     },
     {
       "id": "google-sheets",
@@ -337,6 +337,27 @@
       "layer": "repos",
       "group": "3D Spatial & Unity",
       "role": "Three.js 3D Research Observatory, Animated WebP Loops & Org Showcase"
+    },
+    {
+      "id": "audit-engine",
+      "label": "audit-engine",
+      "layer": "core",
+      "group": "Core Cortex",
+      "role": "10-Layer Polyrepo Forensic Auditor, k6 & 7-Lang README Sync"
+    },
+    {
+      "id": "repo-topology",
+      "label": "repo-topology",
+      "layer": "core",
+      "group": "Core Cortex",
+      "role": "42-Repo Topology DAG, DNA v2.1.0 & Agent Bootloader Mesh"
+    },
+    {
+      "id": "multiverse-foundation",
+      "label": "multiverse-foundation",
+      "layer": "core",
+      "group": "AI & MCP",
+      "role": "MFL Binary Frame Compiler & Cross-Repo Commonality Slicer"
     }
   ],
   "edges": [
@@ -723,6 +744,24 @@
       "to": "threejs",
       "cycle": "ci",
       "protocol": "workflow_call @v2"
+    },
+    {
+      "from": "audit-engine",
+      "to": "task-hub",
+      "cycle": "self-healing",
+      "protocol": "Forensic Dossier & Parity Audit"
+    },
+    {
+      "from": "repo-topology",
+      "to": "code-graph",
+      "cycle": "ci",
+      "protocol": "Topology & DNA Mesh"
+    },
+    {
+      "from": "multiverse-foundation",
+      "to": "task-hub",
+      "cycle": "self-healing",
+      "protocol": "MFL Commonality Cascade"
     }
   ]
 }

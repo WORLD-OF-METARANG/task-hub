@@ -59,7 +59,7 @@ class TestPath1Step4bXpKpiRecalibration(unittest.TestCase):
         # Verify HM-2000001 live tasks are counted by unique Task-UID (< total PRs) and capped
         hm1 = next(c for c in cxp["contributors"] if c["citizen_id"] == "HM-2000001")
         self.assertLess(hm1["live_tasks_count"], hm1["live_prs_count"])
-        self.assertLess(hm1["live_xp"], 250000.0)
+        self.assertLessEqual(hm1["live_xp"], hm1["live_tasks_count"] * 3750.0)
 
         # Ensure zero `KPI: 0.0/100` in README, 6 i18n READMEs, LEADERBOARD.md, and all profiles
         targets = [

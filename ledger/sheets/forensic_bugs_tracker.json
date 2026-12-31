@@ -18,7 +18,7 @@
     "forensic_dossier_url",
     "location"
   ],
-  "row_count": 309,
+  "row_count": 315,
   "col_count": 14,
   "rows": [
     [
@@ -4964,7 +4964,103 @@
       "=IFERROR(IF(B310=\"\",\"\",XLOOKUP(B310,Issues_Queue!A$3:A$1000,Issues_Queue!AD$3:AD$1000,\"\")),\"\")",
       "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
       "[HALTED-LOCK LESSON] 8-Space YAML Block-Scalar Dedent on build-science-resume.yml:170 Causing Silent 0.0s Startup Failures | GUARDRAIL: Fix build-science-resume.yml:169-170 indentation to 12 spaces wi"
+    ],
+    [
+      "INC-52",
+      "MR-FIX-TH-WAVES-GOV05-PRIORITY-AND-LESSONS-56",
+      "HIGH",
+      "P1",
+      "task-hub",
+      "devops",
+      "L4-architect",
+      "SELF_REMEDIATED",
+      "=IF(H311=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H311=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H311=\"COMPLETED\",H311=\"SKIPPED_ALREADY_CLOSED\",H311=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "hosseinqadiri",
+      "0 XP (Governance Guardrail)",
+      "=IFERROR(IF(B311=\"\",\"\",XLOOKUP(B311,Issues_Queue!A$3:A$1000,Issues_Queue!AD$3:AD$1000,\"\")),\"\")",
+      "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
+      "[HALTED-LOCK LESSON] 3 Missing Tier-0 Nodes in architecture-graph.json & Orphan repository_dispatch Receivers | GUARDRAIL: Register audit-engine, repo-topology, and multiverse-foundation nodes and edg"
+    ],
+    [
+      "INC-53",
+      "MR-FIX-TH-WAVES-GOV05-PRIORITY-AND-LESSONS-56",
+      "CRITICAL",
+      "P0",
+      "task-hub",
+      "devops",
+      "L4-architect",
+      "SELF_REMEDIATED",
+      "=IF(H312=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H312=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H312=\"COMPLETED\",H312=\"SKIPPED_ALREADY_CLOSED\",H312=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "hosseinqadiri",
+      "0 XP (Governance Guardrail)",
+      "=IFERROR(IF(B312=\"\",\"\",XLOOKUP(B312,Issues_Queue!A$3:A$1000,Issues_Queue!AD$3:AD$1000,\"\")),\"\")",
+      "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
+      "[HALTED-LOCK LESSON] Security Priority Inversion in Remediation_Waves from Excluding SDK, MCP & HTTP/3 Gateways from Tier-0 | GUARDRAIL: Onboard shared-sdk, ai-mcp-server, and security-http3-api into "
+    ],
+    [
+      "INC-54",
+      "MR-FIX-TH-WAVES-GOV05-PRIORITY-AND-LESSONS-56",
+      "HIGH",
+      "P1",
+      "task-hub",
+      "devops",
+      "L4-architect",
+      "SELF_REMEDIATED",
+      "=IF(H313=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H313=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H313=\"COMPLETED\",H313=\"SKIPPED_ALREADY_CLOSED\",H313=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "hosseinqadiri",
+      "0 XP (Governance Guardrail)",
+      "=IFERROR(IF(B313=\"\",\"\",XLOOKUP(B313,Issues_Queue!A$3:A$1000,Issues_Queue!AD$3:AD$1000,\"\")),\"\")",
+      "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
+      "[HALTED-LOCK LESSON] Scheduled Remediation Task Binding vs. DAO-Approved Wave PROMPT_SHA256 Immutability | GUARDRAIL: Bind scheduled and dispatched MR-FIX-* tasks in wave_signal_reconciler.py exclusiv"
+    ],
+    [
+      "INC-55",
+      "MR-FIX-TH-WAVES-GOV05-PRIORITY-AND-LESSONS-56",
+      "MEDIUM",
+      "P2",
+      "task-hub",
+      "devops",
+      "L4-architect",
+      "SELF_REMEDIATED",
+      "=IF(H314=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H314=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H314=\"COMPLETED\",H314=\"SKIPPED_ALREADY_CLOSED\",H314=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "hosseinqadiri",
+      "0 XP (Governance Guardrail)",
+      "=IFERROR(IF(B314=\"\",\"\",XLOOKUP(B314,Issues_Queue!A$3:A$1000,Issues_Queue!AD$3:AD$1000,\"\")),\"\")",
+      "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
+      "[HALTED-LOCK LESSON] Single-Algorithm Token Coverage Across 9/15 Foundation Repos & 8 Symbol-Permalink Line-Span Drifts in Tab 13 | GUARDRAIL: Enforce ALG-DAO-01 AST unit tests in GOV-WAVE-03 and expa"
+    ],
+    [
+      "INC-56",
+      "MR-FIX-TH-WAVES-GOV05-PRIORITY-AND-LESSONS-56",
+      "HIGH",
+      "P1",
+      "task-hub",
+      "devops",
+      "L4-architect",
+      "SELF_REMEDIATED",
+      "=IF(H315=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H315=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H315=\"COMPLETED\",H315=\"SKIPPED_ALREADY_CLOSED\",H315=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "hosseinqadiri",
+      "0 XP (Governance Guardrail)",
+      "=IFERROR(IF(B315=\"\",\"\",XLOOKUP(B315,Issues_Queue!A$3:A$1000,Issues_Queue!AD$3:AD$1000,\"\")),\"\")",
+      "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
+      "[HALTED-LOCK LESSON] DNA Version Fragmentation (1.0/2.1/2.3/Missing), Dual REPO-ID Drift, 27 Asymmetric Peers & Stale 250k XP Test Cap | GUARDRAIL: Remediate DNA 2.1.0, symmetric peers, .pyc purge, an"
+    ],
+    [
+      "INC-57",
+      "MR-FIX-TH-WAVES-GOV05-PRIORITY-AND-LESSONS-56",
+      "HIGH",
+      "P1",
+      "task-hub",
+      "devops",
+      "L4-architect",
+      "SELF_REMEDIATED",
+      "=IF(H316=\"SELF_REMEDIATED\",\"75% Self-Remediated\",IF(H316=\"REMEDIATED_BY_PEER\",\"Remediated By Peer (0% Forgiveness)\",IF(OR(H316=\"COMPLETED\",H316=\"SKIPPED_ALREADY_CLOSED\",H316=\"CLOSED_ON_GITHUB\"),\"Closed / Verified\",\"Eligible (75% Self-Remediated on Verified Fix)\")))",
+      "hosseinqadiri",
+      "0 XP (Governance Guardrail)",
+      "=IFERROR(IF(B316=\"\",\"\",XLOOKUP(B316,Issues_Queue!A$3:A$1000,Issues_Queue!AD$3:AD$1000,\"\")),\"\")",
+      "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/ledger/forensic-incident-lessons.json",
+      "[HALTED-LOCK LESSON] Post-Repair Cron Exposing REPO-042 Dossier Drift & GOV-PRIV-13 Veto on Linter Directives / 14.9k-Line Queue Reformat | GUARDRAIL: Set STAGED_IN_5_VAULTS for all 42 repos in org-re"
     ]
   ],
-  "sha256": "509c6ddaeec69fc0320a17b6d2cafaee170e56d484bff12283f023f6fbebc183"
+  "sha256": "f203b29aa875f3b2d6db32b3ecd6548dcd8b8f4fdcc79f71c53859fc3ae6216e"
 }
