@@ -13,7 +13,7 @@
   - امتیاز بازبینی، ضمانت کد و داوری نهایی سرپرست — ۲۰٪ (Supervisor/Arbiter Review XP): $\color{#64748b}{\textbf{0.0\ XP}}$
   - جرائم پاسخگویی فعال (Active Accountability Penalties): $\color{#dc2626}{\textbf{-1,150.0\ XP}}$ (Author: $\color{#dc2626}{\textbf{-1,150.0\ XP}}$ · Preview Miss 33%: $\color{#64748b}{\textbf{0.0\ XP}}$)
 - **شاخص کیفیت مهندسی (Hist-KPI):** `Hist-KPI: 81.1/100`
-- **دامنه مشارکت (Activity Footprint):** `✅ 0 Tasks (0 PRs)` · `📜 37 HT-*` · `0` بازبینی داوری سرپرست (+20%) · `3` خطای منتسب · `0` Preview Miss در `1` مخزن (`web-nextjs`)
+- **دامنه مشارکت (Activity Footprint):** `✅ 0 Tasks (0 PRs)` · `📜 37 HT-*` · `🏛 All-Time 37 Tasks / 37 Deliveries` · `0` بازبینی داوری سرپرست (+20%) · `3` خطای منتسب · `0` Preview Miss در `1` مخزن (`web-nextjs`)
 
 > 🪪 **پروفایل Unclaimed (در انتظار اتصال شناسه شهروندی):** با مرج اولین Pull Request شامل `Citizen-ID: HM-XXXXXXX` در هر یک از مخازن `WORLD-OF-METARANG`، تمام تسک‌های تاریخی (`HT-*`)، امتیاز داوری سرپرست و کارنامه پاسخگویی این صفحه به‌صورت خودکار به رزومه رسمی `contributors/profiles/HM-XXXXXXX.md` منتقل شده و فایل `contributors/profiles/warchief98.md` حذف می‌گردد.
 

@@ -72,7 +72,7 @@ class TestPath1Step3SheetsAndAbout(unittest.TestCase):
         self.assertEqual(by_name["Master_Task_Backlog"]["col_count"], 29)
         self.assertGreaterEqual(by_name["Master_Task_Backlog"]["row_count"], 200)
         self.assertEqual(by_name["Automations_Registry"]["col_count"], 14)
-        self.assertEqual(by_name["Automations_Registry"]["row_count"], 86)
+        self.assertEqual(by_name["Automations_Registry"]["row_count"], 91)
 
         self.assertFalse((HUB_ROOT / "scripts" / "google-sheets-oneway-discussions-sync.gs").exists())
         gs_files = sorted((HUB_ROOT / "scripts" / "sheets-modules").glob("*.gs"))

@@ -535,9 +535,18 @@ def sync_all_ledgers(update_discussions: bool = False, fetch_github: bool = True
         readme_staged_count=open_prs_cnt,
     )
 
+    summary_fp = ROOT / "ledger" / "audit-summary-latest.json"
+    summary_doc = json.loads(summary_fp.read_text(encoding="utf-8")) if summary_fp.is_file() else {}
+    import sys as _sys
+    _scripts_dir = str(ROOT / "scripts")
+    if _scripts_dir not in _sys.path:
+        _sys.path.insert(0, _scripts_dir)
+    from sheets_compiler.core_tabs import resolve_latest_audit_version as _resolve_audit_ver  # noqa: E402
+    latest_audit_ver = _resolve_audit_ver(summary_doc.get("audit_version"))
+
     audit_report = {
         "schema_version": "2.4.0",
-        "audit_version": "AUDIT-v2026.12.19-R3",
+        "audit_version": latest_audit_ver,
         "generated_at": now_iso,
         "total_repositories": total_repos,
         "total_combined_signals": total_signals,
@@ -553,11 +562,9 @@ def sync_all_ledgers(update_discussions: bool = False, fetch_github: bool = True
     (ROOT / "ledger" / "org-40-repo-audit-report.json").write_text(report_json, encoding="utf-8", newline="\n")
     (ROOT / "ledger" / "org-39-repo-audit-report.json").write_text(report_json, encoding="utf-8", newline="\n")
 
-    summary_fp = ROOT / "ledger" / "audit-summary-latest.json"
-    summary_doc = json.loads(summary_fp.read_text(encoding="utf-8"))
     summary_doc.update({
         "schema_version": "2.4.0",
-        "audit_version": "AUDIT-v2026.12.19-R3",
+        "audit_version": latest_audit_ver,
         "generated_at": now_iso,
         "total_repositories": total_repos,
         "total_combined_signals": total_signals,
@@ -580,10 +587,6 @@ def sync_all_ledgers(update_discussions: bool = False, fetch_github: bool = True
     summary_fp.write_text(json.dumps(summary_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     # 4. Emit 7th Google Sheet Tab payload (`ledger/contributors-master-sheet.json`) & `ledger/contributors-xp.json`
-    import sys as _sys
-    _scripts_dir = str(ROOT / "scripts")
-    if _scripts_dir not in _sys.path:
-        _sys.path.insert(0, _scripts_dir)
     import rebuild_ledgers as _rl  # noqa: E402
 
     _hist_fp = ROOT / "ledger" / "historical-deliveries.json"
@@ -614,7 +617,7 @@ def sync_all_ledgers(update_discussions: bool = False, fetch_github: bool = True
         "total_repositories": len(audit_report_repos),
         "contributors_master_rows": _sheet_doc["total_rows"],
         "governance_metrics_flat": {k: v["value"] for k, v in gov_metrics["metrics"].items()},
-        "audit_version": "AUDIT-v2026.12.19-R3",
+        "audit_version": latest_audit_ver,
     }
 
 def main(argv: list[str] | None = None) -> int:

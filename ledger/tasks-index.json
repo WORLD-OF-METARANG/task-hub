@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-31T11:09:43Z",
+  "updated_at": "2026-12-31T11:17:50Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -109,7 +109,8 @@
       "depends_on": [],
       "issue_number": 5,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/5",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[EP-02-HUB] ارتقای رجیستری ۳۹ مخزنی، حذف security-gate و همگام‌سازی قالب‌های task-hub | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "EP-02-SPECS",
@@ -126,7 +127,8 @@
       ],
       "issue_number": 6,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/6",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[EP-02-SPECS] راه‌اندازی مخزن executive-specs برای اسناد اجرایی V2 و پلی‌بوک‌های ریفکتور هوش مصنوعی | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "EP-02-CONTRACTS",
@@ -143,7 +145,8 @@
       ],
       "issue_number": 7,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/7",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[EP-02-CONTRACTS] ایجاد مخزن مرجع shared-contracts جهت رفع تکرار Protobuf، OpenAPI و استانداردسازی ABIها | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "EP-02-SDK",
@@ -160,7 +163,8 @@
       ],
       "issue_number": 8,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/8",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[EP-02-SDK] ایجاد مخزن shared-sdk شامل هسته Web3 مرورگر (viem + wagmi) و کلاینت تونل زمان | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "EP-02-DNA",
@@ -177,7 +181,8 @@
       ],
       "issue_number": 9,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/9",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[EP-02-DNA] استقرار شناسنامه عمیق metarang.dna.json، راهنمای AGENTS.md و یال‌های زمان اجرا در ۳۹ مخزن | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "EP-02-GRAPH",
@@ -191,7 +196,8 @@
       "depends_on": [
         "EP-02-DNA"
       ],
-      "issue_number": 10
+      "issue_number": 10,
+      "title": "[EP-02-GRAPH] پیاده‌سازی موتور بدون سرور code-graph (Go Tree-sitter + Cloudflare D1 FTS5) و گیت شعاع اثر PR | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "EP-02-MCP",
@@ -206,7 +212,8 @@
         "EP-02-GRAPH",
         "EP-02-SDK"
       ],
-      "issue_number": 11
+      "issue_number": 11,
+      "title": "[EP-02-MCP] مهاجرت ai-mcp-server به لبه شبکه کلودفلر با دو درگاه /mcp (عمومی) و /mcp/dev (مهندسی) | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "CI-ALERT",
@@ -236,7 +243,9 @@
       "depends_on": [],
       "issue_number": 16,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/16",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-INFRA-01-HUB] استقرار اسکیمای نسخه ۲.۲، رجیستری ۳۹ مخزن فعال و پل ارتباطی دوطرفه گوگل شیت | رزومه بین الملل متن باز",
+      "shared_repos": ".github"
     },
     {
       "task_uid": "MR-INFRA-02-TOPO",
@@ -251,7 +260,9 @@
       "depends_on": [],
       "issue_number": 18,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/18",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-INFRA-02-TOPO] به‌روزرسانی گراف توپولوژی ۳۹ مخزن و ساختار پایگاه داده code-graph برای تحلیل وابستگی‌ها | رزومه بین الملل متن باز",
+      "shared_repos": "code-graph"
     },
     {
       "task_uid": "MR-INFRA-03-CI",
@@ -266,7 +277,9 @@
       "depends_on": [],
       "issue_number": 19,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/19",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-INFRA-03-CI] ساخت و استانداردسازی ورک‌فلوهای تست و گیت‌های امنیتی Zero-Override در ci-actions@v2 و security-http3-api | رزومه بین الملل متن باز",
+      "shared_repos": "security-http3-api"
     },
     {
       "task_uid": "MR-INFRA-04-WORKER",
@@ -281,7 +294,9 @@
       "depends_on": [],
       "issue_number": 21,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/21",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-INFRA-04-WORKER] راه‌اندازی موتور توزیع خودکار ساب‌ایشوها از شیت به ۳۹ مخزن و مسیریابی اعلان‌ها در github-bale-router | رزومه بین الملل متن باز",
+      "shared_repos": "task-hub"
     },
     {
       "task_uid": "EP-ALN-00",
@@ -298,7 +313,9 @@
       ],
       "issue_number": 24,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/24",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[EP-ALN-00] اپیک جامع سامانه اتحاد، زمین مشارکتی، خزانه بلاک‌چین و استخرها، مارکت‌پلیس دارایی‌ها و اولین اتحاد VIP | رزومه بین‌الملل متن‌باز",
+      "shared_repos": "ALL-39-REPOS"
     },
     {
       "task_uid": "MR-ALN-01-ALGO",
@@ -315,7 +332,9 @@
       ],
       "issue_number": 25,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/25",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-ALN-01-ALGO] تدوین اسناد علمی و الگوریتم‌های ریاضی اتحاد: سهام‌بندی، وزن رأی، رتبه‌بندی قلمرو و پایش استانداردهای پرمصرف | رزومه بین‌الملل متن‌باز",
+      "shared_repos": "WORLD-OF-METARANG/code-graph"
     },
     {
       "task_uid": "MR-ALN-02-UI",
@@ -332,7 +351,9 @@
       ],
       "issue_number": 26,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/26",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-ALN-02-UI] طراحی دیزاین سیستم جامع اتحاد: مودال React، دایرکتوری Next.js، ویترین مارکت‌پلیس و کیف‌پول خزانه | رزومه بین‌الملل متن‌باز",
+      "shared_repos": "WORLD-OF-METARANG/metarang-media"
     },
     {
       "task_uid": "MR-ALN-03-SPEC",
@@ -350,7 +371,9 @@
       ],
       "issue_number": 27,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/27",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-ALN-03-SPEC] تدوین قرارداد واسط میان‌مخزنی اتحاد (gRPC/REST/ABI) و پروتکل امنیتی Zero-Leak حریم خصوصی | رزومه بین‌الملل متن‌باز",
+      "shared_repos": "WORLD-OF-METARANG/blockchain-abi, WORLD-OF-METARANG/shared-contracts, WORLD-OF-METARANG/shared-sdk"
     },
     {
       "task_uid": "MR-ALN-04-DAO",
@@ -367,7 +390,9 @@
       ],
       "issue_number": 28,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/28",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-ALN-04-DAO] توسعه قراردادهای هوشمند حاکمیت اتحاد، قفل زمین‌های مشارکتی و اعتبارسنجی سطح شهروندی مؤسسان | رزومه بین‌الملل متن‌باز",
+      "shared_repos": "WORLD-OF-METARANG/contracts-sovereign-assets, WORLD-OF-METARANG/contracts-citizen-levels"
     },
     {
       "task_uid": "MR-ALN-05-DEFI",
@@ -385,7 +410,9 @@
       ],
       "issue_number": 29,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/29",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-ALN-05-DEFI] یکپارچه‌سازی خزانه اتحاد با توکن‌های PSC/PSD، استخرهای نقدینگی Uniswap V3 و تقسیم خودکار سود سهام‌داران | رزومه بین‌الملل متن‌باز",
+      "shared_repos": "WORLD-OF-METARANG/token-psc, WORLD-OF-METARANG/token-psd, WORLD-OF-METARANG/blockchain-abi"
     },
     {
       "task_uid": "MR-ALN-06-MARKET",
@@ -403,7 +430,9 @@
       ],
       "issue_number": 30,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/30",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-ALN-06-MARKET] توسعه غرفه مارکت‌پلیس اتحادها جهت فروش پالیگان، ابزار و مدل‌های سه‌بعدی با تسویه به خزانه اتحاد | رزومه بین‌الملل متن‌باز",
+      "shared_repos": "WORLD-OF-METARANG/shop-3d-web, WORLD-OF-METARANG/assets-3d-models"
     },
     {
       "task_uid": "MR-ALN-07-CORE",
@@ -420,7 +449,9 @@
       ],
       "issue_number": 31,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/31",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-ALN-07-CORE] توسعه میکروسرویس هسته اتحاد در Go، اتصال هویت و کیف‌پول در SSO و گارد امنیتی درگاه‌ها | رزومه بین‌الملل متن‌باز",
+      "shared_repos": "WORLD-OF-METARANG/sso-core, WORLD-OF-METARANG/security-http3-api"
     },
     {
       "task_uid": "MR-ALN-08-ADMIN",
@@ -438,7 +469,9 @@
       ],
       "issue_number": 32,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/32",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-ALN-08-ADMIN] توسعه پنل مدیریت کلان اتحادها، ارتقای سطح اتحاد VIP و اجرای احکام دادگاه متارنگ | رزومه بین‌الملل متن‌باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-ALN-09-REACT",
@@ -456,7 +489,9 @@
       ],
       "issue_number": 33,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/33",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-ALN-09-REACT] پیاده‌سازی مودال اختصاصی اتحاد در پرتال React: زمین مشارکتی، سهام، کریپتو/استخر، مارکت‌پلیس و نمودارها | رزومه بین‌الملل متن‌باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-ALN-10-NEXT",
@@ -474,7 +509,9 @@
       ],
       "issue_number": 34,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/34",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-ALN-10-NEXT] افزودن بخش اتحادها به منوی اصلی Next.js، دایرکتوری ۷ زبانه و حفاظت SSR/SEO از اتحادهای مخفی | رزومه بین‌الملل متن‌باز",
+      "shared_repos": "WORLD-OF-METARANG/i18n-engine"
     },
     {
       "task_uid": "MR-ALN-11-MAP",
@@ -492,7 +529,9 @@
       ],
       "issue_number": 35,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/35",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-ALN-11-MAP] نمایش لایه قلمرو اتحادها و شبکه زمین‌های مشارکتی روی نقشه ملی سه‌بعدی با فیلتر حریم خصوصی | رزومه بین‌الملل متن‌باز",
+      "shared_repos": "WORLD-OF-METARANG/map-web, WORLD-OF-METARANG/geo-maps"
     },
     {
       "task_uid": "MR-ALN-12-3D",
@@ -513,7 +552,9 @@
       ],
       "issue_number": 36,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/36",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-ALN-12-3D] پیاده‌سازی احداث بنای اتحاد روی حداقل ۲ زمین مشارکتی و پورتال ورود همگام در دنیای سه‌بعدی یونیتی ۶ | رزومه بین‌الملل متن‌باز",
+      "shared_repos": "WORLD-OF-METARANG/world-3d-server"
     },
     {
       "task_uid": "MR-ALN-13-KNOWLEDGE",
@@ -531,7 +572,9 @@
       ],
       "issue_number": 37,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/37",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-ALN-13-KNOWLEDGE] همگام‌سازی پایگاه دانش اتحاد در انجمن حم (FaqHub) و افزودن ابزار استعلام اتحادهای عمومی به سرور MCP | رزومه بین‌الملل متن‌باز",
+      "shared_repos": "WORLD-OF-METARANG/faqhub-web, WORLD-OF-METARANG/ai-mcp-server, WORLD-OF-METARANG/ai-npc-engine"
     },
     {
       "task_uid": "MR-ALN-14-SEC-VIP",
@@ -559,7 +602,9 @@
       ],
       "issue_number": 38,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/38",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-ALN-14-SEC-VIP] ممیزی امنیتی E2E قراردادهای هوشمند، استخرها و حریم خصوصی اتحاد + تأسیس پایلوت «اولین اتحاد VIP» | رزومه بین‌الملل متن‌باز",
+      "shared_repos": "WORLD-OF-METARANG/security-http3-api, WORLD-OF-METARANG/task-hub"
     },
     {
       "task_uid": "MR-ALN-15-CI-TESTS",
@@ -576,7 +621,9 @@
       ],
       "issue_number": 39,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/39",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-ALN-15-CI-TESTS] توسعه تست‌های خودکار CI/CD و گیت‌های اعتبارسنجی اتحاد در ci-actions@v2 و همگام‌سازی توپولوژی مخازن | رزومه بین‌الملل متن‌باز",
+      "shared_repos": "WORLD-OF-METARANG/repo-topology, WORLD-OF-METARANG/github-bale-router, WORLD-OF-METARANG/.github"
     },
     {
       "task_uid": "MR-ALN-16-AI-MCP",
@@ -593,7 +640,9 @@
       ],
       "issue_number": 40,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/40",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-ALN-16-AI-MCP] آماده‌سازی سرور MCP، گراف کد و پرامپت‌محور کردن مخازن برای تحلیل و توسعه خودکار توسط Gemini CLI | رزومه بین‌الملل متن‌باز",
+      "shared_repos": "WORLD-OF-METARANG/code-graph, WORLD-OF-METARANG/task-hub, WORLD-OF-METARANG/ai-npc-engine"
     },
     {
       "task_uid": "MR-INFRA-06-CONTEXT",
@@ -611,7 +660,9 @@
       ],
       "issue_number": 43,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/43",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-INFRA-06-CONTEXT] تزریق فایل‌های زمینه استاندارد (GEMINI.md) و ساختار دایرکتوری docs/tasks/ در تمام مخازن سازمان | رزومه بین الملل متن باز",
+      "shared_repos": "ALL-39-REPOS"
     },
     {
       "task_uid": "MR-INFRA-07-CONTRACTS",
@@ -637,7 +688,8 @@
         "https://github.com/WORLD-OF-METARANG/i18n-engine/issues/18",
         "https://github.com/WORLD-OF-METARANG/shared-contracts/issues/4",
         "https://github.com/WORLD-OF-METARANG/shared-sdk/issues/2"
-      ]
+      ],
+      "title": "[MR-INFRA-07-CONTRACTS] آماده‌سازی پایپ‌لاین انتشار خودکار ABI و همگام‌سازی کلیدهای ترجمه ۷ زبانه در مخازن مرجع | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "MR-INFRA-08-AUDIT",
@@ -661,7 +713,9 @@
       ],
       "issue_number": 45,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/45",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-INFRA-08-AUDIT] بازرسی نهایی E2E تمام زیرساخت‌ها، تست پایلوت توزیع ساب‌ایشو و صدور مجوز شروع اپیک اتحاد | رزومه بین الملل متن باز",
+      "shared_repos": "WORLD-OF-METARANG/task-hub, WORLD-OF-METARANG/security-http3-api"
     },
     {
       "task_uid": "MR-INFRA-09-TEMPLATES",
@@ -679,7 +733,9 @@
       ],
       "issue_number": 46,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/46",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-INFRA-09-TEMPLATES] توسعه موتور به‌روزرسانی خودکار و تعمیم تمپلیت‌های ثبت تسک در task-hub و ۳۹ مخزن سازمان | رزومه بین‌الملل متن‌باز",
+      "shared_repos": "WORLD-OF-METARANG/.github, ALL-39-REPOS"
     },
     {
       "task_uid": "EP-INFRA-00",
@@ -689,12 +745,14 @@
       "tier": "L4-architect",
       "base_score": 1400,
       "template_version": "v2.3.0",
-      "stage": "scheduled",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [],
       "issue_number": 41,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/41",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[EP-INFRA-00] اپیک پیش‌نیاز آماده‌سازی کامل زیرساخت‌ها، گیت‌های CI/CD، هوش مصنوعی MCP و بازرسی نهایی سازمان پیش از انتشار اپیک اتحاد | رزومه بین‌الملل متن‌باز",
+      "shared_repos": "ALL-39-REPOS"
     },
     {
       "task_uid": "EP-NEXT-QA-00",
@@ -710,7 +768,9 @@
       "issue_number": 47,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/47",
       "source": "google-sheets",
-      "progress_ratio": "3/6"
+      "progress_ratio": "3/6",
+      "title": "[EP-NEXT-QA-00] اپیک استقرار ایجنت هوشمند Jules، خط لوله جامع CI/CD، خودکارسازی تست‌های QA/SEO/Security و همگام‌سازی کشینگ و PPR در web-nextjs | رزومه بین الملل متن باز",
+      "shared_repos": "WORLD-OF-METARANG/ci-actions, WORLD-OF-METARANG/core-microservices, WORLD-OF-METARANG/i18n-engine"
     },
     {
       "task_uid": "MR-NEXT-QA-01",
@@ -726,7 +786,9 @@
       "issue_number": 48,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/48",
       "source": "google-sheets",
-      "progress_ratio": "1/1"
+      "progress_ratio": "1/1",
+      "title": "[MR-NEXT-QA-01] فاز ۱: استانداردسازی محیط ایزوله Jules (.env.example)، راه‌اندازی Vitest/RTL، لایه MSW با پوشش ۱۰۰٪ APIها و خزشگر چندزبانه Playwright | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-NEXT-QA-02A",
@@ -744,7 +806,9 @@
       "issue_number": 49,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/49",
       "source": "google-sheets",
-      "progress_ratio": "1/1"
+      "progress_ratio": "1/1",
+      "title": "[MR-NEXT-QA-02A] فاز ۲ (زیرساب‌ایشو ۲.۱): ایجاد رجیستری مرجع اسکیماهای JSON-LD (src/schemas/json-ld/)، مهاجرت کامل ۳۲ مسیر و یکپارچه‌سازی تولید و تست خودکار | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-NEXT-QA-02B",
@@ -763,7 +827,9 @@
       "issue_number": 50,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/50",
       "source": "google-sheets",
-      "progress_ratio": "1/1"
+      "progress_ratio": "1/1",
+      "title": "[MR-NEXT-QA-02B] فاز ۲: پیاده‌سازی پایپ‌لاین کنترل کیفیت GitHub Actions، ممیزی خودکار کاراکترهای SEO، اعتبارسنج E2E اسکیما (JSON-LD)، axe-core و Lighthouse CI | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-NEXT-QA-03-PPR",
@@ -780,7 +846,9 @@
       ],
       "issue_number": 51,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/51",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-NEXT-QA-03-PPR] فاز ۳: پیاده‌سازی و تست موازی معماری Partial Prerendering (PPR)، کشینگ تگ‌محور و بهینه‌سازی i18n و ماژول‌های سه‌بعدی | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-NEXT-QA-04-API",
@@ -797,7 +865,9 @@
       ],
       "issue_number": 52,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/52",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-NEXT-QA-04-API] فاز ۴: پوشش تست صحت انتشار داده‌های داینامیک API، تاب‌آوری خطاهای Gateway و اتوماسیون تعاملی تمامی ورودی‌ها و فرم‌ها | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-NEXT-QA-05-SEC",
@@ -815,7 +885,9 @@
       ],
       "issue_number": 53,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/53",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-NEXT-QA-05-SEC] فاز ۵: ایمن‌سازی جامع فرانت‌اند، پاکسازی XSS با DOMPurify، هدرهای CSP/HSTS و محافظت HMAC-SHA256 درگاه کش منطبق بر افتا و OWASP ASVS | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-CAL-01-I18N",
@@ -833,7 +905,9 @@
       ],
       "issue_number": 54,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/54",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-CAL-01-I18N] انتقال مدیریت زبان‌ها و موتور ترجمه خودکار رویدادها به i18n-engine + ذخیره‌سازی چندزبانه در Go، SEO نکست و تست اختصاصی ci-actions | رزومه بین الملل متن باز",
+      "shared_repos": "WORLD-OF-METARANG/core-microservices, WORLD-OF-METARANG/admin-panel, WORLD-OF-METARANG/web-nextjs, WORLD-OF-METARANG/ci-actions"
     },
     {
       "task_uid": "MR-CAL-02-HUB-SYNC",
@@ -851,7 +925,9 @@
       ],
       "issue_number": 55,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/55",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-CAL-02-HUB-SYNC] سینک یک‌طرفه task-hub به سرویس رویداد Go + نمایش متخصص گیت‌هاب، امتیاز، لاگ تأخیر/تحویل در Next.js و تست اختصاصی ci-actions | رزومه بین الملل متن باز",
+      "shared_repos": "WORLD-OF-METARANG/task-hub, WORLD-OF-METARANG/github-bale-router, WORLD-OF-METARANG/web-nextjs, WORLD-OF-METARANG/ci-actions"
     },
     {
       "task_uid": "EP-ENTRY-00",
@@ -869,7 +945,9 @@
       ],
       "issue_number": 56,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/56",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[EP-ENTRY-00] اپیک جامع سامانه «ورود به ملک» (gRPC Unary دوطرفه، تیکت ۶۰ ثانیه‌ای، Redis اتمیک، WebGL iframe، Outbox و شاه‌مانیتورینگ) | رزومه بین الملل متن باز",
+      "shared_repos": "WORLD-OF-METARANG/shared-contracts, WORLD-OF-METARANG/core-microservices, WORLD-OF-METARANG/world-3d-server, WORLD-OF-METARANG/app-reactjs, WORLD-OF-METARANG/admin-panel, WORLD-OF-METARANG/ci-actions"
     },
     {
       "task_uid": "MR-ENTRY-01-PROTO",
@@ -887,7 +965,9 @@
       ],
       "issue_number": 57,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/57",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-ENTRY-01-PROTO] تصویب و تولید قرارداد Protobuf (metaverse.integration.v1) در WORLD-OF-METARANG/shared-contracts + mTLS/JWKS، ماتریس Per-RPC و Log Sanitizer | رزومه بین الملل متن باز",
+      "shared_repos": "WORLD-OF-METARANG/core-microservices, WORLD-OF-METARANG/world-3d-server, WORLD-OF-METARANG/ci-actions"
     },
     {
       "task_uid": "MR-ENTRY-02-CORE",
@@ -904,7 +984,9 @@
       ],
       "issue_number": 58,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/58",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-ENTRY-02-CORE] پیاده‌سازی تیکت ۶۰ ثانیه‌ای Ed25519/RS256، اندپوینت ورود به ملک، Outbox رویدادها/قطع نشست، Channel Pool و تست قطعی ۲۰ ثانیه‌ای در ci-actions | رزومه بین الملل متن باز",
+      "shared_repos": "WORLD-OF-METARANG/shared-contracts, WORLD-OF-METARANG/world-3d-server, WORLD-OF-METARANG/ci-actions"
     },
     {
       "task_uid": "MR-ENTRY-03-3DSRV",
@@ -921,7 +1003,9 @@
       ],
       "issue_number": 59,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/59",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-ENTRY-03-3DSRV] درگاه gRPC ورود به ملک در world-3d-server + مصرف اتمیک Redis، صدور launch_code، CSP/CORS، کوئری Stationها، Idempotency و قطع نشست زیر ۱ ثانیه | رزومه بین الملل متن باز",
+      "shared_repos": "WORLD-OF-METARANG/shared-contracts, WORLD-OF-METARANG/core-microservices, WORLD-OF-METARANG/ci-actions"
     },
     {
       "task_uid": "MR-ENTRY-05-MON",
@@ -939,7 +1023,9 @@
       ],
       "issue_number": 61,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/61",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-ENTRY-05-MON] سامانه «شاه‌مانیتورینگ ورودی‌های املاک و محیط‌های سه‌بعدی»: ذخیره و محاسبه نفر-ساعت و فیلتر ISIC در Go + داشبورد نمایشی در admin-panel و تست ci-actions | رزومه بین الملل متن باز",
+      "shared_repos": "WORLD-OF-METARANG/admin-panel, WORLD-OF-METARANG/world-3d-server, WORLD-OF-METARANG/ci-actions"
     },
     {
       "task_uid": "MR-INFRA-05-MCP",
@@ -962,7 +1048,8 @@
       "mirrored_issues": [
         "https://github.com/WORLD-OF-METARANG/ai-mcp-server/issues/10",
         "https://github.com/WORLD-OF-METARANG/code-graph/issues/4"
-      ]
+      ],
+      "title": "[MR-INFRA-05-MCP] تجهیز سرور MCP به ابزارهای تحلیل تسک، قراردادها و گراف کد برای اجرای خودکار توسط Gemini CLI | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "MR-INFRA-11-CI-GOV",
@@ -979,7 +1066,9 @@
       ],
       "issue_number": 63,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/63",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-INFRA-11-CI-GOV] ارتقای زنجیره ابزار امنیتی Go (GOTOOLCHAIN=auto) و مکانیزم تایید خودکار Governance App روی PRهای ۱۰۰٪ سبز | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-INFRA-10-MEDIA-BALE",
@@ -996,7 +1085,9 @@
       ],
       "issue_number": 64,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/64",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-INFRA-10-MEDIA-BALE] حذف اسپم کامیت‌های خودکار در بله، استانداردسازی ۱۶ دسته دیسکاشن دوزبانه SEO/GEO (JSON-LD & llms.txt)، لینک بازگشتی و موتور انتشار مرحله‌ای ۱۰ دقیقه‌ای | رزومه بین الملل متن باز",
+      "shared_repos": "WORLD-OF-METARANG/metarang-media, WORLD-OF-METARANG/task-hub"
     },
     {
       "task_uid": "MR-INFRA-12-DEEP-DISC",
@@ -1014,7 +1105,9 @@
       ],
       "issue_number": 68,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/68",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-INFRA-12-DEEP-DISC] موتور سنتز مستندمحور دیسکاشن‌های عمیق دوزبانه (>۳۵۰ کلمه بدون سقف و بدون اسپم کلمات) از ۵ منبع گیت‌هاب با Gemini API و ارتقای درجا دیسکاشن‌های منتشرشده | رزومه بین الملل متن باز",
+      "shared_repos": "WORLD-OF-METARANG/metarang-media"
     },
     {
       "task_uid": "MR-INFRA-13-SHEET-LOCK",
@@ -1031,7 +1124,9 @@
       ],
       "issue_number": 70,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/70",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-INFRA-13-SHEET-LOCK] مسدودسازی موقت انتشار دیسکاشن از گوگل شیت (HTTP 423 Gate) و همگام‌ساز یک‌طرفه ذخیره کامل ۸۵+ دیسکاشن در شیت برای تیم رسانه | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-INFRA-14-MEDIA-BROADCAST",
@@ -1049,7 +1144,9 @@
       ],
       "issue_number": 72,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/72",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-INFRA-14-MEDIA-BROADCAST] درج نام شیت مرکزی، شماره سطر و مختصات دقیق سلول‌ها (A1 Notation) در بسته خبری ربات رسانه بله و بازپخش کنترل‌شده | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-INFRA-15-BALE-22COL",
@@ -1066,7 +1163,9 @@
       ],
       "issue_number": 73,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/73",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-INFRA-15-BALE-22COL] ارتقای پیام ربات رسانه بله به ساختار ۲۲ ستونی شیت مرکزی (افزودن ستون T یوتیوب و ستون U دانشگاه متاورس) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "EP-ORG-AUDIT-00",
@@ -1087,7 +1186,8 @@
       "title": "[EP-ORG-AUDIT-00] اپیک بازرسی خودکار و مستمر ۳۹ مخزن، تحلیل ارتباطات عملیاتی میان‌مخزنی و صدور خودکار ایشوهای خطا و پیشنهاد توسعه در task-hub | رزومه بین الملل متن باز",
       "assignee_github": "hosseinqadiri",
       "citizen_id": "HM-2000001",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "shared_repos": "ALL-39-REPOS"
     },
     {
       "task_uid": "MR-AUDIT-01-ENGINE",
@@ -1108,7 +1208,8 @@
       "title": "[MR-AUDIT-01-ENGINE] موتور بازرسی خودکار ۳۱۲ شاخص در ۳۹ مخزن، ممیزی قراردادهای میان‌مخزنی، مهر نسخه بازرسی و صدور خودکار ایشوهای رفع خطا و توسعه | رزومه بین الملل متن باز",
       "assignee_github": "hosseinqadiri",
       "citizen_id": "HM-2000001",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-AUDIT-REM-01",
@@ -1129,7 +1230,8 @@
       "title": "[MR-AUDIT-REM-01] رفع خطاها و ارتقای استاندارد شاخه «3D Marketplace & Assets» (3 مخزن — AUDIT-v2026.12.18-R1) | رزومه بین الملل متن باز",
       "assignee_github": "hosseinqadiri",
       "citizen_id": "HM-2000001",
-      "hub_status": "IN_HUB"
+      "hub_status": "IN_HUB",
+      "shared_repos": "WORLD-OF-METARANG/shop-3d-api, WORLD-OF-METARANG/assets-3d-models"
     },
     {
       "task_uid": "MR-AUDIT-REM-02",
@@ -1150,7 +1252,8 @@
       "title": "[MR-AUDIT-REM-02] رفع خطاها و ارتقای استاندارد شاخه «Core Backend, SSO & API Security» (5 مخزن — AUDIT-v2026.12.18-R1) | رزومه بین الملل متن باز",
       "assignee_github": "hosseinqadiri",
       "citizen_id": "HM-2000001",
-      "hub_status": "IN_HUB"
+      "hub_status": "IN_HUB",
+      "shared_repos": "WORLD-OF-METARANG/core-microservices, WORLD-OF-METARANG/sso-core, WORLD-OF-METARANG/admin-panel, WORLD-OF-METARANG/security-http3-api"
     },
     {
       "task_uid": "MR-AUDIT-REM-03",
@@ -1171,7 +1274,8 @@
       "title": "[MR-AUDIT-REM-03] رفع خطاها و ارتقای استاندارد شاخه «DevSecOps & Git Governance» (3 مخزن — AUDIT-v2026.12.18-R1) | رزومه بین الملل متن باز",
       "assignee_github": "hosseinqadiri",
       "citizen_id": "HM-2000001",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "shared_repos": "WORLD-OF-METARANG/ci-actions, WORLD-OF-METARANG/github-bale-router"
     },
     {
       "task_uid": "MR-AUDIT-REM-04",
@@ -1192,7 +1296,8 @@
       "title": "[MR-AUDIT-REM-04] رفع خطاها و ارتقای استاندارد شاخه «Knowledge Base, AI & Media» (5 مخزن — AUDIT-v2026.12.18-R1) | رزومه بین الملل متن باز",
       "assignee_github": "hosseinqadiri",
       "citizen_id": "HM-2000001",
-      "hub_status": "IN_HUB"
+      "hub_status": "IN_HUB",
+      "shared_repos": "WORLD-OF-METARANG/faqhub-api, WORLD-OF-METARANG/ai-mcp-server, WORLD-OF-METARANG/ai-npc-engine, WORLD-OF-METARANG/metarang-media"
     },
     {
       "task_uid": "MR-AUDIT-REM-05",
@@ -1213,7 +1318,8 @@
       "title": "[MR-AUDIT-REM-05] رفع خطاها و ارتقای استاندارد شاخه «Task, Algorithms & Code Graph» (7 مخزن — AUDIT-v2026.12.18-R1) | رزومه بین الملل متن باز",
       "assignee_github": "hosseinqadiri",
       "citizen_id": "HM-2000001",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "shared_repos": "WORLD-OF-METARANG/repo-topology, WORLD-OF-METARANG/core-algorithms, WORLD-OF-METARANG/code-graph, WORLD-OF-METARANG/shared-contracts, WORLD-OF-METARANG/shared-sdk, WORLD-OF-METARANG/executive-specs"
     },
     {
       "task_uid": "MR-AUDIT-REM-06",
@@ -1234,7 +1340,8 @@
       "title": "[MR-AUDIT-REM-06] رفع خطاها و ارتقای استاندارد شاخه «UI/UX, Frontend & i18n» (4 مخزن — AUDIT-v2026.12.18-R1) | رزومه بین الملل متن باز",
       "assignee_github": "hosseinqadiri",
       "citizen_id": "HM-2000001",
-      "hub_status": "IN_HUB"
+      "hub_status": "IN_HUB",
+      "shared_repos": "WORLD-OF-METARANG/app-reactjs, WORLD-OF-METARANG/i18n-engine, WORLD-OF-METARANG/ui-ux"
     },
     {
       "task_uid": "MR-AUDIT-REM-07",
@@ -1255,7 +1362,8 @@
       "title": "[MR-AUDIT-REM-07] رفع خطاها و ارتقای استاندارد شاخه «Unity 3D World & National GIS Map» (5 مخزن — AUDIT-v2026.12.18-R1) | رزومه بین الملل متن باز",
       "assignee_github": "hosseinqadiri",
       "citizen_id": "HM-2000001",
-      "hub_status": "IN_HUB"
+      "hub_status": "IN_HUB",
+      "shared_repos": "WORLD-OF-METARANG/map-api, WORLD-OF-METARANG/world-3d-client, WORLD-OF-METARANG/world-3d-server, WORLD-OF-METARANG/geo-maps"
     },
     {
       "task_uid": "MR-AUDIT-REM-08",
@@ -1276,7 +1384,8 @@
       "title": "[MR-AUDIT-REM-08] رفع خطاها و ارتقای استاندارد شاخه «Web3, Blockchain & DeFi» (7 مخزن — AUDIT-v2026.12.18-R1) | رزومه بین الملل متن باز",
       "assignee_github": "hosseinqadiri",
       "citizen_id": "HM-2000001",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "shared_repos": "WORLD-OF-METARANG/token-psd, WORLD-OF-METARANG/contracts-citizen-levels, WORLD-OF-METARANG/contracts-sovereign-assets, WORLD-OF-METARANG/defi-uniswap-liquidity, WORLD-OF-METARANG/blockchain-abi, WORLD-OF-METARANG/dao-governance"
     },
     {
       "task_uid": "MR-INFRA-16-CRON-VERIFY",
@@ -1297,7 +1406,8 @@
       "title": "[MR-INFRA-16-CRON-VERIFY] هم‌ترازسازی کامل ۲۶ دیسکاشن زنده با سطرهای ۲ تا ۲۷ شیت مرکزی و تضمین اجرای تیک ۱۰ دقیقه‌ای انتشار در گروه رسانه | رزومه بین الملل متن باز",
       "assignee_github": "hosseinqadiri",
       "citizen_id": "HM-2000001",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-AUDIT-03-BALE-RECEIPTS",
@@ -1318,7 +1428,8 @@
       "title": "[MR-AUDIT-03-BALE-RECEIPTS] ثبت رسید قطعی تحویل پیام به سرور بله در KV، اندپوینت امن بازرسی /audit/bale-receipts و مسیردهی گروه بازرسی زیرساخت (6129972728) | رزومه بین الملل متن باز",
       "assignee_github": "hosseinqadiri",
       "citizen_id": "HM-2000001",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-AUDIT-02-REPO-BOOTSTRAP",
@@ -1339,7 +1450,8 @@
       "title": "[MR-AUDIT-02-REPO-BOOTSTRAP] استقرار مخزن دوصفحه‌ای WORLD-OF-METARANG/audit-engine (۴۰۰ شاخص ساختاری + ۸ کاوشگر فرآیندی)، موتور خودترمیمی ضددومینو و اتصال گروه بله بازرسی زیرساخت | رزومه بین الملل متن باز",
       "assignee_github": "hosseinqadiri",
       "citizen_id": "HM-2000001",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "shared_repos": "WORLD-OF-METARANG/audit-engine"
     },
     {
       "task_uid": "MR-AUDIT-04-TITLE-SYNC",
@@ -1360,7 +1472,8 @@
       "title": "[MR-AUDIT-04-TITLE-SYNC] همگام‌سازی خودترمیمی عناوین دوزبانه فارسی و انگلیسی دیسکاشن‌های #67 تا #102 در فایل صف گوگل شیت مرکزی | رزومه بین الملل متن باز",
       "assignee_github": "hosseinqadiri",
       "citizen_id": "HM-2000001",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-AUDIT-05-RESUME-CI-FIX",
@@ -1381,7 +1494,8 @@
       "title": "[MR-AUDIT-05-RESUME-CI-FIX] یکسان‌سازی کلیدهای REPO-040 در repo-registry و افزودن قفل Concurrency و Rebase به ورک‌فلو بازسازی رزومه‌ها | رزومه بین الملل متن باز",
       "assignee_github": "hosseinqadiri",
       "citizen_id": "HM-2000001",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-INFRA-17-MEDIA-AUTO-ENQUEUE",
@@ -1402,7 +1516,8 @@
       "title": "[MR-INFRA-17-MEDIA-AUTO-ENQUEUE] ثبت ۱۷ بسته خبری زیرساخت بازرسی و تسک‌های جدید در صف شیت رسانه (سطرهای ۹۵ تا ۱۱۱) و فعال‌سازی تزریق خودکار رویدادهای آتی به صف ۱۰ دقیقه‌ای | رزومه بین الملل متن باز",
       "assignee_github": "hosseinqadiri",
       "citizen_id": "HM-2000001",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-INFRA-18-BALE-DEDUP",
@@ -1423,7 +1538,8 @@
       "title": "[MR-INFRA-18-BALE-DEDUP] حذف ارسال تکراری پیام‌های انتشار نسخه و ورک‌فلو در روتر بله با قفل معنایی هم‌زمان (In-Memory Isolate + KV Content Hash) | رزومه بین الملل متن باز",
       "assignee_github": "hosseinqadiri",
       "citizen_id": "HM-2000001",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "EP-README-SYNC-00",
@@ -1444,7 +1560,8 @@
       "title": "[EP-README-SYNC-00] اپیک اتوماسیون چرخه‌ای ۷+N زبانه README.md مخازن از audit-engine، میکرودیتای Schema.org و درج خودکار نسخه بازرسی | رزومه بین الملل متن باز",
       "assignee_github": "hosseinqadiri",
       "citizen_id": "HM-2000001",
-      "hub_status": "IN_HUB"
+      "hub_status": "IN_HUB",
+      "shared_repos": "WORLD-OF-METARANG/i18n-engine, ALL-40-REPOS"
     },
     {
       "task_uid": "MR-README-01-WAVE1",
@@ -1461,7 +1578,9 @@
       ],
       "issue_number": 98,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/98",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-README-01-WAVE1] اجرای موج 1 اتوماسیون ۷ زبانه README.md، میکرودیتای Schema.org و بج بازرسی (12 مخزن) | رزومه بین الملل متن باز",
+      "shared_repos": "WORLD-OF-METARANG/task-hub, WORLD-OF-METARANG/.github, WORLD-OF-METARANG/ci-actions, WORLD-OF-METARANG/github-bale-router, WORLD-OF-METARANG/i18n-engine, WORLD-OF-METARANG/shared-contracts, WORLD-OF-METARANG/shared-sdk, WORLD-OF-METARANG/blockchain-abi, WORLD-OF-METARANG/code-graph, WORLD-OF-METARANG/executive-specs, WORLD-OF-METARANG/metarang-media"
     },
     {
       "task_uid": "MR-README-00-INTEL-MESH",
@@ -1478,7 +1597,9 @@
       ],
       "issue_number": 100,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/100",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-README-00-INTEL-MESH] استقرار شبکه یکپارچه کالبدشکافی ۴۰ مخزن، سرور محلی/لبه MCP برای Gemini CLI و بایگانی چندبعدی تحلیل‌ها در مخازن حاکمیتی | رزومه بین الملل متن باز",
+      "shared_repos": "WORLD-OF-METARANG/ai-mcp-server, WORLD-OF-METARANG/code-graph, WORLD-OF-METARANG/executive-specs, WORLD-OF-METARANG/metarang-media"
     },
     {
       "task_uid": "MR-README-02-WAVE2",
@@ -1499,7 +1620,8 @@
       "title": "[MR-README-02-WAVE2] اجرای موج 2 اتوماسیون ۷ زبانه README.md، میکرودیتای Schema.org و بج بازرسی (Stage 2 & Stage 4+) | رزومه بین الملل متن باز",
       "assignee_github": "hosseinqadiri",
       "citizen_id": "HM-2000001",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "shared_repos": "WORLD-OF-METARANG/core-algorithms, WORLD-OF-METARANG/i18n-engine, WORLD-OF-METARANG/ui-ux"
     },
     {
       "task_uid": "MR-XP-BALE-NOTIFY-01",
@@ -1518,7 +1640,8 @@
       "title": "[MR-XP-BALE-NOTIFY-01] پیاده‌سازی اعلان غنی و امضاشده واریز امتیاز XP و رزومه در گروه بله هر مخزن (11 فیلد، RPC + HMAC-SHA256) | رزومه بین الملل متن باز",
       "assignee_github": "hosseinqadiri",
       "citizen_id": "HM-2000001",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "shared_repos": "WORLD-OF-METARANG/github-bale-router"
     },
     {
       "task_uid": "MR-GOV-OPS-HARDEN-01",
@@ -1533,7 +1656,9 @@
       "depends_on": [],
       "issue_number": 104,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/104",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-GOV-OPS-HARDEN-01] بهینه‌سازی بحرانی مصرف KV روتر بله، رفع خطای 1010، اصلاح نگاشت شاخه علمی ۴۰ مخزن، برچسب‌گذاری خودکار تاکسونومی و همگام‌سازی شیت مرکزی | رزومه بین الملل متن باز",
+      "shared_repos": "github-bale-router,audit-engine"
     },
     {
       "task_uid": "MR-README-03-WAVE3",
@@ -1550,7 +1675,9 @@
       ],
       "issue_number": 106,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/106",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-README-03-WAVE3] اجرای موج 3 اتوماسیون ۷ زبانه README.md، میکرودیتای Schema.org و بج بازرسی (Backend, AI/MCP, Spatial/GIS & Web3) | رزومه بین الملل متن باز",
+      "shared_repos": "WORLD-OF-METARANG/sso-core, WORLD-OF-METARANG/core-microservices, WORLD-OF-METARANG/shop-3d-api, WORLD-OF-METARANG/faqhub-api, WORLD-OF-METARANG/security-http3-api, WORLD-OF-METARANG/ai-mcp-server, WORLD-OF-METARANG/code-graph, WORLD-OF-METARANG/ai-npc-engine, WORLD-OF-METARANG/metarang-media"
     },
     {
       "task_uid": "MR-SHEETS-SYNC-01",
@@ -1567,7 +1694,8 @@
       ],
       "issue_number": 107,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/107",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-SHEETS-SYNC-01] همگام‌سازی اسکریپت اعتبارسنجی‌شده ۶ تبه گوگل شیت با گاردهای مالکیت، انطباق DataValidation و حفظ فرمول‌ها | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "MR-SSO-SEC-01",
@@ -1582,7 +1710,9 @@
       "depends_on": [],
       "issue_number": 108,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/108",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-SSO-SEC-01] حذف اضطراری دامپ‌های دیتابیس MySQL از تاریخچه گیت sso-core، چرخش کلیدهای OAuth و نصب گیت مسدودساز نشت داده | رزومه بین الملل متن باز",
+      "shared_repos": "WORLD-OF-METARANG/sso-web, WORLD-OF-METARANG/core-microservices, WORLD-OF-METARANG/admin-panel, WORLD-OF-METARANG/faqhub-api, WORLD-OF-METARANG/shop-3d-api"
     },
     {
       "task_uid": "MR-RESUME-PILOT-01",
@@ -1597,7 +1727,9 @@
       "depends_on": [],
       "issue_number": 112,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/112",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-RESUME-PILOT-01] پیاده‌سازی پایلوت موتور رزومه تاریخی، کارنامه پاسخگویی (+/- XP رنگی)، پروفایل‌های Unclaimed و کارت تجمیعی بله روی مخزن web-nextjs | رزومه بین الملل متن باز",
+      "shared_repos": "WORLD-OF-METARANG/github-bale-router"
     },
     {
       "task_uid": "MR-GOV-DYNAMIC-N-01",
@@ -1612,7 +1744,10 @@
       "depends_on": [],
       "issue_number": 114,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/114",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000001",
+      "title": "[MR-GOV-DYNAMIC-N-01] ارتقای اسکیمای پویا N-Repository (40->500+)، قالب [IDEA-RFC]، ۷ متریک حاکمیتی و استخراج موازی ۴۰ مخزن | رزومه بین الملل متن باز",
+      "shared_repos": "audit-engine, code-graph, executive-specs"
     },
     {
       "task_uid": "MR-KV-SHIELD-01",
@@ -1629,7 +1764,8 @@
       ],
       "issue_number": 116,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/116",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-KV-SHIELD-01] بهینه‌سازی صفر-مصرف KV در task-hub/worker، فیلتر ۳۰ دقیقه‌ای stale-run در github-bale-router و رفع خطای استقرار ai-mcp-server | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "MR-DOCS-AUTOSYNC-01",
@@ -1646,7 +1782,8 @@
       ],
       "issue_number": 118,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/118",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-DOCS-AUTOSYNC-01] پیاده‌سازی گیت Docs-Only در ci-actions، محافظ ضد-رگرسیون README در PRهای عقب‌مانده، سینک خودکار مستندات پس از مرج و هم‌ترازی nextjs-suites | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "MR-README-PARITY-FIX-01",
@@ -1663,7 +1800,8 @@
       ],
       "issue_number": 119,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/119",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-README-PARITY-FIX-01] اصلاح تگ بسته Schema.org <div>، استانداردسازی هدر ۷ زبانه و METARANG-DOC-REV و بروزرسانی README ریشه مخزن .github | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "MR-ARBITRATION-GATE-AND-MEDIA-FIX-01",
@@ -1678,7 +1816,9 @@
       "depends_on": [],
       "issue_number": 120,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/120",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-ARBITRATION-GATE-AND-MEDIA-FIX-01] رفع توقف صف رسانه پس از دیسکاشن #140، بستن هشدارهای Semgrep در ci-actions، افزودن شورای ۵ داور حاکمیتی (Veto) و نقشه راه دائو حد تأثیر | رزومه بین الملل متن باز",
+      "shared_repos": "ci-actions,github-bale-router"
     },
     {
       "task_uid": "EP-ORG-PROJECTS-PORTAL-00",
@@ -1693,7 +1833,8 @@
       "depends_on": [],
       "issue_number": 121,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/121",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[EP-ORG-PROJECTS-PORTAL-00] توسعه زیرساخت اتوماسیون، رابط کاربری اختصاصی و کاوشگر تحلیلی چندمخاطبه پروژه‌های ارگانیزیشن با بروزرسانی خودکار مخازن حاکمیتی | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "MR-BALE-DYNAMIC-UI-AND-KV-FAILSAFE-01",
@@ -1710,7 +1851,9 @@
       ],
       "issue_number": 122,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/122",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-BALE-DYNAMIC-UI-AND-KV-FAILSAFE-01] توسعه رابط کاربری تعاملی ۳ ربات بله، تمپلیت‌ها و فیلدساز سفارشی اعلان گروه‌ها به همراه سپر SafeKV ضدقطعی سهمیه | رزومه بین الملل متن باز",
+      "shared_repos": "task-hub"
     },
     {
       "task_uid": "MR-MEDIA-DEDUP-AND-REGRESSION-GUARD-01",
@@ -1727,7 +1870,9 @@
       ],
       "issue_number": 124,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/124",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-MEDIA-DEDUP-AND-REGRESSION-GUARD-01] رفع ارسال دوگانه بسته خبری رسانه (دیسکاشن #144)، یکسان‌سازی قالب سلول‌محور شیت و الزام تست رگرسیون در گیت داوری | رزومه بین الملل متن باز",
+      "shared_repos": "github-bale-router,ci-actions"
     },
     {
       "task_uid": "EP-MFL-CORE-00",
@@ -1742,7 +1887,8 @@
       "depends_on": [],
       "issue_number": 127,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/127",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[EP-MFL-CORE-00] اپیک مرکزی استخراج اشتراکات شاخه MFL و تکثیر تصاعدی (۲ ← ۴ ← ۱۶) تسک‌های رفع گلوگاه‌های بازرسی در ۴۱ مخزن | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "MR-ARB-CHRONOLOGICAL-BILINGUAL-01",
@@ -1759,7 +1905,9 @@
       ],
       "issue_number": 129,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/129",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-ARB-CHRONOLOGICAL-BILINGUAL-01] ارتقای باکس‌های زمانیِ الحاقی (Append-Only) و دوزبانه شورای داوری حاکمیتی (VETO/APPROVE) بدون ویرایش نظرات قبلی | رزومه بین الملل متن باز",
+      "shared_repos": "core-microservices"
     },
     {
       "task_uid": "MR-AUDIT-REM-09",
@@ -1776,7 +1924,8 @@
       ],
       "issue_number": 131,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/131",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-AUDIT-REM-09] رفع خطاها و ارتقای استاندارد شاخه «Autonomous Audit Engine & Compliance Vault» (audit-engine — REPO-040 · AUDIT-v2026.12.19-R3) | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "MR-FIX-TASKHU-SEC-TH-03",
@@ -1793,7 +1942,8 @@
       ],
       "issue_number": 132,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/132",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-FIX-TASKHU-SEC-TH-03] رفع یافته ممیزی SEC-TH-03 (بالا (HIGH)) در task-hub / Tier-0 `task-hub` completely omits the `security-gate` job (`reusable-security-gate | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "MR-FIX-TASKHU-SEC-TH-05",
@@ -1810,7 +1960,8 @@
       ],
       "issue_number": 133,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/133",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-FIX-TASKHU-SEC-TH-05] رفع یافته ممیزی SEC-TH-05 (متوسط (MEDIUM)) در task-hub / `metarang | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "MR-WN-01-LOCK-INSPECTOR",
@@ -3918,7 +4069,9 @@
       "issue_number": 279,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/279",
       "source": "google-sheets",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "title": "[BUG] [MR-FIX-CODEGR-SEC-CG-01] Harden code-graph KV rateLimiter against fail-open NaN limits and concurrent bypass (SEC-CG-01) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-FIX-CODEGR-SEC-CG-03",
@@ -3938,7 +4091,9 @@
       ],
       "sub_issue_url": "https://github.com/WORLD-OF-METARANG/code-graph/issues/15",
       "sub_issue_number": 15,
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "title": "[BUG] [MR-FIX-CODEGR-SEC-CG-03] Sanitize FTS5 MATCH tokens & fix query filter semantics in d1Queries.ts while preserving ALG-AI-02 AST lock (SEC-CG-03) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-FIX-CODEGR-SEC-CG-04",
@@ -3956,7 +4111,9 @@
       "issue_number": 281,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/281",
       "source": "google-sheets",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "title": "[BUG] [MR-FIX-CODEGR-SEC-CG-04] Enforce fail-closed bearer authentication, input bounds & contextGovernor budgets on CodeGraphRPC gateway (SEC-CG-04) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-FIX-CODEGR-SEC-CG-05",
@@ -3974,7 +4131,9 @@
       "issue_number": 282,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/282",
       "source": "google-sheets",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "title": "[BUG] [MR-FIX-CODEGR-SEC-CG-05] Block symlink escape and arbitrary outside-root file reads in Go AST scanner (SEC-CG-05) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-FIX-AIMCPS-SEC-MCP-03",
@@ -4334,7 +4493,9 @@
       "issue_number": 274,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/274",
       "source": "google-sheets",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "title": "[BUG] [MR-FIX-COREAL-SEC-CA-01] Replace 3-line stubs across 8 core-algorithms domain folders with formal mathematical specifications (SEC-CA-01) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-FIX-COREAL-SEC-CA-02",
@@ -4352,7 +4513,9 @@
       "issue_number": 275,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/275",
       "source": "google-sheets",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "title": "[BUG] [MR-FIX-COREAL-SEC-CA-02] Add executable mathematical proof & boundary test verification for Had-e-Tasar and 3D spatial algorithms (SEC-CA-02) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-FIX-COREAL-SEC-CA-03",
@@ -5396,7 +5559,9 @@
       "issue_number": 283,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/283",
       "source": "google-sheets",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "title": "[BUG] [MR-FIX-CODEGR-SEC-CG-06] Eliminate inline gosec G304 bypass annotations via safe root-confined file readers in Go indexer (SEC-CG-06) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-FIX-DEFIUN-SEC-DEFI-03",
@@ -5677,7 +5842,9 @@
       "depends_on": [],
       "issue_number": 139,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/139",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-STAGE1-CROSSREPO-ARBITER-TH04-AND-DOSSIER-LINKS] ارتقای شورای داوری با داور عدم تداخل مخازن مصرف‌کننده (Next/React/Unity)، رفع بن‌بست TH-04، اصلاح لینک‌های FORENSIC_DOSSIER و ممیزی سلامت موج ۱ | رزومه بین الملل متن باز",
+      "shared_repos": "audit-engine,ci-actions,github-bale-router"
     },
     {
       "task_uid": "MR-STAGE2-LIVING-CONSTITUTION-AND-CORE-ALGORITHMS",
@@ -5692,7 +5859,9 @@
       "depends_on": [],
       "issue_number": 141,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/141",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-STAGE2-LIVING-CONSTITUTION-AND-CORE-ALGORITHMS] استقرار قانون اساسی زنده خودکاشف (Preflight & MCP Context) و استخراج، طبقه‌بندی و پایش خودکار الگوریتم‌های ۴۱ مخزن در core-algorithms | رزومه بین الملل متن باز",
+      "shared_repos": "executive-specs,core-algorithms,ci-actions,ai-mcp-server,task-hub,repo-topology"
     },
     {
       "task_uid": "MR-PATH1-STEP1-KV-SHIELD-AND-GOV-STAGE11",
@@ -5707,7 +5876,9 @@
       "depends_on": [],
       "issue_number": 145,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/145",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-PATH1-STEP1-KV-SHIELD-AND-GOV-STAGE11] Cloudflare KV Write-Quota Shield, Media Card Formatter Fix, Living Constitution GOV-STAGE-11 (TH-05/AUD-05/CI-05), k6 Auth Suite & Clean Staging Alignment | رزومه بین الملل متن باز",
+      "shared_repos": "github-bale-router,executive-specs,ci-actions,audit-engine,task-hub,web-nextjs,map-api,map-web,core-microservices,sso-core"
     },
     {
       "task_uid": "MR-PATH1-STEP2-RCA-COMMENT-TO-MILESTONE-ENGINE",
@@ -5722,7 +5893,9 @@
       "depends_on": [],
       "issue_number": 147,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/147",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-PATH1-STEP2-RCA-COMMENT-TO-MILESTONE-ENGINE] Living Constitution GOV-RCA-12, Privacy-Safe 1405 Citizen-ID Roster & Autonomous Comment-to-Milestone RCA Engine | رزومه بین الملل متن باز",
+      "shared_repos": "executive-specs,task-hub"
     },
     {
       "task_uid": "MR-RCA-WEB-NEXTJS-224",
@@ -5737,7 +5910,9 @@
       "depends_on": [],
       "issue_number": 149,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/149",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-RCA-WEB-NEXTJS-224] RCA (P0): عدم لاگین در پنل اخبار و مقالات | رزومه بین الملل متن باز",
+      "shared_repos": "core-microservices,sso-core,web-nextjs"
     },
     {
       "task_uid": "MR-RCA-WEB-NEXTJS-223",
@@ -5752,7 +5927,9 @@
       "depends_on": [],
       "issue_number": 150,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/150",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-RCA-WEB-NEXTJS-223] RCA (P1): عدم بروزرسانی تصویر رویداد | رزومه بین الملل متن باز",
+      "shared_repos": "core-microservices,web-nextjs"
     },
     {
       "task_uid": "MR-PATH1-STEP3-ZERO-HARDCODE-10TAB-SHEETS-AND-ABOUT-SCHEMA",
@@ -5767,7 +5944,9 @@
       "depends_on": [],
       "issue_number": 152,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/152",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-PATH1-STEP3-ZERO-HARDCODE-10TAB-SHEETS-AND-ABOUT-SCHEMA] Ratified Domain Parameters (B2-01..12), AE-MOD-01..04, Zero-KV Bale Sheets Health, Bilingual About Schema & 10-Tab Master Sheet Automation | رزومه بین الملل متن باز",
+      "shared_repos": "executive-specs,audit-engine,ci-actions,github-bale-router,task-hub"
     },
     {
       "task_uid": "MR-PATH1-STEP4-41REPO-7LANG-README-GEMINI-AND-ABOUT-SYNC",
@@ -5782,7 +5961,9 @@
       "depends_on": [],
       "issue_number": 154,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/154",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-PATH1-STEP4-41REPO-7LANG-README-GEMINI-AND-ABOUT-SYNC] Operational Log Fixes, Docs-Only Scoped CI Gate, Dynamic GitHub About Sync & 7-Language README/GEMINI Governance Graph Rollout | رزومه بین الملل متن باز",
+      "shared_repos": "core-algorithms,github-bale-router,ci-actions,task-hub"
     },
     {
       "task_uid": "MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION",
@@ -5797,7 +5978,9 @@
       "depends_on": [],
       "issue_number": 158,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/158",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-PATH1-STEP4B-GOVERNANCE-STABILIZATION-AND-XP-RECALIBRATION] Governance CI Stabilization, Dual-Veto & KV Ring Dedup, 4 Bale Workgroups, Multi-Repo XP Cap (Option A) & Hist-KPI (Option B) | رزومه بین الملل متن باز",
+      "shared_repos": "ci-actions,github-bale-router,task-hub,multiverse-foundation"
     },
     {
       "task_uid": "MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE",
@@ -5812,7 +5995,9 @@
       "depends_on": [],
       "issue_number": 160,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/160",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE] Control-Plane Closure: task-hub Rebuild Unstaged Diff Fix, ci-actions GH006 PR Fallback, Dependabot Governance, Bale Storm Coalescing & 41-Repo v2.5+ Caller Rollout | رزومه بین الملل متن باز",
+      "shared_repos": "task-hub,ci-actions,github-bale-router,contracts-sovereign-assets"
     },
     {
       "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-A",
@@ -5827,7 +6012,9 @@
       "depends_on": [],
       "issue_number": 163,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/163",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-PATH1-GOV-CLOSURE-WAVE-A] Atomic Governance Control-Plane Remediation Wave A (GAP-GOV-001..022, AI-429-CASCADE & 41-Repo Branch Protection) | رزومه بین الملل متن باز",
+      "shared_repos": "executive-specs,audit-engine,ci-actions,github-bale-router,task-hub,.github"
     },
     {
       "task_uid": "MR-RCA-CORE-MICROSERVICES-183",
@@ -5842,7 +6029,9 @@
       "depends_on": [],
       "issue_number": 164,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/164",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-RCA-CORE-MICROSERVICES-183] RCA (P0): [Architecture/gRPC] تعریف قرارداد مشترک Protobuf، زیرساخت امنیت mTLS و مدیریت Channelهای د | رزومه بین الملل متن باز",
+      "shared_repos": "admin-panel,core-microservices"
     },
     {
       "task_uid": "MR-RCA-CORE-ALGORITHMS-4",
@@ -5858,7 +6047,9 @@
       "issue_number": 165,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/165",
       "source": "google-sheets",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "title": "[MR-RCA-CORE-ALGORITHMS-4] RCA (P0): [ALG-XX] [ALG-04/05/02] User Scoring & 13-Tier Citizenship, Family Dynasty & Minors, and B | رزومه بین الملل متن باز",
+      "shared_repos": "admin-panel,core-algorithms"
     },
     {
       "task_uid": "MR-RCA-CORE-ALGORITHMS-5",
@@ -5873,7 +6064,9 @@
       "depends_on": [],
       "issue_number": 166,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/166",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-RCA-CORE-ALGORITHMS-5] RCA (P1): [CI-ALERT] Persistent Workflow Failure on core-algorithms (Run #17) | رزومه بین الملل متن باز",
+      "shared_repos": "core-algorithms"
     },
     {
       "task_uid": "MR-PATH1-GOV-CLOSURE-WAVE-B",
@@ -5888,7 +6081,9 @@
       "depends_on": [],
       "issue_number": 168,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/168",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-PATH1-GOV-CLOSURE-WAVE-B] Atomic Governance Control-Plane Remediation Wave B & Final Zero-Gap Verification (GAP-GOV-010,013..021) | رزومه بین الملل متن باز",
+      "shared_repos": "executive-specs,ci-actions,audit-engine,github-bale-router,repo-topology,code-graph,task-hub,core-algorithms,.github,multiverse-foundation"
     },
     {
       "task_uid": "MR-RCA-I18N-ENGINE-36",
@@ -5903,7 +6098,9 @@
       "depends_on": [],
       "issue_number": 170,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/170",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-RCA-I18N-ENGINE-36] RCA (P0): [SEO] ایجاد Unique ID مستقل برای Title و Description صفحات مقالات و اخبار | رزومه بین الملل متن باز",
+      "shared_repos": "i18n-engine"
     },
     {
       "task_uid": "MR-RCA-METARANG-MEDIA-5",
@@ -5919,7 +6116,9 @@
       "issue_number": 171,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/171",
       "source": "google-sheets",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "title": "[MR-RCA-METARANG-MEDIA-5] RCA (P1): [CI-ALERT] Persistent Workflow Failure on metarang-media (Run #671) | رزومه بین الملل متن باز",
+      "shared_repos": "metarang-media"
     },
     {
       "task_uid": "MR-RCA-UI-UX-24",
@@ -5934,7 +6133,9 @@
       "depends_on": [],
       "issue_number": 172,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/172",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-RCA-UI-UX-24] RCA (P2): [CI-ALERT] Persistent Workflow Failure on ui-ux (Run #14) | رزومه بین الملل متن باز",
+      "shared_repos": "ui-ux"
     },
     {
       "task_uid": "MR-RCA-UI-UX-21",
@@ -5949,7 +6150,9 @@
       "depends_on": [],
       "issue_number": 176,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/176",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-RCA-UI-UX-21] RCA (P1): [DS-TOKEN]: [درخواست ویژگی] افزودن تب «وایت‌پیپر» به منو و اسناد متارنگ | رزومه بین الملل متن باز",
+      "shared_repos": "ui-ux"
     },
     {
       "task_uid": "MR-RCA-WEB-NEXTJS-226",
@@ -5964,7 +6167,9 @@
       "depends_on": [],
       "issue_number": 177,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/177",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-RCA-WEB-NEXTJS-226] RCA (P1): SEO، Accessibility و ESLint مشکلات مشاهده شده | رزومه بین الملل متن باز",
+      "shared_repos": "core-microservices,faqhub-api,web-nextjs"
     },
     {
       "task_uid": "MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE",
@@ -5979,7 +6184,9 @@
       "depends_on": [],
       "issue_number": 178,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/178",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE] Atomic Autonomy Wave 1: Cloudflare Burn Arrest, Cascade Breaker & >1MB Ledger Rescue | رزومه بین الملل متن باز",
+      "shared_repos": "github-bale-router,task-hub,.github"
     },
     {
       "task_uid": "MR-GOV-PRIV13-ARB-DEDUP-PR242",
@@ -5994,7 +6201,9 @@
       "depends_on": [],
       "issue_number": 180,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/180",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-GOV-PRIV13-ARB-DEDUP-PR242] Ratify GOV-PRIV-13 Anti-Escalation Law, Arbitration Comment Dedup & PR Lifecycle Hardening | رزومه بین الملل متن باز",
+      "shared_repos": "executive-specs,ci-actions,task-hub"
     },
     {
       "task_uid": "MR-AUTH-OAUTH-REDIRECT-AND-SEC-HARDENING-242",
@@ -6009,7 +6218,9 @@
       "depends_on": [],
       "issue_number": 182,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/182",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-AUTH-OAUTH-REDIRECT-AND-SEC-HARDENING-242] Allow Multiple OAuth Return URLs & Microservices Security Hardening (PR #242) | رزومه بین الملل متن باز",
+      "shared_repos": "core-microservices"
     },
     {
       "task_uid": "MR-AUTON-W2-GOV-DATA-14-AND-SECURITY-HARDENING",
@@ -6024,7 +6235,9 @@
       "depends_on": [],
       "issue_number": 183,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/183",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-AUTON-W2-GOV-DATA-14-AND-SECURITY-HARDENING] Ratify GOV-DATA-14 Data Sovereignty Law (v2.5.0), Personal Architect DDL Arbitration Lock & Autonomy Wave-2 Security Hardening | رزومه بین الملل متن باز",
+      "shared_repos": "executive-specs,audit-engine,ci-actions,task-hub,ai-mcp-server"
     },
     {
       "task_uid": "RCA-SEO",
@@ -6039,7 +6252,8 @@
       "depends_on": [],
       "issue_number": 186,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/186",
-      "source": "github-issue"
+      "source": "github-issue",
+      "title": "[RCA-SEO] Root-cause remediation of 5,226 Google Search Console 404 errors across 6 route clusters (MR-SEO-GSC-404-RCA-5226)"
     },
     {
       "task_uid": "MR-RCA-MULTIVERSE-FOUNDATION-3",
@@ -6055,7 +6269,9 @@
       "issue_number": 193,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/193",
       "source": "google-sheets",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "title": "[MR-RCA-MULTIVERSE-FOUNDATION-3] RCA (P2): [CI-ALERT] Persistent Workflow Failure on multiverse-foundation (Run #16) | رزومه بین الملل متن باز",
+      "shared_repos": "multiverse-foundation"
     },
     {
       "task_uid": "3D-10001",
@@ -6100,7 +6316,8 @@
       "depends_on": [],
       "issue_number": 199,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/199",
-      "source": "github-issue"
+      "source": "github-issue",
+      "title": "[3D-TASK]  [GIS] Request for Existing Island GIS Data for Site Selection and New Land Uses | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "MR-RCA-CORE-MICROSERVICES-272",
@@ -6115,7 +6332,9 @@
       "depends_on": [],
       "issue_number": 203,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/203",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-RCA-CORE-MICROSERVICES-272] RCA (P2): Build error | رزومه بین الملل متن باز",
+      "shared_repos": "core-microservices"
     },
     {
       "task_uid": "MR-RCA-TASK-HUB-WATCHDOG-01",
@@ -6130,7 +6349,9 @@
       "depends_on": [],
       "issue_number": 204,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/204",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-RCA-TASK-HUB-WATCHDOG-01] RCA (P1): Stabilize sync-master-google-sheet.yml, rca-comment-to-milestone.yml & worker lockfile | رزومه بین الملل متن باز",
+      "shared_repos": "task-hub"
     },
     {
       "task_uid": "MR-GOV-SHEETS-TELEMETRY-V3-01",
@@ -6145,7 +6366,9 @@
       "depends_on": [],
       "issue_number": 207,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/207",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-GOV-SHEETS-TELEMETRY-V3-01] Deploy EN-only TELEMETRY_SCHEMA_V3 criticality engine, 6 live Google Sheets charts & HB-02 edge wakeup | رزومه بین الملل متن باز",
+      "shared_repos": "task-hub"
     },
     {
       "task_uid": "MR-GOV-SHEETS-WAVES-MERGE-01",
@@ -6160,7 +6383,9 @@
       "depends_on": [],
       "issue_number": 209,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/209",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-GOV-SHEETS-WAVES-MERGE-01] Upgrade Master Sheet to 12 decentralized tabs (Remediation_Waves, Inquiry_Prompt_Bench), 8-scope .gs sync & 5-Vault merge engine | رزومه بین الملل متن باز",
+      "shared_repos": "task-hub"
     },
     {
       "task_uid": "MR-GOV-DAO-PROMPT-VOTING-01",
@@ -6175,7 +6400,9 @@
       "depends_on": [],
       "issue_number": 213,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/213",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-GOV-DAO-PROMPT-VOTING-01] Upgrade Master Sheet to 13 decentralized tabs (DAO_Prompt_Votes, Q-01..Q-12), 13-tier Had-e-Tasar 24h DAO prompt engine & GOV-STAGE-11 merge gates | رزومه بین الملل متن باز",
+      "shared_repos": "task-hub"
     },
     {
       "task_uid": "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01",
@@ -6190,7 +6417,9 @@
       "depends_on": [],
       "issue_number": 215,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/215",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01] Unify 16-tab Master Sheet contract, Navy-Teal SHOW_ALL charts deck, cross-tab defect remediation & Auto-RCA BOT-1001 preflight | رزومه بین الملل متن باز",
+      "shared_repos": "task-hub"
     },
     {
       "task_uid": "MR-GOV-CONTROL-PLANE-FIRST-AUDIT-01",
@@ -6205,7 +6434,9 @@
       "depends_on": [],
       "issue_number": 218,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/218",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-GOV-CONTROL-PLANE-FIRST-AUDIT-01] Tier-0 Governance Control-Plane Registry, 13-Repo & 85+ Automation Live Auditor, GOV-WAVE Top Ordering & Dual DAO Vote Tally | رزومه بین الملل متن باز",
+      "shared_repos": "task-hub"
     },
     {
       "task_uid": "MR-GOV-DYNAMIC-DASHBOARD-FORMULAS-01",
@@ -6220,7 +6451,9 @@
       "depends_on": [],
       "issue_number": 220,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/220",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-GOV-DYNAMIC-DASHBOARD-FORMULAS-01] Reactive 15-Tab Cross-Sheet Formula Command Deck on Dashboard_Summary & Live Open-PR Wave Solver Tracker | رزومه بین الملل متن باز",
+      "shared_repos": "task-hub"
     },
     {
       "task_uid": "MR-GOV-FULL-DYNAMIC-CHARTS-AND-CELLS-01",
@@ -6235,7 +6468,9 @@
       "depends_on": [],
       "issue_number": 223,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/223",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[CORE-TASK] MR-GOV-FULL-DYNAMIC-CHARTS-AND-CELLS-01: Eliminate All Static Computable Cells Across Dashboard_Summary (6 Chart Feeders 1001..1006, Zones A/B/D) & Inquiry_Prompt_Bench | رزومه بین الملل متن باز",
+      "shared_repos": "task-hub"
     },
     {
       "task_uid": "MR-GOV-WORKBOOK-16TAB-FULL-DYNAMIC-01",
@@ -6250,7 +6485,9 @@
       "depends_on": [],
       "issue_number": 225,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/225",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-GOV-WORKBOOK-16TAB-FULL-DYNAMIC-01] Full-Workbook 16-Tab Reactive Google Sheets Formulas, 46025 Fix & Multi-Wave DAO Tally | رزومه بین الملل متن باز",
+      "shared_repos": "task-hub"
     },
     {
       "task_uid": "MR-GOV-PAGE1-I18N-HOVER-PILOT-01",
@@ -6265,7 +6502,9 @@
       "depends_on": [],
       "issue_number": 228,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/228",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-GOV-PAGE1-I18N-HOVER-PILOT-01] Page-1 Sticky IR/EN Language Capsule & Educational Data-Lineage Hover Cell Notes Pilot | رزومه بین الملل متن باز",
+      "shared_repos": "task-hub"
     },
     {
       "task_uid": "MR-GOV-BUG-INTAKE-BOT1001-RCA-01",
@@ -6280,7 +6519,9 @@
       "depends_on": [],
       "issue_number": 230,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/230",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-GOV-BUG-INTAKE-BOT1001-RCA-01] Standardized Governance Bug-Intake Scoring, Priority Queue Ledger Registration & Single-Batch BOT-1001 RCA Blueprints | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-BUG-TH-FBT-ROWREF-01",
@@ -6295,7 +6536,9 @@
       "depends_on": [],
       "issue_number": 231,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/231",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[BUG] [MR-BUG-TH-FBT-ROWREF-01] Forensic_Bugs_Tracker!I self_remediated_75pct_status uses hardcoded H2 row reference on inciden (BUG-TH-FBT-ROWREF-01) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-BUG-TH-HUBMETA-PREFLIGHT-01",
@@ -6310,7 +6553,9 @@
       "depends_on": [],
       "issue_number": 232,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/232",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[BUG] [MR-BUG-TH-HUBMETA-PREFLIGHT-01] INC-06 preflight gap: local preflight CLI (scripts/metarang_preflight.py) lacks an offline PR-t (BUG-TH-HUBMETA-PREFLIGHT-01) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-BUG-GOV-ADMINLOCK-TASKHUB",
@@ -6325,7 +6570,9 @@
       "depends_on": [],
       "issue_number": 233,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/233",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[BUG] [MR-BUG-GOV-ADMINLOCK-TASKHUB] Branch protection on main has enforce_admins=false (GOV-PLANE-ADMINLOCK-TASKHUB) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-BUG-GOV-STD-TASKHUB",
@@ -6340,7 +6587,9 @@
       "depends_on": [],
       "issue_number": 234,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/234",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[BUG] [MR-BUG-GOV-STD-TASKHUB] Control-plane standardization gaps: DNA!=2.1.0, missing_root_permissions_empty (GOV-PLANE-STD-TASKHUB) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-BUG-GOV-MONOLITH-TASKHUB",
@@ -6355,7 +6604,9 @@
       "depends_on": [],
       "issue_number": 235,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/235",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[BUG] [MR-BUG-GOV-MONOLITH-TASKHUB] scripts/deep_historical_tasks_auditor.py is 2831 LOC (> 300 LOC AE-MOD-01 target) (GOV-PLANE-MONOLITH-TASKHUB) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-RCA-TOKEN-PSC-36",
@@ -6370,7 +6621,9 @@
       "depends_on": [],
       "issue_number": 255,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/255",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-RCA-TOKEN-PSC-36] RCA (P2): Issue Report: Insufficient Initial Liquidity Risk – 3 ETH on Uniswap V3 | رزومه بین الملل متن باز",
+      "shared_repos": "token-psc"
     },
     {
       "task_uid": "MR-TEST-E2E-01",
@@ -6385,7 +6638,9 @@
       "depends_on": [],
       "issue_number": 23,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/23",
-      "source": "github-backfill"
+      "source": "github-backfill",
+      "title": "[MR-TEST-E2E-01] تست سلامت زنجیره ثبت تسک و اسکیمای v2.3.0 | رزومه بین الملل متن باز",
+      "shared_repos": "ci-actions"
     },
     {
       "task_uid": "MR-ENTRY-04-REACT",
@@ -6400,7 +6655,9 @@
       "depends_on": [],
       "issue_number": 60,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/60",
-      "source": "github-backfill"
+      "source": "github-backfill",
+      "title": "[MR-ENTRY-04-REACT] پیاده‌سازی کامپوننت PropertyWebGLModal (iframe امن با launch_url/launch_code بدون نشت signed_ticket، مدیریت فوکوس و پاکسازی WebGL Context) | رزومه بین الملل متن باز",
+      "shared_repos": "WORLD-OF-METARANG/core-microservices, WORLD-OF-METARANG/world-3d-server, WORLD-OF-METARANG/ci-actions"
     },
     {
       "task_uid": "MR-DEEP-HISTORICAL-TASKS-AND-PROFILES-41REPOS",
@@ -6415,7 +6672,8 @@
       "depends_on": [],
       "issue_number": 135,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/135",
-      "source": "github-backfill"
+      "source": "github-backfill",
+      "title": "[MR-DEEP-HISTORICAL-TASKS-AND-PROFILES-41REPOS] بازرسی عمیق تاریخچه main در ۴۱ مخزن (پایلوت عمیق web-nextjs و تعمیم کامل)، ثبت کاتالوگ تسک‌های تاریخی (HT-*)، تقسیم مشارکت چندنفره، امتیاز ۲۰٪ داوری سرپرست و یکپارچه‌سازی پروفایل‌ها | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "MR-STAGE3-FULL-MAIN-ANCESTRY-CONTRIBUTORS",
@@ -6430,7 +6688,8 @@
       "depends_on": [],
       "issue_number": 143,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/143",
-      "source": "github-backfill"
+      "source": "github-backfill",
+      "title": "[MR-STAGE3-FULL-MAIN-ANCESTRY-CONTRIBUTORS] Full origin/main Ancestry Recovery, GitFlow feature->dev->main Attribution & Umbrella PR Deduplication across 41 Repos | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "MR-RCA-SHOP-3D-WEB-19",
@@ -6445,7 +6704,9 @@
       "depends_on": [],
       "issue_number": 151,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/151",
-      "source": "github-backfill"
+      "source": "github-backfill",
+      "title": "[MR-RCA-SHOP-3D-WEB-19] RCA (P0): عدم ایجاد دسه بندی جدید | رزومه بین الملل متن باز",
+      "shared_repos": "shop-3d-api,shop-3d-web"
     },
     {
       "task_uid": "MR-SEO-GSC-404-RCA-5226",
@@ -6475,7 +6736,8 @@
       "depends_on": [],
       "issue_number": 187,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/187",
-      "source": "github-backfill"
+      "source": "github-backfill",
+      "title": "[MR-AUTON-W3A-BOT1001-CONTROL-PLANE-AND-PR265-INSPECT] Wave 3A: Ratify GOV-AUTONOMY-15 (v2.6.0), BOT-1001 App Executor & GSC Intake"
     },
     {
       "task_uid": "MR-BUG-TH-WAVE-PROMOTION-01",
@@ -6490,7 +6752,8 @@
       "depends_on": [],
       "issue_number": 240,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/240",
-      "source": "github-backfill"
+      "source": "github-backfill",
+      "title": "fix(gov): [MR-BUG-TH-WAVE-PROMOTION-01] reconcile gov_bug_intake_dispatched closures & promote GOV-WAVE-02"
     },
     {
       "task_uid": "MR-BUG-TH-GAS-INTERNAL-NOISE-01",
@@ -6505,7 +6768,8 @@
       "depends_on": [],
       "issue_number": 242,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/242",
-      "source": "github-backfill"
+      "source": "github-backfill",
+      "title": "fix(sheets): [MR-BUG-TH-GAS-INTERNAL-NOISE-01] filter transient Google V8 INTERNAL noise from GAS incident collector"
     },
     {
       "task_uid": "MR-GOV-SHEET-HARDENING-INTAKE-01",
@@ -6520,7 +6784,9 @@
       "depends_on": [],
       "issue_number": 244,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/244",
-      "source": "github-backfill"
+      "source": "github-backfill",
+      "title": "[MR-GOV-SHEET-HARDENING-INTAKE-01] Log Overlooked Prompt Pitfalls INC-07..18, Score 5 Master-Sheet Bugs & Dispatch BOT-1001 RCA | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-BUG-SH-PAGE1-DEDUP-GRID-01",
@@ -6535,7 +6801,9 @@
       "depends_on": [],
       "issue_number": 245,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/245",
-      "source": "github-backfill"
+      "source": "github-backfill",
+      "title": "[BUG] [MR-BUG-SH-PAGE1-DEDUP-GRID-01] Page-1 duplicate Row-4 repositories=41, I..Z col trim & bilingual ChartSpec (BUG-SH-PAGE1-DEDUP-GRID-01) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-BUG-SH-ISSUES-35COL-PARITY-01",
@@ -6550,7 +6818,9 @@
       "depends_on": [],
       "issue_number": 246,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/246",
-      "source": "github-backfill"
+      "source": "github-backfill",
+      "title": "[BUG] [MR-BUG-SH-ISSUES-35COL-PARITY-01] Unify Issues_Queue 35 operational columns across contract, GS00, core_tabs & tests (BUG-SH-ISSUES-35COL-PARITY-01) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-BUG-SH-BACKLOG-AUTO-FRESH-01",
@@ -6565,7 +6835,9 @@
       "depends_on": [],
       "issue_number": 247,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/247",
-      "source": "github-backfill"
+      "source": "github-backfill",
+      "title": "[BUG] [MR-BUG-SH-BACKLOG-AUTO-FRESH-01] Safe blank-only Master_Task_Backlog prune, 3D light zones & Automations_Registry refresh (BUG-SH-BACKLOG-AUTO-FRESH-01) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-BUG-SH-WAVES-SCORE-SNAP-01",
@@ -6580,7 +6852,9 @@
       "depends_on": [],
       "issue_number": 248,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/248",
-      "source": "github-backfill"
+      "source": "github-backfill",
+      "title": "[BUG] [MR-BUG-SH-WAVES-SCORE-SNAP-01] Normalize GOV-WAVE [88..99.5] floats, HOLD_WAVE link, GS03 preserve_formulas & SNAP-004 (BUG-SH-WAVES-SCORE-SNAP-01) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-BUG-SH-16TAB-HOVER-UX-01",
@@ -6595,7 +6869,9 @@
       "depends_on": [],
       "issue_number": 249,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/249",
-      "source": "github-backfill"
+      "source": "github-backfill",
+      "title": "[BUG] [MR-BUG-SH-16TAB-HOVER-UX-01] Single-batchUpdate 16-tab 6-line header hover notes, Tab-3 $H$1 & Row-1 Template_Schema DV (BUG-SH-16TAB-HOVER-UX-01) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-GOV-BOT1002-PARITY-INTAKE-01",
@@ -6610,7 +6886,9 @@
       "depends_on": [],
       "issue_number": 261,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/261",
-      "source": "github-backfill"
+      "source": "github-backfill",
+      "title": "[CORE-TASK] [MR-GOV-BOT1002-PARITY-INTAKE-01] Statistical 41-Repo GitHub-vs-Sheet Parity Scan, INC-19..23 Guardrails & BOT-1001 5-Bug Batch RCA | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-BUG-SH-GH006-RULESET-BYPASS-01",
@@ -6625,7 +6903,9 @@
       "depends_on": [],
       "issue_number": 262,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/262",
-      "source": "github-backfill"
+      "source": "github-backfill",
+      "title": "[BUG] [MR-BUG-SH-GH006-RULESET-BYPASS-01] Migrate task-hub/main from Classic GH006 deadlock to Ruleset Governance-App bypass & strip [skip ci] fallback PRs (BUG-SH-GH006-RULESET-BYPASS-01) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-BUG-SH-XP-DISC-BACKFILL-01",
@@ -6640,7 +6920,9 @@
       "depends_on": [],
       "issue_number": 263,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/263",
-      "source": "github-backfill"
+      "source": "github-backfill",
+      "title": "[BUG] [MR-BUG-SH-XP-DISC-BACKFILL-01] Deterministic GitHub-to-Ledger eventual-consistency backfill for dropped PR XP, live issues, runtime bugs & Org Discussions (BUG-SH-XP-DISC-BACKFILL-01) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-BUG-SH-RCA-EXTERNAL-TRIAGE-01",
@@ -6655,7 +6937,9 @@
       "depends_on": [],
       "issue_number": 264,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/264",
-      "source": "github-backfill"
+      "source": "github-backfill",
+      "title": "[BUG] [MR-BUG-SH-RCA-EXTERNAL-TRIAGE-01] Quarantine external/unverified bug reports in GOV-RCA-12 stage:triage & gate public BUGS discussion publication (BUG-SH-RCA-EXTERNAL-TRIAGE-01) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-BUG-SH-16TAB-TOP-MONITOR-01",
@@ -6670,7 +6954,9 @@
       "depends_on": [],
       "issue_number": 265,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/265",
-      "source": "github-backfill"
+      "source": "github-backfill",
+      "title": "[BUG] [MR-BUG-SH-16TAB-TOP-MONITOR-01] Frozen Row-2 live formulaic monitor ribbon across all 16 tabs, A3+ range/DV alignment & SNAP-005/FEEDER text cleanups (BUG-SH-16TAB-TOP-MONITOR-01) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-BUG-SH-BOT1002-INSPECTOR-01",
@@ -6686,7 +6972,9 @@
       "issue_number": 266,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/266",
       "source": "github-backfill",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "title": "[BUG] [MR-BUG-SH-BOT1002-INSPECTOR-01] Register constitutional BOT-1002 & implement 30-min/post-merge GitHub-vs-Sheet Row-2 parity inspector + Page-1 telemetry (BUG-SH-BOT1002-INSPECTOR-01) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-BUG-GOV-STALERPT-AUDITENGIN",
@@ -6702,7 +6990,9 @@
       "issue_number": 271,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/271",
       "source": "google-sheets",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "title": "[BUG] [MR-BUG-GOV-STALERPT-AUDITENGIN] Persist refreshed Two-Plane audit report via GOVERNANCE_APP token in cyclic-audit-loop.yml (GOV-PLANE-STALERPT-AUDITENGIN) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-BUG-GOV-ADMINLOCK-COREALGORI",
@@ -6718,7 +7008,9 @@
       "issue_number": 273,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/273",
       "source": "google-sheets",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "title": "[BUG] [MR-BUG-GOV-ADMINLOCK-COREALGORI] Enforce zero-human-bypass ADMINLOCK Repository Ruleset on core-algorithms main (GOV-PLANE-ADMINLOCK-COREALGORI) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-BUG-CA-REGISTRY-FRESHNESS-COV-01",
@@ -6734,7 +7026,9 @@
       "issue_number": 276,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/276",
       "source": "google-sheets",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "title": "[BUG] [MR-BUG-CA-REGISTRY-FRESHNESS-COV-01] Refresh stale 2026-12-22 verification timestamps, normalize %20 permalinks & close 42/65 algorithm test coverage gap (BUG-CA-REGISTRY-FRESHNESS-COV-01) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-BUG-CG-LOCKFILE-ADVISORY-01",
@@ -6750,7 +7044,9 @@
       "issue_number": 278,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/278",
       "source": "google-sheets",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "title": "[BUG] [MR-BUG-CG-LOCKFILE-ADVISORY-01] Remediate critical gateway/package-lock.json vitest advisory flagged by LIVE-LOCK-CODE-GRA (LIVE-LOCK-CODE-GRA) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-BUG-GOV-STD-CODEGRAPH",
@@ -6766,7 +7062,9 @@
       "issue_number": 277,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/277",
       "source": "google-sheets",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "title": "[BUG] [MR-BUG-GOV-STD-CODEGRAPH] Upgrade code-graph metarang.dna.json to 2.1.0, add AGENTS.md Sec-0 preflight & enforce root permissions: {} (GOV-PLANE-STD-CODEGRAPH) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-GOV-WAVE02-BOT1002-INTAKE-01",
@@ -6781,7 +7079,9 @@
       "depends_on": [],
       "issue_number": 284,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/284",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-GOV-WAVE02-BOT1002-INTAKE-01] GOV-WAVE-02 Cross-Repo Diagnostic Intake, Dedicated world-of-metarang-bot-1002[bot] Token Wiring & Batch BOT-1001 RCA Blueprints | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-BUG-AE-BOT1002-SUPERVISOR-01",
@@ -6797,7 +7097,9 @@
       "issue_number": 272,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/272",
       "source": "github-backfill",
-      "hub_status": "COMPLETED"
+      "hub_status": "COMPLETED",
+      "title": "[BUG] [MR-BUG-AE-BOT1002-SUPERVISOR-01] Implement AE-SHEET-PARITY-05 sub-rule supervising world-of-metarang-bot-1002[bot] inside arbiter:audit-engine (BUG-AE-BOT1002-SUPERVISOR-01) | رزومه بین الملل متن باز",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-GOV-TAB17-FAILURE-LEDGER-01",
@@ -6812,7 +7114,10 @@
       "depends_on": [],
       "issue_number": 286,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/286",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000001",
+      "title": "[MR-GOV-TAB17-FAILURE-LEDGER-01] Deploy Tab 17 Execution_Failures_Ledger (A..R + Row-2 Monitor) & INC-25..26 Guardrails | استقرار تب ۱۷ دفتر کل خطاهای اجرایی و گاردهای INC-25..26",
+      "shared_repos": "NONE"
     },
     {
       "task_uid": "MR-GOV-WAVE02-CLOSURE-INC27",
@@ -6827,7 +7132,8 @@
       "depends_on": [],
       "issue_number": 289,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/289",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-GOV-WAVE02-CLOSURE-INC27] Finalize GOV-WAVE-02 closure, log INC-27 & verify 17-tab BOT-1002 parity"
     },
     {
       "task_uid": "MR-FEAT-CA-CELLULAR-ALGOS-USAGE-01",
@@ -6842,7 +7148,9 @@
       "depends_on": [],
       "issue_number": 292,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/292",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000001",
+      "title": "[MR-FEAT-CA-CELLULAR-ALGOS-USAGE-01] feat(core-algorithms): add 09-sheet-cellular-governance ALG-SH catalog, DAG & usage telemetry"
     },
     {
       "task_uid": "MR-FEAT-SH-STAGE1-ALGO18-DYNWAVES-DEDUP",
@@ -6857,7 +7165,9 @@
       "depends_on": [],
       "issue_number": 293,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/293",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000001",
+      "title": "[MR-FEAT-SH-STAGE1-ALGO18-DYNWAVES-DEDUP] feat(sheets): upgrade Tab 13 to 18-col Stage-1, dynamicize Wave Cols B/C & dedup Tab 11"
     },
     {
       "task_uid": "MR-FIX-SH-TAB13-ESCAPED-SPEC-PRESERVE-01",
@@ -6872,7 +7182,9 @@
       "depends_on": [],
       "issue_number": 295,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/295",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000001",
+      "title": "[MR-FIX-SH-TAB13-ESCAPED-SPEC-PRESERVE-01] fix(sheets): preserve apostrophe-escaped canonical_formula cells across repeated syncs"
     },
     {
       "task_uid": "MR-FEAT-CA-TABS1TO6-CELLULAR-ALGOS-01",
@@ -6887,7 +7199,9 @@
       "depends_on": [],
       "issue_number": 297,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/297",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000001",
+      "title": "[MR-FEAT-CA-TABS1TO6-CELLULAR-ALGOS-01] feat(core-algorithms): register Tabs 1-6 cellular sheet algorithms ALG-SH-23..31"
     },
     {
       "task_uid": "MR-FEAT-SH-TABS1TO6-DYNAMIC-ROLLOUT-01",
@@ -6902,7 +7216,9 @@
       "depends_on": [],
       "issue_number": 298,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/298",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000001",
+      "title": "[MR-FEAT-SH-TABS1TO6-DYNAMIC-ROLLOUT-01] feat(sheets): roll out Tabs 1, 3, 4, 5, 6 in-place formulas, Tab 13 P0 calibration & ALG-SH-23..31 sync"
     },
     {
       "task_uid": "MR-FEAT-CA-TABS7TO17-ALGOS-AND-SYNCFIX-01",
@@ -6917,7 +7233,9 @@
       "depends_on": [],
       "issue_number": 301,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/301",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000001",
+      "title": "[MR-FEAT-CA-TABS7TO17-ALGOS-AND-SYNCFIX-01] Fix auto-sync-algorithms.yml ADMINLOCK/97!=96 failure & register Tabs 7-17 ALG-SH-32..45 with hybrid daily_exec_estimate | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "MR-FEAT-SH-TABS7TO17-UNIFIED-ROLLOUT-01",
@@ -6932,7 +7250,9 @@
       "depends_on": [],
       "issue_number": 302,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/302",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000001",
+      "title": "[MR-FEAT-SH-TABS7TO17-UNIFIED-ROLLOUT-01] Roll out unified Tabs 7-17 cellular formulas, M09 3-bug patch & 41-repo Tab-17 failure harvester | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "MR-FIX-AP-REMOVE-DEPENDABOT-01",
@@ -6947,7 +7267,9 @@
       "depends_on": [],
       "issue_number": 300,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/300",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000001",
+      "title": "[MR-FIX-AP-REMOVE-DEPENDABOT-01] Purge legacy .github/dependabot.yml across admin-panel, contracts-sovereign-assets & core-microservices (INC-30) | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "BUG",
@@ -6957,12 +7279,13 @@
       "tier": "L2-standard",
       "base_score": 313,
       "template_version": "2.2.0",
-      "stage": "scheduled",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [],
       "issue_number": 306,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/306",
-      "source": "github-issue"
+      "source": "github-issue",
+      "title": "[BUG] MR-FIX-CI-DEPENDABOT-PURGE-GATE-01 dependabot.yml removal PRs fail full-repo SAST/SCA"
     },
     {
       "task_uid": "MR-INFRA-ORG-MILESTONE-AND-THREEJS-BOOTSTRAP-01",
@@ -6977,7 +7300,9 @@
       "depends_on": [],
       "issue_number": 308,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/308",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000001",
+      "title": "[MR-INFRA-ORG-MILESTONE-AND-THREEJS-BOOTSTRAP-01] Bootstrap MS-ORG-3D-SHOWCASE-V1 | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "MR-FEAT-GH-DAILY-XLSX-SNAPSHOT-PIPELINE-01",
@@ -6992,7 +7317,9 @@
       "depends_on": [],
       "issue_number": 309,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/309",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000001",
+      "title": "[MR-FEAT-GH-DAILY-XLSX-SNAPSHOT-PIPELINE-01] Daily .xlsx Master Sheet export with anti-poisoning check | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "MR-FEAT-3D-RESEARCH-OBSERVATORY-UI-AND-LOOP-01",
@@ -7007,7 +7334,9 @@
       "depends_on": [],
       "issue_number": 310,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/310",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000001",
+      "title": "[MR-FEAT-3D-RESEARCH-OBSERVATORY-UI-AND-LOOP-01] Evolved Three.js 3D Research Observatory with interactive glassmorphic scientific HUD on G | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "MR-FEAT-GH-7LANG-PROFILE-FLAGS-AND-MICRODATA-01",
@@ -7022,7 +7351,9 @@
       "depends_on": [],
       "issue_number": 311,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/311",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000001",
+      "title": "[MR-FEAT-GH-7LANG-PROFILE-FLAGS-AND-MICRODATA-01] Zero-click animated Three.js hero | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "MR-TEST-E2E-MILESTONE-AUTONOMY-AND-BOT1002-SEAL-01",
@@ -7037,7 +7368,9 @@
       "depends_on": [],
       "issue_number": 312,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/312",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000001",
+      "title": "[MR-TEST-E2E-MILESTONE-AUTONOMY-AND-BOT1002-SEAL-01] Hands-free end-to-end daily automation chain execution | رزومه بین الملل متن باز"
     },
     {
       "task_uid": "MR-MODULES-00",
@@ -7052,7 +7385,10 @@
       "depends_on": [],
       "issue_number": 315,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/315",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000011",
+      "assignee_github": "benyamindeveloper",
+      "title": "[MetaRang] Client modules pack — Respawn, Avatar download, MiniMap, DayNight, Camera | بسته ماژول‌های کلاینت متارنگ — ریسپان، دانلود آواتار، مینی‌مپ، روز/شب و دوربین"
     },
     {
       "task_uid": "MR-RESPAWN-01",
@@ -7067,7 +7403,10 @@
       "depends_on": [],
       "issue_number": 316,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/316",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000011",
+      "assignee_github": "benyamindeveloper",
+      "title": "[MetaRang] Respawn module — deep-link spawn, OwnerPanel, network avatar bind | ماژول ریسپان — اسپان با لینک عمیق، پنل مالک و اتصال آواتار شبکه"
     },
     {
       "task_uid": "MR-AVATAR-DL-02",
@@ -7082,7 +7421,10 @@
       "depends_on": [],
       "issue_number": 317,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/317",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000011",
+      "assignee_github": "benyamindeveloper",
+      "title": "[MetaRang] Model & avatar download pipeline for lobby / environment | پایپلاین دانلود مدل سه‌بعدی و آواتار برای جریان لابی و محیط"
     },
     {
       "task_uid": "MR-MINIMAP-03",
@@ -7097,7 +7439,10 @@
       "depends_on": [],
       "issue_number": 318,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/318",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000011",
+      "assignee_github": "benyamindeveloper",
+      "title": "[MetaRang] MiniMap HUD module for environment scene | ماژول HUD مینی‌مپ برای صحنه محیط"
     },
     {
       "task_uid": "MR-DAYNIGHT-04",
@@ -7112,7 +7457,10 @@
       "depends_on": [],
       "issue_number": 319,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/319",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000011",
+      "assignee_github": "benyamindeveloper",
+      "title": "[MetaRang] Day/Night cycle control module | ماژول کنترل چرخه نور روز و شب محیط"
     },
     {
       "task_uid": "MR-CAMERA-05",
@@ -7127,7 +7475,10 @@
       "depends_on": [],
       "issue_number": 320,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/320",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000011",
+      "assignee_github": "benyamindeveloper",
+      "title": "[MetaRang] Camera control module (view modes) | ماژول کنترل دوربین (حالت‌های دید مستقل از مالکیت حرکت شبکه)"
     },
     {
       "task_uid": "MR-FIX-CI-ISSUE-GUARD-CONCURRENCY-01",
@@ -7142,7 +7493,11 @@
       "depends_on": [],
       "issue_number": 321,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/321",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000001",
+      "assignee_github": "hosseinqadiri",
+      "title": "[MR-FIX-CI-ISSUE-GUARD-CONCURRENCY-01] Isolate metarang-core.yml concurrency group by github.event.issue.number to prevent Issue Guard burst superseding | ایزوله‌سازی کلید هم‌زمانی metarang-core.yml بر اساس شماره ایشو برای جلوگیری از حذف اجرای Issue Guard در ثبت رگباری | رزومه بین الملل متن باز",
+      "shared_repos": "task-hub"
     },
     {
       "task_uid": "MR-FIX-GBR-ATOMIC-KV-ALERT-DEDUP-01",
@@ -7157,7 +7512,11 @@
       "depends_on": [],
       "issue_number": 323,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/323",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000001",
+      "assignee_github": "hosseinqadiri",
+      "title": "[MR-FIX-GBR-ATOMIC-KV-ALERT-DEDUP-01] Replace single-key KV ring read-modify-write with per-event atomic TTL KV keys and in-isolate mutex (GOV-WAVE-04) | جایگزینی حلقه تک‌کلیدی غیراتمیک KV با کلیدهای مستقل دارای TTL و قفل درون‌ایزوله برای حذف هشدارهای تکراری بله (GOV-WAVE-04) | رزومه بین الملل متن باز",
+      "shared_repos": "task-hub, metarang-media"
     },
     {
       "task_uid": "MR-FIX-CM-PR271-SETUP-DB-AND-DATA14-01",
@@ -7172,7 +7531,11 @@
       "depends_on": [],
       "issue_number": 324,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/324",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000001",
+      "assignee_github": "hosseinqadiri",
+      "title": "[MR-FIX-CM-PR271-SETUP-DB-AND-DATA14-01] Resolve AUTO-052 setup-test-db composite action conflict in core-microservices#271 under GOV-DATA-14 arbitration (WAVE-01) | رفع تداخل اکشن ترکیبی AUTO-052 (setup-test-db) در core-microservices#271 تحت داوری GOV-DATA-14 (WAVE-01) | رزومه بین الملل متن باز",
+      "shared_repos": "ci-actions, task-hub"
     },
     {
       "task_uid": "MR-FIX-FLEET-ISSUE-GUARD-CALLER-SYNC-AND-IQ-ERR-01",
@@ -7187,7 +7550,11 @@
       "depends_on": [],
       "issue_number": 325,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/325",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000001",
+      "assignee_github": "hosseinqadiri",
+      "title": "[MR-FIX-FLEET-ISSUE-GUARD-CALLER-SYNC-AND-IQ-ERR-01] Propagate canonical metarang-core.yml issue-concurrency key across wave-gated repos and eliminate Worker subrequest fanout IQ_Err alerts | توزیع موج‌بندی‌شده کلید هم‌زمانی Issue Guard در مخازن ناوگان و رفع خطای محدودیت Subrequest ورکر در هشدارهای IQ_Err | رزومه بین الملل متن باز",
+      "shared_repos": "ci-actions, github-bale-router, web-nextjs, audit-engine, task-hub"
     },
     {
       "task_uid": "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01",
@@ -7202,7 +7569,29 @@
       "depends_on": [],
       "issue_number": 326,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/326",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000001",
+      "assignee_github": "hosseinqadiri",
+      "title": "[MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01] Permanent 17-Tab Sheet-Truth Persistence, Monotonic DAO Vote Guard, Live 42-Repo Failure Harvester & capture-3d-preview Fix | پایداری دائمی حقیقت ۱۷ تب گوگل‌شیت، گارد یکنواخت رأی DAO، برداشت زنده خطاهای ۴۲ مخزن و اصلاح ورک‌فلو capture-3d-preview | رزومه بین الملل متن باز",
+      "shared_repos": "ci-actions, audit-engine, core-algorithms"
+    },
+    {
+      "task_uid": "MR-IDEA-RFC-001-BIRTH-REPO041-MFL",
+      "epic_uid": "EP-MFL-CORE-00",
+      "target_repo": "multiverse-foundation",
+      "shared_repos": "",
+      "science_branch": "ai-agents-mcp",
+      "tier": "L4-architect",
+      "base_score": 1500,
+      "template_version": "v2.3.0",
+      "stage": "completed",
+      "sla_due": "",
+      "depends_on": [],
+      "issue_number": 126,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/126",
+      "title": "[IDEA-RFC-001] تأسیس مخزن ۴۱ام WORLD-OF-METARANG/multiverse-foundation: هسته کامپایلر زبان یکتای MFL، سنتزگر ابزارهای IoT در تمام نسخه‌های دیوایس و استخراج اشتراکات میان‌مخزنی | رزومه بین الملل متن باز",
+      "citizen_id": "HM-2000001",
+      "source": "github-backfill"
     }
   ]
 }

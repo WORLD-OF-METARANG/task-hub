@@ -758,6 +758,10 @@ def main():
 
     # Write flat profiles: `contributors/profiles/HM-*.md` & `contributors/profiles/<login>.md`
     expected_profile_files = {"TEMPLATE-HM-xxxxxxx.md"}
+    if os.path.isdir("schema/bots"):
+        expected_profile_files.update(
+            f"{os.path.splitext(b)[0]}.md" for b in os.listdir("schema/bots") if b.endswith(".json")
+        )
     for st in ranked:
         rel_path = build_profile_rel_path(st["citizen_id"], st["github"], is_unclaimed=st["is_unclaimed"])
         write_md(rel_path, render_contributor_profile_markdown(st, roster_map=roster_map))

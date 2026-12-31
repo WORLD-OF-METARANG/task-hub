@@ -38,7 +38,7 @@
   "rows": [
     [
       "📊 BOT-1002-MONITOR",
-      "=COUNTA(B3:B500)",
+      "=COUNTA(B3:B350)",
       "",
       "",
       "=\"Done=\"&COUNTIFS(B3:B500,\"<>\",H3:H500,\"DONE\")",
@@ -55,8 +55,8 @@
       "",
       "=\"TplFK_Orphans=\"&SUMPRODUCT(ARRAYFORMULA((LEN(Q3:Q500)>0)*(COUNTIF(Template_Schema!C$3:C$300,Q3:Q500)=0)))",
       "",
-      "=IFERROR(SUM(S3:S500),0)",
-      "=IFERROR(ROUND(SUM(T3:T500),1),0)",
+      "=IFERROR(SUM(S3:S350),0)",
+      "=IFERROR(ROUND(SUM(T3:T350),1),0)",
       "",
       "",
       "",
@@ -289,7 +289,7 @@
       "EP-INFRA-00",
       "EP-INFRA-00",
       "NEW",
-      "IN_PROGRESS_ACTIVE",
+      "NEW_DONE_VERIFIED",
       "05_EPIC_ORCHESTRATION",
       "WAVE-01",
       "=IF(OR(ISNUMBER(SEARCH(\"DONE\",E10)),IFERROR(XLOOKUP(B10,Issues_Queue!A$3:A$1000,Issues_Queue!E$3:E$1000,\"\"),\"\")=\"COMPLETED\"),\"DONE\",\"QUEUED\")",
@@ -6237,5 +6237,5 @@
       "ThreeJS(task-hub,ci-actions,audit-engine)+ModularControlPlane"
     ]
   ],
-  "sha256": "4f336fac88c20dce987cbf01303b44fecc6cfbc250d7a03531954253db340566"
+  "sha256": "def93bffa8a8e9109f3a9067399e2a3b16c7dcfb5221456e5ef66e951991b36d"
 }

@@ -80,6 +80,8 @@
 | `MR-RCA-I18N-ENGINE-36` | `EP-INFRA-00` | `i18n-engine` | `L3-advanced` | **625** | `2.2.0` | `in-progress` |
 | `MR-AUTH-OAUTH-REDIRECT-AND-SEC-HARDENING-242` | `EP-INFRA-00` | `core-microservices` | `L3-advanced` | **1200** | `v2.4.0` | `in-progress` |
 | `MR-RCA-CORE-MICROSERVICES-272` | `EP-INFRA-00` | `core-microservices` | `L3-advanced` | **625** | `2.2.0` | `in-progress` |
+| `MR-FIX-AP-REMOVE-DEPENDABOT-01` | `` | `admin-panel` | `L4-architect` | **1250** | `2.2.0` | `completed` |
+| `MR-FIX-CM-PR271-SETUP-DB-AND-DATA14-01` | `EP-ORG-AUDIT-00` | `core-microservices` | `L3-advanced` | **850** | `v2.3.0` | `scheduled` |
 
 ## برترین مجریان تأییدشده این شاخه
 
@@ -87,7 +89,7 @@
 | :---: | :--- | :--- | :---: | :--- |
 | 1 | 🆔 Roster Verified · Pending Claim | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+164,739.7\ XP}}$ | [مشاهده رزومه](../contributors/profiles/abbasajorlou1371.md) |
 | 2 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+31,261.5\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
-| 3 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+19,401.2\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 3 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+20,544.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
 | 4 | 🆔 Internal Team · Pending HM | @mraura-dev | $\color{#16a34a}{\textbf{+9,508.5\ XP}}$ | [مشاهده رزومه](../contributors/profiles/mraura-dev.md) |
 | 5 | 🆔 Open-Source Contributor | @loveumom | $\color{#16a34a}{\textbf{+3,000.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/loveumom.md) |
 | 6 | 🆔 Open-Source Contributor | @git-abbas-ajorloo | $\color{#16a34a}{\textbf{+2,650.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/git-abbas-ajorloo.md) |
