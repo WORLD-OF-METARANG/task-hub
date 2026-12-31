@@ -9,12 +9,12 @@
     "inspector_actor": "world-of-metarang-bot-1002[bot]",
     "app_id": 6447771,
     "arbiter_rule_id": "AE-SHEET-PARITY-05",
-    "inspected_at_utc": "2026-12-31T09:39:59Z",
+    "inspected_at_utc": "2026-12-31T11:48:47Z",
     "freshness_sla_minutes": 45,
-    "verdict": "VERIFIED_FRESH (17/17)",
-    "ok": true,
-    "tabs_verified": "17/17",
-    "max_abs_delta": 0,
+    "verdict": "HEAL_REQUIRED (16/17)",
+    "ok": false,
+    "tabs_verified": "16/17",
+    "max_abs_delta": 6,
     "formula_error_count": 0,
     "formula_errors": [],
     "wave_isolation": {
@@ -121,9 +121,9 @@
         "tab_id": "discussions_queue",
         "sheet_name": "Discussions_Queue",
         "row2_monitor_ok": true,
-        "expected_rows": 452,
-        "observed_rows": 452,
-        "unique_keys": 452,
+        "expected_rows": 471,
+        "observed_rows": 471,
+        "unique_keys": 471,
         "delta": 0
       },
       {
@@ -139,9 +139,9 @@
         "tab_id": "issues_queue",
         "sheet_name": "Issues_Queue",
         "row2_monitor_ok": true,
-        "expected_rows": 158,
-        "observed_rows": 158,
-        "unique_keys": 158,
+        "expected_rows": 442,
+        "observed_rows": 442,
+        "unique_keys": 442,
         "delta": 0
       },
       {
@@ -157,9 +157,9 @@
         "tab_id": "org_audit_snapshots",
         "sheet_name": "Org_Audit_Snapshots",
         "row2_monitor_ok": true,
-        "expected_rows": 1,
-        "observed_rows": 1,
-        "unique_keys": 1,
+        "expected_rows": 6,
+        "observed_rows": 6,
+        "unique_keys": 6,
         "delta": 0
       },
       {
@@ -176,9 +176,9 @@
         "sheet_name": "Forensic_Bugs_Tracker",
         "row2_monitor_ok": true,
         "expected_rows": 287,
-        "observed_rows": 287,
-        "unique_keys": 287,
-        "delta": 0
+        "observed_rows": 293,
+        "unique_keys": 293,
+        "delta": 6
       },
       {
         "tab_id": "historical_tasks_catalog",
@@ -220,22 +220,23 @@
         "tab_id": "automations_registry",
         "sheet_name": "Automations_Registry",
         "row2_monitor_ok": true,
-        "expected_rows": 85,
-        "observed_rows": 85,
-        "unique_keys": 85,
+        "expected_rows": 90,
+        "observed_rows": 90,
+        "unique_keys": 90,
         "delta": 0
       },
       {
         "tab_id": "execution_failures_ledger",
         "sheet_name": "Execution_Failures_Ledger",
         "row2_monitor_ok": true,
-        "expected_rows": 315,
-        "observed_rows": 315,
-        "unique_keys": 315,
+        "expected_rows": 341,
+        "observed_rows": 341,
+        "unique_keys": 341,
         "delta": 0
       }
     ],
-    "inspection_sha256": "c8953f478e2a7564bddf1f9cdd50bf4f97f7edd7540a5031c76f6d7b64d407a9"
+    "inspection_sha256": "822978abb513314212c2c2808a2ae27f8dc3c935f5dc3669be0aa9fd129e4cdc",
+    "auto_healed": true
   },
   "history": [
     {
@@ -379,6 +380,16 @@
       "inspector_actor": "world-of-metarang-bot-1002[bot]",
       "app_id": 6447771,
       "inspection_sha256": "c8953f478e2a7564bddf1f9cdd50bf4f97f7edd7540a5031c76f6d7b64d407a9"
+    },
+    {
+      "inspected_at_utc": "2026-12-31T11:48:47Z",
+      "verdict": "HEAL_REQUIRED (16/17)",
+      "tabs_verified": "16/17",
+      "max_abs_delta": 6,
+      "formula_error_count": 0,
+      "inspector_actor": "world-of-metarang-bot-1002[bot]",
+      "app_id": 6447771,
+      "inspection_sha256": "822978abb513314212c2c2808a2ae27f8dc3c935f5dc3669be0aa9fd129e4cdc"
     }
   ]
 }

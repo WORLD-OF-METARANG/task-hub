@@ -1265,7 +1265,7 @@
       "GCP_APPS_SCRIPT_OAUTH_JSON, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET",
       "همگام‌سازی ۸ اسکوپی کدهای Apps Script و پایش خطاهای Cloud Logging با فیلتر زمانی پس از بوت‌استرپ",
       "2026-12-27T22:46:45Z",
-      "HEALTHY (8 OAuth scopes; 0 post-epoch GAS incidents)",
+      "HEALTHY (8 OAuth scopes; 2 post-epoch GAS incidents)",
       "Fault-isolated HB-03 collector on every sheet sync",
       "MR-GOV-SHEETS-WAVES-MERGE-01"
     ],
@@ -1393,7 +1393,7 @@
       "COMMITTED_LEDGERS + LOCAL_REPO_SNAPSHOTS",
       "تحلیلگر پیش‌پرواز بدون پرامپت دستی (Auto-RCA) با تجمیع سیگنال‌های GitHub/Cloudflare/Google/CitizenAPI و کارت BOT-1001",
       "2026-12-27T22:46:45Z",
-      "HEALTHY (GitHub:42repos/13hub-wf/conflictPRs=3 | Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(4-prompts) | Google:16TabSheets+AppsScript(9.gs,inc=0)+CloudLog(>=08:05Z)",
+      "HEALTHY (GitHub:42repos/13hub-wf/conflictPRs=3 | Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(4-prompts) | Google:16TabSheets+AppsScript(9.gs,inc=2)+CloudLog(>=08:05Z)",
       "Compiled deterministically into 16-tab manifest",
       "MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01"
     ],
@@ -1478,5 +1478,5 @@
       "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01"
     ]
   ],
-  "sha256": "18fb384e67a8505722e770565c83dd1e812d3cfc574730568a8aceb6f578624f"
+  "sha256": "b5019fb275b481cc85625f1d52c776b8c0b145af2259fd4dc1b179896d5fdf5b"
 }

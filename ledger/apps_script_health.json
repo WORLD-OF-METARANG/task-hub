@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "code_bundle_sha256": "91c498a57675345f54498c08c530625eb4846d355e29139549c4d2aefe796d85",
+  "code_bundle_sha256": "841602e9a96819d4d1a86c74fc989b24f53d3ff2ffb594a75a1101027ccff6c8",
   "module_count": 9,
   "module_stems": [
     "00_ContractAndDigest",
@@ -13,6 +13,17 @@
     "06_WaveMergeBootstrap",
     "07_WaveMergeDispatcher"
   ],
-  "open_incidents": [],
-  "content_sha256": "5f0e938f46ee3419a9945f2b82b8131269af46ecedbf1d38fd878eed099679e5"
+  "open_incidents": [
+    {
+      "incident_id": "GAS-ERR-2AEFD699",
+      "severity": "HIGH",
+      "summary": "Error: 12-tab parity mismatch: contract=17, manifest=17\n    at assertTwelveTabContractParity_(00_ContractAndDigest:56:11)\n    at loadContrac"
+    },
+    {
+      "incident_id": "GAS-ERR-BACF092D",
+      "severity": "HIGH",
+      "summary": "We're sorry, a server error occurred. Please wait a bit and try again."
+    }
+  ],
+  "content_sha256": "3e0252a9dd7dbae6572f0249ebfeb3c70e0270ccaf94a6e023a0fd76b27020d3"
 }

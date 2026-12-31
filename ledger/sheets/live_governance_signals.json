@@ -2012,21 +2012,21 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "319b743e62d717b409e17d37b18c87f32bce95cc5872544b5b44982b60af896f",
+  "signals_sha256": "7397105bceed1d2bca9c35127f653b73948c87701c34276b33647d54574494da",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
       "hub_workflows_count": 13,
       "github": "GitHub:42repos/13hub-wf/conflictPRs=3",
       "cloudflare": "Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(4-prompts)",
-      "google": "Google:16TabSheets+AppsScript(9.gs,inc=0)+CloudLog(>=08:05Z)+GSC(05:00Z)",
+      "google": "Google:16TabSheets+AppsScript(9.gs,inc=2)+CloudLog(>=08:05Z)+GSC(05:00Z)",
       "citizen_api": "CitizenAPI:api.metarang.com(cached=2,burn=236.9586)",
       "ci_actions_v2_tag_status": "HEALTHY (@v2==main==27dff0ea)",
       "bot1001_ready_workflows": [
         "gsc-daily-intake-and-bot1001.yml",
         "bot-1001-pr-responder.yml"
       ],
-      "summary_line": "GitHub:42repos/13hub-wf/conflictPRs=3 | Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(4-prompts) | Google:16TabSheets+AppsScript(9.gs,inc=0)+CloudLog(>=08:05Z)+GSC(05:00Z) | CitizenAPI:api.metarang.com(cached=2,burn=236.9586)"
+      "summary_line": "GitHub:42repos/13hub-wf/conflictPRs=3 | Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(4-prompts) | Google:16TabSheets+AppsScript(9.gs,inc=2)+CloudLog(>=08:05Z)+GSC(05:00Z) | CitizenAPI:api.metarang.com(cached=2,burn=236.9586)"
     },
     "repo_cards": {
       ".github": {
@@ -2483,8 +2483,8 @@
     "schema_version": "GOV_PLANE_AUDIT_V1",
     "control_plane_repo_count": 13,
     "ci_actions_v2_parity": {
-      "v2_sha": "9f184be8b461",
-      "main_sha": "9f184be8b461",
+      "v2_sha": "27dff0eaade8",
+      "main_sha": "27dff0eaade8",
       "in_sync": true
     },
     "branch_protection_enforce_admins": {
@@ -2512,11 +2512,11 @@
       "audit-engine": {
         "cyclic-audit-loop.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-29T07:29:12Z"
+          "updated_at": "2026-12-31T06:56:44Z"
         },
         "metarang-core.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-29T14:36:30Z"
+          "updated_at": "2026-12-31T11:11:39Z"
         },
         "stage-k6-auth-audit.yml": {
           "conclusion": "failure",
@@ -2530,17 +2530,17 @@
         },
         "ci-and-floating-tag.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-28T05:47:11Z"
+          "updated_at": "2026-12-31T11:10:08Z"
         },
         "metarang-core.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-28T05:47:33Z"
+          "updated_at": "2026-12-31T11:12:04Z"
         }
       },
       "code-graph": {
         "nightly-self-heal.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-29T09:18:49Z"
+          "updated_at": "2026-12-31T09:08:03Z"
         },
         "metarang-core.yml": {
           "conclusion": "success",
@@ -2558,11 +2558,11 @@
       "core-algorithms": {
         "auto-sync-algorithms.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-29T19:08:21Z"
+          "updated_at": "2026-12-31T11:45:28Z"
         },
         "metarang-core.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-29T18:43:36Z"
+          "updated_at": "2026-12-31T11:11:44Z"
         }
       },
       "dao-governance": {
@@ -2584,7 +2584,7 @@
       "github-bale-router": {
         "metarang-core.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-27T22:47:19Z"
+          "updated_at": "2026-12-31T11:10:51Z"
         },
         "deploy-worker.yml": {
           "conclusion": "success",
@@ -2594,7 +2594,7 @@
       "metarang-media": {
         "metarang-core.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-27T22:47:18Z"
+          "updated_at": "2026-12-31T11:08:21Z"
         }
       },
       "multiverse-foundation": {
@@ -2606,7 +2606,7 @@
       "repo-topology": {
         "metarang-core.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-26T16:58:40Z"
+          "updated_at": "2026-12-31T11:08:42Z"
         }
       },
       "shared-contracts": {
@@ -2625,16 +2625,16 @@
           "updated_at": "2026-12-29T19:13:52Z"
         },
         "pages-build-deployment": {
-          "conclusion": "success",
-          "updated_at": "2026-12-29T19:46:14Z"
+          "conclusion": "cancelled",
+          "updated_at": "2026-12-31T11:45:24Z"
         },
         "metarang-core.yml": {
-          "conclusion": "success",
-          "updated_at": "2026-12-29T19:37:14Z"
+          "conclusion": "cancelled",
+          "updated_at": "2026-12-31T11:45:15Z"
         },
         "build-science-resume.yml": {
           "conclusion": "failure",
-          "updated_at": "2026-12-29T19:35:22Z"
+          "updated_at": "2026-12-31T11:45:13Z"
         },
         "sync-master-google-sheet.yml": {
           "conclusion": "success",
@@ -2650,7 +2650,7 @@
         },
         "deploy-worker.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-29T19:36:01Z"
+          "updated_at": "2026-12-31T11:45:35Z"
         },
         "automation-heartbeat-watchdog.yml": {
           "conclusion": "success",
@@ -2759,7 +2759,7 @@
         "fix_blueprint": "Activate ~DEFAULT_BRANCH Repository Ruleset with Integration#6097802-only bypass"
       }
     ],
-    "audit_sha256": "128043d5fb66f114cb8a92db6ac45ea84913ef5746f5c05460dd1833b2058250"
+    "audit_sha256": "13e99e3f731125767d20a410aed02e379d2bbc8f1f846e6d85666736f3fd0be5"
   },
   "total_open_signals_scored": 152,
   "repo_topological_order": {

@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-31T11:17:50Z",
+  "updated_at": "2026-12-31T11:48:51Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -7235,7 +7235,8 @@
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/301",
       "source": "google-sheets",
       "citizen_id": "HM-2000001",
-      "title": "[MR-FEAT-CA-TABS7TO17-ALGOS-AND-SYNCFIX-01] Fix auto-sync-algorithms.yml ADMINLOCK/97!=96 failure & register Tabs 7-17 ALG-SH-32..45 with hybrid daily_exec_estimate | رزومه بین الملل متن باز"
+      "title": "[MR-FEAT-CA-TABS7TO17-ALGOS-AND-SYNCFIX-01] Fix auto-sync-algorithms.yml ADMINLOCK/97!=96 failure & register Tabs 7-17 ALG-SH-32..45 with hybrid daily_exec_estimate | رزومه بین الملل متن باز",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-FEAT-SH-TABS7TO17-UNIFIED-ROLLOUT-01",
@@ -7497,7 +7498,8 @@
       "citizen_id": "HM-2000001",
       "assignee_github": "hosseinqadiri",
       "title": "[MR-FIX-CI-ISSUE-GUARD-CONCURRENCY-01] Isolate metarang-core.yml concurrency group by github.event.issue.number to prevent Issue Guard burst superseding | ایزوله‌سازی کلید هم‌زمانی metarang-core.yml بر اساس شماره ایشو برای جلوگیری از حذف اجرای Issue Guard در ثبت رگباری | رزومه بین الملل متن باز",
-      "shared_repos": "task-hub"
+      "shared_repos": "task-hub",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-FIX-GBR-ATOMIC-KV-ALERT-DEDUP-01",
@@ -7564,7 +7566,7 @@
       "tier": "L4-architect",
       "base_score": 1750,
       "template_version": "v2.3.0",
-      "stage": "scheduled",
+      "stage": "completed",
       "sla_due": "",
       "depends_on": [],
       "issue_number": 326,
@@ -7573,7 +7575,8 @@
       "citizen_id": "HM-2000001",
       "assignee_github": "hosseinqadiri",
       "title": "[MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01] Permanent 17-Tab Sheet-Truth Persistence, Monotonic DAO Vote Guard, Live 42-Repo Failure Harvester & capture-3d-preview Fix | پایداری دائمی حقیقت ۱۷ تب گوگل‌شیت، گارد یکنواخت رأی DAO، برداشت زنده خطاهای ۴۲ مخزن و اصلاح ورک‌فلو capture-3d-preview | رزومه بین الملل متن باز",
-      "shared_repos": "ci-actions, audit-engine, core-algorithms"
+      "shared_repos": "ci-actions, audit-engine, core-algorithms",
+      "hub_status": "COMPLETED"
     },
     {
       "task_uid": "MR-IDEA-RFC-001-BIRTH-REPO041-MFL",
