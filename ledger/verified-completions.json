@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2026-12-31T11:52:34Z",
+  "updated_at": "2026-12-31T12:08:44.486Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -9186,6 +9186,28 @@
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
       "task_total_xp": 2170
+    },
+    {
+      "task_uid": "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/task-hub/pull/332",
+      "merged_at": "2026-12-31T12:08:39Z",
+      "base_score": 1750,
+      "gamma_multiplier": 1.05,
+      "q_exec": 1.21,
+      "final_score": 80.9,
+      "reliability_100": 92,
+      "review_rounds": 2,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01.md",
+      "raw_base_score": 1750,
+      "multi_repo_count": 2,
+      "multi_repo_multiplier": 1.05,
+      "task_total_xp": 2250.9
     }
   ]
 }
