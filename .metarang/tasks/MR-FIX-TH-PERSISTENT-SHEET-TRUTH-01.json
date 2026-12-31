@@ -1,0 +1,12 @@
+{
+  "task_uid": "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01",
+  "hub_issue_number": 326,
+  "hub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/326",
+  "repo": "task-hub",
+  "branch": "task/MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01",
+  "target_directory": ".metarang/tasks/MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01",
+  "readme_path": ".metarang/tasks/MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01/README.md",
+  "readme_existed_before": false,
+  "readme_sha256": "f7162edd829721947c06bf114999e794c0069fb8eda1e71df3aa923507da26b9",
+  "provisioned_at": "2026-12-31T11:08:13Z"
+}
