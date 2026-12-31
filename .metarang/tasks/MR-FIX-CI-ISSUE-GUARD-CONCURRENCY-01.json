@@ -1,0 +1,12 @@
+{
+  "task_uid": "MR-FIX-CI-ISSUE-GUARD-CONCURRENCY-01",
+  "hub_issue_number": 321,
+  "hub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/321",
+  "repo": "task-hub",
+  "branch": "task/MR-FIX-CI-ISSUE-GUARD-CONCURRENCY-01",
+  "target_directory": ".metarang/tasks/MR-FIX-CI-ISSUE-GUARD-CONCURRENCY-01",
+  "readme_path": ".metarang/tasks/MR-FIX-CI-ISSUE-GUARD-CONCURRENCY-01/README.md",
+  "readme_existed_before": false,
+  "readme_sha256": "5d0d0f11e5ad44c565f79d6221dc550df313c6b4c7329f15b49ed6a145ea9cd5",
+  "provisioned_at": "2026-12-31T11:02:54Z"
+}
