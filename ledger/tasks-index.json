@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-31T11:05:07.860Z",
+  "updated_at": "2026-12-31T11:05:09.895Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -7172,6 +7172,21 @@
       "depends_on": [],
       "issue_number": 324,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/324",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-FIX-FLEET-ISSUE-GUARD-CALLER-SYNC-AND-IQ-ERR-01",
+      "epic_uid": "EP-INFRA-00",
+      "target_repo": "repo-topology",
+      "science_branch": "architecture-topology",
+      "tier": "L3-advanced",
+      "base_score": 850,
+      "template_version": "v2.3.0",
+      "stage": "scheduled",
+      "sla_due": "",
+      "depends_on": [],
+      "issue_number": 325,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/325",
       "source": "google-sheets"
     }
   ]
