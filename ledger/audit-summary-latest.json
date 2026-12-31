@@ -2,7 +2,7 @@
   "schema_version": "2.4.0",
   "producer_repo": "WORLD-OF-METARANG/audit-engine",
   "infra_audit_bale_group_id": "6129972728",
-  "audit_version": "AUDIT-v2026.12.19-R3",
+  "audit_version": "AUDIT-v2026.12.28-R4",
   "generated_at": "2026-12-30T21:16:21Z",
   "total_repositories": 42,
   "total_combined_signals": 428,
@@ -22,7 +22,7 @@
   "total_verified_xp": 206032.8,
   "governance_metrics": {
     "schema_version": "1.0.0",
-    "dynamic_n_repositories": 41,
+    "dynamic_n_repositories": 42,
     "control_plane_weights_pct": {
       "task-hub": 22.0,
       "ci-actions": 14.0,

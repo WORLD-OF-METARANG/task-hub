@@ -11,6 +11,7 @@
 | [world-3d-server](https://github.com/WORLD-OF-METARANG/world-3d-server) | `Metaverse-Rang-World-3D-Multiverse-Server` | JavaScript, PowerShell | 3 | `AGPL-3.0` | `game-development`, `backend-microservices` |
 | [assets-3d-models](https://github.com/WORLD-OF-METARANG/assets-3d-models) | `Model3d-Metaverse-Rang` | Python, Shell, PowerShell | 1 | `CC-BY-NC-SA-4.0` | `3d-modeling`, `3d-urban-design` |
 | [geo-maps](https://github.com/WORLD-OF-METARANG/geo-maps) | `Metaverse-Rang-Geographical-Maps` | نامشخص | 3 | `AGPL-3.0` | `smart-city-development`, `3d-urban-design` |
+| [threejs](https://github.com/WORLD-OF-METARANG/threejs) | `-` | - | 1 | `AGPL-3.0` | `3d-spatial-unity`, `frontend-engineering` |
 
 ## تسک‌های ثبت‌شده در صف این شاخه
 
@@ -38,6 +39,13 @@
 | `3D-10001` | `` | `world-3d-client` | `L4-architect` | **1250** | `2.2.0` | `backlog` |
 | `3D-10002` | `` | `assets-3d-models` | `L4-architect` | **1250** | `2.2.0` | `backlog` |
 | `MR-3D-0011` | `` | `geo-maps` | `L1-starter` | **125** | `2.2.0` | `backlog` |
+| `MR-FEAT-3D-RESEARCH-OBSERVATORY-UI-AND-LOOP-01` | `EP-ORG-SHOWCASE-3D-01` | `threejs` | `L4-architect` | **1250** | `2.2.0` | `in-progress` |
+| `MR-MODULES-00` | `EP-W3C-CLIENT-MODULES-01` | `world-3d-client` | `L4-architect` | **1000** | `2.3.0` | `in-progress` |
+| `MR-RESPAWN-01` | `EP-W3C-CLIENT-MODULES-01` | `world-3d-client` | `L3-advanced` | **500** | `2.3.0` | `in-progress` |
+| `MR-AVATAR-DL-02` | `EP-W3C-CLIENT-MODULES-01` | `world-3d-client` | `L3-advanced` | **500** | `2.3.0` | `in-progress` |
+| `MR-MINIMAP-03` | `EP-W3C-CLIENT-MODULES-01` | `world-3d-client` | `L2-standard` | **250** | `2.3.0` | `in-progress` |
+| `MR-DAYNIGHT-04` | `EP-W3C-CLIENT-MODULES-01` | `world-3d-client` | `L2-standard` | **250** | `2.3.0` | `in-progress` |
+| `MR-CAMERA-05` | `EP-W3C-CLIENT-MODULES-01` | `world-3d-client` | `L2-standard` | **250** | `2.3.0` | `in-progress` |
 
 ## برترین مجریان تأییدشده این شاخه
 

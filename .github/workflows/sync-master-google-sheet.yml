@@ -52,7 +52,6 @@ jobs:
     steps:
       - name: Mint Short-Lived Governance App Token
         id: app-token
-        continue-on-error: true
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ secrets.GOVERNANCE_APP_ID }}
@@ -71,16 +70,16 @@ jobs:
       - name: Checkout task-hub
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          token: ${{ steps.app-token.outputs.token || github.token }}
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: Setup Python 3.12
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
-      - name: Reconcile Closed Forensic Bugs, Tally DAO Votes, Sync 8-Scope Apps Script & Compile 17-Tab Manifest
+      - name: Reconcile Closed Forensic Bugs, Tally DAO Votes, Harvest 42-Repo Failures & Compile 17-Tab Manifest
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           GCP_APPS_SCRIPT_OAUTH_JSON: ${{ secrets.GCP_APPS_SCRIPT_OAUTH_JSON }}
           MASTER_SHEET_PUBLIC_URL: ${{ vars.MASTER_SHEET_PUBLIC_URL || secrets.MASTER_SHEET_PUBLIC_URL }}
           XP_AWARD_HMAC_SECRET: ${{ secrets.XP_AWARD_HMAC_SECRET }}
@@ -90,25 +89,32 @@ jobs:
           if ! python3 -B scripts/sheets_compiler/github_parity_backfill.py; then echo "::warning::github_parity_backfill degraded"; fi
           if ! python3 -B scripts/sheets_compiler/wave_merge_backfill.py; then echo "::warning::wave_merge_backfill degraded"; fi
           python3 -B scripts/rebuild_ledgers.py
-          git checkout -- contributors/profiles/BOT-1001.md README.md docs
-          python3 -B scripts/reconcile_forensic_bug_closures.py --live-github || python3 -B scripts/reconcile_forensic_bug_closures.py --offline
-          python3 -B scripts/compile_sheets_manifest.py
+          for bot_json in schema/bots/*.json; do
+            [ -f "${bot_json}" ] || continue
+            bot_id="$(basename "${bot_json}" .json)"
+            if git cat-file -e "HEAD:contributors/profiles/${bot_id}.md" 2>/dev/null; then
+              git checkout HEAD -- "contributors/profiles/${bot_id}.md"
+            fi
+          done
+          if ! python3 -B scripts/reconcile_forensic_bug_closures.py --live-github; then
+            python3 -B scripts/reconcile_forensic_bug_closures.py --offline
+          fi
           if [ "${INPUT_DRY_RUN:-false}" = "true" ]; then
+            python3 -B scripts/compile_sheets_manifest.py --offline
             python3 -B scripts/apps_script_ops.py --dry-run
           else
-            if [ -n "${GH_TOKEN:-}" ]; then
-              if ! python3 -B scripts/dao_prompt_discussions.py --publish-and-tally; then echo "::warning::dao_prompt_discussions skipped"; fi
-            fi
+            python3 -B scripts/compile_sheets_manifest.py --offline
+            if ! python3 -B scripts/dao_prompt_discussions.py --publish-and-tally; then echo "::warning::dao_prompt_discussions degraded; preserving monotonic votes"; fi
             python3 -B scripts/apps_script_ops.py --all | tee /tmp/gcp-apps-script-sync.json
             cat /tmp/gcp-apps-script-sync.json >> "${GITHUB_STEP_SUMMARY}"
+            python3 -B scripts/compile_sheets_manifest.py
           fi
-          python3 -B scripts/compile_sheets_manifest.py
 
       - name: Push 17-Tab Manifest & Run world-of-metarang-bot-1002[bot] Parity Inspection
         id: gcp-sync
         env:
-          BOT_1002_TOKEN: ${{ steps.bot1002-token.outputs.token || steps.app-token.outputs.token || github.token }}
-          GH_TOKEN: ${{ steps.bot1002-token.outputs.token || steps.app-token.outputs.token || github.token }}
+          BOT_1002_TOKEN: ${{ steps.bot1002-token.outputs.token || steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ steps.bot1002-token.outputs.token || steps.app-token.outputs.token }}
           GCP_SHEETS_SA_KEY_JSON: ${{ secrets.GCP_SHEETS_SA_KEY_JSON }}
           GCP_APPS_SCRIPT_OAUTH_JSON: ${{ secrets.GCP_APPS_SCRIPT_OAUTH_JSON }}
           MASTER_SHEET_PUBLIC_URL: ${{ vars.MASTER_SHEET_PUBLIC_URL || secrets.MASTER_SHEET_PUBLIC_URL }}
@@ -131,7 +137,7 @@ jobs:
           python3 -B scripts/push_master_sheet_gcp.py "${ARGS[@]}" | tee /tmp/gcp-sheets-sync-summary.json
           if [ "${INPUT_DRY_RUN:-false}" != "true" ]; then
             if ! python3 -B scripts/bot1002_sheet_inspector.py --post-sync; then echo "::warning::bot1002 post-sync check reported drift"; fi
-            python3 -B scripts/compile_sheets_manifest.py
+            python3 -B scripts/compile_sheets_manifest.py --offline
             python3 -B scripts/push_master_sheet_gcp.py "${ARGS[@]}" | tee /tmp/gcp-sheets-sync-summary.json
           fi
           cat /tmp/gcp-sheets-sync-summary.json >> "${GITHUB_STEP_SUMMARY}"
@@ -139,17 +145,35 @@ jobs:
       - name: Persist Public #gid Tab Deep-Link Map & Refreshed Manifest (with GH006 Fallback PR)
         if: "!(github.event_name == 'workflow_dispatch' && inputs.dry_run == true)"
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           set -euo pipefail
           git config user.name "world-of-metarang-governance-app[bot]"
           git config user.email "6097802+world-of-metarang-governance-app[bot]@users.noreply.github.com"
-          if [ -f ledger/sheets/public-tab-links.json ]; then
-            cp ledger/sheets/public-tab-links.json /tmp/public-tab-links.json
-          fi
-          git add ledger/sheets/ ledger/verified-completions.json ledger/discussions-publication-queue.json ledger/forensic-bug-manifest.json ledger/rca-triage-ledger.json contributors/evaluations/ ledger/live_governance_signals.json ledger/apps_script_health.json ledger/forensic-bug-dispatch-state.json ledger/tasks-index.json ledger/dao_prompt_votes.json ledger/citizen_impact_cache.json ledger/master-task-backlog.json ledger/automations-registry.json ledger/execution-failures-ledger.json ledger/wave_execution_state.json ledger/contributors-xp.json ledger/contributors-master-sheet.json contributors/profiles/HM-2000001.md
+          SNAP_DIR="/tmp/metarang-sheet-persist-snap"
+          rm -rf "${SNAP_DIR}" && mkdir -p "${SNAP_DIR}/ledger/sheets"
+          for lf in verified-completions.json tasks-index.json dao_prompt_votes.json execution-failures-ledger.json forensic-bug-manifest.json forensic-bug-dispatch-state.json rca-triage-ledger.json citizen_impact_cache.json apps_script_health.json wave_execution_state.json live_governance_signals.json audit-summary-latest.json org-repo-audit-report.json; do
+            if [ -f "ledger/${lf}" ]; then cp "ledger/${lf}" "${SNAP_DIR}/ledger/${lf}"; fi
+          done
+          for sf in public-tab-links.json bot1002-inspections.json; do
+            if [ -f "ledger/sheets/${sf}" ]; then cp "ledger/sheets/${sf}" "${SNAP_DIR}/ledger/sheets/${sf}"; fi
+          done
+          if [ -d contributors/evaluations ]; then cp -R contributors/evaluations "${SNAP_DIR}/evaluations"; fi
+
+          stage_all_persisted() {
+            for bot_json in schema/bots/*.json; do
+              [ -f "${bot_json}" ] || continue
+              bot_id="$(basename "${bot_json}" .json)"
+              if git cat-file -e "HEAD:contributors/profiles/${bot_id}.md" 2>/dev/null; then
+                git checkout HEAD -- "contributors/profiles/${bot_id}.md"
+              fi
+            done
+            git add README.md docs/i18n/ sciences/ contributors/profiles/ contributors/evaluations/ contributors/LEADERBOARD.md contributors/ACTIVE_ROSTER.md ledger/*.json ledger/sheets/
+          }
+
+          stage_all_persisted
           if git diff --cached --quiet; then
-            echo "No sheet manifest or public tab link changes to commit."
+            echo "No sheet manifest or ledger changes to commit."
             exit 0
           fi
           git commit -s -m "chore(sheets): persist 17-tab manifest & public #gid deep-links [skip ci]"
@@ -157,13 +181,18 @@ jobs:
             if ! (git fetch origin main && git rebase origin/main); then
               if git status | grep -q "rebase in progress"; then git rebase --abort; fi
               git reset --hard origin/main
+              for lf in "${SNAP_DIR}"/ledger/*.json; do
+                [ -f "${lf}" ] && cp "${lf}" "ledger/$(basename "${lf}")"
+              done
+              if [ -d "${SNAP_DIR}/evaluations" ]; then cp -R "${SNAP_DIR}/evaluations/." contributors/evaluations/; fi
+              if ! PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/sheets_compiler/github_parity_backfill.py; then echo "::warning::post-reset parity backfill skipped"; fi
+              PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/rebuild_ledgers.py
               PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/reconcile_forensic_bug_closures.py --offline
-              if ! PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/apps_script_ops.py --collect-logs --dry-run; then echo "::warning::apps_script_ops log collect skipped"; fi
-              PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/compile_sheets_manifest.py
-              if [ -f /tmp/public-tab-links.json ]; then
-                cp /tmp/public-tab-links.json ledger/sheets/public-tab-links.json
-              fi
-              git add ledger/sheets/ ledger/verified-completions.json ledger/discussions-publication-queue.json ledger/forensic-bug-manifest.json ledger/rca-triage-ledger.json contributors/evaluations/ ledger/live_governance_signals.json ledger/apps_script_health.json ledger/forensic-bug-dispatch-state.json ledger/tasks-index.json ledger/dao_prompt_votes.json ledger/citizen_impact_cache.json ledger/master-task-backlog.json ledger/automations-registry.json ledger/execution-failures-ledger.json ledger/wave_execution_state.json ledger/contributors-xp.json ledger/contributors-master-sheet.json contributors/profiles/HM-2000001.md
+              PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/compile_sheets_manifest.py --offline
+              for sf in public-tab-links.json bot1002-inspections.json; do
+                if [ -f "${SNAP_DIR}/ledger/sheets/${sf}" ]; then cp "${SNAP_DIR}/ledger/sheets/${sf}" "ledger/sheets/${sf}"; fi
+              done
+              stage_all_persisted
               if git diff --cached --quiet; then
                 exit 0
               fi
@@ -180,13 +209,17 @@ jobs:
             if echo "${PUSH_OUT}" | grep -qiE "GH006|protected branch|required status checks"; then
               BRANCH="chore/auto-sync-master-google-sheet"
               REMOTE_SHA=$(git ls-remote --heads origin "refs/heads/${BRANCH}" | awk '{print $1}')
-              git push --force-with-lease="refs/heads/${BRANCH}:${REMOTE_SHA}" origin "HEAD:refs/heads/${BRANCH}"
+              if [ -n "${REMOTE_SHA}" ]; then
+                git push --force-with-lease="refs/heads/${BRANCH}:${REMOTE_SHA}" origin "HEAD:refs/heads/${BRANCH}"
+              else
+                git push origin "HEAD:refs/heads/${BRANCH}"
+              fi
               EXISTING=$(gh pr list --repo "${GITHUB_REPOSITORY}" --head "${BRANCH}" --base main --state open --json number --jq '.[0].number // empty')
               if [ -z "${EXISTING}" ]; then
                 PR_BODY=$(cat <<'EOF'
-          - **Task-UID:** `MR-GOV-SHEETS-16TAB-AUTONOMOUS-DECK-01`
+          - **Task-UID:** `MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01`
           - **Citizen-ID:** `HM-2000001`
-          - Refs WORLD-OF-METARANG/task-hub#215
+          - Refs WORLD-OF-METARANG/task-hub#326
 
           Automated `sync-master-google-sheet.yml` fallback PR triggered because direct push to `main` was declined by `GH006` branch protection.
 
@@ -194,12 +227,9 @@ jobs:
           - [x] **License Agreement:** Contributions are licensed under `AGPL-3.0-only`.
           EOF
                 )
-                gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
-                  --title "chore(sheets): persist 17-tab manifest & public #gid deep-links" \
-                  --body "${PR_BODY}" \
-                  --label "automation:auto-merge" || gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
-                  --title "chore(sheets): persist 17-tab manifest & public #gid deep-links" \
-                  --body "${PR_BODY}"
+                if ! gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" --title "chore(sheets): persist 17-tab manifest & public #gid deep-links" --body "${PR_BODY}" --label "automation:auto-merge"; then
+                  gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" --title "chore(sheets): persist 17-tab manifest & public #gid deep-links" --body "${PR_BODY}"
+                fi
               fi
               exit 0
             fi

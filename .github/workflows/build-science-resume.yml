@@ -104,7 +104,10 @@ jobs:
             ledger/historical-tasks-catalog.json
             ledger/supervisor-reviews.json
             ledger/accountability-log.json
+            ledger/forensic-bug-manifest.json
             ledger/forensic-bug-dispatch-state.json
+            ledger/rca-triage-ledger.json
+            ledger/execution-failures-ledger.json
             ledger/live_governance_signals.json
             ledger/apps_script_health.json
             ledger/wave_execution_state.json
@@ -118,12 +121,12 @@ jobs:
 
           open_or_update_fallback_pr() {
             local branch="chore/auto-rebuild-science-resume"
+            local pr_title="chore(hub): auto-sync templates, science index and verified resumes"
             echo "::notice::Direct push to main rejected by branch protection (GH006); publishing to ${branch} and opening/updating governance PR."
-            git commit --amend -s -m "${title}"
-          git push --force origin "HEAD:refs/heads/${branch}"
+            git commit --amend -s -m "${pr_title}"
+            git push --force origin "HEAD:refs/heads/${branch}"
             local existing_num
             existing_num=$(gh pr list --repo "${GITHUB_REPOSITORY}" --head "${branch}" --base main --state open --json number --jq '.[0].number // empty')
-            local pr_title="chore(hub): auto-sync templates, science index and verified resumes"
             local pr_body
             pr_body=$(cat <<'EOF'
           - **Task-UID:** `MR-PATH1-STEP4C-CONTROL-PLANE-CLOSURE-AND-DEPENDABOT-GOVERNANCE`

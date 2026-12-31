@@ -27,23 +27,23 @@
   "rows": [
     [
       "📊 BOT-1002-MONITOR",
-      "=COUNTA(A3:A200)",
-      "=IFERROR(MAX(C3:C200),0)",
-      "=\"GOV=\"&COUNTIF(A3:A200,\"GOV-WAVE-*\")&\" | PROD=\"&COUNTIF(A3:A200,\"WAVE-*\")",
+      "=COUNTA(A3:A100)",
+      "=IFERROR(MAX(C3:C100),0)",
+      "=\"GOV=\"&COUNTIF(A3:A100,\"GOV-WAVE-*\")&\" | PROD=\"&COUNTIF(A3:A100,\"WAVE-*\")",
       "__BOT_1002_MONITOR__",
       "=\"OpenSlices=\"&COUNTIFS(A3:A200,\"<>\",O3:O200,\"<>MERGED\")",
-      "=\"Waves=\"&IFERROR(COUNTUNIQUE(A3:A200),0)",
-      "=\"Top=\"&IFERROR(INDEX(A3:A200,1),\"NONE\")",
-      "=\"Verified=\"&COUNTIF(I3:I200,\"VERIFIED\")",
-      "=\"Ready=\"&COUNTIF(O3:O200,\"READY_TO_MERGE\")",
-      "=\"GreenCI=\"&COUNTIF(K3:K200,\"*GREEN*\")",
-      "=\"Approved=\"&COUNTIF(L3:L200,\"*APPROVE*\")",
-      "=\"OpenPRs=\"&COUNTA(M3:M200)",
+      "=\"Waves=\"&IFERROR(COUNTUNIQUE(A3:A100),0)",
+      "=\"Top=\"&IFERROR(INDEX(A3:A100,1),\"NONE\")",
+      "=\"Verified=\"&COUNTIF(I3:I100,\"VERIFIED\")",
+      "=\"Ready=\"&COUNTIF(O3:O100,\"READY_TO_MERGE\")",
+      "=\"GreenCI=\"&COUNTIF(K3:K100,\"*GREEN*\")",
+      "=\"Approved=\"&COUNTIF(L3:L100,\"*APPROVE*\")",
+      "=\"WavePRs=\"&COUNTA(M3:M100)&\" (TopWave=\"&COUNTIFS(A3:A100,INDEX(A3:A100,1),M3:M100,\"<>\")&\")\"",
       "ROW2_MONITOR_LOCKED",
       "MONITOR_ACTIVE",
       "",
-      "BOT-1002 Row-2 Live Monitor (A3:R200)",
-      "=IFERROR(INDEX(R3:R200,1),\"LIVE\")"
+      "BOT-1002 Row-2 Live Monitor (A3:R100)",
+      "=IFERROR(INDEX(R3:R100,1),\"LIVE\")"
     ],
     [
       "GOV-WAVE-03",
@@ -686,5 +686,5 @@
       "2026-12-30T21:16:21Z"
     ]
   ],
-  "sha256": "7a42dd08057c9bea1c0d54e4596f5e615101fddd281a8676b2ff488b73f39e9e"
+  "sha256": "836d53393e35a22c3ce040416564e69ecb36578aadac2865ec2f1cd12478a04b"
 }

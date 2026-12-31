@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4.0",
-  "audit_version": "AUDIT-v2026.12.19-R3",
+  "audit_version": "AUDIT-v2026.12.28-R4",
   "generated_at": "2026-12-29T09:58:12Z",
   "total_repositories": 42,
   "total_combined_signals": 418,
@@ -10,7 +10,7 @@
   "readme_7lang_open_prs": 0,
   "governance_metrics": {
     "schema_version": "1.0.0",
-    "dynamic_n_repositories": 41,
+    "dynamic_n_repositories": 42,
     "control_plane_weights_pct": {
       "task-hub": 22.0,
       "ci-actions": 14.0,

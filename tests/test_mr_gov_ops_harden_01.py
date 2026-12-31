@@ -129,7 +129,7 @@ class TestMrGovOpsHarden01(unittest.TestCase):
         expected_n = len(reg["repositories"])
         rep = json.loads((ROOT / "ledger/org-repo-audit-report.json").read_text(encoding="utf-8"))
         rep_compat = json.loads((ROOT / "ledger/org-40-repo-audit-report.json").read_text(encoding="utf-8"))
-        self.assertEqual(rep["audit_version"], "AUDIT-v2026.12.19-R3")
+        self.assertEqual(rep["audit_version"], "AUDIT-v2026.12.28-R4")
         self.assertEqual(rep["total_repositories"], expected_n)
         self.assertEqual(len(rep["repositories"]), expected_n)
         self.assertEqual(rep_compat["total_repositories"], expected_n)

@@ -13,7 +13,7 @@
   - امتیاز بازبینی، ضمانت کد و داوری نهایی سرپرست — ۲۰٪ (Supervisor/Arbiter Review XP): $\color{#64748b}{\textbf{0.0\ XP}}$
   - جرائم پاسخگویی فعال (Active Accountability Penalties): $\color{#dc2626}{\textbf{-950.0\ XP}}$ (Author: $\color{#dc2626}{\textbf{-950.0\ XP}}$ · Preview Miss 33%: $\color{#64748b}{\textbf{0.0\ XP}}$)
 - **شاخص کیفیت مهندسی (Hist-KPI):** `Hist-KPI: 80.7/100`
-- **دامنه مشارکت (Activity Footprint):** `✅ 0 Tasks (0 PRs)` · `📜 75 HT-*` · `0` بازبینی داوری سرپرست (+20%) · `4` خطای منتسب · `0` Preview Miss در `6` مخزن (`blockchain-abi, contracts-citizen-levels, contracts-sovereign-assets, defi-uniswap-liquidity, token-psc, token-psd`)
+- **دامنه مشارکت (Activity Footprint):** `✅ 0 Tasks (0 PRs)` · `📜 75 HT-*` · `🏛 All-Time 75 Tasks / 75 Deliveries` · `0` بازبینی داوری سرپرست (+20%) · `4` خطای منتسب · `0` Preview Miss در `6` مخزن (`blockchain-abi, contracts-citizen-levels, contracts-sovereign-assets, defi-uniswap-liquidity, token-psc, token-psd`)
 
 > 🪪 **پروفایل Unclaimed (در انتظار اتصال شناسه شهروندی):** با مرج اولین Pull Request شامل `Citizen-ID: HM-XXXXXXX` در هر یک از مخازن `WORLD-OF-METARANG`، تمام تسک‌های تاریخی (`HT-*`)، امتیاز داوری سرپرست و کارنامه پاسخگویی این صفحه به‌صورت خودکار به رزومه رسمی `contributors/profiles/HM-XXXXXXX.md` منتقل شده و فایل `contributors/profiles/ParsaAbolhasani.md` حذف می‌گردد.
 

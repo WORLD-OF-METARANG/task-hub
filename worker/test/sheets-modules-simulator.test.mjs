@@ -479,7 +479,7 @@ describe("Declarative 12-Tab Apps Script Micro-Modules (Node vm SpreadsheetApp S
     assert.match(String(rwDoc.rows[1][2]), /^=IF\(E3="","",LET\(/);
     assert.ok(env.sheets.get("Template_Schema").grid.length >= 64);
     assert.equal(env.sheets.get("Master_Task_Backlog").grid.length, 201);
-    assert.equal(env.sheets.get("Automations_Registry").grid.length, 87);
+    assert.equal(env.sheets.get("Automations_Registry").grid.length, 92);
 
     // Verify remoteBootstrapWaveMerge and handleRemediationWaveEditTrigger
     const boot = env.ctx.remoteBootstrapWaveMerge("mock-sheet-id", "mock-hmac", "https://worker.metarang.com");

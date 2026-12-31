@@ -157,12 +157,23 @@ def build_issues_queue_rows(
     return build_issues_queue_35col_rows(tasks_doc, comp_doc, rca_doc, allowed_domains, n_repos=n_repos, forensic_doc=forensic_doc, dispatch_doc=dispatch_doc)
 
 
+def resolve_latest_audit_version(*candidates: Any) -> str:
+    best_key, best_ver = ("2026.12.28", 4), "AUDIT-v2026.12.28-R4"
+    for cand in (*candidates, best_ver):
+        txt = str(cand or "").strip()
+        if m := re.match(r"^AUDIT-v(\d{4}\.\d{2}\.\d{2})-R(\d+)$", txt):
+            key = (m.group(1), int(m.group(2)))
+            if key >= best_key:
+                best_key, best_ver = key, txt
+    return best_ver
+
+
 def build_readmes_and_audit_rows(
     org_audit_doc: dict[str, Any], audit_summary_doc: dict[str, Any], n_repos: int, now_iso: str,
     incidents_doc: dict[str, Any] | None = None,
 ) -> tuple[list[list[Any]], list[list[Any]]]:
     readme_rows: list[list[Any]] = []
-    audit_ver = str(org_audit_doc.get("audit_version") or audit_summary_doc.get("audit_version") or "AUDIT-v2026.12.19-R3")
+    audit_ver = resolve_latest_audit_version(audit_summary_doc.get("audit_version"), org_audit_doc.get("audit_version"))
     for r in org_audit_doc.get("repositories") or []:
         slug = strip_org(r.get("repo_slug") or r.get("name"))
         if not slug:
@@ -200,7 +211,7 @@ def build_readmes_and_audit_rows(
     notes = str(normalize_fleet_text(str(audit_summary_doc.get("readme_rollout_summary") or f"{total_repos} repos | {dossiers} dossiers | {progress}"), total_repos)) + gm_tag + inc_tag
     snap_rows = [[
         "SNAP-AUTO",
-        str(audit_summary_doc.get("audit_version") or audit_ver),
+        audit_ver,
         str(audit_summary_doc.get("generated_at") or now_iso),
         total_repos,
         total_checks,

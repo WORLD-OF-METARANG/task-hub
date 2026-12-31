@@ -13,7 +13,7 @@
   - امتیاز بازبینی، ضمانت کد و داوری نهایی سرپرست — ۲۰٪ (Supervisor/Arbiter Review XP): $\color{#64748b}{\textbf{0.0\ XP}}$
   - جرائم پاسخگویی فعال (Active Accountability Penalties): $\color{#dc2626}{\textbf{-7,200.0\ XP}}$ (Author: $\color{#dc2626}{\textbf{-7,200.0\ XP}}$ · Preview Miss 33%: $\color{#64748b}{\textbf{0.0\ XP}}$)
 - **شاخص کیفیت مهندسی (Hist-KPI):** `Hist-KPI: 75.3/100`
-- **دامنه مشارکت (Activity Footprint):** `✅ 0 Tasks (0 PRs)` · `📜 562 HT-*` · `0` بازبینی داوری سرپرست (+20%) · `11` خطای منتسب · `0` Preview Miss در `23` مخزن (`admin-panel, ai-npc-engine, app-reactjs, assets-3d-models, blockchain-abi, ci-actions, contracts-citizen-levels, contracts-sovereign-assets, core-microservices, faqhub-api, faqhub-web, i18n-engine, map-api, map-web, shop-3d-api, shop-3d-web, sso-core, sso-web, token-psc, token-psd, ui-ux, web-nextjs, world-3d-client`)
+- **دامنه مشارکت (Activity Footprint):** `✅ 0 Tasks (0 PRs)` · `📜 562 HT-*` · `🏛 All-Time 562 Tasks / 562 Deliveries` · `0` بازبینی داوری سرپرست (+20%) · `11` خطای منتسب · `0` Preview Miss در `23` مخزن (`admin-panel, ai-npc-engine, app-reactjs, assets-3d-models, blockchain-abi, ci-actions, contracts-citizen-levels, contracts-sovereign-assets, core-microservices, faqhub-api, faqhub-web, i18n-engine, map-api, map-web, shop-3d-api, shop-3d-web, sso-core, sso-web, token-psc, token-psd, ui-ux, web-nextjs, world-3d-client`)
 
 > 🪪 **پروفایل Unclaimed (در انتظار اتصال شناسه شهروندی):** با مرج اولین Pull Request شامل `Citizen-ID: HM-XXXXXXX` در هر یک از مخازن `WORLD-OF-METARANG`، تمام تسک‌های تاریخی (`HT-*`)، امتیاز داوری سرپرست و کارنامه پاسخگویی این صفحه به‌صورت خودکار به رزومه رسمی `contributors/profiles/HM-XXXXXXX.md` منتقل شده و فایل `contributors/profiles/abbasajorlou1371.md` حذف می‌گردد.
 

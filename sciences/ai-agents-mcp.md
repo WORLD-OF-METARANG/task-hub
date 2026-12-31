@@ -30,12 +30,13 @@
 | `MR-FIX-AINPCE-SEC-NPC-06` | `EP-ORG-AUDIT-00` | `ai-npc-engine` | `L3-advanced` | **700** | `v2.3.0` | `dispatched` |
 | `MR-FIX-AIMCPS-SEC-MCP-06` | `EP-ORG-AUDIT-00` | `ai-mcp-server` | `L3-advanced` | **700** | `v2.3.0` | `completed` |
 | `MR-RCA-MULTIVERSE-FOUNDATION-3` | `EP-INFRA-00` | `multiverse-foundation` | `L3-advanced` | **625** | `2.2.0` | `completed` |
+| `MR-IDEA-RFC-001-BIRTH-REPO041-MFL` | `EP-MFL-CORE-00` | `multiverse-foundation` | `L4-architect` | **1500** | `v2.3.0` | `completed` |
 
 ## برترین مجریان تأییدشده این شاخه
 
 | رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+10,709.5\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+10,970.8\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
 | 2 | 🆔 Internal Team · Pending HM | @HoseinNasiriShahraki | $\color{#16a34a}{\textbf{+5,125.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HoseinNasiriShahraki.md) |
 | 3 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+1,810.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
 | 4 | 🆔 Roster Verified · Pending Claim | @abbasajorlou1371 | $\color{#16a34a}{\textbf{+75.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/abbasajorlou1371.md) |

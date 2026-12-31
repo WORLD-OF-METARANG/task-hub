@@ -2012,7 +2012,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "b27d507f32aa54cd2eccc244eebce94a37006045175bc98a0fff4227b2ca909b",
+  "signals_sha256": "319b743e62d717b409e17d37b18c87f32bce95cc5872544b5b44982b60af896f",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
@@ -2021,7 +2021,7 @@
       "cloudflare": "Cloudflare:Worker(/health+/api/sheets-merge-dispatch)+DAO(4-prompts)",
       "google": "Google:16TabSheets+AppsScript(9.gs,inc=0)+CloudLog(>=08:05Z)+GSC(05:00Z)",
       "citizen_api": "CitizenAPI:api.metarang.com(cached=2,burn=236.9586)",
-      "ci_actions_v2_tag_status": "HEALTHY (@v2==main==79b88d01)",
+      "ci_actions_v2_tag_status": "HEALTHY (@v2==main==27dff0ea)",
       "bot1001_ready_workflows": [
         "gsc-daily-intake-and-bot1001.yml",
         "bot-1001-pr-responder.yml"

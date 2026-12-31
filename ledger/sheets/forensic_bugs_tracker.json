@@ -23,13 +23,13 @@
   "rows": [
     [
       "📊 BOT-1002-MONITOR",
-      "=COUNTA(A3:A600)",
-      "=\"CRIT=\"&COUNTIF(C3:C600,\"CRITICAL\")&\" | HIGH=\"&COUNTIF(C3:C600,\"HIGH\")",
+      "=COUNTA(A3:A450)",
+      "=\"CRIT=\"&COUNTIF(C3:C450,\"CRITICAL\")&\" | HIGH=\"&COUNTIF(C3:C450,\"HIGH\")",
       "",
       "",
       "",
-      "=\"INC=\"&COUNTIF(A3:A600,\"INC-*\")",
-      "=\"Closed=\"&(COUNTIF(H3:H600,\"COMPLETED\")+COUNTIF(H3:H600,\"SELF_REMEDIATED\")+COUNTIF(H3:H600,\"REMEDIATED_BY_PEER\")+COUNTIF(H3:H600,\"SKIPPED_ALREADY_CLOSED\")+COUNTIF(H3:H600,\"CLOSED_ON_GITHUB\"))",
+      "=\"INC=\"&COUNTIF(A3:A450,\"INC-*\")",
+      "=\"Closed=\"&(COUNTIF(H3:H450,\"COMPLETED\")+COUNTIF(H3:H450,\"SELF_REMEDIATED\")+COUNTIF(H3:H450,\"REMEDIATED_BY_PEER\")+COUNTIF(H3:H450,\"SKIPPED_ALREADY_CLOSED\")+COUNTIF(H3:H450,\"CLOSED_ON_GITHUB\"))",
       "",
       "",
       "",
@@ -4630,5 +4630,5 @@
       "[HALTED-LOCK LESSON] Unattributed dependabot[bot] PR & CI Storm Across Polyrepo Fleet | GUARDRAIL: Disable automated-security-fixes across all active repos, purge dependabot/* refs, remove .github/dep"
     ]
   ],
-  "sha256": "50db77c0cc270236fe34a8ed6b392c50a6998f5339d59562a2f3fcc29d5254b4"
+  "sha256": "19d9c793412e6c530e0e6b013028fd490f9623b6cbc5e767a2ff28eb2534b46d"
 }

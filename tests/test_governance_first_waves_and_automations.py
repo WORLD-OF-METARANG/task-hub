@@ -51,7 +51,7 @@ class TestGovernanceFirstWavesAndAutomations(unittest.TestCase):
         rw = [r for r in json.loads((HUB_ROOT / "ledger/sheets/remediation_waves.json").read_text(encoding="utf-8"))["rows"] if not str(r[0]).startswith("📊")]
         ipb = json.loads((HUB_ROOT / "ledger/sheets/inquiry_prompt_bench.json").read_text(encoding="utf-8"))["rows"]
         areg = json.loads((HUB_ROOT / "ledger/automations-registry.json").read_text(encoding="utf-8"))
-        self.assertEqual(areg["row_count"], 85)
+        self.assertEqual(areg["row_count"], 90)
         self.assertIn("governance_plane_audit", sig)
 
         gov_idxs = [i for i, r in enumerate(rw) if str(r[0]).startswith("GOV-WAVE-")]

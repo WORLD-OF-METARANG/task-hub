@@ -22,33 +22,33 @@
   "rows": [
     [
       "📊 BOT-1002-MONITOR",
-      "=COUNTA(A3:A200)",
-      "=IFERROR(COUNTUNIQUE(C3:C200),0)",
+      "=COUNTA(A3:A80)",
+      "=IFERROR(COUNTUNIQUE(C3:C80),0)",
       "",
       "",
       "",
       "",
-      "=IFERROR(MAX(H3:H200),0)",
+      "=IFERROR(MAX(H3:H80),0)",
       "",
-      "=IFERROR(SUM(J3:J200),0)",
+      "=IFERROR(SUM(J3:J80),0)",
       "=\"Approve=\"&COUNTIF(K3:K200,\"APPROVE\")&\" | Veto=\"&COUNTIF(K3:K200,\"VETO\")&\" | Net=\"&SUM(L3:L200)",
-      "=IFERROR(SUM(L3:L200),0)",
-      "=IFERROR(INDEX(M3:M200,1),\"LIVE\")"
+      "=IFERROR(SUM(L3:L80),0)",
+      "=IFERROR(INDEX(M3:M80,1),\"LIVE\")"
     ],
     [
-      "GENESIS-GOV-WAVE-03",
+      "VOTE-GOV-WAVE-03-HOSSEINQADIRI",
       "PROMPT-GOV-WAVE-03",
       "GOV-WAVE-03",
       "=IFERROR(INDEX(FILTER(Discussions_Queue!G$3:G$1000,ISNUMBER(SEARCH(B3,Discussions_Queue!A$3:A$1000)),LEN(Discussions_Queue!G$3:G$1000)>0),1),\"https://github.com/WORLD-OF-METARANG/dao-governance/discussions/20\")",
-      "world-of-metarang-governance-app[bot]",
-      "SYSTEM-DAO",
-      "GENESIS_READY",
-      0,
-      "L13 (LegislatorTarget)",
-      16369,
-      "AWAITING_VOTES",
+      "hosseinqadiri",
+      "HM-2000001",
+      "CACHED_LIVE_VERIFIED",
+      41899,
+      "L6 (Merchant)",
+      76,
+      "APPROVE",
       "=IF(K3=\"APPROVE\",J3,IF(K3=\"VETO\",-J3,0))",
-      "2026-12-29T19:08:58Z"
+      "2026-12-30T11:37:47Z"
     ],
     [
       "VOTE-GOV-WAVE-01-HOSSEINQADIRI",
@@ -96,5 +96,5 @@
       "2026-12-27T12:44:39Z"
     ]
   ],
-  "sha256": "f510ee04c00c6cfe4f32e80360324af36502df4f21cca438f05ebcbc05d6d44f"
+  "sha256": "01abc654550a92f0acecf25561457117ebf671a436430cf9e9870751a67acaf9"
 }

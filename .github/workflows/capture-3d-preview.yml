@@ -12,27 +12,28 @@ concurrency:
   group: task-hub-capture-3d-preview
   cancel-in-progress: false
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 jobs:
   capture-preview:
     if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]')
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - name: Mint Short-Lived Governance App Token
         id: app-token
-        continue-on-error: true
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ secrets.GOVERNANCE_APP_ID }}
           private-key: ${{ secrets.GOVERNANCE_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
 
       - name: Checkout task-hub
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          token: ${{ steps.app-token.outputs.token || github.token }}
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: Install Playwright Chromium
         run: |
@@ -42,8 +43,10 @@ jobs:
 
       - name: Render Three.js WebGL & Capture Screenshot
         run: |
+          set -euo pipefail
           python3 -m http.server 8765 --directory . >/dev/null 2>&1 &
           SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || :' EXIT
           sleep 2
           node - << 'EOF'
           const { chromium } = require('playwright');
@@ -55,45 +58,69 @@ jobs:
             const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
             await page.goto('http://127.0.0.1:8765/docs/architecture/index.html', { waitUntil: 'networkidle', timeout: 60000 });
             await page.waitForTimeout(4000);
-            await page.screenshot({ path: 'docs/architecture/preview.png', type: 'png' });
+            await page.screenshot({ path: '/tmp/preview-3d-snapshot.png', type: 'png' });
             await browser.close();
           })();
           EOF
-          kill "$SERVER_PID" 2>/dev/null || true
+          cp /tmp/preview-3d-snapshot.png docs/architecture/preview.png
 
-      - name: Commit & Push Preview Snapshot (with GH006 Fallback PR)
+      - name: Commit & Push Preview Snapshot (Conflict-Safe Retry + Idempotent GH006 Fallback PR)
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           set -euo pipefail
           git config user.name "world-of-metarang-governance-app[bot]"
           git config user.email "6097802+world-of-metarang-governance-app[bot]@users.noreply.github.com"
-          git add docs/architecture/preview.png
-          if git diff --cached --quiet; then
-            echo "No visual changes detected."
-            exit 0
-          fi
-          git commit -s -m "chore(arch): auto-update 3D architecture preview snapshot [skip ci]"
-          set +e
-          PUSH_OUT=$(git push origin HEAD:main 2>&1)
-          PUSH_RC=$?
-          set -e
-          echo "${PUSH_OUT}"
-          if [ "${PUSH_RC}" -eq 0 ]; then
-            exit 0
-          fi
-          if echo "${PUSH_OUT}" | grep -qiE "GH006|protected branch|required status checks"; then
-            BRANCH="chore/auto-capture-3d-preview"
-            git push --force origin "HEAD:refs/heads/${BRANCH}"
-            EXISTING=$(gh pr list --repo "${GITHUB_REPOSITORY}" --head "${BRANCH}" --base main --state open --json number --jq '.[0].number // empty')
-            if [ -z "${EXISTING}" ]; then
-              gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
-                --title "chore(arch): auto-update 3D architecture preview snapshot" \
-                --body "- **Task-UID:** \`MR-PATH1-GOV-CLOSURE-WAVE-A\`\n- **Citizen-ID:** \`HM-2000001\`\n- Refs WORLD-OF-METARANG/task-hub#163\n\n- [x] **DCO Sign-Off:** Automated 3D architecture preview snapshot.\n- [x] **License Agreement:** AGPL-3.0-only." \
-                --label "automation:auto-merge" || gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" \
-                --title "chore(arch): auto-update 3D architecture preview snapshot" \
-                --body "- **Task-UID:** \`MR-PATH1-GOV-CLOSURE-WAVE-A\`\n- **Citizen-ID:** \`HM-2000001\`\n- Refs WORLD-OF-METARANG/task-hub#163\n\n- [x] **DCO Sign-Off:** Automated 3D architecture preview snapshot.\n- [x] **License Agreement:** AGPL-3.0-only."
+          for attempt in 1 2 3; do
+            if [ "${attempt}" -gt 1 ]; then
+              git fetch origin main
+              git reset --hard origin/main
+              cp /tmp/preview-3d-snapshot.png docs/architecture/preview.png
             fi
-            exit 0
-          fi
-          exit "${PUSH_RC}"
+            git add docs/architecture/preview.png
+            if git diff --cached --quiet; then
+              echo "No visual changes detected."
+              exit 0
+            fi
+            git commit -s -m "chore(arch): auto-update 3D architecture preview snapshot [skip ci]"
+            if ! (git fetch origin main && git rebase origin/main); then
+              if git status | grep -q "rebase in progress"; then git rebase --abort; fi
+              sleep $((attempt * 2))
+              continue
+            fi
+            set +e
+            PUSH_OUT=$(git push origin HEAD:main 2>&1)
+            PUSH_RC=$?
+            set -e
+            echo "${PUSH_OUT}"
+            if [ "${PUSH_RC}" -eq 0 ]; then
+              exit 0
+            fi
+            if echo "${PUSH_OUT}" | grep -qiE "GH006|protected branch|required status checks"; then
+              BRANCH="chore/auto-capture-3d-preview"
+              REMOTE_SHA=$(git ls-remote --heads origin "refs/heads/${BRANCH}" | awk '{print $1}')
+              if [ -n "${REMOTE_SHA}" ]; then
+                git push --force-with-lease="refs/heads/${BRANCH}:${REMOTE_SHA}" origin "HEAD:refs/heads/${BRANCH}"
+              else
+                git push origin "HEAD:refs/heads/${BRANCH}"
+              fi
+              EXISTING=$(gh pr list --repo "${GITHUB_REPOSITORY}" --head "${BRANCH}" --base main --state open --json number --jq '.[0].number // empty')
+              if [ -z "${EXISTING}" ]; then
+                PR_BODY=$(cat <<'EOF'
+          - **Task-UID:** `MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01`
+          - **Citizen-ID:** `HM-2000001`
+          - Refs WORLD-OF-METARANG/task-hub#326
+
+          - [x] **DCO Sign-Off:** Automated 3D architecture preview snapshot (DCO 1.1).
+          - [x] **License Agreement:** Contributions are licensed under `AGPL-3.0-only`.
+          EOF
+                )
+                if ! gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" --title "chore(arch): auto-update 3D architecture preview snapshot" --body "${PR_BODY}" --label "automation:auto-merge"; then
+                  gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" --title "chore(arch): auto-update 3D architecture preview snapshot" --body "${PR_BODY}"
+                fi
+              fi
+              exit 0
+            fi
+            sleep $((attempt * 2))
+          done
+          exit 1
