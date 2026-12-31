@@ -3,23 +3,23 @@
   "producer_repo": "WORLD-OF-METARANG/audit-engine",
   "infra_audit_bale_group_id": "6129972728",
   "audit_version": "AUDIT-v2026.12.28-R4",
-  "generated_at": "2026-12-30T21:16:21Z",
+  "generated_at": "2026-12-31T16:57:44Z",
   "total_repositories": 42,
   "total_combined_signals": 428,
-  "organization_avg_stability_pct": 92.2,
-  "operational_flows_health_pct": 88,
-  "composite_org_health_pct": 90.5,
+  "organization_avg_stability_pct": 89.6,
+  "operational_flows_health_pct": 100,
+  "composite_org_health_pct": 94.1,
   "delta_vs_r1_pct": 9.9,
   "total_defects_detected": 0,
   "self_healed_verified_count": 2,
   "security_gate_held_count": 6,
   "healed_discussion_titles_count": 42,
-  "forensic_dossiers_staged": "42/42",
+  "forensic_dossiers_staged": "41/42",
   "readme_7lang_merged_count": 42,
   "readme_7lang_open_prs_count": 0,
-  "readme_rollout_summary": "42 repos | 42/42 deep forensic dossiers staged | 42/42 merged (7/7 SYNCED on main) + 0 open canonical Wave PRs",
-  "total_verified_completions": 390,
-  "total_verified_xp": 206032.8,
+  "readme_rollout_summary": "42 repos | 41/42 deep forensic dossiers staged | 42/42 merged (7/7 SYNCED on main) + 0 open canonical Wave PRs",
+  "total_verified_completions": 435,
+  "total_verified_xp": 257746.5,
   "governance_metrics": {
     "schema_version": "1.0.0",
     "dynamic_n_repositories": 42,
@@ -60,7 +60,7 @@
       "BRI": {
         "name": "Blast-Radius Impact",
         "unit": "score_0_100",
-        "value": 35.37
+        "value": 34.52
       },
       "CCR": {
         "name": "Cascade Convergence Rate",
@@ -70,7 +70,7 @@
       "DCR": {
         "name": "Device Compatibility Reach (Tier 1-4 IoT/Edge/Web/XR)",
         "unit": "%",
-        "value": 93.0
+        "value": 92.91
       }
     },
     "control_plane_breakdown": [
@@ -166,9 +166,9 @@
       },
       "tier4_spatial_3d_xr": {
         "label": "Tier 4 — Spatial 3D / Unity 6 / WebGL / XR Clients",
-        "matched_repos": 7,
-        "target_repos": 7,
-        "reach_pct": 93.0
+        "matched_repos": 8,
+        "target_repos": 8,
+        "reach_pct": 92.62
       }
     }
   },
@@ -177,9 +177,9 @@
     "CDR": 100.0,
     "AOR": 100.0,
     "TTFG": 4.18,
-    "BRI": 35.37,
+    "BRI": 34.52,
     "CCR": 100.0,
-    "DCR": 93.0
+    "DCR": 92.91
   },
   "readme_7lang_synced_repos": "42/42"
 }

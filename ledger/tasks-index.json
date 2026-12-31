@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-31T16:56:51.372Z",
+  "updated_at": "2026-12-31T16:57:44Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -7629,7 +7629,11 @@
       "depends_on": [],
       "issue_number": 335,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/335",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "citizen_id": "HM-2000001",
+      "assignee_github": "hosseinqadiri",
+      "title": "[MR-FIX-TH-WAVES-GOV05-PRIORITY-AND-LESSONS-56] Calibrate Remediation_Waves GOV-WAVE-05 (L2c) Priority, Bind Scheduled Fixes & Log INC-52..56 | بازآرایی استاندارد اولویت‌های تب امواج (GOV-WAVE-05)، تکمیل گراف معماری و ثبت ۵۶ آموزه",
+      "shared_repos": "ci-actions, audit-engine, core-algorithms"
     }
   ]
 }
