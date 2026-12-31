@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-31T14:06:34Z",
+  "updated_at": "2026-12-31T15:14:38.118Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -7595,6 +7595,21 @@
       "title": "[IDEA-RFC-001] تأسیس مخزن ۴۱ام WORLD-OF-METARANG/multiverse-foundation: هسته کامپایلر زبان یکتای MFL، سنتزگر ابزارهای IoT در تمام نسخه‌های دیوایس و استخراج اشتراکات میان‌مخزنی | رزومه بین الملل متن باز",
       "citizen_id": "HM-2000001",
       "source": "github-backfill"
+    },
+    {
+      "task_uid": "MR-FIX-TH-TAB16-TRUTH-AND-LESSONS-51",
+      "epic_uid": "EP-INFRA-01",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "tier": "L4-architect",
+      "base_score": 1750,
+      "template_version": "v2.3.0",
+      "stage": "scheduled",
+      "sla_due": "",
+      "depends_on": [],
+      "issue_number": 333,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/333",
+      "source": "google-sheets"
     }
   ]
 }
