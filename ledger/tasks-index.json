@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2026-12-31T11:05:09.895Z",
+  "updated_at": "2026-12-31T11:05:11.694Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -7187,6 +7187,21 @@
       "depends_on": [],
       "issue_number": 325,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/325",
+      "source": "google-sheets"
+    },
+    {
+      "task_uid": "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01",
+      "epic_uid": "EP-INFRA-01",
+      "target_repo": "task-hub",
+      "science_branch": "governance-task-ledger",
+      "tier": "L4-architect",
+      "base_score": 1750,
+      "template_version": "v2.3.0",
+      "stage": "scheduled",
+      "sla_due": "",
+      "depends_on": [],
+      "issue_number": 326,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/326",
       "source": "google-sheets"
     }
   ]
