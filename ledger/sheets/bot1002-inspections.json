@@ -9,12 +9,12 @@
     "inspector_actor": "world-of-metarang-bot-1002[bot]",
     "app_id": 6447771,
     "arbiter_rule_id": "AE-SHEET-PARITY-05",
-    "inspected_at_utc": "2026-12-31T11:48:47Z",
+    "inspected_at_utc": "2026-12-31T11:52:01Z",
     "freshness_sla_minutes": 45,
     "verdict": "HEAL_REQUIRED (16/17)",
     "ok": false,
     "tabs_verified": "16/17",
-    "max_abs_delta": 6,
+    "max_abs_delta": 5,
     "formula_error_count": 0,
     "formula_errors": [],
     "wave_isolation": {
@@ -176,9 +176,9 @@
         "sheet_name": "Forensic_Bugs_Tracker",
         "row2_monitor_ok": true,
         "expected_rows": 287,
-        "observed_rows": 293,
-        "unique_keys": 293,
-        "delta": 6
+        "observed_rows": 292,
+        "unique_keys": 292,
+        "delta": 5
       },
       {
         "tab_id": "historical_tasks_catalog",
@@ -235,7 +235,7 @@
         "delta": 0
       }
     ],
-    "inspection_sha256": "822978abb513314212c2c2808a2ae27f8dc3c935f5dc3669be0aa9fd129e4cdc",
+    "inspection_sha256": "7db2bfb99fc210868b9c016b39adc4be71801374e0ce199248da0dbb7bf080a4",
     "auto_healed": true
   },
   "history": [
@@ -382,14 +382,14 @@
       "inspection_sha256": "c8953f478e2a7564bddf1f9cdd50bf4f97f7edd7540a5031c76f6d7b64d407a9"
     },
     {
-      "inspected_at_utc": "2026-12-31T11:48:47Z",
+      "inspected_at_utc": "2026-12-31T11:52:01Z",
       "verdict": "HEAL_REQUIRED (16/17)",
       "tabs_verified": "16/17",
-      "max_abs_delta": 6,
+      "max_abs_delta": 5,
       "formula_error_count": 0,
       "inspector_actor": "world-of-metarang-bot-1002[bot]",
       "app_id": 6447771,
-      "inspection_sha256": "822978abb513314212c2c2808a2ae27f8dc3c935f5dc3669be0aa9fd129e4cdc"
+      "inspection_sha256": "7db2bfb99fc210868b9c016b39adc4be71801374e0ce199248da0dbb7bf080a4"
     }
   ]
 }
