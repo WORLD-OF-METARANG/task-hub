@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "task_uid": "MR-GOV-TAB17-FAILURE-LEDGER-01",
   "fleet_repositories_scanned": 42,
-  "total_records": 375,
+  "total_records": 376,
   "records": [
     {
       "failure_id": "FAIL-001",
@@ -6753,7 +6753,25 @@
       "resolution_state": "RESOLVED_VERIFIED",
       "mttr_minutes": 8.0,
       "linked_guardrail_id": "INC-25"
+    },
+    {
+      "failure_id": "FAIL-376",
+      "occurred_at_utc": "2027-01-01T20:22:40Z",
+      "failure_class": "SECURITY_GATE_BLOCK",
+      "gate_or_rule_id": "security-gate:pre-merge-block",
+      "severity": "HIGH",
+      "target_repo": "web-nextjs",
+      "wave_or_layer": "L1_DOMAIN_FLEET",
+      "actor_origin": "AI_AGENT",
+      "actor_handle": "theAwmin",
+      "source_artifact_ref": "RUN#53194464512",
+      "evidence_url": "https://github.com/WORLD-OF-METARANG/web-nextjs/actions/runs/53194464512",
+      "exit_or_status_code": "EXIT_1_GATE_OR_WF_FAIL",
+      "root_cause_nature": "GOVERNANCE_DESIGN_GAP",
+      "resolution_state": "GUARDRAIL_LOCKED",
+      "mttr_minutes": 8.0,
+      "linked_guardrail_id": "INC-28"
     }
   ],
-  "content_sha256": "262a4711be6c47283ca04989c1a3a29b52c3d23f450f4e426bf071fed168de06"
+  "content_sha256": "4c548d1bfb5b07e9aba8ade6d3a597ce265645f399733d8fad5fe4481eee6dd3"
 }
