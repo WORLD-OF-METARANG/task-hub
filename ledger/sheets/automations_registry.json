@@ -96,7 +96,7 @@
       "5,35 * * * *",
       "BALE_ROUTER_XP_WEBHOOK_URL, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL",
       "بازسازی نیم‌ساعته صفحات علمی، رزومه دوزبانه متخصصان، تالار افتخارات XP و انتشار GitHub Pages",
-      "2026-12-31T16:02:34Z",
+      "2026-12-31T21:51:19Z",
       "HEALTHY (YAML L169-170 block-scalar indentation & INC-25 fixed)",
       "[HB-01] <= 3.0h | Every 30m (5,35 * * * *; Max delay 60m)",
       "MR-FIX-TH-TAB16-TRUTH-AND-LESSONS-51"
@@ -112,7 +112,7 @@
       "NONE",
       "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY",
       "تولید و ثبت پیش‌نمایش بصری دارایی‌ها و گراف‌های سه‌بعدی مخزن task-hub",
-      "2026-12-27T22:46:45Z",
+      "2026-12-31T17:50:20Z",
       "NEEDS_FIX: AWAITING_POST_PATCH_GREEN_MAIN_RUN (Last main push failed 2026-12-30T21:48:35Z)",
       "On push / manual dispatch",
       "MR-INFRA-01-HUB"
@@ -176,8 +176,8 @@
       "30 3 * * *",
       "GITHUB_TOKEN (default)",
       "حلقه بازرسی روزانه ۱۰لایه ۴۱ مخزن و ۸ کاوشگر عملیاتی؛ شکست دو روز پیاپی به دلیل نبود سکرت توکن در YAML",
-      "2026-12-31T06:56:44Z",
-      "RUN_GREEN_STALE_REPORT (run=2026-12-31T06:56:44Z; report=2026-12-21)",
+      "2026-12-31T20:01:58Z",
+      "RUN_GREEN_STALE_REPORT (run=2026-12-31T20:01:58Z; report=2026-12-21)",
       "[HB-06] <= 10.0h | Daily 03:30 UTC (Alert immediately on failure)",
       "MR-BUG-GOV-STALERPT-AUDITENGIN"
     ],
@@ -208,7 +208,7 @@
       "NONE",
       "CLOUDFLARE_API_TOKEN",
       "استقرار خودکار درگاه دوگانه MCP روی لبه کلادفلر پس از تغییر کد",
-      "2026-12-23T09:55:38Z",
+      "2026-12-23T09:56:10Z",
       "HEALTHY",
       "On push to main / manual dispatch",
       "MR-INFRA-05-MCP"
@@ -336,7 +336,7 @@
       "*/30 * * * *",
       "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY",
       "تبدیل نیم‌ساعته کامنت‌های ریشه‌یابی خطا (RCA) به مایلستون و ثبت در دفترکل حاکمیت",
-      "2026-12-29T19:21:03Z",
+      "2026-12-31T22:55:47Z",
       "HEALTHY (Verified 20:09Z)",
       "[HB-02] <= 3.0h | Every 30m (*/30 * * * *; Max delay 60m)",
       "MR-PATH1-STEP2-RCA-COMMENT-TO-MILESTONE-ENGINE"
@@ -608,7 +608,7 @@
       "40 */6 * * *",
       "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY",
       "پایش ۶ساعته مهلت انجام تسک‌ها (sla_due)، هشدار تاخیر و اعمال قواعد SLA",
-      "2026-12-27T22:46:45Z",
+      "2026-12-31T20:09:30Z",
       "HEALTHY",
       "[HB-04] <= 10.0h | Every 6h (40 */6 * * *; Max delay 9h)",
       "MR-HUB-BOT1001-QUOTA-LEASE-SLA-ENGINE"
@@ -656,7 +656,7 @@
       "15 */4 * * *",
       "GCP_SHEETS_SA_KEY_JSON, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:MASTER_SHEET_PUBLIC_URL",
       "همگام‌ساز ۴ساعته گوگل‌شیت مرکزی با سرویس‌اکانت GCP؛ قرارداد فعلی روی ۱۰ تب مانده و ۱۴ باگ ناهمگام دارد",
-      "2026-12-31T16:04:59Z",
+      "2026-12-31T17:54:08Z",
       "HEALTHY (17-tab unified contract v1.5.0 active)",
       "[HB-03] <= 8.0h | Every 4h (15 */4 * * *; Max delay 6h)",
       "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -1136,7 +1136,7 @@
       "30 3 * * *",
       "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, STAGE_AUTH_BEARER_TOKEN",
       "رفع شکست روزانه حلقه ممیزی ۱۰لایه با تزریق توکن اپ حاکمیت، حذف امتیاز ثابت ۹۳٪ و افزودن پیش‌پرواز بیلد ۷زبانه داک‌پلی پیش از تست k6",
-      "2026-12-31T06:56:44Z",
+      "2026-12-31T20:01:58Z",
       "QUEUED_IN_BACKLOG",
       "[HB-06] <= 10.0h | Tracked via linked M0/M4 Task-UID",
       "MR-BUG-GOV-STALERPT-AUDITENGIN"
@@ -1408,7 +1408,7 @@
       "25 * * * *",
       "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, BALE_ROUTER_XP_WEBHOOK_URL, XP_AWARD_HMAC_SECRET",
       "پایشگر ساعتی ضربان قلب اتوماسیون‌های زمان‌بندی‌شده ناوگان و ارسال هشدار زیرساختی به گروه ممیزی بله",
-      "2026-12-29T11:22:23Z",
+      "2027-01-01T00:49:59Z",
       "HEALTHY (Hourly SLA heartbeat monitor active)",
       "Hourly :25 UTC SLA watchdog across scheduled fleet workflows",
       "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01"
@@ -1478,5 +1478,5 @@
       "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01"
     ]
   ],
-  "sha256": "f60d6de22686cb7ca37b26b867a79d8c7574a268883aafcfe38f2c32ddaa29e7"
+  "sha256": "6ee20fa944b108f49911994586eddc3b877f3a70b45ba14f7661b9a3e0258844"
 }
