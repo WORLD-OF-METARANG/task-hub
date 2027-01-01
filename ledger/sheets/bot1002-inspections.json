@@ -9,7 +9,7 @@
     "inspector_actor": "world-of-metarang-bot-1002[bot]",
     "app_id": 6447771,
     "arbiter_rule_id": "AE-SHEET-PARITY-05",
-    "inspected_at_utc": "2027-01-01T03:25:09Z",
+    "inspected_at_utc": "2027-01-01T11:33:41Z",
     "freshness_sla_minutes": 45,
     "verdict": "VERIFIED_FRESH (17/17)",
     "ok": true,
@@ -229,13 +229,13 @@
         "tab_id": "execution_failures_ledger",
         "sheet_name": "Execution_Failures_Ledger",
         "row2_monitor_ok": true,
-        "expected_rows": 367,
-        "observed_rows": 367,
-        "unique_keys": 367,
+        "expected_rows": 371,
+        "observed_rows": 371,
+        "unique_keys": 371,
         "delta": 0
       }
     ],
-    "inspection_sha256": "7703555abd38929fa7ecde0c1396f947dc591ff2ada8fc790c63614ada8ef3b5"
+    "inspection_sha256": "c505235d9c88b78eda4bffca50cf018f014539e7511d4c2974293772b0fbead8"
   },
   "history": [
     {
@@ -479,6 +479,16 @@
       "inspector_actor": "world-of-metarang-bot-1002[bot]",
       "app_id": 6447771,
       "inspection_sha256": "7703555abd38929fa7ecde0c1396f947dc591ff2ada8fc790c63614ada8ef3b5"
+    },
+    {
+      "inspected_at_utc": "2027-01-01T11:33:41Z",
+      "verdict": "VERIFIED_FRESH (17/17)",
+      "tabs_verified": "17/17",
+      "max_abs_delta": 0,
+      "formula_error_count": 0,
+      "inspector_actor": "world-of-metarang-bot-1002[bot]",
+      "app_id": 6447771,
+      "inspection_sha256": "c505235d9c88b78eda4bffca50cf018f014539e7511d4c2974293772b0fbead8"
     }
   ]
 }
