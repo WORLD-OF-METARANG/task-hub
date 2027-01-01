@@ -1,7 +1,7 @@
 {
   "schema_version": "TELEMETRY_SCHEMA_V3",
   "active_repositories_count": 42,
-  "snapshot_at_utc": "2027-01-01T13:13:23Z",
+  "snapshot_at_utc": "2027-01-01T10:55:27Z",
   "forensic_summary": {
     "total_tracked": 314,
     "closed_verified": 167,
@@ -2011,7 +2011,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "60e3affe48d6b3601f958a205b4b97c3bec30179722e51ad70ad7f30c2a3cc05",
+  "signals_sha256": "6721777c18e75bee8f94b71d0b86cb0a784fde51af934b82decc02a3d5d03ab7",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {
@@ -2508,7 +2508,7 @@
       ".github": {
         "metarang-core.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-26T08:21:22Z"
+          "updated_at": "2027-01-01T13:12:42Z"
         }
       },
       "ai-mcp-server": {
@@ -2570,7 +2570,7 @@
       "core-algorithms": {
         "auto-sync-algorithms.yml": {
           "conclusion": "success",
-          "updated_at": "2026-12-31T11:45:28Z"
+          "updated_at": "2027-01-01T13:12:36Z"
         },
         "metarang-core.yml": {
           "conclusion": "success",
@@ -2649,8 +2649,8 @@
           "updated_at": "2026-12-29T19:13:52Z"
         },
         "pages-build-deployment": {
-          "conclusion": "success",
-          "updated_at": "2027-01-01T11:34:27Z"
+          "conclusion": "cancelled",
+          "updated_at": "2027-01-01T13:12:37Z"
         },
         "metarang-core.yml": {
           "conclusion": "success",
@@ -2662,7 +2662,7 @@
         },
         "sync-master-google-sheet.yml": {
           "conclusion": "success",
-          "updated_at": "2027-01-01T01:24:26Z"
+          "updated_at": "2027-01-01T12:45:58Z"
         },
         "refresh-sheets-manifest.yml": {
           "conclusion": "failure",
@@ -2794,7 +2794,7 @@
         "fix_blueprint": "Activate ~DEFAULT_BRANCH Repository Ruleset with Integration#6097802-only bypass"
       }
     ],
-    "audit_sha256": "fa2d3522273fbc8430b06702fd19bd23fa01f67194983063e153bd4886872b92"
+    "audit_sha256": "6ca3a94888eafb3d801fb8bc94f30860217bd7efc835c8e46d62b179f9c623c0"
   },
   "total_open_signals_scored": 152,
   "repo_topological_order": {
