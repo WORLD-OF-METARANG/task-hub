@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "task_uid": "MR-GOV-TAB17-FAILURE-LEDGER-01",
   "fleet_repositories_scanned": 42,
-  "total_records": 371,
+  "total_records": 372,
   "records": [
     {
       "failure_id": "FAIL-001",
@@ -6681,7 +6681,25 @@
       "resolution_state": "RESOLVED_VERIFIED",
       "mttr_minutes": 8.0,
       "linked_guardrail_id": "INC-25"
+    },
+    {
+      "failure_id": "FAIL-372",
+      "occurred_at_utc": "2027-01-01T13:12:24Z",
+      "failure_class": "WORKFLOW_RUNTIME_FAIL",
+      "gate_or_rule_id": "Daily Master Sheet XLSX Snapshot & Release Archi",
+      "severity": "HIGH",
+      "target_repo": ".github",
+      "wave_or_layer": "L0_CONTROL_PLANE",
+      "actor_origin": "AI_AGENT",
+      "actor_handle": "hosseinqadiri",
+      "source_artifact_ref": "RUN#53143328230",
+      "evidence_url": "https://github.com/WORLD-OF-METARANG/.github/actions/runs/53143328230",
+      "exit_or_status_code": "EXIT_1_GATE_OR_WF_FAIL",
+      "root_cause_nature": "TRANSIENT_RUNTIME_EVENT",
+      "resolution_state": "RESOLVED_VERIFIED",
+      "mttr_minutes": 8.0,
+      "linked_guardrail_id": "INC-25"
     }
   ],
-  "content_sha256": "3e3fa7eac8fde7244f9fa07ecf9921cf57d8ca1edfffccc063bc808173e35afe"
+  "content_sha256": "a1d566535e209f4baf18c50b2878bd04451c6b7ba9d24f66db7e0d75869eeac8"
 }
