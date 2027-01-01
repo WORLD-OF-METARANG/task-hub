@@ -1,7 +1,7 @@
 {
   "schema_version": "TELEMETRY_SCHEMA_V3",
   "active_repositories_count": 42,
-  "snapshot_at_utc": "2026-12-31T21:50:48Z",
+  "snapshot_at_utc": "2027-01-01T02:40:16Z",
   "forensic_summary": {
     "total_tracked": 314,
     "closed_verified": 167,
@@ -2011,7 +2011,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "e896b223deedc6246f57ac8ee1266602445f73a1153b17bd3ab4548039ef9ebc",
+  "signals_sha256": "0ca358fb4707f619d3aefbd40bc5166632ffd4b26fba245717158a919528e18b",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {

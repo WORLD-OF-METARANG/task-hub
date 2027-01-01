@@ -47,7 +47,7 @@
     "WORLD-OF-METARANG/multiverse-foundation",
     "WORLD-OF-METARANG/threejs"
   ],
-  "compiled_at_utc": "2026-12-31T21:50:48Z",
+  "compiled_at_utc": "2027-01-01T02:40:16Z",
   "tab_count": 17,
   "tabs": [
     {
@@ -68,7 +68,7 @@
       "data_path": "ledger/sheets/remediation_waves.json",
       "row_count": 33,
       "col_count": 18,
-      "sha256": "94b88ce5dc5d94e7bc0727a09c5cf79bf8e0a57dc32d5d1da0badcbfa2a05aeb"
+      "sha256": "ef3d0ace3029f18698ac92ebfa63107291340b140426eab439f6980e02682645"
     },
     {
       "tab_order": 3,
@@ -98,7 +98,7 @@
       "data_path": "ledger/sheets/discussions_queue.json",
       "row_count": 476,
       "col_count": 22,
-      "sha256": "d63673dbd24a7a6016bf47b519ecefab7f739902303a9bf552fb73e6c0ed1c0b"
+      "sha256": "cc961132f3c215cf78c8ea389644d0e35a87d08d69186555bc5aec10ce4eb200"
     },
     {
       "tab_order": 6,
@@ -128,7 +128,7 @@
       "data_path": "ledger/sheets/repo_readmes_master.json",
       "row_count": 43,
       "col_count": 14,
-      "sha256": "8f64721672672ccb072933c30f17e720c20a8815a33fed693f05b66c5a64a6c8"
+      "sha256": "f15fb6b17a980d75c5bee33dbf94e2f6d2603619eb4268439b6741ffa63b9af0"
     },
     {
       "tab_order": 9,
@@ -138,7 +138,7 @@
       "data_path": "ledger/sheets/org_audit_snapshots.json",
       "row_count": 2,
       "col_count": 12,
-      "sha256": "fba32aae4aad59790980965b7f24d240241f1ffe24fa099b5f55625bbe475c82"
+      "sha256": "f3625c0baa4d8ac0172f9f4a12c3a22c2732f4160593b813b3e4d132418b49fd"
     },
     {
       "tab_order": 10,
@@ -148,7 +148,7 @@
       "data_path": "ledger/sheets/contributors_master.json",
       "row_count": 27,
       "col_count": 19,
-      "sha256": "c1e5cc64580021f4641d33eb1d98656f243fefd41cadb62bb280dba94f431f41"
+      "sha256": "5c0d021bef10faeb04fbb761185a9cb1dc79cdc9a94324dfb375829649b8a646"
     },
     {
       "tab_order": 11,
@@ -216,10 +216,10 @@
       "sheet_name": "Execution_Failures_Ledger",
       "strategy": "APPEND_ONLY_BY_KEY",
       "data_path": "ledger/sheets/execution_failures_ledger.json",
-      "row_count": 360,
+      "row_count": 368,
       "col_count": 18,
-      "sha256": "84f988cd7753db95619632cb043a6335cff606a67cc9e2cc6252a44942179e93"
+      "sha256": "f44e6b29f26e438b1f2a4cb7fae5c5456206d13c8e22465e5978b152a060307c"
     }
   ],
-  "manifest_sha256": "b2d019504b49720ac222ade6d5c95e1d0d33ecc2a171a5e634e37552d32e3cd8"
+  "manifest_sha256": "c0b876b381eceb8383719f5127fa858b67bcd22df7ce49a14bd8fcde9569da26"
 }
