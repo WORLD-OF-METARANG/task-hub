@@ -148,7 +148,7 @@
       "data_path": "ledger/sheets/contributors_master.json",
       "row_count": 27,
       "col_count": 19,
-      "sha256": "1be537fbfd2dcf6b8948cb59d572a40b426b72eb95f7e695df473a975c766145"
+      "sha256": "02899b46ed8e3263d28b4c2b2cd8bb4a746ca31c6629dd7f79feca0e45c460a3"
     },
     {
       "tab_order": 11,
@@ -208,7 +208,7 @@
       "data_path": "ledger/sheets/automations_registry.json",
       "row_count": 91,
       "col_count": 14,
-      "sha256": "6ee20fa944b108f49911994586eddc3b877f3a70b45ba14f7661b9a3e0258844"
+      "sha256": "ccda9d2c25fa23bbbb89aa11f4855b9a19ae56b47c57a821a0b4cc582fdf8cf6"
     },
     {
       "tab_order": 17,
@@ -221,5 +221,5 @@
       "sha256": "0d890c32c0becca6994715a75fc2aa678cb1e2ce4a21281e25c3a34b9188d988"
     }
   ],
-  "manifest_sha256": "3d9039ed567c97d2aef381748b12d682b3aa744b33482d479e23496d944bfaac"
+  "manifest_sha256": "4898d3755a08bf91f62ece49b5c8099803509894901b5092fb6b071619656f01"
 }
