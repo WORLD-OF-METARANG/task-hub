@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated_at": "2027-01-01T13:14:44Z",
+  "updated_at": "2027-01-01T18:08:51.381Z",
   "completions": [
     {
       "task_uid": "EP-02-HUB",
@@ -9270,6 +9270,28 @@
       "has_regression_test": true,
       "ci_passed": true,
       "evaluation_path": "contributors/evaluations/HM-2000001/MR-FEAT-GH-DAILY-XLSX-SNAPSHOT-PIPELINE-01.md",
+      "raw_base_score": 1250,
+      "multi_repo_count": 1,
+      "multi_repo_multiplier": 1,
+      "task_total_xp": 1550
+    },
+    {
+      "task_uid": "MR-FEAT-3D-RESEARCH-OBSERVATORY-UI-AND-LOOP-01",
+      "target_repo": "threejs",
+      "science_branch": "3d-spatial-unity",
+      "citizen_id": "HM-2000001",
+      "github": "hosseinqadiri",
+      "pr_url": "https://github.com/WORLD-OF-METARANG/threejs/pull/1",
+      "merged_at": "2027-01-01T18:08:46Z",
+      "base_score": 1250,
+      "gamma_multiplier": 1,
+      "q_exec": 1.24,
+      "final_score": 1550,
+      "reliability_100": 97.5,
+      "review_rounds": 0,
+      "has_regression_test": true,
+      "ci_passed": true,
+      "evaluation_path": "contributors/evaluations/HM-2000001/MR-FEAT-3D-RESEARCH-OBSERVATORY-UI-AND-LOOP-01.md",
       "raw_base_score": 1250,
       "multi_repo_count": 1,
       "multi_repo_multiplier": 1,
