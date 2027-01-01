@@ -46,6 +46,7 @@
 | `MR-MINIMAP-03` | `EP-W3C-CLIENT-MODULES-01` | `world-3d-client` | `L2-standard` | **250** | `2.3.0` | `in-progress` |
 | `MR-DAYNIGHT-04` | `EP-W3C-CLIENT-MODULES-01` | `world-3d-client` | `L2-standard` | **250** | `2.3.0` | `in-progress` |
 | `MR-CAMERA-05` | `EP-W3C-CLIENT-MODULES-01` | `world-3d-client` | `L2-standard` | **250** | `2.3.0` | `in-progress` |
+| `MR-FEAT-3D-OBSERVATORY-4D-FULLPAGE-V2-01` | `EP-ORG-SHOWCASE-3D-01` | `threejs` | `L4-architect` | **1250** | `2.2.0` | `in-progress` |
 
 ## برترین مجریان تأییدشده این شاخه
 
