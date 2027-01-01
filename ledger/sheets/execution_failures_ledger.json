@@ -22,7 +22,7 @@
     "mttr_minutes",
     "linked_guardrail_id"
   ],
-  "row_count": 373,
+  "row_count": 376,
   "col_count": 18,
   "rows": [
     [
@@ -7484,7 +7484,67 @@
       "RESOLVED_VERIFIED",
       8.0,
       "INC-25"
+    ],
+    [
+      "FAIL-373",
+      "2027-01-01T15:15:30Z",
+      "SECURITY_GATE_BLOCK",
+      "Next.js Quality, Isolated & Lighthouse Suites",
+      "HIGH",
+      "web-nextjs",
+      "L1_DOMAIN_FLEET",
+      "AI_AGENT",
+      "theAwmin",
+      "RUN#53157288490",
+      "https://github.com/WORLD-OF-METARANG/web-nextjs/actions/runs/53157288490",
+      "EXIT_1_GATE_OR_WF_FAIL",
+      "=COUNTIFS($D$3:$D$2000,D375,$F$3:$F$2000,F375)",
+      "GOVERNANCE_DESIGN_GAP",
+      "=IF(OR(N375=\"GOVERNANCE_DESIGN_GAP\",M375>=3),\"🚨 STRUCTURAL_REVIEW\",\"BOUNDED_EVENT\")",
+      "GUARDRAIL_LOCKED",
+      8.0,
+      "INC-28"
+    ],
+    [
+      "FAIL-374",
+      "2027-01-01T15:15:30Z",
+      "SECURITY_GATE_BLOCK",
+      "security-gate:pre-merge-block",
+      "HIGH",
+      "web-nextjs",
+      "L1_DOMAIN_FLEET",
+      "AI_AGENT",
+      "theAwmin",
+      "RUN#53157288573",
+      "https://github.com/WORLD-OF-METARANG/web-nextjs/actions/runs/53157288573",
+      "EXIT_1_GATE_OR_WF_FAIL",
+      "=COUNTIFS($D$3:$D$2000,D376,$F$3:$F$2000,F376)",
+      "GOVERNANCE_DESIGN_GAP",
+      "=IF(OR(N376=\"GOVERNANCE_DESIGN_GAP\",M376>=3),\"🚨 STRUCTURAL_REVIEW\",\"BOUNDED_EVENT\")",
+      "GUARDRAIL_LOCKED",
+      8.0,
+      "INC-28"
+    ],
+    [
+      "FAIL-375",
+      "2027-01-01T15:15:26Z",
+      "WORKFLOW_RUNTIME_FAIL",
+      "Next.js Quality, Isolated & Lighthouse Suites",
+      "HIGH",
+      "web-nextjs",
+      "L1_DOMAIN_FLEET",
+      "AI_AGENT",
+      "theAwmin",
+      "RUN#53157280731",
+      "https://github.com/WORLD-OF-METARANG/web-nextjs/actions/runs/53157280731",
+      "EXIT_1_GATE_OR_WF_FAIL",
+      "=COUNTIFS($D$3:$D$2000,D377,$F$3:$F$2000,F377)",
+      "TRANSIENT_RUNTIME_EVENT",
+      "=IF(OR(N377=\"GOVERNANCE_DESIGN_GAP\",M377>=3),\"🚨 STRUCTURAL_REVIEW\",\"BOUNDED_EVENT\")",
+      "RESOLVED_VERIFIED",
+      8.0,
+      "INC-25"
     ]
   ],
-  "sha256": "c0dc9939c8487c8ae067e9299bae00e8e797855204eba7a7e5cc574e7b5dc10b"
+  "sha256": "44d09725d0927a3dd557d15f146f7c555c4e2a2ece7059a5d4234948bbe0ba26"
 }

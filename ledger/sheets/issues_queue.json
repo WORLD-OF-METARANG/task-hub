@@ -5597,8 +5597,8 @@
       "EP-ORG-SHOWCASE-3D-01",
       "",
       "docs/tasks/MR-FEAT-3D-RESEARCH-OBSERVATORY-UI-AND-LOOP-01/README.md",
-      "IN_HUB",
-      "DISPATCHED_MIRRORED",
+      "COMPLETED",
+      "COMPLETED",
       "2026-12-22T00:00:00Z",
       "WORLD-OF-METARANG/threejs",
       "",
@@ -6444,5 +6444,5 @@
       "forensic-bug-manifest"
     ]
   ],
-  "sha256": "9249d19b12f32d9fe26ddb8f4388a25252050b073e8784beb23f333ea7e5c008"
+  "sha256": "cd9ed3c296a6b5c0fbfa34687ec2818b7c639ba90119945a3617baf0daa1f2f5"
 }

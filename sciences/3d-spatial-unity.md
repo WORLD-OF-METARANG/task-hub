@@ -39,7 +39,7 @@
 | `3D-10001` | `` | `world-3d-client` | `L4-architect` | **1250** | `2.2.0` | `backlog` |
 | `3D-10002` | `` | `assets-3d-models` | `L4-architect` | **1250** | `2.2.0` | `backlog` |
 | `MR-3D-0011` | `` | `geo-maps` | `L1-starter` | **125** | `2.2.0` | `backlog` |
-| `MR-FEAT-3D-RESEARCH-OBSERVATORY-UI-AND-LOOP-01` | `EP-ORG-SHOWCASE-3D-01` | `threejs` | `L4-architect` | **1250** | `2.2.0` | `in-progress` |
+| `MR-FEAT-3D-RESEARCH-OBSERVATORY-UI-AND-LOOP-01` | `EP-ORG-SHOWCASE-3D-01` | `threejs` | `L4-architect` | **1250** | `2.2.0` | `completed` |
 | `MR-MODULES-00` | `EP-W3C-CLIENT-MODULES-01` | `world-3d-client` | `L4-architect` | **1000** | `2.3.0` | `in-progress` |
 | `MR-RESPAWN-01` | `EP-W3C-CLIENT-MODULES-01` | `world-3d-client` | `L3-advanced` | **500** | `2.3.0` | `in-progress` |
 | `MR-AVATAR-DL-02` | `EP-W3C-CLIENT-MODULES-01` | `world-3d-client` | `L3-advanced` | **500** | `2.3.0` | `in-progress` |
@@ -51,7 +51,7 @@
 
 | رتبه | شناسه شهروندی | گیت‌هاب | تراز خالص شاخه | رزومه |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+9,464.1\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
+| 1 | `HM-2000001` | @hosseinqadiri | $\color{#16a34a}{\textbf{+11,014.1\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000001.md) |
 | 2 | `HM-2000007` | @theAwmin | $\color{#16a34a}{\textbf{+6,895.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/HM-2000007.md) |
 | 3 | 🆔 Roster Verified · Pending Claim | @alizadeh1999 | $\color{#16a34a}{\textbf{+2,400.0\ XP}}$ | [مشاهده رزومه](../contributors/profiles/alizadeh1999.md) |
 | 4 | 🆔 Open-Source Contributor | @DreamFaver | $\color{#16a34a}{\textbf{+2,296.4\ XP}}$ | [مشاهده رزومه](../contributors/profiles/DreamFaver.md) |
