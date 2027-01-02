@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "organization": "WORLD-OF-METARANG",
-  "updated_at": "2027-01-02T19:46:08.738Z",
+  "updated_at": "2027-01-02T19:47:02Z",
   "tasks": [
     {
       "task_uid": "EP-01-UI",
@@ -7666,7 +7666,9 @@
       "depends_on": [],
       "issue_number": 338,
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/338",
-      "source": "google-sheets"
+      "source": "google-sheets",
+      "title": "[MR-RCA-WORLD-3D-SERVER-25] RCA (P2): مشکل در مدیریت لاگ و اشغال حجم زیادی از سرور | رزومه بین الملل متن باز",
+      "shared_repos": "core-microservices,sso-core,world-3d-server"
     }
   ]
 }

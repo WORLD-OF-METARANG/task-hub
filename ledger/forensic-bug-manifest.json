@@ -5,7 +5,7 @@
   "constitution_version": "v2.9.0",
   "governance_law": "GOV-BUGFIRST-16",
   "recorded_at_utc": "2026-12-29T12:55:26Z",
-  "total_issues": 59,
+  "total_issues": 60,
   "severity_breakdown": {
     "CRITICAL": 5,
     "HIGH": 40,
@@ -1848,6 +1848,36 @@
       "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/283",
       "title": "Eliminate inline gosec inline-gosec-suppression G304 bypass annotations via safe root-confined file readers in Go indexer",
       "status": "COMPLETED"
+    },
+    {
+      "finding_id": "RCA-WORLD-3D-SERVER-25",
+      "incident_ids": [
+        "INC-23"
+      ],
+      "task_uid": "MR-RCA-WORLD-3D-SERVER-25",
+      "epic_uid": "EP-ORG-AUDIT-00",
+      "severity": "HIGH",
+      "priority": "P1",
+      "target_repo": "world-3d-server",
+      "hub_repo": "WORLD-OF-METARANG/task-hub",
+      "sub_repo": "WORLD-OF-METARANG/world-3d-server",
+      "domain": "devops",
+      "tier": "L3-advanced",
+      "b_level": 500,
+      "w_tech": 0.0,
+      "w_platform": 0.4,
+      "w_cross": 0.0,
+      "base_score": 700,
+      "personal_penalty_applicable": false,
+      "attributed_author": "WORLD-OF-METARANG Governance Audit",
+      "author_xp_penalty_label": "0.0 XP (Backfilled Runtime/RCA)",
+      "preview_miss_label": "N/A",
+      "location": "world-3d-server/issues/338",
+      "issue_repo": "task-hub",
+      "issue_number": 338,
+      "issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/338",
+      "title": "[MR-RCA-WORLD-3D-SERVER-25] RCA (P2): مشکل در مدیریت لاگ و اشغال حجم زیادی از سرور | رزومه بین الملل متن باز",
+      "status": "OPEN_REGISTERED_SCORED"
     }
   ]
 }

@@ -1,10 +1,10 @@
 {
   "schema_version": "TELEMETRY_SCHEMA_V3",
   "active_repositories_count": 42,
-  "snapshot_at_utc": "2027-01-02T15:16:24Z",
+  "snapshot_at_utc": "2027-01-02T19:47:02Z",
   "forensic_summary": {
-    "total_tracked": 314,
-    "closed_verified": 167,
+    "total_tracked": 315,
+    "closed_verified": 168,
     "open_forensic": 147,
     "open_total": 152,
     "open_by_severity": {
@@ -25,7 +25,8 @@
       "MR-RCA-UI-UX-24",
       "MR-RCA-WEB-NEXTJS-223",
       "MR-RCA-WEB-NEXTJS-224",
-      "MR-RCA-WEB-NEXTJS-226"
+      "MR-RCA-WEB-NEXTJS-226",
+      "MR-RCA-WORLD-3D-SERVER-25"
     ],
     "sla_risk_24h_uids": [],
     "th04_active_lease_repos": [
@@ -41,7 +42,8 @@
       "threejs",
       "ui-ux",
       "web-nextjs",
-      "world-3d-client"
+      "world-3d-client",
+      "world-3d-server"
     ]
   },
   "heartbeats": {
@@ -2011,7 +2013,7 @@
       "status": "LIVE_SIGNAL_OPEN"
     }
   ],
-  "signals_sha256": "4b83f14430e1481503749f17f2050c6cdeef41df19bf032453df16976056590b",
+  "signals_sha256": "5616acc49fea10e27dcaf8befa605834a2679ea7272be68fb9bf38b888ca9efc",
   "auto_rca_preflight": {
     "schema_version": "AUTO_RCA_PREFLIGHT_V1",
     "control_plane": {

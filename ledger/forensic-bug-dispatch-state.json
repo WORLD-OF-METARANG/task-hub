@@ -4355,6 +4355,15 @@
       "hub_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/283",
       "dispatched_at_utc": "2026-12-29T12:55:26Z",
       "reconciled_closed_at": "2026-12-29T19:08:00Z"
+    },
+    "MR-RCA-WORLD-3D-SERVER-25": {
+      "finding_id": "RCA-WORLD-3D-SERVER-25",
+      "task_uid": "MR-RCA-WORLD-3D-SERVER-25",
+      "target_repo": "world-3d-server",
+      "hub_issue_number": 338,
+      "sub_issue_number": 338,
+      "status": "CREATED_AND_ATTACHED",
+      "github_issue_state": "OPEN"
     }
   }
 }

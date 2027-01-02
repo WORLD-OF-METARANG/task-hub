@@ -63,7 +63,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "GOV-WAVE-03",
@@ -83,7 +83,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "GOV-WAVE-04",
@@ -103,7 +103,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "GOV-WAVE-04",
@@ -123,7 +123,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "GOV-WAVE-05",
@@ -143,7 +143,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "GOV-WAVE-05",
@@ -163,7 +163,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "GOV-WAVE-05",
@@ -183,7 +183,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-01",
@@ -203,7 +203,7 @@
       "PR_OPEN_CI_RUNNING",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-01",
@@ -223,7 +223,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-01",
@@ -243,7 +243,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-02",
@@ -263,7 +263,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-02",
@@ -283,7 +283,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-02",
@@ -292,7 +292,7 @@
       "SCI-04",
       "world-3d-server",
       "SEC-W3S-01, SEC-W3S-02, SEC-W3S-04, SEC-W3S-03",
-      "MR-FIX-WORLD3-SEC-W3S-01, MR-FIX-WORLD3-SEC-W3S-02, MR-FIX-WORLD3-SEC-W3S-03, MR-FIX-WORLD3-SEC-W3S-04",
+      "MR-FIX-WORLD3-SEC-W3S-01, MR-FIX-WORLD3-SEC-W3S-02, MR-FIX-WORLD3-SEC-W3S-03, MR-FIX-WORLD3-SEC-W3S-04, MR-RCA-WORLD-3D-SERVER-25",
       "WAVE_QUEUED",
       "=IF(OR(O15=\"MERGED\",O15=\"STAGED_ON_STAGING\",O15=\"READY_TO_MERGE\"),\"VERIFIED\",IF(O15=\"PR_OPEN_CI_RUNNING\",\"CI_RUNNING\",IF(LEN(M15)>0,\"PR_OPEN_PENDING\",\"PENDING_PR\")))",
       "=IF(AND(LEFT(A15,5)=\"WAVE-\",COUNTIFS(A$3:A$200,\"GOV-WAVE-*\",O$3:O$200,\"<>MERGED\")>0),\"[QUEUED_BEHIND_GOV_WAVES] \",\"\")&(IF(LEN(TRIM(F15))=0,0,LEN(F15)-LEN(SUBSTITUTE(F15,\",\",\"\"))+1))&\" wave findings | FBT_open=\"&COUNTIFS(Forensic_Bugs_Tracker!E$3:E$600,E15,Forensic_Bugs_Tracker!H$3:H$600,\"<>COMPLETED\",Forensic_Bugs_Tracker!H$3:H$600,\"<>SELF_REMEDIATED\",Forensic_Bugs_Tracker!H$3:H$600,\"<>REMEDIATED_BY_PEER\",Forensic_Bugs_Tracker!H$3:H$600,\"<>SKIPPED_ALREADY_CLOSED\",Forensic_Bugs_Tracker!H$3:H$600,\"<>CLOSED_ON_GITHUB\")&\" | DAO_units=\"&IFERROR(SUMIFS(DAO_Prompt_Votes!L$3:L$200,DAO_Prompt_Votes!C$3:C$200,A15),0)&\" | BOT-1001=gsc-daily-intake-and-bot1001.yml:bot1001_dispatch\"",
@@ -303,7 +303,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-03",
@@ -323,7 +323,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-03",
@@ -343,7 +343,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-03",
@@ -363,7 +363,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-04",
@@ -383,7 +383,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-04",
@@ -403,7 +403,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-04",
@@ -423,7 +423,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-05",
@@ -443,7 +443,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-05",
@@ -463,7 +463,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-05",
@@ -483,7 +483,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-06",
@@ -503,7 +503,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-06",
@@ -523,7 +523,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-06",
@@ -543,7 +543,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-07",
@@ -563,7 +563,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-07",
@@ -583,7 +583,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-07",
@@ -603,7 +603,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-08",
@@ -623,7 +623,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-08",
@@ -643,7 +643,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-09",
@@ -663,7 +663,7 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ],
     [
       "WAVE-09",
@@ -683,8 +683,8 @@
       "AWAITING_PR",
       false,
       "",
-      "2027-01-02T15:16:24Z"
+      "2027-01-02T19:47:02Z"
     ]
   ],
-  "sha256": "632550b5e793c1860cdfa59e70be693640fccfe833458af6a66ca1a1a275daaf"
+  "sha256": "c39eee29a2b4d4f81ef515f0bfd018680fa37b931b25dd2536f1628c67bf48a5"
 }
