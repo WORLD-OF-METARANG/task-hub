@@ -9,7 +9,7 @@
     "inspector_actor": "world-of-metarang-bot-1002[bot]",
     "app_id": 6447771,
     "arbiter_rule_id": "AE-SHEET-PARITY-05",
-    "inspected_at_utc": "2027-01-02T14:42:18Z",
+    "inspected_at_utc": "2027-01-02T15:20:20Z",
     "freshness_sla_minutes": 45,
     "verdict": "VERIFIED_FRESH (17/17)",
     "ok": true,
@@ -139,9 +139,9 @@
         "tab_id": "issues_queue",
         "sheet_name": "Issues_Queue",
         "row2_monitor_ok": true,
-        "expected_rows": 173,
-        "observed_rows": 173,
-        "unique_keys": 173,
+        "expected_rows": 445,
+        "observed_rows": 445,
+        "unique_keys": 445,
         "delta": 0
       },
       {
@@ -157,9 +157,9 @@
         "tab_id": "org_audit_snapshots",
         "sheet_name": "Org_Audit_Snapshots",
         "row2_monitor_ok": true,
-        "expected_rows": 1,
-        "observed_rows": 1,
-        "unique_keys": 1,
+        "expected_rows": 6,
+        "observed_rows": 6,
+        "unique_keys": 6,
         "delta": 0
       },
       {
@@ -175,9 +175,9 @@
         "tab_id": "forensic_bugs_tracker",
         "sheet_name": "Forensic_Bugs_Tracker",
         "row2_monitor_ok": true,
-        "expected_rows": 314,
-        "observed_rows": 314,
-        "unique_keys": 314,
+        "expected_rows": 319,
+        "observed_rows": 319,
+        "unique_keys": 319,
         "delta": 0
       },
       {
@@ -229,13 +229,13 @@
         "tab_id": "execution_failures_ledger",
         "sheet_name": "Execution_Failures_Ledger",
         "row2_monitor_ok": true,
-        "expected_rows": 376,
-        "observed_rows": 376,
-        "unique_keys": 376,
+        "expected_rows": 377,
+        "observed_rows": 377,
+        "unique_keys": 377,
         "delta": 0
       }
     ],
-    "inspection_sha256": "000d03078a8c1f0e7d141a01e8b5d3fa13112fe08d67207259d91eeca64b9df2"
+    "inspection_sha256": "1d473e95eabcb848385358e7b2d792e94d9648f2d839dc30450133e7b0c17658"
   },
   "history": [
     {
@@ -579,6 +579,16 @@
       "inspector_actor": "world-of-metarang-bot-1002[bot]",
       "app_id": 6447771,
       "inspection_sha256": "000d03078a8c1f0e7d141a01e8b5d3fa13112fe08d67207259d91eeca64b9df2"
+    },
+    {
+      "inspected_at_utc": "2027-01-02T15:20:20Z",
+      "verdict": "VERIFIED_FRESH (17/17)",
+      "tabs_verified": "17/17",
+      "max_abs_delta": 0,
+      "formula_error_count": 0,
+      "inspector_actor": "world-of-metarang-bot-1002[bot]",
+      "app_id": 6447771,
+      "inspection_sha256": "1d473e95eabcb848385358e7b2d792e94d9648f2d839dc30450133e7b0c17658"
     }
   ]
 }
