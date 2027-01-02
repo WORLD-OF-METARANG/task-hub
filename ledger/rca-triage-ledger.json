@@ -3,7 +3,7 @@
   "law_id": "GOV-RCA-12",
   "storage_plane": "git-only-zero-kv",
   "kv_writes_count": 0,
-  "updated_at": "2027-01-02T14:42:16Z",
+  "updated_at": "2027-01-02T19:46:10Z",
   "records": {
     "ebe94d3001522a3f": {
       "rca_id": "ebe94d3001522a3f",
@@ -447,6 +447,65 @@
       "quarantine_state": "STAGE_TRIAGE_QUARANTINED",
       "public_bugs_discussion_suppressed": true,
       "triaged_at": "2027-01-02T15:17:39Z"
+    },
+    "221fde9001d19203": {
+      "rca_id": "221fde9001d19203",
+      "task_uid": "MR-RCA-WORLD-3D-SERVER-25",
+      "source_issue": "WORLD-OF-METARANG/world-3d-server#25",
+      "source_url": "https://github.com/WORLD-OF-METARANG/world-3d-server/issues/25",
+      "severity": "P2",
+      "sla_due_on": "2026-12-29T00:00:00Z",
+      "master_issue_number": 338,
+      "master_issue_url": "https://github.com/WORLD-OF-METARANG/task-hub/issues/338",
+      "hub_milestone": {
+        "repo": "task-hub",
+        "number": 6,
+        "title": "GOV-RCA-12 P2 Remediation (168h SLA)",
+        "due_on": "2026-12-29T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/task-hub/milestone/6",
+        "reused": true
+      },
+      "repo_milestone": {
+        "repo": "world-3d-server",
+        "number": 1,
+        "title": "GOV-RCA-12 P2 Remediation (168h SLA)",
+        "due_on": "2027-01-09T00:00:00Z",
+        "url": "https://github.com/WORLD-OF-METARANG/world-3d-server/milestone/1",
+        "reused": false
+      },
+      "sub_issues": [
+        {
+          "repo": "core-microservices",
+          "number": 277,
+          "url": "https://github.com/WORLD-OF-METARANG/core-microservices/issues/277",
+          "milestone": {
+            "repo": "core-microservices",
+            "number": 4,
+            "title": "GOV-RCA-12 P2 Remediation (168h SLA)",
+            "due_on": "2027-01-02T00:00:00Z",
+            "url": "https://github.com/WORLD-OF-METARANG/core-microservices/milestone/4",
+            "reused": true
+          }
+        },
+        {
+          "repo": "sso-core",
+          "number": 69,
+          "url": "https://github.com/WORLD-OF-METARANG/sso-core/issues/69",
+          "milestone": {
+            "repo": "sso-core",
+            "number": 2,
+            "title": "GOV-RCA-12 P2 Remediation (168h SLA)",
+            "due_on": "2027-01-09T00:00:00Z",
+            "url": "https://github.com/WORLD-OF-METARANG/sso-core/milestone/2",
+            "reused": false
+          }
+        }
+      ],
+      "ack_comment_url": "https://github.com/WORLD-OF-METARANG/world-3d-server/issues/25#issuecomment-8315222718",
+      "quarantine_state": "VERIFIED_ACTIVE",
+      "public_bugs_discussion_suppressed": false,
+      "supersedes": [],
+      "triaged_at": "2027-01-02T19:46:09Z"
     }
   }
 }
