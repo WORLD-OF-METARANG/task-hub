@@ -22,7 +22,7 @@
     "mttr_minutes",
     "linked_guardrail_id"
   ],
-  "row_count": 377,
+  "row_count": 378,
   "col_count": 18,
   "rows": [
     [
@@ -7564,7 +7564,27 @@
       "GUARDRAIL_LOCKED",
       8.0,
       "INC-28"
+    ],
+    [
+      "FAIL-377",
+      "2027-01-02T09:36:13Z",
+      "WORKFLOW_RUNTIME_FAIL",
+      "Daily Master Sheet XLSX Snapshot & Release Archi",
+      "HIGH",
+      ".github",
+      "L0_CONTROL_PLANE",
+      "AI_AGENT",
+      "hosseinqadiri",
+      "RUN#53279290559",
+      "https://github.com/WORLD-OF-METARANG/.github/actions/runs/53279290559",
+      "EXIT_1_GATE_OR_WF_FAIL",
+      "=COUNTIFS($D$3:$D$2000,D379,$F$3:$F$2000,F379)",
+      "TRANSIENT_RUNTIME_EVENT",
+      "=IF(OR(N379=\"GOVERNANCE_DESIGN_GAP\",M379>=3),\"🚨 STRUCTURAL_REVIEW\",\"BOUNDED_EVENT\")",
+      "RESOLVED_VERIFIED",
+      8.0,
+      "INC-25"
     ]
   ],
-  "sha256": "87d7ec26b16bea31aca20d8c5141eebb8bdb35f5f722de187840855a2841b73e"
+  "sha256": "c6eb56f4250e8b8e234ec1b2e2ccd1cc43e78577b9421bc36ffc2f62163d0138"
 }
