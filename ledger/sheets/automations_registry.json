@@ -96,7 +96,7 @@
       "5,35 * * * *",
       "BALE_ROUTER_XP_WEBHOOK_URL, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL",
       "بازسازی نیم‌ساعته صفحات علمی، رزومه دوزبانه متخصصان، تالار افتخارات XP و انتشار GitHub Pages",
-      "2027-01-01T19:23:07Z",
+      "2027-01-02T00:38:36Z",
       "HEALTHY (YAML L169-170 block-scalar indentation & INC-25 fixed)",
       "[HB-01] <= 3.0h | Every 30m (5,35 * * * *; Max delay 60m)",
       "MR-FIX-TH-TAB16-TRUTH-AND-LESSONS-51"
@@ -336,7 +336,7 @@
       "*/30 * * * *",
       "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY",
       "تبدیل نیم‌ساعته کامنت‌های ریشه‌یابی خطا (RCA) به مایلستون و ثبت در دفترکل حاکمیت",
-      "2027-01-01T19:12:23Z",
+      "2027-01-02T00:51:05Z",
       "HEALTHY (Verified 20:09Z)",
       "[HB-02] <= 3.0h | Every 30m (*/30 * * * *; Max delay 60m)",
       "MR-PATH1-STEP2-RCA-COMMENT-TO-MILESTONE-ENGINE"
@@ -656,7 +656,7 @@
       "15 */4 * * *",
       "GCP_SHEETS_SA_KEY_JSON, GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, MASTER_SHEET_PUBLIC_URL, XP_AWARD_HMAC_SECRET, var:BALE_ROUTER_XP_WEBHOOK_URL, var:MASTER_SHEET_PUBLIC_URL",
       "همگام‌ساز ۴ساعته گوگل‌شیت مرکزی با سرویس‌اکانت GCP؛ قرارداد فعلی روی ۱۰ تب مانده و ۱۴ باگ ناهمگام دارد",
-      "2027-01-01T13:14:41Z",
+      "2027-01-01T22:16:02Z",
       "HEALTHY (17-tab unified contract v1.5.0 active)",
       "[HB-03] <= 8.0h | Every 4h (15 */4 * * *; Max delay 6h)",
       "MR-AUTO-SHEET-13TAB-CONTRACT-SYNC"
@@ -1408,7 +1408,7 @@
       "25 * * * *",
       "GOVERNANCE_APP_ID, GOVERNANCE_APP_PRIVATE_KEY, BALE_ROUTER_XP_WEBHOOK_URL, XP_AWARD_HMAC_SECRET",
       "پایشگر ساعتی ضربان قلب اتوماسیون‌های زمان‌بندی‌شده ناوگان و ارسال هشدار زیرساختی به گروه ممیزی بله",
-      "2027-01-01T17:37:18Z",
+      "2027-01-01T23:54:30Z",
       "HEALTHY (Hourly SLA heartbeat monitor active)",
       "Hourly :25 UTC SLA watchdog across scheduled fleet workflows",
       "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01"
@@ -1478,5 +1478,5 @@
       "MR-FIX-TH-PERSISTENT-SHEET-TRUTH-01"
     ]
   ],
-  "sha256": "fdb4e977c01dfcb2be558e12dd59b9a13fe35bdd61ec383206825dcd1adc92ff"
+  "sha256": "570ce0f003c6fcb9dc5f11acaab1983d1c895877e043d70d12da8da66f5d15fb"
 }

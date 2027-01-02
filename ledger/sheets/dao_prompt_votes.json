@@ -57,7 +57,7 @@
       "=IFERROR(INDEX(FILTER(Discussions_Queue!G$3:G$1000,ISNUMBER(SEARCH(B4,Discussions_Queue!A$3:A$1000)),LEN(Discussions_Queue!G$3:G$1000)>0),1),\"https://github.com/WORLD-OF-METARANG/dao-governance/discussions/15\")",
       "hosseinqadiri",
       "HM-2000001",
-      "LIVE_VERIFIED:api.metarang.com",
+      "CACHED_LIVE_VERIFIED",
       41899,
       "L6 (Merchant)",
       76,
@@ -72,7 +72,7 @@
       "=IFERROR(INDEX(FILTER(Discussions_Queue!G$3:G$1000,ISNUMBER(SEARCH(B5,Discussions_Queue!A$3:A$1000)),LEN(Discussions_Queue!G$3:G$1000)>0),1),\"https://github.com/WORLD-OF-METARANG/dao-governance/discussions/19\")",
       "hosseinqadiri",
       "HM-2000001",
-      "LIVE_VERIFIED:api.metarang.com",
+      "CACHED_LIVE_VERIFIED",
       41899,
       "L6 (Merchant)",
       76,
@@ -96,5 +96,5 @@
       "2026-12-27T12:44:39Z"
     ]
   ],
-  "sha256": "d81cbab12c99fcb6d871e26f839e43a0ebfaa2a3d5e7627e71b0616d1fb0d1e6"
+  "sha256": "01abc654550a92f0acecf25561457117ebf671a436430cf9e9870751a67acaf9"
 }

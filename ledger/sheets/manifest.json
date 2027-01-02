@@ -88,7 +88,7 @@
       "data_path": "ledger/sheets/dao_prompt_votes.json",
       "row_count": 5,
       "col_count": 13,
-      "sha256": "d81cbab12c99fcb6d871e26f839e43a0ebfaa2a3d5e7627e71b0616d1fb0d1e6"
+      "sha256": "01abc654550a92f0acecf25561457117ebf671a436430cf9e9870751a67acaf9"
     },
     {
       "tab_order": 5,
@@ -148,7 +148,7 @@
       "data_path": "ledger/sheets/contributors_master.json",
       "row_count": 27,
       "col_count": 19,
-      "sha256": "56dcc73c2ecc1e924cede90222bf6140e1ac6a1beb46402609526eb3f096266d"
+      "sha256": "46ead1f1059ee93c1c45c631be443bf9268f21d43e7f9f7b561f430f45c6c79a"
     },
     {
       "tab_order": 11,
@@ -208,7 +208,7 @@
       "data_path": "ledger/sheets/automations_registry.json",
       "row_count": 91,
       "col_count": 14,
-      "sha256": "fdb4e977c01dfcb2be558e12dd59b9a13fe35bdd61ec383206825dcd1adc92ff"
+      "sha256": "570ce0f003c6fcb9dc5f11acaab1983d1c895877e043d70d12da8da66f5d15fb"
     },
     {
       "tab_order": 17,
@@ -221,5 +221,5 @@
       "sha256": "87d7ec26b16bea31aca20d8c5141eebb8bdb35f5f722de187840855a2841b73e"
     }
   ],
-  "manifest_sha256": "ed60e6cad105c5ebbd99e07e822e14f2366d8a5ab07ee14ddb64920d227a946e"
+  "manifest_sha256": "c867c03f58afd6c74233c98e5053214f8e27cc348882f5b865f18d340001df9b"
 }
